@@ -1,8 +1,40 @@
-# FV-001 technology review
+# Technology review
 
 Free-Vector owns its flight physics, mission state, terrain and controls. The following review covers the exact QSOLKCB snapshots linked below, their root licences, documentation and selected source. The maturity descriptions refer to those snapshots. None of the donor test results count as Free-Vector evidence.
 
-## Technology candidates
+## FV-002 · The Terraformer
+
+On 14 December 2026 the default heads of all five projects below still matched the FV-001 revisions. The checks focused on the new world, solid landmarks and distance-based detail. All twelve files linked here and the five root licences matched their Git tree entries after independently hashing the downloaded UTF-8 bytes with the Git blob header. The root licences share Free-Vector’s Apache-2.0 blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`.
+
+### [Vehicular-Warfare](https://github.com/QSOLKCB/Vehicular-Warfare/tree/1c1085ba2edae2e78cb77f67794c1e110da3e08c) · `1c1085ba2edae2e78cb77f67794c1e110da3e08c`
+
+RIDGEFIRE builds its complete valley and computes one global slope-based clearance in [`sim/terrain.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/sim/terrain.js#L21-L61). Its [`game/scenery.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/game/scenery.js) samples ground separately at the crossing lamps and masts. Its [`sim/world.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/sim/world.js#L145-L159) orders terrain and box intersections by time. Free-Vector anchors the parts of each site to the shared field and resolves the earliest obstruction, but keeps its own swept, rotating [Kestrel hull](COLLISION.md). One offset based on the steepest slope across the whole world would penalise every low pass.
+
+### [FOUNDRY](https://github.com/QSOLKCB/FOUNDRY/tree/366eeb755ec2dfcaad4fa8af287f48352a447064) · `366eeb755ec2dfcaad4fa8af287f48352a447064`
+
+FOUNDRY’s [`scripts/foundry_blender.py`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/scripts/foundry_blender.py) reduces a supplied static GLB and resizes textures. [`scripts/lod.py`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/scripts/lod.py) can generate levels or assess supplied candidates. The [landmarks](LANDMARKS.md) here start as seeded parts with physical extents. Generating the visual mesh from those same parts keeps the geometry auditable without an intermediate model export.
+
+For a future authored model, [`docs/LOD.md`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/docs/LOD.md#L35-L52) compares each level against both the original and its neighbour in metres, including surface samples and silhouettes. [`foundry/lod-policy.js`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/foundry/lod-policy.js#L43-L59) previews distance changes with dwell and error limits. Sampled distances cannot prove hull containment. [`docs/WORKSHOP.md`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/docs/WORKSHOP.md) and [`docs/QUALIFICATION.md`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/docs/QUALIFICATION.md) separate processing, visual review and redistribution. FV-002 checks terrain borders and landmark containment locally. FOUNDRY GLB qualification and Blender generation were **NOT RUN**. There is no new GLB in this distribution.
+
+### [OPT](https://github.com/QSOLKCB/OPT/tree/90ac117a0cf9473b48f8a045bdb02fffce5941c8) · `90ac117a0cf9473b48f8a045bdb02fffce5941c8`
+
+[`optimizations/OPT-CACHE-001-working-set-aware-cache-capacity.md`](https://github.com/QSOLKCB/OPT/blob/90ac117a0cf9473b48f8a045bdb02fffce5941c8/optimizations/OPT-CACHE-001-working-set-aware-cache-capacity.md) is a proposed measurement policy. Apply it by looking at time, eviction and residency together. A high hit rate alone cannot establish faster flight. The [terrain implementation](../src/terrain.js) keeps up to 1,024 reusable patches per world and evaluates missing samples independently of camera visibility.
+
+### [VANILLAJS](https://github.com/QSOLKCB/VANILLAJS/tree/a44fba969df9af058d778e92fea87824ffb574f8) · `a44fba969df9af058d778e92fea87824ffb574f8`
+
+[`modules/terrain/index.js`](https://github.com/QSOLKCB/VANILLAJS/blob/a44fba969df9af058d778e92fea87824ffb574f8/modules/terrain/index.js#L1-L46) splits a cell on the same diagonal but copies a dense field into float64 storage and caps either axis at 128 cells. At 40 m spacing the two trials need 1,600 and 3,200 cells per axis. A per-patch adapter would duplicate storage and require cross-patch tracing. The existing native sampler stays in use.
+
+### [INVARIANT](https://github.com/QSOLKCB/INVARIANT/tree/a6a96ad9404faf25bdec37422140d72c27f4921b) · `a6a96ad9404faf25bdec37422140d72c27f4921b`
+
+The `cache_hit_sound` theorem in [`proofs/Invariant.lean`](https://github.com/QSOLKCB/INVARIANT/blob/a6a96ad9404faf25bdec37422140d72c27f4921b/proofs/Invariant.lean#L53-L68) requires sufficient keys and a correct stored result. Matching a slot index alone is insufficient. Each Free-Vector cache belongs to one seed and extent. Access checks both signed patch coordinates and the requested local knot. A replacement clears all old samples. This is an executable design check, with no claim of a Lean proof for the game.
+
+### Independent validation and licences
+
+- **PASS** on Bun 1.4.5. Nine focused Free-Vector checks covered terrain seams and staging, landmark geometry and disposal, the 620 m/s wing regression, rigid hull coverage and structure intersections. Reproduce the broader suites with `bun test tests/geography.test.js tests/structures.test.js tests/hull.test.js`.
+- **PASS** on both trial widths. At seed 49619, cycle through the four knot pairs from X ∈ {−492, 532} and Z ∈ {−491, 533}. The keys alias the same slot. After priming it, each of 1,000 reads forced an eviction and matched a separate world’s uncached surface height at the same grid knot.
+- **PASS** for `uv run --no-project python scripts/verify_vendor.py`. The existing MIT three.js modules and notice match the [per-file lock](../vendor/three/lock.json). No additional source, data or assets were copied. The reuse boundaries below still apply.
+
+## FV-001 · Technology candidates
 
 ### [BlackSector](https://github.com/QSOLKCB/BlackSector/tree/4914276742188da1e317b0b99a84ef904a3e0461)
 

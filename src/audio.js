@@ -141,10 +141,81 @@ function effects(context) {
     });
   }
   chime('menu', [78, 85], .055, .24);
+  chime('discover', [73, 78, 85], .1, .24);
+  chime('checkpoint', [78, 90], .07, .24);
   chime('warning', [81, 81], .14, .27);
   chime('won', [66, 69, 73, 78, 81, 85], .15, .39);
   chime('lost', [54, 50, 49, 42], .26, .45);
   return clips;
+}
+
+// Continuous beds change level as the pilot flies. Spatial layers also pan
+// towards the strongest nearby emitter of the same type. No nodes per site.
+const emitters = {
+  vent: 'ash', mine: 'iron', power: 'iron', fuel: 'iron', falls: 'falls'
+};
+export function soundField(game, altitude) {
+  const mix = {rift: 0, glass: 0, ash: 0, verdant: 0, iron: 0, falls: 0};
+  const pan = {iron: 0, ash: 0, falls: 0};
+  if (!game?.terrain?.region) return {mix, pan};
+  const [x, y, z] = game.pos;
+  const [qx, qy, qz, qw] = game.q;
+  // Ship's local +X in world coordinates. A roll through 180° reverses pan.
+  const rx = 1 - 2 * (qy*qy + qz*qz);
+  const ry = 2 * (qx*qy + qz*qw);
+  const rz = 2 * (qx*qz - qy*qw);
+  const region = game.terrain.region(x, z);
+  mix[region] = .025 + .09 * (1 - unit(altitude / 600));
+  const strongest = {iron: 0, ash: 0, falls: 0};
+  for (const site of game.sites) {
+    const layer = emitters[site.kind];
+    if (!layer || site.id === 'ruin') continue;
+    const dx = site.x - x, dz = site.z - z;
+    const reach = layer === 'falls' ? 1100 : 1650;
+    if (Math.abs(dx) >= reach || Math.abs(dz) >= reach) continue;
+    const dy = (site.ground ?? y - altitude) - y;
+    const distance = Math.hypot(dx, dy, dz);
+    const strength = 1 - distance / reach;
+    if (strength <= strongest[layer]) continue;
+    strongest[layer] = strength;
+    pan[layer] = .85 * (rx*dx + ry*dy + rz*dz) / Math.max(80, distance);
+  }
+  for (const layer of Object.keys(pan)) mix[layer] += .35 * strongest[layer];
+  return {mix, pan};
+}
+
+// One four-second sample per layer. Make the noise and envelopes locally and
+// keep the beat outside the machine loop so the tracker remains distinct.
+function ambience(c, destination, gain, loop) {
+  const noise = noiseSource();
+  const layers = {};
+  function bed(name, waveform, directional = false) {
+    const clip = c.createBuffer(1, RATE * 4, RATE);
+    clip.copyToChannel(sample(clip.length, waveform), 0);
+    const pan = directional ? c.createStereoPanner() : null;
+    pan?.connect(destination);
+    const level = gain(pan || destination);
+    loop(clip, level);
+    layers[name] = {level, pan};
+  }
+  function filtered(rate) {
+    let value = 0;
+    return () => (value += rate * (noise() - value));
+  }
+  const wave = (t, f) => Math.sin(TAU * f * t);
+  const gust = filtered(.12), lava = filtered(.026), water = filtered(.38);
+  bed('rift', t => (.8 + .2 * wave(t, .5)) *
+    (gust() + .17 * wave(t, 118.25) + .13 * wave(t, 119)));
+  bed('ash', t => (2.2 * lava() + .25 * wave(t, 41) + .1 * wave(t, 63.5)) *
+    (.8 + .2 * wave(t, 3.25)), true);
+  bed('iron', t => .25 * wave(t, 91) + .14 * wave(t, 182.75) +
+    (.35 * noise() + .29 * wave(t, 372)) * Math.exp(-10 * (t * 3 % 1)), true);
+  bed('glass', t => .09 * noise() + (.45 + .4 * wave(t, .75)) *
+    (.17 * wave(t, 740) + .18 * wave(t, 1108) + .09 * wave(t, 1479)));
+  bed('verdant', t => .1 * noise() + .32 * wave(t + .0005 * wave(t, 23), 622) *
+    Math.exp(-7 * (t * 1.25 % 1)) + .13 * wave(t, 185));
+  bed('falls', t => (water() + .12 * noise()) * (.8 + .17 * wave(t, .75)), true);
+  return layers;
 }
 
 export class FlightAudio {
@@ -204,6 +275,8 @@ export class FlightAudio {
     }
     this.turbine = loop(core, this.engine);
     loop(tracker(c), this.music);
+    this.ambient = gain(this.fx, 1);
+    this.layers = ambience(c, this.ambient, gain, loop);
   }
 
   volume(master, effects, music) {
@@ -215,15 +288,23 @@ export class FlightAudio {
     smooth(this.music.gain, this.levels[2], now);
   }
 
-  update(speed, boosting, altitude) {
+  update(speed, boosting, altitude, game, profile) {
     if (!this.active) return;
     const now = this.context.currentTime;
-    const thrust = unit(speed / 620);
+    const thrust = unit((profile?.speedAudio ?? 1) * speed / 620);
     const near = 1 - unit(altitude / 180);
-    smooth(this.turbine.playbackRate, .74 + 1.37 * thrust + (boosting ? .23 : 0), now, .075);
-    smooth(this.engine.gain, .105 + .125 * thrust, now);
-    smooth(this.filter.frequency, 320 + 970 * thrust + near * 450 + (boosting ? 1340 : 0), now);
-    smooth(this.wind.gain, .095 + .22 * thrust + .08 * near + (boosting ? .23 : 0), now);
+    const lag = boosting ? .055 : .17;
+    smooth(this.turbine.playbackRate, .74 + 1.37 * thrust + (boosting ? .23 : 0), now, lag);
+    smooth(this.engine.gain, .105 + .125 * thrust, now, .05);
+    smooth(this.filter.frequency, 320 + 970 * thrust + near * 670 + (boosting ? 1340 : 0), now, lag);
+    smooth(this.wind.gain, .095 + .22 * thrust + near * (.08 + .15 * thrust) +
+      (boosting ? .23 : 0), now, lag);
+    const {mix, pan} = soundField(game, altitude);
+    for (const name in this.layers) {
+      const layer = this.layers[name];
+      smooth(layer.level.gain, mix[name], now, .21);
+      if (layer.pan) smooth(layer.pan.pan, pan[name], now, .1);
+    }
   }
 
   cue(name) {
@@ -246,6 +327,7 @@ export class FlightAudio {
     smooth(this.master.gain, 0, now, .006);
     smooth(this.engine.gain, 0, now, .006);
     smooth(this.wind.gain, 0, now, .006);
+    for (const name in this.layers) smooth(this.layers[name].level.gain, 0, now, .006);
     for (const voice of this.voices) voice.stop(now + .04);
   }
 
@@ -254,6 +336,6 @@ export class FlightAudio {
     this.voices.clear();
     this.context?.close().catch(() => {});
     this.context = this.master = this.music = this.fx = this.engine =
-      this.wind = this.filter = this.turbine = this.clips = null;
+      this.wind = this.filter = this.turbine = this.clips = this.layers = this.ambient = null;
   }
 }

@@ -48,7 +48,7 @@ const fragmentShader=`
   uniform float quality;
   varying vec3 ray;
   const vec3 sun=vec3(.55,.42,-.72);
-  const vec3 peach=vec3(.945,.741,.627);
+  uniform vec3 peach;
   const vec3 centre=normalize(vec3(.17,.32,-1.));
 
   // Ray/sphere and ray/plane distances put the far arcs behind the planet
@@ -138,7 +138,7 @@ const fragmentShader=`
 
 export function createSky(scene) {
   const map=weatherMap();
-  const uniforms={weather:{value:map},time:{value:0},quality:{value:2}};
+  const uniforms={peach:{value:new T.Color()},weather:{value:map},time:{value:0},quality:{value:2}};
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthWrite:false});
@@ -148,6 +148,7 @@ export function createSky(scene) {
   scene.add(sky);
   return {
     update(camera,quality,time) {
+      uniforms.peach.value.copy(scene.fog.color).convertLinearToSRGB();
       uniforms.time.value=time;
       uniforms.quality.value=quality==='high'||quality==='ultra'?2:1;
     },

@@ -1,5 +1,9 @@
 import * as T from '../vendor/three/three.module.min.js';
 import { createLandscape } from './landscape.js';
+import { createSettlements } from './settlements.js';
+import { obstacle } from './expedition.js';
+import { labEnabled, REFERENCE } from './lab.js';
+import { textureBytes } from './diagnostics.js';
 import { createSky } from './sky.js';
 import { PULSE, HZ } from './sim.js';
 import { createShip } from './ship.js';
@@ -157,7 +161,23 @@ export function createView(canvas) {
   const bolts=pool(makeBolt(glow),pools.bolts);
   const light = new T.PointLight(0xff6630,0,360,1.35);
   scene.add(light);
-  let terrain,seed,flashAt=-100,impactAt=-100,layout;
+  let terrain,world,settlements,flashAt=-100,impactAt=-100,layout;
+  const palette=[0xe9916f,0xc1c0ce,0x9cddd2,0xffdaa3].map(c=>new T.Color(c));
+  const peach=new T.Color(0xf1bda0), tint=new T.Color(), trail=new V();
+  let previousTime;
+  const gates=Array.from({length:3},(_,i)=>{
+    const group=new T.Group();
+    const rim=new T.MeshBasicMaterial({transparent:true,depthWrite:false});
+    const ring=new T.Mesh(new T.TorusGeometry(1,.017,6,72),rim);
+    const beacon=new T.Mesh(new T.TorusGeometry(1.045,.009,5,32,Math.PI*.46),rim);
+    group.add(ring,beacon);
+    const field=new T.Mesh(new T.SphereGeometry(1,28,18),new T.MeshBasicMaterial({
+      transparent:true,depthWrite:false,opacity:.1,color:0x32f5ff
+    }));
+    group.add(field);
+    scene.add(group);
+    return {group,rim,field,beacon};
+  });
   const offset = new V(), direction = new V(), base = new V();
   function resize(quality) {
     const key=[quality,innerWidth,innerHeight,devicePixelRatio].join('-');
@@ -171,6 +191,7 @@ export function createView(canvas) {
   }
   function reset(){
     bursts.clear();
+    previousTime=undefined;
     flashAt=impactAt=-100;
     light.intensity=0;
   }
@@ -185,11 +206,14 @@ export function createView(canvas) {
   function draw(g,opts,menu,time,cockpit) {
     const {quality,motion,bloom,effects}=opts;
     resize(quality);
-    if(seed!==g.seed){
+    if(world!==g.terrain){
       terrain?.dispose();
       terrain=createLandscape(scene,g.terrain);
-      seed=g.seed;
+      world=g.terrain;
+      settlements?.dispose();
+      settlements=g.sites?createSettlements(scene,g.terrain,g.sites,g.boxes):null;
     }
+    const p=g.profile??REFERENCE;
     const model=ship.group;
     model.visible=menu||!cockpit;
     const flow=motion?time:0;
@@ -207,24 +231,29 @@ export function createView(canvas) {
     } else {
       model.position.fromArray(g.pos);
       model.quaternion.fromArray(g.q);
-      camera.fov=opts.fov + (motion ? Math.max(0,(g.speed-330)/32) : 0);
+      camera.fov=(labEnabled&&g.profile?p.fov:opts.fov) + (motion ? p.speedFx*Math.max(0,(g.speed-p.max)/32) : 0);
       camera.quaternion.copy(model.quaternion);
       camera.position.copy(model.position);
       if(opts.shake&&motion&&g.tick-impactAt<36) {
         camera.rotateZ(.026*Math.sin(g.tick*1.11)*(1-(g.tick-impactAt)/36));
       }
       if(!cockpit){
-        offset.set(0,9.2,30).multiplyScalar(1/Math.tan(camera.fov*Math.PI/360)*.61)
+        offset.set(0,p.chase*9.2/30,p.chase).multiplyScalar(1/Math.tan(camera.fov*Math.PI/360)*.61)
           .applyQuaternion(model.quaternion);
-        const back=base.copy(camera.position).add(offset);
-        const t=g.terrain.sweep(g.pos,back.toArray(),1);
+        // Damp only the camera offset. The position and weapons stay authoritative.
+        if(previousTime===undefined || !motion || !p.damping)trail.copy(offset);
+        else trail.lerp(offset,1-Math.exp(-Math.max(0,time-previousTime)/p.damping));
+        previousTime=time;
+        if(trail.dot(offset)<.5*offset.lengthSq())trail.copy(offset);
+        const back=base.copy(camera.position).add(trail);
+        const t=obstacle(g,g.pos,back.toArray(),1);
         if(t!==null) {
           // Never allow a ridge to lie between the pilot and the camera.
           model.visible=false;
-        } else camera.position.add(offset);
+        } else camera.position.add(trail);
       }
     }
-    ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom);
+    ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom&&p.glow);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     drones.forEach((m,i)=>{
@@ -251,9 +280,30 @@ export function createView(canvas) {
     });
     light.intensity=effects?Math.max(0,950-(g.tick-flashAt)*33):0;
     bursts.update(g.tick,camera,effects);
-    terrain.update(camera,quality,flow);
+    gates.forEach(({group,rim,field,beacon},i)=>{
+      const gate=g.route?.[g.progress+i];
+      group.visible=!!gate&&!menu&&opts.markers!==false;
+      if(!group.visible)return;
+      group.position.fromArray(gate.pos);
+      group.scale.setScalar(gate.radius);
+      field.visible=!gate.normal&&i===0;
+      if(gate.normal)group.quaternion.setFromUnitVectors(zAxis,direction.fromArray(gate.normal));
+      else group.quaternion.copy(camera.quaternion);
+      rim.color.setHex(gate.normal?0xffad39:0x58ffff);
+      rim.opacity=[.98,.35,.17][i];
+      beacon.rotation.z=flow*1.4;
+    });
+    const w=world.weights?.(camera.position.x,camera.position.z)??[0,0,0,0];
+    scene.fog.color.copy(peach).multiplyScalar(1-w.reduce((a,b)=>a+b,0));
+    w.forEach((v,i)=>scene.fog.color.add(tint.copy(palette[i]).multiplyScalar(v)));
+    const velocity=direction.set(0,0,menu?0:-g.speed).applyQuaternion(model.quaternion);
+    terrain.update(camera,quality,flow,velocity.toArray());
+    settlements?.update(camera,quality,flow);
     sky.update(camera,quality,flow);
     renderer.render(scene,camera);
   }
-  return { draw, camera, reset, event, stats:()=>({...renderer.info.memory, calls:renderer.info.render.calls}) };
+  return { draw, camera, reset, event, stats:()=>({
+    ...renderer.info.memory, calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
+    textureBytes:textureBytes(scene),terrain:terrain?.stats(),structures:settlements?.stats(),
+  }) };
 }

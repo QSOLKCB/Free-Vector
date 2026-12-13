@@ -72,7 +72,9 @@ def exercise(page, report, out):
     page.locator(".binding").filter(has_text="Camera").locator("button").click()
     page.keyboard.press("c")
     page.click("#done")
-    page.click("#restart")
+    # Activate repeated lock transitions from the keyboard. Headless CDP can
+    # deliver the click position as relative motion after recentering.
+    page.locator("#restart").press("Enter")
     wait(locked)
     wait("flightReport().tick > 0")
     page.keyboard.press("c")
@@ -98,7 +100,7 @@ def exercise(page, report, out):
     page.evaluate("window.dispatchEvent(new Event('blur'))")
     screen("pause")
     wait("!document.pointerLockElement")
-    page.click("#resume")
+    page.locator("#resume").press("Enter")
     wait(locked)
     t = state()["tick"]
     wait(f"flightReport().tick > {t+148}")
@@ -111,12 +113,12 @@ def exercise(page, report, out):
         page.keyboard.press("Escape")
         screen("pause")
         wait("!document.pointerLockElement")
-        page.click("#restart")
+        page.locator("#restart").press("Enter")
         wait("flightReport().tick > 0")
         st = state()
         require(st["screen"] == "flying" and not st["shots"] and st["speed"] == 155
                 and st["shield"] == st["fuel"] == 100 and all(t["hp"] == 3 for t in st["targets"])
-                and st["q"] == [0, 0, 0, 1], "Stale state after restart")
+                and st["q"] == [0, 0, 0, 1], f"Stale state after restart {i}: {st}")
         report["restartResources"].append(st["stats"])
         if i == 0:
             page.keyboard.down("a")
@@ -137,7 +139,7 @@ def exercise(page, report, out):
     page.keyboard.up("Shift")
     report["impact"] = state()
     require(state()["status"] == "lost" and state()["reason"] == "Terrain impact", "Dive survived")
-    page.click("#restart")
+    page.locator("#restart").press("Enter")
     wait("flightReport().tick > 1")
     require(state()["shield"] == 100 and state()["status"] == "flying", "Failure restart")
     check("pitch, high-speed terrain loss and recovery")

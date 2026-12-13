@@ -1,5 +1,8 @@
 // Authoritative rules. All lengths are metres, all angles are radians.
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
+import { ACTIVITIES, prepare, explore, obstacle } from './expedition.js';
+import { REFERENCE, validateProfile } from './lab.js';
+import { hullSweep } from './hull.js';
 import { createTerrain } from './terrain.js';
 
 export const HZ = 120;
@@ -33,15 +36,30 @@ export function createClock() {
   };
 }
 
-export function createGame(seed = 1, mode = 'training') {
+export function createClassic(seed = 1, mode = 'training') {
   if (mode !== 'training' && mode !== 'free') throw new RangeError('Unknown flight mode');
+  return initial(seed, mode, createTerrain(seed >>> 0));
+}
+
+export function createGame(seed = 1, mode = 'training', {extent=64000,start='rift',profile=REFERENCE}={}) {
+  if (mode==='legacy') return createClassic(seed);
+  if (mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
+    throw new RangeError('Unknown flight mode');
+  const g=initial(seed,mode,null);
+  g.profile=profile===REFERENCE ? REFERENCE : validateProfile(profile);
+  g.throttle=(g.speed-profile.min)/(profile.max-profile.min);
+  prepare(g,extent,start);
+  return g;
+}
+
+function initial(seed,mode,terrain) {
   return {
-    seed: seed >>> 0, terrain: createTerrain(seed >>> 0), mode,
+    seed: seed >>> 0, terrain, mode,
     tick: 0, status: 'flying', reason: '', remaining: mode === 'training' ? LIMITS.seconds : 0,
     pos: [0, 215, 3100], q: [0, 0, 0, 1], axes: [0, 0, 0],
     speed: 155, throttle: (155 - LIMITS.min) / (LIMITS.max - LIMITS.min),
     shield: 100, fuel: 100, boosting: false, overheat: false,
-    targets: mode === 'free' ? [] : ROUTE.map((p, i) => ({ id: i + 1, pos: p.slice(), radius: 31, hp: 3 })),
+    targets: mode !== 'training' ? [] : ROUTE.map((p, i) => ({ id: i + 1, pos: p.slice(), radius: 31, hp: 3 })),
     shots: [], cooldown: 0, events: [],
   };
 }
@@ -56,17 +74,19 @@ function steer(g, input) {
   const q = new Quaternion().fromArray(g.q);
   const rotation = new Quaternion();
   const desired = [input.pitch, input.yaw, input.roll];
+  const p=g.profile??REFERENCE;
+  const ramps=[p.pitchRamp,p.yawRamp,p.rollRamp];
   for (let i = 0; i < 3; ++i) {
     const command = bounded(desired[i]);
-    g.axes[i] = approach(g.axes[i], command, (command ? 10 : 20) / HZ);
+    g.axes[i] = approach(g.axes[i], command, (command ? ramps[i] : 2*ramps[i]) / HZ);
   }
   const [pitch, yaw, roll] = g.axes;
   // Postmultiplication rotates around the pilot's current axes, even inverted.
-  q.multiply(rotation.setFromAxisAngle(Y, -yaw * 1.8 / HZ - bounded(input.dx, Math.PI)));
-  q.multiply(rotation.setFromAxisAngle(X, pitch * 2 / HZ + bounded(input.dy, Math.PI)));
-  q.multiply(rotation.setFromAxisAngle(Z, -roll * 3.4 / HZ));
+  q.multiply(rotation.setFromAxisAngle(Y, -yaw * p.yawRate / HZ - bounded(input.dx, Math.PI)));
+  q.multiply(rotation.setFromAxisAngle(X, pitch * p.pitchRate / HZ + bounded(input.dy, Math.PI)));
+  q.multiply(rotation.setFromAxisAngle(Z, -roll * p.rollRate / HZ));
   const nose = new Vector3(0, 0, -1).applyQuaternion(q);
-  if (input.level && !roll && Math.abs(nose.y) < 0.98) {
+  if ((input.level||p.level) && !roll && Math.abs(nose.y) < 0.98) {
     const bank = Math.atan2(X.clone().applyQuaternion(q).y, Y.clone().applyQuaternion(q).y);
     q.multiply(rotation.setFromAxisAngle(Z, -bounded(3 * bank, 1.6) / HZ));
   }
@@ -75,7 +95,7 @@ function steer(g, input) {
 }
 
 function engines(g, input) {
-  const { min, max, boost, ignition, acceleration, braking } = LIMITS;
+  const { min, max, boost, ignition, acceleration, braking } = g.profile??LIMITS;
   g.throttle = Math.max(0, bounded(g.throttle + bounded(input.throttle) * 0.8 / HZ));
   g.boosting = !!input.boost && !g.overheat && g.fuel > 0;
   if (g.boosting) {
@@ -92,11 +112,17 @@ function engines(g, input) {
   g.speed = approach(g.speed, desired, (g.boosting ? ignition : desired > g.speed ? acceleration : braking) / HZ);
 }
 
-function move(g, nose) {
-  const { extent, ceiling, clearance, max } = LIMITS;
+function move(g, nose, oldQ) {
+  const { ceiling, clearance, max } = LIMITS;
+  const extent = g.terrain.extent ?? LIMITS.extent;
   const start = g.pos;
   const end = advance(start, nose.clone().multiplyScalar(g.speed).toArray());
-  const ground = g.terrain.sweep(start, end, clearance);
+  const contact = oldQ ? hullSweep(g.terrain,g.boxes,start,end,oldQ,g.q) : null;
+  const ground = oldQ ? (contact?.t ?? null) : g.terrain.sweep(start,end,clearance);
+  function stop(t) {
+    g.pos=point(start,end,t);
+    if(oldQ) new Quaternion().fromArray(oldQ).slerp(new Quaternion().fromArray(g.q),t).normalize().toArray(g.q);
+  }
   let edge = Infinity;
   for (let i = 0; i < 3; ++i) {
     const hi = i === 1 ? ceiling : extent;
@@ -105,26 +131,39 @@ function move(g, nose) {
     }
   }
   if (edge < (ground ?? Infinity)) {
-    g.pos = point(start, end, edge);
+    stop(edge);
     return finish(g, 'lost', 'Outside flight zone');
   }
   if (ground === null) {
     g.pos = end;
     return;
   }
-  g.pos = point(start, end, ground);
+  // Back off well below one centimetre from a conservative first contact.
+  stop(oldQ ? Math.max(0,ground-1e-4) : ground);
   event(g, 'impact', g.pos);
   const altitude = ([x, y, z]) => y - g.terrain.height(x, z);
   const closure = (altitude(start) - altitude(end)) * HZ / g.speed;
+  if(contact?.kind==='structure') {
+    g.shield=0;
+    return finish(g,'lost','Structure impact');
+  }
   const hard = g.speed > max || closure >= 0.25;
   g.shield = Math.max(0, g.shield - (hard ? 100 : 34));
   if (!g.shield) return finish(g, 'lost', 'Terrain impact');
 
   // A glancing contact spends shield, stops at the surface and deflects the nose.
+  const impact=g.pos.slice();
   g.pos[1] += 0.05;
+  if(oldQ) nose.set(0,0,-1).applyQuaternion(new Quaternion().fromArray(g.q));
   const rebound = nose.clone().setY(Math.max(0.45, nose.y)).normalize();
   const q = new Quaternion().setFromUnitVectors(nose, rebound);
-  q.multiply(new Quaternion().fromArray(g.q)).normalize().toArray(g.q);
+  const next=q.multiply(new Quaternion().fromArray(g.q)).normalize().toArray();
+  if(oldQ && hullSweep(g.terrain,g.boxes,impact,g.pos,g.q,next)) {
+    g.pos=impact;
+    g.shield=0;
+    return finish(g,'lost','Terrain impact');
+  }
+  g.q=next;
   nose.copy(rebound);
 }
 
@@ -137,7 +176,7 @@ function fire(g, nose, assist) {
       const delta = new Vector3().fromArray(target.pos).sub(new Vector3().fromArray(g.pos));
       const distance = delta.length();
       if (distance <= closest && delta.normalize().dot(nose) >= Math.cos(PULSE.cone)
-          && g.terrain.sweep(g.pos, target.pos) === null) {
+          && obstacle(g,g.pos,target.pos) === null) {
         direction = delta;
         closest = distance;
       }
@@ -166,7 +205,7 @@ function pulses(g) {
   let keep = 0;
   for (const shot of g.shots) {
     const end = advance(shot.pos, shot.vel);
-    let first = g.terrain.sweep(shot.pos, end) ?? Infinity;
+    let first = obstacle(g,shot.pos,end) ?? Infinity;
     let hit = null;
     for (const target of g.targets) {
       if (target.hp <= 0) continue;
@@ -193,13 +232,17 @@ export function step(g, input = {}) {
   if (g.status !== 'flying') return;
   g.tick++;
   if (g.mode === 'training') g.remaining = (LIMITS.seconds * HZ - g.tick) / HZ;
+  const previous=g.pos, oldQ=g.ruleset===2?g.q.slice():null;
   const nose = steer(g, input);
   engines(g, input);
-  move(g, nose);
+  move(g, nose, oldQ);
   if (g.status !== 'flying') return;
   if (g.cooldown > 0) g.cooldown--;
   if (input.fire && !g.cooldown) fire(g, nose, input.assist !== false);
   pulses(g);
+  if(g.ruleset===2 && explore(g,previous)){
+    return finish(g,'won',g.route[0].normal?'All gates crossed in order':'Survey complete');
+  }
   if (g.mode === 'training') {
     if (g.targets.every(target => !target.hp)) finish(g, 'won', 'All five drones destroyed');
     else if (!g.remaining) finish(g, 'lost', 'Time expired');

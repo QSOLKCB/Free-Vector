@@ -1,5 +1,5 @@
 import * as T from '../vendor/three/three.module.min.js'
-import { CELL, SIDE, CHUNK, chunkPositions } from './terrain.js'
+import { CELL, SIDE, CHUNK } from './terrain.js'
 
 // Build a seamless four-channel detail atlas. Each octave wraps separately,
 // so mip filtering never reveals a periodic border.
@@ -64,13 +64,16 @@ function stoneTexture() {
 
 const vertexShader = `
   attribute vec2 exposure;
+  attribute vec4 geology;
   varying vec3 pos;
   varying vec3 smoothN;
   varying vec2 light;
+  varying vec4 biome;
   void main() {
     pos = position;
     smoothN = normal;
     light = exposure;
+    biome = geology;
     vec3 p = position;
     #ifdef WATER
       p.y = 0.;
@@ -90,6 +93,7 @@ const fragmentShader = `
   varying vec3 pos;
   varying vec3 smoothN;
   varying vec2 light;
+  varying vec4 biome;
   const vec3 sun = vec3(.55,.42,-.72);
   void main() {
     vec3 eye = cameraPosition - pos;
@@ -120,6 +124,15 @@ const fragmentShader = `
              * (1.-smoothstep(1.,6.,depth));
       col += (pow(spec,200.)*1.4 + pow(spec,8.)*.16) * vec3(1.,.93,.79);
       col += vec3(.28,.28,.21) * (1.-smoothstep(0.,1.8,depth + waves.z));
+      if (biome.x > 0.) {
+        // In the northwest the same physical reference plane carries lava.
+        // Advection of the crust is purely cosmetic.
+        float cells = smoothstep(.04,.31,abs(chop.a-.33) + .18*waves.x);
+        float heat = clamp(.36 + .81*cells + .5*(drift.g-.5) - .17*waves.y,0.,1.);
+        vec3 magma = mix(vec3(.15,.033,.044),vec3(1.45,.29,.025),heat);
+        magma += vec3(.32,.71,.16)*pow(heat,7.);
+        col = mix(col,magma,biome.x);
+      }
       if (pos.y > 0.) discard;
     #else
       vec3 facet = normalize(cross(dFdx(pos),dFdy(pos)));
@@ -152,6 +165,39 @@ const fragmentShader = `
                       smoothstep(.45,.58,weather.b*.42 + rock.r*.58 + grit*.85));
       bank = mix(bank,vec3(.93,.768,.51),1.-smoothstep(2.,17.,pos.y + grit*12.));
       vec3 albedo = mix(bank,sandstone,max(steep,smoothstep(72.,210.,pos.y)));
+      float fissure = 0.;
+      if (biome.x > 0.) {
+        vec3 clinker = mix(vec3(.124,.099,.146),vec3(.37,.257,.294),bands.r);
+        albedo = mix(albedo,clinker,biome.x);
+        float pulse = .81 + .18*sin(clock*1.7 + 5.*weather.r + 4.*warp.b);
+        float crack = 1. - smoothstep(.035,.112,stoneDetail.a + .09*warp.g);
+        fissure = biome.x * pulse * (crack*smoothstep(.45,.77,weather.b)
+          + .64*(1.-smoothstep(.0,34.,pos.y + grit*20.)));
+      }
+      if (biome.y > 0.) {
+        vec3 ore = mix(vec3(.255,.237,.302),vec3(.626,.399,.314),bands.b + grain*.29);
+        vec3 slate = mix(vec3(.268,.333,.387),vec3(.68,.627,.53),weather.g);
+        albedo = mix(albedo,mix(slate,ore,max(steep,.67*shale)),biome.y);
+      }
+      if (biome.z > 0.) {
+        // Lowland moss gives way to bluish exposed rock on steep faces and
+        // high ridges. The wet fringe is a brighter band of reeds.
+        float loam = smoothstep(.25,.76,rock.r*.39+weather.b*.61+grain*.22);
+        vec3 meadow = mix(vec3(.072,.32,.244),vec3(.62,.80,.285),loam);
+        float timber = smoothstep(.27,.54,weather.r + grain*.19);
+        meadow = mix(meadow,vec3(.075,.325,.285),timber*.69);
+        meadow += vec3(.23,.26,.065)*(1.-smoothstep(0.,18.,pos.y+grit*23.));
+        vec3 crag = mix(vec3(.18,.256,.316),vec3(.632,.68,.555),bands.r);
+        float bare = max(steep,smoothstep(335.,596.,pos.y + grit*137.));
+        albedo = mix(albedo,mix(meadow,crag,bare),biome.z);
+      }
+      if (biome.w > 0.) {
+        float ripple = sin(pos.x*1.78 + pos.z*.61 + warp.g*17. + grit*5.);
+        vec3 dune = mix(vec3(.84,.539,.315),vec3(1.23,1.03,.684),weather.r);
+        dune += (.056*ripple + grain*.09)*(1.-smoothstep(120.,550.,dist));
+        vec3 ochre = mix(vec3(.43,.199,.126),vec3(.856,.486,.297),bands.g);
+        albedo = mix(albedo,mix(dune,ochre,steep),biome.w);
+      }
       albedo *= max(.26,1. + mottling*(1.03+.32*detail));
       float sunlit = max(0.,dot(n,sun) + grit*.38 + grain*.39) * light.x;
       float oxidation = smoothstep(.10,.24,rock.b*.58 + weather.r*.42 - .29 + grit*.23);
@@ -162,32 +208,73 @@ const fragmentShader = `
       col += vec3(.16,.128,.085)*smoothstep(.78,.95,stoneDetail.b+grain*.33)
             * (.22+sunlit);
       col *= .78 + .22*smoothstep(.1,5.,pos.y);
+      col += fissure*vec3(1.4,.312,.028);
     #endif
     float d = density*dist;
     float fog = 1. - exp(-d*d);
     vec3 air = mix(vec3(.43,.552,.716),haze,smoothstep(.09,.94,fog));
-    col = mix(col,air,pow(fog,.57));
+    // Tint only the intermediate haze so the horizon still meets the sky.
+    vec3 scatter = biome.x*vec3(.28,-.15,-.20) + biome.y*vec3(-.06,-.045,.03)
+                 + biome.z*vec3(-.29,.127,.134) + biome.w*vec3(.24,.128,-.089);
+    col = mix(col,air + scatter*(1.-fog),pow(fog,.57));
     gl_FragColor = vec4(col,1.);
   }
 `
 
-const triangles = []
-for (let j = 0; j < SIDE; j++) {
-  for (let i = 0; i < SIDE; i++) {
-    const a = i + j * (SIDE + 1), c = a + SIDE + 1
-    triangles.push(a, c, a + 1, c, c + 1, a + 1)
+// At distance replace 2×2 interior cells by two triangles. Keep every edge
+// knot. Border cells fan out from their centres to meet all adjacent detail
+// levels, including both edges at a corner. No skirts, overlaps or T-joints.
+function topology(coarse) {
+  const indices = [], vertices = [], lookup = new Map()
+  function vertex(x,z) {
+    const key = x + (SIDE+1)*z
+    if (!lookup.has(key)) {
+      lookup.set(key,vertices.length)
+      vertices.push([x,z])
+    }
+    return lookup.get(key)
   }
+  const step = coarse ? 2 : 1
+  for (let z=0; z<SIDE; z+=step) for (let x=0; x<SIDE; x+=step) {
+    const hi = x+step, far = z+step
+    const a=vertex(x,z), b=vertex(x,far), c=vertex(hi,far), d=vertex(hi,z)
+    if (!coarse || (x>0 && z>0 && hi<SIDE && far<SIDE)) {
+      indices.push(a,b,d,b,c,d)
+      continue
+    }
+    const centre=vertex(x+1,z+1)
+    const ring = [a]
+    if (x===0) ring.push(vertex(x,z+1))
+    ring.push(b)
+    if (far===SIDE) ring.push(vertex(x+1,far))
+    ring.push(c)
+    if (hi===SIDE) ring.push(vertex(hi,z+1))
+    ring.push(d)
+    if (z===0) ring.push(vertex(x+1,z))
+    ring.push(a)
+    for (let i=1; i<ring.length; i++) indices.push(centre,ring[i-1],ring[i])
+  }
+  return {indices,vertices}
 }
+const full = topology(false), distant = topology(true)
 
-function buildChunk(terrain, x, z, land, sea) {
-  const coords = chunkPositions(terrain, x, z)
+function buildChunk(terrain, tile, land, sea) {
+  const {x,z,coarse} = tile
+  const {indices,vertices} = coarse ? distant : full
+  const coords = new Float32Array(vertices.length*3)
   const normals = new Float32Array(coords.length)
-  const exposure = new Float32Array(coords.length / 3 * 2)
+  const exposure = new Float32Array(vertices.length*2)
+  const geology = new Float32Array(vertices.length*4)
   let wet = false
   const { knot } = terrain
-  for (let k = 0; k < coords.length; k += 3) {
-    const i = coords[k] / CELL, j = coords[k + 2] / CELL
-    const h = coords[k + 1]
+  for (let index=0; index<vertices.length; index++) {
+    const k=index*3
+    const i=x*SIDE+vertices[index][0], j=z*SIDE+vertices[index][1]
+    const h = knot(i,j)
+    coords[k]=i*CELL
+    coords[k+1]=h
+    coords[k+2]=j*CELL
+    if (terrain.weights) geology.set(terrain.weights(i*CELL,j*CELL),4*index)
     if (h <= 0) wet = true
     const w = knot(i-1,j), e = knot(i+1,j), s = knot(i,j+1), n = knot(i,j-1)
     const nx = w - e, nz = n - s
@@ -199,17 +286,20 @@ function buildChunk(terrain, x, z, land, sea) {
     // beyond the chunk edge keeps shading continuous at shared vertices.
     const horizon = Math.max(knot(i+2,j-3)-68, knot(i+5,j-7)-160,
       knot(i+9,j-12)-284, knot(i+15,j-20)-474)
-    const index = k / 3 * 2
-    exposure[index] = Math.max(.04, Math.min(1, .65 + (h-horizon)/108))
-    exposure[index+1] = Math.max(.55, Math.min(1, .97-(w+e+s+n-4*h)*.0025))
+    exposure[index*2] = Math.max(.04, Math.min(1, .65 + (h-horizon)/108))
+    exposure[index*2+1] = Math.max(.55, Math.min(1, .97-(w+e+s+n-4*h)*.0025))
   }
   const geometry = new T.BufferGeometry()
-  geometry.setIndex(triangles)
+  geometry.setIndex(indices)
   geometry.setAttribute('position', new T.BufferAttribute(coords, 3))
   geometry.setAttribute('normal', new T.BufferAttribute(normals, 3))
   geometry.setAttribute('exposure', new T.BufferAttribute(exposure, 2))
+  geometry.setAttribute('geology', new T.BufferAttribute(geology, 4))
   geometry.computeBoundingSphere()
   const ground = new T.Mesh(geometry, land)
+  tile.bytes = coords.byteLength + normals.byteLength + exposure.byteLength
+    + geology.byteLength + geometry.index.array.byteLength
+  ground.userData = tile
   if (wet) {
     // The water vertex shader raises submerged vertices to the sea plane.
     // Use its own conservative bound when the entire chunk is submerged.
@@ -222,9 +312,20 @@ function buildChunk(terrain, x, z, land, sea) {
 }
 
 const radii = { retro: 4, classic: 5, high: 6, ultra: 7 }
+function windowAt(cx,cz,r,expanded) {
+  const wanted = new Map()
+  const fullRadius = Math.max(2,r-3)
+  for (let x=cx-r; x<=cx+r; x++) for (let z=cz-r; z<=cz+r; z++) {
+    const distance=Math.max(Math.abs(x-cx),Math.abs(z-cz))
+    const coarse=expanded && distance>fullRadius
+    wanted.set(x+','+z+','+Number(coarse),{x,z,coarse})
+  }
+  return wanted
+}
 
 export function createLandscape(scene, terrain) {
-  const tiles = new Map()
+  const tiles = new Map(), staged = new Map()
+  const expanded = !!terrain.extent
   const stone = stoneTexture()
   const uniforms = {
     stone: { value: stone },
@@ -235,40 +336,81 @@ export function createLandscape(scene, terrain) {
   }
   const land = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader })
   const sea = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines: { WATER: 1 } })
-  let previous = ''
-  function evict(key, mesh) {
-    scene.remove(mesh)
-    mesh.geometry.dispose()
-    tiles.delete(key)
+  let previous = '', forecast = '', queue = []
+  let builds=0, disposed=0, geometryBytes=0, lodChunks=0
+  let buildMs=0, transitionMs=0, maxTransitionMs=0
+  function build(tile) {
+    const start=performance.now()
+    const mesh=buildChunk(terrain,tile,land,sea)
+    buildMs+=performance.now()-start
+    geometryBytes+=tile.bytes
+    builds++
+    return mesh
   }
-  function update(camera, quality, time) {
+  function evict(cache,key,mesh) {
+    if (cache===tiles) scene.remove(mesh)
+    mesh.geometry.dispose()
+    geometryBytes-=mesh.userData.bytes
+    disposed++
+    cache.delete(key)
+  }
+
+  function update(camera, quality, time, velocity) {
     const r = radii[quality] ?? radii.high
     uniforms.haze.value.copy(scene.fog.color).convertLinearToSRGB()
     uniforms.density.value = Math.max(scene.fog.density, 2.2 / (CHUNK * r))
     uniforms.clock.value = time
     uniforms.detail.value = (r-4)/3
-    const x = Math.floor(camera.position.x / CHUNK), z = Math.floor(camera.position.z / CHUNK)
+    const { x:px, z:pz } = camera.position
+    const x = Math.floor(px/CHUNK), z = Math.floor(pz/CHUNK)
     const view = [x,z,r].join(',')
-    if (view === previous) return
-    previous = view
-    for (const [key, mesh] of tiles) {
-      if (Math.abs(mesh.userData.x - x) > r || Math.abs(mesh.userData.z - z) > r) evict(key, mesh)
-    }
-    for (let i = x-r; i <= x+r; i++) {
-      for (let j = z-r; j <= z+r; j++) {
-        const key = i + ',' + j
+    if (view !== previous) {
+      const start=performance.now()
+      const wanted=windowAt(x,z,r,expanded)
+      for (const [key,mesh] of tiles) if (!wanted.has(key)) evict(tiles,key,mesh)
+      lodChunks=0
+      for (const [key,tile] of wanted) {
+        if (tile.coarse) lodChunks++
         if (tiles.has(key)) continue
-        const mesh = buildChunk(terrain, i, j, land, sea)
-        mesh.userData = { x: i, z: j }
-        tiles.set(key, mesh)
+        // Misses fill synchronously before the next draw, even after a
+        // sudden turn, a stalled frame or a complete switch of location.
+        const mesh=staged.get(key) ?? build(tile)
+        staged.delete(key)
+        tiles.set(key,mesh)
         scene.add(mesh)
       }
+      transitionMs=performance.now()-start
+      if (previous) maxTransitionMs=Math.max(transitionMs,maxTransitionMs)
+      previous=view
+      forecast=''
+    }
+    if (!expanded) return
+    // Spend a bounded amount of spare work each frame on the predicted
+    // window. The time or success of preparation has no simulation effect.
+    const ax = Math.floor((px+1.75*(velocity?.[0]||0))/CHUNK)
+    const az = Math.floor((pz+1.75*(velocity?.[2]||0))/CHUNK)
+    const ahead = [ax,az,r].join(',')
+    if (ahead!==forecast) {
+      forecast=ahead
+      const next = ahead===view ? new Map() : windowAt(ax,az,r,true)
+      for (const [key,mesh] of staged) if (!next.has(key)) evict(staged,key,mesh)
+      queue=Array.from(next).filter(([key])=>!tiles.has(key)&&!staged.has(key))
+        .sort((a,b)=>Number(a[1].coarse)-Number(b[1].coarse))
+    }
+    if (queue.length && staged.size<48) {
+      const [key,tile]=queue.shift()
+      staged.set(key,build(tile))
     }
   }
   return {
     update,
+    stats:()=>({chunks:tiles.size,lodChunks,predictChunks:staged.size,builds,disposed,geometryBytes,
+      transitionMs,maxTransitionMs,buildMs,cache:terrain.stats?.()}),
     dispose() {
-      for (const [key, mesh] of tiles) evict(key, mesh)
+      for (const [key, mesh] of tiles) evict(tiles,key,mesh)
+      for (const [key, mesh] of staged) evict(staged,key,mesh)
+      queue=[]
+      lodChunks=0
       land.dispose()
       sea.dispose()
       stone.dispose()

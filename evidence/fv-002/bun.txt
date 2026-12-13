@@ -1,0 +1,89 @@
+bun test v1.4.5 (a7733435c)
+
+tests/hull.test.js:
+(pass) every rigid Kestrel triangle is covered, including cockpit, lights, fins and tail [66.86ms]
+(pass) FV-001 reproduced wing-tip miss at 620 m/s now stops before penetration [41.64ms]
+(pass) an intervening ridge catches only the outer wing between two clear poses on a chunk seam [0.53ms]
+(pass) full half-roll crosses a gantry even though both endpoint poses clear it [7.57ms]
+(pass) mixed-axis turns catch a point on each rotating corner at an interior time [27.93ms]
+(pass) fin and exhaust bell contact depend on orientation, including inversion [0.38ms]
+(pass) vertical and inverted dives protect the nose ahead of the arcade clearance [0.15ms]
+(pass) grazing a thin plate from 65 to 620 m/s, with independent nose contact fractions [8.54ms]
+(pass) independent corner support on affine slopes across positive and negative chunk boundaries [6.67ms]
+(pass) independent point rays agree with indexed structures, tangencies and padded camera path [3.80ms]
+(pass) the same narrow barrier stops the pulse first and then the airframe [1.28ms]
+
+tests/expedition.test.js:
+(pass) both editions fly the original drone approach with identical stick response [6.62ms]
+(pass) all five mission receipts regenerate and replay through four render schedules [318.34ms]
+(pass) stale configuration, rules, inputs and settlement are rejected [14.99ms]
+(pass) one-way gate crossings, exact rim, misses, wrong order and duplicate visits [0.25ms]
+(pass) a chart mark cannot complete a scan, and an occluded approach is rejected [0.11ms]
+(pass) 1000 restarts discard the flight log, command queue, waypoint and mutable route state [91.61ms]
+(pass) exploration and course geometry support both sizes and fresh seeds [275.45ms]
+
+tests/terrain.test.js:
+(pass) 1,000 seeds: corridor knots, target clearance and independently regenerated seams [1604.29ms]
+(pass) land and water crossings include vertical, boundary, tangent and stationary paths [0.26ms]
+(pass) a fast crossing whose endpoints both clear the surface still hits the intervening mountain [0.08ms]
+(pass) swept contacts agree with independent ray intersections of rendered triangle buffers [68.75ms]
+(pass) resource use stays bounded across preset changes, chunk crossings and teardown [121.55ms]
+
+tests/endurance.test.js:
+(pass) texture estimate counts shared maps once and includes rectangular mip levels [0.40ms]
+(pass) diagnostics are opt-in and do not accumulate nodes or stale ticks across sessions [2.84ms]
+(pass) four-minute boost and terrain residency across distant turns at both widths [1606.67ms]
+
+tests/chart.test.js:
+(pass) north-up navigation projects and selects every site at either world size [9.78ms]
+(pass) cursor anchor survives zoom, pan stays on map, no snap to off-map sites [0.26ms]
+(pass) bearing uses the horizontal plane, distance includes altitude [0.15ms]
+(pass) paused map uses one raster, releases captures and listeners and changes only the waypoint [15.08ms]
+
+tests/structures.test.js:
+(pass) site recipes depend on seed and ID, never construction order or detail [10.80ms]
+(pass) solids leave safe approach lanes, open both spans and physically close the bore [166.57ms]
+(pass) baked landmark faces lie inside solids, with bounded residency and disposal [294.28ms]
+
+tests/geography.test.js:
+(pass) geography receipt covers 1,000 seeds, seam traversals, reversed builds and cache conflicts [3031.32ms]
+(pass) legacy valley, authored banks and distant terrain survive seed and size changes [1.98ms]
+(pass) coarse and exact buffers share every seam attribute, winding and full footprint [88.20ms]
+(pass) look-ahead fills the next High window and releases staged geometry on abrupt turns [264.99ms]
+(pass) grid positions are exact and subcell binary32 position error stays under 2 mm in the play area [10.87ms]
+
+tests/sim.test.js:
+(pass) airframe > vertical climb, full pitch loop and inversion without a world-up clamp [1.35ms]
+(pass) airframe > roll changes local yaw direction, explicit levelling restores bank [0.72ms]
+(pass) airframe > nonzero cruise, bounded acceleration and depletion with recharge hysteresis [1.64ms]
+(pass) airframe > long mixed-axis flight stays finite, unit length and bounded [21.39ms]
+(pass) airframe > zone crossing stops at the boundary and settles once [0.27ms]
+(pass) airframe > high-speed dive stops at swept clearance, a glancing scrape rebounds [0.29ms]
+(pass) practice range > segment intersection includes tangency, launch inside and an entire crossed shield [0.09ms]
+(pass) practice range > a real ridge blocks assisted and unassisted shots even with both endpoints clear [0.65ms]
+(pass) practice range > first contact wins, including terrain ties, no duplicate damage [0.21ms]
+(pass) practice range > assist changes launch direction, damage waits for physical impact [0.69ms]
+(pass) practice range > free flight has no objectives and sustained fire has a strict bound [18.33ms]
+(pass) practice range > timeout, no win by waiting or holding fire on the initial bearing [30.80ms]
+(pass) practice range > keyboard-only pilot finishes without aim assist or direct mouse deltas [7.54ms]
+(pass) practice range > recorded controls alone destroy all drones, each settles once [8.35ms]
+(pass) time and state isolation > 30, 60, 144 and 165 Hz render schedules yield the same mission state [31.41ms]
+(pass) time and state isolation > reset drops residual debt, suspension clamps and rejects invalid time [0.17ms]
+(pass) time and state isolation > repeatable same-runtime receipt, changed command or rules detected [47.17ms]
+(pass) time and state isolation > 1000 restarts replace all previous transient state and mutable route coordinates [108.36ms]
+
+tests/controls.test.js:
+(pass) standard controller neutral dead zone, axes, shoulders and actions [0.38ms]
+(pass) acquisition, release, click latch, inversion and focus isolation [0.65ms]
+
+tests/lab.test.js:
+(pass) Lab is opt-in, immutable and preserves the First Flight reference [0.22ms]
+(pass) Lab refuses corrupt or unbounded tuning without changing the selection [0.27ms]
+(pass) Fixed-input lab runs replay and separate handling from presentation [13.37ms]
+(pass) All five regional layers follow clearance, with dry legacy audio fallback [0.44ms]
+(pass) Site audio favours nearest source, rolls with the ship and fades at range [0.09ms]
+
+ 63 pass
+ 0 fail
+ 119991 expect() calls
+Ran 63 tests across 10 files. [8.53s]

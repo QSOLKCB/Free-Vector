@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { createClock, createGame, HZ, LIMITS, PULSE, sphereEntry, step } from '../src/sim.js';
+import { createClock, createClassic as createGame, HZ, LIMITS, PULSE, sphereEntry, step } from '../src/sim.js';
 import { pilot, receipt, record, replay, snapshot } from '../src/replay.js';
 
 function run(g, n, input = {}) {

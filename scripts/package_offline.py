@@ -54,15 +54,15 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   FIRST FLIGHT   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE TERRAFORMER   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
 
-Launch training and allow mouse capture. Steer with the mouse, adjust
+Select Expeditions, Free Flight or Training and allow mouse capture. Steer with the mouse, adjust
 throttle with W/S, roll with A/D and boost with Shift. Left click fires
-the pulse cannon. V changes the camera. Escape pauses and frees the mouse.
+the pulse cannon. V changes the camera. M opens the chart. Escape pauses and frees the mouse.
 
 Keep both licences with the game. To check the extracted files on Linux,
 run sha256sum -c SHA256SUMS in this folder.

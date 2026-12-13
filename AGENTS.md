@@ -1,6 +1,6 @@
 # Working on Free-Vector
 
-Keep the game easy to start and the rules easy to inspect. Read [the roadmap](ROADMAP.md) before extending the scope. FV-001 awaits owner validation.
+Keep the game easy to start and the rules easy to inspect. Read [the roadmap](ROADMAP.md) before extending the scope. Trent approved FV-001. FV-002 requires its own owner review.
 
 - Preserve Apache-2.0, all third-party notices and original work. Keep reference material out of the distribution.
 - Maintain a static, offline-first game. Use browser modules, local WebGL 2, Web Audio, Bun tests and small Python utilities. Prefer uv for Python commands. Keep browser automation separate from runtime code.

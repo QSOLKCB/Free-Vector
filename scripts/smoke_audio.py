@@ -1,4 +1,4 @@
-"""Offline Chromium check of the FV-001 Web Audio graph. Requires Playwright."""
+"""Offline Chromium check of the FV-002 Web Audio graph. Requires Playwright."""
 
 import argparse
 import base64
@@ -14,6 +14,18 @@ INSTALL = """async url => {
   const {FlightAudio} = await import(url);
   const button = document.querySelector('button');
   const a = new FlightAudio();
+  // Count native graph construction, including sources that would otherwise
+  // disappear from JS tracking before the next update.
+  window.factories = {};
+  for (const name of ['createGain','createBufferSource','createStereoPanner','createBuffer',
+                      'createBiquadFilter','createDynamicsCompressor']) {
+    const create = BaseAudioContext.prototype[name];
+    window.factories[name] = 0;
+    BaseAudioContext.prototype[name] = function (...args) {
+      window.factories[name]++;
+      return create.apply(this, args);
+    };
+  }
   button.addEventListener('click', () => {
     const start = performance.now();
     a.start();
@@ -50,12 +62,57 @@ PROBE = """async () => {
   a.volume(.72, .8, 0);
   a.update(155, false, 150);
   levels.cruise = await meter();
+  a.update(300, false, 750);
+  levels.high = await meter();
+  const highWind = a.wind.gain.value;
+  a.update(300, false, 12);
+  levels.low = await meter();
+  if (!(a.wind.gain.value > highWind)) throw Error('Missing low-altitude airflow');
   a.update(600, true, 10);
   levels.boost = await meter();
+  const boostWind = a.wind.gain.value;
+  a.update(600, false, 10);
+  levels.coast = await meter();
+  if (!(a.wind.gain.value < boostWind)) throw Error('Boost transition did not decay');
+  // Meter the ambient bus in isolation, before music and propulsion mix in.
+  a.master.disconnect(analyser);
+  a.ambient.connect(analyser);
+  const graph = {...window.factories};
+  const regions = ['rift','ash','glass','verdant','iron'];
+  const game = {pos:[0,80,0],q:[0,0,0,1],sites:[],terrain:{region:()=>game.zone}};
+  for (const region of regions) {
+    game.zone = region;
+    a.update(300, false, 80, game);
+    levels[region] = await meter();
+    if (a.layers[region].level.gain.value < .08) throw Error('Silent region ' + region);
+  }
+  for (const [kind, layer] of [['falls','falls'],['vent','ash'],['power','iron']]) {
+    game.sites = [{kind, x:200, z:0, ground:0}];
+    a.update(300, false, 80, game);
+    levels[kind] = await meter();
+    const emitter = a.layers[layer];
+    if (emitter.level.gain.value < .2 || emitter.pan.pan.value < .6)
+      throw Error('Missing position or gain for ' + kind);
+    game.sites[0].x = -200;
+    a.update(300, false, 80, game);
+    await meter();
+    if (emitter.pan.pan.value > -.6) throw Error('No stereo reversal for ' + kind);
+  }
+  const transitions = 1000;
+  for (let i = 0; i < transitions; i++) {
+    game.zone = regions[i % regions.length];
+    game.sites[0].x = i % 3 === 0 ? 4000 : i % 2 === 0 ? -200 : 200;
+    a.update(300, false, 80, game);
+  }
+  if (JSON.stringify(graph) !== JSON.stringify(window.factories) ||
+      graph.createBufferSource !== 9 || graph.createStereoPanner !== 3)
+    throw Error('Unexpected regional audio allocation');
+  a.ambient.disconnect(analyser);
+  a.master.connect(analyser);
   a.volume(0, .8, .38);
   levels.mute = await meter();
 
-  const names = ['menu','fire','hit','destroy','impact','won','lost','warning'];
+  const names = ['menu','fire','hit','destroy','impact','won','lost','warning','discover','checkpoint'];
   for (const name of names) {
     const clip = a.clips[name];
     if (!clip || !clip.getChannelData(0).some(v => Math.abs(v) > .01))
@@ -81,7 +138,8 @@ PROBE = """async () => {
   a.dispose();
   for (let i = 0; i < 100 && c.state !== 'closed'; i++)
     await new Promise(resolve => setTimeout(resolve, 10));
-  return {initMs: window.initTime, levels, cap, afterPause, closed: c.state === 'closed'};
+  return {initMs: window.initTime, levels, cap, afterPause, graph, transitions,
+          closed: c.state === 'closed' && !a.layers && !a.ambient};
 }"""
 
 
@@ -96,7 +154,7 @@ def main():
         browser = playwright.chromium.launch(
             executable_path=str(args.chromium.resolve()) if args.chromium else None,
         )
-        page = browser.new_page()
+        page = browser.new_page(offline=True)
         page.on("pageerror", lambda error: problems.append(str(error)))
         page.on("console", lambda msg: problems.append(msg.text) if msg.type == "error" else None)
 

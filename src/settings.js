@@ -12,7 +12,7 @@ const panels = {
     ['fov','Vertical field of view',62,48,95],
     ['motion','Camera motion',true],['shake','Impact shake',true],
     ['bloom','Engine glow',true],['effects','Particles and light',true],
-    ['fps','Frame counter',false]
+    ['markers','Objective markers',true],['fps','Frame counter',false]
   ],
   sound:[
     ['master','Master',72,0,100],['effectsVol','Effects',80,0,100],['music','Music',36,0,100]

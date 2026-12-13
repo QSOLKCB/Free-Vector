@@ -57,8 +57,9 @@ def cpu_name():
 # An observer on the browser RAF clock. Do not advance the simulation or supply inputs.
 OBSERVE = """duration => {
   const read = () => {
-    const {screen, tick, speed, stats, quality} = window.flightReport();
-    return {screen, tick, speed, stats: {...stats}, quality};
+    const {screen, tick, speed, stats, quality, pos, mode, cockpit, seed, ruleset, region} =
+      window.flightReport();
+    return {screen, tick, speed, stats, quality, pos, mode, cockpit, seed, ruleset, region};
   };
   const gl = document.querySelector('#world').getContext('webgl2');
   const ext = gl.getExtension('WEBGL_debug_renderer_info');
@@ -100,6 +101,7 @@ def observe(args, uri, report):
         errors = report["errors"]
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        page.on("websocket", lambda _: errors.append("Unexpected WebSocket"))
 
         def restrict(route):
             if route.request.url == uri:
@@ -131,13 +133,24 @@ def observe(args, uri, report):
 def summarize(report, data):
     if data.get("error"):
         raise ValueError(data["error"])
-    intervals = sorted(data.pop("intervals"))
+    report["intervalsMs"] = data.pop("intervals")
+    intervals = sorted(report["intervalsMs"])
     report.update(data)
+    if data["drawingBuffer"] != [VIEW["width"], VIEW["height"]]:
+        raise ValueError("Benchmark resolution changed")
     for state in (data["first"], data["last"]):
-        if state["screen"] != "flying" or state["speed"] <= 0 or not state.get("quality"):
-            raise ValueError("Free flight was not sustained")
+        if (state["screen"] != "flying" or state["mode"] != "free" or state["speed"] != 155
+                or state["quality"] != "high" or state["cockpit"]):
+            raise ValueError("High quality chase-camera free flight at 155 m/s was not sustained")
         if any(state["stats"][key] < 0 for key in ("calls", "textures", "geometries")):
             raise ValueError("Invalid renderer statistics")
+        if state.get("ruleset") is not None:
+            if state["ruleset"] != 2 or state["seed"] != 49619 or state["region"] != "rift":
+                raise ValueError("Expected the FV-002 Great Rift departure on seed 49619")
+            stats = state["stats"]
+            if (stats["triangles"] <= 0 or stats["textureBytes"] <= 0
+                    or stats["terrain"]["chunks"] != 169):
+                raise ValueError("Missing High renderer counters")
     report["ticks"] = data["last"]["tick"] - data["first"]["tick"]
     if report["ticks"] <= 0 or not intervals or intervals[0] <= 0:
         raise ValueError("No progress or invalid frame timestamps")
@@ -150,6 +163,16 @@ def summarize(report, data):
                   ticksPerSecond=report["ticks"] / elapsed,
                   frameMs={f"p{n}": intervals[math.ceil(count * n / 100) - 1] for n in (50, 95, 99)},
                   maxFrameMs=intervals[-1])
+    report["mean60Fps"] = "PASS" if report["fps"] >= 60 else "FAIL"
+    # Keep only two observation points, matching the original browser workload.
+    first = data["first"]["stats"].get("terrain")
+    last = data["last"]["stats"].get("terrain")
+    if first and last:
+        keys = ("builds", "disposed", "buildMs")
+        delta = {k: last[k] - first[k] for k in keys}
+        if any(v < 0 for v in delta.values()):
+            raise ValueError("Streaming counters reset during capture")
+        report["streamingDelta"] = delta
 
 
 def main():
@@ -166,7 +189,8 @@ def main():
         parser.error("output must differ from the game archive")
     report = dict(scope="RAF capture only", status="FAIL", owner="OWNER VALIDATION REQUIRED",
                   cpu=cpu_name(), os=platform.platform(), viewport=VIEW, errors=[],
-                  requestedSeconds=args.seconds, softwareRequested=args.software)
+                  requestedSeconds=args.seconds, softwareRequested=args.software,
+                  warmupMs=2000, offline=True, mean60Fps="NOT RUN")
     try:
         with args.zip.open("rb") as f:
             payload = f.read(LIMIT + 1)

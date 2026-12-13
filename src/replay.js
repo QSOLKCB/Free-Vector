@@ -1,5 +1,5 @@
 // Bun evidence utility. Never imported by the flight UI.
-import { createGame, HZ, LIMITS, PULSE, step } from './sim.js';
+import { createClassic as createGame, HZ, LIMITS, PULSE, step } from './sim.js';
 
 // Test pilot using only ordinary tick input. Convert the next drone's offset
 // to body axes via the inverse quaternion, independently of the flight code.

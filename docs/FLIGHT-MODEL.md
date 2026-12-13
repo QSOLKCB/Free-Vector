@@ -1,4 +1,6 @@
-# First Flight mechanics
+# Kestrel 07 flight mechanics
+
+FV-002 retains the original handling defaults. **Launch training → FV-001 original range** selects the original 18 km square and centre-only collision rules. The [flight lab](FLIGHT-LAB.md) uses the same response values as a reference while keeping ruleset 2 geography and hull protection. The [baseline record](../evidence/fv-002/baseline.json) identifies the original build.
 
 ## The first pass
 
@@ -8,7 +10,7 @@ The five drones are illuminated practice volumes. They interact with pulse shots
 
 ## Airframe
 
-[The simulation](../src/sim.js) uses metres and seconds. World Y points up, X points right at launch and the nose initially points along negative Z. The pilot starts at (0, 215, 3100). The quaternion is stored as [x, y, z, w]. Every tick postmultiplies local yaw, pitch and then roll, normalises the result and moves forward. A positive yaw input turns right, positive pitch climbs from level flight and positive roll lowers the right wing. A roll changes the axes for subsequent turns. There is no pitch clamp, stall speed calculation, gravity term or independent camera steering.
+[The simulation](../src/sim.js) uses metres and seconds. World Y points up, X points right at launch and the nose initially points along negative Z. Training starts at (0, 215, 3100). Expeditions and regional departures set their own launch positions. The quaternion is stored as [x, y, z, w]. Every tick postmultiplies local yaw, pitch and then roll, normalises the result and moves forward. A positive yaw input turns right, positive pitch climbs from level flight and positive roll lowers the right wing. A roll changes the axes for subsequent turns. There is no pitch clamp, stall speed calculation, gravity term or independent camera steering.
 
 | Control | Response |
 | --- | --- |
@@ -26,11 +28,15 @@ An empty afterburner needs 25 fuel units before reignition. Holding the control 
 
 ## Sweeps and feedback
 
-Every tick tests the entire centre path against the shared triangle surface and the water plane, with **8 m of vertical clearance** for the ship. The ship has no per-wing damage model. This clearance is measured along world Y, so the visual extremities can clip a steep wall during a bank. The first ground crossing stops travel. Speeds above 330 m/s or altitude loss of at least one quarter of the proposed path length cause immediate shield failure. A gentler scrape costs 34 shield points and deflects the nose upward if a shield remains. The severity calculation uses the proposed segment's endpoint heights. It does not decide whether a crossing occurred.
+Both rulesets sweep the centre with 8 m of vertical terrain clearance. A banked wing can clip rock under the historical rule. Ruleset 2 also sweeps the [rotating hull](COLLISION.md) against the rock, sea plane and physical structures. Position and orientation stop just before contact. The 4,000 m ceiling and [world boundaries](WORLD.md) apply to the centre. Physical contact wins a tie with a zone exit.
 
-Flight is bounded to ±9,000 m on X and Z and 4,000 m above the sea plane. A zone exit stops at the boundary. If a zone exit and terrain contact occur together, terrain resolves first.
+A structure impact, speed over 330 m/s at terrain contact or loss of terrain clearance of at least a quarter of the proposed path length exhausts the shield. A gentler scrape costs 34 points and deflects the nose upward if the shield survives. Ruleset 2 also checks the rebound path. An obstructed rebound ends the attempt.
 
-Each pulse travels at 1,250 m/s for up to 144 ticks. The trigger interval is 14 ticks and at most 11 pulses can coexist. Aim assist can adjust the initial direction towards the nearest unobstructed live drone centre within 4° and 1,500 m. A pulse keeps that heading. Its centre moves along a segment, tested against terrain and every live drone's 31 m sphere. The earliest intersection wins and terrain wins ties. Only an actual hit removes one of the drone's three health points. The firing event itself carries no damage. The last valid hit on the final timer tick can still win, provided the pilot survived movement that tick.
+Each pulse travels at 1,250 m/s for up to 144 ticks. The trigger interval is 14 ticks and at most 11 pulses can coexist. Aim assist can adjust the initial direction towards the nearest unobstructed live drone centre within 4° and 1,500 m. A pulse keeps that heading. Its centre moves along a segment, tested against terrain, any structure boxes and every live drone's 31 m sphere. The earliest intersection wins and obstacles win ties. Only an actual hit removes one of the drone's three health points. The firing event itself carries no damage. The last valid hit on the final timer tick can still win, provided the pilot survived movement that tick.
+
+## Exploring Cinder Reach
+
+The Great Rift Run and Industrial Circuit require forward crossings of the next 120 m radius disk. The Surveyor and Impact Basin require a position within the next 200 m scan radius and an unobstructed line to the site. These checks run every tick. Nearby site discovery is checked at 10 Hz. A [chart waypoint](NAVIGATION.md) steers the instrument cue only. Restart clears the logbook.
 
 ## Replay and timing
 
@@ -39,8 +45,11 @@ The clock integrates 120 ticks per second. Fractional ticks carry across frames.
 Run the checks from the repository root.
 
 ```sh
-bun test tests/sim.test.js
+bun test tests/sim.test.js tests/hull.test.js tests/expedition.test.js
 bun src/replay.js
+bun scripts/expedition-replay.js
 ```
 
-[The reference pilot](../src/replay.js) samples a live drone bearing once per second using an independent inverse-rotation calculation. It records normal throttle, firing and mouse inputs, then replays the run from a fresh state. Each pair in the trace contains a tick count and the command repeated for those ticks. The SHA-256 digests cover UTF-8 bytes of the compact JavaScript JSON representation in emitted field order, separately for the trace and for the final state with the terrain cache omitted. The seed determines terrain. The fixture establishes repeatability within the tested runtime. Cross-engine identity remains unverified. The CLI neither records personal play sessions nor imports files at runtime.
+[The original pilot](../src/replay.js) samples a live drone bearing once per second and records throttle, firing and mouse commands. [Ruleset 2](../scripts/expedition-replay.js) records training and all four expeditions with the seed, extent, profile, tick rate and run-length encoded commands. It checks crossing ticks and a separate final-flight digest. Terrain, site and box data are regenerated. The personal waypoint is outside that digest.
+
+SHA-256 covers the compact UTF-8 JSON of each trace or state in emitted field order. See [invariants](INVARIANTS.md) for the same-runtime replay contract. These are scripted verification flights. The game does not upload personal play sessions.
