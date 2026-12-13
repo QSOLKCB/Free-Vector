@@ -1,11 +1,15 @@
-name: Publish approved First Flight
+name: Free-Vector Pages
 on:
   push:
-    branches: [pages/first-flight]
+    branches: [main]
+  pull_request:
+    paths:
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: free-vector-pages
+  group: free-vector-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
@@ -15,7 +19,6 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          ref: 35c69cddd05e2dec0b7e6686991c66b824e6058f
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: '1.4.5'
@@ -26,10 +29,13 @@ jobs:
           python3 scripts/verify_evidence.py dist/*.zip
           unzip -q dist/*.zip -d site
           (cd site/Free-Vector && sha256sum --check SHA256SUMS)
+      - name: Run regression tests
+        run: bun test
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: site/Free-Vector
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
