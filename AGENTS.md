@@ -7,5 +7,13 @@ Keep the game easy to start and the rules easy to inspect. Read [the roadmap](RO
 - Keep simulation, input and presentation separate. Record rule changes with regression tests. Prove changes to speed, caches and resource reuse against the same tick inputs and seed.
 - Check the vendor lock before building. New imports need an origin, exact version, licence, digest and offline verification path.
 - Run the [local checks](GETTING_STARTED.md) including real browser tests of the exact ZIP. Preserve failures or unavailable measurements as such. Refresh the screenshots and receipts after a runtime change.
-- Use a feature branch, read-only CI permissions and organisation-approved actions pinned to full commits. Do not persist checkout credentials. Review the GitHub rules visible to your account.
+- Use a feature branch and organisation-approved actions pinned to full commits. All CI, pull request, build and test jobs must have read-only repository permissions. Do not persist checkout credentials. Review the GitHub rules visible to your account.
 - Keep milestone decisions with the owner. Record the exact head, tree, package hash and scope of the owner's decision. Do not merge, tag or publish a release without authorisation.
+
+## Authorised GitHub Pages deployment
+
+The owner authorises one publication exception to the read-only rule. Only the `deploy` job in `.github/workflows/pages.yml` may request `pages: write` to publish the verified site and `id-token: write` for GitHub's deployment identity. These permissions must stay at job scope.
+
+- Require a push to `main` or a manual dispatch from `refs/heads/main`, a successful read-only build in the same run and the protected `github-pages` environment restricted to `main`.
+- Deploy only the verified Pages artifact through the pinned GitHub deployment action. Never check out or execute repository code in this job.
+- Never grant these permissions to pull requests, builds or tests. Leave all other deployment permissions unset. This exception grants no permission to merge, tag or create releases.
