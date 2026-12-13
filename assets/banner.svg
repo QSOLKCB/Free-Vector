@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" role="img" aria-labelledby="title desc">
+<title id="title">Free-Vector · First Flight</title>
+<desc id="desc">A Kestrel 07 crossing the canyon beneath the rings of a giant planet.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08223d"/><stop offset=".46" stop-color="#4181a1"/><stop offset=".82" stop-color="#ffaf80"/></linearGradient>
+  <linearGradient id="shadow"><stop stop-color="#020f21"/><stop offset=".28" stop-color="#091a30" stop-opacity=".96"/><stop offset=".72" stop-color="#082a41" stop-opacity="0"/></linearGradient>
+  <linearGradient id="giant" x1=".1" x2="1" y1=".9" y2=".4"><stop stop-color="#1a3552"/><stop offset=".68" stop-color="#628eaa"/><stop offset="1" stop-color="#ffe2b2"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H1400V400H0Z"/>
+<g transform="translate(1002,93) rotate(-17)" fill="none" stroke="#e5ede4">
+  <ellipse rx="240" ry="39" stroke-width="12" opacity=".47"/>
+  <ellipse rx="268" ry="46" opacity=".83"/>
+  <circle r="130" fill="url(#giant)" stroke="#f6bf90"/>
+  <path d="M-262 0C-262 66 262 66 262 0" stroke-width="5" opacity=".73"/>
+  <path d="M-242 0C-242 57 242 57 242 0" stroke-width="14" opacity=".64"/>
+</g>
+<path fill="#aa7970" d="M0 248 525 23 664 189 697 143 766 222 804 203 833 239 1055 175 1190 221 1292 92 1400 171V400H0Z"/>
+<path fill="#573d51" d="M0 168 616 99 687 210 706 173 744 266 834 312 957 301 1044 250 1103 270 1141 222 1162 260 1246 139 1262 205 1331 114 1400 33V400H0Z"/>
+<path fill="#18273c" d="M0 260 658 215 742 291 862 358 1088 307 1158 322 1283 261 1400 75V400H0Z"/>
+<path fill="#2cb5c5" d="M905 322 813 346 1026 375 925 400H730L905 377 773 345Z"/>
+<path fill="url(#shadow)" d="M0 0H1400V400H0Z"/>
+<g transform="translate(75 83) scale(.98)">
+        <g transform="translate(43,3) skewX(-14)" fill="#f4f5ee">
+          <path d="M0 0h78v18H24v12h47v17H24v25H0zm87 0h69l13 12v26l-12 10 17 24h-28l-16-22h-19v22H87zm24 18v15h32l3-3v-9l-3-3z" fill-rule="evenodd"/>
+          <path id="ee" d="M180 0h78v17h-54v11h46v16h-46v11h54v17h-78z"/>
+          <use href="#ee" x="87"/>
+          <path fill="#ff5827" d="M360 29h45v15h-45z"/>
+        </g>
+        <g transform="translate(23,87) skewX(-14)" fill="#f4f5ee" fill-rule="evenodd">
+          <path d="M0 0h26l17 50L63 0h26L56 78H28zM95 0h77v18h-53v12h46v17h-46v13h53v18H95zM194 0h67v19h-53l-4 4v32l4 4h53v19h-67l-14-14V14zM268 0h81v20h-28v58h-25V20h-28zM370 0h58l14 14v50l-14 14h-58l-14-14V14zm14 19-4 4v32l4 4h30l4-4V23l-4-4zM452 0h69l13 13v28l-12 10 17 27h-28l-16-25h-19v25h-24zm24 19v17h31l4-4v-9l-4-4z"/>
+        </g>
+      </g>
+<g transform="translate(1053 217) rotate(-13) scale(1.18)" stroke-linejoin="round">
+  <path fill="#65f6ff" d="M40 0 300 5 44 8ZM37 17 254 19 38 25Z"/>
+  <path fill="#192333" d="M-167 18 -30-9 61-34 30-5 71 14 135 54 0 28Z" stroke="#142036" stroke-width="4"/>
+  <path fill="#d4e3e3" d="M-167 18 -36-11 17-24 65-35 30-6 0 7 136 54 -35 20 -83 13Z"/>
+  <path fill="#fff9eb" d="M-167 18 -49-2 19-33 40-14 -20 8 -78 14Z"/>
+  <path fill="#e84419" d="M-167 18 -36 6 4 17 -45 9ZM68 22 98 45 73 41 34 17ZM35-27 61-34 48-21Z"/>
+  <path fill="#0b253e" d="M-84 5 -46-8 -21-11 -38 0ZM-14-6 26-53 23-14 7-5Z"/>
+  <path fill="#69efff" d="M26-4 42-7 48 6 26 3Z"/>
+</g>
+<text x="82" y="304" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="17" letter-spacing="5">FREEDOM HAS A VELOCITY.</text>
+<text x="82" y="357" fill="#87eeed" font-family="monospace" font-size="16" letter-spacing="3">QSOL-IMC  /  FV-001  /  FIRST FLIGHT</text>
+</svg>

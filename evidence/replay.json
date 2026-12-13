@@ -1,0 +1,338 @@
+{
+  "format": "free-vector.replay.v1",
+  "runtime": "Bun 1.4.5",
+  "platform": "linux-x64",
+  "status": "won",
+  "ticks": 2178,
+  "traceSha256": "b65d7e67cfc62d44a4a431b6c1492eac80f32f53dc3ee210e7e48ebfa4d28173",
+  "finalSha256": "68a1e15a61ce43bbb1fcd9c6f1e256a0887b486e2cdd5dffc7c5e1e41c94a9e3",
+  "trace": {
+    "seed": 49619,
+    "mode": "training",
+    "hz": 120,
+    "limits": {
+      "extent": 9000,
+      "ceiling": 4000,
+      "clearance": 8,
+      "seconds": 150,
+      "min": 65,
+      "max": 330,
+      "boost": 620,
+      "acceleration": 175,
+      "braking": 235,
+      "ignition": 440
+    },
+    "pulse": {
+      "speed": 1250,
+      "lifetime": 144,
+      "interval": 14,
+      "cone": 0.06981317007977318
+    },
+    "runs": [
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 0,
+          "dy": 0
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 0.07518687157529436,
+          "dy": 0.012371424461577534
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 3.9692292896184876e-16,
+          "dy": -8.030338886867033e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 6.647470145902411e-16,
+          "dy": 9.99336345267329e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 7.477412256648261e-16,
+          "dy": -1.1648580661009884e-15
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": -0.1789958103033811,
+          "dy": -0.029015458796538485
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": -2.6760604038441072e-17,
+          "dy": -4.0140906057661607e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": -1.9009634248084613e-16,
+          "dy": -4.970227287780456e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 3.105888896804184e-16,
+          "dy": -6.454425363671194e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": -1.2530009313579548e-16,
+          "dy": -1.0932433126098155e-15
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 0.21464582276682048,
+          "dy": 0.03812535614469573
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 1.56750408495711e-16,
+          "dy": 3.9543853052327095e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 1.3660172790971094e-16,
+          "dy": 5.76288539619093e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 2.1297635026338126e-16,
+          "dy": 8.652164229449864e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": -0.14140838163333652,
+          "dy": -0.028422049886771487
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 1.0830917175258307e-16,
+          "dy": -7.116251050306434e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": -3.212759299458497e-16,
+          "dy": -9.688477262429529e-16
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 1.0367105761586682e-16,
+          "dy": 1.0836093879372745e-15
+        }
+      ],
+      [
+        119,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ],
+      [
+        1,
+        {
+          "throttle": 1,
+          "fire": true,
+          "dx": 1.4091688549886518e-16,
+          "dy": -1.345916389338593e-15
+        }
+      ],
+      [
+        17,
+        {
+          "throttle": 1,
+          "fire": true
+        }
+      ]
+    ]
+  }
+}

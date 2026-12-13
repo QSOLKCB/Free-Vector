@@ -1,0 +1,16 @@
+# Shipped assets and dependencies
+
+| Item | Origin and method | Terms |
+| --- | --- | --- |
+| Kestrel 07 | Original [procedural mesh](../src/ship.js), section profiles, fins, exhaust ribbons and generated markings | Project Apache-2.0 |
+| Cinder Reach | Original [seeded field](../src/terrain.js) and [material shaders](../src/landscape.js) for water, rock and surface light | Project Apache-2.0 |
+| Sky | Original [weather atlas and analytic sky](../src/sky.js) with planet occlusion and ring shadows | Project Apache-2.0 |
+| Range and visual effects | Original drone shells, rings, pulse trails and pooled debris in [view.js](../src/view.js) | Project Apache-2.0 |
+| Flight deck | Original vector wordmark, HTML, system fonts, procedural HUD and [project banner](../assets/banner.svg) | Project Apache-2.0. No font files distributed |
+| Redshift Relay | Original 144 BPM stereo tracker-style loop and generated sound effects in [audio.js](../src/audio.js). No imported recordings or samples | Project Apache-2.0 |
+| three.js r180 | Two unmodified modules and licence verified against FOUNDRY and upstream. [Source revisions and hashes](../vendor/three/lock.json) | [MIT, three.js authors](../vendor/three/LICENSE) |
+| Gameplay images | JPEG captures of the packaged game, listed in the browser and mission records | Project material, outside the playable ZIP |
+
+The ZIP embeds the compiled game and CSS in one document. It retains the [project licence](../LICENSE) and the three.js notice as separate files. Bun, Python, Playwright, Chromium and the graphics driver are build or validation tools only.
+
+Run `uv run --no-project python scripts/verify_vendor.py` to check the reviewed vendor inventory. See [technology review](TECHNOLOGY.md) for adoption decisions and [reference study](REFERENCE-STUDY.md) for historical sources. No proprietary maps, game code, characters, game artwork, music or sound effects were imported.

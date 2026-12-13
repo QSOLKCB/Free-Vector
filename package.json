@@ -1,0 +1,13 @@
+{
+  "name": "free-vector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "test": "bun test",
+    "package": "uv run --no-project python scripts/package_offline.py",
+    "replay": "bun src/replay.js"
+  }
+}

@@ -1,0 +1,161 @@
+// Cinder Reach at dawn. An analytic sky uses one full-screen triangle, a small
+// repeatable cloud field and the current camera rotation. No sky-box seams.
+import * as T from '../vendor/three/three.module.min.js';
+
+function weatherMap() {
+  const n=256, data=new Uint8Array(n*n*4);
+  let seed=0x71633648;
+  const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+  const noise=Float32Array.from({length:n*n},random);
+  const mix=(a,b,t)=>a+(b-a)*t*t*(3-2*t);
+  function sample(x,y,scale) {
+    const u=x/scale,v=y/scale,i=Math.floor(u),j=Math.floor(v);
+    const nextX=(i+1)%(n/scale), nextY=(j+1)%(n/scale);
+    const row=r=>mix(noise[i+n*r],noise[nextX+n*r],u-i);
+    return mix(row(j),row(nextY),v-j);
+  }
+  for(let y=0;y<n;y++) {
+    for(let x=0;x<n;x++) {
+      const k=4*(x+y*n);
+      const fine=sample(x,y,4)*.52+sample(x,y,2)*.29+sample(x,y,1)*.19;
+      data[k]=255*(.37*sample(x,y,32)+.28*sample(x,y,16)+.16*sample(x,y,8)+.19*fine);
+      data[k+1]=255*fine;
+      data[k+2]=random()<.005?128+random()*127:0;
+      data[k+3]=255;
+    }
+  }
+  const tex=new T.DataTexture(data,n,n);
+  tex.wrapS=tex.wrapT=T.RepeatWrapping;
+  tex.magFilter=T.LinearFilter;
+  tex.minFilter=T.LinearMipmapLinearFilter;
+  tex.generateMipmaps=true;
+  tex.needsUpdate=true;
+  return tex;
+}
+
+const vertexShader=`
+  varying vec3 ray;
+  void main() {
+    vec2 scale=vec2(projectionMatrix[0][0],projectionMatrix[1][1]);
+    ray=vec3(position.xy/scale,-1.) * mat3(viewMatrix);
+    gl_Position=vec4(position.xy,1.,1.);
+  }
+`;
+
+const fragmentShader=`
+  uniform sampler2D weather;
+  uniform float time;
+  uniform float quality;
+  varying vec3 ray;
+  const vec3 sun=vec3(.55,.42,-.72);
+  const vec3 peach=vec3(.945,.741,.627);
+  const vec3 centre=normalize(vec3(.17,.32,-1.));
+
+  // Ray/sphere and ray/plane distances put the far arcs behind the planet
+  // and the near arcs in front. The planet also eclipses the ring material.
+  vec3 satellite(vec3 dir, vec3 sky) {
+    float t=dot(centre,dir);
+    if(t<.91) return sky;
+    vec3 right=normalize(cross(centre,vec3(0.,1.,0.)));
+    vec3 pole=normalize(cross(right,centre)*.88-right*.39-centre*.325);
+    vec3 tangent=normalize(cross(centre,pole));
+    vec3 off=(dir*t-centre)/.16;
+    float radial=length(off);
+    vec3 col=sky;
+    vec3 light=normalize(tangent-.19*pole-.185*centre);
+    float height=sqrt(max(0.,1.-radial*radial));
+    vec3 norm=off-height*dir;
+    float lit=dot(norm,light);
+    float incidence=smoothstep(-.29,.71,lit);
+    float halo=exp(-max(0.,radial-1.)*33.);
+    col+=mix(vec3(.06,.15,.21),vec3(.58,.41,.24),incidence)*halo;
+    float layer=t+.3;
+    if(radial<1.003) {
+      layer=t-.16*height;
+      vec2 uv=vec2(dot(norm,tangent)*.23,dot(norm,pole));
+      vec2 storm=texture2D(weather,uv*.78).rg-.5;
+      uv.y+=.035*storm.r+.016*storm.g;
+      vec2 vapour=texture2D(weather,uv*vec2(.48,2.39)).rg;
+      float bands=.42+.19*cos(uv.y*26.)+.063*sin(uv.y*93.)+.79*(vapour.r-.45)+.5*(vapour.g-.5);
+      vec3 rock=mix(vec3(.53,.31,.28),vec3(1.,.95,.78),bands);
+      vec3 disc=mix(vec3(.091,.175,.274),rock,incidence);
+      disc+=vec3(.57,.53,.48)*pow(1.-height,3.)*(.22+incidence);
+      col=mix(col,disc,1.-smoothstep(.991,1.003,radial));
+    }
+    float d=dot(pole,dir);
+    if(d<-.06) {
+      float plane=dot(pole,centre)/d;
+      if(plane<layer) {
+        vec3 hit=(plane*dir-centre)/.16;
+        float r=length(hit);
+        float width=smoothstep(1.14,1.35,r)*(1.-smoothstep(1.90,2.04,r));
+        float gap=smoothstep(.015,.036,abs(r-1.693));
+        float bands=.73+.12*cos(51.*r)+.065*cos(119.*r)+.07*sin(234.*r);
+        float shadow=length(hit-light*min(0.,dot(light,hit)));
+        vec3 ring=mix(vec3(.216,.309,.4),vec3(1.,.884,.703),smoothstep(.9,1.06,shadow));
+        col=mix(col,ring,width*gap*bands);
+      }
+    }
+    return mix(sky,col,.43+.53*smoothstep(.03,.65,dir.y));
+  }
+
+  void main() {
+    vec3 d=normalize(ray);
+    float y=max(d.y,0.);
+    vec3 sky=mix(peach,vec3(.12,.502,.706),smoothstep(.006,.365,y));
+    sky=mix(sky,vec3(.022,.067,.19),smoothstep(.20,.77,y));
+    vec3 s=normalize(sun);
+    float dist=length(d-s);
+    sky+=vec3(.32,.098,.027)*exp(-dist*2.7)*smoothstep(0.,.16,y);
+    if(y>.23) sky+=texture2D(weather,d.xz/(y+.34)*1.65).b*smoothstep(.23,.73,y)*.84;
+    sky=satellite(d,sky);
+    if(y>.01) {
+      // Two thin layers with different perspective and drift. Offset taps
+      // separate sunlit edges from the shaded bases of the lower clouds.
+      vec2 uv=d.xz/(y+.067)*vec2(.11,.168)+vec2(time*.0014,.321);
+      vec2 a=texture2D(weather,uv).rg;
+      float cloud=a.r+.13*(a.g-.5);
+      float rim=texture2D(weather,uv+vec2(.006,-.009)).r;
+      vec3 top=mix(vec3(1.,.75,.52),vec3(1.,.96,.84),smoothstep(.02,.55,y));
+      float veil=0.;
+      if(quality>1.) {
+        float cirrus=texture2D(weather,uv*vec2(.58,1.91)+vec2(.17-time*.002,.47)).r;
+        veil=.32*smoothstep(.54,.76,cirrus);
+        vec2 fine=texture2D(weather,uv*4.1).rg-.5;
+        cloud+=dot(fine,vec2(.17,.11));
+      }
+      vec3 tint=mix(top,vec3(.414,.435,.544),smoothstep(-.03,.21,rim-cloud+.058));
+      float weight=smoothstep(.497,.682,cloud)*.84+veil;
+      float mask=smoothstep(.01,.113,y)*(.98-.45*smoothstep(.12,.48,y));
+      float clearing=1.-.83*smoothstep(.935,.997,dot(d,centre));
+      sky=mix(sky,tint,min(weight,1.)*mask*clearing);
+    }
+    sky+=vec3(1.,.69,.26)*(.54*exp(-dist*10.)+.58*exp(-dist*31.));
+    sky=mix(sky,vec3(1.,1.,.989),1.-smoothstep(.024,.026,dist));
+    gl_FragColor=vec4(sky,1.);
+  }
+`;
+
+export function createSky(scene) {
+  const map=weatherMap();
+  const uniforms={weather:{value:map},time:{value:0},quality:{value:2}};
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
+  const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthWrite:false});
+  const sky=new T.Mesh(geo,material);
+  sky.frustumCulled=false;
+  sky.renderOrder=1000;
+  scene.add(sky);
+  return {
+    update(camera,quality,time) {
+      uniforms.time.value=time;
+      uniforms.quality.value=quality==='high'||quality==='ultra'?2:1;
+    },
+    dispose() {
+      sky.removeFromParent();
+      geo.dispose();
+      material.dispose();
+      map.dispose();
+    }
+  };
+}
