@@ -35,14 +35,14 @@ jobs:
         with:
           path: site/Free-Vector
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    # The sole publication exception in AGENTS.md. No checkout or build here.
     permissions:
       pages: write
       id-token: write
-      contents: read
     environment:
       name: github-pages
       url: ${{ steps.site.outputs.page_url }}
