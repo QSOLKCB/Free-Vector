@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071420">
+<title>Free-Vector • First Flight</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff562b' d='M0 38 20 2 40 38 20 24Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Flight view"></canvas>
+<canvas id="hud" aria-label="Flight instruments"></canvas>
+<div id="home" class="screen">
+  <header>
+    <div class="brand"><svg viewBox="0 0 56 34" width="53" aria-hidden="true"><path fill="currentColor" d="M0 7h11l15 19 5-7-6-8h10L44 0h12L29 34h-7zM15 7h8l9 12h-8z"/></svg>QSOL-IMC</div>
+    <div class="tools">
+      <button id="mute" aria-label="Toggle sound" title="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
+      <button id="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <h1 aria-label="Free-Vector">
+      <svg viewBox="0 0 563 174" role="img" aria-label="Free-Vector">
+        <g transform="translate(43,3) skewX(-14)" fill="#f4f5ee">
+          <path d="M0 0h78v18H24v12h47v17H24v25H0zm87 0h69l13 12v26l-12 10 17 24h-28l-16-22h-19v22H87zm24 18v15h32l3-3v-9l-3-3z" fill-rule="evenodd"/>
+          <path id="ee" d="M180 0h78v17h-54v11h46v16h-46v11h54v17h-78z"/>
+          <use href="#ee" x="87"/>
+          <path fill="#ff5827" d="M360 29h45v15h-45z"/>
+        </g>
+        <g transform="translate(23,87) skewX(-14)" fill="#f4f5ee" fill-rule="evenodd">
+          <path d="M0 0h26l17 50L63 0h26L56 78H28zM95 0h77v18h-53v12h46v17h-46v13h53v18H95zM194 0h67v19h-53l-4 4v32l4 4h53v19h-67l-14-14V14zM268 0h81v20h-28v58h-25V20h-28zM370 0h58l14 14v50l-14 14h-58l-14-14V14zm14 19-4 4v32l4 4h30l4-4V23l-4-4zM452 0h69l13 13v28l-12 10 17 27h-28l-16-25h-19v25h-24zm24 19v17h31l4-4v-9l-4-4z"/>
+        </g>
+      </svg>
+    </h1>
+    <p class="tag">Freedom has a velocity.</p>
+    <nav>
+      <button id="training" class="primary" disabled><svg viewBox="0 0 24 24"><path d="M4 20 12 3l8 17-8-4zM12 16V9"/></svg><span>Launch training</span><b>›</b></button>
+      <button id="free" disabled><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="m9 15 2-5 5-2-2 5-5 2Z"/></svg><span>Free flight</span><b>›</b></button>
+      <button id="settings"><svg viewBox="0 0 24 24"><path d="M3 6h9m5 0h4M3 18h4m5 0h9"/><circle cx="14" cy="6" r="2.5"/><circle cx="10" cy="18" r="2.5"/></svg><span>Settings</span><b>›</b></button>
+    </nav>
+  </main>
+  <footer><span>FV-001 &nbsp; / &nbsp; FIRST FLIGHT &nbsp; <i>v0.1.0</i></span>
+    <div class="sector"><small>SECTOR &nbsp; 01</small>Cinder Reach</div>
+  </footer>
+</div>
+<section id="overlay" class="screen" hidden>
+  <div class="panel">
+    <small id="eyebrow"></small>
+    <h2 id="heading"></h2>
+    <p id="brief"></p>
+    <div id="guide"></div>
+    <div id="config" hidden>
+      <div class="tabs"><button data-tab="flight">Flight</button><button data-tab="display">Display</button><button data-tab="sound">Audio</button><button data-tab="keys">Keys</button></div>
+      <div id="fields"></div>
+    </div>
+    <div id="actions"></div>
+  </div>
+</section>
+<div id="notice" role="status">Preparing flight systems…</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

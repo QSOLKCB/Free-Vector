@@ -1,0 +1,46 @@
+name: First Flight
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: flight-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  flight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Test flight, terrain and replay
+        run: |
+          git log -1 --format='%H %T'
+          python3 scripts/verify_vendor.py
+          bun test
+          bun src/replay.js > "$RUNNER_TEMP/replay.json"
+          cmp "$RUNNER_TEMP/replay.json" evidence/replay.json
+      - name: Build and independently verify the portable archive
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          python3 scripts/package_offline.py
+          python3 scripts/package_offline.py --verify dist/*.zip
+          python3 scripts/verify_evidence.py dist/*.zip
+          (cd dist && sha256sum --check *.sha256)
+      - name: Exercise the packaged flight with installed Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/flight"
+          py="$RUNNER_TEMP/flight/bin/python"
+          "$py" -m pip install 'playwright==1.62.0'
+          chrome="$(command -v google-chrome)"
+          "$py" scripts/smoke_audio.py --chromium "$chrome"
+          "$py" scripts/smoke_browser.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/controls"
+          "$py" scripts/smoke_mission.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/training"

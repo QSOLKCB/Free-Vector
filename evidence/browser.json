@@ -1,0 +1,131 @@
+{
+  "checks": [
+    "real pointer lock on launch without firing",
+    "chase, cockpit, map and pause",
+    "settings, rebind and preset change",
+    "one synthetic mouse tap under real lock damages a target",
+    "blur event clears held inputs on resume",
+    "roll, yaw and six restarts within resource bounds",
+    "pitch, high-speed terrain loss and recovery",
+    "free flight, keyboard fallback and held acquisition click suppressed",
+    "lock loss pauses"
+  ],
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "externalRequests": [],
+  "impact": {
+    "boosting": true,
+    "cockpit": false,
+    "fuel": 67.16666666666573,
+    "mode": "training",
+    "pos": [
+      0,
+      8,
+      2413.4898544515104
+    ],
+    "q": [
+      -0.5749147878007154,
+      0,
+      0,
+      0.8182132892883485
+    ],
+    "quality": "retro",
+    "reason": "Terrain impact",
+    "screen": "result",
+    "shield": 0,
+    "shots": 0,
+    "speed": 620,
+    "stats": {
+      "calls": 27,
+      "geometries": 74,
+      "textures": 7
+    },
+    "status": "lost",
+    "targets": [
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 0.33962264150943394,
+    "tick": 199
+  },
+  "offline": true,
+  "renderer": "SwiftShader",
+  "restartResources": [
+    {
+      "calls": 122,
+      "geometries": 56,
+      "textures": 7
+    },
+    {
+      "calls": 122,
+      "geometries": 56,
+      "textures": 7
+    },
+    {
+      "calls": 122,
+      "geometries": 65,
+      "textures": 7
+    },
+    {
+      "calls": 122,
+      "geometries": 65,
+      "textures": 7
+    },
+    {
+      "calls": 122,
+      "geometries": 65,
+      "textures": 7
+    },
+    {
+      "calls": 122,
+      "geometries": 65,
+      "textures": 7
+    }
+  ],
+  "screenshots": {
+    "chase.jpg": "4afead352f15aecaaaf1c5198bcd99f0b88cbef6efb51237e45681b19de9e131",
+    "cockpit.jpg": "ba43b310f11f55bdf8768d18b2feb234a193835950c4d4c40e75fb1eef009514",
+    "map.jpg": "2ac5487bc3164006fe2e03d09e944e7d4a74f869366b3e7b19d189594153cf23",
+    "menu.jpg": "6aa7e9c9852ba0ce4a453e11298567de27ece24129931510e480bad757b14bda"
+  },
+  "status": "PASS",
+  "zipSha256": "5c3593e6dd52a9a97ee0eacd85d9191791020c13172a688aa3853fc1f6da8460"
+}
