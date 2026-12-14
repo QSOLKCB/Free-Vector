@@ -8,9 +8,10 @@ import { upgradePilot } from './fleet-ledger.js';
 export const SLOT='fv.independent.v2';
 export const MAX_BYTES=2400000, MAX_ENTRIES=7200;
 export const reserve=24000;
-// An orbital delivery cannot spend the slot needed to descend afterwards.
+// Keep room to board the retained fighter and descend, or settle a booked
+// delivery and descend. Capital command never overlaps a booked delivery.
 export function reservedLandings(p){
-  return Number(!!p.berth)+Number(!!p.mission);
+  return Number(!!p.berth)+Number(!!p.mission)+Number(!!p.capital?.active);
 }
 const encoder=new TextEncoder();
 const bytes=s=>encoder.encode(s).length;

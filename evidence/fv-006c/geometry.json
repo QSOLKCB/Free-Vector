@@ -1,0 +1,219 @@
+{
+  "models": {
+    "shrike": {
+      "spanMetres": [
+        77.8,
+        47.331,
+        156
+      ],
+      "connectedSolids": 39,
+      "sockets": 9,
+      "exposedCardinalDirections": {
+        "reactor": 4,
+        "shield": 3,
+        "sensor": 5,
+        "engine": 5,
+        "turret0": 4,
+        "turret1": 5
+      },
+      "metalTriangles": 2472,
+      "lightTriangles": 786,
+      "largestFaceErrorMicrometres": 4
+    },
+    "longhaul": {
+      "spanMetres": [
+        127.5,
+        100.29,
+        238
+      ],
+      "connectedSolids": 57,
+      "sockets": 9,
+      "exposedCardinalDirections": {
+        "reactor": 4,
+        "shield": 3,
+        "sensor": 5,
+        "engine": 5,
+        "turret0": 4,
+        "turret1": 4
+      },
+      "metalTriangles": 3520,
+      "lightTriangles": 746,
+      "largestFaceErrorMicrometres": 4
+    },
+    "resolute": {
+      "spanMetres": [
+        167.5,
+        82.65,
+        302
+      ],
+      "connectedSolids": 47,
+      "sockets": 11,
+      "exposedCardinalDirections": {
+        "reactor": 4,
+        "shield": 3,
+        "sensor": 5,
+        "engine": 5,
+        "turret0": 4,
+        "turret1": 5,
+        "turret2": 4,
+        "turret3": 4
+      },
+      "metalTriangles": 2952,
+      "lightTriangles": 962,
+      "largestFaceErrorMicrometres": 7
+    },
+    "ironclad": {
+      "spanMetres": [
+        175,
+        109.11,
+        346
+      ],
+      "connectedSolids": 43,
+      "sockets": 11,
+      "exposedCardinalDirections": {
+        "reactor": 4,
+        "shield": 3,
+        "sensor": 5,
+        "engine": 5,
+        "turret0": 4,
+        "turret1": 4,
+        "turret2": 4,
+        "turret3": 4
+      },
+      "metalTriangles": 2744,
+      "lightTriangles": 826,
+      "largestFaceErrorMicrometres": 8
+    },
+    "vanguard": {
+      "spanMetres": [
+        272.1,
+        136.215,
+        420
+      ],
+      "connectedSolids": 47,
+      "sockets": 13,
+      "exposedCardinalDirections": {
+        "reactor": 4,
+        "shield": 3,
+        "sensor": 5,
+        "engine": 5,
+        "turret0": 4,
+        "turret1": 4,
+        "turret2": 4,
+        "turret3": 4,
+        "turret4": 4,
+        "turret5": 4
+      },
+      "metalTriangles": 2952,
+      "lightTriangles": 786,
+      "largestFaceErrorMicrometres": 7
+    },
+    "dreadstar": {
+      "spanMetres": [
+        328.6,
+        181.62,
+        590
+      ],
+      "connectedSolids": 67,
+      "sockets": 15,
+      "exposedCardinalDirections": {
+        "reactor": 4,
+        "shield": 3,
+        "sensor": 5,
+        "engine": 5,
+        "turret0": 4,
+        "turret1": 4,
+        "turret2": 4,
+        "turret3": 4,
+        "turret4": 4,
+        "turret5": 4,
+        "turret6": 4,
+        "turret7": 4
+      },
+      "metalTriangles": 4376,
+      "lightTriangles": 1298,
+      "largestFaceErrorMicrometres": 11
+    },
+    "ark": {
+      "spanMetres": [
+        404,
+        356.5,
+        701.5
+      ],
+      "connectedSolids": 54,
+      "sockets": 15,
+      "exposedCardinalDirections": {
+        "launch": 2,
+        "reactor": 5,
+        "shield": 5,
+        "sensor": 5,
+        "engine": 2,
+        "turret0": 3,
+        "turret1": 2,
+        "turret2": 3,
+        "turret3": 2,
+        "turret4": 3,
+        "turret5": 2,
+        "turret6": 3,
+        "turret7": 2
+      },
+      "metalTriangles": 3484,
+      "lightTriangles": 1798,
+      "largestFaceErrorMicrometres": 4
+    },
+    "berth": {
+      "spanMetres": [
+        813,
+        932,
+        238
+      ],
+      "connectedSolids": 24,
+      "sockets": 0,
+      "exposedCardinalDirections": {},
+      "metalTriangles": 1696,
+      "lightTriangles": 1204,
+      "largestFaceErrorMicrometres": 0
+    }
+  },
+  "quarterTurnSweeps": {
+    "seed": 442384,
+    "contact": 489,
+    "clear": 535,
+    "bothOrders": true
+  },
+  "corridors": [
+    {
+      "id": "ark",
+      "radius": 65,
+      "craft": [
+        "kestrel",
+        "swift",
+        "atlas",
+        "peregrine",
+        "nomad",
+        "vindicator",
+        "spectre",
+        "leviathan",
+        "wraith",
+        "starhawk",
+        "pathfinder",
+        "corsair",
+        "titan",
+        "sovereign"
+      ],
+      "centralPasses": 28,
+      "railContacts": 28
+    },
+    {
+      "id": "berth",
+      "radius": 275,
+      "craft": [
+        "shrike",
+        "longhaul",
+        "resolute"
+      ],
+      "centralPasses": 6,
+      "railContacts": 6
+    }
+  ]
+}

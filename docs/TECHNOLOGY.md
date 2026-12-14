@@ -158,3 +158,7 @@ The game retains its original Apache-2.0 licence. The Apache projects share thos
 Three.js r180 is the single borrowed rendering library. The core, WebGL module and MIT licence come from the FOUNDRY snapshot above. All three files also matched the bytes and Git blob IDs fetched independently from [the upstream commit](https://github.com/mrdoob/three.js/tree/0af9729d0c143a86a1d725d6e2c3ad83301f3f34). No FOUNDRY SDK, examples or loaders are included. [The local lock](../vendor/three/lock.json) records the original revision, byte counts and file hashes. Run `uv run --no-project python scripts/verify_vendor.py` to check these bytes offline.
 
 See [asset provenance](ASSET-PROVENANCE.md) for the shipped inventory.
+
+## Local fleet operations
+
+See the [FV-006C study](FLEET-PROVENANCE.md) for the read-only donor revisions, file records, licences and boundaries of reuse. The [carrier study](CARRIER-OPERATIONS.md) separates rational reference observations from native floating-point and serial lifecycle tests. The new systems run on the existing 120 Hz flight clock.

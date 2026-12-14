@@ -1,6 +1,14 @@
 # Changelog
 
-## v0.6.2 candidate · FV-006B — The Orbital Network
+## v0.6.3 candidate · FV-006C — The Capital Fleet
+
+- Launch from Dawn Ark or a heavy slip. Fly nine standalone exercises or volunteer for duty at an eastern orbital yard.
+- Join a wing, escort a freighter, disable exposed systems and recover identified wrecks. Each carrier has four fighters available for launch.
+- Own and equip a Shrike, Longhaul or Resolute alongside your regular airframe. Heavy operations stay in the local orbital patrol area.
+- Export an old-reader backup before your first fleet purchase or return. The v3 extension preserves earlier transactions. Accepted purchases and returns create receipts older readers cannot interpret.
+- Keep dedicated GPU performance, hardware endurance and peripheral compatibility open for owner testing.
+
+## v0.6.2 · FV-006B — The Orbital Network
 
 - Join a free orbital charter from the Concourse. Trade at exchanges and shipyards, take a courier, salvage, survey or patrol job, and park vessels at their actual berths.
 - Follow lane lights between 21 orbital destinations. Turn away to investigate a wreck, scan a telescope or defend a hauler. Peaceful retains civilian activity.

@@ -1,0 +1,76 @@
+{
+  "source": "QSOLKCB/INVARIANT",
+  "license": "Apache-2.0",
+  "commit": "eeaffa40ff2243c8350b72304ec45f6e3d502802",
+  "tree": "75714e3566b85a49fdf26d57e7172024df664985",
+  "files": {
+    "LICENSE": {
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "docs/CARRIER-PRESERVATION.md": {
+      "blob": "8e6dd8c0e42aa507e6cfca1eeb30d3a872ad34a6",
+      "sha256": "d1106f0eb55df9efe0406c7ad19cafc3bc9b0596218493c242e2fb7ec05eb6a0"
+    },
+    "evidence/INV-016-017-observation.json": {
+      "blob": "4553211cf6b647c5cbc4459f63e649042961f4e8",
+      "sha256": "3558a2f788a16c288e280c464d60a13c6a01ce34173e7a621d80bf577435879d"
+    },
+    "invariants/INV-016.md": {
+      "blob": "cd040bdc9a35beca064c2ac66c31127515a600cb",
+      "sha256": "7990f981f42d224ba5b6924df4406d60bab991ad1183253d66634bc8c5ebf1ad"
+    },
+    "invariants/INV-017.md": {
+      "blob": "20637b51ef2093598890566812440996f266c405",
+      "sha256": "a7f00c36d03810da5d55ac578ec9208fe79894c21cb9e988fa9bb644c8cf34eb"
+    },
+    "invariants/inv016.py": {
+      "blob": "ebbae6b2865841e791a5e92077b7cef8f9d4973b",
+      "sha256": "a7cd6fb0dca8f992b4a1234e9afe551fa30b58821b91837ddd4e51f38086aac7"
+    },
+    "invariants/inv017.py": {
+      "blob": "ba24a368eb28c299b21d3820c653797400959d08",
+      "sha256": "2d24d860df359f856031d9b05cd013f1bece3bba15871f545e78b3954ab4f344"
+    },
+    "tests/test_inv016.py": {
+      "blob": "406d64502ef4d79fac096091ac90d554bb63fd28",
+      "sha256": "0300fd152d7ea5bb7cbe63ec875fbbddc24054320ad684649630b2f7f4f422fd"
+    },
+    "tests/test_inv017.py": {
+      "blob": "ba8ccf8abe4ad8c00746f6363cce10b2997a5bb8",
+      "sha256": "cac9e399d5516a079db6c19d9fb3602462938ca158fe0a8b977b2a36e1cabe97"
+    }
+  },
+  "scope": "Isolated upstream reference only",
+  "python": "3.12.16",
+  "result": "PASS",
+  "tests": [
+    "test_inv016.MovingFrameTests.test_analytic_path_derivative",
+    "test_inv016.MovingFrameTests.test_forward_oracle_and_inverse",
+    "test_inv016.MovingFrameTests.test_invalid_domain",
+    "test_inv016.MovingFrameTests.test_stationary_local_and_inverse_counterexamples",
+    "test_inv017.ComplementTests.test_all_short_histories",
+    "test_inv017.ComplementTests.test_conservation_does_not_prove_event_freshness",
+    "test_inv017.ComplementTests.test_reinforcement_and_loss",
+    "test_inv017.ComplementTests.test_reject_invalid_partitions"
+  ],
+  "counts": {
+    "inv016": {
+      "tests": 4,
+      "forward_inverse_cases": 1944,
+      "analytic_derivative_cases": 45
+    },
+    "inv017": {
+      "tests": 4,
+      "finite_histories": 4681
+    }
+  },
+  "upstreamNegativeRun": {
+    "tests": 8,
+    "errors": 3,
+    "elapsed_seconds": 0.236,
+    "source_git_blob": "feaa353714e952d6982b2aff798225e3974c4f39",
+    "reason": "Orthogonality validation computed R squared instead of R R^T, refusing valid nonidentity rotations",
+    "correction": "Multiply R by each row as a column; tests unchanged"
+  }
+}

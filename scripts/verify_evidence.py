@@ -19,6 +19,7 @@ UNIVERSAL = ROOT / "evidence" / "fv-005c"
 SHIPYARD = ROOT / "evidence" / "fv-005d"
 HORIZONS = ROOT / "evidence" / "fv-006"
 NETWORK = ROOT / "evidence" / "fv-006b"
+CAPITAL = ROOT / "evidence" / "fv-006c"
 ASCENSION = ROOT / "evidence" / "fv-006a"
 SKIES = ROOT / "evidence" / "planetary-skies"
 FRONTIER = ROOT / "evidence" / "fv-004b"
@@ -292,7 +293,7 @@ def verify_underworld(current, historic, extended):
             require(subprocess.check_output(["bun", f"scripts/{name}.js"], cwd=ROOT) ==
                     (UNDER / f"{name}.json").read_bytes(), f"Different {name} receipt")
 
-    audio = json.loads((NETWORK / "depth-audio.json").read_bytes())
+    audio = json.loads((CAPITAL / "depth-audio.json").read_bytes())
     require(audio["status"] == "PASS" and audio["transitions"] >= 1000 and not audio["errors"]
             and audio["sourceSha256"] == sha(ROOT / "src/audio.js"), "Interior acoustics")
     browser = report("underworld")
@@ -627,11 +628,11 @@ def verify_ascension(digest, extended):
     return review["zipSha256"]
 
 
-def verify_sidebar(original, digest):
+def verify_sidebar(original, digest, current=NETWORK):
     """Compare real clicks from the same restored berth on both sides of the fix."""
     source = sha(ASCENSION / "voyage/orbital-v3.json")
-    before, after = (json.loads((NETWORK / name / "sidebar.json").read_bytes())
-                     for name in ("sidebar-before", "sidebar"))
+    before = json.loads((NETWORK / "sidebar-before/sidebar.json").read_bytes())
+    after = json.loads((current / "sidebar/sidebar.json").read_bytes())
     require(before["status"] == "FAIL" and len(before["errors"]) == 2 and
             after["status"] == "PASS" and not after["errors"], "Sidebar regression outcomes")
     for report, folder, archive, suffix in ((before, "sidebar-before", original, "-failure.jpg"),
@@ -641,7 +642,7 @@ def verify_sidebar(original, digest):
                 set(report["cases"]) == {"network", "ascension"} and
                 set(report["screenshots"]) == {case + suffix for case in report["cases"]}, folder)
         for name, expected in report["screenshots"].items():
-            require(sha(NETWORK / folder / name) == expected, folder + "/" + name)
+            require(sha((current if report is after else NETWORK) / folder / name) == expected, folder + "/" + name)
     for case, target, steps in (("network", "cinderWest", "open ark clear lens descent relay"),
                                 ("ascension", "orbit", "open relay survey clear salvage cache descent relay")):
         old, new = before["cases"][case], after["cases"][case]
@@ -764,8 +765,8 @@ def verify_orbital_network(digest, extended):
 
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (NETWORK / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.6.2-Offline.zip" and
+    sidecar = (CAPITAL / (path.name + ".sha256")).read_text()
+    require(path.name == "Free-Vector-v0.6.3-Offline.zip" and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
@@ -784,7 +785,24 @@ def verify(path, extended=False):
     verify_shipyard(current, extended)
     verify_planets(current)
     verify_pilot(current)
-    ascension = verify_orbital_network(digest, extended)
+    # Pin both pre-merge and post-merge reviews. FV-006B-R1 still verifies
+    # its original historical candidate, all screen captures and every replay.
+    base = json.loads((CAPITAL / "baseline.json").read_bytes())
+    reviewed = json.loads((CAPITAL / "FV-006B-Review.json").read_bytes())
+    merged = json.loads((CAPITAL / "FV-006B-Merge.json").read_bytes())
+    network_zip = reviewed["zipSha256"]
+    require(sha(CAPITAL / "FV-006B-Review.json") == base["reviewSha256"] ==
+            "598767f6d530449c4888715c0e9648afde1cf492a8458c8fe85425a996fc09ee" and
+            base["decision"] == "PASS" and base["merged"] == "dd44c938d60f884b22478517175094e128464929" and
+            base["candidate"] == reviewed["commit"] and base["tree"] == reviewed["tree"] and
+            base["zipSha256"] == network_zip and network_zip != digest and reviewed["extended"] and
+            merged == dict(reviewed, commit=base["merged"]) and
+            reviewed["evidence"] == evidence_manifest(NETWORK), "Orbital Network baseline")
+    ascension = verify_orbital_network(network_zip, extended)
+    verify_sidebar(json.loads((NETWORK / "FV-006B-5358eb1-Review.json").read_bytes())["zipSha256"],
+                   digest, CAPITAL)
+    from verify_capital import verify_capital
+    verify_capital(CAPITAL, digest, extended)
     alien = verify_ascension(ascension, extended)
     verify_horizons(alien, (pilot, skies, universal, current), extended)
     newest = digest
@@ -800,7 +818,7 @@ def verify(path, extended=False):
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
     for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, skies), (UNIVERSAL, universal),
-                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension), (NETWORK, newest)):
+                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension), (NETWORK, network_zip), (CAPITAL, newest)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -813,7 +831,7 @@ def verify(path, extended=False):
                  "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
         folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
         if name == "audio":
-            folder = NETWORK
+            folder = CAPITAL
         r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
@@ -974,7 +992,7 @@ def verify(path, extended=False):
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
     old = json.loads((UNDER / "observatory.json").read_bytes())
-    obs = json.loads((NETWORK / "observatory.json").read_bytes())
+    obs = json.loads((CAPITAL / "observatory.json").read_bytes())
     for run in (old, obs):
         require(run["status"] == "PASS" and run["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
                 [r["widthKm"] for r in run["commonRoute"]] == [18, 64, 128] and
@@ -986,7 +1004,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((NETWORK / "http.json").read_bytes())
+    http = json.loads((CAPITAL / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -1013,9 +1031,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v12", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v13", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(NETWORK))
+                      evidence=evidence_manifest(CAPITAL))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

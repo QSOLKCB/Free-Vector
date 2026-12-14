@@ -1,0 +1,80 @@
+{
+  "scope": "Six live observer samples at cold Academy entry, shared host calibration only",
+  "zipSha256": "d70c8ee86f6efdf82047e92f7c9cdafe012c29eba25557c1329f8b49f3295e4e",
+  "workload": "large fleet",
+  "scenario": "battle",
+  "quality": "classic",
+  "viewport": [
+    1280,
+    720
+  ],
+  "software": "ANGLE SwiftShader launch flags",
+  "columns": [
+    "rafTimestampMs",
+    "tick",
+    "geometries",
+    "textures",
+    "fired",
+    "status"
+  ],
+  "samples": [
+    [
+      5634.8,
+      4,
+      86,
+      18,
+      4,
+      "flying"
+    ],
+    [
+      21584.2,
+      34,
+      86,
+      18,
+      22,
+      "flying"
+    ],
+    [
+      30533.8,
+      64,
+      86,
+      18,
+      42,
+      "flying"
+    ],
+    [
+      43600,
+      94,
+      91,
+      22,
+      59,
+      "flying"
+    ],
+    [
+      47216.5,
+      124,
+      91,
+      22,
+      72,
+      "flying"
+    ],
+    [
+      48099.8,
+      154,
+      91,
+      22,
+      83,
+      "flying"
+    ]
+  ],
+  "academyBefore": {
+    "geometries": 54,
+    "textures": 7
+  },
+  "academyAfter": {
+    "geometries": 54,
+    "textures": 7
+  },
+  "fps": 0.11774402449075709,
+  "observed60Fps": "FAIL"
+}

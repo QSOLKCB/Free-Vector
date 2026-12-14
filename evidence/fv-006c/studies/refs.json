@@ -1,0 +1,418 @@
+{
+  "scope": "FV-006C 02 · Read-only source investigation. No donor tests counted.",
+  "sources": [
+    {
+      "repository": "QSOLKCB/FOUNDRY",
+      "commit": "366eeb755ec2dfcaad4fa8af287f48352a447064",
+      "tree": "015edbcb3c06ab736c0fbb940e5660d6e431a6d9",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Geometry validation, LOD, qualification and resource lifecycle",
+      "disposition": "Reference contract only. No SDK, GLB, model, fit policy or Three.js import.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "docs/ADOPTION.md",
+          "blob": "8763a3c07d8878c1ec9f4016deb982eb3250c817",
+          "sha256": "b9781d6a4812bb98b3b7221bbd855e0d2bd803aadd28741451ab250f7999672b"
+        },
+        {
+          "path": "docs/EQUIVALENCE.md",
+          "blob": "08cd1d7a2a02ec2a374bf4117679f081e6efa951",
+          "sha256": "e458f9fbcb06a0e30c7b221be08e936d6869c722897bef3c7359ef386081fae4"
+        },
+        {
+          "path": "docs/LOD.md",
+          "blob": "0e38a01712d89cf015d66907dbb62cda5347e759",
+          "sha256": "295a2274c638e1a945137dfd50fdd352c087e214a263dd49367dbc19ad27210f"
+        },
+        {
+          "path": "docs/QUALIFICATION.md",
+          "blob": "854d7c8e3a8ccb6ad8a37e4633f9ab390f72e703",
+          "sha256": "0aaedb55d604bb56690f8ebb50302a57e52237b08d2595f4c1c3ffbd3bd53e52"
+        },
+        {
+          "path": "foundry/model-bounds.js",
+          "blob": "f08527117e37d27c6f04f95c105255d8cf78f440",
+          "sha256": "4b948011b8499830893c7460dc7e34607b888c9ecc697d28d9b28ccef786cbc0"
+        },
+        {
+          "path": "foundry/rig-format.js",
+          "blob": "55adad3a33aac365fa92486f2af6a4187c79e042",
+          "sha256": "4deaad3d52bd121321088c774d6aa00207197fbf4713d3356de6a6624c426a83"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/GALAXY",
+      "commit": "f219bb427b3a9b0c93900169d903f48f410ae67a",
+      "tree": "83742145ee6f79a5d14a83c07113904b3cc3399f",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Bounded visual sampling and palette isolation",
+      "disposition": "Reference only. Avoid the MPL-2.0 shaders and sampler, UFF physics, gravity runtime and sample data.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "LICENSES/MPL-2.0.txt",
+          "blob": "d0a1fa1482eea82e19510e7920cbe3a03e41f691",
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+          "license": "MPL-2.0"
+        },
+        {
+          "path": "NOTICE.md",
+          "blob": "025398b9df686875092bff17d2c9eb173fe04d0c",
+          "sha256": "bbaa05d2856a6e8d1bb8083330aa3b60ece514a1221e947b5e72d97f7191c4c9"
+        },
+        {
+          "path": "galaxy-core.js",
+          "blob": "c09920329a95dc26c947034f0e0508f610c9a4c6",
+          "sha256": "217739552ff631710481cfa7270df91108c3b41413ca5be66e7e7223d070649e",
+          "license": "MPL-2.0"
+        },
+        {
+          "path": "renderer.js",
+          "blob": "4832d10e45c4039d22ed0a0c77a0213899c0bd34",
+          "sha256": "ad41a3829c709efba51fa529c3f01275f62c7a7b1d0a7ac18e1789924297feda",
+          "license": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "commit": "a44fba969df9af058d778e92fea87824ffb574f8",
+      "tree": "832c24c605705f5c3f74cf8f305e2e9ef2431f6a",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Neutral arming, flight response and finite relative segment tests",
+      "disposition": "Reference only. Keep Free-Vector input arbitration and its 120 Hz step. A translating AABB lacks carrier rotation.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "blob": "ced2dc6add646224f2ba4b353963dc24476aa02a",
+          "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302"
+        },
+        {
+          "path": "modules/collision/index.js",
+          "blob": "60975e1e1d5914f0610de2e3ed3cbb241ce7f571",
+          "sha256": "99c0f4bc106d4162fc5bea057a7108d7cf52526279b2a8ad4e4f27c1f0e6f5c1"
+        },
+        {
+          "path": "modules/flight/index.js",
+          "blob": "01da403f0251ff21c45689e8eafc17d7a9c9ad12",
+          "sha256": "da9d416b5148a61bdad9ec46e499a62428eb96a091be4ff40248f3bb3cb9dcc6"
+        },
+        {
+          "path": "modules/gamepad/index.js",
+          "blob": "03caf233f6e1e4cffa68fcd1aee20ceda4fe3604",
+          "sha256": "d8c87fbe2e93c8c9bf1ef04c74615f3f3bead4434a327d52d5b6c4d3bba5d784"
+        },
+        {
+          "path": "modules/input/index.js",
+          "blob": "86ace0c541434c01a1ede954a8a2e67ad77f5a6f",
+          "sha256": "e157c0eaee89ea240fa0abe43ca24d02620c917f3188f75dcc4d765392eca025"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/OPT",
+      "commit": "90ac117a0cf9473b48f8a045bdb02fffce5941c8",
+      "tree": "77ea8215cdcd650ec45a0363ca5379f155ee5c79",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Early working-set reduction, semantic identity and failed observations",
+      "disposition": "Reference only. Require candidate and side-effect parity before accepting any shortcut.",
+      "files": [
+        {
+          "path": "CATALOG.md",
+          "blob": "dc950a19e820e0701a83289b06aa74b31f7a2f72",
+          "sha256": "95cdf28ef86c9a66823b4e41d899c28a1d385f2dd8cdbfcb3122d78974387f79"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "OPTIMIZATION-PROBLEM.md",
+          "blob": "f6fe7efdd0974ef8b43a19ffe7a5af555aa12a51",
+          "sha256": "ecec9a37d13e892db29612e52587e0192cb25ce246b5a01d6341ddf835c34af3"
+        },
+        {
+          "path": "README4AI.md",
+          "blob": "944067bebdc9eb5a6713022a1c6e11a05bb81c98",
+          "sha256": "c2571fd4f4e78da7a9e1502de70831d3cc3c92e9d22fc8d081125bbdeb664e78"
+        },
+        {
+          "path": "optimizations/OPT-ID-001-semantic-identity-before-reuse.md",
+          "blob": "8446b27f266685ade0f5b044a23a10ace8b8e971",
+          "sha256": "244c7ddabf8ad644e445da9890a5b1fef3efb6ee98c131e9044e0c9a67d889db"
+        },
+        {
+          "path": "optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md",
+          "blob": "705a2c950ec396ca881c7d681d68a0a759ce201a",
+          "sha256": "ebefc85be68cb5fbb94b680ad50d81ef8bb97dc4cb10794baa19eb050539b5ab"
+        },
+        {
+          "path": "optimizations/OPT-REDUCE-001-early-working-set-reduction.md",
+          "blob": "4be8dcac5f80f6850c2e12d8ae4612c2dfb9d1d9",
+          "sha256": "6f8ebc3bd9d9b2e84c7fd03f002fea47657f8ee8cf431c267c75dc521899d3dc"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/INVARIANT",
+      "commit": "a7f19e1f9f1abea05912727d055a8cd84cb60abb",
+      "tree": "fb7b06764a4f734e561d8ac7427f85281827170c",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "INV-012 through INV-014 at PR #20",
+      "disposition": "Reference only. No certification of production persistence, hardware, rotating frames or thresholds.",
+      "files": [
+        {
+          "path": "CATALOG.json",
+          "blob": "6fe2d52ce80079746e7e09ba53b5718b29ccac54",
+          "sha256": "9d46dceed90ee930d281c0a912d3c73eeee5d90587fc0e7c548e92240a5b1a95"
+        },
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "METHODOLOGY.md",
+          "blob": "58b3516623f61deeda0f3bf886a3a458cb461243",
+          "sha256": "95c4e312681cc141152726ca4793f94dc36f4c71dc992d405ad6785791db44b1"
+        },
+        {
+          "path": "README.md",
+          "blob": "cd3d066637ddf1e1c71957b75d0db1a2000ca42e",
+          "sha256": "c01c82a0b8c9235cacea6316f6318d515d61e104660b2b80a5499d003a833fdb"
+        },
+        {
+          "path": "ROADMAP.md",
+          "blob": "7e42f8c2ee9caf031548d6053c54bba90b9b8702",
+          "sha256": "d7be25f545bee1f3d8f0240e2bcf11ee2e5821ef1da04f1bd1a743a416327713"
+        },
+        {
+          "path": "invariants/INV-012.md",
+          "blob": "acff4c975fe331634382b036cb9a5bc1197bb6f8",
+          "sha256": "9df55431996602bd5b6533e9e8cda2cc83e5b2d48740ff991e5c8a486929a223"
+        },
+        {
+          "path": "invariants/INV-013.md",
+          "blob": "46d27556c1280a247df9d6fc0463757499c185ba",
+          "sha256": "e7fc830b1a3a061d875593009e971a858651925bee359af1da4a581bed7c9ea9"
+        },
+        {
+          "path": "invariants/INV-014.md",
+          "blob": "27d4d05d217681735a90e6e1fcd024f8960cd5d8",
+          "sha256": "eb92021cde6e9a9c06b16505953993575c9f94e4c54c32d4ba2afcffd5028323"
+        },
+        {
+          "path": "invariants/inv012.py",
+          "blob": "58cca06ecb51ecfd75b55f2888dfe515e57dd4de",
+          "sha256": "ebdb0358f8eb9810a0ed92314995a028179765266715006ea83a0694353c5471"
+        },
+        {
+          "path": "invariants/inv013.py",
+          "blob": "e81b7b179046c16f863d2265f7d19cc9d14bd23c",
+          "sha256": "6854357a7e7e5a0119bf74d9f714bc8be05f895bccad67b46f3504551eb6a0ba"
+        },
+        {
+          "path": "invariants/inv014.py",
+          "blob": "2675b59bfd9fc72496f92acef0ff3275995a87c5",
+          "sha256": "6c4386dd73c42d9381af154b0f462958225f879eb5a89c8193b0b5ed690d5234"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/4XGAMES",
+      "commit": "214827c22daa06b223386990ddd6885d9c22c342",
+      "tree": "5deeab88defeb1739ded4ffba846081b38cc851e",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Fitted design, vessel instance, fleet, owner and refit eligibility",
+      "disposition": "Reference only. Keep 4X campaign state, fixed turns, resource units, silhouettes and factions local.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "blob": "5d4b25362bb685b0608ff62cb53179afc620b2c6",
+          "sha256": "278aaa9129de58992228626c14c1d2398958262c02c64db8edf3d0c1bbe6ddcd"
+        },
+        {
+          "path": "docs/PLAYER_GUIDE.md",
+          "blob": "358c188a372e945dcdee9da0bea84f61c2db31be",
+          "sha256": "d50130d914bf421a47ff565e103377fc79353bf2b22da3825554614c5ff9f495"
+        },
+        {
+          "path": "js/content.js",
+          "blob": "afb0843a9abeb95afe778438c32933b4d06223f1",
+          "sha256": "6f12b9ac080b22b45360143e56b2c77bdbd3c4d5bb3294becc0eae282bef0f39"
+        },
+        {
+          "path": "js/core.js",
+          "blob": "f5d9b6ba992339b098dc54344e08b29f5630f4ee",
+          "sha256": "94fe731d038aabfd719bd9158126107a30144861536256285be440b597cfbab4"
+        },
+        {
+          "path": "mods/frontier/components.txt",
+          "blob": "7fd0ef7e8d48441e5a7f68dfd948e700fcd43f7f",
+          "sha256": "e9ffb24657f254d8f99f735da5e506481da604dea93426a5b24a8d04cb8d8b96"
+        },
+        {
+          "path": "mods/frontier/empires.txt",
+          "blob": "643fa7616f7518059e767a8341e4db4342027aae",
+          "sha256": "e3ddd049453a89c91712bebe9a4b7a89c5d79911f94232c4ef2cb2acb3267a85"
+        },
+        {
+          "path": "mods/frontier/hulls.txt",
+          "blob": "16b876fc12d675a034ce791422016a8d80c0cdfe",
+          "sha256": "aa4d8724141c7bdc2a839d3bdc36eb6ad787b03086b130cf2aefbb1eb1846468"
+        },
+        {
+          "path": "mods/frontier/ships.txt",
+          "blob": "c419c80f9fbc60e35e8f1bd6ad32aa795617f69e",
+          "sha256": "12cce7f423d80a4d205a5ac7a0ba1a3e8709f142d2100bbedd88c337fc16a671"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/CorpoWars",
+      "commit": "289ba406e56fbc983b27613005bc12fedfeb6752",
+      "tree": "d5c6b88e15db727f2df05def0d1b9de84c735f67",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Source campaign and cast for continuity",
+      "disposition": "Public continuity research only. No outcome or character transfer.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "blob": "fd1ef33aca94d10d1dd1195842ba24d9f89e6f29",
+          "sha256": "45fd7a42b88ce2ce76efafeeffdd14b032dce1b733ff3dba20d4edbd2003007c"
+        },
+        {
+          "path": "src/campaign.js",
+          "blob": "c5b687e9903da2153db32b1dcffedb60abfafc00",
+          "sha256": "c1e0e2ef7091867cee1e85f9fc05d68a727cae53009f4e5259cba63754d58193"
+        },
+        {
+          "path": "src/simulation.js",
+          "blob": "63ff44b7b4336a228c5d7c1431b11a98d24a7c72",
+          "sha256": "c570283119c3474e77b94be115d819dae2469e42986dae3bf744433eac3cbb1c"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/CorpoWars3d",
+      "commit": "5701949e4ef7047b715db808b777450c3bf49d53",
+      "tree": "a84c988ac8cf0ebb05367808dcc4f8a928602664",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Source campaign expansion and notice",
+      "disposition": "Public continuity research only. No backstory or jurisdiction inferred.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "blob": "ce494846eb366493b7a7eb7fb14fff562bf8608f",
+          "sha256": "09c90c53813895c6b1ea3e6859ca0d827491a80d31d839dd3967ef17b0760093"
+        },
+        {
+          "path": "src/campaign.js",
+          "blob": "025c6cae95ea15ccd27dcd6169d2a648a105b1d5",
+          "sha256": "e1fc99a29413c234a8388a12efa3565b0c0465e0cd239224abe4dc2750a2fea3"
+        }
+      ]
+    },
+    {
+      "repository": "QSOLKCB/Free-Vector",
+      "commit": "dd44c938d60f884b22478517175094e128464929",
+      "tree": "f309f1237d4c56fb08c87c32de65b90275850830",
+      "repositoryLicense": "Apache-2.0",
+      "scope": "Merged FV-006B continuity, catalogue, controller and frame boundaries",
+      "disposition": "Historical local source baseline.",
+      "files": [
+        {
+          "path": "LICENSE",
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "docs/COORDINATE-FRAMES.md",
+          "blob": "0cbc3b59601a90c2cd3fb4cc6393091d25d67022",
+          "sha256": "8a159e652abb3b0759a73670b980c1bf8fbb3647aaa78da4362ae1de7f1f3b85"
+        },
+        {
+          "path": "docs/CORPOWARS-CONTINUITY.md",
+          "blob": "3682867400662f963a4bdc0cd23c035bed8d9099",
+          "sha256": "e580711006cac959f24ecd53e68e8434581f5c7f73a456fc9980db28f1972df7"
+        },
+        {
+          "path": "docs/SHARED-UNIVERSE.md",
+          "blob": "7bbc056f6f284e793a03c18627bebaa42055e584",
+          "sha256": "54046576fe277551b6cf4673f947244f5581fe33a2bde71725336cccb0344964"
+        },
+        {
+          "path": "docs/SHIPYARD.md",
+          "blob": "89a1ded5a5609d637f8a08bdf5641add83184d75",
+          "sha256": "7c9fd966c3b6e7eb9d1aa60332223f0f3e6d7f3c2cdb076a5abe312b53b9e981"
+        },
+        {
+          "path": "evidence/fv-006a/frames.json",
+          "blob": "2ce55cfa4ae8c80391258c36d7c323dd39df780f",
+          "sha256": "7185bcbcfa46202899f498ee5b73b17d9a574b05dd23bf6184261b4b446a3567"
+        },
+        {
+          "path": "src/controls.js",
+          "blob": "a13029b06e548fbf40d382cb2a321d51a19f6553",
+          "sha256": "9a1582a6600f11ed8c406af6801c95912a2858850b2bb310c30cbcb2760ac94c"
+        },
+        {
+          "path": "src/fleet.js",
+          "blob": "da8909afe65f31597e18ecec545d105bc9334a20",
+          "sha256": "af4cbf2e5da18542a606efc238fa3ea6173ede5816bf2073922e17e3098c889f"
+        },
+        {
+          "path": "src/freight.js",
+          "blob": "9fc71ce38f9c279ad48c1367a52480df575ddbb8",
+          "sha256": "c871dd1b0409e796ccb1212342fd74ad0318bba781fdb8c51312b14c8edf1c60"
+        },
+        {
+          "path": "src/orbit-sky.js",
+          "blob": "8f009f2bcfe520f4f27acb58508e284e6e0b1ff3",
+          "sha256": "bc9f1d3dd48186bcfe11264dcac62cf56f75529e62fbedc657e86c23af290ae3"
+        },
+        {
+          "path": "src/pilot-devices.js",
+          "blob": "ff644b042c6058b310636493c51075d8c5348715",
+          "sha256": "7d4e339f3bc82e69f1adc89378b11be12fa5f103472d1d0de15756302f3aada1"
+        },
+        {
+          "path": "src/under-combat.js",
+          "blob": "d2a78881af4de8ee935b6d59489b293788e3b0b5",
+          "sha256": "679fc0163003593a2e360c7c002d9c6433c96eafd234a3558e789de375d21bfd"
+        }
+      ]
+    }
+  ]
+}

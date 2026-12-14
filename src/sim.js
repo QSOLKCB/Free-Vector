@@ -140,7 +140,7 @@ function finish(g, status, reason) {
   event(g, status, g.pos);
 }
 
-function steer(g, input) {
+export function steer(g, input) {
   const q = new Quaternion().fromArray(g.q);
   const rotation = new Quaternion();
   const desired = [input.pitch, input.yaw, input.roll];
@@ -165,7 +165,7 @@ function steer(g, input) {
   return nose.normalize();
 }
 
-function engines(g, input) {
+export function engines(g, input) {
   const { min, acceleration, braking, ignition } = g.profile??LIMITS;
   const { max, boost } = g.atmosphere?limitsAt(g):g.profile??LIMITS;
   g.throttle = Math.max(0, bounded(g.throttle + bounded(input.throttle) * 0.8 / HZ));

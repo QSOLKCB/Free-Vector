@@ -1,0 +1,40 @@
+{
+  "format": "free-vector.capital-ledger.v1",
+  "scope": "Synthetic receipts, including 12 historical bounty packets per opening. No simulated flight or human time claim.",
+  "fixture": {
+    "source": "evidence/fv-006b/voyage/traded.json",
+    "syntheticTradeLegs": 90,
+    "revision": 373,
+    "credits": 403725,
+    "vessel": "airframe:v2/0",
+    "station": "cinderEast",
+    "bytes": 91270,
+    "sha256": "b64feb77012b50e7b6c74e05cb8042dc838fc383cd2a948cad512d2e53f00c49"
+  },
+  "histories": 1000,
+  "worlds": {
+    "cinder": 143,
+    "iskra": 143,
+    "vesper": 143,
+    "aurelia": 143,
+    "pelagos": 143,
+    "brimstone": 143,
+    "noctis": 142
+  },
+  "hulls": {
+    "shrike": 334,
+    "longhaul": 333,
+    "resolute": 333
+  },
+  "orders": 8000,
+  "retries": 8000,
+  "refusals": 15000,
+  "interruptions": 2000,
+  "restores": 1000,
+  "reopenedRetries": 1000,
+  "credited": 6644410,
+  "salvage": 1003,
+  "escorts": 500,
+  "traceSha256": "ce343a3964ba106724c759dc7ac64c3a338e0162a133d651cc9fa8588e540bab",
+  "status": "PASS"
+}

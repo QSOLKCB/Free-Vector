@@ -1,6 +1,35 @@
 # The Shipyard · Independent Pilot
 
-**Pick a job for your next ship.** At every surface concourse you can inspect the whole fleet, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
+**Pick a job for your next ship.** At every surface concourse you can inspect the regular airframes, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
+
+## External moorings · Capital Fleet
+
+**Back up your captain first.** Join the Orbital Network and dock at the eastern commercial yard on your world. On Cinder Reach that is **Sawtooth Yards**. Open **Fleet** with no outstanding booking. Take the regular ship out from the carrier deck or select **Buy & board**. The checkout shows the full price and your remaining cash. There is no trade-in, loan or rank requirement for a heavy purchase.
+
+| Command | Role | CR | HP | Shield per sector | Freight reserve | Heavy sockets |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Shrike | Corvette, quick escort | 150,000 | 390 | 65 | 48 | 2 |
+| Longhaul | Heavy transport, largest convoy fee | 200,000 | 500 | 60 | 168 | 2 |
+| Resolute | Frigate, sustained broadside fire | 275,000 | 680 | 90 | 94 | 3 |
+
+Choose **Convoy escort** for a [commercial assignment](ECONOMY.md#fleet-duty-and-freight-reservations). To see how a different class handles before spending credits, use Fleet Academy. The destroyer, cruiser, battleship and carrier have no dealership orders.
+
+Each yard has one mooring per owner per heavy class. At the same yard you can change command for free and keep your entire fleet. Look below the local offers to see remote vessels. A stored hull retains its serial, armour condition, fittings and station. You must visit it to take command.
+
+Heavy deployments start and end at the same external slip in the local orbital patrol area. A heavy has no access to the small-craft gate, trade lanes, atmosphere, surface or underground. **Board your regular ship** to resume ordinary commerce, change worlds or descend. Your original ship is always available at that yard while a heavy is selected. Its personal hold, ammunition and fittings stay on board. The emergency route from a lost fighter deck is the same yard's external slip.
+
+### Heavy outfitter
+
+| Upgrade | CR | Effect |
+| --- | ---: | --- |
+| Prism screens | 12,000 | Sector capacity ×1.5, rounded to the nearest whole point |
+| Arc servos | 16,000 | Articulated turret cooldown ×0.75, leaving fixed batteries unchanged |
+| Flux plant | 9,000 | Power recovery ×1.5 |
+| Freight cradle | 10,000 | Convoy reserve ×1.5, raising the fee on successful escorts |
+
+Each fitting uses one socket on the selected heavy. Each type fits once. Removing a fitting sells it to that yard at 70% of its purchase price. Heavy fittings have no connection to fighter tiers or station lockers. Repairs restore missing hull at 6 CR per point. Damage to the fitted ship persists on a successful return. If repairs are unaffordable, switch back to your regular ship and earn the difference. The [logbook](CAREER-COMPATIBILITY.md#capital-fleet--optional-v3-orders) retains its existing ticket and backup rules.
+
+## Regular ships
 
 The first table lists the original Cinder Reach surface dealers. Each remote hub has its own stock. **System** lists the locations of parked hulls and stored kits. Carriers accept every hull in the roster with a legal personal load. Only the active hull travels. A vessel parked at Floe Exchange remains there when another vessel travels to Brimstone.
 
@@ -91,7 +120,7 @@ Pulse is permanent. Each installed weapon uses one powered mount and some fittin
 
 Rank uses the highest verified fleet net worth, starting from the actual migrated checkpoint. Equipping or selling a ship does not take away a rank already earned. Cash still limits purchases. The opening courier payment and Swift exchange remain possible in one trip. The price curve gives the interceptor and explorer a place near the observed 37,180-credit checkpoint. One captain's history cannot establish typical earnings or justify a time gate. Compare the [four scripted routes](../evidence/fv-005d/progression.json) with live flights before changing the prices.
 
-The five manufacturers are local Free-Vector brands. The keys in [MAKERS](../src/fleet.js) are stable within the fleet catalogue. No relationship to a CorpoWars character or historical event is implied. Freight is measured in hold units. Deep-space navigation and capital operations remain future work. Interplanetary travel still uses the paid carrier network. See [technology and source identities](SHIPYARD-SOURCES.md).
+The five manufacturers are local Free-Vector brands. The keys in [MAKERS](../src/fleet.js) are stable within the fleet catalogue. No relationship to a CorpoWars character or historical event is implied. Freight is measured in hold units. Deep-space navigation remains future work. Capital operations are confined to local duty from an eastern yard. Interplanetary travel still uses the paid carrier network. See [technology and source identities](SHIPYARD-SOURCES.md).
 
 ## Backups
 

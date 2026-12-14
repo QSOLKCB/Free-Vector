@@ -6,6 +6,7 @@
 // No browser state, rendering, randomness or wall clock enters these rules.
 import { ALL_HULLS as FLEET, ALL_KITS as KITS, fitStats } from './fleet.js';
 import { checkFleet, fleetOrder, fleetOrders, fleetWorth, upgradePilot } from './fleet-ledger.js';
+import { capitalFields, capitalOrder, capitalWorth, checkCapital } from './capital-ledger.js';
 import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { STATIONS, WORLDS } from './worlds.js';
@@ -61,7 +62,7 @@ export const cargoUsed = p => Object.values(p.cargo).reduce((s, n) => s + n, 0) 
 export const cargoFree = p => (p.version>=2?fitStats(p):frame(p)).cargo - cargoUsed(p);
 export const equipmentValue = p => p.equipment.reduce((s, id) => s + stock(p)[id].price, 0);
 export function netWorth(p) {
-  if(p.version>=2)return fleetWorth(p);
+  if(p.version>=2)return fleetWorth(p)+(p.capital?capitalWorth(p):0);
   const cargo = Object.entries(p.cargo).reduce((s, [id, n]) => s + GOODS[id].price * n, 0);
   return p.credits + tradeIn(HULLS[p.hull].price + equipmentValue(p)) + cargo;
 }
@@ -429,6 +430,12 @@ function charge(p, cost) {
 }
 
 function apply(p, action) {
+  if(validId(capitalFields,action.type)){
+    const text=capitalOrder(p,action,charge,check);
+    if(action.type==='capitalFlight')marketDay(p);
+    return text;
+  }
+  check(!p.capital?.active,'Board your regular ship at the capital yard first.');
   if(networkPort(p,p.station)){
     check(p.berth?.domain==='orbit'&&p.berth.id===p.station&&NETWORK_PORTS[p.station].world===p.world,
       'Invalid network checkpoint.');
@@ -493,8 +500,9 @@ export function transact(player, action) {
     const fleet=player.version>=2;
     const order=fleet&&fleetOrders.includes(action?.type) ||
       player.version===3&&action?.type==='transfer';
-    check(action && (order||validId(fields, action.type)), 'Unknown command.');
-    const keys = order?['id']:fields[action.type].slice();
+    const capital=player.version===3&&validId(capitalFields,action?.type);
+    check(action && (order||capital||validId(fields, action.type)), 'Unknown command.');
+    const keys = order?['id']:capital?capitalFields[action.type]:fields[action.type].slice();
     if (action.type === 'flight') {
       if(player.version===3&&Object.hasOwn(action,'outpost'))keys.push('outpost');
       for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
@@ -506,6 +514,7 @@ export function transact(player, action) {
     draft.rev++;
     if(fleet){
       checkFleet(draft,check);
+      if(draft.capital)checkCapital(draft,check);
       check(cargoFree(draft)>=0,'Not enough hold space for cargo and sealed freight.');
       draft.peakWorth=Math.max(player.peakWorth,netWorth(draft));
       check(count(draft.peakWorth),'Invalid career high-water mark.');

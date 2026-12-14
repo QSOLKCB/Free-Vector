@@ -1,0 +1,144 @@
+{
+  "historical": {
+    "sha256": "11d86232c06524333b2cce9378d452a6a71e135fc9165f1acc5f73a43c8ecd9e",
+    "legs": {
+      "ascent": {
+        "credits": 17194,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/6",
+        "ticks": 4715,
+        "frames": 711,
+        "claims": {
+          "bounty": 7,
+          "salvage": 5
+        },
+        "kills": 7,
+        "delta": 4750,
+        "union": 39
+      },
+      "exchange": {
+        "credits": 17194,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/7",
+        "ticks": 5463,
+        "frames": 264,
+        "claims": {},
+        "kills": 0,
+        "delta": 0,
+        "union": 39
+      },
+      "delivery": {
+        "credits": 19256,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/12",
+        "ticks": 1913,
+        "frames": 129,
+        "claims": {},
+        "kills": 1,
+        "delta": 2324,
+        "union": 47
+      },
+      "return": {
+        "credits": 19438,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/14",
+        "ticks": 11910,
+        "frames": 1364,
+        "claims": {},
+        "kills": 0,
+        "delta": 0,
+        "union": 47
+      }
+    },
+    "price": 2324,
+    "credits": 19438,
+    "balances": {
+      "cash": 35502500,
+      "water": 503,
+      "provisions": 569,
+      "rawore": 527,
+      "fuel": 568,
+      "alloys": 523,
+      "medgel": 523,
+      "machinery": 506,
+      "crystals": 227,
+      "cultures": 192,
+      "circuits": 241
+    },
+    "applied": 11,
+    "ticks": 24001,
+    "screenshots": 22,
+    "frames": 2468
+  },
+  "merged": {
+    "sha256": "11d86232c06524333b2cce9378d452a6a71e135fc9165f1acc5f73a43c8ecd9e",
+    "legs": {
+      "ascent": {
+        "credits": 17644,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/6",
+        "ticks": 4717,
+        "frames": 737,
+        "claims": {
+          "bounty": 8,
+          "salvage": 5
+        },
+        "kills": 8,
+        "delta": 5200,
+        "union": 40
+      },
+      "exchange": {
+        "credits": 18094,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/7",
+        "ticks": 5454,
+        "frames": 948,
+        "claims": {
+          "bounty": 1
+        },
+        "kills": 1,
+        "delta": 450,
+        "union": 41
+      },
+      "delivery": {
+        "credits": 20168,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/12",
+        "ticks": 1914,
+        "frames": 365,
+        "claims": {},
+        "kills": 1,
+        "delta": 2336,
+        "union": 49
+      },
+      "return": {
+        "credits": 20350,
+        "receipt": "9e03231d327cff9a1ec8d74103d8c801/14",
+        "ticks": 11909,
+        "frames": 1990,
+        "claims": {},
+        "kills": 0,
+        "delta": 0,
+        "union": 49
+      }
+    },
+    "price": 2336,
+    "credits": 20350,
+    "balances": {
+      "cash": 35502500,
+      "water": 503,
+      "provisions": 569,
+      "rawore": 527,
+      "fuel": 568,
+      "alloys": 523,
+      "medgel": 523,
+      "machinery": 506,
+      "crystals": 227,
+      "cultures": 192,
+      "circuits": 241
+    },
+    "applied": 11,
+    "ticks": 23994,
+    "screenshots": 22,
+    "frames": 4040
+  },
+  "differenceCR": {
+    "ascentBounty": 450,
+    "exchangeBounty": 450,
+    "courierReputation": 12,
+    "total": 912
+  }
+}

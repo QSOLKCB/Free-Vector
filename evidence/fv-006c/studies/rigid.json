@@ -1,0 +1,44 @@
+{
+  "scope": "Mathematical checks only. Exact instantaneous angular motion around one axis and a separate fixed-orientation translating plane. No game physics or rotating collision claim.",
+  "counts": {
+    "samples": 6561,
+    "omissionDivergences": 5832,
+    "relativeMismatches": 0,
+    "planeCrossings": 6561,
+    "strictlyInside": 1701,
+    "exactRim": 324,
+    "outside": 4536
+  },
+  "missingTerm": {
+    "offset": [
+      50,
+      0,
+      0
+    ],
+    "localVelocity": [
+      0,
+      0,
+      0
+    ],
+    "originVelocity": [
+      13,
+      -7,
+      21
+    ],
+    "omega": [
+      0,
+      0,
+      "2"
+    ],
+    "actual": [
+      "13",
+      "93",
+      21
+    ],
+    "omittingRotation": [
+      "13",
+      "-7",
+      21
+    ]
+  }
+}

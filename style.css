@@ -563,3 +563,44 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
   #port .oc-overview .pd-courseplan p{line-height:1.32}
   #port .oc-overview .oc-book{padding-block:10px}
 }
+
+/* Fleet Academy and external moorings */
+.features{display:grid;grid-template-columns:auto auto}
+#academy{grid-column:1/-1;grid-row:1;justify-content:flex-start;border-left:4px solid #ff7546;
+  padding:1.2vw 1.55vw;background:linear-gradient(110deg,#452331f7,#0c1b2ef5 70%);font:italic 900 clamp(14px,1.42vw,25px) Arial;letter-spacing:.02em}
+#academy:hover,#academy:focus-visible{background:#553047;transform:translateY(-2px)}
+#academy svg{color:#ff986d;width:80px}
+#academy small{display:block;color:#ffac86;letter-spacing:.13em;font:700 11px monospace;margin-bottom:6px}
+#academy em{margin-left:auto;text-transform:none;font:normal 13px/1.35 Arial;max-width:14ch;color:#c4e6eb}
+#actions.fleet-courses{margin-top:14px}
+#actions.fleet-courses button[id]{min-height:72px;padding:10px}
+#actions.fleet-courses button:last-child{grid-column:auto}
+#port .pd-tabs.fy-tabs{grid-template-columns:repeat(10,minmax(0,1fr))}
+#port .pd-tabs.fy-active{grid-template-columns:1fr 1fr}
+#port #port-tab-fleet{color:#ffab80}
+#port #port-tab-fleet[aria-current]{border-color:#ff8655}
+.fy{display:grid;gap:14px;margin:7px auto;max-width:1200px}
+.fy-top,.fy-depart,.fy-kit{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.fy-top>div,.fy-depart label,.fy-kit span{flex:1}
+.fy-depart{align-items:end}
+.fy-models,.fy-kits{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.fy-kits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fy-model,.fy-kit{padding:14px;background:linear-gradient(120deg,#153547ed,#08192df5);border:1px solid var(--line)}
+.fy-model{border-top:3px solid #467386}
+.fy-model.fy-on{border-top-color:#ff784a;background:linear-gradient(120deg,#4c2b33,#111e30)}
+.fy-model p,#port .fy-note{line-height:1.4;margin:4px 0;color:#c6deeb}
+#port .fy h3{margin:6px 0;font-size:1.25em}
+#port .fy-model button{margin-top:12px;width:100%}
+#port .fy button{white-space:normal}
+@media(max-width:1100px){
+ #port .pd-tabs.fy-tabs{grid-template-columns:repeat(5,1fr)}
+ #academy em{display:none}
+ #academy svg{width:52px}
+}
+@media(max-aspect-ratio:1/1),(max-width:820px){
+ .features{width:min(88vw,440px);grid-template-columns:1fr 1fr 1fr}
+ #academy{grid-column:auto;grid-row:auto;justify-content:center;min-height:38px;font-size:clamp(10px,2.6vw,13px)}
+ #academy small,#academy svg{display:none}
+ .fy-models,.fy-kits{grid-template-columns:1fr}
+ .fy-top,.fy-depart,.fy-kit{align-items:stretch;flex-direction:column}
+}

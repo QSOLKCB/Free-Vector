@@ -1,0 +1,59 @@
+# Capital Fleet technology and design sources
+
+The central change from IRONWAKE is visible on the first attack run. A pilot can pass over a corvette, strike the upper face of its shields and come around beneath the hull. A horizontal bearing alone cannot identify the sector, the mount that has a clear shot or the carrier entrance. Those decisions use Free-Vector's three-dimensional flight frame and its existing 120 Hz clock.
+
+## Gameplay references
+
+| Reading | Decision in Free-Vector |
+| --- | --- |
+| [Wing Commander III, 3DO playguide, PDF page 5](https://download.wcnews.com/files/manuals/Wing%20Commander%20III%203DO%20-%20Playguide.pdf#page=5) | The communications controls distinguish orders to a wingman from requesting a landing. Keep optional escort orders separate from guidance home. A command can start the approach. Service requires an actual aperture crossing. |
+| [David L. Craddock's interview with the Rebel Galaxy developers, 12 December 2015](https://episodiccontentmag.com/2015/12/12/doubledamage2/) | Cycling every turret became cumbersome as the fleet grew. Group commands by function. The pilot can change target policy across mounts while each turret retains its own aim, condition and firing cycle. Direct first-person turret control remains outside this build. |
+| [Matt Miller's Rebel Galaxy preview, 12 May 2015](https://gameinformer.com/games/rebel_galaxy/b/playstation4/archive/2015/05/12/hands-on-with-double-damage-games-39-outer-space-adventure.aspx) | A long side-on pass rewards positioning. Let the pilot choose between a forward shot and bringing a broadside to bear. Here the bank must clear its own hull, the captain can pitch and roll, and temporary deflection costs power while leaving the batteries available. |
+
+These are gameplay observations. The hulls, encounters, layout, presentation and text are local work. No commercial game files, characters, stories, art or source code enter the distribution.
+
+## Reuse and rejection
+
+The [OFFLINE-GAMES source study](../evidence/fv-006c/studies/offline.md) covers IRONWAKE, VAGRANT STARS, their notices, tests, and the [development guide at the inspected revision](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/HOW_TO_MAKE_OFFLINE_GAMES.md). The site builder includes that guide. The Git copy supplied the reviewed bytes. Earlier economic and control adaptations remain documented in [Independent Pilot](OFFLINE-GAMES-CONVERGENCE.md).
+
+| Source at OFFLINE-GAMES revision `2ccc87108316327ff19b622d62952114d555aee7` | Adaptation and boundary |
+| --- | --- |
+| [IRONWAKE simulation](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/IRONWAKE/js/sim/world.js#L343-L425) and [damage order](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/IRONWAKE/js/sim/world.js#L491-L509) | [Combat](../src/capital-combat.js) adapts separate bank timers, a shared 0.3 s target search, deflection, per-sector recovery and hull spill. A 36-tick scan supplies candidates. A separate visibility test at discharge includes the parent hull. Six body-relative sectors replace the four horizontal sectors. |
+| [IRONWAKE capital geometry](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/IRONWAKE/js/sim/models.js#L152-L201) | Reuse the method of returning mount anchors alongside the hull. All seven [new hull plans](../src/capital-hulls.js) generate solids and sockets in metres. The [scene](../src/capital-view.js) builds its own plated surfaces. A donor frigate reached 38.679 units against a nominal radius of 30. Raising a donor mount by 100 left the projected point unchanged. Both observations rule out direct use of the planar collision and aiming rules. |
+| [IRONWAKE formations](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/IRONWAKE/js/sim/ai.js) and [signal director](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/IRONWAKE/js/sim/encounters.js) | The [encounter simulator](../src/capital.js) distinguishes haulers, attack runs, side-on manoeuvres, escorts and withdrawal. Rosters and carrier inventories limit reinforcements. An east-yard departure selects the encounter. The existing atmospheric director runs independently. |
+| [VAGRANT STARS steering](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/VAGRANT_STARS/js/sim/ai.js#L18-L115) and [shot admission](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/VAGRANT_STARS/js/sim/world.js#L527-L572) | Leader-local slots, staggered target decisions and breakaway behaviour inform the wing. Debit charge and rounds only on an accepted launch. The player-centred static query and single-box contact approximation cannot cover a separate duel across the formation. All battle participants remain potential blockers. |
+| [VAGRANT STARS approach checks](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/VAGRANT_STARS/js/sim/hazards.js#L5-L17) and [HUD](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/VAGRANT_STARS/js/hud.js#L51-L101) | Check the path and available clearance, including the craft footprint. The [carrier rules](../src/carrier.js) admit a stationary aperture with strict rim clearance. The [tactical overlay](../src/capital-hud.js) separates combat selection and recovery marks from commercial navigation. |
+| [IRONWAKE fitting and purchase](https://github.com/QSOLKCB/OFFLINE-GAMES/blob/2ccc87108316327ff19b622d62952114d555aee7/IRONWAKE/js/sim/player.js#L56-L138) | Preserve yard capability, compatibility and cash checks. [Capital ownership](../src/capital-ledger.js) adds a separate vessel serial instead of replacing the fighter or clamping its remaining ammunition. A convoy is a tactical objective. Survival creates no commodity delivery. The procedural mine drops and industry economy remain outside FV-006C. |
+
+The [historical income study](../evidence/fv-006c/studies/income.json) started at 19,438 credits. Its mixed recorder and trade fixture first reached the proposed 550,000, 850,000 and 1,250,000 credit budgets at 126, 198 and 294 synthetic legs. The chosen prices of 150,000, 200,000 and 275,000 came within reach at 30, 42 and 60 legs on that same route. These are synthetic 30,000-tick settlement inputs. They measure neither a human player's acquisition time nor a guaranteed income rate. The test pilot used for browser qualification is a separate funded fixture.
+
+## Supporting projects
+
+The [supporting study](../evidence/fv-006c/studies/refs.md) records file-level decisions and continuity constraints. Every repository below carries an Apache-2.0 root licence. GALAXY's file-level MPL-2.0 exceptions remain upstream. The local [OFFLINE-GAMES notice](../OFFLINE-GAMES-NOTICE.txt) remains part of the package instructions. No new vendor package, asset download, remote service or runtime dependency is required.
+
+| Read-only repository and commit | Applied rule and excluded scope |
+| --- | --- |
+| [FOUNDRY](https://github.com/QSOLKCB/FOUNDRY/tree/366eeb755ec2dfcaad4fa8af287f48352a447064) · `366eeb755ec2dfcaad4fa8af287f48352a447064` | Inspect transformed geometry, bounds and disposal separately. [Local geometry checks](../scripts/capital-geometry.js) exercise metre-scale hulls. No preview rescaling, external GLB, SDK or FOUNDRY certification. |
+| [GALAXY](https://github.com/QSOLKCB/GALAXY/tree/f219bb427b3a9b0c93900169d903f48f410ae67a) · `f219bb427b3a9b0c93900169d903f48f410ae67a` | Keep decorative sampling separate from simulated actors and use Free-Vector's own sky. Omit the VORTEX-derived renderer, sampler, gravity solver and UFF data. |
+| [VANILLAJS](https://github.com/QSOLKCB/VANILLAJS/tree/a44fba969df9af058d778e92fea87824ffb574f8) · `a44fba969df9af058d778e92fea87824ffb574f8` | Neutral rearming, input edges and relative translation inform the tests. Retain Universal Pilot and the local flight law. A translating box alone cannot certify arbitrary rotation. |
+| [OPT](https://github.com/QSOLKCB/OPT/tree/90ac117a0cf9473b48f8a045bdb02fffce5941c8) · `90ac117a0cf9473b48f8a045bdb02fffce5941c8` | Apply conservative rejection before compound contact, distinguish immutable designs from mutable ship state, retain failed measurements. A three-track targeting budget is a gameplay rule. It never prunes physical blockers. No donor benchmark transfers. |
+| [4XGAMES](https://github.com/QSOLKCB/4XGAMES/tree/214827c22daa06b223386990ddd6885d9c22c342) · `214827c22daa06b223386990ddd6885d9c22c342` | Keep hull, fitted ship, vessel serial and fleet assignment distinct. Omit turn-based combat, empire resource accounts and strategic movement. |
+| [INVARIANT PR #20](https://github.com/QSOLKCB/INVARIANT/tree/a7f19e1f9f1abea05912727d055a8cd84cb60abb) · `a7f19e1f9f1abea05912727d055a8cd84cb60abb` | INV-012 separates inventories, cash and transaction identity. INV-013 compares command histories under common rules. INV-014 covers fixed orientation and constant origin drift. Preserve the [Vesper counterexample](COORDINATE-FRAMES.md). |
+| [INVARIANT carrier references](https://github.com/QSOLKCB/INVARIANT/tree/eeaffa40ff2243c8350b72304ec45f6e3d502802) · `eeaffa40ff2243c8350b72304ec45f6e3d502802` | A separate reference check covers instantaneous rigid-frame motion under INV-016 and the disjoint fighter partition under INV-017. The game checks event freshness separately. Docking still requires station keeping. |
+| [CorpoWars](https://github.com/QSOLKCB/CorpoWars/tree/289ba406e56fbc983b27613005bc12fedfeb6752) · `289ba406e56fbc983b27613005bc12fedfeb6752` and [CorpoWars3d](https://github.com/QSOLKCB/CorpoWars3d/tree/5701949e4ef7047b715db808b777450c3bf49d53) · `5701949e4ef7047b715db808b777450c3bf49d53` | The [continuity record](CORPOWARS-CONTINUITY.md) leaves story outcomes open. The local Resolute frigate has no identity link to VOIDWARD's TAS Resolute. No name grants title, shared faction standing or story continuity. |
+
+The [Free-Vector baseline](https://github.com/QSOLKCB/Free-Vector/tree/dd44c938d60f884b22478517175094e128464929) already assigns Leviathan and Sovereign to playable craft, Wayfarer to orbital traffic and Helix Sentinel to an underground guardian. New heavy keys preserve these names and the [original catalogue](../evidence/fv-006c/studies/inventory.json).
+
+## Repeat the source check
+
+The two manifests record 42 [OFFLINE-GAMES files](../evidence/fv-006c/studies/offline.json) and 64 [supporting and baseline files](../evidence/fv-006c/studies/refs.json). The [separate carrier record](../evidence/fv-006c/carrier-reference.json) covers nine files at the second INVARIANT revision. All include commit, tree, path, Git blob and SHA-256. The carrier record retains the upstream failed rotation check and its correction. Neither upstream tests nor pre-implementation probes count toward gameplay qualification.
+
+From Free-Vector, point `DONORS` to a directory of local Git clones named as in those manifests. Include both INVARIANT revisions in its clone. The Free-Vector checkout must contain the merged FV-006B revision. The checker reads Git objects, so no branch switch is necessary.
+
+```sh
+uv run --no-project python evidence/fv-006c/studies/source_check.py "$DONORS" .
+uv run --no-project python scripts/carrier-reference.py "$DONORS/INVARIANT" > /tmp/fv-carrier-reference.json
+cmp /tmp/fv-carrier-reference.json evidence/fv-006c/carrier-reference.json
+```
+
+The second command runs the eight pinned upstream tests in a temporary directory. Byte comparison of that record uses the recorded Python version. Free-Vector independently exercises the [fighter partition and rigid-frame checks](../scripts/carrier-corpus.js) and [turret and shield cases](../scripts/turret-corpus.js).

@@ -1,0 +1,1059 @@
+{
+  "sourceSha256": "b0b6b0924a03d2677f76009fec888c99444fd5a514c039d96088a7f495f94a7a",
+  "scenario": "Historical docked Kestrel. Synthetic 30,000-tick landings without incidental earnings or combat. No change to save file.",
+  "runs": [
+    {
+      "style": "recorder",
+      "opening": {
+        "legs": 0,
+        "credits": 19438,
+        "rank": 3,
+        "rev": 13
+      },
+      "thresholds": {
+        "105000": {
+          "legs": 32,
+          "credits": 109844,
+          "rank": 7,
+          "rev": 77
+        },
+        "126000": {
+          "legs": 38,
+          "credits": 127784,
+          "rank": 7,
+          "rev": 89
+        },
+        "150000": {
+          "legs": 46,
+          "credits": 151704,
+          "rank": 7,
+          "rev": 105
+        },
+        "200000": {
+          "legs": 64,
+          "credits": 205524,
+          "rank": 8,
+          "rev": 141
+        },
+        "250000": {
+          "legs": 80,
+          "credits": 253364,
+          "rank": 9,
+          "rev": 173
+        },
+        "275000": {
+          "legs": 88,
+          "credits": 277284,
+          "rank": 9,
+          "rev": 189
+        },
+        "320000": {
+          "legs": 104,
+          "credits": 325124,
+          "rank": 10,
+          "rev": 221
+        },
+        "390000": {
+          "legs": 126,
+          "credits": 390904,
+          "rank": 10,
+          "rev": 265
+        },
+        "550000": {
+          "legs": 180,
+          "credits": 552364,
+          "rank": 11,
+          "rev": 373
+        },
+        "850000": {
+          "legs": 280,
+          "credits": 851364,
+          "rank": 12,
+          "rev": 573
+        },
+        "1250000": {
+          "legs": 414,
+          "credits": 1252024,
+          "rank": 12,
+          "rev": 841
+        }
+      },
+      "history": [
+        {
+          "legs": 10,
+          "credits": 45708,
+          "rank": 5,
+          "rev": 33
+        },
+        {
+          "legs": 20,
+          "credits": 74180,
+          "rank": 6,
+          "rev": 53
+        },
+        {
+          "legs": 30,
+          "credits": 103864,
+          "rank": 6,
+          "rev": 73
+        },
+        {
+          "legs": 40,
+          "credits": 133764,
+          "rank": 7,
+          "rev": 93
+        },
+        {
+          "legs": 50,
+          "credits": 163664,
+          "rank": 8,
+          "rev": 113
+        },
+        {
+          "legs": 60,
+          "credits": 193564,
+          "rank": 8,
+          "rev": 133
+        },
+        {
+          "legs": 70,
+          "credits": 223464,
+          "rank": 8,
+          "rev": 153
+        },
+        {
+          "legs": 80,
+          "credits": 253364,
+          "rank": 9,
+          "rev": 173
+        },
+        {
+          "legs": 90,
+          "credits": 283264,
+          "rank": 9,
+          "rev": 193
+        },
+        {
+          "legs": 100,
+          "credits": 313164,
+          "rank": 9,
+          "rev": 213
+        },
+        {
+          "legs": 110,
+          "credits": 343064,
+          "rank": 10,
+          "rev": 233
+        },
+        {
+          "legs": 120,
+          "credits": 372964,
+          "rank": 10,
+          "rev": 253
+        },
+        {
+          "legs": 130,
+          "credits": 402864,
+          "rank": 10,
+          "rev": 273
+        },
+        {
+          "legs": 140,
+          "credits": 432764,
+          "rank": 10,
+          "rev": 293
+        },
+        {
+          "legs": 150,
+          "credits": 462664,
+          "rank": 10,
+          "rev": 313
+        },
+        {
+          "legs": 160,
+          "credits": 492564,
+          "rank": 11,
+          "rev": 333
+        },
+        {
+          "legs": 170,
+          "credits": 522464,
+          "rank": 11,
+          "rev": 353
+        },
+        {
+          "legs": 180,
+          "credits": 552364,
+          "rank": 11,
+          "rev": 373
+        },
+        {
+          "legs": 190,
+          "credits": 582264,
+          "rank": 11,
+          "rev": 393
+        },
+        {
+          "legs": 200,
+          "credits": 612164,
+          "rank": 11,
+          "rev": 413
+        },
+        {
+          "legs": 210,
+          "credits": 642064,
+          "rank": 11,
+          "rev": 433
+        },
+        {
+          "legs": 220,
+          "credits": 671964,
+          "rank": 11,
+          "rev": 453
+        },
+        {
+          "legs": 230,
+          "credits": 701864,
+          "rank": 12,
+          "rev": 473
+        },
+        {
+          "legs": 240,
+          "credits": 731764,
+          "rank": 12,
+          "rev": 493
+        },
+        {
+          "legs": 250,
+          "credits": 761664,
+          "rank": 12,
+          "rev": 513
+        },
+        {
+          "legs": 260,
+          "credits": 791564,
+          "rank": 12,
+          "rev": 533
+        },
+        {
+          "legs": 270,
+          "credits": 821464,
+          "rank": 12,
+          "rev": 553
+        },
+        {
+          "legs": 280,
+          "credits": 851364,
+          "rank": 12,
+          "rev": 573
+        },
+        {
+          "legs": 290,
+          "credits": 881264,
+          "rank": 12,
+          "rev": 593
+        },
+        {
+          "legs": 300,
+          "credits": 911164,
+          "rank": 12,
+          "rev": 613
+        },
+        {
+          "legs": 310,
+          "credits": 941064,
+          "rank": 12,
+          "rev": 633
+        },
+        {
+          "legs": 320,
+          "credits": 970964,
+          "rank": 12,
+          "rev": 653
+        },
+        {
+          "legs": 330,
+          "credits": 1000864,
+          "rank": 12,
+          "rev": 673
+        },
+        {
+          "legs": 340,
+          "credits": 1030764,
+          "rank": 12,
+          "rev": 693
+        },
+        {
+          "legs": 350,
+          "credits": 1060664,
+          "rank": 12,
+          "rev": 713
+        },
+        {
+          "legs": 360,
+          "credits": 1090564,
+          "rank": 12,
+          "rev": 733
+        },
+        {
+          "legs": 370,
+          "credits": 1120464,
+          "rank": 12,
+          "rev": 753
+        },
+        {
+          "legs": 380,
+          "credits": 1150364,
+          "rank": 12,
+          "rev": 773
+        },
+        {
+          "legs": 390,
+          "credits": 1180264,
+          "rank": 12,
+          "rev": 793
+        },
+        {
+          "legs": 400,
+          "credits": 1210164,
+          "rank": 12,
+          "rev": 813
+        },
+        {
+          "legs": 410,
+          "credits": 1240064,
+          "rank": 12,
+          "rev": 833
+        }
+      ],
+      "journalSha256": "b744eac252f69b1e3bbc107130e6cdcc0fe78eec47e4de85e58d5c53964221a9",
+      "bytes": 236955,
+      "conserved": {
+        "cash": 35502500,
+        "water": 503,
+        "provisions": 569,
+        "rawore": 527,
+        "fuel": 568,
+        "alloys": 523,
+        "medgel": 523,
+        "machinery": 506,
+        "crystals": 227,
+        "cultures": 192,
+        "circuits": 241
+      },
+      "replayed": true
+    },
+    {
+      "style": "recorder + trade",
+      "opening": {
+        "legs": 0,
+        "credits": 19438,
+        "rank": 3,
+        "rev": 13
+      },
+      "thresholds": {
+        "105000": {
+          "legs": 20,
+          "credits": 110409,
+          "rank": 7,
+          "rev": 93
+        },
+        "126000": {
+          "legs": 24,
+          "credits": 127937,
+          "rank": 7,
+          "rev": 109
+        },
+        "150000": {
+          "legs": 30,
+          "credits": 152925,
+          "rank": 7,
+          "rev": 133
+        },
+        "200000": {
+          "legs": 42,
+          "credits": 202917,
+          "rank": 8,
+          "rev": 181
+        },
+        "250000": {
+          "legs": 54,
+          "credits": 254261,
+          "rank": 9,
+          "rev": 229
+        },
+        "275000": {
+          "legs": 60,
+          "credits": 280241,
+          "rank": 9,
+          "rev": 253
+        },
+        "320000": {
+          "legs": 70,
+          "credits": 321813,
+          "rank": 9,
+          "rev": 293
+        },
+        "390000": {
+          "legs": 88,
+          "credits": 395649,
+          "rank": 10,
+          "rev": 365
+        },
+        "550000": {
+          "legs": 126,
+          "credits": 554965,
+          "rank": 11,
+          "rev": 517
+        },
+        "850000": {
+          "legs": 198,
+          "credits": 852669,
+          "rank": 12,
+          "rev": 805
+        },
+        "1250000": {
+          "legs": 294,
+          "credits": 1250749,
+          "rank": 12,
+          "rev": 1189
+        }
+      },
+      "history": [
+        {
+          "legs": 10,
+          "credits": 68297,
+          "rank": 6,
+          "rev": 53
+        },
+        {
+          "legs": 20,
+          "credits": 110409,
+          "rank": 7,
+          "rev": 93
+        },
+        {
+          "legs": 30,
+          "credits": 152925,
+          "rank": 7,
+          "rev": 133
+        },
+        {
+          "legs": 40,
+          "credits": 194585,
+          "rank": 8,
+          "rev": 173
+        },
+        {
+          "legs": 50,
+          "credits": 236245,
+          "rank": 9,
+          "rev": 213
+        },
+        {
+          "legs": 60,
+          "credits": 280241,
+          "rank": 9,
+          "rev": 253
+        },
+        {
+          "legs": 70,
+          "credits": 321813,
+          "rank": 9,
+          "rev": 293
+        },
+        {
+          "legs": 80,
+          "credits": 362649,
+          "rank": 10,
+          "rev": 333
+        },
+        {
+          "legs": 90,
+          "credits": 403725,
+          "rank": 10,
+          "rev": 373
+        },
+        {
+          "legs": 100,
+          "credits": 446737,
+          "rank": 10,
+          "rev": 413
+        },
+        {
+          "legs": 110,
+          "credits": 488309,
+          "rank": 11,
+          "rev": 453
+        },
+        {
+          "legs": 120,
+          "credits": 529969,
+          "rank": 11,
+          "rev": 493
+        },
+        {
+          "legs": 130,
+          "credits": 571629,
+          "rank": 11,
+          "rev": 533
+        },
+        {
+          "legs": 140,
+          "credits": 614417,
+          "rank": 11,
+          "rev": 573
+        },
+        {
+          "legs": 150,
+          "credits": 655485,
+          "rank": 11,
+          "rev": 613
+        },
+        {
+          "legs": 160,
+          "credits": 697145,
+          "rank": 12,
+          "rev": 653
+        },
+        {
+          "legs": 170,
+          "credits": 738805,
+          "rank": 12,
+          "rev": 693
+        },
+        {
+          "legs": 180,
+          "credits": 779873,
+          "rank": 12,
+          "rev": 733
+        },
+        {
+          "legs": 190,
+          "credits": 820733,
+          "rank": 12,
+          "rev": 773
+        },
+        {
+          "legs": 200,
+          "credits": 861001,
+          "rank": 12,
+          "rev": 813
+        },
+        {
+          "legs": 210,
+          "credits": 902661,
+          "rank": 12,
+          "rev": 853
+        },
+        {
+          "legs": 220,
+          "credits": 945673,
+          "rank": 12,
+          "rev": 893
+        },
+        {
+          "legs": 230,
+          "credits": 987333,
+          "rank": 12,
+          "rev": 933
+        },
+        {
+          "legs": 240,
+          "credits": 1027809,
+          "rank": 12,
+          "rev": 973
+        },
+        {
+          "legs": 250,
+          "credits": 1069469,
+          "rank": 12,
+          "rev": 1013
+        },
+        {
+          "legs": 260,
+          "credits": 1110521,
+          "rank": 12,
+          "rev": 1053
+        },
+        {
+          "legs": 270,
+          "credits": 1151589,
+          "rank": 12,
+          "rev": 1093
+        },
+        {
+          "legs": 280,
+          "credits": 1192657,
+          "rank": 12,
+          "rev": 1133
+        },
+        {
+          "legs": 290,
+          "credits": 1234085,
+          "rank": 12,
+          "rev": 1173
+        }
+      ],
+      "journalSha256": "ce7f22a91af23a4f3f4f4421767a32a18e1e88a58b06feca5e673c1974e59a74",
+      "bytes": 260004,
+      "conserved": {
+        "cash": 35502500,
+        "water": 503,
+        "provisions": 569,
+        "rawore": 527,
+        "fuel": 568,
+        "alloys": 523,
+        "medgel": 523,
+        "machinery": 506,
+        "crystals": 227,
+        "cultures": 192,
+        "circuits": 241
+      },
+      "replayed": true
+    },
+    {
+      "style": "trade",
+      "opening": {
+        "legs": 0,
+        "credits": 19438,
+        "rank": 3,
+        "rev": 13
+      },
+      "thresholds": {
+        "105000": {
+          "legs": 60,
+          "credits": 106115,
+          "rank": 7,
+          "rev": 193
+        },
+        "126000": {
+          "legs": 78,
+          "credits": 126371,
+          "rank": 7,
+          "rev": 247
+        },
+        "150000": {
+          "legs": 98,
+          "credits": 150659,
+          "rank": 7,
+          "rev": 307
+        },
+        "200000": {
+          "legs": 140,
+          "credits": 201091,
+          "rank": 8,
+          "rev": 433
+        },
+        "250000": {
+          "legs": 184,
+          "credits": 251651,
+          "rank": 9,
+          "rev": 565
+        },
+        "275000": {
+          "legs": 206,
+          "credits": 275331,
+          "rank": 9,
+          "rev": 631
+        },
+        "320000": {
+          "legs": 244,
+          "credits": 320187,
+          "rank": 9,
+          "rev": 745
+        },
+        "390000": {
+          "legs": 308,
+          "credits": 391651,
+          "rank": 10,
+          "rev": 937
+        },
+        "550000": {
+          "legs": 442,
+          "credits": 550771,
+          "rank": 11,
+          "rev": 1339
+        }
+      },
+      "history": [
+        {
+          "legs": 10,
+          "credits": 42027,
+          "rank": 5,
+          "rev": 43
+        },
+        {
+          "legs": 20,
+          "credits": 55667,
+          "rank": 5,
+          "rev": 73
+        },
+        {
+          "legs": 30,
+          "credits": 68499,
+          "rank": 6,
+          "rev": 103
+        },
+        {
+          "legs": 40,
+          "credits": 80259,
+          "rank": 6,
+          "rev": 133
+        },
+        {
+          "legs": 50,
+          "credits": 92019,
+          "rank": 6,
+          "rev": 163
+        },
+        {
+          "legs": 60,
+          "credits": 106115,
+          "rank": 7,
+          "rev": 193
+        },
+        {
+          "legs": 70,
+          "credits": 117787,
+          "rank": 7,
+          "rev": 223
+        },
+        {
+          "legs": 80,
+          "credits": 128723,
+          "rank": 7,
+          "rev": 253
+        },
+        {
+          "legs": 90,
+          "credits": 139899,
+          "rank": 7,
+          "rev": 283
+        },
+        {
+          "legs": 100,
+          "credits": 153011,
+          "rank": 7,
+          "rev": 313
+        },
+        {
+          "legs": 110,
+          "credits": 164683,
+          "rank": 8,
+          "rev": 343
+        },
+        {
+          "legs": 120,
+          "credits": 176443,
+          "rank": 8,
+          "rev": 373
+        },
+        {
+          "legs": 130,
+          "credits": 188203,
+          "rank": 8,
+          "rev": 403
+        },
+        {
+          "legs": 140,
+          "credits": 201091,
+          "rank": 8,
+          "rev": 433
+        },
+        {
+          "legs": 150,
+          "credits": 212259,
+          "rank": 8,
+          "rev": 463
+        },
+        {
+          "legs": 160,
+          "credits": 224019,
+          "rank": 8,
+          "rev": 493
+        },
+        {
+          "legs": 170,
+          "credits": 235779,
+          "rank": 9,
+          "rev": 523
+        },
+        {
+          "legs": 180,
+          "credits": 246947,
+          "rank": 9,
+          "rev": 553
+        },
+        {
+          "legs": 190,
+          "credits": 257907,
+          "rank": 9,
+          "rev": 583
+        },
+        {
+          "legs": 200,
+          "credits": 268275,
+          "rank": 9,
+          "rev": 613
+        },
+        {
+          "legs": 210,
+          "credits": 280035,
+          "rank": 9,
+          "rev": 643
+        },
+        {
+          "legs": 220,
+          "credits": 293147,
+          "rank": 9,
+          "rev": 673
+        },
+        {
+          "legs": 230,
+          "credits": 304907,
+          "rank": 9,
+          "rev": 703
+        },
+        {
+          "legs": 240,
+          "credits": 315483,
+          "rank": 9,
+          "rev": 733
+        },
+        {
+          "legs": 250,
+          "credits": 327243,
+          "rank": 10,
+          "rev": 763
+        },
+        {
+          "legs": 260,
+          "credits": 338395,
+          "rank": 10,
+          "rev": 793
+        },
+        {
+          "legs": 270,
+          "credits": 349563,
+          "rank": 10,
+          "rev": 823
+        },
+        {
+          "legs": 280,
+          "credits": 360731,
+          "rank": 10,
+          "rev": 853
+        },
+        {
+          "legs": 290,
+          "credits": 372259,
+          "rank": 10,
+          "rev": 883
+        },
+        {
+          "legs": 300,
+          "credits": 383427,
+          "rank": 10,
+          "rev": 913
+        },
+        {
+          "legs": 310,
+          "credits": 394003,
+          "rank": 10,
+          "rev": 943
+        },
+        {
+          "legs": 320,
+          "credits": 405531,
+          "rank": 10,
+          "rev": 973
+        },
+        {
+          "legs": 330,
+          "credits": 418835,
+          "rank": 10,
+          "rev": 1003
+        },
+        {
+          "legs": 340,
+          "credits": 430363,
+          "rank": 10,
+          "rev": 1033
+        },
+        {
+          "legs": 350,
+          "credits": 441531,
+          "rank": 10,
+          "rev": 1063
+        },
+        {
+          "legs": 360,
+          "credits": 453291,
+          "rank": 10,
+          "rev": 1093
+        },
+        {
+          "legs": 370,
+          "credits": 465443,
+          "rank": 11,
+          "rev": 1123
+        },
+        {
+          "legs": 380,
+          "credits": 477203,
+          "rank": 11,
+          "rev": 1153
+        },
+        {
+          "legs": 390,
+          "credits": 489107,
+          "rank": 11,
+          "rev": 1183
+        },
+        {
+          "legs": 400,
+          "credits": 499739,
+          "rank": 11,
+          "rev": 1213
+        },
+        {
+          "legs": 410,
+          "credits": 511499,
+          "rank": 11,
+          "rev": 1243
+        },
+        {
+          "legs": 420,
+          "credits": 523259,
+          "rank": 11,
+          "rev": 1273
+        },
+        {
+          "legs": 430,
+          "credits": 534691,
+          "rank": 11,
+          "rev": 1303
+        },
+        {
+          "legs": 440,
+          "credits": 548419,
+          "rank": 11,
+          "rev": 1333
+        },
+        {
+          "legs": 450,
+          "credits": 558459,
+          "rank": 11,
+          "rev": 1363
+        },
+        {
+          "legs": 460,
+          "credits": 570219,
+          "rank": 11,
+          "rev": 1393
+        },
+        {
+          "legs": 470,
+          "credits": 581979,
+          "rank": 11,
+          "rev": 1423
+        },
+        {
+          "legs": 480,
+          "credits": 594723,
+          "rank": 11,
+          "rev": 1453
+        },
+        {
+          "legs": 490,
+          "credits": 606483,
+          "rank": 11,
+          "rev": 1483
+        },
+        {
+          "legs": 500,
+          "credits": 616731,
+          "rank": 11,
+          "rev": 1513
+        },
+        {
+          "legs": 510,
+          "credits": 628043,
+          "rank": 11,
+          "rev": 1543
+        },
+        {
+          "legs": 520,
+          "credits": 639355,
+          "rank": 11,
+          "rev": 1573
+        },
+        {
+          "legs": 530,
+          "credits": 651115,
+          "rank": 11,
+          "rev": 1603
+        },
+        {
+          "legs": 540,
+          "credits": 662259,
+          "rank": 11,
+          "rev": 1633
+        },
+        {
+          "legs": 550,
+          "credits": 674211,
+          "rank": 11,
+          "rev": 1663
+        },
+        {
+          "legs": 560,
+          "credits": 685739,
+          "rank": 12,
+          "rev": 1693
+        },
+        {
+          "legs": 570,
+          "credits": 697267,
+          "rank": 12,
+          "rev": 1723
+        },
+        {
+          "legs": 580,
+          "credits": 709027,
+          "rank": 12,
+          "rev": 1753
+        },
+        {
+          "legs": 590,
+          "credits": 720339,
+          "rank": 12,
+          "rev": 1783
+        },
+        {
+          "legs": 600,
+          "credits": 732099,
+          "rank": 12,
+          "rev": 1813
+        }
+      ],
+      "journalSha256": "3fc568ad83678f7564154e1618ea5c62b92d51f1d5308d1855d290f7d01acd8b",
+      "bytes": 349054,
+      "conserved": {
+        "cash": 35502500,
+        "water": 503,
+        "provisions": 569,
+        "rawore": 527,
+        "fuel": 568,
+        "alloys": 523,
+        "medgel": 523,
+        "machinery": 506,
+        "crystals": 227,
+        "cultures": 192,
+        "circuits": 241
+      },
+      "replayed": true
+    }
+  ]
+}

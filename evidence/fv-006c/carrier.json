@@ -1,0 +1,568 @@
+{
+  "format": "free-vector.carrier.v1",
+  "reference": "INV-016 / INV-017",
+  "frames": {
+    "forwardInverse": 1944,
+    "analyticDerivatives": 45,
+    "limits": {
+      "positionM": 1e-7,
+      "velocityMps": 1e-9
+    },
+    "maximum": {
+      "positionM": 2.9096725029376103e-12,
+      "velocityMps": 1.1746159600534156e-12
+    },
+    "missingAngularTerm": {
+      "anchor": {
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "vel": [
+          5,
+          0,
+          0
+        ],
+        "omega": [
+          0,
+          0,
+          2
+        ],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "offset": [
+        3,
+        0,
+        0
+      ],
+      "speed": [
+        5,
+        6,
+        0
+      ],
+      "incorrectRelativeVelocity": [
+        0,
+        6,
+        0
+      ]
+    }
+  },
+  "aperture": {
+    "gate": {
+      "pos": [
+        0,
+        0,
+        -350
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "radius": 65
+    },
+    "stationaryTrials": 1024,
+    "admitted": 512,
+    "refused": 512,
+    "deniedWhileMoving": 2048
+  },
+  "complement": {
+    "shortHistories": 4681,
+    "seededHistories": 1024,
+    "accepted": 20782,
+    "refused": 60762,
+    "events": {
+      "launch": 6616,
+      "loss": 8877,
+      "return": 2723,
+      "recover": 1542,
+      "reinforce": 1024
+    },
+    "carrierLosses": 512,
+    "endStateDigest": "5060589724ed1c53dd7cce5e14e4afe15079ca3bc367e0fa23dab01cb9b61ab1"
+  },
+  "sorties": [
+    {
+      "fault": "none",
+      "events": [
+        {
+          "tick": 272,
+          "type": "launch",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840,
+            23500,
+            -54515
+          ],
+          "source": "watch/ark",
+          "vel": [
+            0,
+            0,
+            -195
+          ],
+          "wingman": true
+        },
+        {
+          "tick": 1542,
+          "type": "return",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840.416164744565,
+            23500.0894764142,
+            -54549.89892545338
+          ],
+          "carrier": "watch/ark"
+        },
+        {
+          "tick": 1782,
+          "type": "recover",
+          "id": "watch/ark",
+          "pos": [
+            26840,
+            23500,
+            -54200
+          ],
+          "fighter": "watch/ark/fighter/1"
+        },
+        {
+          "tick": 3565,
+          "type": "dock",
+          "id": "pilot",
+          "pos": [
+            26840,
+            23500,
+            -54549.33817700248
+          ],
+          "dock": "watch/ark",
+          "vel": [
+            0,
+            0,
+            125
+          ],
+          "hp": 100,
+          "previous": [
+            26840,
+            23500,
+            -54550.37984366914
+          ],
+          "gate": [
+            26840,
+            23500,
+            -54550
+          ],
+          "radius": 65,
+          "craftRadius": 9.3
+        }
+      ],
+      "ticks": 3565,
+      "final": {
+        "available": [
+          "watch/ark/fighter/2",
+          "watch/ark/fighter/3",
+          "watch/ark/fighter/4",
+          "watch/ark/fighter/1"
+        ],
+        "airborne": [],
+        "recovery": [],
+        "destroyed": []
+      }
+    },
+    {
+      "fault": "destroyed while airborne",
+      "events": [
+        {
+          "tick": 272,
+          "type": "launch",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840,
+            23500,
+            -54515
+          ],
+          "source": "watch/ark",
+          "vel": [
+            0,
+            0,
+            -195
+          ],
+          "wingman": true
+        },
+        {
+          "tick": 641,
+          "type": "divert",
+          "id": "slip/cinderEast",
+          "pos": [
+            28090,
+            23500,
+            -54200
+          ]
+        },
+        {
+          "tick": 3853,
+          "type": "dock",
+          "id": "pilot",
+          "pos": [
+            28089.290007932454,
+            23500,
+            -54199.66950107224
+          ],
+          "dock": "slip/cinderEast",
+          "vel": [
+            0.6844144335631216,
+            0,
+            124.99812629348943
+          ],
+          "hp": 100,
+          "previous": [
+            28089.28430447884,
+            23500,
+            -54200.711152124684
+          ],
+          "gate": [
+            28090,
+            23500,
+            -54200
+          ],
+          "radius": 275,
+          "craftRadius": 9.3
+        }
+      ],
+      "ticks": 3853,
+      "final": {
+        "available": [],
+        "airborne": [
+          "watch/ark/fighter/1"
+        ],
+        "recovery": [],
+        "destroyed": [
+          "watch/ark/fighter/2",
+          "watch/ark/fighter/3",
+          "watch/ark/fighter/4"
+        ]
+      }
+    },
+    {
+      "fault": "disabled bay",
+      "events": [
+        {
+          "tick": 272,
+          "type": "launch",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840,
+            23500,
+            -54515
+          ],
+          "source": "watch/ark",
+          "vel": [
+            0,
+            0,
+            -195
+          ],
+          "wingman": true
+        },
+        {
+          "tick": 641,
+          "type": "divert",
+          "id": "slip/cinderEast",
+          "pos": [
+            28090,
+            23500,
+            -54200
+          ]
+        },
+        {
+          "tick": 3853,
+          "type": "dock",
+          "id": "pilot",
+          "pos": [
+            28089.290007932454,
+            23500,
+            -54199.66950107224
+          ],
+          "dock": "slip/cinderEast",
+          "vel": [
+            0.6844144335631216,
+            0,
+            124.99812629348943
+          ],
+          "hp": 100,
+          "previous": [
+            28089.28430447884,
+            23500,
+            -54200.711152124684
+          ],
+          "gate": [
+            28090,
+            23500,
+            -54200
+          ],
+          "radius": 275,
+          "craftRadius": 9.3
+        }
+      ],
+      "ticks": 3853,
+      "final": {
+        "available": [
+          "watch/ark/fighter/2",
+          "watch/ark/fighter/3",
+          "watch/ark/fighter/4"
+        ],
+        "airborne": [
+          "watch/ark/fighter/1"
+        ],
+        "recovery": [],
+        "destroyed": []
+      }
+    },
+    {
+      "fault": "destroyed in recovery",
+      "events": [
+        {
+          "tick": 272,
+          "type": "launch",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840,
+            23500,
+            -54515
+          ],
+          "source": "watch/ark",
+          "vel": [
+            0,
+            0,
+            -195
+          ],
+          "wingman": true
+        },
+        {
+          "tick": 1542,
+          "type": "return",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840.416164744565,
+            23500.0894764142,
+            -54549.89892545338
+          ],
+          "carrier": "watch/ark"
+        },
+        {
+          "tick": 1543,
+          "type": "divert",
+          "id": "slip/cinderEast",
+          "pos": [
+            28090,
+            23500,
+            -54200
+          ]
+        },
+        {
+          "tick": 3853,
+          "type": "dock",
+          "id": "pilot",
+          "pos": [
+            28089.290007932454,
+            23500,
+            -54199.66950107224
+          ],
+          "dock": "slip/cinderEast",
+          "vel": [
+            0.6844144335631216,
+            0,
+            124.99812629348943
+          ],
+          "hp": 100,
+          "previous": [
+            28089.28430447884,
+            23500,
+            -54200.711152124684
+          ],
+          "gate": [
+            28090,
+            23500,
+            -54200
+          ],
+          "radius": 275,
+          "craftRadius": 9.3
+        }
+      ],
+      "ticks": 3853,
+      "final": {
+        "available": [],
+        "airborne": [],
+        "recovery": [],
+        "destroyed": [
+          "watch/ark/fighter/2",
+          "watch/ark/fighter/3",
+          "watch/ark/fighter/4",
+          "watch/ark/fighter/1"
+        ]
+      }
+    },
+    {
+      "fault": "fighter loss",
+      "events": [
+        {
+          "tick": 272,
+          "type": "launch",
+          "id": "watch/ark/fighter/1",
+          "pos": [
+            26840,
+            23500,
+            -54515
+          ],
+          "source": "watch/ark",
+          "vel": [
+            0,
+            0,
+            -195
+          ],
+          "wingman": true
+        },
+        {
+          "tick": 641,
+          "type": "launch",
+          "id": "watch/ark/fighter/2",
+          "pos": [
+            26840,
+            23500,
+            -54515
+          ],
+          "source": "watch/ark",
+          "vel": [
+            0,
+            0,
+            -195
+          ],
+          "wingman": true
+        },
+        {
+          "tick": 1627,
+          "type": "return",
+          "id": "watch/ark/fighter/2",
+          "pos": [
+            26839.99637270422,
+            23499.99922012292,
+            -54549.47032596214
+          ],
+          "carrier": "watch/ark"
+        },
+        {
+          "tick": 1867,
+          "type": "recover",
+          "id": "watch/ark",
+          "pos": [
+            26840,
+            23500,
+            -54200
+          ],
+          "fighter": "watch/ark/fighter/2"
+        },
+        {
+          "tick": 3565,
+          "type": "dock",
+          "id": "pilot",
+          "pos": [
+            26840,
+            23500,
+            -54549.33817700248
+          ],
+          "dock": "watch/ark",
+          "vel": [
+            0,
+            0,
+            125
+          ],
+          "hp": 100,
+          "previous": [
+            26840,
+            23500,
+            -54550.37984366914
+          ],
+          "gate": [
+            26840,
+            23500,
+            -54550
+          ],
+          "radius": 65,
+          "craftRadius": 9.3
+        }
+      ],
+      "ticks": 3565,
+      "final": {
+        "available": [
+          "watch/ark/fighter/3",
+          "watch/ark/fighter/4",
+          "watch/ark/fighter/2"
+        ],
+        "airborne": [],
+        "recovery": [],
+        "destroyed": [
+          "watch/ark/fighter/1"
+        ]
+      }
+    },
+    {
+      "fault": "early diversion",
+      "events": [
+        {
+          "tick": 1,
+          "type": "divert",
+          "id": "slip/cinderEast",
+          "pos": [
+            28090,
+            23500,
+            -54200
+          ]
+        },
+        {
+          "tick": 1357,
+          "type": "dock",
+          "id": "pilot",
+          "pos": [
+            28090.044459537345,
+            23500,
+            -54199.81575639766
+          ],
+          "dock": "slip/cinderEast",
+          "vel": [
+            -0.04281022578573636,
+            0,
+            124.99999266913807
+          ],
+          "hp": 100,
+          "previous": [
+            28090.044816289224,
+            23500,
+            -54200.85742300323
+          ],
+          "gate": [
+            28090,
+            23500,
+            -54200
+          ],
+          "radius": 275,
+          "craftRadius": 9.3
+        }
+      ],
+      "ticks": 1357,
+      "final": {
+        "available": [
+          "watch/ark/fighter/1",
+          "watch/ark/fighter/2",
+          "watch/ark/fighter/3",
+          "watch/ark/fighter/4"
+        ],
+        "airborne": [],
+        "recovery": [],
+        "destroyed": []
+      }
+    }
+  ]
+}
