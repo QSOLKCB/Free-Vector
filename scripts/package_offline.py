@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE ASCENSION   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE ORBITAL NETWORK   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
@@ -105,7 +105,7 @@ Fly Expeditions > Cloudbreak for a guided ascent and dive. Choose Glasswing
 Bore for the experimental enclosed route. Free Flight and Instant Combat >
 Custom Battle can launch in the cloud deck or at 7,600 m. Fixed speeds are
 the default. Choose Classic Atmospheric for faster valley runs. Turn back
-before 12,000 m. FV-004 original keeps the previous 4 km airspace.
+before 12,000 m outside Ascension flights. FV-004 original keeps the previous 4 km airspace.
 
 Try Instant Combat > Dogfight for a quick start, or Arcade for five scored
 stages. Your best cleared stage score stays local when storage is available.
@@ -116,6 +116,15 @@ practice. Hold W and boost, follow the beacon through the clouds and dock
 at 18.5 km. Select Practise re-entry to fly home. In Independent Pilot choose
 the orbital outpost as your first bearing without an active contract. The
 last successful dock is your checkpoint. M opens the chart, N cycles gates.
+For orbital trade, export a backup in Independent Pilot. From the launch
+desk choose Join network and confirm the free charter. Try buying Machinery
+on Cinder Reach at the starting pad. Select Beacon Nine, launch and fly
+through its ring. Then choose Meridian Exchange and hold boost on approach
+to the first lane markers. The lane drives you at 800 m/s. Brake or steer
+to disengage. Fly the last 2.5 km yourself. Compare quotes before selling.
+Look for the orbital chart, contracts and specialist dealers. Peaceful
+removes pirates. Rocks and station structures remain solid. Slow to
+500 m/s or less at a telescope signal. Dock to save your discoveries.
 Free Flight starts on Frontier. Watch the radar for red patrols and blue cargo.
 Select Peaceful on the launch screen for a quiet exploration flight.
 Hostile and Warzone add more patrols. Watch your hull if your shields fail.

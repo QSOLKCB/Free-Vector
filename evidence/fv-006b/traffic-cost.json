@@ -1,0 +1,107 @@
+{
+  "bun": "1.4.5",
+  "platform": "linux",
+  "arch": "x64",
+  "workload": "Frontier, synthetic control input, simulation and checks only, no renderer",
+  "samples": [
+    {
+      "tick": 0,
+      "nsPerStep": null,
+      "nsPerTickIncludingChecks": null,
+      "heapBytesAfterGC": 19230950,
+      "rssBytes": 110858240,
+      "aircraft": 6,
+      "trackedByObserver": 0
+    },
+    {
+      "tick": 7200,
+      "nsPerStep": 215647,
+      "nsPerTickIncludingChecks": 221978,
+      "heapBytesAfterGC": 17252579,
+      "rssBytes": 120197120,
+      "aircraft": 6,
+      "trackedByObserver": 19
+    },
+    {
+      "tick": 14400,
+      "nsPerStep": 249115,
+      "nsPerTickIncludingChecks": 252958,
+      "heapBytesAfterGC": 17267969,
+      "rssBytes": 106881024,
+      "aircraft": 9,
+      "trackedByObserver": 35
+    },
+    {
+      "tick": 21600,
+      "nsPerStep": 200612,
+      "nsPerTickIncludingChecks": 204200,
+      "heapBytesAfterGC": 17432945,
+      "rssBytes": 111169536,
+      "aircraft": 9,
+      "trackedByObserver": 49
+    },
+    {
+      "tick": 28800,
+      "nsPerStep": 257216,
+      "nsPerTickIncludingChecks": 259773,
+      "heapBytesAfterGC": 17469944,
+      "rssBytes": 108605440,
+      "aircraft": 9,
+      "trackedByObserver": 60
+    },
+    {
+      "tick": 36000,
+      "nsPerStep": 278494,
+      "nsPerTickIncludingChecks": 281083,
+      "heapBytesAfterGC": 17508868,
+      "rssBytes": 108728320,
+      "aircraft": 9,
+      "trackedByObserver": 70
+    },
+    {
+      "tick": 43200,
+      "nsPerStep": 345351,
+      "nsPerTickIncludingChecks": 349118,
+      "heapBytesAfterGC": 17512789,
+      "rssBytes": 109342720,
+      "aircraft": 12,
+      "trackedByObserver": 81
+    },
+    {
+      "tick": 50400,
+      "nsPerStep": 374212,
+      "nsPerTickIncludingChecks": 377911,
+      "heapBytesAfterGC": 16867358,
+      "rssBytes": 109875200,
+      "aircraft": 12,
+      "trackedByObserver": 93
+    },
+    {
+      "tick": 57600,
+      "nsPerStep": 440676,
+      "nsPerTickIncludingChecks": 452059,
+      "heapBytesAfterGC": 16569092,
+      "rssBytes": 108453888,
+      "aircraft": 12,
+      "trackedByObserver": 101
+    },
+    {
+      "tick": 64800,
+      "nsPerStep": 545909,
+      "nsPerTickIncludingChecks": 560768,
+      "heapBytesAfterGC": 16562551,
+      "rssBytes": 108675072,
+      "aircraft": 12,
+      "trackedByObserver": 108
+    },
+    {
+      "tick": 72000,
+      "nsPerStep": 283416,
+      "nsPerTickIncludingChecks": 295784,
+      "heapBytesAfterGC": 16455885,
+      "rssBytes": 108580864,
+      "aircraft": 8,
+      "trackedByObserver": 117
+    }
+  ]
+}

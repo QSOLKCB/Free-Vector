@@ -1,0 +1,846 @@
+{
+  "status": "PASS",
+  "scope": "Seed 49619. Synthetic starting berth. Physics ticks using controller-neutral mouse commands. Peaceful except an explicit patrol target.",
+  "legs": [
+    {
+      "world": "cinder",
+      "task": "freelance",
+      "from": "cinderWest",
+      "to": "cinderEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|cinder|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|cinder|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "cinder",
+      "task": "freelance",
+      "from": "cinderEast",
+      "to": "cinderWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "cinder",
+      "task": "salvage",
+      "from": "cinderWest",
+      "to": "cinderEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/cinderWest/1/salvage/cinderEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "cinder",
+      "task": "survey",
+      "from": "cinderWest",
+      "to": "cinderEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/cinderWest/1/survey/cinderEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "cinder",
+      "task": "patrol",
+      "from": "cinderWest",
+      "to": "cinderEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/cinderWest/1/patrol/cinderEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/cinderWest/1/patrol/cinderEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "cinder",
+      "task": "courier",
+      "from": "cinderWest",
+      "to": "cinderEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    },
+    {
+      "world": "iskra",
+      "task": "freelance",
+      "from": "iskraWest",
+      "to": "iskraEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|iskra|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|iskra|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "iskra",
+      "task": "freelance",
+      "from": "iskraEast",
+      "to": "iskraWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "iskra",
+      "task": "salvage",
+      "from": "iskraWest",
+      "to": "iskraEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/iskraWest/1/salvage/iskraEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "iskra",
+      "task": "survey",
+      "from": "iskraWest",
+      "to": "iskraEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/iskraWest/1/survey/iskraEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "iskra",
+      "task": "patrol",
+      "from": "iskraWest",
+      "to": "iskraEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/iskraWest/1/patrol/iskraEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/iskraWest/1/patrol/iskraEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "iskra",
+      "task": "courier",
+      "from": "iskraWest",
+      "to": "iskraEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    },
+    {
+      "world": "vesper",
+      "task": "freelance",
+      "from": "vesperWest",
+      "to": "vesperEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|vesper|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|vesper|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "vesper",
+      "task": "freelance",
+      "from": "vesperEast",
+      "to": "vesperWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "vesper",
+      "task": "salvage",
+      "from": "vesperWest",
+      "to": "vesperEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/vesperWest/1/salvage/vesperEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "vesper",
+      "task": "survey",
+      "from": "vesperWest",
+      "to": "vesperEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/vesperWest/1/survey/vesperEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "vesper",
+      "task": "patrol",
+      "from": "vesperWest",
+      "to": "vesperEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/vesperWest/1/patrol/vesperEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/vesperWest/1/patrol/vesperEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "vesper",
+      "task": "courier",
+      "from": "vesperWest",
+      "to": "vesperEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    },
+    {
+      "world": "aurelia",
+      "task": "freelance",
+      "from": "aureliaWest",
+      "to": "aureliaEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|aurelia|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|aurelia|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "aurelia",
+      "task": "freelance",
+      "from": "aureliaEast",
+      "to": "aureliaWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "aurelia",
+      "task": "salvage",
+      "from": "aureliaWest",
+      "to": "aureliaEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/aureliaWest/1/salvage/aureliaEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "aurelia",
+      "task": "survey",
+      "from": "aureliaWest",
+      "to": "aureliaEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/aureliaWest/1/survey/aureliaEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "aurelia",
+      "task": "patrol",
+      "from": "aureliaWest",
+      "to": "aureliaEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/aureliaWest/1/patrol/aureliaEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/aureliaWest/1/patrol/aureliaEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "aurelia",
+      "task": "courier",
+      "from": "aureliaWest",
+      "to": "aureliaEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    },
+    {
+      "world": "pelagos",
+      "task": "freelance",
+      "from": "pelagosWest",
+      "to": "pelagosEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|pelagos|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|pelagos|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "pelagos",
+      "task": "freelance",
+      "from": "pelagosEast",
+      "to": "pelagosWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "pelagos",
+      "task": "salvage",
+      "from": "pelagosWest",
+      "to": "pelagosEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/pelagosWest/1/salvage/pelagosEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "pelagos",
+      "task": "survey",
+      "from": "pelagosWest",
+      "to": "pelagosEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/pelagosWest/1/survey/pelagosEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "pelagos",
+      "task": "patrol",
+      "from": "pelagosWest",
+      "to": "pelagosEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/pelagosWest/1/patrol/pelagosEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/pelagosWest/1/patrol/pelagosEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "pelagos",
+      "task": "courier",
+      "from": "pelagosWest",
+      "to": "pelagosEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    },
+    {
+      "world": "brimstone",
+      "task": "freelance",
+      "from": "brimstoneWest",
+      "to": "brimstoneEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|brimstone|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|brimstone|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "brimstone",
+      "task": "freelance",
+      "from": "brimstoneEast",
+      "to": "brimstoneWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "brimstone",
+      "task": "salvage",
+      "from": "brimstoneWest",
+      "to": "brimstoneEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/brimstoneWest/1/salvage/brimstoneEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "brimstone",
+      "task": "survey",
+      "from": "brimstoneWest",
+      "to": "brimstoneEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/brimstoneWest/1/survey/brimstoneEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "brimstone",
+      "task": "patrol",
+      "from": "brimstoneWest",
+      "to": "brimstoneEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/brimstoneWest/1/patrol/brimstoneEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/brimstoneWest/1/patrol/brimstoneEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "brimstone",
+      "task": "courier",
+      "from": "brimstoneWest",
+      "to": "brimstoneEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    },
+    {
+      "world": "noctis",
+      "task": "freelance",
+      "from": "noctisWest",
+      "to": "noctisEast",
+      "events": [
+        [
+          3836,
+          "discover",
+          "space|noctis|ark"
+        ],
+        [
+          11114,
+          "discover",
+          "space|noctis|lens"
+        ],
+        [
+          14389,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 14389,
+      "reward": 1420
+    },
+    {
+      "world": "noctis",
+      "task": "freelance",
+      "from": "noctisEast",
+      "to": "noctisWest",
+      "events": [
+        [
+          15649,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 15649,
+      "reward": 0
+    },
+    {
+      "world": "noctis",
+      "task": "salvage",
+      "from": "noctisWest",
+      "to": "noctisEast",
+      "events": [
+        [
+          1255,
+          "checkpoint",
+          "job:orbit1/49619/noctisWest/1/salvage/noctisEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 2390
+    },
+    {
+      "world": "noctis",
+      "task": "survey",
+      "from": "noctisWest",
+      "to": "noctisEast",
+      "events": [
+        [
+          1172,
+          "checkpoint",
+          "job:orbit1/49619/noctisWest/1/survey/noctisEast"
+        ],
+        [
+          3066,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 3066,
+      "reward": 1940
+    },
+    {
+      "world": "noctis",
+      "task": "patrol",
+      "from": "noctisWest",
+      "to": "noctisEast",
+      "events": [
+        [
+          132,
+          "destroy",
+          "job:orbit1/49619/noctisWest/1/patrol/noctisEast/patrol"
+        ],
+        [
+          132,
+          "checkpoint",
+          "job:orbit1/49619/noctisWest/1/patrol/noctisEast"
+        ],
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2840
+    },
+    {
+      "world": "noctis",
+      "task": "courier",
+      "from": "noctisWest",
+      "to": "noctisEast",
+      "events": [
+        [
+          2379,
+          "won",
+          null
+        ]
+      ],
+      "ticks": 2379,
+      "reward": 2090
+    }
+  ]
+}

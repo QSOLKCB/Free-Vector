@@ -1,6 +1,14 @@
 # Changelog
 
-## v0.6.1 candidate · FV-006A — The Ascension
+## v0.6.2 candidate · FV-006B — The Orbital Network
+
+- Join a free orbital charter from the Concourse. Trade at exchanges and shipyards, take a courier, salvage, survey or patrol job, and park vessels at their actual berths.
+- Follow lane lights between 21 orbital destinations. Turn away to investigate a wreck, scan a telescope or defend a hauler. Peaceful retains civilian activity.
+- Fly the Starhawk, Pathfinder, Corsair or Titan Hauler. Seven new fittings include Pulsar and Daystar emitters.
+- Preserve older receipts and the original outposts. Export a backup before joining. The v0.6.1 reader predates charter receipts.
+- Include independent clearance, flight, accounting and restoration checks plus a [packaged controller voyage](evidence/fv-006b/README.md).
+
+## v0.6.1 · FV-006A — The Ascension
 
 - Fly to local orbit and back on all seven worlds with the same controls, ship and flight. Try the dedicated Kestrel practice round trip or keep rewards in Independent Pilot.
 - Escort Union traffic, confront orbital patrols and find a probe, derelict and research pod above each world. The chart gives gate altitudes and descent directions.

@@ -18,6 +18,7 @@ PILOT = ROOT / "evidence" / "fv-005b"
 UNIVERSAL = ROOT / "evidence" / "fv-005c"
 SHIPYARD = ROOT / "evidence" / "fv-005d"
 HORIZONS = ROOT / "evidence" / "fv-006"
+NETWORK = ROOT / "evidence" / "fv-006b"
 ASCENSION = ROOT / "evidence" / "fv-006a"
 SKIES = ROOT / "evidence" / "planetary-skies"
 FRONTIER = ROOT / "evidence" / "fv-004b"
@@ -291,7 +292,7 @@ def verify_underworld(current, historic, extended):
             require(subprocess.check_output(["bun", f"scripts/{name}.js"], cwd=ROOT) ==
                     (UNDER / f"{name}.json").read_bytes(), f"Different {name} receipt")
 
-    audio = json.loads((ASCENSION / "depth-audio.json").read_bytes())
+    audio = json.loads((NETWORK / "depth-audio.json").read_bytes())
     require(audio["status"] == "PASS" and audio["transitions"] >= 1000 and not audio["errors"]
             and audio["sourceSha256"] == sha(ROOT / "src/audio.js"), "Interior acoustics")
     browser = report("underworld")
@@ -626,10 +627,145 @@ def verify_ascension(digest, extended):
     return review["zipSha256"]
 
 
+def verify_sidebar(original, digest):
+    """Compare real clicks from the same restored berth on both sides of the fix."""
+    source = sha(ASCENSION / "voyage/orbital-v3.json")
+    before, after = (json.loads((NETWORK / name / "sidebar.json").read_bytes())
+                     for name in ("sidebar-before", "sidebar"))
+    require(before["status"] == "FAIL" and len(before["errors"]) == 2 and
+            after["status"] == "PASS" and not after["errors"], "Sidebar regression outcomes")
+    for report, folder, archive, suffix in ((before, "sidebar-before", original, "-failure.jpg"),
+                                             (after, "sidebar", digest, ".jpg")):
+        require(report["zipSha256"] == archive and report["source"] == source and
+                report["offline"] and not report["unexpectedRequests"] and
+                set(report["cases"]) == {"network", "ascension"} and
+                set(report["screenshots"]) == {case + suffix for case in report["cases"]}, folder)
+        for name, expected in report["screenshots"].items():
+            require(sha(NETWORK / folder / name) == expected, folder + "/" + name)
+    for case, target, steps in (("network", "cinderWest", "open ark clear lens descent relay"),
+                                ("ascension", "orbit", "open relay survey clear salvage cache descent relay")):
+        old, new = before["cases"][case], after["cases"][case]
+        rows, failure = new["actions"], old["actions"]
+        actions = steps.split()
+        require(old["journalSha256"] == new["journalSha256"] and
+                [r["action"] for r in rows] == actions and
+                [r["action"] for r in failure] == actions[:actions.index("clear")] and
+                failure[-2]["to"] == target and failure[-1]["to"] == failure[-1]["dock"] == "pad" and
+                failure[-1]["waypoint"] is None, "Original sidebar diversion " + case)
+        for trace in (rows, failure):
+            require(len({(r["tick"], r["pending"]) for r in trace}) == 1, "Map changed flight " + case)
+        gates = {"open": "pad" if case == "ascension" else target, "descent": "pad", "relay": "orbit"}
+        for row in rows:
+            key, mark = row["action"], row["waypoint"]
+            require(row["to"] == row["dock"] == gates.get(key, target), "Sidebar destination " + key)
+            if key in gates or key == "clear":
+                require(mark is None, "Uncleared waypoint")
+            else:
+                require(mark["discovery"] == "space|cinder|" + key and len(mark["pos"]) == 3,
+                        "Missing orbital discovery " + key)
+
+
+def verify_orbital_network(digest, extended):
+    from verify_network import verify_network
+
+    def read(name):
+        return json.loads((NETWORK / (name + ".json")).read_bytes())
+
+    baseline, review = read("baseline"), read("FV-006A-Review")
+    require(sha(NETWORK / "FV-006A-Review.json") ==
+            "1c32d39dcfaf3f6b259b75f843d44953c1911a5eed435fbac473dd372c401d13" and
+            baseline["decision"] == "PASS" and baseline["merged"] ==
+            "47903953f4081ddc3dc2eb53b131996f71b88d13" and
+            baseline["candidate"] == review["commit"] and baseline["tree"] == review["tree"] and
+            baseline["zipSha256"] == review["zipSha256"] and
+            review["evidence"] == evidence_manifest(ASCENSION), "Ascension baseline or evidence changed")
+    # The original receipt was generated outside its tree. Check it even on a shallow clone.
+    history = NETWORK.parent / "fv-006b-5358eb1"
+    prior = read("FV-006B-5358eb1-Review")
+    require(sha(NETWORK / "FV-006B-5358eb1-Review.json") ==
+            "50ce73ed1751ac89bb74466f630b3eb7c0d75c65000fa23a9ef1f5b37f35b2a9" and
+            prior["commit"] == "5358eb11e0b99514c77262d1b71fc266a0e2faec" and prior["extended"] and
+            prior["evidence"] == evidence_manifest(history) and prior["zipSha256"] != digest,
+            "Original Orbital Network receipt or evidence changed")
+    verify_network(history / "voyage", prior["zipSha256"])
+    verify_sidebar(prior["zipSha256"], digest)
+    record, voyage = read("qualification"), read("voyage/voyage")
+    require(record["package"] == "Free-Vector-v0.6.2-Offline.zip" and
+            record["zipSha256"] == digest and record["owner"] == "OWNER VALIDATION REQUIRED" and
+            record["voyage"]["sha256"] == sha(NETWORK / "voyage/voyage.json") and
+            record["checkedOutputs"]["free-flight-contract"] == sha(PILOT / "free-flight.json") and
+            record["checkedOutputs"]["input-equivalence"] == sha(UNIVERSAL / "input-history.json") and
+            record["checkedOutputs"]["ascension-flight"] == sha(ASCENSION / "flights.json"),
+            "Commercial package or reference trace changed")
+    trip = record["voyage"]
+    source = record["runtimeSource"]
+    require(source["chartSha256"] == sha(ROOT / "src/chart.js") and
+            source["manifestSha256"] == read("http")["sourceSha256"] and
+            record["protected"] == {"freeFlightTicks": 57600, "ascensionLegs": 500, "syntheticInputs": 144},
+            "Reviewed runtime or protected coverage")
+    require(trip["status"] == voyage["status"] and
+            trip["ticks"] == sum(leg["last"]["tick"] for leg in voyage["legs"].values()) and
+            trip["framesObserved"] == sum(leg["samples"] for leg in voyage["legs"].values()) and
+            trip["screenshots"] == len(voyage["screenshots"]) and
+            trip["journals"] == len(voyage["journals"]) and
+            trip["externalRequests"] == len(voyage["unexpectedRequests"]) and
+            all(record["runtime"][k] == voyage[k] for k in ("chromium", "renderer")),
+            "Commercial voyage summary")
+    for name in ("browser", "sidebar/sidebar", "sidebar-before/sidebar", "http", "audio", "depth-audio",
+                 "survey-cost", "traffic-cost", "observatory", "candidate-1080", "ascension-solo", "network-solo"):
+        require(record["observations"][name] == sha(NETWORK / (name + ".json")), name)
+    for name in ("lanes", "explore", "ledger", "orbital-fleet", "survey", "traffic"):
+        require(record["newReceipts"][name] == sha(NETWORK / (name + ".json")) ==
+                prior["evidence"][name + ".json"], name)
+    for name, archive in (("candidate-1080", digest), ("ascension-solo", review["zipSha256"]),
+                          ("network-solo", digest)):
+        perf = read(name)
+        require(perf["zipSha256"] == archive and perf["softwareRequested"] and perf["living"] and
+                perf["status"] == "PASS" and perf["offline"] and "SwiftShader" in perf["gpu"] and
+                perf["first"]["quality"] == perf["last"]["quality"] == "high" and
+                perf["requestedSeconds"] == 15 and not perf["errors"] and
+                perf["drawingBuffer"] == [1920, 1080] and perf["mean60Fps"] == "FAIL", name)
+    left, right = read("ascension-solo"), read("network-solo")
+    require(all(left[k] == right[k] for k in ("gpu", "cpu", "chromium", "viewport", "warmupMs")) and
+            all(left["first"][k] == right["first"][k] for k in ("seed", "ruleset", "region", "mode", "speed")),
+            "Unmatched software benchmark settings")
+    verify_network(NETWORK / "voyage", digest)
+    for name in voyage["journals"]:
+        original = json.loads((history / "voyage" / (name + ".json")).read_bytes())
+        require(read("voyage/" + name)["player"] == original["player"], "Changed captain at " + name)
+    survey, runs, led = read("survey"), read("lanes"), read("ledger")
+    require(survey["result"] == "PASS" and len(survey["hulls"]) == 14 and
+            survey["layouts"] == survey["travel"] == survey["hullImpacts"] ==
+            survey["shotImpacts"] == 1008 and survey["interrupted"] == 168 and
+            survey["retainedVesper"]["decision"][1] < 12000, "Physical survey")
+    require(runs["status"] == "PASS" and runs["control"]["matches"] == 24 and
+            runs["dockings"] == 784 and runs["laneTrips"] == 588 and
+            len({(r["world"], r["hull"]) for r in runs["runs"]}) == 98 and
+            runs["ticks"] == sum(leg["ticks"] for r in runs["runs"] for leg in r["legs"]),
+            "Lane trace and normalized commands")
+    require(led["status"] == "PASS" and led["histories"] == 1000 and
+            led["orders"] == led["retries"] > 12000 and led["refusals"] > 16000 and
+            led["interruptions"] == led["restores"] == 2000, "Orbital settlement")
+    require(read("orbital-fleet")["status"] == read("explore")["status"] == "PASS" and
+            len(read("explore")["legs"]) == 42 and read("traffic")["patrol"]["ticks"] == 72000,
+            "Fleet, discoveries and patrol")
+    if extended:
+        for program, name in (("orbital-ledger", "ledger"), ("network-explore", "explore"),
+                              ("orbital-fleet", "orbital-fleet"), ("network-traffic", "traffic"),
+                              ("network-flight", "lanes")):
+            require(subprocess.check_output(["bun", "scripts/" + program + ".js"], cwd=ROOT) ==
+                    (NETWORK / (name + ".json")).read_bytes(), "Divergent network " + name)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "survey.json"
+            subprocess.run(["bun", "scripts/orbital-survey.js", "--metrics", path], cwd=ROOT, check=True)
+            require(json.loads(path.read_bytes()) == survey, "Divergent orbital geometry")
+    return review["zipSha256"]
+
+
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (ASCENSION / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.6.1-Offline.zip" and
+    sidecar = (NETWORK / (path.name + ".sha256")).read_text()
+    require(path.name == "Free-Vector-v0.6.2-Offline.zip" and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
@@ -648,7 +784,8 @@ def verify(path, extended=False):
     verify_shipyard(current, extended)
     verify_planets(current)
     verify_pilot(current)
-    alien = verify_ascension(digest, extended)
+    ascension = verify_orbital_network(digest, extended)
+    alien = verify_ascension(ascension, extended)
     verify_horizons(alien, (pilot, skies, universal, current), extended)
     newest = digest
     digest = (FRONTIER / "Free-Vector-v0.4.1-Offline.zip.sha256").read_text().split()[0]
@@ -663,7 +800,7 @@ def verify(path, extended=False):
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
     for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, skies), (UNIVERSAL, universal),
-                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, newest)):
+                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension), (NETWORK, newest)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -676,7 +813,7 @@ def verify(path, extended=False):
                  "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
         folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
         if name == "audio":
-            folder = ASCENSION
+            folder = NETWORK
         r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
@@ -837,7 +974,7 @@ def verify(path, extended=False):
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
     old = json.loads((UNDER / "observatory.json").read_bytes())
-    obs = json.loads((ASCENSION / "observatory.json").read_bytes())
+    obs = json.loads((NETWORK / "observatory.json").read_bytes())
     for run in (old, obs):
         require(run["status"] == "PASS" and run["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
                 [r["widthKm"] for r in run["commonRoute"]] == [18, 64, 128] and
@@ -849,7 +986,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((ASCENSION / "http.json").read_bytes())
+    http = json.loads((NETWORK / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -876,9 +1013,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v11", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v12", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(ASCENSION))
+                      evidence=evidence_manifest(NETWORK))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

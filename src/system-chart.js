@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 // Schematic carrier links. Positions on this diagram are not orbital coordinates.
 // This module projects the same read-only ticket used by the local services.
-import { STATIONS, WORLDS } from './worlds.js';
+import { WORLDS } from './worlds.js';
+import { ALL_PORTS as STATIONS } from './orbital-economy.js';
+import { networkFor } from './orbital-layout.js';
 import { PLANETS } from './planets.js';
 import { sitesFor } from './signals.js';
 import { orbitalSites, stationFor } from './orbit.js';
 import { COMMODITIES, fare, priceAt } from './network.js';
-import { FLEET, KITS } from './fleet.js';
+import { ALL_HULLS as FLEET, ALL_KITS as KITS } from './fleet.js';
 import { transact } from './career.js';
 import { confirmOrder } from './confirm.js';
 
@@ -60,16 +62,21 @@ export function systemPanel({p,to,prefs,root,button,select,selectTab,perform,pre
   const target=WORLDS[prefs.world??(p.world==='cinder'?'iskra':'cinder')];
   const local=target.id===p.world;
   const station=STATIONS[local?p.station:target.hub];
-  const sites=[...sitesFor(target.id),...orbitalSites(target.id)];
+  const network=p.network&&networkFor(target.id,p.seed);
+  const sites=[...sitesFor(target.id),...orbitalSites(target.id),...(network?.sites??[])];
+  const ports=target.ports.concat(network?network.stations.map(s=>s.id):[]);
   const found=sites.filter(s=>p.discoveries.includes(s.id));
   const stored=[];
-  for(const ship of p.hangar)if(target.ports.includes(ship.station))
+  for(const ship of p.hangar)if(ports.includes(ship.station))
     stored.push(FLEET[ship.hull].name+' at '+STATIONS[ship.station].name);
-  for(const kit of p.locker)if(target.ports.includes(kit.station))
+  for(const kit of p.locker)if(ports.includes(kit.station))
     stored.push(KITS[kit.id].name+' at '+STATIONS[kit.station].name);
   function ticket() {
     if(local)return `<p>Already docked here. Choose a local bearing on the Concourse to visit another port.</p>
       ${button('local','Flight map →',()=>selectTab('overview',to),'','primary')}`;
+    if(p.berth)return `<div class="pd-call"><b class="pd-label">Surface carrier · ${station.name}</b>
+      <p>Descend to a surface port on your planet to book passage. Today's fare with this cargo is ${money(fare(p,target.id))}.</p>
+      ${button('local','Plan descent →',()=>selectTab('overview',WORLDS[p.world].hub))}</div>`;
     const ship=FLEET[p.hull].name;
     const action={type:'transfer',id:target.id}, trial=transact(p,action);
     const price=fare(p,target.id), balance=p.credits-price;
@@ -101,7 +108,7 @@ export function systemPanel({p,to,prefs,root,button,select,selectTab,perform,pre
         ${chart(p,station.id,target)}
         <div class="pd-row pd-trace">
           ${metric(local?'Docked':'Arrival port',station.name)}
-          ${metric('Ports visited',target.ports.filter(id=>p.visited.includes(id)).length+' / '+target.ports.length)}
+          ${metric('Ports visited',ports.filter(id=>p.visited.includes(id)).length+' / '+ports.length)}
           ${metric('Discoveries',found.length+' / '+sites.length)}
         </div>
       </div>
@@ -111,7 +118,9 @@ export function systemPanel({p,to,prefs,root,button,select,selectTab,perform,pre
         ${ticket()}
       </div>
     </div>
-    <div class="pd-hold"><b class="pd-label">Local orbit · ${stationFor(target.id).name}</b>Launch from the surface to reach the service ring. Carriers arrive at surface ports.</div>
+    <div class="pd-hold"><b class="pd-label">Local orbit · ${stationFor(target.id).name}</b>
+      ${network?network.stations.map(s=>s.name).join(' · '):'Launch from the surface to reach the service ring.'}
+      Carriers arrive at surface ports.</div>
     <div class="pd-hold"><b class="pd-label">${target.name} · Hangars and lockers</b>${stored.join(' · ')||'No stored assets'}</div>
     ${found.length?'<div class="pd-hold"><b class="pd-label">Logged signals</b>'+found.map(s=>text(s.name)).join(' · ')+'</div>':''}`;
 }

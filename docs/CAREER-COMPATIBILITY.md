@@ -4,6 +4,24 @@
 
 Keep your old export. Migration and reopening a migrated captain require Web Crypto for SHA-256. Use the extracted file in a compatible desktop browser, HTTPS or the loopback HTTP server. An insecure HTTP LAN address can disable this API and cause verification to fail. The same browser and origin can read the old primary slot automatically. A file opened from a different folder may have different storage. If you see a fresh captain, choose **Independent Pilot → Logbook → Import file** and select the original export. Check credits, cargo, bookings and ship before flying. File pickers may need a click or key. Local backup and recovery also work with controller input.
 
+## Orbital Network · optional charter in v3
+
+**Export before joining.** The current game opens an Ascension save at its recorded berth, with the previous markets and receipt stream. Choose **Join network** in the Concourse and confirm **Join for free** to connect that pilot permanently. Previous versions cannot read a chartered save. Keep the older copy separately if you might return to a previous version. The game rejects an attempt to roll an active captain back to an earlier revision.
+
+The free `charter` order occupies one ordinary journal entry. The checkpoint records `network.version = 1` and `network.through` equal to the revision just before the charter. Replay rebuilds the older prefix under its original rules before applying the [fourteen opening balances](ECONOMY.md) at that exact revision. Neither viewing a chart nor flying across a domain boundary creates accounts. A repeated identical ticket returns the original receipt. A second charter at a new revision is invalid. A failed storage write leaves the older checkpoint intact.
+
+The charter preserves the recorded world, location, contract and escrow, day, discovered sites, personal hold, vessel serials, installed and stored equipment, magazines, HP, reputation, balances, pending freight and prior receipts. An active surface contract still requires its booked surface gate. The additional survey and salvage sites use `space|<world>|lens` and `space|<world>|ark`. A claim needs the right kind, world, charter and launch revision. A static site cannot masquerade as a bounty or repeatable wreck.
+
+| Physical checkpoint | Market identity | Flight action | Stored berth |
+| --- | --- | --- | --- |
+| Surface | Historical surface station | `to` is the surface ID | Absent |
+| Ascension service ring | Historical surface hub | `to` is the hub, `outpost` is `orbital:v1/<world>` | Original service ring ID |
+| Commercial exchange or yard | New independent station | `to` and `outpost` are the same ID, such as `cinderEast` | Same station ID, domain `orbit` |
+
+The last receipt and 24,000 bytes at any orbital berth remain reserved for a surface return. Booking an orbital job needs three entries and 72,000 bytes available before confirmation. The journal then protects two entries and 48,000 bytes for delivery and descent. An intervening order cannot consume those reserves. If only one entry remains, a chartered pilot can still launch from an orbital yard or exchange and land on the surface. A full log has no automatic rollover.
+
+The [compatibility tests](../tests/orbital-ledger.test.js) load the [actual Ascension export](../evidence/fv-006a/limb-pilot.json), compare all old entries and accounts, connect markets while docked in orbit, restore a booked orbital courier with stored equipment, and reject diverging histories and unchanged-total tampering. The [journal corpus](../scripts/orbital-ledger.js) injects failed writes before both charter and settlement, submits exact and conflicting retries, restores the orbital checkpoint and returns to the original surface hub using synthetic receipts.
+
 ## Ascension · optional v3 orbital records
 
 **Export before your first ascent.** Existing v1, v2 and v3 documents retain their original receipts. There is no new slot, fee or migration. Older builds cannot interpret an orbital flight receipt. Keep a pre-flight copy if you plan to reopen an earlier build.
@@ -44,6 +62,8 @@ The [entry-count boundary check](../scripts/fleet-endurance.js) moves a full v1 
 
 ~~~sh
 bun test tests/galactic-log.test.js tests/fleet-log.test.js tests/shipyard-corpus.test.js tests/orbital-berth.test.js
+bun test tests/orbital-ledger.test.js
+bun scripts/orbital-ledger.js
 bun scripts/expand-pilot.js /path/to/prior-export.json /path/to/new-copy.json
 ~~~
 

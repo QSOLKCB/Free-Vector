@@ -1,0 +1,87 @@
+{
+  "format": "free-vector.network-review.v1",
+  "package": "Free-Vector-v0.6.2-Offline.zip",
+  "zipSha256": "11d86232c06524333b2cce9378d452a6a71e135fc9165f1acc5f73a43c8ecd9e",
+  "dateAdelaide": "2026-12-15",
+  "runtimeSource": {
+    "commit": "377bb9672ae77cdd58a76e735697e9c7add85752",
+    "tree": "9ca3b8afcbe4e0ac36cb83961b814a271f03525b",
+    "chartSha256": "1eda3d3d35f9ebb7a7d79f5887975bccf62c5945fb38f26971c2ee72d0dec71b",
+    "manifestSha256": "2723edb8d09fc78e849c04dbfda438a246d203edb5f3d407ba8235fd8464593a"
+  },
+  "runtime": {
+    "bun": "1.4.5",
+    "platform": "Linux x86_64",
+    "chromium": "151.0.7922.34",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "playwright": "1.62.0",
+    "python": "3.12.16",
+    "uv": "0.13.13"
+  },
+  "tests": {
+    "status": "PASS",
+    "bun": 459,
+    "inherited": 418,
+    "assertions": 320818,
+    "files": 74,
+    "python": 4,
+    "vendor": "PASS",
+    "orbitalSidebar": {
+      "beforeFailed": 2,
+      "passed": 2,
+      "assertions": 63
+    },
+    "navigation": {
+      "passed": 44,
+      "assertions": 4915
+    }
+  },
+  "protected": {
+    "freeFlightTicks": 57600,
+    "ascensionLegs": 500,
+    "syntheticInputs": 144
+  },
+  "checkedOutputs": {
+    "free-flight-contract": "9c695480521b5960f926480408ff1ca505ce389548604090414cccfac77cc85b",
+    "input-equivalence": "8a87443e7b0acf8dd581f6cecd08d174a66b60ebf720fb674252515278120a87",
+    "ascension-flight": "319c660792bdee0bedbc7d29e8c75b831f5bbd3642508d596b7ba70a52f2648b"
+  },
+  "voyage": {
+    "status": "PASS",
+    "sha256": "c0f24c1d6a9cdeaab35a32c2b3c1d30eb53769ff3d6f6be29b8e2a9dd47de774",
+    "externalRequests": 0,
+    "framesObserved": 2468,
+    "ticks": 24001,
+    "screenshots": 22,
+    "journals": 11,
+    "controls": "Synthetic standard Gamepad API after native file import. Physical devices NOT RUN."
+  },
+  "newReceipts": {
+    "ledger": "e6472b7f5a3497f13929ed3e61639a104b638dd2887335aa33240aba231e85dd",
+    "explore": "ec42873d7f61cfc0711a6ee606ebe8f808bb3c93b78c39cd4f7dbee1d6df0bef",
+    "lanes": "69e3cdfebaa9ccdb3f024528e907d978656f6c499adecda2e1c579e22a98bdec",
+    "orbital-fleet": "c43b102054bac5bd5af322bf199a81533c6f512b74c3a6cb2ed3e06a1af9e6e3",
+    "survey": "eca0027d73d76a476ce6ed087efd445f68505726b144d92d771c5f6651327f2a",
+    "traffic": "6154a8190a7a803997f7bde9bac966655bb8e654fe7b0815611b31344ad6c815"
+  },
+  "observations": {
+    "browser": "4c12f31e2b71e6a878efe0fd30a791a6b07dcd9c49f223844782ca1529a11fe9",
+    "sidebar/sidebar": "9f60a94258f68b6b6a70cc6f1b235336a59919bed69c1f91c92c18bfd7ae6f72",
+    "sidebar-before/sidebar": "ae281fa4a730bfa2120a4969f66e7a636e9786c1cc2c8d51b9efd400c7d30c49",
+    "http": "fa66daf90116d84983c8fa173c25f0d4b1c607e27e3a8c4d3c5fd9883ca88740",
+    "audio": "94112a6d7d983662e2edc96be25508c93c8b60bbf383bbde06abdcd3b6f8417e",
+    "depth-audio": "380b7cfd944f1f62001b9b6631468cec5c6e31372503bf0986abe597d51f8d4b",
+    "survey-cost": "3dd34ec85f99d60ffcdeb3271dbd8bf706506592cd3e383fe0ce7fa9330ee5f8",
+    "traffic-cost": "c884e027107aeb5c0c31a8f291f9427e24c1244725a32f461fc4c19f922adcf0",
+    "observatory": "c053b06832df54046babce9a2855a9095762de3e376396df82c93e3ef9f9ed33",
+    "candidate-1080": "c382c8fe36614fba345ca843e2698d18d747f758b5a49ccb1ff883ad321a5310",
+    "ascension-solo": "3db563eadd1c392032991b5d42a95149daf21b591863cbad81c4981a0d7ae42d",
+    "network-solo": "06f4c7276f5c6e1c5ae15960a8abb0eaafe83f7d866cf5a394ebd39944a86c20"
+  },
+  "hardware": {
+    "gpu": "NOT RUN",
+    "peripherals": "NOT RUN",
+    "hardwareEndurance": "NOT RUN"
+  },
+  "owner": "OWNER VALIDATION REQUIRED"
+}

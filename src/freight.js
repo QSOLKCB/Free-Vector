@@ -2,6 +2,7 @@
 // advances or suspends a service. Metres, seconds, +X east, +Z south.
 import { CELL } from './terrain.js'
 import { layout } from './atlas.js'
+import { ORBIT_FLOOR } from './orbit.js'
 
 const games = new WeakMap(), worlds = new WeakMap()
 const RADIUS = 50, RANGE = 7200, HZ = 120, STRIDE = 260
@@ -121,7 +122,11 @@ function sample(route,ship,tick,eye) {
 }
 
 export function freight(g) {
-  if (!g.combat || g.combat.density==='peaceful') return []
+  if (!g.combat) return []
+  if (g.combat.density==='peaceful') {
+    // Peaceful crews follow the same clock without combat or loot.
+    return g.network && g.pos[1]>=ORBIT_FLOOR ? orbitalFreight(g).slice(0,6) : []
+  }
   let lines=games.get(g)
   if (!lines) {
     lines=worlds.get(g.terrain) ?? network(g.terrain)
@@ -136,4 +141,63 @@ export function freight(g) {
   if (traffic.length<=6) return traffic
   const range=t=>(g.pos[0]-t.pos[0])**2+(g.pos[1]-t.pos[1])**2+(g.pos[2]-t.pos[2])**2
   return traffic.sort((a,b)=>range(a)-range(b)).slice(0,6)
+}
+
+// Orbital traffic has a six-direction timetable, separate from paid freight.
+// The epoch and serial identify one departure even when the player doubles
+// back. One berth handoff at either end leaves the player aperture clear.
+const services=[
+  ['Longspur Bulk','hauler'],['Wayfarer','explorer'],['Mica Survey','research'],
+  ['Latch Salvage','salvage'],['Union Packet','shuttle'],['Foundry Lift','hauler']
+];
+const interval=32*HZ, slots=6, cruise=200;
+const schedules=new WeakMap();
+function servicesFor(g){
+  const rows=[];
+  for(const lane of g.network.lanes)for(const reverse of [false,true]){
+    const n=lane.normal.map(v=>reverse?-v:v);
+    const h=Math.hypot(n[0],n[2]);
+    // Starboard offset and an underpass below passenger traffic. Extend
+    // from the lane rings to approach buoys 600 m short of station axes.
+    const shift=[-120*n[2]/h,-320,120*n[0]/h];
+    const move=(p,d)=>p.map((v,i)=>v+shift[i]+n[i]*d);
+    const origin=move(reverse?lane.end:lane.start,-1900);
+    const destination=move(reverse?lane.start:lane.end,1900);
+    const from=reverse?lane.to:lane.from,to=reverse?lane.from:lane.to;
+    const dock=id=>id==='orbit'?g.orbit.station:g.network.stations.find(s=>s.id===id);
+    const index=rows.length;
+    const phase=(Math.imul(g.seed+17*index,2654435761)>>>0)%interval;
+    rows.push({index,origin,destination,phase,vel:n.map(x=>x*cruise),
+      duration:(lane.length+3800)*HZ/cruise,from:dock(from),to:dock(to)});
+  }
+  schedules.set(g.network,rows);
+  return rows;
+}
+
+// At 200 m/s the longest leg takes under 168 s, so a slot repeats
+// only after its previous occupant's 192 s window is closed.
+export function orbitalFreight(g){
+  const nearby=[];
+  const rows=schedules.get(g.network)??servicesFor(g);
+  for(const lane of rows){
+    const time=g.tick+lane.phase+interval*slots;
+    const latest=Math.floor(time/interval);
+    for(let serial=latest;serial>latest-slots;serial--){
+      const age=time-serial*interval;
+      if(age>=lane.duration)break;
+      const a=lane.origin,v=lane.vel,p=g.pos;
+      const x=a[0]+v[0]*age/HZ, y=a[1]+v[1]*age/HZ, z=a[2]+v[2]*age/HZ;
+      const square=(x-p[0])**2+(y-p[1])**2+(z-p[2])**2;
+      if(square>RANGE*RANGE)continue;
+      const pos=[x,y,z],d=Math.sqrt(square);
+      const [label,service]=services[(serial+lane.index+g.seed)%services.length];
+      const slot=lane.index*slots+serial%slots;
+      const id=['packet:v1',g.seed,g.worldId,g.captain.rev,lane.index,serial].join('/');
+      nearby.push({id,pos,d,service,slot,serial,kind:'cargo',air:true,radius:RADIUS,
+        faction:'faction:v1:union',name:label+' '+String(slot+1).padStart(2,'0'),
+        from:lane.from.name,to:lane.to.name,originId:lane.from.id,destinationId:lane.to.id,
+        speed:cruise,vel:lane.vel.slice(),destination:lane.destination.slice()});
+    }
+  }
+  return nearby.sort((a,b)=>a.d-b.d);
 }

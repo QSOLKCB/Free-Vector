@@ -1,0 +1,36 @@
+{
+  "runtime": "1.4.5",
+  "units": "ms",
+  "elapsed": 13006.16722,
+  "scope": "In-process wall clock, including GC. Contact uses a cold lazy index and terrain. Reject uses the same index. Pass includes independent oracles. Ride includes the 800 m/s steering fixture.",
+  "generate": {
+    "n": 1008,
+    "median": 0.693561999999929,
+    "p95": 2.159028000000035,
+    "max": 12.430036000000655
+  },
+  "ride": {
+    "n": 1008,
+    "median": 3.0543429999997898,
+    "p95": 8.390616000000136,
+    "max": 26.80728399999998
+  },
+  "pass": {
+    "n": 1008,
+    "median": 6.776099999999133,
+    "p95": 13.571979000000283,
+    "max": 26.519655000000057
+  },
+  "contact": {
+    "n": 1008,
+    "median": 0.05076599999983955,
+    "p95": 0.12540799999999308,
+    "max": 2.480513999998948
+  },
+  "reject": {
+    "n": 1008,
+    "median": 0.007640999999694031,
+    "p95": 0.02700100000038219,
+    "max": 1.3256819999996878
+  }
+}

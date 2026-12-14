@@ -1,3 +1,4 @@
+import { directedLane } from './orbital-layout.js';
 import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
 import { shortKey } from './controls.js';
@@ -267,12 +268,12 @@ export function instruments(canvas) {
     text(g.combat.density.toUpperCase(),left+14,195,14,white);
     text('6 KM',right,195,13,ice,'right');
     trafficGlyph(path,left+15,219,5,true);
-    text('DOMINION '+pad(counts.hostile),left+26,219,13,hostileColor);
+    text((g.network&&g.pos[1]>=16000?'HOSTILE ':'DOMINION ')+pad(counts.hostile),left+26,219,13,hostileColor);
     trafficGlyph(path,left+122,219,4,false);
     text('UNION '+pad(counts.cargo),right,219,13,civilianColor,'right');
     if(nearest){
       const {bearing,distance}=course(g.pos,nearest.pos);
-      text((nearest.role||nearest.kind).toUpperCase(),left+14,243,13,white,'left',87);
+      text((nearest.pirate?'PIRATE':nearest.role||nearest.kind).toUpperCase(),left+14,243,13,white,'left',87);
       text(bearing+'  '+distance,right,243,13,white,'right');
     }
     const alert=incomingContact(g,forward);
@@ -309,6 +310,20 @@ export function instruments(canvas) {
       if(descending&&!leg.dock.orbital)objective='Re-entry · '+leg.dock.name+' · '+leg.dock.pos[1]+' m';
       else if(g.orbit.practice)objective='Practice · fly through '+leg.dock.name;
       else if(leg.dock.orbital&&leg.to!==leg.from)objective='Ascent · '+leg.pending+' cr at '+leg.dock.name;
+    }
+    if(g.network&&g.pos[1]>=16000){
+      const {from,to,cleared,dock,signal}=g.career;
+      const route=g.networkOrigins.includes(from)&&dock.orbital&&from!==to?
+        directedLane(g.network,from,to):null;
+      if(!g.career.mission)objective=dock.name+' · '+g.career.pending+' cr pending';
+      if(g.lane)objective='Sling · '+range(g.lane.length-g.lane.distance)+' · steer to release';
+      else if(g.laneNotice&&g.tick-g.laneNotice.tick<240)objective=g.laneNotice.reason;
+      else if(cleared&&route&&route.start.reduce((s,n,i)=>s+(n-g.pos[i])*route.normal[i],0)>0&&
+        new Vector3(...route.start).distanceTo(new Vector3(...g.pos))<2900){
+        objective='Hold boost through the blue lane aperture';
+      }
+      if(g.career.scanWarning||signal?.kind==='survey'&&g.network.sites.includes(signal))
+        objective='Survey pass · slow to 500 m/s or less';
     }
     if(g.ruleset===5&&(['ground','guardian','firestorm'].includes(scenario)||phase==='assault')){
       const remaining=g.combat.total-g.combat.destroyed;
@@ -505,7 +520,7 @@ export function instruments(canvas) {
       const air=airReport(g), classic=air.handling==='classic-v1';
       const label={surface:'LOW AIR',cloud:'IN CLOUD',above:'ABOVE DECK',upper:'UPPER AIR',near:'NEAR SPACE',orbit:'LOCAL ORBIT'}[air.band];
       const climb=Math.round(forward.y*g.speed);
-      const speed=classic||g.orbit&&py>=CEILING?Math.round(g.boosting?air.boost:air.max)+' M/S':'FV-004';
+      const speed=g.lane?'SLING 800':classic||g.orbit&&py>=CEILING?Math.round(g.boosting?air.boost:air.max)+' M/S':'FV-004';
       const top=h-174-(combat?.maxHull?42:0);
       box(27,top,206,35);
       if(g.under?.inside){

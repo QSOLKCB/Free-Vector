@@ -131,7 +131,7 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     stop?.();
     const {player,entries}=log.snapshot, ticket=log.ticket, surfaceOnly=!log.canStage;
     stop=showPort(root,{
-      player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,surfaceOnly,
+      player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,surfaceOnly,canBookOrbit:log.canBookOrbit,
       selectTab:show,leave:back,download,restore,reset,backup,recover,
       original:log.snapshot.expansion?()=>download(true):null,
       perform(action,next,destination){

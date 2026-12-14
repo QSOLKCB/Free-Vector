@@ -4,13 +4,15 @@
 // VAGRANT_STARS/js/sim/player.js. Changes include finite double-entry markets,
 // sealed freight, integer standings, the Kestrel family and atomic draft updates.
 // No browser state, rendering, randomness or wall clock enters these rules.
-import { FLEET, KITS, fitStats } from './fleet.js';
+import { ALL_HULLS as FLEET, ALL_KITS as KITS, fitStats } from './fleet.js';
 import { checkFleet, fleetOrder, fleetOrders, fleetWorth, upgradePilot } from './fleet-ledger.js';
 import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { STATIONS, WORLDS } from './worlds.js';
 import { SITES } from './signals.js';
 import { orbitalSites, stationFor } from './orbit.js';
+import { networkChart } from './orbital-layout.js';
+import { ALL_PORTS, NETWORK_PORTS, assignment, charter } from './orbital-economy.js';
 import { COMMODITIES, advanceNetwork, jobName, lanesFor, priceAt, promoteFleet, transfer } from './network.js';
 import { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, hash, tradeIn } from './career-data.js';
 export { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES } from './career-data.js';
@@ -20,6 +22,7 @@ const ports = Object.keys(PORTS);
 const goods = Object.keys(GOODS);
 const accounts = (keys, value) => Object.fromEntries(keys.map(key => [key, value(key)]));
 const validId = (table, id) => typeof id === 'string' && Object.hasOwn(table, id);
+const networkPort=(p,id)=>p.version===3&&p.network?.version===1&&validId(NETWORK_PORTS,id);
 const count = n => Number.isSafeInteger(n) && n >= 0;
 
 export function newPlayer(seed = 1) {
@@ -84,18 +87,30 @@ export function standing(rep) {
 // Dispatch is deterministic for a dock day. The price of the reward and
 // the route are locked on acceptance. Any intervening trade retires old IDs.
 export function offers(p) {
-  if (p.mission || p.berth) return [];
-  const from = p.station, {faction, pos} = STATIONS[from], market = p.markets[from];
+  const orbital=networkPort(p,p.station);
+  if (p.mission || p.berth && !orbital) return [];
+  const from = p.station, {faction, pos} = ALL_PORTS[from], market = p.markets[from];
   const network=p.version===3?lanesFor(p.world):LANES;
   const local=p.version===3?WORLDS[p.world].ports:ports;
   const board = [];
   function post(kind, to, name, description, base, freight = {}) {
-    if(p.version===3)name=jobName(p.world,kind,name);
-    const id = ['job:v1', p.seed, from, p.rev, kind, to].join('/');
-    const metres = Math.hypot(...STATIONS[to].pos.map((x, i) => x - pos[i]));
+    if(p.version===3&&!orbital)name=jobName(p.world,kind,name);
+    const id = [orbital?'job:orbit1':'job:v1', p.seed, from, p.rev, kind, to].join('/');
+    const metres = Math.hypot(...ALL_PORTS[to].pos.map((x, i) => x - pos[i]));
     const reward = base + 120 * Math.floor(metres / 5000) + 6 * p.rep[faction];
     if (market.credits >= reward)
       board.push({id, kind, from, to, faction, reward, name, description, ...freight});
+  }
+  if(orbital){
+    const {product:good,partner:dest}=NETWORK_PORTS[from];
+    const qty=Math.min(4,market.stock[good],cargoFree(p),18-p.markets[dest].stock[good]);
+    if(qty>0)post('courier',dest,'Orbital express',
+      'Carry '+qty+' sealed lots of '+COMMODITIES[good].name+' to '+NETWORK_PORTS[dest].name+'.',
+      1050+200*qty,{good,qty});
+    post('survey',dest,'Calibrate the relay','Cross the off-axis survey beacon before docking.',1700);
+    post('salvage',dest,'Flight recorder','Recover a lost freighter log beside the lane.',2150);
+    post('patrol',dest,'Escort sweep','Defeat a hostile on this flight, then dock at the far gate.',2600);
+    return board;
   }
   const good = Object.keys(network).find(g => network[g][0] === from), dest = network[good][1];
   const shortage = 18 - p.markets[dest].stock[good];
@@ -144,7 +159,7 @@ function marketDay(p) {
 }
 
 export function maxBuy(p, good) {
-  if(p.berth)return 0;
+  if(p.berth&&!networkPort(p,p.station))return 0;
   const price = priceAt(p, p.station, good).buy;
   return Math.max(0, Math.min(p.markets[p.station].stock[good], cargoFree(p), Math.floor(p.credits / price)));
 }
@@ -226,7 +241,7 @@ function accept(p, id) {
   const origin = p.markets[m.from];
   origin.credits -= m.reward;
   if (m.kind === 'courier') origin.stock[m.good] -= m.qty;
-  return m.name + ' booked for ' + STATIONS[m.to].name + '.';
+  return m.name + ' booked for ' + ALL_PORTS[m.to].name + '.';
 }
 function abandon(p) {
   const m = p.mission;
@@ -253,7 +268,8 @@ function readEvent(p, event) {
   const subject = id.slice(prefix.length);
   const sites=p.version===3?SITES:p.version===2?ALL_SITES:DISCOVERIES;
   const site = validId(sites,subject)?sites[subject]:
-    p.version===3 && orbitalSites(p.world).find(s=>s.id===subject);
+    p.version===3 && (orbitalSites(p.world).find(s=>s.id===subject) ||
+      p.network&&networkChart(p.world).sites.find(s=>s.id===subject));
   if (site) {
     if(p.version===3&&site.world!==p.world)return null;
     return site.kind === kind && !p.discoveries.includes(subject) ? site : null;
@@ -311,7 +327,7 @@ function settleEvents(p, leg) {
   p.credits += paid;
   p.stats.earned += paid;
   p.stats.freelance += paid;
-  const {faction} = STATIONS[leg.to];
+  const {faction} = ALL_PORTS[leg.to];
   const delta = adjustRep(p, faction, points);
   let text = ' +' + paid + ' cr · ' + FACTIONS[faction].name + ' +' + delta + '.';
   if (paid < gross) text += ' Treasury exhausted.';
@@ -325,15 +341,22 @@ function settleEvents(p, leg) {
 // pickup sensors live in the simulation. Historical v3 routes bypass it.
 function checkOrbitalDistance(p,leg,outbound){
   if(p.version!==3)return;
-  const sites=orbitalSites(p.world), relay=stationFor(p.world);
+  const relay=stationFor(p.world);
+  const sites=p.network?[...orbitalSites(p.world),...networkChart(p.world).sites]:orbitalSites(p.world);
   const stops=[];
   for(const {kind,id} of leg.events??[]){
     const site=sites.find(s=>id==='v1/'+p.rev+'/'+kind+'/'+s.id);
     if(site)stops.push(site);
   }
   if(!p.berth&&!outbound&&!stops.length)return;
-  let last=(p.berth?relay:STATIONS[p.station]).pos, radius=0, minimum=0;
-  stops.push(outbound?relay:{pos:STATIONS[leg.to].pos,radius:180});
+  let last=(p.berth&&!networkPort(p,p.station)?relay:ALL_PORTS[p.station]).pos, radius=0, minimum=0;
+  const end=outbound?NETWORK_PORTS[leg.to]??relay:{pos:STATIONS[leg.to].pos,radius:180};
+  if(networkPort(p,p.station)&&p.mission){
+    const delta=end.pos.map((x,i)=>x-last[i]),length=Math.hypot(...delta);
+    const beacon=assignment(p.mission,last,end.pos,delta.map(v=>v/length),length);
+    if(beacon)stops.push(beacon);
+  }
+  stops.push(end);
   for(const next of stops){
     const d=Math.hypot(...next.pos.map((x,i)=>x-last[i]));
     minimum+=Math.max(0,d-radius-next.radius);
@@ -345,16 +368,18 @@ function checkOrbitalDistance(p,leg,outbound){
 
 function dock(p, leg) {
   const m = p.mission;
-  check(p.version===3?validId(STATIONS,leg.to)&&STATIONS[leg.to].world===p.world:
+  const arrival=networkPort(p,leg.to), departure=networkPort(p,p.station);
+  check(p.version===3?(arrival||validId(STATIONS,leg.to))&&ALL_PORTS[leg.to].world===p.world:
     validId(PORTS,leg.to),'Invalid destination.');
   // The surface hub sponsors a separate physical berth. Crossing a
   // layer never calls this function.
   const outbound=Object.hasOwn(leg,'outpost'), fromOrbit=!!p.berth;
   let relay;
+  check(!arrival||outbound,'Missing orbital berth.');
   if(outbound||fromOrbit){
-    check(p.version===3&&!m,'Complete the contract at its surface gate.');
-    relay=stationFor(p.world);
-    check(!outbound||leg.to===WORLDS[p.world].hub&&leg.outpost===relay.id,'Wrong orbital outpost.');
+    check(p.version===3&&(!m||departure&&arrival),'Complete the contract at its assigned gate.');
+    relay=arrival?NETWORK_PORTS[leg.to]:stationFor(p.world);
+    check(!outbound||(arrival||leg.to===WORLDS[p.world].hub)&&leg.outpost===relay.id,'Wrong orbital outpost.');
   }
   if (leg.to === p.station && outbound===fromOrbit) {
     // Both same-berth returns require 600 m clearance and 153 ticks.
@@ -383,10 +408,8 @@ function dock(p, leg) {
   }
   p.station = leg.to;
   if(outbound)p.berth={domain:'orbit',id:relay.id};
-  else{
-    if(fromOrbit)delete p.berth;
-    if(!p.visited.includes(leg.to))p.visited.push(leg.to);
-  }
+  else if(fromOrbit)delete p.berth;
+  if((!outbound||arrival)&&!p.visited.includes(leg.to))p.visited.push(leg.to);
   p.stats.flights++;
   p.stats.kills += leg.kills;
   p.hp = leg.hp;
@@ -406,14 +429,19 @@ function charge(p, cost) {
 }
 
 function apply(p, action) {
-  if(p.berth){
+  if(networkPort(p,p.station)){
+    check(p.berth?.domain==='orbit'&&p.berth.id===p.station&&NETWORK_PORTS[p.station].world===p.world,
+      'Invalid network checkpoint.');
+    check(action.type!=='transfer','Carrier bookings require a surface port.');
+  }else if(p.berth){
     check(p.version===3&&p.berth.domain==='orbit'&&p.berth.id===stationFor(p.world).id&&
       p.station===WORLDS[p.world].hub&&!p.mission,'Invalid orbital checkpoint.');
-    check(['flight','repair','resupply'].includes(action.type),'Surface service only. Descend to a local port.');
+    check(['flight','repair','resupply','charter'].includes(action.type),'Surface service only. Descend to a local port.');
   }
   if(p.version>=2 && fleetOrders.includes(action.type))
     return fleetOrder(p,action,levelOf(p),charge,check);
   switch (action.type) {
+    case 'charter': return charter(p,Object.keys(COMMODITIES),check);
     case 'transfer': return transfer(p,action.id,charge,check);
     case 'buy':
     case 'sell': return trade(p, action);
@@ -451,6 +479,7 @@ function validAmmo(p, ammo) {
 }
 
 const fields = {
+  charter: [],
   buy: ['good', 'qty'], sell: ['good', 'qty'], hull: ['id'], equip: ['id'], accept: ['id'],
   abandon: [], repair: [], resupply: [], flight: ['to', 'ticks', 'hp', 'ammo', 'kills', 'proof', 'lost'],
 };
@@ -482,7 +511,7 @@ export function transact(player, action) {
       check(count(draft.peakWorth),'Invalid career high-water mark.');
     }
     const traded=draft.version===3?Object.keys(COMMODITIES):goods;
-    const markets=draft.version===3?Object.keys(STATIONS):ports;
+    const markets=draft.version===3?Object.keys(draft.network?ALL_PORTS:STATIONS):ports;
     check(draft.rev <= 0x7fffffff && count(draft.rev) && count(draft.credits) &&
       count(netWorth(draft)) && Object.values(draft.stats).every(count) &&
       traded.every(g => count(draft.produced[g]) && count(draft.consumed[g])) &&

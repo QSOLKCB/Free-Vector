@@ -2,9 +2,11 @@
 
 Select **Independent Pilot** on the title screen. A fresh captain starts on Courier Deck with a Kestrel 07, 2,500 credits, an unlimited Pulse Cannon, a fully loaded Fusion Rocket launcher and fourteen spaces in the hold.
 
+For the orbital markets, choose **Concourse → Join network → Join for free**. The charter permanently connects this pilot to 14 commercial stations across all seven worlds. Your berth, ship, cash and current job stay with you. Export a backup first if you want a copy for an earlier game version. You can also join later, even from a service outpost.
+
 ## Choose a sky
 
-**System** is the departure board for seven planets. Every port accepts carrier bookings to the other six hubs. The selected destination shows the local relief, prices and terrain advisory. **Review passage** shows your current cargo, ship, fare and remaining credits. Cancel to stay put. Confirm to arrive docked and save the receipt. This is an abstract transfer. **First bearing** chooses a local flight on the same planet.
+**System** is the departure board for seven planets. Every surface port accepts carrier bookings to the other six hubs. The selected destination shows the local relief, prices and terrain advisory. **Review passage** shows your current cargo, ship, fare and remaining credits. Cancel to stay put. Confirm to arrive docked and save the receipt. This is an abstract transfer. **First bearing** chooses a local flight on the same planet.
 
 Try **Market → Machine Parts** at Courier Deck. Load five, carry them to Iskra and compare immediate sale at Floe Exchange with flying on to Polar Array. A local flight advances the trading day, so check the bid again on arrival. Return to the port where you stored a ship or a kit to collect it. The [departure board](PLANETARY-NAVIGATION.md) lists all ports. The [field guide](PLANETARY-GEOGRAPHY.md) gives underground approach coordinates.
 
@@ -49,11 +51,29 @@ Accepting a job reserves one route and its payment. Open-flight finds and bounti
 
 If you miss the ring, turn around and recross the opening. To change a booked route, cancel the job in **Contracts**. You give up the payment, return any sealed freight and lose up to four reputation with the issuer.
 
+## First orbital trading run
+
+Try this route with a fresh pilot on seed 49619. These are the actual balances in the automated Peaceful run in `tests/orbital-desk.test.js`. Other orders, dockings, encounters and reputation can change your receipts.
+
+| Leg | Action | Balance |
+| --- | --- | ---: |
+| Courier Deck | Join the network, then buy 5 Machine Parts in **Market** | 1,985 cr |
+| Surface to orbit | In **Orbit**, inspect **Meridian Exchange**, choose **Set bearing**, select Peaceful and launch. Keep the initial heading and hold throttle and boost all the way through the gate. | 1,985 cr |
+| Meridian Exchange | Sell the 5 parts for 2,840 cr | 4,825 cr |
+| Exchange outfitter | Install **Pulsar** for 850 cr. It draws energy for twin shots and falls back to Pulse when low. | 3,975 cr |
+| Exchange market | Buy 5 Fuel Cells for 190 cr. Accept **Orbital express** to take another 4 sealed lots. | 3,785 cr |
+| Exchange to Sawtooth Yards | Launch straight ahead and boost through the first hoop. Keep flying through the yard's docking ring after the lane releases you. The courier pays 2,090 cr. | 5,875 cr |
+| Sawtooth Yards | Sell the 5 Fuel Cells you own for 910 cr | 6,785 cr |
+
+**Meridian** is a surface port. **Meridian Exchange** is the orbital station at 23.5 km. If the four sealed lots won't fit, fly as a freelance trader or sell some personal cargo first. A lane carries you only part of the way. Crossing the final station ring saves the flight.
+
+Use **Orbit** to check a station's faction, current bids, available ships, equipment and your stored property. Choose **Compare all prices** to price the complete load. Local flights have no fare and a physical docking advances the market one day. A quote reserves no stock or payment. The [orbital trade directory](PLANETARY-NAVIGATION.md#orbital-trade-directory) covers all seven worlds.
+
 ## Trading and outfitting
 
 | Ship | Hull | Hold | Gear | Dealers |
 | --- | ---: | ---: | --- | --- |
-| Kestrel 07 | 100 HP | 14 | Tier 1 | Every port |
+| Kestrel 07 | 100 HP | 14 | Tier 1 | Surface ports and orbital shipyards |
 | Swift | 130 HP | 24 | Tier 3 | Meridian, Reach Observatory, Vacant Works |
 | Atlas | 175 HP | 40 | Tier 2 | Transfer Yard, Water Lab, Cinder Watch |
 
@@ -74,4 +94,4 @@ The pilot uses one local slot per browser storage context. File URLs, different 
 
 From a surface Concourse without a contract, choose **Orbit** under **First bearing** and select **Launch to orbit**. Fly through the illuminated opening at 18.5 km to dock. The linked surface hub pays eligible rewards. Each successful docking advances the commercial day, including a return from space. Keep a [portable backup](CAREER-COMPATIBILITY.md) before your first ascent.
 
-At the outpost, **Concourse** offers repairs, ammunition and departures. **Logbook** includes the orbital berth in your save. Choose a surface gate and **Descend** for dealerships, cargo trading, contracts or interplanetary carrier passage. Your parked ships and lockers stay where you left them. See [Spaceflight](SPACEFLIGHT.md) for practice, approach advice and the seven research pod rewards.
+At the outpost, **Concourse** offers repairs, ammunition and departures. **Logbook** includes the orbital berth in your save. With a charter, fly on to the exchange or shipyard for trading, equipment and contracts. To visit another planet, choose a surface gate and **Descend**, then book a carrier there. Your parked ships and lockers stay where you left them. See [Spaceflight](SPACEFLIGHT.md) for practice, approach advice and the seven research pod rewards.

@@ -1,0 +1,29 @@
+{
+  "format": "free-vector.network-ledger.v1",
+  "scope": "Synthetic journal histories with independent endpoint accounting",
+  "histories": 1000,
+  "worlds": {
+    "cinder": 143,
+    "iskra": 143,
+    "vesper": 143,
+    "aurelia": 143,
+    "pelagos": 143,
+    "brimstone": 143,
+    "noctis": 142
+  },
+  "orders": 12357,
+  "retries": 12357,
+  "refusals": 16250,
+  "interruptions": 2000,
+  "restores": 2000,
+  "orbitalShipments": 42000,
+  "settled": {
+    "courier": 250,
+    "survey": 250,
+    "salvage": 250,
+    "patrol": 250
+  },
+  "failures": [],
+  "sha256": "1f38902022250dbf74aa24d1d72a8f31fc40861345f642adb51c2a6bab437916",
+  "status": "PASS"
+}

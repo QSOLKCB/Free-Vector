@@ -3,7 +3,7 @@
 // their own catalogue and reconstruct the state at each boundary before
 // interpreting any newer commands. No submitted checkpoint is trusted.
 import { SLOT as ORIGINAL, command, execute } from './pilot-log.js';
-import { SLOT as FLEET, journalSlot, reserve, restoreFleet, fleetPrefix, sourceJournal as firstJournal } from './fleet-log.js';
+import { SLOT as FLEET, journalSlot, reserve, reservedLandings, restoreFleet, fleetPrefix, sourceJournal as firstJournal } from './fleet-log.js';
 import { newV3, promoteFleet } from './career.js';
 
 export const SLOT='fv.independent.v3';
@@ -46,7 +46,8 @@ export async function restoreGalactic(raw){
       log.entries.push(receipt);
       log.player=player;
     }
-    if(log.player.berth&&(log.entries.length>=MAX_ENTRIES||encoder.encode(raw).length>MAX_BYTES-reserve))invalid();
+    const pending=reservedLandings(log.player);
+    if(pending&&(log.entries.length+pending>MAX_ENTRIES||encoder.encode(raw).length>MAX_BYTES-pending*reserve))invalid();
     if(JSON.stringify(log)!==raw)invalid();
     return log;
   }catch{invalid();}

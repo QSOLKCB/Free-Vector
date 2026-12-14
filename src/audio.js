@@ -220,6 +220,13 @@ function combatEffects(put, chime) {
   };
   const low = filtered(.047), air = filtered(.22);
 
+  // Orbital pulse heads. Keep their envelopes deterministic without
+  // consuming samples from the original combat noise sequence.
+  put('pulsar',.16,t=>(.27*sine(glide(t,288,970,42))+
+    .25*sine(glide(t,432,1380,51)))*decay(t,24));
+  put('daystar',.39,t=>(.34*sine(glide(t,177,740,27))+
+    .24*sine(glide(t,67,104,9))+.08*sine(1890*t))*decay(t,11));
+
   // Slot 1 keeps the original Pulse Cannon. The Ion Blaster is a short,
   // bright FM chirp. Leave room between successive burst pulses.
   put('fire2', .105, t => (.36 * sine(glide(t, 460, 1420, 61) +
@@ -395,6 +402,7 @@ export function combatClip(name, event) {
     }
   }
   if (name === 'hit') return id ? 'hit' + id : 'hit';
+  if (name === 'fire' && id === 1 && event.emitter) return event.emitter;
   if (name === 'fire' && id !== 1) return name + id;
   return name;
 }

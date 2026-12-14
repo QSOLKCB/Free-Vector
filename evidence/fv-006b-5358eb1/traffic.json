@@ -1,0 +1,311 @@
+{
+  "format": "free-vector.network-traffic.v1",
+  "seed": 49619,
+  "density": "frontier",
+  "command": {
+    "throttle": 1,
+    "boost": true,
+    "fire": true
+  },
+  "legs": [
+    {
+      "from": "pad",
+      "to": "orbit",
+      "peaks": {
+        "foes": 4,
+        "allies": 6,
+        "packets": 0,
+        "shots": 11,
+        "incoming": 10,
+        "wreckage": 9,
+        "admissionSlots": 0
+      },
+      "volleys": {},
+      "waves": {
+        "interception": 2,
+        "scramble": 1,
+        "fleet": 2,
+        "probe": 2,
+        "assistance": 1,
+        "screen": 1
+      },
+      "roles": {},
+      "factions": {},
+      "bounties": [
+        "wing:v1:49619/iron/1/D0",
+        "wing:v1:49619/iron/2/D0",
+        "wing:v1:49619/iron/2/D1",
+        "wing:v1:49619/iron/4/D0",
+        "wing:v1:49619/iron/5/D0",
+        "wing:v1:49619/iron/7/D0",
+        "apex:v1:49619/cinder/8/D0"
+      ],
+      "victims": [],
+      "arrivals": [],
+      "pilotSalvage": [
+        "wreck:wing:v1:49619/iron/2/D0",
+        "wreck:wing:v1:49619/iron/4/D0",
+        "wreck:wing:v1:49619/iron/5/D0",
+        "wreck:wing:v1:49619/iron/7/D0",
+        "wreck:apex:v1:49619/cinder/8/D0"
+      ],
+      "ticks": 4695,
+      "status": "won",
+      "laneEntries": 0,
+      "shield": 100,
+      "hull": 100,
+      "activeRevision": 2,
+      "credits": {
+        "before": 2397,
+        "after": 8247
+      }
+    },
+    {
+      "from": "orbit",
+      "to": "cinderWest",
+      "peaks": {
+        "foes": 4,
+        "allies": 6,
+        "packets": 2,
+        "shots": 11,
+        "incoming": 10,
+        "wreckage": 2,
+        "admissionSlots": 36
+      },
+      "volleys": {
+        "corsair to service": 15,
+        "escort to corsair": 30,
+        "corsair to player": 11,
+        "corsair to escort": 14,
+        "corsair to customs": 2,
+        "customs to corsair": 4
+      },
+      "waves": {
+        "convoy": 3,
+        "ambush": 2
+      },
+      "roles": {
+        "explorer": 2,
+        "hauler": 2,
+        "escort": 7,
+        "shuttle": 3,
+        "salvage": 1,
+        "customs": 2,
+        "research": 1
+      },
+      "factions": {
+        "cutters": 6,
+        "veil": 4
+      },
+      "bounties": [
+        "corsair:v1:49619/cinder/3/veil/0"
+      ],
+      "victims": [],
+      "arrivals": [
+        "packet:v1/49619/cinder/3/1/1"
+      ],
+      "pilotSalvage": [],
+      "ticks": 5454,
+      "status": "won",
+      "laneEntries": 1,
+      "shield": 100,
+      "hull": 100,
+      "activeRevision": 3,
+      "credits": {
+        "before": 8247,
+        "after": 8697
+      }
+    },
+    {
+      "from": "cinderWest",
+      "to": "cinderEast",
+      "peaks": {
+        "foes": 4,
+        "allies": 7,
+        "packets": 2,
+        "shots": 11,
+        "incoming": 9,
+        "wreckage": 1,
+        "admissionSlots": 36
+      },
+      "volleys": {
+        "corsair to service": 7,
+        "escort to corsair": 7,
+        "corsair to player": 4,
+        "customs to corsair": 15,
+        "corsair to customs": 1
+      },
+      "waves": {
+        "convoy": 1,
+        "ambush": 1
+      },
+      "roles": {
+        "hauler": 1,
+        "escort": 2,
+        "customs": 4,
+        "explorer": 1,
+        "salvage": 1,
+        "shuttle": 1
+      },
+      "factions": {
+        "cutters": 4
+      },
+      "bounties": [
+        "corsair:v1:49619/cinder/2/cutters/0"
+      ],
+      "victims": [],
+      "arrivals": [],
+      "pilotSalvage": [],
+      "ticks": 1911,
+      "status": "won",
+      "laneEntries": 1,
+      "shield": 100,
+      "hull": 100,
+      "activeRevision": 4,
+      "credits": {
+        "before": 8697,
+        "after": 9147
+      }
+    },
+    {
+      "from": "cinderEast",
+      "to": "pad",
+      "peaks": {
+        "foes": 4,
+        "allies": 6,
+        "packets": 2,
+        "shots": 11,
+        "incoming": 14,
+        "wreckage": 6,
+        "admissionSlots": 36
+      },
+      "volleys": {
+        "corsair to service": 10,
+        "escort to corsair": 23,
+        "customs to corsair": 9,
+        "corsair to customs": 4,
+        "corsair to player": 9,
+        "corsair to escort": 3
+      },
+      "waves": {
+        "convoy": 2,
+        "watch": 1,
+        "ambush": 1,
+        "interception": 2,
+        "guardian": 1,
+        "salvage": 1,
+        "fleet": 1,
+        "assistance": 2
+      },
+      "roles": {
+        "research": 1,
+        "escort": 4,
+        "salvage": 1,
+        "customs": 2,
+        "shuttle": 1,
+        "hauler": 1,
+        "explorer": 1
+      },
+      "factions": {
+        "cutters": 6
+      },
+      "bounties": [
+        "corsair:v1:49619/cinder/4/cutters/0",
+        "wing:v1:49619/iron/5/D0",
+        "wing:v1:49619/iron/7/D0",
+        "wing:v1:49619/iron/8/D0"
+      ],
+      "victims": [],
+      "arrivals": [],
+      "pilotSalvage": [
+        "wreck:corsair:v1:49619/cinder/4/cutters/0",
+        "wreck:wing:v1:49619/iron/5/D0",
+        "wreck:wing:v1:49619/iron/7/D0",
+        "wreck:wing:v1:49619/iron/8/D0"
+      ],
+      "ticks": 11907,
+      "status": "won",
+      "laneEntries": 0,
+      "shield": 68,
+      "hull": 100,
+      "activeRevision": 5,
+      "credits": {
+        "before": 9147,
+        "after": 12227
+      }
+    }
+  ],
+  "patrol": {
+    "from": "cinderWest",
+    "to": "cinderEast",
+    "peaks": {
+      "foes": 4,
+      "allies": 8,
+      "packets": 2,
+      "shots": 11,
+      "incoming": 14,
+      "wreckage": 16,
+      "admissionSlots": 36
+    },
+    "volleys": {
+      "corsair to service": 347,
+      "escort to corsair": 32,
+      "corsair to player": 88,
+      "customs to corsair": 188,
+      "corsair to customs": 45,
+      "apex to corsair": 393,
+      "corsair to apex": 67
+    },
+    "waves": {
+      "convoy": 27,
+      "probe": 7,
+      "watch": 7,
+      "assistance": 17,
+      "ambush": 2
+    },
+    "roles": {
+      "hauler": 10,
+      "escort": 1,
+      "customs": 8,
+      "explorer": 9,
+      "shuttle": 11,
+      "research": 6,
+      "salvage": 4
+    },
+    "factions": {
+      "cutters": 47,
+      "veil": 2
+    },
+    "bounties": [],
+    "victims": [
+      "packet:v1/49619/cinder/4/4/19",
+      "packet:v1/49619/cinder/4/4/20"
+    ],
+    "arrivals": [
+      "packet:v1/49619/cinder/4/0/2",
+      "packet:v1/49619/cinder/4/5/6",
+      "packet:v1/49619/cinder/4/5/9",
+      "packet:v1/49619/cinder/4/5/12",
+      "packet:v1/49619/cinder/4/5/15",
+      "packet:v1/49619/cinder/4/5/18",
+      "packet:v1/49619/cinder/4/5/20"
+    ],
+    "pilotSalvage": [],
+    "ticks": 72000,
+    "status": "flying",
+    "laneEntries": 0,
+    "shield": 84,
+    "hull": 100,
+    "activeRevision": 4,
+    "first690ticks": {
+      "throttle": 1,
+      "fire": true
+    },
+    "then": {
+      "throttle": 1,
+      "fire": true,
+      "yaw": 0.4
+    },
+    "application": "unsettled branch at west berth"
+  }
+}

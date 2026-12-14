@@ -1,6 +1,6 @@
 # Alien Horizons · Planetary navigation
 
-**Concourse** chooses a bearing for an atmospheric flight on the current world. **System** books passage to another world. The station name and planet at the top of the screen always identify your actual berth.
+**Concourse** sets your departure bearing. **Orbit** charts local lanes and orbital markets after you join the network. **System** books interplanetary carrier passage at a surface port. The station name and planet at the top of the screen always identify your actual berth.
 
 ## A first trip from Cinder Reach
 
@@ -13,7 +13,7 @@
 
 ## Departure board
 
-Any local port can book passage. Each arriving carrier uses one fixed hub. Fly locally for the other berths. The goods below are produced at the hub, subject to finite stock and local demand.
+Any surface port can book passage. Each arriving carrier uses one fixed hub. Fly locally for the other berths. The goods below are produced at the hub, subject to finite stock and local demand.
 
 | World | Arrival hub | Other local ports | Hub product | Place to explore |
 | --- | --- | --- | --- | --- |
@@ -43,8 +43,30 @@ The System panel lists up to two positive spreads before fare. The Market shows 
 
 ## Local orbit and re-entry
 
-Choose **Orbit** in **Concourse → First bearing** to fly to your world's outpost. A contract reserves its surface destination. The **System** chart still books surface-to-surface carrier passage between planets. [First flight and all seven outposts](SPACEFLIGHT.md).
+Choose an **Orbit** entry in **Concourse → First bearing** to launch towards a station above this world. The original service outpost at 18.5 km handles repairs, resupply and settlement. Use **Join network** on the Concourse to enable both commercial destinations at 23.5 km. A contract reserves its assigned destination. [First flight and all seven outposts](SPACEFLIGHT.md).
 
-In open flight, **N** or a left stick click cycles service gates and clears any waypoint. **M** or **View** pauses flight for the tactical map. A double ring marks the outpost. Zoom in for the green discovery diamonds. From 10 km up, **Service corridor** lists the orbital ring, the selected surface approach or home hub, and the three local signals. Use the mouse to click a row, or use the [controller cursor](CONTROLLERS.md#ascension-controls) on the map itself. A gate changes your destination. A discovery sets a waypoint. Neither moves the ship.
+In open flight, **N** or a left stick click cycles service gates and clears any waypoint. **M** or **View** pauses flight for the tactical map. A double ring marks the outpost. Zoom in for the green discovery diamonds. Above 10 km, use the high map for orbital gates, the selected surface approach or home hub, and local signals. Click a row or use the [controller cursor](CONTROLLERS.md#ascension-controls) on the map itself. A gate changes your destination. A discovery sets a waypoint. Neither moves the ship.
 
 Check the target altitude and pitch when steering to a gate. Above 12 km, the left HUD shows your current pitch above or below the horizon. If another mark obscures the approach, clear it or cycle gates. Use **Esc** or **M** to return to the pause menu, then **Resume**. Follow the ring through the clouds, correcting for terrain. An unmarked chart point creates a low surface waypoint, so pick the actual gate or signal for orbital navigation.
+
+## Orbital trade directory
+
+On **Orbit** select a station on the chart or change **Inspect orbital facility**. Check its reserve and current quotes before setting a bearing. The exchange and yard each buy the other's product, in addition to their surface imports. Each row below gives two potential cargo legs. Check **Market** for the live price and the volume you can carry.
+
+| World | Surface cargo to exchange | Exchange | Take to yard | Yard | Bring back to exchange |
+| --- | --- | --- | --- | --- | --- |
+| Cinder Reach | Machine Parts | Meridian Exchange | Fuel Cells | Sawtooth Yards | Hull Alloys |
+| Iskra | Water Ice | Frostline Exchange | Med Gel | Glacier Works | Machine Parts |
+| Vesper | Phase Crystals | Iris Exchange | Quantum Circuits | Quartz Docks | Fuel Cells |
+| Aurelia | Fuel Cells | Solstice Exchange | Hull Alloys | Corona Forge | Provisions |
+| Pelagos | Reef Cultures | Atoll Exchange | Water Ice | Reef Shipworks | Quantum Circuits |
+| Brimstone | Hull Alloys | Cinderblock Exchange | Machine Parts | Mantle Foundry | Med Gel |
+| Noctis | Quantum Circuits | Eclipse Exchange | Phase Crystals | Umbra Yards | Fuel Cells |
+
+The chart looks north with east on the right. Each grid square spans 5 km in the horizontal plane. Range includes altitude. Cyan identifies your orbital berth. Orange identifies the selected station and its direct lane from an orbital berth. Small circles mark the lane apertures. Amber rocks mark the asteroid belt. The **System** chart remains schematic.
+
+- **Ride a lane.** Choose another orbital station, launch and hold boost through the entry hoop 2.5 km ahead. Stay centred and aligned. Brake or steer to leave early. The lane releases you 2.5 km before the destination, so hold your course through the final gate. There is no toll. A survey, salvage or patrol contract requires its objective first. The lane runs past the off-axis objectives.
+- **Search the belt.** Fly without a contract. Use the high map to select the lost hauler. Approach at 23.5 km through the gap between the rocks and pass below the wreck. Look east of the field at 22.4 km for the dark telescope. Slow below 500 m/s before crossing its signal. Dock to bank discoveries. **Rumours** shows the hauler at the exchange and the telescope at the yard.
+- **Bring a ship home.** In **Concourse**, select a surface port and descend through its gate. Interplanetary carriers take the active ship and admitted cargo only. Look for stored hulls and fittings under **System → Hangars and lockers** or on the local **Orbit** panel. Return to their actual berth to collect them.
+
+For a tested starter route, see [First orbital trading run](PORT-GUIDE.md#first-orbital-trading-run).

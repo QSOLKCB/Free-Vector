@@ -2,7 +2,7 @@
 
 **Pick a job for your next ship.** At every surface concourse you can inspect the whole fleet, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
 
-The table lists Cinder Reach dealers. Each remote hub has its own stock. **System** lists the locations of parked hulls and stored kits. Carriers accept every hull in the roster with a legal personal load. Only the active hull travels. A vessel parked at Floe Exchange remains there when another vessel travels to Brimstone.
+The first table lists the original Cinder Reach surface dealers. Each remote hub has its own stock. **System** lists the locations of parked hulls and stored kits. Carriers accept every hull in the roster with a legal personal load. Only the active hull travels. A vessel parked at Floe Exchange remains there when another vessel travels to Brimstone.
 
 | Ship | Manufacturer | Rank | Credits | Hull | Hold | Points | Mounts | Gear / shield tier | Cell | Dealers |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -32,7 +32,44 @@ Choose **Shipyard** to compare a model with the active vessel and check its rank
 
 ## Flight capability in Ascension
 
-All ten airframes can fly atmospheric, ascent, near-space, local orbital and re-entry legs on the current world. The starting Kestrel 07 can climb immediately without a conversion. Installed equipment, loaded magazines and cargo accompany the active vessel. Existing acceleration, turn response and boost differences still apply. At a service ring, **Concourse** offers repairs, resupply and departure. To fit recovered kits, switch to a parked ship or book interplanetary transport, return to the appropriate surface station. See [spaceflight](SPACEFLIGHT.md) and [career saves](CAREER-COMPATIBILITY.md).
+All ten original airframes can fly atmospheric, ascent, near-space, local orbital and re-entry legs on the current world. The starting Kestrel 07 can climb immediately without a conversion. Installed equipment, loaded magazines and cargo accompany the active vessel. Existing acceleration, turn response and boost differences still apply. At an original service ring, **Concourse** offers repairs, resupply and departure. To fit recovered kits, switch to a parked ship or book interplanetary transport, use a commercial berth for fitting and storage or a surface station for all three services. See [spaceflight](SPACEFLIGHT.md) and [career saves](CAREER-COMPATIBILITY.md).
+
+## Orbital Network shipyards
+
+Choose **Join network** at a concourse to open two commercial berths on each world. The charter is free. It expands the inspection list to fourteen hulls. Original service rings such as Beacon Nine keep their repair and resupply role. Visit an exchange or yard for commercial services, boarding and storage. You can fly every new hull through the atmosphere and local orbit. Interplanetary transfers still depart from surface stations.
+
+Sawtooth Yards on Cinder Reach stocks all four new hulls. You can also find them near the trade routes listed below. The numbers describe bare ships. **Trade in** carries your fitted equipment, ammunition and cargo across. **Keep both** parks the old ship with its fit and boards an empty new hull carrying your cargo.
+
+| Ship | Builder | Level | Credits | HP | Hold | Fit | Mounts | Equipment / shield tier | Cell | Other dealers |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Corsair | Vector Forge | 2 | 11,600 | 93 | 8 | 12 | 3 | 2 / 1 | 96 | Iris Exchange, Corona Forge, Umbra Yards |
+| Pathfinder | Far Lantern | 3 | 19,500 | 119 | 25 | 16 | 2 | 2 / 2 | 136 | Glacier Works, Reef Shipworks, Eclipse Exchange |
+| Starhawk | Bastion Works | 4 | 31,500 | 166 | 13 | 20 | 5 | 3 / 3 | 164 | Quartz Docks, Mantle Foundry, Umbra Yards |
+| Titan Hauler | Tern Industrial | 7 | 126,000 | 218 | 92 | 22 | 2 | 2 / 3 | 114 | Corona Forge, Mantle Foundry, Reef Shipworks |
+
+**Which hull should I fly?** The Corsair trades protection for fast braking and tight turns. The Pathfinder doubles the reach of sensors and has long cruising legs, but only two powered mounts. The Starhawk combines five mounts with heavy shield support for escort work. The Titan has room for 92 lots. Compared with the Leviathan, you lose two mounts, 42 hull points and some braking authority. Start the approach early.
+
+### Orbital fittings
+
+| Item | Slot | Tier | Fit points | Credits | Flight effect | Where to try it |
+| --- | --- | ---: | ---: | ---: | --- | --- |
+| Pulsar | Emitter | 1 | 2 | 850 | Two diverging violet bolts per 4 energy | Meridian Exchange |
+| Daystar | Emitter | 2 | 3 | 3,200 | One long golden bolt per 8 energy | Corona Forge |
+| Gyre vanes | Engine | 1 | 3 | 2,150 | Turn rates ×1.08, braking ×1.12 | Sawtooth Yards |
+| Beacon lens | Sensor | 1 | 2 | 1,350 | Range ×2.1, including the Pathfinder's innate bonus | Frostline Exchange |
+| Deep cradle | Cargo | 2 | 5 | 5,100 | +22 lots, acceleration ×0.85 and braking ×0.90 | Solstice Exchange |
+| Iris field | Shield | 2 | 5 | 7,300 | +80 shield, turn rates ×0.90 | Iris Exchange |
+| Sunwell | Plant | 2 | 4 | 3,900 | +75 energy and recovery rate ×1.25 | Reef Shipworks |
+
+The emitter changes slot 1 on either trigger. Pulsar spreads out over distance and excels up close. Daystar reaches 3,780 m in clear space with slower repeat fire. When the cell is low, the HUD switches to the unlimited Pulse Cannon. It switches back as soon as charge is available. One emitter fits at a time. Neither emitter takes a powered hardpoint or consumes magazine space. They draw from the same cell as other energy equipment.
+
+**Mind the hold.** A Swift with Deep cradle can exchange into a Corsair carrying 25 lots. The installed module moves with the pilot and gives that ship room for 30 lots. Buying a bare Corsair while parking the Swift leaves the cradle in the hangar, so that purchase would fail. Sealed cargo also counts against the hold.
+
+### A trip you can repeat
+
+Start with the [Ascension example pilot](../evidence/fv-006a/voyage/orbital-v3.json) in a separate browser profile, or fly a similar route in your own career. From Beacon Nine, travel to Sawtooth Yards and exchange a Kestrel for a Corsair. The example pilot pays 7,750 credits after trade-in. Cross to Meridian Exchange and sell the Machine Parts in your hold. Fit Pulsar, then fly back down to Courier Deck.
+
+The [control replay](../scripts/orbital-fleet.js) took both lanes, settled every order once, verified the export after each change and returned with 215 credits. This is a specific recorded career and market day under Peaceful. Other prices and encounters vary. Reproduce the [receipt](../evidence/fv-006b/orbital-fleet.json) on Bun 1.4.5 with `bun scripts/orbital-fleet.js | cmp - evidence/fv-006b/orbital-fleet.json`. The [fleet tests](../tests/orbital-fleet.test.js) also check funded dealer fixtures, individual panel coverage, charge use, obstruction and hold compatibility.
 
 ## Three flights to try
 

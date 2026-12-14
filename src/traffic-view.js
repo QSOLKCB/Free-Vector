@@ -5,7 +5,7 @@ import * as T from '../vendor/three/three.module.min.js';
 const graphite=0x273145, edge=0x455268, joint=0x121628, glass=0x15617c;
 const ice=0xcbdbe1, rust=0xc42831, gold=0xffb13d, violet=0x6040a3;
 const rose=0xff364f, blue=0x30ecff, white=0xfff8ec;
-const nose={scout:-66,interceptor:-94,heavy:-77,guardian:-55,escort:-84};
+const nose={scout:-66,interceptor:-94,heavy:-77,guardian:-55,escort:-84,cutters:-72,veil:-87};
 
 function airframe(kind){
   const positions=[], colors=[], indices=[], jets=[], lamps=[];
@@ -136,6 +136,73 @@ function airframe(kind){
         lamps.push([s*67,2,-69,0xff64cc],[s*20,60,9,gold]);
       }
       break;
+    case 'cutters': {
+      // The Cutters fly a broad, rust-red hook with forward prongs.
+      // A narrow centre spar leaves a window between the nose and tips.
+      const orange=0xff652e;
+      hull(0,[[-72,5,3],[-42,12,10],[-21,13,14],[25,17,10],[52,13,6]],
+        [ice,orange,graphite,rust]);
+      wings([[10,0,-16,43,7],[38,-5,2,51,5],[57,-8,-18,47,6],
+        [72,0,-60,27,4],[77,4,-62,4,1]],[rust,joint,orange,ice]);
+      canopy(9,-39,9,12,43);
+      for(const s of [-1,1]){
+        hull(s*54,[[-40,2,3,-4],[-14,7,9,-5],[32,9,11,-5],[50,6,7,-5]],
+          [gold,graphite,rust]);
+        jet(s*54,-5,62,9);
+        lamps.push([s*76,3,-59,orange],[s*55,-4,-35,rose]);
+      }
+      fins(10,7,7,29,9,orange);
+      jet(0,0,61,11);
+      break;
+    }
+    case 'veil': {
+      // Veil Jackal. Split dark sail, violet nacelles and luminous barb.
+      const lilac=0xd33cf2;
+      hull(0,[[-87,2,2],[-57,8,6],[-52,10,8],[-33,12,9],[18,18,14],[57,15,8]],
+        [joint,lilac,violet,edge,joint]);
+      canopy(10,-45,9,9,44);
+      wings([[8,0,-35,39,6],[30,8,-18,50,7],[49,9,5,52,6],[53,9,11,51,4],
+        [76,3,38,54,1]],[graphite,violet,lilac,joint]);
+      fins(18,9,4,45,17,violet);
+      for(const s of [-1,1]){
+        hull(28*s,[[-40,2,3,5],[-10,9,10,6],[2,11,12,6],
+          [35,10,10,6],[44,9,7,6]],[joint,lilac,graphite,violet]);
+        jet(28*s,6,57,10);
+        lamps.push([s*73,4,43,lilac],[s*28,6,-37,rose],[s*35,53,28,lilac]);
+      }
+      break;
+    }
+    case 'tug': {
+      // Latch salvage tug. Gold fork, underslung coupler and paired winches.
+      hull(0,[[-33,12,9],[-19,25,18],[19,25,22],[45,20,13]],
+        [gold,edge,graphite]);
+      canopy(19,-24,15,13,42);
+      wings([[13,0,-18,37,15],[44,0,-16,33,10],[50,0,-12,29,8]],[ice,graphite]);
+      for(const s of [-1,1]){
+        hull(41*s,[[-70,9,9],[-62,12,12],[-52,8,9],[-22,8,9],
+          [-18,13,14],[24,13,14],[35,11,12]],[gold,joint,gold,graphite,gold,edge]);
+        hull(32*s,[[-69,7,5],[-56,7,5]],[joint]);
+        jet(s*34,0,54,12);
+        lamps.push([s*41,9,-67,gold],[s*53,2,-15,blue]);
+      }
+      hull(0,[[-12,12,9,-19],[3,12,9,-19],[9,7,5,-19]],[gold,joint]);
+      break;
+    }
+    case 'survey': {
+      // Outrigger observatory. Twin panel paddles surround an exposed dome.
+      hull(0,[[-83,5,5],[-38,9,7],[-30,14,14],[4,17,15],[24,14,14],[60,11,9]],
+        [ice,graphite,glass,ice,edge]);
+      canopy(11,-30,11,12,39);
+      wings([[10,0,-6,16,5],[38,0,-4,18,3],[40,0,-37,37,2],
+        [56,0,-37,37,2],[60,0,-37,37,2],[76,0,-37,37,2],
+        [78,0,-37,37,1]],[graphite,ice,glass,ice,glass,gold]);
+      fins(7,6,4,26,0,ice);
+      for(const s of [-1,1]){
+        jet(10*s,0,69,8);
+        lamps.push([s*77,0,-35,blue],[s*77,0,36,blue]);
+      }
+      break;
+    }
     case 'cargo':
       // Civilian packet hauler. Raised bridge, three paired freight cassettes.
       hull(0,[[-88,15,8],[-72,23,18],[-50,25,18],[-43,25,18],
@@ -162,7 +229,7 @@ function airframe(kind){
   return {geometry,jets,lamps};
 }
 
-// The six batches are created lazily, registered with the combat view
+// Traffic batches are created lazily, registered with the combat view
 // and released by its normal disposer. Lights, trails and crowns share pools.
 export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shard,loop}){
   const models=new Map();
@@ -177,7 +244,9 @@ export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shar
   }
   function ship(t,time,fx){
     const cargo=t.kind==='cargo';
-    const kind=cargo?'cargo':t.faction==='faction:v1:union'?'escort':t.kind;
+    const civilian=t.service==='salvage'?'tug':
+      t.service==='research'||t.service==='explorer'?'survey':'cargo';
+    const kind=cargo?civilian:t.pirate??(t.faction==='faction:v1:union'?'escort':t.kind);
     if(!models.has(kind)){
       const model=airframe(kind);
       const material=new T.MeshPhongMaterial({
@@ -192,7 +261,8 @@ export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shar
     align(t,cargo?0:bank*Math.sin(beat));
     const k=t.radius/100;
     part(mesh,t.hp<=t.maxHp/2?0xffac8f:0xffffff,0,0,0,k);
-    const hot=cargo||kind==='escort'?blue:kind==='guardian'?0xff6cf5:rose;
+    const hot=kind==='tug'?gold:cargo||kind==='escort'?blue:
+      kind==='guardian'||kind==='veil'?0xff6cf5:kind==='cutters'?0xff963d:rose;
     const pulse=1+.09*Math.sin(beat*18);
     for(const [x,y,z,r] of jets){
       const d=r*k, tail=k*z;

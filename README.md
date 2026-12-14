@@ -6,15 +6,17 @@
 
 # Free-Vector
 
-**FV-006A · The Ascension · v0.6.1 candidate**
+**FV-006B · The Orbital Network · v0.6.2 candidate**
 
-![Kestrel 07 in local orbit, photographed in the offline game over Cinder Reach](evidence/fv-006a/limb.jpg)
+![Kestrel 07 approaching Meridian Exchange during the offline trading voyage](evidence/fv-006b/voyage/meridian.jpg)
 
-**Fly from Courier Deck to Beacon Nine.** Start **Free Flight → Ascension · Practice** to try it without touching your career. Stay on the launch bearing. Hold **W** and boost through the cloud deck. At 14 km, sweep through the limb probe. Watch the traffic around the outpost and fly through its ring at 18.5 km. Select **Practise re-entry** to fly home.
+**Try a first trade run.** In **Independent Pilot**, export your save from **Logbook**. Choose **Join network** on the Concourse and confirm the free charter. Buy five Machine Parts at Courier Deck. Open **Orbit**, set a bearing for Meridian Exchange, then climb on the launch heading. Hold **W** and **Shift**. Fly through the lit ring at 23.5 km and sell your cargo.
 
-In **Independent Pilot**, choose **Orbit** under **First bearing** on an unbooked flight. All ten ships can make the climb. Explore the derelict, recover equipment or defend a Union shuttle. The next successful dock saves the flight. An orbital berth provides repairs, resupply and a choice of surface approaches.
+Take the express contract east to Sawtooth Yards. Boost through the first lane aperture, watch for raiders and fly the last 2.5 km to the service gate. Stay for a new ship, chase a signal in the Knifepoint field or descend to the surface. **Peaceful** keeps commerce and exploration open without pirate attacks.
 
-[First orbital flight](docs/SPACEFLIGHT.md) · [How it works](docs/ASCENSION.md) · [Qualification and owner flight card](evidence/fv-006a/README.md)
+[Play on GitHub Pages](https://qsolkcb.github.io/Free-Vector/) (merged build) · [Start offline](GETTING_STARTED.md) · [First voyage](docs/ORBITAL-NETWORK.md) · [Flight evidence and review card](evidence/fv-006b/README.md)
+
+For a practice flight without changing your career, use **Free Flight → Ascension · Practice**. Climb through the limb probe, dock at Beacon Nine and choose **Practise re-entry**. The commercial network is available in Independent Pilot.
 
 ## Seven planetary frontiers
 
@@ -24,7 +26,7 @@ Start **Independent Pilot** and open **System** at any port. Load five Machine P
 | --- | --- | --- |
 | ![Iskra in flight](evidence/fv-006/iskra.jpg) | ![Pelagos in flight](evidence/fv-006/surfaces/pelagos.jpg) | ![Noctis in flight](evidence/fv-006/noctis.jpg) |
 
-Seven physical surfaces, 25 ports and 83 persistent finds share one career. Carriers transfer your active vessel and personal cargo instantly. Other hulls and locker contents stay at their own ports. Seven orbital outposts and 21 additional discoveries sit above the same local maps. Stay within the 128 km square and below 30 km. Interplanetary journeys still use the carrier.
+Seven physical surfaces, 25 ports and 83 persistent finds share one career. Carriers transfer your active vessel and personal cargo instantly. Other hulls and locker contents stay at their own ports. A charter connects seven service relays, seven exchanges and seven shipyards above those maps. Orbit adds 35 persistent discoveries. Stay within the 128 km square and below 30 km. Interplanetary journeys still use the carrier.
 
 **Returning pilot** · Export your current logbook before changing game folders. The game verifies v1 and v2 histories and opens a separate v3 slot. Earlier flights, hangars and equipment remain on Cinder Reach. Use **Logbook → Import file** when the browser cannot see your previous save.
 
@@ -161,7 +163,7 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 **Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Independent Pilot saves recovered salvage and remaining hull on docking.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Trent [approved Alien Horizons](evidence/fv-006a/baseline.json) after PR #12. The Ascension awaits owner review. The historical GPU measurements cover only FV-004B.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Trent [approved Alien Horizons](evidence/fv-006a/baseline.json) after PR #12. Trent [approved The Ascension](evidence/fv-006b/baseline.json) after PR #13. The Orbital Network awaits owner review. The historical GPU measurements cover only FV-004B.
 
 ## Development
 

@@ -1,5 +1,5 @@
 // Display data is derived on demand. No weapon state or counters live in the HUD.
-import { ARSENAL } from './armoury.js';
+import { ARSENAL, loadedProfile } from './armoury.js';
 import { obstacle } from './expedition.js';
 import { nextObjective } from './sorties.js';
 
@@ -83,7 +83,7 @@ export function pickupLabel(p) {
 }
 
 export function weaponSlot(combat,id) {
-  const spec=ARSENAL[id];
+  const spec=loadedProfile(combat,id);
   const ammo=id===1?'∞':String(combat.ammo[id]);
   return {
     name:spec.name.toUpperCase(), ammo, id,

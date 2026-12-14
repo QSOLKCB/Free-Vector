@@ -4,6 +4,7 @@ import { CEILING, CLOUD_BASE, CLOUD_TOP, UPPER } from './atmosphere.js';
 import { ORBIT_FLOOR } from './orbit.js';
 import { spawn } from './squadron.js';
 import { freight } from './freight.js';
+import { inNetwork, meetTraffic, networkDispatch } from './network-traffic.js';
 import { obstacle } from './expedition.js';
 import { cache } from './sorties.js';
 
@@ -88,7 +89,7 @@ function crossing(g,squad,wing){
   return ship;
 }
 
-function dispatch(g,nose,clearAhead){
+function dispatch(g,nose,clearAhead,commercial){
   const c=g.combat,l=g.living;
   const region=g.terrain.region(g.pos[0],g.pos[2]);
   const [cap,seconds,size]=limits[c.density];
@@ -129,6 +130,12 @@ function dispatch(g,nose,clearAhead){
   if(g.atmosphere){
     l.dispatchAltitude=y;
     l.dispatchTick=g.tick;
+  }
+  if(commercial&&!weak&&!busy){
+    const wave=networkDispatch(g,nose,ahead,Math.min(size,cap-threats.length),hash);
+    l.dispatch=wave.type;
+    call(g,wave.speaker,wave.code,wave.text);
+    return;
   }
   const squad=orbit?'apex:v1:'+g.seed+'/'+g.worldId+'/'+wave:
     'wing:v1:'+g.seed+'/'+(patrols[g.worldId]?g.worldId+'/':'')+region+'/'+wave;
@@ -209,10 +216,13 @@ export function freeSky(g,nose){
   }
   const catchup=clearAhead&&g.tick-l.dispatchTick>=Math.max(6,limits[c.density][1]*.66)*120;
   const arrival=g.orbit&&g.pos[1]>=ORBIT_FLOOR&&!l.orbitSeen;
-  if(g.tick>=l.next||transit||catchup||arrival)dispatch(g,nose,clearAhead);
+  const due=g.tick>=l.next||transit||catchup||arrival;
+  const commercial=g.network&&(due||g.tick%60===0)&&inNetwork(g);
+  if(commercial)meetTraffic(g);
+  if(due)dispatch(g,nose,clearAhead,commercial);
   // Independent fighting pair on the edge of the launch corridor, with
   // live bolts and damage even if the pilot heads the other way.
-  if(g.tick===0){
+  if(g.tick===0&&!commercial){
     const squad='border:v1:'+g.seed;
     for(const ally of [true,false])spawn(g,{id:squad+'/'+ally,kind:ally?'interceptor':'scout',
       pos:ahead(g,nose,ally?2250:3250,-2100,590),ally,order:'patrol'});

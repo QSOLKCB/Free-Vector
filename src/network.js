@@ -4,6 +4,7 @@
 import { GOODS, LANES, hash, quote, marketDraw, marketEvent as oldEvent, priceAt as oldPrice } from './career-data.js';
 import { PORTS } from './ports.js';
 import { WORLDS, STATIONS } from './worlds.js';
+import { NETWORK_PORTS, orbitalBasis, advanceOrbit } from './orbital-economy.js';
 
 // One lot of any good occupies one space in the personal hold.
 export const COMMODITIES=Object.freeze({
@@ -77,11 +78,17 @@ export function dealerPorts(item){
   return item.ports.concat(stations.filter(id=>item.id==='kestrel'||dealers[id].includes(item.id)));
 }
 
+const orbitalIds=Object.keys(NETWORK_PORTS);
 export function marketEvent(seed,station,day){
+  if(Object.hasOwn(NETWORK_PORTS,station))
+    return marketDraw(seed,25+orbitalIds.indexOf(station),day,goods);
   const index=stations.indexOf(station);
   return index<0?oldEvent(seed,station,day):marketDraw(seed,7+index,day,goods);
 }
 export function priceAt(p,station,good){
+  if(p.network&&Object.hasOwn(NETWORK_PORTS,station))
+    return quote(p,station,good,COMMODITIES[good].price,orbitalBasis(NETWORK_PORTS[station],good),
+      marketEvent(p.seed,station,p.day));
   if(p.version!==3||Object.hasOwn(PORTS,station)&&Object.hasOwn(GOODS,good))
     return oldPrice(p,station,good);
   const [from,to]=lanes[STATIONS[station].world][good]??[];
@@ -128,6 +135,7 @@ export function advanceNetwork(p,dispatch){
     stock[good]-=delivered;
     p.consumed[good]+=delivered;
   }
+  if(p.network)advanceOrbit(p,dispatch);
 }
 
 // Bands describe scheduled carrier fares, not distances or orbital positions.
