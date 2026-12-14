@@ -53,7 +53,8 @@ test('cleared practice and failed or abandoned Arcade flights cannot advance the
 },30000);
 
 test('a real escort and a surviving delivery precede Reach and the final revelation',()=>{
-  const g=createGame(seed,'story'),phases=new Set(),events=[];
+  // This test compares the full FV-004 Story state with its archived trace.
+  const g=createGame(seed,'story',{ruleset:4}),phases=new Set(),events=[];
   while(g.status==='flying'&&g.tick<7000){
     phases.add(g.living.phase);
     if(!g.living.arrivals)expect(g.combat.objects.some(t=>t.site==='reach')).toBe(false);

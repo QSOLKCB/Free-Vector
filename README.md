@@ -42,6 +42,8 @@ uv run --no-project python -m http.server 8000
 
 [Mission guide](docs/LIVING-WORLD.md) · [Squadrons](docs/SQUADRON.md) · [What the pilot sees](docs/PACING.md) · [Radio and score](docs/SOUND.md)
 
+**Clearing a sector** · In Iron Hammer, Firestorm, the Guardian stages and the Story finale, follow the marker until all assigned defenders are down. Ground Assault includes the armed mine. The counter updates when guards arrive. Convoy Defence, timed survival and team score retain their own objectives.
+
 **Try all seven weapons** · Choose **Training Academy → Weapons lab**. Set 200 HP for long practice passes or 4 HP to see a quick breakup. Try charging a Hunter lock, then press **P** just after firing to photograph its arc. **Armed free flight** also starts fully equipped.
 
 **Explore at your own pace** · Choose **Free flight → Peaceful** and pick a departure. Press **M** for the [world chart](docs/NAVIGATION.md). Scroll to zoom, drag to pan and click a site to set a waypoint. The original exploration expeditions and training routes stay clear of patrols.

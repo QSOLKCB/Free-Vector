@@ -15,7 +15,7 @@
     "pos": [
       0,
       215,
-      2848.1250000000296
+      2801.625000000035
     ],
     "quality": "high",
     "region": "rift",
@@ -65,30 +65,30 @@
         "structureBoxes": 7682
       },
       "terrain": {
-        "buildMs": 150.39999999850988,
+        "buildMs": 127.19999998807907,
         "builds": 196,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 298,
-          "hitRate": 0.8225232462707932,
-          "hits": 948088,
-          "misses": 204570
+          "hitRate": 0.8233200748187821,
+          "hits": 953403,
+          "misses": 204595
         },
         "chunks": 169,
         "disposed": 27,
         "geometryBytes": 6043440,
         "lodChunks": 120,
-        "maxTransitionMs": 20.399999998509884,
+        "maxTransitionMs": 25.399999998509884,
         "predictChunks": 0,
-        "transitionMs": 20.399999998509884
+        "transitionMs": 25.399999998509884
       },
       "textureBytes": 7223556,
       "textures": 12,
       "triangles": 114997
     },
-    "tick": 195,
+    "tick": 231,
     "traffic": {
       "active": 3,
       "convoys": 0,
@@ -100,43 +100,40 @@
       "shield": 100
     }
   },
-  "fps": 1.8104111573053323,
+  "fps": 1.6466001001132862,
   "frameMs": {
-    "p50": 516.5999999999985,
-    "p95": 1100,
-    "p99": 4433.199999999999
+    "p50": 533.2999999999993,
+    "p95": 1600,
+    "p99": 4283.199999999999
   },
-  "frames": 28,
+  "frames": 25,
   "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "intervalsMs": [
-    4433.199999999999,
-    966.6000000000004,
+    4283.199999999999,
+    1600,
+    150,
+    16.700000000000728,
     16.600000000000364,
-    16.799999999999272,
-    16.600000000000364,
-    16.700000000000728,
-    16.599999999998545,
-    16.700000000000728,
-    16.700000000000728,
     16.69999999999891,
-    399.89999999999964,
-    516.7000000000007,
-    550,
-    516.5999999999985,
-    583.3000000000029,
-    1050,
-    650,
+    133.3000000000011,
+    533.2999999999993,
+    500,
+    316.7000000000007,
     599.8999999999978,
-    816.6000000000022,
-    683.2999999999993,
-    133.39999999999782,
-    133.3000000000029,
-    333.3999999999978,
-    149.90000000000146,
-    583.3999999999978,
-    566.5,
-    1100,
-    566.7000000000007
+    550,
+    633.3000000000029,
+    566.5999999999985,
+    350,
+    266.7000000000007,
+    549.8999999999978,
+    666.7000000000007,
+    583.2999999999993,
+    316.7000000000007,
+    300,
+    566.6000000000022,
+    216.59999999999854,
+    916.7000000000007,
+    533.2999999999993
   ],
   "last": {
     "cockpit": false,
@@ -144,7 +141,7 @@
     "pos": [
       0,
       215,
-      2104.125000000117
+      1980.1250000001194
     ],
     "quality": "high",
     "region": "rift",
@@ -153,7 +150,7 @@
     "seed": 49619,
     "speed": 155,
     "stats": {
-      "calls": 122,
+      "calls": 120,
       "clouds": {
         "bufferBytes": 3504384,
         "height": 351,
@@ -171,18 +168,18 @@
         "instances": {
           "Bands": 4,
           "Fire": 17,
-          "Glow": 62,
+          "Glow": 56,
           "Hull/cargo": 1,
           "Hull/escort": 2,
           "Hull/interceptor": 1,
           "Hull/scout": 1,
           "Neon": 48,
           "Panels": 57,
-          "Prisms": 68,
-          "Shields": 3,
-          "Smoke": 15,
+          "Prisms": 41,
+          "Shields": 1,
+          "Smoke": 17,
           "Trails": 9,
-          "Waves": 7
+          "Waves": 4
         },
         "marks": 0,
         "wrecks": 1
@@ -194,30 +191,30 @@
         "structureBoxes": 7682
       },
       "terrain": {
-        "buildMs": 169.3999999910593,
+        "buildMs": 146.49999999254942,
         "builds": 223,
         "cache": {
           "cacheBytes": 1957888,
           "cacheChunks": 478,
           "capacity": 1024,
           "evicted": 313,
-          "hitRate": 0.8447879085337112,
-          "hits": 1216906,
+          "hitRate": 0.8457796171753751,
+          "hits": 1226169,
           "misses": 223581
         },
         "chunks": 169,
         "disposed": 54,
         "geometryBytes": 6043440,
         "lodChunks": 120,
-        "maxTransitionMs": 20.399999998509884,
+        "maxTransitionMs": 25.399999998509884,
         "predictChunks": 0,
-        "transitionMs": 6.5
+        "transitionMs": 12.100000001490116
       },
       "textureBytes": 7223556,
       "textures": 13,
-      "triangles": 115219
+      "triangles": 111395
     },
-    "tick": 771,
+    "tick": 867,
     "traffic": {
       "active": 2,
       "convoys": 0,
@@ -230,28 +227,28 @@
     }
   },
   "living": true,
-  "maxFrameMs": 4433.199999999999,
+  "maxFrameMs": 4283.199999999999,
   "mean60Fps": "FAIL",
   "offline": true,
   "os": "Linux-6.18.64-x86_64-with-glibc2.41",
   "owner": "OWNER VALIDATION REQUIRED",
   "requestedSeconds": 15.0,
   "scope": "RAF capture only",
-  "seconds": 15.466099999999999,
+  "seconds": 15.182799999999999,
   "softwareRequested": true,
   "status": "PASS",
   "streamingDelta": {
-    "buildMs": 18.99999999254942,
+    "buildMs": 19.30000000447035,
     "builds": 27,
     "disposed": 27
   },
-  "ticks": 576,
-  "ticksPerSecond": 37.242743807423984,
+  "ticks": 636,
+  "ticksPerSecond": 41.889506546882004,
   "viewport": {
     "height": 1080,
     "width": 1920
   },
   "warmupMs": 2000,
   "warzone": false,
-  "zipSha256": "db19f6c479ee0b85f7ac9f95a016efbcc43b01502f848089daa35a8d0e39322a"
+  "zipSha256": "604fc7268dbd562b01f7a8faf6bef8f32a8d04c316fa47e90f8d9ace41d16dee"
 }

@@ -5,7 +5,7 @@ The deterministic contract covers identical code, ruleset, world configuration, 
 | Contract | Check and scope |
 | --- | --- |
 | Time | Integer 120 Hz ticks. Replay the five [mission traces](../evidence/fv-002/replay.json) at 30, 60, 144 and 165 Hz. A callback supplies at most 250 ms of simulation time |
-| Flight | Full loops, inversion, roll, levelling and mixed-axis inputs retain finite unit quaternions. Horizontal limits are ±64 km, ±32 km for the comparison world and ±9 km for the legacy range. Rulesets 1–4 have a 4 km ceiling and 65–620 m/s speed bounds. [Ruleset 5](ATMOSPHERE.md) allows a 12 km ceiling with optional 65–800 m/s handling |
+| Flight | Full loops, inversion, roll, levelling and mixed-axis inputs retain finite unit quaternions. Horizontal limits are ±64 km, ±32 km for the comparison world and ±9 km for the legacy range. Rulesets 1–4 have a 4 km ceiling and 65–620 m/s speed bounds. [Ruleset 5](ATMOSPHERE.md) adds a 12 km ceiling with optional 65–800 m/s handling for atmospheric flights. Clearance-only missions retain the historical envelope. |
 | Geography | The [corpus](../scripts/world-corpus.js) exercises 1,000 seeds, opposite generation orders, shared boundaries, cache eviction and regeneration. Each cache belongs to a single seed and extent. A miss resolves synchronously |
 | Terrain | Compare 1,000 boost-speed boundary sweeps with independent triangle and sea-plane intersections. Near meshes use authoritative knots. [Distant detail](WORLD.md) and predictive preparation affect rendering alone |
 | Landmarks | Verify stable IDs, bounds, placement, open spans and solid gates. [Structure tests](../tests/structures.test.js) check mesh containment and lifecycle. Sorted visit order is unnecessary |
@@ -49,7 +49,7 @@ An ally's confirmed destruction of a required opponent counts for a team objecti
 
 The v4 [receipts](../evidence/fv-004/replay.json) include five linked stages, Story and eight quick scenarios. Independent playback rechecks recorded inputs, subsequent events, final state, next-stage carry and terminal tick at alternate rendering rates. The browser pilot samples on different frame schedules and may earn a different score. The guarantee is identical tick inputs on the same declared runtime.
 
-## Reproduce all four replay generations
+## Reproduce historical replays
 
 Run from the repository root. The first comparison retains the approved historical training trace. The second verifies ruleset 2, including checkpoint or destruction ticks and final-state digests. The third recreates the [seven combat traces](../evidence/fv-003/replay.json) at seed 49619, including four Peaceful flights and the three field operations on Frontier. Each [v3 receipt](../scripts/combat-replay.js) records the configuration and run-length encoded tick inputs, plus SHA-256 hashes of the trace, tick-stamped event sequence and final state. The last digest includes the remaining site IDs and box count. It omits terrain buffers, individual boxes, the guidance waypoint and presentation state. Geometry has separate tests. The hashes support comparison and do not authenticate the author.
 
@@ -69,6 +69,12 @@ for (const flight of receipts.flights) for (const hz of [30,60,144,165]) play(fl
 ```
 
 The [review commands](../GETTING_STARTED.md) cover packaging and browser verification. Keep [FV-003 observations](../evidence/fv-003/) separate from the [FV-002 receipts](../evidence/fv-002/). A detached review record binds the commit, tree, ZIP SHA-256 and evidence without embedding a commit's own identity inside its tree. Record PASS, FAIL or NOT RUN against each check. Handling, visual readability and the milestone decision remain **OWNER VALIDATION REQUIRED** for this candidate.
+
+## Ruleset 5 · Defender clearance
+
+The [clearance tests](../tests/clearance.test.js) run six archived input streams through their original win ticks. The historical runner must settle each win. The current game must keep the flight active, leave the countdown unset and mark a survivor. The pilot then clears the remaining defenders through normal controls. [Fresh recordings](../evidence/fv-004b/clearance.json) also verify all five linked Arcade stages, Story, Ground Assault and Guardian Encounter at 24 and 165 FPS.
+
+An aircraft or armed site on the hostile roster participates from successful placement until confirmed destruction. A blocked reinforcement contributes nothing. Flux cells and friendly units cannot hold the stage open. The result requires the destruction tally, an independent scan for live defenders, the 85-tick survival interval and an empty detonation queue. The browser checker compares observed and final identities, health, death ticks and counts. Convoy arrival, custom time and custom team score retain their own victory rules.
 
 ## Ruleset 5 · The Atmospheric Frontier
 

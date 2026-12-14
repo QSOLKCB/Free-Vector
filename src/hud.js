@@ -250,7 +250,12 @@ export function instruments(canvas) {
   }
 
   function mission(g,hazard,cockpit){
-    const {objective,radio,score,bonus,bonusWon}=g.living;
+    const {radio,score,bonus,bonusWon,scenario,phase}=g.living;
+    let objective=g.living.objective;
+    if(g.ruleset===5&&(['ground','guardian','firestorm'].includes(scenario)||phase==='assault')){
+      const remaining=g.combat.total-g.combat.destroyed;
+      objective=remaining?objective+' · '+remaining+' left':'Clear · stay airborne';
+    }
     if(g.mode==='arcade'){
       box(x+124,26,146,39);
       text('SCORE',x+136,46,13,ice);

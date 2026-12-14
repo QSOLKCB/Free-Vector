@@ -104,6 +104,8 @@ bun scripts/living-replay.js > dist/living.json
 cmp dist/living.json evidence/fv-004/replay.json
 bun scripts/living-observatory.js > dist/pacing.json
 cmp dist/pacing.json evidence/fv-004/pacing.json
+bun scripts/clearance-replay.js > dist/clearance.json
+cmp dist/clearance.json evidence/fv-004b/clearance.json
 bun scripts/atmosphere-replay.js > dist/atmosphere.json
 cmp dist/atmosphere.json evidence/fv-004b/replay.json
 bun scripts/vertical-observatory.js > dist/vertical.json
@@ -144,7 +146,7 @@ done
 "${pilot[@]}" scripts/smoke_hostile.py "$ZIP" --chromium "$CHROME" --out dist/checks/hostile
 ```
 
-The atmosphere check crosses the cloud deck twice, observes live engagements and finishes both trial routes. The Living World check uses archived airspace where available and completes five linked stages, the rescue chapter and three quick battles. It also observes a fleet battle and live patrol. The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
+The atmosphere check crosses the cloud deck twice, observes live engagements and finishes both trial routes. The Living World check uses archived airspace for Free Flight and Custom Battle and completes five linked stages, the rescue chapter and five quick battles. It checks the final roster for surviving defenders in all six corrected missions. It also observes a fleet battle and live patrol. The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
 
 ## Owner benchmark and flight review
 

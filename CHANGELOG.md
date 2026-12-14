@@ -2,6 +2,7 @@
 
 ## v0.4.1 candidate · FV-004B — The Atmospheric Frontier
 
+- Fixed premature victories in Arcade II, III and V, Ground Assault, Guardian Encounter and the Story finale. Defending fighters, armed batteries and deployed reinforcements count towards clearance. Escort, time and score objectives are unchanged.
 - Expanded Free Flight and Custom Battle to a 12 km ceiling, with a moving cloud deck, upper-air patrols, changing wind and vertical contact cues.
 - Added optional Classic Atmospheric v1 with clearance-dependent targets up to 800 m/s. Default handling and archived flight rules remain available.
 - Added Cloudbreak and the enclosed Glasswing Bore experiment alongside all existing activities.

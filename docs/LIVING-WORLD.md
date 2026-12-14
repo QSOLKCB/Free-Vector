@@ -9,10 +9,10 @@ Choose **Instant Combat → Dogfight**. The Kestrel launches north over the rive
 | Dogfight | Intercept two Razors in the Great Rift. |
 | Survival | Down two scouts, face a mixed wing, then survive two Anvils and a Razor. The three waves share one hull and start with limited stores. |
 | Convoy Defence | Protect Orchid on the approach to Meridian. You can win by keeping the ship alive to the arrival boundary. |
-| Ground Assault | Break Twelve Stacks and Helix Refinery. Exploding fuel cells can catch the Kestrel. |
+| Ground Assault | Destroy all three armed installations including the mine, then check for any surviving fighters. The two flux cells are optional. |
 | Fleet Battle | Join three Union Skuas against six Dominion craft in two flights over the Iron Plateau. Friendly kills count towards the shared objective. |
 | Canyon Pursuit | Two runners follow successive bends in the Rift. Destroy both before either reaches the exit. |
-| Guardian Encounter | The Warden closes at half strength and calls in a guard flight. The boss is the only required target. |
+| Guardian Encounter | The Warden closes at half strength and calls in a guard flight. Destroy Warden IX and every deployed guard, including reinforcements. |
 | Custom Battle | Choose a departure and rules, then take off. A wingmate's kill counts for team victory. |
 
 Custom Battle accepts all five regions, zero to five friendly fighters and one to eight opponents. Pick a mixed wing or one of the four hostile families. Frontier, Hostile and Warzone change the engagement range and attack cadence. Choose Pulse, standard through Hunter, or all seven slots. Finite stores start at 25%, 50% or 100% of capacity, rounded up. Pulse is unlimited. Clear all opponents, reach three team kills (or the size of a smaller wing), or stay alive until the 30, 60, 120 or 180 second timer expires. Survival by time dispatches fresh wings after a clear if at least four seconds remain.
@@ -22,12 +22,14 @@ Custom Battle accepts all five regions, zero to five friendly fighters and one t
 | Stage | Required action | Optional 750 points |
 | --- | --- | --- |
 | I · First Contact | Catch two Wisps above the river | Finish within 20 seconds |
-| II · Iron Hammer | Break the two industrial cores under fire | Finish with full hull |
-| III · Firestorm | Bring down two Anvils above the Ashlands | Finish within 35 seconds |
+| II · Iron Hammer | Destroy three armed sites and both defending fighters | Finish with full hull |
+| III · Firestorm | Bring down two Anvils and their Wisp escort | Finish within 35 seconds |
 | IV · The Siege | Help the Union clear two wings | All three Skuas survive |
-| V · The Guardian | Destroy Warden IX over the Glass Desert | Leave the Singularity Cannon unused |
+| V · The Guardian | Destroy Warden IX and clear both the original guard and any relief flight | Leave the Singularity Cannon unused |
 
 A personal kill scores 150 for a Wisp, 250 for a Razor, 450 for an Anvil, 1,500 for a Warden and 300 for other destroyed targets. The clear award is 500 times the stage number. Time bonuses use the last required destruction tick. Stay alive for another 85 ticks to clear the stage. Recover a weapon and shields on the initial approach. Salvage drops during battle. Each new stage issues fresh stores.
+
+The HUD counts remaining objectives in the defended stages. Reinforcements join that count only when they arrive. A shot by a Union ally can clear a defender. Aircraft remain active outside the field of view. Use the marked bearing to find the next one. A sector stays open while a live defender remains, including during the short delay after the final hit.
 
 **Next** carries the completed total. **Replay stage** restores its starting score. Leaving for the menu ends the run. A new best at a stage clear updates the local browser record. If storage is unavailable the game remembers it for the session. There is no global leaderboard or score input to the economy.
 
@@ -37,7 +39,7 @@ Captain Mara flies the Union freighter Petrel. Kite leads the local patrol. Vale
 
 Save Petrel before the raiders destroy it. The transport holds for clearance, then heads for a Union buoy. Stay close or Petrel will wait for you. The channel needs four cumulative seconds during transit within 1.7 km with clear line of sight and a live arrival. If you overshoot the handover, return to the transport at the buoy to receive the signal. Follow the next marker to its source. An attack on the Relay in a different mode cannot change this story.
 
-The chapter ends with a discovery. There is no campaign save, economy or required completion of another mode. Relaunch Story to play again.
+Destroy the Reach transmitter and clear the defending interceptor to uncover the intercepted message. There is no campaign save, economy or required completion of another mode. Relaunch Story to play again.
 
 ## How the world responds
 

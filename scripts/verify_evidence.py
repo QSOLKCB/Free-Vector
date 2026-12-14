@@ -71,6 +71,25 @@ def verify_crossings(report):
                 and not r.get("error"), "Atmospheric continuity")
 
 
+def verify_clearance(flights):
+    # Check armed identities independently of the mission denominator.
+    minimum = {"stage2": (2, 3), "stage3": (3, 0), "stage5": (3, 0),
+               "ground": (2, 3), "guardian": (3, 0), "story": (3, 1)}
+    for scene, (air, posts) in minimum.items():
+        run = flights[scene]
+        end = run["end"]
+        roster = end["defenders"]
+        ids = {t["id"] for t in roster}
+        require(run["launch"]["ruleset"] == 5 and end["status"] == "won" and
+                not end["pending"] and ids == set(end["observed"]) and
+                end["destroyed"] == end["total"] == len(ids) == len(roster) and
+                sum(t["air"] for t in roster) >= air and
+                sum(bool(t.get("role")) for t in roster) >= posts and
+                all(t["required"] and t["state"] == "dead" and t["hp"] == 0 and
+                    0 < t["deadTick"] <= end["tick"] - 85 for t in roster),
+                "Surviving or unaccounted defender in " + scene)
+
+
 def verify(path, extended=False):
     digest = verify_archive(path)
     sidecar = (FRONTIER / (path.name + ".sha256")).read_text()
@@ -104,7 +123,8 @@ def verify(path, extended=False):
             "unexpectedRequests"),
         ("living", {"living-" + key + ".jpg" for key in (
             "title", "dogfight", "fleet", "convoy", "custom", "custom-settings", "living",
-            "stage1", "stage2", "stage3", "stage4", "stage5", "stage5-won", "story", "story-won")},
+            "ground", "ground-won", "guardian", "guardian-won", "stage1", "stage2", "stage2-won",
+            "stage3", "stage3-won", "stage4", "stage5", "stage5-won", "story", "story-won")},
             "unexpectedRequests"),
         ("armoury", {name + ".jpg" for name in (
             "cinematic", "destruction", "fusion", "hunter", "ion", "photo", "pickup", "plasma",
@@ -128,6 +148,7 @@ def verify(path, extended=False):
             require(sha(folder / filename) == r["screenshots"][filename], filename)
     verify_crossings(reports["atmosphere"])
     flights = reports["living"]["flights"]
+    verify_clearance(flights)
     score = 0
     for stage in range(1, 6):
         run = flights["stage" + str(stage)]
@@ -219,6 +240,7 @@ def verify(path, extended=False):
                 (ARMOURY / "patrols.json").read_bytes(), "Live patrol corpus differs")
     for script, expected in (("src/replay.js", EVIDENCE.parent / "replay.json"),
                              ("scripts/atmosphere-replay.js", FRONTIER / "replay.json"),
+                             ("scripts/clearance-replay.js", FRONTIER / "clearance.json"),
                              ("scripts/velocity-corpus.js", FRONTIER / "velocity.json"),
                              ("scripts/expedition-replay.js", PREVIOUS / "replay.json"),
                              ("scripts/living-replay.js", EVIDENCE / "replay.json"),
