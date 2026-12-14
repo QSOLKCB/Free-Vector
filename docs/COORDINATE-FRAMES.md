@@ -63,3 +63,14 @@ Use the published budgets when comparing platforms. Measured residuals describe 
 No enlargement of the coordinate envelope was necessary. A charter uses the volume above and north of each original relay, leaving the same origin and ceiling. The exchange has a local translation of (−5600, 5000, −34000) metres from that relay. The yard has (+5600, 5000, −34000). The exchange to yard axis is east. Lane progress is the signed dot product of the patch displacement from the entrance with the directed unit axis. Reversing endpoints changes the traversal direction while preserving the physical route ID.
 
 The [survey](../scripts/orbital-survey.js) checks 75,600 forward frame cases in 1,008 layouts using independent meridian constants, with 1e−7 m position and 1e−9 m/s velocity budgets. A separate impact oracle has a 1e−8 fraction budget. Neither tolerance authorises a different gate, lane, reward or collision decision. The Vesper 12,000 m point still reconstructs just below the threshold. All discrete decisions remain in authoritative patch coordinates. Read [geometry and retained failures](ORBITAL-GEOMETRY.md) before moving either endpoint.
+
+## FV-006C · Vessel and aperture frames
+
+A local vector points along the vessel axes. Forward is −Z. Let R rotate the vector into the patch, P and V denote the origin and its velocity, and Ω be the angular velocity expressed in patch axes. At a single instant a local position r and its local derivative u give
+
+    p = P + R r
+    v = V + R u + Ω × (R r)
+
+For the inverse, subtract P from p. Subtract V and Ω × (p − P) from v **before** applying the inverse rotation. A stationary deck fitting can have nonzero patch velocity. [The production transforms](../src/carrier.js) supply launch position and velocity as well as the local recovery state. The [carrier report](../evidence/fv-006c/carrier.json) records maximum component errors and the counterexample obtained by omitting angular velocity. This extends the reference work beyond fixed rotations and drift. See [INV-016 and INV-017 reproduction](CARRIER-OPERATIONS.md).
+
+Collision admission requires a stationary service frame. The centre must move from the outside through the gate plane and leave positive radial clearance for the arriving hull. Moving and rotating bases fail closed. The instantaneous derivative tests cannot establish continuous contact under rotation. The Vesper threshold counterexample above still applies. A second [directional shield counterexample](../evidence/fv-006c/turret.json) records a near tie changing sector after survey conversion. Resolve gameplay decisions once in patch coordinates.

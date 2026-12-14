@@ -54,11 +54,21 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE ORBITAL NETWORK   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE CAPITAL FLEET   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+Select Fleet Academy for immediate orbital exercises. Try Cut the drive
+on Cadet. M opens tactical orders. T cycles targets, R selects subsystems,
+J assists an approach and Space fires. Invite a wingman with G, collect
+wreckage with Z and request a guided return with L. Use Settings for bindings.
+
+In Independent Pilot, export before joining the Orbital Network or using the
+new Fleet desk. Visit the eastern commercial shipyard in orbit without an
+active contract. Try escort duty in your fighter or buy a heavy vessel.
+Board your stored fighter again to resume standard travel and trading.
 
 Controller setup is in Settings > Controllers. For automatic mapping press a
 button on a standard gamepad, release and centre the sticks. Use D-pad to

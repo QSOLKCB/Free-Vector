@@ -47,3 +47,7 @@ The patch survey texture, atmospheric limb, stars and nebula, paired gantries, t
 ## The Orbital Network
 
 Free-Vector builds its exchange decks, lifting cranes, repair slips, recorder wrecks, asteroid clusters, lane illumination, crew silhouettes and player hulls locally. The procedural meshes, materials, icons, chart and emitter sounds are project work under Apache-2.0. The local Three.js distribution and MIT notice are unchanged. The flight images under `evidence/fv-006b/voyage` are frames captured from the packaged game. See [design influences, licences and rejected imports](ORBITAL-SOURCES.md) and the [file-level source record](../evidence/fv-006b/donor-sources.json).
+
+## FV-006C
+
+The seven heavy hulls and the external slip are original procedural assemblies in [capital-hulls.js](../src/capital-hulls.js) and [capital-view.js](../src/capital-view.js). The game generates their meshes locally using the existing Three.js distribution. [Geometry qualification](CAPITAL-GEOMETRY.md) maps physical panels, mounts and corridors. See the [source study](FLEET-PROVENANCE.md) for related tools, gameplay references and the boundary of reuse.

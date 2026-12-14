@@ -1,0 +1,183 @@
+{
+  "status": "PASS",
+  "offline": true,
+  "viewport": {
+    "width": 1160,
+    "height": 760
+  },
+  "quality": "retro",
+  "errors": [],
+  "unexpectedRequests": [],
+  "screenshots": {
+    "network.jpg": "b45ffc794086ab9cd60e94bb660e11b4ef4671e17d5d3ac5ef566b3ee1310a0e",
+    "ascension.jpg": "39d68d92b129d4232e08cae6533e91ff20a820ab43e562404ff16b5098e30c62"
+  },
+  "cases": {
+    "network": {
+      "journalSha256": "92219f173ee6cb6f90d10132908c6005a096572240c6a4f0e5d1a6bfcb625746",
+      "actions": [
+        {
+          "action": "open",
+          "tick": 99,
+          "to": "cinderWest",
+          "dock": "cinderWest",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "ark",
+          "tick": 99,
+          "to": "cinderWest",
+          "dock": "cinderWest",
+          "pending": 0,
+          "waypoint": {
+            "name": "Knifepoint \u00b7 lost hauler",
+            "pos": [
+              14540,
+              23500,
+              -39600
+            ],
+            "discovery": "space|cinder|ark"
+          }
+        },
+        {
+          "action": "clear",
+          "tick": 99,
+          "to": "cinderWest",
+          "dock": "cinderWest",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "lens",
+          "tick": 99,
+          "to": "cinderWest",
+          "dock": "cinderWest",
+          "pending": 0,
+          "waypoint": {
+            "name": "Cinder Reach \u00b7 dark telescope",
+            "pos": [
+              22960,
+              22400,
+              -42420
+            ],
+            "discovery": "space|cinder|lens"
+          }
+        },
+        {
+          "action": "descent",
+          "tick": 99,
+          "to": "pad",
+          "dock": "pad",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "relay",
+          "tick": 99,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": null
+        }
+      ]
+    },
+    "ascension": {
+      "journalSha256": "33508e4566c934728def8f06b3eedac0fa933612a6de4f342476711ca248e0ba",
+      "actions": [
+        {
+          "action": "open",
+          "tick": 74,
+          "to": "pad",
+          "dock": "pad",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "relay",
+          "tick": 74,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "survey",
+          "tick": 74,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": {
+            "name": "Cinder Reach \u00b7 limb probe",
+            "pos": [
+              14540,
+              14000,
+              -17565.98890942699
+            ],
+            "discovery": "space|cinder|survey"
+          }
+        },
+        {
+          "action": "clear",
+          "tick": 74,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "salvage",
+          "tick": 74,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": {
+            "name": "Beacon Nine \u00b7 derelict",
+            "pos": [
+              12190,
+              17800,
+              -18600
+            ],
+            "discovery": "space|cinder|salvage"
+          }
+        },
+        {
+          "action": "cache",
+          "tick": 74,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": {
+            "name": "Beacon Nine \u00b7 research pod",
+            "pos": [
+              17720,
+              20300,
+              -20880
+            ],
+            "discovery": "space|cinder|cache"
+          }
+        },
+        {
+          "action": "descent",
+          "tick": 74,
+          "to": "pad",
+          "dock": "pad",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "relay",
+          "tick": 74,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": null
+        }
+      ]
+    }
+  },
+  "source": "33508e4566c934728def8f06b3eedac0fa933612a6de4f342476711ca248e0ba",
+  "zipSha256": "d70c8ee86f6efdf82047e92f7c9cdafe012c29eba25557c1329f8b49f3295e4e",
+  "chromium": "151.0.7922.34",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

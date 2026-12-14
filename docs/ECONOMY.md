@@ -6,6 +6,42 @@ For a first trading run from Courier Deck, buy five Machine Parts, book **Priori
 
 The player starts with 2,500 credits, 14 cargo spaces, full hull and one fitted Fusion magazine. Pulse energy is unlimited. A direct first courier job alone takes net worth from 7,120 to 9,000, just enough for rank 2 and the Swift exchange. Historic v1 follows current net worth. V2 and v3 retain a rank earned since migration.
 
+## Fleet duty and freight reservations
+
+**Fleet** at any eastern orbital yard offers local work without a Story requirement. Complete or abandon an existing booking first. Personal cargo, sealed freight and your regular equipment never become capital fittings or freight reservations. A heavy stays at the yard where you bought it. See [ship prices and service limits](SHIPYARD.md#external-moorings--capital-fleet).
+
+| Career operation | Pilot cash flow | Counterparty |
+| --- | --- | --- |
+| Buy a heavy or install a fitting | Pay the listed price | The local yard |
+| Sell a heavy fitting | Receive 70% of its price | The local yard, subject to available funds |
+| Repair a heavy | Pay 6 CR per missing HP | The local yard |
+| Recover an eligible wreck and dock | Request 2,400 CR per unique pickup | The local yard |
+| Complete a convoy escort and dock | Request 5,000 CR plus 30 CR per reserved heavy lot | The local yard |
+
+**Convoy escort.** Join the defence and score a hit before the freight ship arrives. A safe crossing after at least 3,000 ticks qualifies the contract. If the freighter is lost, or you leave before the crossing, there is no escort fee. Peaceful offers an unopposed flight without combat income. The basic 5,000 CR applies to a regular ship. A heavy provides additional reserve capacity as part of the assignment. A Longhaul reserves 168 lots, earning up to 10,040 CR. A Freight cradle raises this to 252 lots and 12,560 CR. This pays for availability. The visible shipment has tactical consequences only. It cannot debit, deliver or duplicate a scheduled market consignment.
+
+**Wreckage.** Eligibility belongs to the original raider roster for the sortie. Each wreck identifies its launch revision and source ship within one captain's journal. The pickup requires a physical encounter with the wreck, including if an ally destroyed that ship. Re-entering the area cannot create another claim. Fighters deployed from a carrier have no brokerage value. A broker purchases the recovered components on arrival. No trade lots enter the pilot's inventory.
+
+The yard transfers the smaller of its remaining cash and the combined claim. There is no debt carried forward. The single flight receipt records the departure revision, model-independent serial, yard, receiving aperture, named recoveries, escort result and actual credit delta. A successful landing advances the ordinary commercial day once. The [ledger](../src/capital-ledger.js) checks the eligible identities and amounts. The [simulation](../src/capital.js) supplies physical crossing and participation evidence. The [accounting corpus](../evidence/fv-006c/capital-ledger.json) independently checks both sides of the payment, the pilot's existing stock and the scheduled market accounts across all seven worlds.
+
+### Acquisition study
+
+The [historical Kestrel](../evidence/fv-006b/voyage/traded.json) has 19,438 CR at Sawtooth Yards. On that seed, alternating Flight recorder bookings with full trades in Hull Alloys and Fuel Cells first funded the Shrike after 30 additional legs, the Longhaul after 42 and the Resolute after 60. The proposed 550,000 CR entry price would have taken 126. These are separate affordability thresholds without intermediate purchases. They motivated a lower entry price and continued access to fleet combat from a regular ship.
+
+The automated [funded pilot](../scripts/capital-fixture.js) extends that same v3 log with 90 synthetic trade and recorder legs, ending at revision 373 with 403,725 CR. Every trade, fee and market day uses the ordinary transaction rules. The synthetic flight receipts skip human travel and combat. The separate 1,000-history stress corpus uses short synthetic bounty sequences for funding. Neither method measures a human playthrough or awards funds to an installed game.
+
+Run from the repository root with Bun 1.4.5. Each price argument gives a separate unspent target at the eastern yard. The generated file is a public test captain. Use an isolated browser profile to avoid replacing a personal save.
+
+```sh
+mkdir -p dist
+bun scripts/capital-fixture.js > dist/funded.json
+for price in 150000 200000 275000 550000
+do
+  bun scripts/capital-fixture.js "$price" > "dist/target-$price.json"
+done
+bun scripts/capital-ledger.js | cmp - evidence/fv-006c/capital-ledger.json
+```
+
 ## A first orbital trade
 
 1. Export a backup. Choose **Join network → Join for free** in the Concourse. This records one permanent charter for this captain. Your credits, location and commercial day stay the same.

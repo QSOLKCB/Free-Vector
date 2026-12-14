@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {capitalPort,activeCapital} from './capital-ledger.js';
 import { MAX_BYTES, galacticLog, SLOT, sourceJournal } from './galactic-log.js';
 import { SLOT as FLEET } from './fleet-log.js';
 import { SLOT as PREVIOUS } from './pilot-log.js';
@@ -10,7 +11,7 @@ const BACKUP=SLOT+'.backup';
 
 // Only the active flight can supply a docking action. Port menus can request
 // other transactions against the exact revision that priced the order.
-export function createDesk(root,{setScreen,home,launch,seed,portKey}){
+export function createDesk(root,{setScreen,home,launch,launchBattle,seed,portKey}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
   const log=galacticLog(storage);
@@ -135,10 +136,17 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
       selectTab:show,leave:back,download,restore,reset,backup,recover,
       original:log.snapshot.expansion?()=>download(true):null,
       perform(action,next,destination){
-        if(action.type==='flight')return;
+        if(action.type==='flight'||action.type==='capitalFlight')return;
         change(()=>log.commit(ticket,action),r=>show(next,destination,r.text),reason=>show(tab,to,reason));
       },
+      patrol(scenario,difficulty){
+        const ship=activeCapital(player);
+        if(!active||busy||!capitalPort(player)||player.mission||!(ship?log.canBookOrbit:log.canStage))return;
+        boarding=ticket;
+        launchBattle({scenario,difficulty,career:player,seed:player.seed,world:player.world,hull:ship?.hull??'fighter'});
+      },
       depart(destination,density,handling){
+        if(activeCapital(player))return;
         if(!active||busy)return;
         if(!log.canDepart)return report('Logbook full. Export a copy before starting a new career.');
         boarding=ticket;
@@ -162,7 +170,7 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     function save(){
       change(()=>log.commit(ticket,action),r=>{
         boarding=null;
-        show('overview',undefined,r.text);
+        show(action.type==='capitalFlight'?'fleet':'overview',undefined,r.text);
       },err=>recovery('Arrival unsaved. '+err,save,true));
     }
     save();

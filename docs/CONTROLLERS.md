@@ -96,3 +96,30 @@ The same flight bindings carry through ascent, combat and descent. Select **Free
 Use the existing tab controls for **Orbit** and the directional controls for a berth. Inspect prices before choosing **Set bearing**. Release confirm after selecting a route. A charter requires its own confirmation. Release sticks and buttons on connection and after each context switch. No new binding is needed. In flight, select the gate, hold **boost** across the first hoop and leave pitch and yaw neutral. Release boost once engaged. Steer or brake to leave. Roll stays available. See [lane instructions](TRADE-LANES.md).
 
 The lane corpus compares six synthetic sources on four render schedules. It includes a voluntary departure and compares normalized commands, event ticks and authoritative histories. The 24 comparisons supplement the 144 Ascension cases. The [offline browser route](../evidence/fv-006b/voyage/voyage.json) uses a synthetic standard pad, held inputs on arrival and disconnects at charter and equip. Physical controllers, axis calibration on hardware and device-specific OS dialogs still need owner testing.
+
+## Fleet flight and tactical orders
+
+Use the existing steering, roll, throttle, boost and camera controls in Fleet Academy and on a career fleet sortie. A heavy vessel can brake to a stop. Allow room for the slower helm. In **Settings**, keyboard actions and the flight buttons in **Controllers** both offer the **Fleet** commands below. A standard pad works without a profile. The D-pad and stick clicks have the following roles only during fleet flight.
+
+| Action | Keyboard or mouse | Standard pad |
+| --- | --- | --- |
+| Primary battery | Space or left click after capture | RT / R2 or A / Cross |
+| Torpedo | F or right click after capture | X / Square |
+| Cycle hostiles | T | D-pad right |
+| Cycle subsystems | R | D-pad up |
+| Cycle wing orders | G | D-pad down |
+| Cycle heavy batteries | B | D-pad left |
+| Approach selected target | J | Right stick click |
+| Return to compatible dock | L | Left stick click |
+| Shift shield recharge and request deflection | C | Tactical → Shift shields |
+| Cycle turret mode | Y | Tactical → Turret mode |
+| Recover nearest wreck | Z | Tactical → Recover salvage |
+| Open tactical orders | M | View / Create |
+
+**Tactical** pauses the sortie. Move between rows with up and down. Use left and right to step through every order and then every chart symbol, including overlapping contacts. Activate with Enter, A/Cross or a click. Use **Resume flight** to issue no order. Esc, Back or the map key opens Pause. Select a red hostile for a target lock, an ally to designate for turret protection, a gold wreck to recover it or the green home aperture to request docking guidance. These orders leave the ordinary orbital chart, commercial destination and discovery waypoint alone. The chart shows the local horizontal plane. Check the relative bearing, vertical angle and distance before turning.
+
+**Flight** resumes after an order. The order takes effect on a simulation tick. Approach and docking assistance steer the ship. Repeat the corresponding action to cancel. A docking order still requires a physical crossing. Use **Follow** to request a wingman when the carrier can launch one. **Solo** recalls the wingman. Shield allocation, turret modes and battery selection apply to heavy vessels. A number beside a turret identifies its target on the chart.
+
+**Custom rigs** can bind any fleet action directly. Existing controller bindings for next and previous primary become target and battery. Next and previous secondary become subsystem and wing. Next service gate and Photo become dock and approach. Bind **Tactical map** in flight and **Confirm / mark** in menus for access to the full order panel. Release buttons and centre steering after changing screens or reconnecting. Test a new configuration in the Academy before attempting a career sortie.
+
+[Input and tactical chart tests](../tests/capital-controls.test.js) exercise synthetic button and keyboard edges, reconnects, held controls, pointer cancellation and selection on a paused chart. The tests do not qualify physical devices, USB timing or hardware endurance.

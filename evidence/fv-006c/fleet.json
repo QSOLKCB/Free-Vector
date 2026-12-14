@@ -1,0 +1,170 @@
+{
+  "format": "free-vector.capital-corpus.v1",
+  "scope": "120 Hz simulation. Seeded combat samples, complete heavy returns and a fixed-duration endurance workload.",
+  "totals": {
+    "scenarios": 1000,
+    "ticks": 240144,
+    "fired": 60698,
+    "losses": 722,
+    "launches": 1146,
+    "peakShips": 19,
+    "peakShots": 56,
+    "peakEffects": 18,
+    "peakWrecks": 6,
+    "scans": 34521,
+    "visits": 314950,
+    "obstructed": 66243,
+    "contactComparisons": 31090,
+    "broadRejections": 30465,
+    "contactHits": 625
+  },
+  "distribution": {
+    "intercept": 125,
+    "assault": 125,
+    "escort": 125,
+    "corvette": 125,
+    "broadside": 125,
+    "defence": 125,
+    "duel": 125,
+    "battle": 125
+  },
+  "dockings": [
+    {
+      "world": "cinder",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "cinder",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "cinder",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    },
+    {
+      "world": "iskra",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "iskra",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "iskra",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    },
+    {
+      "world": "vesper",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "vesper",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "vesper",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    },
+    {
+      "world": "aurelia",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "aurelia",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "aurelia",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    },
+    {
+      "world": "pelagos",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "pelagos",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "pelagos",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    },
+    {
+      "world": "brimstone",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "brimstone",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "brimstone",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    },
+    {
+      "world": "noctis",
+      "hull": "shrike",
+      "tick": 1376,
+      "clearanceMM": 196356
+    },
+    {
+      "world": "noctis",
+      "hull": "longhaul",
+      "tick": 1608,
+      "clearanceMM": 154290
+    },
+    {
+      "world": "noctis",
+      "hull": "resolute",
+      "tick": 1517,
+      "clearanceMM": 122900
+    }
+  ],
+  "endurance": {
+    "scenario": "battle",
+    "ticks": 72000,
+    "episodes": 12,
+    "losses": 152,
+    "launches": 84,
+    "shots": 19414,
+    "npcKills": 128
+  },
+  "trace": "dcfa0b0d96c76f38c2a268f8f96595d47de5f04b9edf399cdb20ccf587945c25",
+  "status": "PASS"
+}

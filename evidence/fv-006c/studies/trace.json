@@ -1,0 +1,88 @@
+{
+  "scope": "First matching delay in 0..90 neutral ticks, then held fire, boost and throttle. A possible input history only. Every ledger checkpoint compared in full.",
+  "witness": [
+    {
+      "run": "historical",
+      "leg": "ascent",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/6",
+      "delta": 4750,
+      "ticks": 4715,
+      "kills": 7,
+      "claims": 5,
+      "rep": 39,
+      "matchedDelay": 30
+    },
+    {
+      "run": "historical",
+      "leg": "exchange",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/7",
+      "delta": 0,
+      "ticks": 5463,
+      "kills": 0,
+      "rep": 39,
+      "matchedDelay": 42
+    },
+    {
+      "run": "historical",
+      "leg": "delivery",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/12",
+      "delta": 2324,
+      "ticks": 1913,
+      "kills": 1,
+      "rep": 47,
+      "matchedDelay": 9
+    },
+    {
+      "run": "historical",
+      "leg": "return",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/14",
+      "delta": 0,
+      "ticks": 11910,
+      "kills": 0,
+      "rep": 47,
+      "matchedDelay": 28
+    },
+    {
+      "run": "post-merge",
+      "leg": "ascent",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/6",
+      "delta": 5200,
+      "ticks": 4717,
+      "kills": 8,
+      "claims": 5,
+      "rep": 40,
+      "matchedDelay": 33
+    },
+    {
+      "run": "post-merge",
+      "leg": "exchange",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/7",
+      "delta": 450,
+      "ticks": 5454,
+      "kills": 1,
+      "claims": 0,
+      "rep": 41,
+      "matchedDelay": 0
+    },
+    {
+      "run": "post-merge",
+      "leg": "delivery",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/12",
+      "delta": 2336,
+      "ticks": 1914,
+      "kills": 1,
+      "rep": 49,
+      "matchedDelay": 15
+    },
+    {
+      "run": "post-merge",
+      "leg": "return",
+      "receipt": "9e03231d327cff9a1ec8d74103d8c801/14",
+      "delta": 0,
+      "ticks": 11909,
+      "kills": 0,
+      "rep": 49,
+      "matchedDelay": 14
+    }
+  ]
+}

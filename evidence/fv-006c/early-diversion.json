@@ -1,0 +1,101 @@
+{
+  "scope": "Development checkout preceding early diversion correction",
+  "base": "dd44c938d60f884b22478517175094e128464929",
+  "bun": "1.4.5",
+  "sha256": {
+    "src/capital.js": "8d8e4b4ee97dde5f85b63f41fff9a3efe63ea8c677559a6d0d259488aa86ec9b",
+    "src/carrier.js": "e84a6010a712f9d60ca819b8be6f814e7bf223f8953b22aa9ed928b69776296f",
+    "src/capital-hulls.js": "0da72587f76ca82df3872a85f09763a0a62e002a267cb070908ea2f31ac3cd7b",
+    "src/sim.js": "708841f99f57e5fc5c1b94ad78ac3896d38a5ecf15fbc560a138f8f9edc3f841",
+    "tests/carrier.test.js": "2790603d1f5ada199918e6d793c9fc5ca2750458e28940ea4f30c15e367e626d"
+  },
+  "fixture": {
+    "scenario": "recovery",
+    "difficulty": "peaceful",
+    "seed": 49619,
+    "world": "cinder",
+    "damage": "Set carrier.systems.launch.hp to zero before the first tick",
+    "inputs": [
+      {
+        "fleet": [
+          "wing:follow"
+        ]
+      },
+      {
+        "fleet": [
+          "dock"
+        ]
+      }
+    ],
+    "subsequentInputs": {}
+  },
+  "tick": 65,
+  "reason": "Hull collision · last dock retained",
+  "events": [
+    {
+      "type": "launch",
+      "tick": 0,
+      "id": "pilot",
+      "source": "watch/ark",
+      "pos": [
+        26840,
+        23500,
+        -54495
+      ],
+      "vel": [
+        0,
+        0,
+        -130
+      ]
+    },
+    {
+      "type": "command",
+      "id": "pilot",
+      "pos": [
+        26840,
+        23500,
+        -54495
+      ],
+      "order": "wing:follow",
+      "target": null,
+      "subsystem": null,
+      "wing": "follow",
+      "tick": 1
+    },
+    {
+      "type": "divert",
+      "id": "slip/cinderEast",
+      "pos": [
+        28090,
+        23500,
+        -54200
+      ],
+      "tick": 1
+    },
+    {
+      "type": "command",
+      "id": "pilot",
+      "pos": [
+        26840,
+        23500,
+        -54496.09548611111
+      ],
+      "order": "dock",
+      "target": null,
+      "subsystem": null,
+      "wing": "follow",
+      "tick": 2
+    },
+    {
+      "type": "lost",
+      "id": "pilot",
+      "pos": [
+        26903.533592662985,
+        23500,
+        -54554.6101935104
+      ],
+      "reason": "Hull collision · last dock retained",
+      "tick": 65
+    }
+  ]
+}

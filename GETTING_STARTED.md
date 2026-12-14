@@ -1,8 +1,18 @@
-# Free-Vector v0.6.2 · The Orbital Network
+# Free-Vector v0.6.3 · The Capital Fleet
 
 ## Take off offline
 
-Extract **Free-Vector-v0.6.2-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.6.3-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+## Fly with the fleet
+
+**Start immediately** · Choose **Fleet Academy → Cut the drive** on Cadet. Fly straight out of Dawn Ark. Press **G** to request a wingman, **J** to approach the selected fighter and **Space** to fire. When the corvette becomes your target, press **R** to lock its engine. Finish the ship, press **Z** to recover a wreck and **L** to fly the return approach. Release steering, throttle and boost for guidance. Press **M** to pause and issue orders. The Academy spends and earns no career credits.
+
+**Try a heavy ship** · Choose **Knife range** for a Shrike, **Freight under fire** for a Longhaul or **Cross the bow** for a Resolute. Use **B** for batteries, **Y** for automatic turret orders and **C** for shield allocation. **The outer line** lets you observe a fleet engagement. Choose Peaceful for an unopposed flight. See the [nine exercises and flight instruments](docs/CAPITAL-FLEET.md).
+
+**Fly for pay** · Export a backup in **Independent Pilot → Logbook**. A chartered captain can dock at Sawtooth Yards or any other eastern orbital yard. Complete your current contract, then choose **Fleet → Local assignment → Launch sortie**. You can fly your existing ship from the carrier. **Buy & board** retains that ship at the yard while you operate a heavy vessel from the external slip. Board your regular ship again for market access, normal orbital travel or descent. [Fleet progression and recovery](docs/CAPITAL-FLEET.md#take-a-paid-assignment)
+
+## Continue an independent career
 
 **Open the network** · In Independent Pilot, export a backup in Logbook. Select **Join network → Join for free** on the Concourse. The charter records a permanent choice for this pilot. You keep your cash, ship, equipment, home berth and earlier history. Leave the offer untouched to play Ascension rules.
 
@@ -14,7 +24,7 @@ Extract **Free-Vector-v0.6.2-Offline.zip** and open **Free-Vector/index.html** i
 
 **Continue a career** · Before replacing the old game, use **Logbook → Export save**. Start Independent Pilot. If your previous checkpoint is missing, use **Logbook → Import file**. Verify your credits, equipment and any dispatches. **Export original** gives you the original checkpoint. New purchases and dockings are in **Export save**. See [compatibility and recovery](docs/CAREER-COMPATIBILITY.md).
 
-**Visit the Shipyard** · Inspect any of the ten models, even at a remote dealership. **Keep both** parks your old ship here. **Trade in** applies the hull's value and requires all your equipment to fit. Try **Outfitter → Store** before changing tiers. The [fleet guide](docs/SHIPYARD.md) lists stockists. For a free test of all six new systems, open **Training Academy → Weapons lab** and choose a Shipyard preset. Cycle with the wheel or bracket keys. Hold **X** while cycling for the secondary.
+**Visit the Shipyard** · Inspect ordinary models, even at a remote dealership. The fourteen regular craft use the Shipyard. The three heavy designs use the Fleet desk. **Keep both** parks your old ship here. **Trade in** applies the hull's value and requires all your equipment to fit. Try **Outfitter → Store** before changing tiers. The [fleet guide](docs/SHIPYARD.md) lists stockists. For a free test of all six new systems, open **Training Academy → Weapons lab** and choose a Shipyard preset. Cycle with the wheel or bracket keys. Hold **X** while cycling for the secondary.
 
 **Try a controller** · Press a button, let go and centre the sticks. Use the D-pad to focus Independent Pilot, A/Cross to select and the shoulders to reach Contracts. On a booked flight, accelerate with the right stick forward and fly through the service gate. Use **Settings → Controllers** for calibration and mixed devices. [Compatibility and layout](docs/CONTROLLERS.md)
 
@@ -27,6 +37,8 @@ Extract **Free-Vector-v0.6.2-Offline.zip** and open **Free-Vector/index.html** i
 **First trade** · Choose **Independent Pilot**. Pick up Machine Parts at the market, leave at least four spaces in the hold and book Priority freight. Choose Peaceful for a quiet crossing. Launch toward Meridian. Hold W without turning, cross the luminous ring and sell your personal cargo on arrival. Check the Shipyard for the Swift.
 
 A career is local to the current browser and location. Export a JSON backup under **Logbook** before moving or replacing the game. Import it from the same tab in your new copy. The original world seed travels with the pilot. Use one active window per captain. **Return to port** restores the last checkpoint. Cancelling a contract is a separate action with a reputation penalty. See the [port guide](docs/PORT-GUIDE.md) and [flight guide](docs/PORT-FLIGHT.md).
+
+## Explore the original modes
 
 **First descent** · Select **The Underworld → Industrial Assault**. Start level with Manual steering, hold Space and accelerate with W. Clear the shutter, turret and generator and leave through the north exit. Try **Tunnel Run** with Classic Assist for a gentler introduction. **M** opens a facility schematic. Release the controls to let assistance centre an aligned pass. Use S before a branch. [Flight guide](docs/UNDERWORLD.md)
 
@@ -80,6 +92,8 @@ Sealed portals in the older configurations remain landmarks. Pick a mountain app
 
 ## Default controls
 
+The table covers ordinary flight. In a fleet sortie, **V** switches chase and cockpit views. The D-pad cycles targets, subsystems, batteries and wing orders. Stick clicks request docking or pursuit. Use the [fleet controls table](docs/CONTROLLERS.md#fleet-flight-and-tactical-orders) for remapping and tactical navigation.
+
 | Action | Mouse and keyboard | Standard gamepad in flight |
 | --- | --- | --- |
 | Pitch and yaw | Mouse or arrows. Q / E also yaw | Left stick |
@@ -122,9 +136,18 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.6.2-Offline.zip
+ZIP=dist/Free-Vector-v0.6.3-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.6.2-Offline.zip.sha256)
+uv run --no-project python scripts/package_offline.py --output dist/rebuilt
+cmp "$ZIP" dist/rebuilt/Free-Vector-v0.6.3-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v0.6.3-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-006c/Free-Vector-v0.6.3-Offline.zip.sha256)
+bun scripts/capital-geometry.js | cmp - evidence/fv-006c/geometry.json
+bun scripts/turret-corpus.js | cmp - evidence/fv-006c/turret.json
+bun scripts/carrier-corpus.js | cmp - evidence/fv-006c/carrier.json
+bun scripts/capital-ledger.js | cmp - evidence/fv-006c/capital-ledger.json
+bun scripts/capital-corpus.js --metrics dist/capital-cost.json | cmp - evidence/fv-006c/fleet.json
+bun scripts/input-equivalence.js | cmp - evidence/fv-005c/input-history.json
 bun scripts/frames-check.js
 uv run --no-project python scripts/frames-exact.py
 bun scripts/ascension-flight.js --metrics dist/flight-cost.json | cmp - evidence/fv-006a/flights.json
@@ -182,11 +205,13 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.2-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.3-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006B-Review.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006C-Review.json
 ```
+
+Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
 
 The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
 
@@ -208,10 +233,11 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.6.2-Offline.zip
+ZIP=dist/Free-Vector-v0.6.3-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_capital.py "$ZIP" --chromium "$CHROME" --out dist/checks/fleet
 "${pilot[@]}" scripts/smoke_network.py "$ZIP" --chromium "$CHROME" --out dist/checks/network
 "${pilot[@]}" scripts/smoke_orbital_sidebar.py "$ZIP" --chromium "$CHROME" --out dist/checks/sidebar
 "${pilot[@]}" scripts/smoke_ascension.py "$ZIP" --chromium "$CHROME" --out dist/checks/voyage
@@ -244,9 +270,13 @@ done
 "${pilot[@]}" scripts/smoke_hostile.py "$ZIP" --chromium "$CHROME" --out dist/checks/hostile
 ```
 
+The fleet check imports a historical Orbital Network save, flies from the carrier and returns. A separate [funded fixture](scripts/capital-fixture.js) uses synthetic commerce receipts to reach the purchase balance. The browser pilot buys and equips a Shrike, flies a sortie, exports the career, reopens the game and boards the retained fighter. The exercise includes Academy and chart checks. Inspect `dist/checks/fleet/voyages.json` alongside the screenshots and exported checkpoints. The funding shortcut measures neither ordinary acquisition time nor human progression.
+
 The atmosphere check crosses the cloud deck twice, observes live engagements and finishes both trial routes. The Living World check uses archived airspace for Free Flight and Custom Battle and completes five linked stages, the rescue chapter and five quick battles. It checks the final roster for surviving defenders in all six corrected missions. It also observes a fleet battle and live patrol. The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
 
 ## Owner benchmark and flight review
+
+Start with the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Orbital Network software measurement](evidence/fv-006b/candidate-1080.json) missed the High 1080p 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
 
 In the same Bash session, run four trials in a visible Chromium window. Leave the controls untouched. The second trial holds Pulse in the 200 HP laboratory. The third samples live Warzone traffic for ten seconds. The last follows the new default Living World route.
 

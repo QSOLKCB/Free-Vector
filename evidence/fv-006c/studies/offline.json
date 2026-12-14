@@ -1,0 +1,380 @@
+{
+  "repository": "QSOLKCB/OFFLINE-GAMES",
+  "commit": "2ccc87108316327ff19b622d62952114d555aee7",
+  "tree": "e3544b662557b9178989aeb1570866b515a21469",
+  "license": "Apache-2.0",
+  "scope": "Read-only source review and isolated donor observations. No Free-Vector result.",
+  "files": [
+    {
+      "path": "HOW_TO_MAKE_OFFLINE_GAMES.md",
+      "blob": "2634a3c881eb1666446011b5feecdbd141a52646",
+      "sha256": "f2b5efb3e2410e6909725c8872dd19773efbf0c481cf07bfa652810b89b27210"
+    },
+    {
+      "path": "IRONWAKE/NOTICE.md",
+      "blob": "9c585edadb5778c840aae879bba25e97ec29bd46",
+      "sha256": "72286adcbf7ad2fe71e88df17e0c6923c862ddeaad6d77ddc8a1e7a624aceaaa"
+    },
+    {
+      "path": "IRONWAKE/js/controller.js",
+      "blob": "4c2db294b2073485e51aaa8ec2f9f6049f666ae0",
+      "sha256": "21e9daf1ccb6c1824b9eb9db833ffd2b00eb0ef262db4e569ade5aa8157b20e8"
+    },
+    {
+      "path": "IRONWAKE/js/hud.js",
+      "blob": "a2f1f556d03d14301b66c50691b5b993f93adf6a",
+      "sha256": "3be15069b7836de0e864e5b3e128d24cccd7a9f604090eaeb0d82ac36e000847"
+    },
+    {
+      "path": "IRONWAKE/js/sim/ai.js",
+      "blob": "1ca1b30e4d302080e790ca57f649bb9621846b42",
+      "sha256": "87f6a18fcbb9ce8bb74dfe4e696020b70f41981dd4e0416339fdcb6f02fa45f5"
+    },
+    {
+      "path": "IRONWAKE/js/sim/data.js",
+      "blob": "3bdbf5b43eb6668f1641ca747ab722c9bb4c414d",
+      "sha256": "579d35330c39915e27338c34f3051a6b36e5951f58bb7a885a3a6dd48d90981e"
+    },
+    {
+      "path": "IRONWAKE/js/sim/encounters.js",
+      "blob": "a9d7ea1604e6f1f8dffd5c4d151e7ee192cab8d0",
+      "sha256": "feb66cf67b3a5dcf317c5b43ece00af788d43eb79df8397d3bb4377158ae1b3b"
+    },
+    {
+      "path": "IRONWAKE/js/sim/models.js",
+      "blob": "f413b20c25292ca1c6c251d65a781e7e6ad4faef",
+      "sha256": "dd39f67d67ff844c21ac11b819d74cbaa8b08ccb98668cdef6a96671c8ddd35e"
+    },
+    {
+      "path": "IRONWAKE/js/sim/player.js",
+      "blob": "cb96b0c4ade7025c1c9245c35628800a1e34dc53",
+      "sha256": "a7018dda3b8432225b60e86b4d7f572828e35b8b35e3051ee2232c715866871c"
+    },
+    {
+      "path": "IRONWAKE/js/sim/world.js",
+      "blob": "6b59a198f000735c9ca68720bcaeeae3d6318fa1",
+      "sha256": "3fd5f872fa17c34cd89dd50c18d5a4a958667f2137ab2a403900412e493aec94"
+    },
+    {
+      "path": "IRONWAKE/tests/browser-smoke.mjs",
+      "blob": "dba50ca811c02d431b407081bb9e83730d522b61",
+      "sha256": "d2da70bdbb6d95b3e3135202614dae5d7915f149cfb8ee9a907cd95b4e109935"
+    },
+    {
+      "path": "IRONWAKE/tests/controller-browser.mjs",
+      "blob": "9a10ba63753d51bff3eb371ee25427bc5de87895",
+      "sha256": "bcc069d2dc0bf780745aea59922fe40038ad9c46b36c468de776c176f694fe53"
+    },
+    {
+      "path": "IRONWAKE/tests/free-roam.test.js",
+      "blob": "f9a26fc6fca6813143d3d06dc69ad41d2a6b20a8",
+      "sha256": "60211baf0fcb1610a9e4a46732661b35744419b5792a2931aba60f770cfdd0b5"
+    },
+    {
+      "path": "IRONWAKE/tests/mod-arena.test.js",
+      "blob": "a8605f670ba7c3e4a0d41c889b4628aed463ae41",
+      "sha256": "0c7d5a0e8e0447e8f178b6bc1fb934c0210e23259da42ea8481ac512730773fc"
+    },
+    {
+      "path": "IRONWAKE/tests/modding.test.js",
+      "blob": "cf96a06049be5ea00974ecc3dcc59284eb89183a",
+      "sha256": "bbe468ddc7ef15b5d356ce17b0fa29b828705545dc66e590d7828bdbfb9d9164"
+    },
+    {
+      "path": "IRONWAKE/tests/sim.test.js",
+      "blob": "252d8c9d717a49b11cc9a57b94c194e9f64c8604",
+      "sha256": "c618726e4f80eb0c95727515a0c24a39ecb54deb75e4856ecd3b4f96571be88c"
+    },
+    {
+      "path": "IRONWAKE/vendor/vanillajs/PROVENANCE.json",
+      "blob": "379e66cc582dba1a4255b00e624bf898205647c5",
+      "sha256": "5e6d230af19ecf6fac7a55e3feab4cc70004d49d6da9ae98f81e142c8b6c26d7"
+    },
+    {
+      "path": "LICENSE",
+      "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "NOTICE",
+      "blob": "f923e851dc9a0439ccabde43fcebfb2af4a5c708",
+      "sha256": "7f250e9ec867345f08c68dd47bf7f997bd1d49e09e1d1701297f9dfbe75b1de8"
+    },
+    {
+      "path": "VAGRANT_STARS/NOTICE.md",
+      "blob": "b911a769e700932150ff908504eb77d5e6bff980",
+      "sha256": "595fbb7ae74feed6e48346460563e7ac3df46c38977f615d73f3990f203a3d0e"
+    },
+    {
+      "path": "VAGRANT_STARS/js/controller.js",
+      "blob": "161e0bfb1699d5bbcd8b4b3bffefa77a863f790c",
+      "sha256": "4a7041ed4fe83f82cd46c5a9f8106f3f33941676dffc45962215b0916d1daba9"
+    },
+    {
+      "path": "VAGRANT_STARS/js/hud.js",
+      "blob": "1885635f14fc280dfba76e558a5fa7cbbe5bc568",
+      "sha256": "4707b1b33fb510d373e64a928a8aff0fc9013bb0ebb8e135c723477ebde03a09"
+    },
+    {
+      "path": "VAGRANT_STARS/js/render.js",
+      "blob": "67e5d4dcbc31026e8fe48107d167bfac66c2a519",
+      "sha256": "fd8f9074fb222b30c9d4642404ad83b6639151cd59547808c1163e17b932b377"
+    },
+    {
+      "path": "VAGRANT_STARS/js/selection.js",
+      "blob": "6078b9a2f56dcf0085106bce30f39125498d1e71",
+      "sha256": "5ad7c764526d2fe01367b0d0a5ade378cee2e43bc0cc1c5d95cb0f3aea3b9743"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/ai.js",
+      "blob": "094582cd37d2574adeef2ea0dccf6fb35aad3e9a",
+      "sha256": "aa1571785a0bb0ae052a9e77d541920434906f14ca4003ff4db978c3afb2388b"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/data.js",
+      "blob": "8c1f0e4713dfa876815e01a3ca983ffa5cb8456b",
+      "sha256": "5780a07595109182fe5ac04ff0593b5e7fff65e63f822009888d1f66ef832c6e"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/encounters.js",
+      "blob": "8493b5017c1e234dc3a6133d70fdf007ce86ecc4",
+      "sha256": "e81ccf99c75f2de212ecc9b177f0e8d047b86abece8dd7ec63e0780747550376"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/hazards.js",
+      "blob": "6c28e63b97186a2c8313dee5076d49f60980d886",
+      "sha256": "8d907a9fa983b7662d75a01f2bab83046edcbd695deba56a686eba58afd1fc44"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/models.js",
+      "blob": "f0fc90df1c5dc2a2de70149c3c744eae55804f55",
+      "sha256": "7ec8d7c970d73ec9b0fe146f514c08e6959715cf95382d4aa1dec2ac4f62e82d"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/player.js",
+      "blob": "8887c7768182a926c56849439f9b06f7b602fcef",
+      "sha256": "067de39ab76d9d832730aa5d3e528ea3ea58d7575513612cf8d5723788c3b5e4"
+    },
+    {
+      "path": "VAGRANT_STARS/js/sim/world.js",
+      "blob": "9bc48b143c44d0aace9d4d4754c4a3e250831ae5",
+      "sha256": "3ec07bd4816fad78bd3cdfa159f58cc0406418677bd65dc6a37579cb3f87bebb"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/browser-smoke.mjs",
+      "blob": "0e2bb6a2b882034507a5116b0abc5950831b45e1",
+      "sha256": "f172f228ca8fad3e5a55a43f6d235cff12281be9279cffbb32039dc6afb116cf"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/browser-timing.test.js",
+      "blob": "cf3c1c36b9302f80dabfa6c340059e2a517fc710",
+      "sha256": "d47b496d4b1f1ea802f6d1c0e978701968a326dac42fca22d6bd2ce6fd6bf208"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/controller-browser.mjs",
+      "blob": "d3ad3dcee0fd29d28c5ca05c170a9762260d0241",
+      "sha256": "8cdda0ced1843a8af717236a5b1984eee56610b3d6c4bdde094474322339fb76"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/encounter-hazards.test.js",
+      "blob": "4ebbc1bfe6a0aad718b67f10fe0f8ab6b2124f72",
+      "sha256": "fe478ce9993d5bfa31cca2a5c24e0fa8fa91f6fe0355e1d8501b9d28cac2ac5e"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/free-roam.test.js",
+      "blob": "1f8bf40daf9d52b6d6b047c07831f0c02aca11a2",
+      "sha256": "2f86b067eccfd61856056e8eb3e5c380769f196eb63b33eb139466d7b4d398f5"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/mod-arena.test.js",
+      "blob": "0de5898ad209ea35a7ec058508be1aa022343bd7",
+      "sha256": "9a53d1c62c3d8acbbe4ec6e5843af3b1dfd72398b5797989d9ef06379d82beaf"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/modding.test.js",
+      "blob": "fee49885683c5a3be3069da944c4a5d5b32a3eef",
+      "sha256": "7af9330821e7ec202dbadb1c0832b15d7a8b61a74b8f5982da6927b8d7fd6d9a"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/sim.test.js",
+      "blob": "6a9f649ede048f95b6712dbab0e62894d1dd6cba",
+      "sha256": "756547ce8b50ab20738df3735e3325601d5530e67db8dd0e4d007f2bf2784df4"
+    },
+    {
+      "path": "VAGRANT_STARS/tests/transit-hazards.test.js",
+      "blob": "397b4bb8dc8d6f7ab074a7aacbba13e1329606c5",
+      "sha256": "f59762ab36950d24e6e833d82211389bca46828553baa02a9511781c8dc8fc70"
+    },
+    {
+      "path": "VAGRANT_STARS/vendor/vanillajs/PROVENANCE.json",
+      "blob": "1f93bac7ea4f4ffeb10ba81f9bb56342fe935a77",
+      "sha256": "a7f1a38d9b5f5e312fe8fc41ec2ff5c4040bdfff858f93d11e3f406140c07e3c"
+    },
+    {
+      "path": "scripts/site.mjs",
+      "blob": "2da1b40b35ea77a0eb37c271bfbe417b1d50e527",
+      "sha256": "0afe2699be75de1a77b28d585c70b48a915a48a47d331d7417077fcb187a6784"
+    }
+  ],
+  "probe": {
+    "bun": "1.4.5",
+    "frames": [
+      {
+        "id": "cutter",
+        "nominalRadius": 16,
+        "maxVertex": 20.916,
+        "port": 3,
+        "starboard": 3,
+        "mounts": 2,
+        "engines": 2,
+        "speed": 80,
+        "accel": 22,
+        "turn": 0.62
+      },
+      {
+        "id": "corvette",
+        "nominalRadius": 22,
+        "maxVertex": 28.751,
+        "port": 5,
+        "starboard": 5,
+        "mounts": 3,
+        "engines": 3,
+        "speed": 72,
+        "accel": 18,
+        "turn": 0.5
+      },
+      {
+        "id": "frigate",
+        "nominalRadius": 30,
+        "maxVertex": 38.679,
+        "port": 8,
+        "starboard": 8,
+        "mounts": 5,
+        "engines": 3,
+        "speed": 64,
+        "accel": 15,
+        "turn": 0.4
+      },
+      {
+        "id": "dreadnought",
+        "nominalRadius": 40,
+        "maxVertex": 51.387,
+        "port": 12,
+        "starboard": 12,
+        "mounts": 7,
+        "engines": 4,
+        "speed": 56,
+        "accel": 12,
+        "turn": 0.31
+      }
+    ],
+    "axes": {
+      "nominal": [
+        0,
+        4.4350000000000005,
+        -7.6
+      ],
+      "projected": [
+        585.9882865858716,
+        393.29615611047507
+      ],
+      "projectedPlus100": [
+        585.9882865858716,
+        393.29615611047507
+      ]
+    },
+    "diagonal": {
+      "from": [
+        -30,
+        -30
+      ],
+      "shields": [
+        0,
+        230,
+        230,
+        230
+      ],
+      "hp": 890
+    },
+    "steer": [
+      [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ]
+    ],
+    "sweptPath": [
+      [
+        0,
+        false
+      ],
+      [
+        20,
+        false
+      ],
+      [
+        20.001,
+        true
+      ]
+    ]
+  },
+  "donorTests": {
+    "bun": "1.4.5",
+    "selection": "IRONWAKE/tests/*.test.js VAGRANT_STARS/tests/*.test.js",
+    "sharedProcess": "Interrupted after arena mod state carried over between files",
+    "isolated": [
+      {
+        "timeoutMs": 5000,
+        "pass": 105,
+        "fail": 1,
+        "vagrantStarsEnduranceMs": 5781.21
+      },
+      {
+        "timeoutMs": 15000,
+        "pass": 106,
+        "fail": 0,
+        "vagrantStarsEnduranceMs": 5539.59
+      }
+    ],
+    "freeVectorPasses": 0
+  }
+}

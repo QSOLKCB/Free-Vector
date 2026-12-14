@@ -1,6 +1,9 @@
+import {SCENARIOS as COURSES,createBattle,battleTick,battleOrder} from './capital.js';
+import {capitalHud} from './capital-hud.js';
 import { newV3, transact } from './career.js';
 import { frameReport } from './frames.js';
 import {stepMenu} from './port-controls.js';
+import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
 import { createDesk } from './career-desk.js';
@@ -37,7 +40,12 @@ const hud=instruments($('hud'));
 const volume=()=>audio.volume(muted?0:opts.master/100,opts.effectsVol/100,opts.music/100,opts.radioVol/100,opts.environmentVol/100);
 const settings=preferences(controls,volume,notice);
 const key=name=>shortKey(opts.keys[name]);
-let view;
+let view,battle=null,sortie=null,lastSortie=null;
+const tactical=capitalHud($('hud'),opts,cmd=>{
+  if(screen!=='map'||!battle)return;
+  fly();
+  if(cmd)controls.enqueueFleet(cmd);
+});
 try { view=createView($('world')); }
 catch(e) {
   $('notice').textContent='WebGL 2 unavailable. Enable graphics acceleration and reopen the game.';
@@ -45,7 +53,7 @@ catch(e) {
 }
 const diagnostics=createDiagnostics();
 const photo=photoControls($('world'),opts,()=>{photoPending=true;},leavePhoto);
-const desk=createDesk($('port'),{setScreen,home,launch,seed:()=>opts.seed,portKey:()=>key('port')});
+const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,seed:()=>opts.seed,portKey:()=>key('port')});
 function notice(message){
   clearTimeout(timer);
   $('notice').hidden=!message;
@@ -59,7 +67,7 @@ function setScreen(next) {
     photoPending=false;
   }
   if(screen==='port')desk.close();
-  if(screen==='map') hud.closeMap();
+  if(screen==='map') (battle?tactical:hud).closeMap();
   $('options').replaceChildren();
   $('options').className='';
   $('actions').className='';
@@ -71,7 +79,7 @@ function setScreen(next) {
   $('overlay').hidden=['port','home','flying','photo'].includes(next);
   $('config').hidden=next!=='settings';
   $('hud').hidden=next==='flying'?hudHidden:next!=='map';
-  controls.setPlaying(next==='flying');
+  controls.setPlaying(next==='flying',!!battle);
   if(!inMenu()){
     titleActive=false;
     if(next!=='flying'&&next!=='result')audio.pause();
@@ -126,6 +134,7 @@ function panel(next,kicker,title,brief,actions,guide=[]) {
 function home(){
   clearTimeout(quiet);
   setScreen('home');
+  clearBattle();
   view.reset();hud.reset();
   game=createGame(opts.seed);
   launchOptions={};
@@ -142,6 +151,7 @@ function fly(){
   last=performance.now();
 }
 function launch(mode,options={},seed=opts.seed){
+  clearBattle();
   launchOptions={...options};
   accolade='';
   game=createGame(seed,mode,{...launchOptions,profile:mode==='career'?undefined:currentProfile()});
@@ -360,12 +370,61 @@ function customBattle(){
   dropDown('Time limit','seconds',[30,60,120,180].map(n=>[n,n+' s']),120);
   dropDown('Victory','victory',[['clear','Clear all hostiles'],['survive','Survive the timer'],['score','3 team kills or all if fewer']]);
 }
+function clearBattle(){
+  if(battle)view.reset();
+  battle=sortie=null;
+}
+function academy(){
+  clearBattle();
+  panel('instant','Fleet Academy   /   Orbital exercises','The Capital Fleet',
+    'Practise without spending career credits. Choose a sortie, then open tactical orders with '+key('map')+'.',
+    [...COURSES.map(c=>[c.name,()=>launchBattle({scenario:c.id,hull:c.hull,seed:opts.seed,
+      difficulty:$('academy-level').value,world:$('academy-world').value}),'academy-'+c.id]),['Main menu',home]]);
+  $('actions').className='courses quick fleet-courses';
+  $('options').className='custom';
+  dropDown('Difficulty','academy-level',[['cadet','Cadet'],['standard','Standard'],['ace','Ace'],['peaceful','Peaceful']]);
+  dropDown('Orbit','academy-world',Object.values(WORLDS).map(w=>[w.id,w.name]));
+  for(const c of COURSES){
+    const brief=document.createElement('small');
+    brief.textContent=c.brief;
+    $('academy-'+c.id).append(brief);
+  }
+}
+function launchBattle(options){
+  clearBattle();
+  view.reset();
+  hud.reset();
+  lastSortie=null;
+  sortie=options;
+  battle=createBattle(options);
+  cockpit=cinematic=hudHidden=false;
+  tape=null;
+  fly();
+}
+function battleDebrief(){
+  const b=battle, won=b.status==='won';
+  lastSortie=structuredClone({status:b.status,reason:b.reason,tick:b.tick,player:b.player.id,
+    home:b.home.id,scenario:b.scenario,wing:b.wing,kills:b.kills,log:b.log,salvage:b.salvage,
+    combatStats:b.combatStats,escort:b.escort,world:b.world,launches:b.launches,recoveries:b.recoveries});
+  if(won&&sortie.career){
+    const action=battleOrder(b);
+    clearBattle();
+    return desk.arrived(action);
+  }
+  const again=()=>launchBattle(sortie);
+  panel('result',sortie.career?'Independent Pilot  /  Last berth retained':'Fleet Academy  /  Practice only',
+    won?'Recovery complete':'Sortie ended',b.reason,
+    [[won?'Repair, rearm & launch':'Retry sortie',again,'restart'],
+     sortie.career?['Return to port',()=>{clearBattle();desk.enter();},'return-port']:['Fleet Academy',academy],['Main menu',home]],
+    [['Flight time',(b.tick/HZ).toFixed(1)+' s'],['Recovered wrecks',b.salvage.length],['Career change','None']]);
+  audio.pause();
+}
 function instant(){
   const choices=Object.entries(SCENARIOS);
   panel('instant','Cinder Reach   /   Quick play','Instant combat',
     'Select a sortie to launch. Choose Custom Battle to set the rules.',
     [...choices.map(([id,[title]])=>[title,
-      id==='custom'?customBattle:()=>launch('instant',{scenario:id}),'quick-'+id]),['Underground combat',depthMenu],['Main menu',home]]);
+      id==='custom'?customBattle:()=>launch('instant',{scenario:id}),'quick-'+id]),['Underground combat',depthMenu],['Fleet Academy',academy],['Main menu',home]]);
   $('actions').classList.add('courses','quick');
   for(const [id,[,description]] of choices){
     const label=document.createElement('small');
@@ -487,6 +546,10 @@ function returnOption(){
   return game.career&&!game.orbit?.practice?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
 }
 function pause(){
+  if(battle)return panel('pause','Local orbit  /  '+battle.seed,'Fleet paused',battle.objective,
+    [['Resume',fly,'resume'],['Tactical orders',fleetMap,'tactical'],['Settings',configure],
+    sortie.career?['Discard sortie · Return to port',()=>{clearBattle();desk.enter('Last berth restored');},'return-port']:['Fleet Academy',academy],
+    ['Main menu',home]]);
   panel('pause',(PLANETS[game.career?.planet]??PLANETS.pad).name+'  /  '+game.seed,'Flight paused','',
     [['Resume',fly,'resume'],...returnOption(),['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),['Settings',configure],['Main menu',home]]);
 }
@@ -527,6 +590,11 @@ function result(){
     heading,notes.filter(Boolean).join(' · '),actions,score);
   quiet=setTimeout(()=>audio.pause(),1900);
 }
+function fleetMap(){
+  setScreen('map');
+  $('overlay').hidden=true;
+  tactical.map(battle);
+}
 function action(name){
   if(screen==='port')return;
   if(document.querySelector('dialog[open]')) return;
@@ -534,6 +602,13 @@ function action(name){
   if(screen==='map'&&(name==='escape'||name==='pause'||name==='map')) return pause();
   if(screen!=='flying'){
     if(name==='escape'&&screen!=='home'&&screen!=='pause') back();
+    return;
+  }
+  if(battle){
+    if(name==='map')fleetMap();
+    else if(name==='camera')cockpit=!cockpit;
+    else if(name==='pause'||name==='escape')pause();
+    else if(name==='unlocked')notice('Click to capture or steer with the arrow keys');
     return;
   }
   switch(name){
@@ -569,6 +644,7 @@ $('underworld').onclick=depthMenu;
 $('career').onclick=()=>desk.enter();
 $('arcade').onclick=()=>narrative('arcade');
 $('instant').onclick=instant;
+$('academy').onclick=academy;
 $('expeditions').onclick=expeditions;
 $('training').onclick=()=>briefing('training');
 $('free').onclick=()=>briefing('free');
@@ -591,8 +667,9 @@ document.addEventListener('keydown',e=>{
   // Keep native Tab focus and select controls. Arrows also navigate the
   // title and the two-column sortie screens for keyboard-only pilots.
   const title=screen==='home';
+  if(e.target.matches?.('select,input'))return;
   if(!title&&!['catalogue','operations','instant'].includes(screen))return;
-  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld,#career':'.depths button,#actions button')];
+  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld,#career,#academy':'.depths button,#actions button')];
   const current=buttons.indexOf(document.activeElement);
   if(title&&current<0&&e.code==='Enter'&&document.activeElement===document.body&&!e.repeat){
     e.preventDefault();
@@ -620,7 +697,10 @@ function depthReport(){
   return structuredClone({scenario,region,inside,node,visits,log,warning,alarm,assist,guide,goal,boss,visited,checkpoint,
     objective:game.living.objective});
 }
-window.flightReport=()=>({
+window.fleetDebrief=()=>structuredClone(lastSortie);
+window.fleetReport=()=>battle?structuredClone({...battle,screen,cockpit,stats:view.fleetStats(),quality:opts.quality}):null;
+window.flightReport=()=>battle?{screen,mode:'fleet',tick:battle.tick,status:battle.status,player:structuredClone(desk.player()),
+  pos:[...battle.player.pos],q:[...battle.player.q],speed:battle.player.speed,stats:view.fleetStats()}:({
   lane:game.lane?{id:game.lane.id,from:game.lane.from,to:game.lane.to,length:game.lane.length,distance:game.lane.distance}:null,
   orbit:structuredClone(game.orbit??null),ascensionLog:structuredClone(ascensionLog),
   survey:frameReport(game,view.camera),
@@ -668,7 +748,7 @@ function controllerMenu(now){
   const {held,pressed}=sample;
   if(!dialog&&screen==='map'){
     if(pressed.has('back')||pressed.has('pause')||pressed.has('map'))return pause();
-    hud.padMap(sample,now);
+    (battle?tactical:hud).padMap(sample,now);
     return;
   }
   if(!held.size)return;
@@ -692,6 +772,21 @@ function controllerMenu(now){
 }
 for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>document.body.classList.remove('pad-active'),true);
 
+function fleetFrame(dt){
+  const b=battle, ship=b.player;
+  clock.advance(dt,()=>{
+    if(b.status!=='flying')return;
+    battleTick(b,controls.read(ship.throttle));
+    for(const e of b.events){
+      if(e.type==='fire'&&e.id!==ship.id)continue;
+      audio.cue(e.type==='destroyed'?'destroy':e.type==='salvage'?'pickup':e.type==='disabled'?'impact':e.type,e);
+    }
+  });
+  audio.update(ship.speed,ship.boosting,ship.pos[1],{orbit:true,pos:ship.pos,worldId:b.world});
+  view.drawFleet(b,opts,cockpit);
+  tactical.draw(b,view.camera);
+  if(b.status!=='flying')battleDebrief();
+}
 function frame(now) {
   const dt=Math.max(0,(now-last)/1000);
   last=now;
@@ -702,7 +797,8 @@ function frame(now) {
   // A menu press may just have launched, paused, or resumed the flight.
   // Never simulate the elapsed menu time against a new input context.
   if(prior!==screen){requestAnimationFrame(frame);return;}
-  if(screen==='flying') {
+  if(screen==='flying'&&battle)fleetFrame(dt);
+  else if(screen==='flying') {
     const start=performance.now(),before=game.tick;
     clock.advance(dt,tick);
     const simMs=performance.now()-start;
@@ -726,10 +822,15 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 window.addEventListener('resize',()=>{
+  if(battle){
+    if(screen==='map')tactical.map(battle);
+    if(['pause','result','map'].includes(screen))view.drawFleet(battle,opts,cockpit);
+    return;
+  }
   if(screen==='photo')photoPending=true;
   if(screen==='map') hud.map(game);
   if(['pause','result','map'].includes(screen)) view.draw(game,opts,false,game.tick/HZ,cockpit,cinematic);
 });
 setScreen('home');
 frame(performance.now());
-for(const b of document.querySelectorAll('#home nav button,#underworld,#career'))b.disabled=false;
+for(const b of document.querySelectorAll('#home nav button,#underworld,#career,#academy'))b.disabled=false;

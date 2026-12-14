@@ -6,12 +6,19 @@ export const AXES = {
   throttle:'Throttle rate · centred',lever:'Throttle lever · absolute',
   pedalLeft:'Left pedal · absolute',pedalRight:'Right pedal · absolute',menuX:'Menu horizontal',menuY:'Menu vertical'
 };
+// Joined to both binding editors. These actions have no effect in a
+// historical flight or a menu, even on a mixed-device profile.
+export const FLEET_ACTIONS = Object.freeze({
+  target:'Fleet · Next hostile',subsystem:'Fleet · Subsystem',turret:'Fleet · Turret orders',
+  wing:'Fleet · Wing command',shield:'Fleet · Shield allocation',battery:'Fleet · Battery',
+  dock:'Fleet · Docking assist',assistFleet:'Fleet · Approach target',salvage:'Fleet · Collect salvage'
+});
 export const FLIGHT = {
   '':'Unassigned',fire:'Primary fire',secondary:'Secondary fire',boost:'Afterburner',
   camera:'Camera',map:'Tactical map',port:'Next service gate',pause:'Pause',photo:'Photo mode',hud:'Show / hide HUD',
   next:'Next primary',prev:'Previous primary',nextSecondary:'Next secondary',prevSecondary:'Previous secondary',
   up:'Pitch up',down:'Pitch down',left:'Yaw left',right:'Yaw right',bankLeft:'Roll left',bankRight:'Roll right',
-  faster:'Throttle up',slower:'Throttle down',
+  faster:'Throttle up',slower:'Throttle down',...FLEET_ACTIONS,
   ...Object.fromEntries(Array.from({length:13},(_,n)=>['slot'+(n+1),'Primary slot '+(n+1)])),
   ...Object.fromEntries(Array.from({length:13},(_,n)=>['secondary'+(n+1),'Secondary slot '+(n+1)]))
 };

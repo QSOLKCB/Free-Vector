@@ -143,6 +143,8 @@ function burstPool(scene, glow) {
   };
 }
 
+import {createCapitalView} from './capital-view.js';
+
 export function createView(canvas) {
   const renderer = new T.WebGLRenderer({canvas, antialias:true, alpha:false, powerPreference:'high-performance'});
   const camera = new T.PerspectiveCamera(62,1,.45,18000);
@@ -212,7 +214,19 @@ export function createView(canvas) {
     return depth?Math.max(1,camera.near*Math.hypot(1,
       Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect))):1;
   }
+  let fleet;
+  function drawFleet(b,opts,cockpit){
+    resize(opts.quality);
+    fleet??=createCapitalView(renderer,camera,glow);
+    fleet.draw(b,opts,cockpit);
+  }
   function reset(){
+    if(fleet){
+      fleet.dispose();
+      fleet=null;
+      camera.near=.45;
+      camera.far=18000;
+    }
     bursts.clear();
     arsenal?.reset();
     recoilAt=-100;
@@ -450,5 +464,5 @@ export function createView(canvas) {
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };
   }
-  return { draw, camera, reset, event, stats };
+  return { draw, camera, reset, event, stats, drawFleet, fleetStats:()=>fleet?.stats() };
 }

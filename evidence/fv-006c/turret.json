@@ -1,0 +1,47 @@
+{
+  "format": "free-vector.turret.v1",
+  "trials": 1024,
+  "damage": {
+    "sectors": {
+      "Fore": 170,
+      "Aft": 171,
+      "Port": 171,
+      "Starboard": 171,
+      "Dorsal": 171,
+      "Ventral": 170
+    },
+    "surveyRotations": 7168,
+    "driftedImpacts": 1024,
+    "exactTies": 136,
+    "overflow": 496,
+    "deflected": 256,
+    "disabled": 366,
+    "duplicatesRefused": 1024
+  },
+  "tracking": {
+    "admitted": 1024,
+    "wallRefusals": 1024,
+    "destroyedRefusals": 1024,
+    "maximumSlew": 0.01499999998259157,
+    "maximumPositionError": 9.094947017729282e-13,
+    "maximumPointingError": 1.4843505641148427e-14,
+    "impactTicks": [
+      39,
+      112
+    ],
+    "peakShots": 1,
+    "sharedScans": 2800,
+    "shipVisits": 5600,
+    "sightChecks": 2048
+  },
+  "counterexample": {
+    "world": "vesper",
+    "vector": [
+      1,
+      0,
+      -0.999999999999
+    ],
+    "patch": "Fore",
+    "survey": "Starboard"
+  }
+}

@@ -6,7 +6,17 @@
 
 # Free-Vector
 
-**FV-006B · The Orbital Network · v0.6.2 candidate**
+**FV-006C · The Capital Fleet · v0.6.3 candidate**
+
+![A frigate in the Fleet Academy exercise The outer line](evidence/fv-006c/voyages/battle.jpg)
+
+**Fly from Dawn Ark.** Choose **Fleet Academy → Cadet → Cut the drive**. Press **G** for an escort and **J** to close on the picket. Hold **Space** to fire. When the corvette comes into view, select it with **T** if necessary and press **R** to target its engines. Recover its wreck with **Z** and follow **L** back through the carrier mouth. Open **M** for wing orders and a paused view of the battle.
+
+**Command your own ship.** Back up the pilot in Logbook, finish any current job and dock at an eastern orbital yard. Open **Fleet** at Sawtooth Yards to fly for the carrier or buy a Shrike, Longhaul or Resolute. Try all three without spending credits in the Academy. Heavy vessels use local external moorings. Board the fighter you kept at that yard to resume normal trade, lane travel and atmospheric flight.
+
+[Offline guide](GETTING_STARTED.md) · [Fleet Academy and owner checklist](docs/CAPITAL-FLEET.md) · [Ship prices](docs/SHIPYARD.md) · [Carrier operations](docs/CARRIER-OPERATIONS.md) · [Wing commands](docs/SQUADRON-COMMANDS.md) · [Evidence](evidence/fv-006c/README.md)
+
+## The Orbital Network
 
 ![Kestrel 07 approaching Meridian Exchange during the offline trading voyage](evidence/fv-006b/voyage/meridian.jpg)
 
@@ -163,7 +173,7 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 **Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Independent Pilot saves recovered salvage and remaining hull on docking.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Trent [approved Alien Horizons](evidence/fv-006a/baseline.json) after PR #12. Trent [approved The Ascension](evidence/fv-006b/baseline.json) after PR #13. The Orbital Network awaits owner review. The historical GPU measurements cover only FV-004B.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Trent [approved Alien Horizons](evidence/fv-006a/baseline.json) after PR #12. Trent [approved The Ascension](evidence/fv-006b/baseline.json) after PR #13. Trent [accepted The Orbital Network](evidence/fv-006c/baseline.json) after PR #14. The Capital Fleet awaits owner review. The historical GPU measurements cover only FV-004B.
 
 ## Development
 
