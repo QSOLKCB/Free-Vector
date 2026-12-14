@@ -1,3 +1,6 @@
+import { MISSIONS } from './under-missions.js';
+import { depthClearance } from './depths.js';
+import { journal, chapters, stages, beginRecord, recordInput, recording, replayRecord } from './flight-log.js';
 import { airReport, windLevel } from './atmosphere.js';
 import { createView } from './view.js';
 import { createGame, createClock, step, HZ } from './sim.js';
@@ -15,7 +18,8 @@ import { createDiagnostics } from './diagnostics.js';
 import { FlightAudio } from './audio.js';
 
 const $=id=>document.getElementById(id);
-const records=arcadeRecords();
+const records=arcadeRecords(), book=journal();
+let tape=null;
 let launchOptions={}, accolade='', titleActive=false;
 let screen='home', modalFrom='home', cockpit=false, muted=false;
 let cinematic=false, hudHidden=false, photoPending=false;
@@ -23,7 +27,7 @@ let game=createGame(opts.seed), last=0, timer=0, quiet=0, fps=0;
 const clock=createClock(), audio=new FlightAudio();
 const controls=inputs($('world'),opts,action);
 const hud=instruments($('hud'));
-const volume=()=>audio.volume(muted?0:opts.master/100,opts.effectsVol/100,opts.music/100);
+const volume=()=>audio.volume(muted?0:opts.master/100,opts.effectsVol/100,opts.music/100,opts.radioVol/100,opts.environmentVol/100);
 const settings=preferences(controls,volume,notice);
 const key=name=>shortKey(opts.keys[name]);
 let view;
@@ -115,6 +119,7 @@ function home(){
   view.reset();hud.reset();
   game=createGame(opts.seed);
   launchOptions={};
+  tape=null;
   titleMusic();
 }
 function fly(){
@@ -130,6 +135,10 @@ function launch(mode,options={},seed=opts.seed){
   launchOptions={...options};
   accolade='';
   game=createGame(seed,mode,{...launchOptions,profile:currentProfile()});
+  tape=game.under&&(labEnabled||chapters.includes(game.under.scenario))?beginRecord(game,launchOptions):null;
+  prepareFlight();
+}
+function prepareFlight(){
   view.reset();hud.reset();
   hudHidden=false;
   cinematic=opts.camera==='cinematic';
@@ -145,7 +154,7 @@ function expeditions(){
     'Fly through gates in order or scan survey points on approach. For armed sorties, choose Combat operations.',
     [...Object.entries(ACTIVITIES).map(([id,[name]])=>[name,()=>briefing(id),'course-'+id]),
       ...Object.entries(trials).map(([id,[title]])=>[title,()=>briefing(id),id]),
-      ['Combat operations',operations,'combat'],['Main menu',home]]);
+      ['Combat operations',operations,'combat'],['Underground expeditions',depthMenu],['Main menu',home]]);
   $('actions').classList.add('courses','expeditions');
   for(const [id,label] of [['cloudbreak','09 GATES   /   UPPER AIR'],['cavern','07 GATES   /   EXPERIMENT']]){
     const tag=document.createElement('small');
@@ -204,6 +213,9 @@ function airOptions(course=false){
     if(patrols)patrols.parentElement.hidden=peaceful;
     if(layer)layer.parentElement.hidden=!!oldTraffic;
     handling.parentElement.hidden=!!oldTraffic||layer?.value==='archive';
+    if($('open-world')){
+      $('open-world').hidden=$('tunnel-assist').parentElement.hidden=handling.parentElement.hidden;
+    }
   }
   for(const control of [layer,density,patrols])if(control)control.onchange=sync;
   sync();
@@ -213,6 +225,96 @@ function selectedAir(){
   if(!handling||handling.parentElement.hidden)return undefined;
   return {handling:handling.value,departure:$('airspace')?.value??'surface'};
 }
+const tunnelChoices=[['manual','Manual'],['classic','Classic Assist'],['guided','Guided Training']];
+function resumeStory(){
+  try{
+    const saved=replayRecord(book.state().save,true);
+    if(saved.game.under.scenario!==chapters[book.state().complete.length]||saved.tape.options.practice)
+      throw Error('Inactive record');
+    game=saved.game;
+    tape=saved.tape;
+    launchOptions={...tape.options};
+    accolade='';
+    prepareFlight();
+    notice('Recorder restored · '+game.living.objective);
+  }catch{notice('Unable to reproduce this checkpoint. Restart the chapter.');}
+}
+function exportTape(){
+  const text=recording(game,tape);
+  if(!text)return notice('Flight outside recorder limits');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+  a.download='FV-005-'+game.under.scenario+'-'+game.tick+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+const resumeOption=()=>book.state().save?[['Resume Story checkpoint',resumeStory,'checkpoint']]:[];
+const saveOption=()=>labEnabled&&tape?[['Export replay',exportTape,'export-tape']]:[];
+const categories={story:'Story',arcade:'Arcade',instant:'Instant combat',expeditions:'Expeditions'};
+function depthMenu(){
+  const {complete,best}=book.state();
+  panel('catalogue','Cinder Reach   /   Subsurface operations','The Underworld',
+    'Story '+complete.length+' / 4   ·   Arcade best '+best.toLocaleString('en-AU')+'   ·   Pick a mission to read the flight brief.',
+    [['Free flight · Mountain approaches',()=>deepBrief('free'),'deep-free'],
+     ...resumeOption(),['Main menu',home]]);
+  const grid=document.createElement('div');
+  grid.className='depths';
+  for(const [key,label] of Object.entries(categories)){
+    const section=document.createElement('section');
+    const header=document.createElement('small');
+    header.textContent=label;
+    section.append(header);
+    for(const [id,m] of Object.entries(MISSIONS)){
+      if(m.group!==key)continue;
+      const b=document.createElement('button');
+      b.textContent=(complete.includes(id)?'✓  ':'')+m.name;
+      b.id='deep-'+id;
+      b.onclick=()=>deepBrief(id);
+      if(id===chapters[complete.length]||id==='run')b.className='active';
+      section.append(b);
+    }
+    grid.append(section);
+  }
+  $('options').append(grid);
+  $('deep-'+(chapters[complete.length]??'run')).focus({preventScroll:true});
+}
+function deepBrief(id,chain=null){
+  const free=id==='free',m=MISSIONS[id],state=book.state();
+  const practice=chain?.practice??(m?.group==='story'?id!==chapters[state.complete.length]:
+    m?.group==='arcade'&&id!=='run');
+  const title=free?'Mountain approaches':m.name;
+  const label=free?'Free flight':categories[m.group]+'  /  '+REGIONS[m.region];
+  panel('briefing',label+(practice?'  /  Practice':''),title,
+    free?'Launch on final approach. Follow the lights, explore the lift shafts or fly on to another mountain. Peaceful keeps machinery in motion and the skies clear.':
+      m.brief+(practice?' Practice leaves Story progress and episode records untouched.':''),
+    [['Launch',()=>launch('underworld',{scenario:id,assist:$('tunnel-assist').value,
+      atmosphere:selectedAir(),density:$('deep-density')?.value??'frontier',
+      start:$('deep-region')?.value,carry:chain?.carry??0,practice},chain?.seed),'deep-launch'],
+      ['The Underworld',depthMenu],['Main menu',home]],weaponsGuide());
+  $('options').className='custom';
+  if(free){
+    dropDown('Mountain','deep-region',Object.entries(REGIONS));
+    dropDown('Encounters','deep-density',[['peaceful','Peaceful'],...densities]);
+  }
+  dropDown('Tunnel steering','tunnel-assist',tunnelChoices,chain?.assist??'manual');
+  airOptions(true);
+  if(chain?.handling)$('handling').value=chain.handling;
+}
+function depthResults(actions,score,won){
+  const u=game.under,id=u.scenario;
+  const list=chapters.includes(id)?chapters:stages;
+  const next=list.includes(id)?list[list.indexOf(id)+1]:null;
+  if(stages.includes(id))score.push(['Episode score',game.living.score],['Personal best',book.state().best]);
+  if(u.visits)score.push(['Portal crossings',u.visits]);
+  if(won&&next){
+    const chain={assist:u.assist,seed:game.seed,carry:game.living.score,
+      handling:launchOptions.atmosphere?.handling,practice:launchOptions.practice};
+    actions.unshift(['Next · '+MISSIONS[next].name,()=>deepBrief(next,chain),'next']);
+  }
+  if(!won&&chapters.includes(id)&&!launchOptions.practice)actions.unshift(...resumeOption());
+  actions.splice(-1,0,...saveOption(),['The Underworld',depthMenu]);
+}
+
 function customBattle(){
   const [title]=SCENARIOS.custom;
   panel('briefing','Instant combat   /   Simulation',title,
@@ -241,7 +343,7 @@ function instant(){
   panel('instant','Cinder Reach   /   Quick play','Instant combat',
     'Select a sortie to launch. Choose Custom Battle to set the rules.',
     [...choices.map(([id,[title]])=>[title,
-      id==='custom'?customBattle:()=>launch('instant',{scenario:id}),'quick-'+id]),['Main menu',home]]);
+      id==='custom'?customBattle:()=>launch('instant',{scenario:id}),'quick-'+id]),['Underground combat',depthMenu],['Main menu',home]]);
   $('actions').classList.add('courses','quick');
   for(const [id,[,description]] of choices){
     const label=document.createElement('small');
@@ -255,7 +357,8 @@ function narrative(mode){
   const guide=weaponsGuide();
   if(arcade)guide.unshift(['Personal best',records.read()]);
   panel('briefing',arcade?'Arcade   /   Stage 1 of 5':'Story   /   Chapter 01',title,brief,
-    [[arcade?'Start arcade':'Begin chapter',()=>launch(mode,arcade?{stage:1,carry:0}:{}),'launch'],['Main menu',home]],guide);
+    [[arcade?'Start arcade':'Begin chapter',()=>launch(mode,arcade?{stage:1,carry:0}:{}),'launch'],
+      [arcade?'Episode II · The Underworld':'Continue · Beneath the Surface',depthMenu],['Main menu',home]],guide);
 }
 function briefing(mode,from){
   const free=mode==='free', training=mode==='training';
@@ -264,7 +367,10 @@ function briefing(mode,from){
     ['First flight','Destroy five orange drones in 2 min 30 sec. Hold fire for three hits per drone. Follow the amber arrow if a target slips behind you.']:
     ['Free flight','Cross the clouds at 2,300–3,500 m. Classic Atmospheric rewards low passes with extra speed. Choose Peaceful for a quiet flight.']);
   panel('briefing','Cinder Reach  /  Kestrel 07',title,brief,
-    [['Take off',()=>{
+    [...(free?[['Take off · Surface + Underworld',()=>launch('underworld',{scenario:'free',
+       atmosphere:selectedAir(),assist:$('tunnel-assist').value,start:$('start-region').value,
+       density:$('density').value,approach:false}),'open-world']]:[]),
+     [free?'Legacy takeoff':'Take off',()=>{
        const density=$('density')?.value;
        const active=free&&density!=='peaceful'&&$('patrols').value==='living';
        launch(active?'living':mode,{atmosphere:selectedAir(),start:$('start-region')?.value,rangeHP:Number($('range-hp')?.value??12),density});
@@ -283,6 +389,7 @@ function briefing(mode,from){
     dropDown('Encounters','density',[['peaceful','Peaceful'],...densities],'frontier');
     if(free){
       dropDown('Traffic','patrols',[['living','Living world'],['classic','FV-003 patrols']]);
+      dropDown('Tunnel steering','tunnel-assist',tunnelChoices);
       airOptions();
     }
   }
@@ -339,7 +446,7 @@ $('photo-save').onclick=()=>{
 };
 function pause(){
   panel('pause','Cinder Reach  /  '+game.seed,'Flight paused','',
-    [['Resume',fly,'resume'],['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],['Settings',configure],['Main menu',home]]);
+    [['Resume',fly,'resume'],['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),['Settings',configure],['Main menu',home]]);
 }
 function result(){
   const won=game.status==='won',c=game.combat;
@@ -363,6 +470,8 @@ function result(){
   }
   const heading=!won?'Flight ended':arcade?(next?'Stage clear':'Arcade complete'):'Mission complete';
   const actions=[[arcade?'Replay stage':'Fly again',restart,'restart'],['Photo mode',openPhoto,'photo'],['Main menu',home]];
+  if(game.under)depthResults(actions,score,won);
+  if(won&&game.mode==='story')actions.unshift(['Continue · The Missing Manifest',()=>deepBrief('manifest'),'continuation']);
   if(next)actions.unshift(['Next · '+STAGES[next.stage-1][0],()=>launch('arcade',next,game.seed),'next']);
   if(game.mode==='instant')actions.splice(1,0,['Other sorties',()=>{home();instant();}]);
   const notes=[game.reason,accolade,next?STAGES[next.stage-1][1]:live?.debrief];
@@ -397,6 +506,7 @@ function action(name){
   }
 }
 $('story').onclick=()=>narrative('story');
+$('underworld').onclick=depthMenu;
 $('arcade').onclick=()=>narrative('arcade');
 $('instant').onclick=instant;
 $('expeditions').onclick=expeditions;
@@ -422,14 +532,14 @@ document.addEventListener('keydown',e=>{
   // title and the two-column sortie screens for keyboard-only pilots.
   const title=screen==='home';
   if(!title&&!['catalogue','operations','instant'].includes(screen))return;
-  const buttons=[...document.querySelectorAll(title?'#home nav button':'#actions button')];
+  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld':'.depths button,#actions button')];
   const current=buttons.indexOf(document.activeElement);
   if(title&&current<0&&e.code==='Enter'&&document.activeElement===document.body&&!e.repeat){
     e.preventDefault();
     buttons[0].click();
     return;
   }
-  const stride=title?1:2;
+  const stride=title||document.querySelector(".depths")?1:2;
   const amount={ArrowDown:stride,ArrowUp:-stride,ArrowLeft:-1,ArrowRight:1}[e.code];
   if(!amount)return;
   e.preventDefault();
@@ -444,11 +554,18 @@ $('world').addEventListener('webglcontextlost',e=>{
 window.addEventListener('pagehide',()=>audio.dispose());
 
 // Snapshot only. The browser harness can observe a flight but cannot set its state.
+function depthReport(){
+  if(!game.under)return null;
+  const {scenario,region,inside,node,visits,log,warning,alarm,assist,guide,goal,boss,visited,checkpoint}=game.under;
+  return structuredClone({scenario,region,inside,node,visits,log,warning,alarm,assist,guide,goal,boss,visited,checkpoint,
+    objective:game.living.objective});
+}
 window.flightReport=()=>({
+  under:depthReport(),
   screen,tick:game.tick,pos:[...game.pos],q:[...game.q],speed:game.speed,boosting:game.boosting,
   mode:game.mode,shield:game.shield,shots:game.shots.length,reason:game.reason,throttle:game.throttle,fuel:game.fuel,status:game.status,
   atmosphere:airReport(game),ruleset:game.ruleset??1,seed:game.seed,region:game.terrain.region?.(game.pos[0],game.pos[2]),
-  clearance:game.pos[1]-game.terrain.height(game.pos[0],game.pos[2]),
+  clearance:game.under?depthClearance(game):game.pos[1]-game.terrain.height(game.pos[0],game.pos[2]),
   progress:game.progress,route:structuredClone(game.route??[]),waypoint:structuredClone(game.waypoint??null),
   visited:[...(game.visited??[])],discovered:[...(game.discovered??[])],
   living:structuredClone(game.living??null),combat:structuredClone(game.combat??null),projectiles:structuredClone(game.shots),
@@ -457,7 +574,13 @@ window.flightReport=()=>({
 });
 function tick(){
   if(game.status!=='flying') return;
-  step(game,controls.read());
+  const input=controls.read();
+  if(tape)recordInput(tape,game,input);
+  step(game,input);
+  if(tape&&game.under?.checkpoint===game.tick&&!launchOptions.practice){
+    const written=book.checkpoint(game,tape);
+    notice(written?'Story checkpoint saved':'Checkpoint unavailable on disk');
+  }
   for(const e of game.events){
     audio.cue(e.type,e,game);
     view.event(e,game.tick,game);
@@ -474,12 +597,12 @@ function frame(now) {
     clock.advance(dt,tick);
     const simMs=performance.now()-start;
     const [x,y,z]=game.pos;
-    audio.update(game.speed,game.boosting,y-game.terrain.height(x,z),game,game.profile,game.atmosphere?windLevel(y):1);
+    audio.update(game.speed,game.boosting,game.under?depthClearance(game):y-game.terrain.height(x,z),game,game.profile,game.atmosphere?windLevel(y):1);
     view.draw(game,opts,false,game.tick/HZ,cockpit,cinematic);
     if(hud.draw(game,view.camera,cockpit,opts,fps)) audio.cue('warning');
     diagnostics.frame(now,game.tick-before,simMs,view.stats);
     if(game.status!=='flying'){
-      accolade=records.record(game);
+      accolade=game.under?book.record(game,launchOptions.practice):records.record(game);
       result();
     }
   } else if(screen==='photo'){
@@ -496,4 +619,4 @@ window.addEventListener('resize',()=>{
 });
 setScreen('home');
 frame(performance.now());
-for(const b of document.querySelectorAll('#home nav button'))b.disabled=false;
+for(const b of document.querySelectorAll('#home nav button,#underworld'))b.disabled=false;

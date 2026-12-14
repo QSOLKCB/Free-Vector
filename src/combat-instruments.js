@@ -1,5 +1,6 @@
 // Display data is derived on demand. No weapon state or counters live in the HUD.
 import { WEAPONS } from './armoury.js';
+import { obstacle } from './expedition.js';
 import { nextObjective } from './sorties.js';
 
 export const contactColor = '#ff876a', pickupColor = '#86ffc1';
@@ -16,12 +17,27 @@ export function onStation(g,t){
 
 export function objectivePriority(g){
   const id=g.living?.mark;
+  if(id?.pos&&(!('hp' in id)||onStation(g,id)))return id;
   if(id){
     const matches=t=>t.id===id&&onStation(g,t);
     const t=g.combat.allies.find(matches)??g.combat.objects.find(matches);
     if(t)return t;
   }
   return nextObjective(g);
+}
+
+// Only an advisory bearing. Never substitute a route node for the actual
+// target used by the weapons, objective settlement or the waypoint store.
+export function depthMarker(g,objective){
+  const u=g.under,final=g.waypoint||objective;
+  if(!u?.guide)return final;
+  const f=u.facilities[u.near];
+  if(g.waypoint&&(u.scenario!=='free'||g.waypoint.facility!==f.id))return final;
+  if(final?.hp&&obstacle(g,g.pos,final.pos)===null)return final;
+  const node=u.guide,pos=f.nodes[node];
+  if(final&&!final.hp&&node===u.goal&&
+      Math.hypot(...final.pos.map((v,i)=>v-pos[i]))<240)return final;
+  return {name:f.rooms[node].name,pos,node,facility:f.id};
 }
 
 export function affiliation(t){

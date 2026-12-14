@@ -2,6 +2,7 @@
 import {
   contactColor, pickupColor, pickupLabel, hostile, trafficGlyph, hostileColor, civilianColor, affiliation, objectivePriority, onStation,
 } from './combat-instruments.js';
+import { drawDepthChart, portalSymbols, underground } from './depth-chart.js';
 import { HUBS, REGIONS } from './atlas.js';
 
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
@@ -41,7 +42,7 @@ export function zoom(view,factor,u=.5,v=.5) {
 function* combatSymbols(g,view,metresPerPixel) {
   if(!g.combat)return;
   const stacked=new Set();
-  for(const t of g.combat.objects)if(t.hp>0){
+  for(const t of g.combat.objects)if(t.hp>0&&!underground(g,t.pos)){
     const [x,,z]=t.pos;
     stacked.add(x+','+z);
     yield {x,z,pos:t.pos,name:t.name,object:t.id,required:t.required,
@@ -53,13 +54,13 @@ function* combatSymbols(g,view,metresPerPixel) {
       label:affiliation(t)+'   '+t.name+'   '+t.from+' → '+t.to};
   }
   for(const t of g.combat.allies||[]){
-    if(!onStation(g,t))continue;
+    if(!onStation(g,t)||underground(g,t.pos))continue;
     const [x,,z]=t.pos;
     yield {x,z,pos:t.pos,name:t.name,object:t.id,traffic:true,civilian:true,
-      required:t.id===g.living?.mark,label:affiliation(t)+'   '+t.name+'  '+t.hp+'/'+t.maxHp+' HP'};
+      required:t.id===g.living?.mark||t===g.living?.mark,label:affiliation(t)+'   '+t.name+'  '+t.hp+'/'+t.maxHp+' HP'};
   }
   if(view.span>48000)return;
-  for(const p of g.combat.pickups)if(!p.taken){
+  for(const p of g.combat.pickups)if(!p.taken&&!underground(g,p.pos)){
     const [x,,z]=p.pos;
     if(Math.abs(x-view.x)>view.span/2)continue;
     let offset=stacked.has(x+','+z)?16*metresPerPixel:0;
@@ -73,7 +74,7 @@ export function selectPoint(g,view,u,v,threshold) {
   const [x,z]=unproject(view,clamp(u,0,1),clamp(v,0,1));
   let nearest=null;
   const symbols=combatSymbols(g,view,threshold/13);
-  for(const site of [...(g.sites||[]),...symbols]){
+  for(const site of [...(g.sites||[]),...symbols,...portalSymbols(g)]){
     const d=Math.hypot(site.x-x,site.z-z);
     const [a,b]=project(view,site.x,site.z);
     if(a>=0&&a<=1&&b>=0&&b<=1&&d<=threshold){
@@ -83,12 +84,14 @@ export function selectPoint(g,view,u,v,threshold) {
   }
   if(nearest){
     const point={name:nearest.name,pos:nearest.pos.slice()};
+    if(nearest.facility)Object.assign(point,{facility:nearest.facility,node:nearest.node});
     if(nearest.object)point.object=nearest.object;
     if(nearest.pickup)point.pickup=nearest.pickup;
     return point;
   }
   // A pilot mark is a bearing aid, never a guaranteed traffic corridor.
-  return {name:'Pilot mark',pos:[x,g.terrain.height(x,z)+150,z]};
+  const sample=g.under&&g.terrain.mapHeight||g.terrain.height;
+  return {name:'Pilot mark',pos:[x,sample(x,z)+150,z]};
 }
 
 // A single bounded raster stays live while the chart is open. The uncached
@@ -123,6 +126,11 @@ function drawRelief(sheet,terrain,view) {
 export function tacticalChart(canvas,c,setup,text,path,circle) {
   let game,view,sheet,raster,layout,drag,hover,frame;
   const buttons=[];
+  let depth=null,cut=null;
+  function show(id,level=null){
+    depth=id;
+    cut=level;
+  }
   const inside=(p,b)=>p&&p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h;
   function request(){
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});
@@ -151,6 +159,11 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     }
     buttons.length=0;
     rect(0,0,w,h,'rgba(1,11,19,.94)');
+    if(depth){
+      drawDepthChart({c,g,left,top,side,right,width,text,rect,button,buttons,circle,line:path,hover,depth,show,cut});
+      canvas.style.cursor=buttons.some(b=>inside(hover,b))?'pointer':'default';
+      return;
+    }
     text('CINDER REACH',left,top-31,24,white);
     text('N ↑   /   '+range(view.span)+' ACROSS',left+side,top-30,14,ice,'right');
     const traffic=g.combat?.density&&g.combat.density!=='peaceful';
@@ -202,6 +215,20 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
         }
       }
     }
+    for(const portal of portalSymbols(g)){
+      const [x,y]=at(portal.x,portal.z);
+      if(!visible(x,y))continue;
+      rect(x-7,y-7,14,14,'#05222d');
+      path([x-6,y-6,x+6,y-6,x+6,y+6,x-6,y+6,x-6,y-6],ice,2);
+      if(hover){
+        const d=Math.hypot(x-hover.x,y-hover.y);
+        if(d<=nearest){
+          tooltip={name:portal.name,x,y};
+          nearest=d;
+        }
+      }
+    }
+    if(g.under&&objective&&!underground(g,objective.pos))diamond(...projectTarget(objective),10,amber);
     for(const marker of combatSymbols(g,view,view.span/side)){
       const [x,y]=at(marker.x,marker.z);
       if(!visible(x,y))continue;
@@ -308,7 +335,10 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     button('−',right+220,bottom-138,56,40,()=>{view=zoom(view,2);});
     button('+',right+282,bottom-138,56,40,()=>{view=zoom(view,.5);});
     text('DRAG  Pan    SCROLL  Zoom',right,bottom-71,14,white);
-    text('CLICK  Set waypoint',right,bottom-45,14,white);
+    if(g.under){
+      button('FACILITY MAP',right+203,bottom-59,135,37,()=>show(g.waypoint?.facility||g.under.near));
+      text('□ PORTAL  /  CLICK TO MARK',right,bottom-42,13,ice);
+    }else text('CLICK  Set waypoint',right,bottom-45,14,white);
     text('ESC  Return to pause menu',right,bottom-11,14,ice);
 
     const legend=g.combat
@@ -332,7 +362,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     const box=canvas.getBoundingClientRect();
     const x=(e.clientX-box.left)*layout.w/box.width,y=(e.clientY-box.top)*layout.h/box.height;
     const u=(x-layout.x)/layout.wMap,v=(y-layout.y)/layout.wMap;
-    return {x,y,u,v,onMap:u>=0&&u<=1&&v>=0&&v<=1};
+    return {x,y,u,v,onMap:!depth&&u>=0&&u<=1&&v>=0&&v<=1};
   }
   function down(e){
     if(drag||e.button!==0)return;
@@ -378,6 +408,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(drag&&canvas.hasPointerCapture(drag.id))canvas.releasePointerCapture(drag.id);
     if(frame)cancelAnimationFrame(frame);
     frame=0;
+    show(null);
     game=sheet=view=raster=drag=hover=layout=null;
     buttons.length=0;
     canvas.style.pointerEvents=canvas.style.cursor=canvas.style.touchAction='';
@@ -387,12 +418,14 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(g!==game){
       closeMap();
       game=g;
+      if(g.under&&(g.under.inside||g.under.goal))show(g.under.near);
       view=g.combat?viewport(g.terrain.extent,g.pos[0],g.pos[2],8192):viewport(g.terrain.extent||9000);
       sheet=document.createElement('canvas');
       sheet.width=sheet.height=relief;
       canvas.style.pointerEvents='auto';
       canvas.style.touchAction='none';
-      canvas.setAttribute('aria-label','Tactical map. Click to set a waypoint, drag to pan, wheel to zoom. Escape for menu.');
+      canvas.setAttribute('aria-label',g.under?'Tactical map. Switch between facility and surface maps. Click to mark a route. Escape for menu.':
+        'Tactical map. Click to set a waypoint, drag to pan, wheel to zoom. Escape for menu.');
       for(const [type,fn] of Object.entries(events))canvas.addEventListener(type,fn,{passive:false});
     }
     render();

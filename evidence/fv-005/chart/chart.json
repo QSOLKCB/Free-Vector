@@ -1,0 +1,48 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "offline": true,
+  "screenshots": {
+    "cut.jpg": "c6ca717b743ce208d7244767c6389f36cbaf77048e649c036f0ec2b381636f8b",
+    "facility.jpg": "c1ee16eb08532536a261caffe7f24e26470aeba52bce935696346fb099023f23",
+    "surface.jpg": "40b09277cb685e48ba933ad744865bed2b91639711d1a6e7b304283b9aea232e"
+  },
+  "status": "PASS",
+  "tick": 500,
+  "under": {
+    "alarm": false,
+    "assist": "guided",
+    "boss": null,
+    "checkpoint": null,
+    "goal": "gate",
+    "guide": "gate",
+    "inside": true,
+    "log": [
+      "depth:v1/49619/run/leg/0/entry"
+    ],
+    "node": "entry",
+    "objective": "Intake",
+    "region": "verdant",
+    "scenario": "run",
+    "visited": [
+      "verdant/entry"
+    ],
+    "visits": 1,
+    "warning": "SHUTTER TRANSIT \u00b7 HOLD CENTRE"
+  },
+  "viewport": {
+    "height": 760,
+    "width": 1160
+  },
+  "waypoint": {
+    "facility": "verdant",
+    "name": "North portal",
+    "node": "exit",
+    "pos": [
+      -7800,
+      560,
+      6560
+    ]
+  },
+  "zipSha256": "16f4e78a5599f70ce9b36d3687384364a58f55f6bb60f0db0e75738c8c76b95d"
+}

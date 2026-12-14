@@ -1,0 +1,66 @@
+{
+  "format": "free-vector.depths.v1",
+  "runtime": "Bun 1.4.5",
+  "seeds": [
+    0,
+    999
+  ],
+  "layouts": 5000,
+  "staticLinks": 81000,
+  "staticLinkPadding": 90,
+  "clearChords": 1163,
+  "blockedChords": 3837,
+  "comparisons": 5000,
+  "portals": {
+    "mouth:v1/rift/entry": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/rift/exit": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/rift/relief": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/iron/entry": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/iron/exit": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/ash/entry": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/ash/exit": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/glass/entry": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/glass/exit": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/verdant/entry": {
+      "inbound": 91,
+      "outbound": 91
+    },
+    "mouth:v1/verdant/exit": {
+      "inbound": 90,
+      "outbound": 90
+    }
+  },
+  "traversals": 2000,
+  "blockedControls": 2000,
+  "maxStaticBoxes": 2762,
+  "failures": [],
+  "status": "PASS",
+  "traceSha256": "6c8a83ddfcaac2b57b629f3226c1fb156c7d1f19803a0a3cab820ecdb30eea03"
+}

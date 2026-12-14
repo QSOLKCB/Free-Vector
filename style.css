@@ -145,3 +145,21 @@ output{min-width:42px;text-align:right}
   nav{width:min(315px,87vw)}
   #home{overflow:auto}
 }
+#underworld{position:absolute;bottom:13%;right:var(--gutter);padding:17px 27px;justify-content:start;border-left:4px solid var(--hot);background:linear-gradient(115deg,#301b1dfa,#041724ec 63%);font:italic 900 clamp(16px,1.6vw,25px) Arial;letter-spacing:.02em;box-shadow:0 5px 30px #05172144}
+#underworld:hover,#underworld:focus-visible{background:#133446;transform:translateY(-3px)}
+#underworld svg{width:42px;color:#ff7042;stroke-width:4}
+#underworld small,.depths small{display:block;color:#ff9064;font:700 11px monospace;letter-spacing:.13em;margin-bottom:6px;text-transform:uppercase}
+#underworld em{display:block;font:normal 13px Arial;color:#c4e6eb;text-transform:none;margin-top:4px}
+.panel:has(.depths){width:min(1050px,96vw)}
+.depths{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:3vh}
+.depths button{width:100%;justify-content:start;margin:5px 0;padding:6px 10px;font-size:12px;letter-spacing:.04em;line-height:1.3;min-height:clamp(40px,6.5vh,60px)}
+.depths button.active{border-left:3px solid var(--ice);background:#143b49}
+.depths button:is(:hover,:focus-visible){border-color:var(--ice);background:#245467}
+#actions:has(#deep-free) .primary{flex:auto}
+@media(max-width:840px){.depths{grid-template-columns:1fr 1fr}}
+@media(max-aspect-ratio:1/1),(max-width:730px){
+ #underworld{padding:0 10px;gap:10px;font-size:13px;min-height:38px;bottom:1%;right:var(--gutter);left:var(--gutter);width:min(88vw,440px)}
+ #underworld svg{width:20px}
+ #underworld small,#underworld em,footer{display:none}
+}
+@media(max-height:535px) and (max-width:730px){#underworld{position:relative;top:0;bottom:auto}#home{overflow:auto}main{position:relative;top:auto;bottom:auto;transform:none;padding:10px 0}header{display:none}}

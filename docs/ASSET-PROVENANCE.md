@@ -2,6 +2,8 @@
 
 | Item | Origin and method | Terms |
 | --- | --- | --- |
+| The Underworld | Original geometry, procedural steel and rock surfaces, signal pylons, signs, guardian models and machine skins in [the visual pipeline](UNDERWORLD-VISUALS.md). Locally generated echo, machinery, tracker variations, dialogue cues and [gameplay captures](../evidence/fv-005/) | Project Apache-2.0 |
+| Beneath the Surface | Original dialogue, crew and missions. [Continuity](CORPOWARS-CONTINUITY.md) identifies the limited in-universe references. No story files, media or models imported from other games. | Project Apache-2.0 for original work |
 | Atmospheric Frontier | Original [cloud shader and procedural volume](../src/clouds.js), [bore geometry](../src/cavern.js), wind envelope, two gate courses and [in-game captures](../evidence/fv-004b/) | Project Apache-2.0 |
 | Patrols and cargo | Six [original lofted hulls and three defence profiles](../src/traffic-view.js), exhaust lights and in-flight effects | Project Apache-2.0 |
 | Hostile Skies | Original Skua mesh, title flybys, settlement animations, [synthesised calls and music layers](SOUND.md), dialogue and [offline gameplay captures](../evidence/fv-004/) | Project Apache-2.0 |

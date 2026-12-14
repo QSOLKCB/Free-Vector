@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.5.0 candidate · FV-005 — The Underworld
+
+- Added five physical mountain interiors, eleven bidirectional mouths, vertical lifts, maintenance loops, environmental hazards and a separate facility map.
+- Kept Manual steering as the default. Classic Assist and Guided Training offer bounded centring. Both handling profiles and all historical flight modes remain selectable.
+- Added underground patrols, a destructible security gate, the Helix Sentinel and Inferno Core, alarm-driven machinery and extraction through a designated exit.
+- Continued the rescue story through four missions, with a witness decision and replay-based checkpoints. Added five Arcade stages, six Instant Combat sorties, four expeditions and free exploration.
+- Added interior materials, radio subtitles, music, echo, environmental gain controls, a development cut view and replay export.
+- Corrected early turn cues at the Helix gate, shutter self-occlusion and chart reads that disturbed terrain residency. See [qualification and known limits](evidence/fv-005/README.md).
+
 ## v0.4.1 candidate · FV-004B — The Atmospheric Frontier
 
 - Fixed premature victories in Arcade II, III and V, Ground Assault, Guardian Encounter and the Story finale. Defending fighters, armed batteries and deployed reinforcements count towards clearance. Escort, time and score objectives are unchanged.

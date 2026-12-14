@@ -37,8 +37,10 @@ function candidates(boxes, a, b, pad) {
     if (!Object.isFrozen(boxes)) return boxes;
     cells = new Map();
     for (const box of boxes) {
-      for (let x = bucket(box.min[0]); x <= bucket(box.max[0]); x++) {
-        for (let z = bucket(box.min[2]); z <= bucket(box.max[2]); z++) {
+      // Movers keep a fixed, full travel envelope in the shared index.
+      const {min,max} = box.envelope ?? box;
+      for (let x = bucket(min[0]); x <= bucket(max[0]); x++) {
+        for (let z = bucket(min[2]); z <= bucket(max[2]); z++) {
           const key = x + ',' + z;
           if (!cells.has(key)) cells.set(key, []);
           cells.get(key).push(box);
@@ -74,11 +76,29 @@ function slab({ min, max }, a, b, padding) {
   return enter;
 }
 
+// min/max are the current (tick end) coordinates. In that reference
+// frame a moving object's start is displaced by the same tick delta.
+// Relative motion remains linear, even if both world paths are moving.
+function relative(box, a) {
+  return box.delta ? a.map((x,i)=>x+box.delta[i]) : a;
+}
+
+// Visibility queries also serve instantaneous blasts, camera and AI.
+// Use the union bound over the previous tick, so neither the initial
+// nor the final panel can be ignored by a non-temporal line of sight.
+function intervalBox(box) {
+  const {delta,min,max}=box;
+  return !delta ? box : {
+    min:min.map((n,i)=>n-Math.max(0,delta[i])),
+    max:max.map((n,i)=>n-Math.min(0,delta[i]))
+  };
+}
+
 // Return the struck site as well as time. Tie-break by stable site ID.
 export function boxContact(boxes,a,b) {
   let first=null;
   for (const box of candidates(boxes,a,b,0)) {
-    const t=slab(box,a,b,0);
+    const t=slab(box,relative(box,a),b,0);
     if(t!==null&&(!first||t<first.t||(t===first.t&&box.site<first.site)))
       first={t,site:box.site};
   }
@@ -88,7 +108,7 @@ export function boxContact(boxes,a,b) {
 export function boxSweep(boxes, a, b, padding = 0) {
   let first = null;
   for (const box of candidates(boxes, a, b, padding)) {
-    const t = slab(box, a, b, padding);
+    const t = slab(intervalBox(box), a, b, padding);
     if (t !== null && (first === null || t < first)) first = t;
   }
   return first;
@@ -136,9 +156,9 @@ function nearby(terrain, boxes, a, b) {
     }
   }
   for (const box of candidates(boxes, a, b, BROAD)) {
-    if (slab(box, a, b, BROAD) !== null) {
+    if (slab(box, relative(box,a), b, BROAD) !== null) {
       result.push({
-        structure: true, faces: BASIS, edges: BASIS,
+        structure: true, faces: BASIS, edges: BASIS, delta: box.delta,
         range: axis => [support(axis, box.max, box.min), support(axis, box.min, box.max)],
       });
     }
@@ -199,7 +219,9 @@ export function hullSweep(terrain, boxes, a, b, oldQ, newQ) {
       const q = new Quaternion().slerpQuaternions(from, to, (i + .5) / count);
       const axes = BASIS.map(e => new Vector3(...e).applyQuaternion(q).toArray());
       for (const object of objects) {
-        const t = sweepPieces(object, axes, a, velocity, pad, i / count, (i + 1) / count);
+        const origin = relative(object,a);
+        const speed = object.delta ? minus(velocity,object.delta) : velocity;
+        const t = sweepPieces(object, axes, origin, speed, pad, i / count, (i + 1) / count);
         if (t < first) {
           first = t;
           kind = object.structure ? 'structure' : 'terrain';

@@ -1,0 +1,96 @@
+{
+  "runtime": "1.4.5",
+  "description": "Instrumented FV-004B steering fixture. Start at datum speed every tick to isolate handling. At 800 m/s the existing upper air controller brakes by 235/120 per tick. Other speeds are physically sustained. First tick reaching at least 90 degrees.",
+  "samples": [
+    {
+      "speed": 65,
+      "axis": "yaw",
+      "ticks": 111,
+      "travel": 60.1,
+      "forward": 38.8,
+      "lateral": 36.9,
+      "steadyRadius": 36.1
+    },
+    {
+      "speed": 65,
+      "axis": "pitch",
+      "ticks": 100,
+      "travel": 54.2,
+      "forward": 35.2,
+      "lateral": 33,
+      "steadyRadius": 32.5
+    },
+    {
+      "speed": 155,
+      "axis": "yaw",
+      "ticks": 111,
+      "travel": 143.4,
+      "forward": 92.6,
+      "lateral": 87.9,
+      "steadyRadius": 86.1
+    },
+    {
+      "speed": 155,
+      "axis": "pitch",
+      "ticks": 100,
+      "travel": 129.2,
+      "forward": 84,
+      "lateral": 78.6,
+      "steadyRadius": 77.5
+    },
+    {
+      "speed": 330,
+      "axis": "yaw",
+      "ticks": 111,
+      "travel": 305.3,
+      "forward": 197,
+      "lateral": 187.1,
+      "steadyRadius": 183.3
+    },
+    {
+      "speed": 330,
+      "axis": "pitch",
+      "ticks": 100,
+      "travel": 275,
+      "forward": 178.7,
+      "lateral": 167.3,
+      "steadyRadius": 165
+    },
+    {
+      "speed": 620,
+      "axis": "yaw",
+      "ticks": 111,
+      "travel": 573.5,
+      "forward": 370.2,
+      "lateral": 351.5,
+      "steadyRadius": 344.4
+    },
+    {
+      "speed": 620,
+      "axis": "pitch",
+      "ticks": 100,
+      "travel": 516.7,
+      "forward": 335.8,
+      "lateral": 314.4,
+      "steadyRadius": 310
+    },
+    {
+      "speed": 800,
+      "axis": "yaw",
+      "ticks": 111,
+      "travel": 736.6,
+      "forward": 475.5,
+      "lateral": 451.5,
+      "steadyRadius": 444.4
+    },
+    {
+      "speed": 800,
+      "axis": "pitch",
+      "ticks": 100,
+      "travel": 663.6,
+      "forward": 431.3,
+      "lateral": 403.8,
+      "steadyRadius": 400
+    }
+  ]
+}

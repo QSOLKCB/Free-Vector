@@ -1,8 +1,11 @@
-// Cinder Reach, rulesets 4 and 5. Coordinates are metres, velocity is m/s.
+// Cinder Reach, rulesets 4–6. Coordinates are metres, velocity is m/s.
 // Decisions run every twelve ticks. Moving bodies and bolts sweep every tick.
 import { CEILING, CLOUD_BASE, CLOUD_TOP, UPPER } from './atmosphere.js';
 import { blocked, DENSITY } from './hostile.js';
 import { obstacle } from './expedition.js';
+import { interiorFly, interiorOrders, reserved } from './interior-pilot.js';
+import { inside } from './depths.js';
+import { boxContact } from './hull.js';
 import { sphereEntry } from './contact.js';
 
 const HZ=120;
@@ -35,7 +38,7 @@ export function spawn(g,{id,kind,pos,ally=kind==='cargo',squad=id,slot=0,require
   if(Math.max(Math.abs(p[0]),Math.abs(p[2]))>=bound)return null;
   const top=g.atmosphere?CEILING-radius:3850;
   p[1]=Math.min(top-50,Math.max(p[1],radius+20));
-  while(p[1]<=top&&(blocked(g,p,p,radius)||distance(p,g.pos)<radius+25||
+  while(p[1]<=top&&(blocked(g,p,p,radius)||reserved(g,p,p,radius)||distance(p,g.pos)<radius+25||
       active.some(t=>distance(t.pos,p)<t.radius+radius+15)))p[1]+=70;
   if(p[1]>top)return null;
 
@@ -201,12 +204,25 @@ function decide(g,t,group,sight,cargo,period){
 
 function command(g,active,traffic,posts,player){
   const cfg=DENSITY[g.combat.density];
+  if(g.under&&!cfg)return;
   const sight=new Map(), groups=new Map();
   const friends=traffic.filter(t=>t.ally);
   const foes=traffic.filter(t=>!t.ally);
   const convoy=friends.filter(t=>t.kind==='cargo');
   friends.push(player);
   for(const t of active){
+    // A pursuing sky fighter can cross a mouth without changing identity
+    // or joining the facility roster. Hand steering back on emergence.
+    if(g.under&&!t.depth){
+      const site=Object.values(g.under.facilities).find(f=>inside(f,t.pos));
+      if(site)t.visiting=site.id;
+      else if(t.visiting)delete t.visiting;
+    }
+    if(t.depth||t.visiting){
+      const seen=observe(g,t,t.ally?foes:friends,Math.min(2350,cfg.notice));
+      interiorOrders(g,t,seen,cfg.period,fire);
+      continue;
+    }
     const key=t.faction+'/'+t.squad;
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(t);
@@ -227,11 +243,12 @@ function command(g,active,traffic,posts,player){
   for(const post of posts){
     const seen=observe(g,post,friends,Math.min(2700,cfg.notice));
     post.state=seen?'attack':'watch';
-    if(seen)fire(g,post,seen,cfg.period);
+    if(seen)fire(g,post,seen,cfg.period*(post.depth?1.3:1));
   }
 }
 
 function fly(g,t,traffic){
+  if(t.depth||t.visiting)return interiorFly(g,t,traffic);
   const p=t.pos, cargo=t.kind==='cargo';
   if(cargo&&t.order==='hold'){
     t.state='hold';
@@ -273,12 +290,12 @@ function fly(g,t,traffic){
     t.vel=unit(sub(t.home,p),speed);
     return;
   }
-  if(blocked(g,p,end,t.radius)){
+  if(blocked(g,p,end,t.radius)||reserved(g,p,end,t.radius)){
     t.avoid=g.tick+68;
     v[0]=v[2]=0;
     v[1]=speed;
     end=add(p,v,1/HZ);
-    if(end[1]>top||blocked(g,p,end,t.radius)){
+    if(end[1]>top||blocked(g,p,end,t.radius)||reserved(g,p,end,t.radius)){
       t.vel=[0,0,0];
       return;
     }
@@ -339,7 +356,10 @@ function volleys(g,traffic,player,damage){
       }
     }
     const end=add(p,b.vel,1/HZ);
-    let first=obstacle(g,p,end)??Infinity,hit=null;
+    // Both sides use exact relative translation against moving leaves.
+    let first=g.under?Math.min(g.terrain.sweep(p,end)??Infinity,
+      boxContact(g.boxes,p,end)?.t??Infinity):obstacle(g,p,end)??Infinity;
+    let hit=null;
     for(const t of targets){
       if(!t.hp||t.ally===b.ally||Math.abs(t.pos[0]-p[0])>t.radius+15)continue;
       const a=add(p,sub(t.pos,t.previous));

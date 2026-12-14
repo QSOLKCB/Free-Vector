@@ -1,0 +1,346 @@
+{
+  "format": "free-vector.depth-turns.v1",
+  "runtime": "1.4.5",
+  "seed": 49619,
+  "speed": 155,
+  "radius": 110,
+  "hz": 120,
+  "flights": [
+    {
+      "start": "rift",
+      "branch": "lift",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "spur",
+        "shaft",
+        "secret",
+        "bypass",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 11284,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          9891,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.827785545407338,
+      "maxError": 0.0037774075594717983,
+      "traceSha256": "f78be72688454fc1379d2b61597b279922609722e0ff231dc653236b9192d25b"
+    },
+    {
+      "start": "rift",
+      "branch": "local",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "depot",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 9574,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          8181,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.7472263734273243,
+      "maxError": 0.0027759692831132374,
+      "traceSha256": "6f7b74e5362a8dfd0b67edaf032219c3beeff30144569601390cd51f6f2bf27b"
+    },
+    {
+      "start": "iron",
+      "branch": "lift",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "spur",
+        "shaft",
+        "secret",
+        "bypass",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 11221,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          9829,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.9349418595916519,
+      "maxError": 0.003596075428892572,
+      "traceSha256": "61e9570679c2ad7e53fc0b501fed7711c174d9162a9ff522bf3b894ce4cafc5d"
+    },
+    {
+      "start": "iron",
+      "branch": "local",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "lab",
+        "archive",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 9545,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          8152,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.7472263734273243,
+      "maxError": 0.004164077907183281,
+      "traceSha256": "092d3b45db14d3dc93dc99f09f7904689405cba68de0e5aaa97426b5c89dc311"
+    },
+    {
+      "start": "ash",
+      "branch": "lift",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "spur",
+        "shaft",
+        "secret",
+        "bypass",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 11230,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          9837,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.9349418595916519,
+      "maxError": 0.0027254223910966224,
+      "traceSha256": "b9051d87f484551fb406dc093a3ba81990e48cd091c6fd05cfd7742cc132cff5"
+    },
+    {
+      "start": "ash",
+      "branch": "local",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "stack",
+        "flue",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 9758,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          8366,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.7472263734273243,
+      "maxError": 0.0037256497011283487,
+      "traceSha256": "2c05c5dd25220b68b31868b04e6c30f2ae47ec848f6bcb547bda7fa53a78dd99"
+    },
+    {
+      "start": "glass",
+      "branch": "lift",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "spur",
+        "shaft",
+        "secret",
+        "bypass",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 11198,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          9806,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.9349418595916519,
+      "maxError": 0.0025243936001902736,
+      "traceSha256": "eae9561a9ebe69cf68ac867c1671ba761851353440b922aee49c3f8d14a6820b"
+    },
+    {
+      "start": "glass",
+      "branch": "local",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "mine",
+        "drift",
+        "hub",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 10848,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          9455,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.827785545407338,
+      "maxError": 0.004185615171179552,
+      "traceSha256": "063ace4294e55c447b1c3c1dde8a77ba95a9cecfa1a068ca494e4ed71db0c98c"
+    },
+    {
+      "start": "verdant",
+      "branch": "lift",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "spur",
+        "shaft",
+        "secret",
+        "bypass",
+        "arena",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 11268,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          9875,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.874459922217597,
+      "maxError": 0.00266334199237738,
+      "traceSha256": "a45e3b0b2193d7f9d3dd0665c5f3c5c6ad6c1aafcf8b4beeee3f089c550f72b7"
+    },
+    {
+      "start": "verdant",
+      "branch": "local",
+      "route": [
+        "approach",
+        "entry",
+        "gate",
+        "bend",
+        "hub",
+        "arena",
+        "cistern",
+        "weir",
+        "escape",
+        "exit",
+        "outside"
+      ],
+      "ticks": 10305,
+      "portals": [
+        [
+          1394,
+          "entry",
+          true
+        ],
+        [
+          8912,
+          "exit",
+          false
+        ]
+      ],
+      "maxTurn": 1.7472263734273243,
+      "maxError": 0.001987018694630992,
+      "traceSha256": "539d57e26198431915eaaf692d1bf2f42a849dd91b0a15e8ef0ffc9d42521b14"
+    }
+  ],
+  "status": "PASS"
+}

@@ -141,7 +141,21 @@ function tracker(context) {
       add(snare,k,.07);
     }
   });
-  return {song, horizon, warning, pursuit};
+  // Fault Line shares the transport with Redshift. Pairs of struck, detuned
+  // plates land on opposite sides of the bass pulse, with a staggered echo.
+  const underside = variation((root, third, add) => {
+    for (const k of [0,3,6,10,12]) add(tone(root,2,'bass'),k,.27);
+    for (const k of [0,4,7,8,11]) add(kick,k,k%4 ? .14 : .31);
+    for (const k of [2,6,10,14]) add(hat,k,.12);
+    for (const [k,n] of [[1,7],[5,third],[8,0],[13,12]]) {
+      const f=hz(root+24+n);
+      const bell=sample(row*5, t=>Math.exp(-9*t)*Math.sin(TAU*f*t+
+        2.8*Math.exp(-17*t)*Math.sin(TAU*f*2.71*t)));
+      add(bell,k,.19);
+      add(bell,k+3,.074);
+    }
+  });
+  return {tracks:[song,horizon,warning,pursuit], underside};
 }
 
 function effects(context) {
@@ -183,6 +197,8 @@ function effects(context) {
   chime('lost', [54, 50, 49, 42], .26, .45);
   combatEffects(put, chime);
   radioBank(put);
+  put('deflect', .45, t =>
+    .41*Math.exp(-10*t)*Math.sin(TAU*(394*t-102*t*t)+1.6*Math.sin(TAU*42*t)));
   put('shield-burst', .29, t =>
     (.31*noise()+.32*Math.sin(TAU*(118*t+5*(1-Math.exp(-31*t))))) * Math.exp(-11*t));
   put('union-bolt', .23, t => .29 * Math.sin(TAU*(620*t+16*(1-Math.exp(-40*t)))) *
@@ -284,7 +300,7 @@ function radioBank(put) {
     r:[415,1190,1430], l:[325,1140,2780,.78],
     b:[270,910,2340,.35], d:[320,1700,2500,.4], g:[300,1180,2060,.37],
   };
-  const hiss = {s:.19, sh:.15, th:.06, f:.10, h:.06, k:.28, t:.29};
+  const hiss = {s:.19, sh:.15, th:.06, f:.10, v:.082, h:.06, k:.28, t:.29};
   const phrases = {
     // Mara
     mayday:[196,'m90 eh130 i100 d55 eh180 i130'],
@@ -298,6 +314,9 @@ function radioBank(put) {
     hunt:[117,'g53 oo122 d70 _44 h67 uh151 n66 t45 ih80 ng135'],
     signal:[122,'s96 ih98 g75 n78 uh65 l86 _62 f75 a150 oo64 n70 d59'],
     warning:[127,'w90 aw179 r80 n78 ih71 ng125'],
+    // Facility PA
+    lockdown:[103,'l70 a151 k55 _51 d42 a135 oo91 n139'],
+    evacuate:[111,'i76 v68 ae108 k63 y70 u118 eh109 i71 t76'],
   };
   const noise = noiseSource();
   for (const [id,[pitch,score]] of Object.entries(phrases)) {
@@ -452,6 +471,9 @@ const arrangements = {
   tension:     [.55, .32, .8, 0],
   combat:      [.93, 0, .37, .84],
   recovery:    [.12, 1, 0, 0],
+  tunnel:      [.06, .5, 0, .1],
+  chamber:     [.28, .1, .33, .51],
+  escape:      [.42, .1, .76, .82],
 };
 
 function trafficEngines(context, output, gain, loop) {
@@ -497,6 +519,78 @@ export function passingEngine(game, side) {
   if (side==='union') { scan(c.allies); scan(c.freighters); }
   else scan(c.objects);
   return result;
+}
+
+// Room effects are made once per context, on the first Underworld sortie.
+// A finite synthetic stereo response yields a hard first reflection then
+// a diffuse tail. No feedback path and no emitter allocated per doorway.
+function roomAcoustics(a) {
+  const c=a.context, noise=noiseSource();
+  const bus=(output)=>{
+    const n=c.createGain();
+    n.gain.value=0;
+    n.connect(output);
+    return n;
+  };
+  const impulse=c.createBuffer(2,Math.round(c.sampleRate*.85),c.sampleRate);
+  for (let channel=0;channel<2;channel++){
+    const data=impulse.getChannelData(channel);
+    for(let i=0;i<data.length;i++){
+      const t=i/c.sampleRate;
+      if(t>.061)data[i]=noise()*.019*Math.exp(-7*(t-.061));
+    }
+    for(const [time,level] of [[.036,.53],[.091,.36],[.174,.22],[.25,.11]])
+      data[Math.floor((time+channel*.007)*c.sampleRate)]+=level;
+  }
+  const convolver=c.createConvolver(), damp=c.createBiquadFilter();
+  convolver.normalize=false;
+  convolver.buffer=impulse;
+  damp.type='lowpass';
+  damp.frequency.value=4300;
+  const send=bus(damp), wet=bus(a.fx);
+  a.engine.connect(send);
+  damp.connect(convolver).connect(wet);
+
+  function layer(clip,output,start=0){
+    const level=bus(output);
+    const source=c.createBufferSource();
+    source.loop=true;
+    source.buffer=clip;
+    source.connect(level);
+    source.start(start,Math.max(0,c.currentTime-start)%clip.duration);
+    return level;
+  }
+  const stem=layer(a.underside,a.score,a.downbeat);
+  const bed=(destination,wave)=>{
+    const clip=c.createBuffer(1,4*RATE,RATE);
+    clip.copyToChannel(sample(clip.length,wave),0);
+    return layer(clip,destination);
+  };
+  const pan=c.createStereoPanner();
+  pan.connect(a.ambient);
+  let low=0;
+  const reactor=bed(pan,t=>{
+    low+=.02*(noise()-low);
+    return (.33*Math.sin(TAU*55*t)+.19*Math.sin(TAU*110.25*t)+low)*
+      (.75+.25*Math.sin(TAU*t*1.5));
+  });
+  // Slow rising siren over a shorter, alternating two-note machinery bell.
+  const siren=bed(a.fx,t=>.42*Math.sin(TAU*(490*t-24*Math.cos(TAU*t)))*
+    (.55-.45*Math.cos(TAU*t)));
+  const bell=bed(a.fx,t=>.6*Math.sin(TAU*(t%.5)*(t%1<.5?640:848))*Math.exp(-10*(t%.5)));
+  return {stem,send,wet,reactor,pan,siren,bell};
+}
+
+export function acousticZone(game){
+  const u=game?.under;
+  if(!u?.inside) return null;
+  const f=u.facilities[u.near];
+  const source=combatPosition(game,f.nodes.arena);
+  return {
+    scene:u.alarm?'escape':game.living.music==='combat'?'chamber':'tunnel',
+    space:['arena','hub','secret'].includes(u.node),
+    strength:source.level,pan:source.pan,region:f.id
+  };
 }
 
 export class FlightAudio {
@@ -555,17 +649,19 @@ export class FlightAudio {
         .14 * Math.sin(p * 173) + .08 * Math.sin(p * 457);
     }
     this.turbine = loop(core, this.engine);
-    const tracks = tracker(c);
-    const downbeat = c.currentTime + .035;
+    const {tracks,underside} = tracker(c);
+    this.underside=underside;
+    const downbeat = this.downbeat = c.currentTime + .035;
     this.score = gain(this.music,1);
-    this.stems = Object.values(tracks).map((clip,i) => {
+    this.stems = tracks.map((clip,i) => {
       const level = gain(this.score,i===0 ? 1 : 0);
       loop(clip,level,downbeat);
       return level;
     });
     this.scene='original';
     this.motors=trafficEngines(c,this.fx,gain,loop);
-    this.ambient = gain(this.fx, 1);
+    this.ambient = gain(this.master);
+    this.radio = gain(this.master);
     this.layers = ambience(c, this.ambient, gain, loop);
   }
 
@@ -583,19 +679,33 @@ export class FlightAudio {
     if (this.active) this.arrange('title');
   }
 
-  volume(master, effects, music) {
-    this.levels = [master, effects, music].map(unit);
+  volume(master, effects, music, radio = effects, environment = effects) {
+    this.levels = [master, effects, music, radio, environment].map(unit);
     if (!this.context) return;
     const now = this.context.currentTime;
     smooth(this.master.gain, this.active ? this.levels[0] : 0, now, .01);
     smooth(this.fx.gain, this.levels[1], now);
     smooth(this.music.gain, this.levels[2], now);
+    smooth(this.radio.gain, this.levels[3], now);
+    smooth(this.ambient.gain, this.levels[4], now);
   }
 
   update(speed, boosting, altitude, game, profile, windLevel = 1) {
     if (!this.active) return;
     const now = this.context.currentTime;
-    this.arrange(game?.living?.music ?? 'original');
+    const zone=acousticZone(game);
+    this.arrange(zone?.scene ?? game?.living?.music ?? 'original');
+    if(game?.under && !this.room) this.room=roomAcoustics(this);
+    if(this.room){
+      const r=this.room;
+      smooth(r.stem.gain,zone ? .96 : 0,now,.23);
+      smooth(r.send.gain,zone ? 1 : 0,now,.066);
+      smooth(r.wet.gain,zone ? (zone.space ? .52 : .33) : 0,now,.14);
+      smooth(r.reactor.gain,zone ? .34*zone.strength : 0,now,.12);
+      smooth(r.pan.pan,zone?.pan??0,now,.08);
+      smooth(r.siren.gain,game?.under?.alarm&&game.status==='flying' ? .38 : 0,now,.06);
+      smooth(r.bell.gain,game?.under?.warning&&game.status==='flying' ? .32 : 0,now,.045);
+    }
     for (const side in this.motors) {
       const motor=this.motors[side];
       const {level, pan, rate}=passingEngine(game,side);
@@ -609,9 +719,16 @@ export class FlightAudio {
     smooth(this.turbine.playbackRate, .74 + 1.37 * thrust + (boosting ? .23 : 0), now, lag);
     smooth(this.engine.gain, .105 + .125 * thrust, now, .05);
     smooth(this.filter.frequency, 320 + 970 * thrust + near * 670 + (boosting ? 1340 : 0), now, lag);
-    smooth(this.wind.gain, windLevel * (.095 + .22 * thrust + near * (.08 + .15 * thrust) +
+    smooth(this.wind.gain, windLevel * (zone ? .34 : 1) * (.095 + .22 * thrust + near * (.08 + .15 * thrust) +
       (boosting ? .23 : 0)), now, lag);
     const {mix, pan} = soundField(game, altitude);
+    if(zone){
+      for(const name in mix)mix[name]*=.12;
+      mix.iron+=zone.region==='iron'||zone.region==='rift' ? .31 : .13;
+      if(zone.region==='ash')mix.ash+=.48;
+      if(zone.region==='glass')mix.glass+=.32;
+      if(zone.region==='verdant')mix.falls+=.32;
+    }
     for (const name in this.layers) {
       const layer = this.layers[name];
       smooth(layer.level.gain, mix[name], now, .21);
@@ -636,14 +753,16 @@ export class FlightAudio {
     const voice = c.createBufferSource();
     voice.buffer = clip;
     let gain, panner;
-    if (combat && ['hit','miss','destroy','blast','incoming'].includes(name)) {
+    if (combat && ['hit','miss','destroy','blast','incoming','deflect'].includes(name)) {
       const {pan, level} = combatPosition(game, event.pos);
       gain = c.createGain();
       gain.gain.value = background ? .58 * level : level;
       panner = c.createStereoPanner();
       panner.pan.value = pan;
       voice.connect(gain).connect(panner).connect(this.fx);
-    } else voice.connect(this.fx);
+    } else voice.connect(name==='radio' && this.radio || this.fx);
+    if (game?.under?.inside && this.room && (panner || name==='fire' || name==='impact'))
+      (panner || voice).connect(this.room.send);
     if (name==='radio') {
       this.transmission?.stop();
       this.transmission=voice;
@@ -672,6 +791,8 @@ export class FlightAudio {
     smooth(this.wind.gain, 0, now, .006);
     for (const name in this.layers) smooth(this.layers[name].level.gain, 0, now, .006);
     for (const side in this.motors) smooth(this.motors[side].level.gain,0,now,.006);
+    if(this.room)for(const name of ['stem','send','wet','reactor','siren','bell'])
+      smooth(this.room[name].gain,0,now,.006);
     this.transmission=null;
     if (this.score) smooth(this.score.gain,1,now,.08);
     for (const voice of this.voices) voice.stop(now + .04);
@@ -680,6 +801,7 @@ export class FlightAudio {
   dispose() {
     this.active = false;
     this.voices.clear();
+    this.underside=this.room=this.radio=null;
     this.transmission=this.motors=this.stems=this.score=null;
     this.context?.close().catch(() => {});
     this.context = this.master = this.music = this.fx = this.engine =

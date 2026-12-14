@@ -215,6 +215,56 @@ export function createCombatView(scene,glow){
     }
   }
 
+  // The Sentinel's double helix, Inferno's rotary heat sinks and the
+  // containment cage share existing fixed-size combat batches. A paired
+  // blue halo tracks an actual shield, independent of impact ripples.
+  function powerhouse(obj,kick){
+    const helix=obj.design==='helix',reactor=obj.design==='reactor';
+    const red=obj.hp<=obj.maxHp/2,hot=red?0xff370c:helix?0xe653ff:0xff870b;
+    const r=obj.radius,phase=time*(red?2:1);
+    origin(obj.pos);
+    if(obj.shielded||kick){
+      part(veil,obj.shielded?0x40faff:hot,0,0,0,r);
+      if(obj.shielded)for(const sign of [-1,1])ring(0x45f3ff,r*.915,sign*.49,phase*sign);
+    }
+    part(shard,hot,0,0,0,.28*r,.38*r,.29*r,phase,phase);
+    if(reactor){
+      for(const s of [-1,1]){
+        part(loop,iron,0,s*r*.49,0,.68*r,.68*r,1.64*r,Math.PI/2);
+        part(loop,hot,0,s*r*.56,0,.68*r,.68*r,.68*r,Math.PI/2);
+        part(panel,iron,0,s*r*.63,0,.89*r,.12*r,.89*r);
+        part(strip,hot,0,s*r*.7,0,.85*r,.04*r,.85*r);
+      }
+      for(let i=0;i<12;i++){
+        const a=TAU*i/12+phase*.14,x=.65*r*Math.cos(a),z=.65*r*Math.sin(a);
+        part(panel,iron,x,0,z,.09*r,.99*r,.13*r,0,-a);
+        part(strip,hot,x*1.06,0,z*1.06,.06*r,.76*r,.056*r,0,-a);
+      }
+      part(strip,0xfff8b5,0,0,0,.3*r,r,.3*r,0,time);
+    }else if(helix){
+      for(let i=0;i<10;i++)for(const s of [-1,1]){
+        const a=phase+i*.35,x=.59*r*Math.cos(a)*s,z=.59*r*Math.sin(a)*s;
+        const y=(i-4.5)*r*.136;
+        part(panel,i%3?0x3a3a6c:0xc6c5ed,x,y,z,.28*r,.12*r,.34*r,0,-a,.38*s);
+        part(strip,hot,x*1.23,y,z*1.23,.05*r,.063*r,.3*r,0,-a,.38*s);
+        if(i%3===0)part(shard,white,x*1.24,y,z*1.24,.086*r,.09*r,.086*r);
+      }
+      part(shard,white,0,0,0,.25*r,.92*r,.25*r,0,phase);
+      ring(hot,r*.44,.56,phase);
+    }else{
+      for(let i=0;i<12;i++){
+        const a=TAU*i/12+phase*.27,x=.61*r*Math.cos(a),y=.61*r*Math.sin(a);
+        part(panel,iron,x,y,0,.54*r,.21*r,.71*r,.12,.15,a+.29);
+        part(strip,i%2?hot:0xffca42,x,y,0,.48*r,.076*r,.78*r,0,.15,a+.29);
+        part(panel,0xa13925,x*1.36,y*1.36,0,.16*r,.28*r,.54*r,0,0,a);
+      }
+      ring(hot,r*.874,0);
+      ring(white,r*.34,0);
+      part(shard,white,0,0,0,.24*r,.24*r,.47*r,.14,phase);
+    }
+    if(fx)for(const s of [-1,1])part(flare,hot,0,0,s*r*.52,2.41*r,2.41*r,1);
+  }
+
   function target(obj){
     const red=obj.hp<=obj.maxHp/2;
     const c=red?0xff3314:obj.required?0xff8326:0xffbb61;
@@ -224,10 +274,15 @@ export function createCombatView(scene,glow){
     const recent=impacts.findLast(e=>e.type==='hit'&&e.id===obj.id);
     const kick=recent?clamp(1-(tick-recent.tick)/40):0;
     impulse.setX(veil.count,kick);
+    if(obj.design==='helix'||obj.design==='inferno'||obj.design==='reactor'){
+      powerhouse(obj,kick);
+      return;
+    }
     if(obj.air){
       // HP includes shield. The last point of shield still gives a ripple,
       // while a follow-up hit on bare hull only sparks and vents smoke.
       if(kick&&obj.hp+recent.amount>obj.maxHp-obj.maxShield)part(veil,obj.ally?0x48eaff:0xff486a,0,0,0,r);
+      if(obj.design==='prototype')ring(0x54ffca,.76*r,time,1.12);
       traffic.ship(obj,time,fx);
       if(fx&&red)for(let i=0;i<7;i++){
         const t=(time+i/7)%1, d=r*.8*Math.sin(t*Math.PI);
@@ -467,6 +522,22 @@ export function createCombatView(scene,glow){
       pos:[u,667,camera.position.z-1590+u*.18]},time,fx);
     flush();
   }
+  // Vent past the arena apron. Reuse the existing blast sprites so ambient
+  // steam yields to real combat in heavily loaded frames.
+  function vents(u){
+    const f=u.facilities[u.near];
+    const hot=f.id==='ash'||u.alarm;
+    if(!hot&&f.id!=='verdant')return;
+    origin(f.nodes.arena);
+    if(anchor.distanceToSquared(cameraPos)>2100**2)return;
+    for(const sign of [-1,1])for(const z of [-500,520])for(let i=0;i<9;i++){
+      const age=(time*.32+i/9+Math.sin(z)+1)%1;
+      const size=(70+age*170)*Math.sin(Math.PI*age);
+      const x=sign*(505+27*Math.sin(age*4+i));
+      part(plume,hot?0x7d4b51:0x94bdc3,x,-441+age*312,z,size,size,1,0,0,age+i);
+      if(hot&&i<3)part(flame,0xfd560f,x,-448+age*120,z,size*.58,size,1,0,0,i-age);
+    }
+  }
   function draw(g,camera,opts){
     if(disposed)return;
     begin(camera,opts,g.tick);
@@ -494,6 +565,7 @@ export function createCombatView(scene,glow){
       detonate(e,drop);
     }
     for(const e of impacts)detonate(e);
+    if(fx&&g.under?.inside&&opts.motion&&['high','ultra'].includes(opts.quality))vents(g.under);
     flush();
   }
   function reset(){

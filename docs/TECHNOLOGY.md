@@ -1,5 +1,34 @@
 # Technology review
 
+## FV-005 · Interior geometry, activity and performance
+
+Checked the six QSOLKCB default heads below on 14 December 2026. The 12 linked files and six root licences were fetched by exact commit. For each, hashing the UTF-8 content with its Git blob header reproduced the object ID in the corresponding tree. All six root licences match Apache-2.0 blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`. This verifies file identity. Donor builds and tests were **NOT RUN**. The review requires no new code, art, sound, runtime library or build tool from these projects. Future imports would require checking per-file rights and nested dependencies, retaining applicable notices and recording changes.
+
+### FOUNDRY · `366eeb755ec2dfcaad4fa8af287f48352a447064`
+
+[`docs/LOD.md`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/docs/LOD.md#L25-L45) compares static model levels against the original and adjacent levels. [`docs/QUALIFICATION.md`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/docs/QUALIFICATION.md#L7-L33) separates sampled error, usage, visual approval and redistribution. This fits a future authored machinery asset. A good silhouette from selected views cannot establish tunnel clearance or prove the absence of a thin protrusion. Generate the physical envelope first and keep mesh detail independent of the flight query.
+
+### BlackSector · `4914276742188da1e317b0b99a84ef904a3e0461`
+
+[`src/game/occlusion.js`](https://github.com/QSOLKCB/BlackSector/blob/4914276742188da1e317b0b99a84ef904a3e0461/src/game/occlusion.js#L1-L22) and the [`src/render/occlusion.js`](https://github.com/QSOLKCB/BlackSector/blob/4914276742188da1e317b0b99a84ef904a3e0461/src/render/occlusion.js) re-export use an upright actor and a floor-to-ceiling occluder. A view along a shaft can see over a wall with the same horizontal projection. That shortcut would hide valid targets. [`src/audio/industrial.js`](https://github.com/QSOLKCB/BlackSector/blob/4914276742188da1e317b0b99a84ef904a3e0461/src/audio/industrial.js#L1-L49) separates presentation noise from layout randomness and synthesises complementary loops. Keep this separation for machinery sound while preserving Free-Vector’s own audio lifecycle.
+
+### Vehicular-Warfare · `1c1085ba2edae2e78cb77f67794c1e110da3e08c`
+
+[`sim/terrain.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/sim/terrain.js#L49-L61) uses a single-valued surface for sight. [`sim/world.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/sim/world.js#L144-L160) shortens a moving target's displacement to the fraction of a tick occupied by a clipped trace, then orders contacts. Matching time intervals matters around moving doors. A ground-only sight test cannot detect partitions or cover in a room with a ceiling.
+
+### VANILLAJS · `a44fba969df9af058d778e92fea87824ffb574f8`
+
+[`modules/collision/index.js`](https://github.com/QSOLKCB/VANILLAJS/blob/a44fba969df9af058d778e92fea87824ffb574f8/modules/collision/index.js#L166-L208) subtracts translation from a segment step before testing an axis-aligned box. This is a useful independent reference for a rigidly translating shutter. It assumes fixed extents and linear translation over that interval. It cannot by itself establish coverage for a rotating wing or blade.
+
+### OPT · `90ac117a0cf9473b48f8a045bdb02fffce5941c8`
+
+[`optimizations/OPT-REDUCE-001-early-working-set-reduction.md`](https://github.com/QSOLKCB/OPT/blob/90ac117a0cf9473b48f8a045bdb02fffce5941c8/optimizations/OPT-REDUCE-001-early-working-set-reduction.md#L35-L53) requires moving a filter earlier to preserve membership, ordering and observable events. Distance and frustum tests may trim draw work. Suppressing off-camera alarms, collisions or mission events would change the simulation. [`optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md`](https://github.com/QSOLKCB/OPT/blob/90ac117a0cf9473b48f8a045bdb02fffce5941c8/optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md#L15-L45) distinguishes retained failed attempts from successful measurements. Keep the prior software-renderer results beside new measurements. A cheap render on a different workload cannot establish an improvement.
+
+### INVARIANT · `47bec78c46485f98d6b247fa60fce4bb32fc8555`
+
+[`proofs/Invariant.lean`](https://github.com/QSOLKCB/INVARIANT/blob/47bec78c46485f98d6b247fa60fce4bb32fc8555/proofs/Invariant.lean#L53-L68) requires a sufficient cache key and a correct stored value. A facility ID can identify a static layout only within its world and generation rules. A sight result across a shutter also depends on its movement state. [`invariants/INV-012.md`](https://github.com/QSOLKCB/INVARIANT/blob/47bec78c46485f98d6b247fa60fce4bb32fc8555/invariants/INV-012.md#L24-L39) gives a counterexample to using conservation alone to detect duplicate transfers. Apply the same caution to mission credit. Check the identity of the settled event separately from totals. No economic ledger or Lean proof of game behaviour follows from the review.
+
+
 Free-Vector owns its flight physics, mission state, terrain and controls. The following review covers the exact QSOLKCB snapshots linked below, their root licences, documentation and selected source. The maturity descriptions refer to those snapshots. None of the donor test results count as Free-Vector evidence.
 
 ## FV-004 · Reuse within Free-Vector

@@ -328,7 +328,7 @@ export function createSettlements(scene,terrain,sites,boxes) {
   const mist = new T.ShaderMaterial({uniforms,vertexShader:vapourVertex,fragmentShader:vapourFragment,
     transparent:true,depthWrite:false})
   const parts = new Map(sites.map(s => [s.id, []]))
-  for (const box of boxes) parts.get(box.site).push(box)
+  for (const box of boxes) if(!box.facility) parts.get(box.site).push(box)
   const nearby = new Map()
   let lastX = Infinity, lastZ = Infinity, lastRange = 0, triangles = 0
   function remove(id) {

@@ -6,9 +6,15 @@
 
 # Free-Vector
 
-**FV-004B · The Atmospheric Frontier · v0.4.1 candidate**
+**FV-005 · The Underworld · v0.5.0 candidate**
 
-Climb out of the Great Rift, lose sight of the canyon in thick cloud and break into sunlight above the weather. At 6,100 metres, turn down through the next gate. The same river is still below you.
+The sky was only the beginning. Fly into Helix Deepworks, break the security shutter and follow the lights into the mountain. Bring down the generator and race the pistons back to daylight.
+
+![Industrial Assault at the Helix gate](evidence/fv-005/industry-entry.jpg)
+
+**Start with The Underworld → Industrial Assault → Launch**. Hold Space and advance with W. The central lane is clear once the shutter falls. Slow down before turning into a branch. For the new Story choose **The Missing Manifest**. To explore at your own pace choose **Free flight · Mountain approaches**.
+
+[Flight board](docs/UNDERWORLD.md) · [Facility charts](docs/UNDERGROUND-NAVIGATION.md) · [Tunnel assistance](docs/TUNNEL-ASSISTANCE.md) · [Guardian encounters](docs/UNDERGROUND-COMBAT.md) · [Story](docs/STORY.md) · [Owner review](evidence/fv-005/OWNER-REVIEW.md)
 
 ![Kestrel 07 in the upper atmosphere over Cinder Reach](evidence/fv-004b/upper.jpg)
 
@@ -24,7 +30,7 @@ Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven
 uv run --no-project python -m http.server 8000
 ```
 
-**Try the new sky** · Choose **Expeditions → Cloudbreak** for the nine-gate ascent and dive. For immediate high combat, choose **Free Flight → Upper air**. Keep the default FV-004 handling or pick **Classic Atmospheric** to trade high-altitude speed for faster valley runs. The expanded flight boundary is 12 km above sea level.
+**Above the clouds** · Choose **Expeditions → Cloudbreak** for the nine-gate ascent and dive. For immediate high combat, choose **Free Flight → Upper air**. Keep the default FV-004 handling or pick **Classic Atmospheric** to trade high-altitude speed for faster valley runs. The expanded flight boundary is 12 km above sea level.
 
 [Flight profiles](docs/ATMOSPHERE.md) · [Cloud and upper combat](docs/UPPER-COMBAT.md) · [Measured pacing](docs/VERTICAL-PACING.md) · [Enclosed trial](docs/CAVERN.md)
 
@@ -32,6 +38,7 @@ uv run --no-project python -m http.server 8000
 
 | Mode | Where to start |
 | --- | --- |
+| The Underworld | Fly through eleven entrances across five regions. Choose four Story chapters, a second five-stage Arcade episode, six Instant Combat scenarios and four expeditions. |
 | Story | Follow Mara’s distress call in *A Signal in the Rift*. Stay close to Petrel after clearing its attackers. |
 | Arcade | Five linked stages from First Contact to the Guardian. Clear a stage to bank your local best and choose Next. |
 | Instant Combat | Dogfight, Survival, Convoy Defence, Ground Assault, Fleet Battle, Canyon Pursuit, Guardian Encounter or Custom Battle |
@@ -95,9 +102,9 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 [The seven weapons](docs/ARMOURY.md) · [Combat instruments](docs/COMBAT-HUD.md) · [Photo mode](docs/CAMERA.md) · [Cargo routes](docs/FREIGHT.md) · [Effects](docs/SPECTACLE.md) · [Sound](docs/COMBAT-AUDIO.md) · [Water and rock](docs/MATERIALS.md)
 
-**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. Underground routes, campaign progression and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
+**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. **FV-004B awaits owner review.** See the [validation results and gallery](evidence/fv-004b/README.md) for offline captures, replay receipts, timings and unmeasured hardware.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for this work. **FV-005 awaits owner review.** The [new evidence](evidence/fv-005/README.md) separates offline flights, recorded inputs, software rendering and the four historical physical GPU measurements.
 
 ## Development
 
