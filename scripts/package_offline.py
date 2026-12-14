@@ -54,11 +54,17 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE UNDERWORLD   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE INDEPENDENT PILOT   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+Independent Pilot starts at Courier Deck. Try buying Machine Parts at the
+market, then accept the first courier job. Launch, fly level through the
+Meridian ring and sell your cargo. Your assignments, purchases and arrivals
+save at port. Leaving a flight restores the last port. Export your logbook
+before moving the game, clearing site storage or changing browsers.
 
 Choose The Underworld > Industrial Assault for a straight first pass. Hold
 Space to break the shutter and its defenders. Keep level along the lights.
@@ -90,7 +96,12 @@ P freezes flight for a photo. Drag to orbit, +/- to zoom and H for a clean shot.
 
 Keep both licences with the game. To check the extracted files on Linux,
 run sha256sum -c SHA256SUMS in this folder.
-""".encode()
+
+The Independent Pilot adapts economic and station controls from
+QSOLKCB/OFFLINE-GAMES at 2ccc87108316327ff19b622d62952114d555aee7.
+Only the selected game logic is used. The following is the donor notice.
+
+{(ROOT / "OFFLINE-GAMES-NOTICE.txt").read_text(encoding="utf-8")}""".encode()
 
 
 def verify_archive(path):

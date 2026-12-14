@@ -203,7 +203,8 @@ function decide(g,t,group,sight,cargo,period){
 }
 
 function command(g,active,traffic,posts,player){
-  const cfg=DENSITY[g.combat.density];
+  // Patrol contracts can assign one interceptor with ambient traffic off.
+  const cfg=DENSITY[g.combat.density]??(g.career?.mission?.kind==='patrol'?DENSITY.frontier:null);
   if(g.under&&!cfg)return;
   const sight=new Map(), groups=new Map();
   const friends=traffic.filter(t=>t.ally);

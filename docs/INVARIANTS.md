@@ -1,9 +1,12 @@
-# Invariants and evidence · FV-005
+# Invariants and evidence · FV-005B
 
 The deterministic contract covers identical code, ruleset, world configuration, departure, activity, encounter density, range durability, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate. The [FV-004 record](../evidence/fv-004b/baseline.json) identifies the exact accepted baseline for the atmospheric work.
 
 | Contract | Check and scope |
 | --- | --- |
+| Flight and docking | [Direct and assigned routes](../tests/career-flight.test.js) exercise both handling profiles, the booked ring plane, field events, permitted loadouts and post-arrival quiescence. Career flights retain 120 Hz. |
+| Finite goods | Per commodity, opening stock plus recorded production equals all station holdings, personal cargo, sealed freight, scheduled transfers and cumulative consumption. [Independent endpoint calculations](../scripts/economy-corpus.js) also check credit and escrow movements. |
+| Settlement identity | A repeat at the same captain and revision must return the original receipt, a different payload must fail, and a stale contract cannot pay under a fresh revision. [Journal tests](../tests/pilot-log.test.js) also exercise write refusal, replay and import conflicts. |
 | Time | Integer 120 Hz ticks. Replay the five [mission traces](../evidence/fv-002/replay.json) at 30, 60, 144 and 165 Hz. A callback supplies at most 250 ms of simulation time |
 | Flight | Full loops, inversion, roll, levelling and mixed-axis inputs retain finite unit quaternions. Horizontal limits are ±64 km, ±32 km for the comparison world and ±9 km for the legacy range. Rulesets 1–4 have a 4 km ceiling and 65–620 m/s speed bounds. [Ruleset 5](ATMOSPHERE.md) adds a 12 km ceiling with optional 65–800 m/s handling for atmospheric flights. Clearance-only missions retain the historical envelope. |
 | Geography | The [corpus](../scripts/world-corpus.js) exercises 1,000 seeds, opposite generation orders, shared boundaries, cache eviction and regeneration. Each cache belongs to a single seed and extent. A miss resolves synchronously |
@@ -39,7 +42,7 @@ Fuel schedules a secondary event 27 ticks later. Mine and power targets schedule
 
 | Contract | Evidence |
 | --- | --- |
-| Protected handling | [Identical pre- and post-change inputs](PACING.md) at five departures hash 1,007 ticks per flight plus initial state. Reference physics, controls, terrain and Kestrel modules remain unchanged. |
+| Protected handling | [Identical pre- and post-change inputs](PACING.md) at five departures hash 1,007 ticks per flight plus initial state. FV-005B adds livery selection while preserving Kestrel dimensions and the reference physics. |
 | Missions | [Living World tests](../tests/living.test.js) cover the legal next stage, loss and abandonment, confirmed delivery, story sequence, timer, custom options, wave reset, personal score and UI-independent playback. [Record tests](../tests/records.test.js) check storage failure and isolation. |
 | Contacts | [Squadron tests](../tests/squadron.test.js) cover leader changes, sight limits, escape, ground obstruction, relative motion, convoy damage and delivery. Decisions run at 10 Hz. Bodies and projectiles sweep at 120 Hz. Separation is steering. Aircraft have no physical ram damage. |
 | Lifecycle | The 1,000-seed [observatory](../scripts/living-observatory.js) compares restarted encounters and measures active craft, terrain cache, shots, queues and salvage. A serial only advances. Active traffic beyond 7.8 km leaves permanently at the half-second retirement check. Scheduled cargo has separate IDs. |

@@ -6,7 +6,19 @@
 
 # Free-Vector
 
-**FV-005 · The Underworld · v0.5.0 candidate**
+**FV-005B · The Independent Pilot · v0.5.1 candidate**
+
+Start on Courier Deck with a Kestrel 07 and 2,500 credits. Buy a load of Machine Parts, take a freight contract and fly the 6.3 km run to Meridian. Trade in your ship, go looking for a missing recorder or take an interception job on the next leg.
+
+![The Independent Pilot route chart and trading desk](evidence/fv-005b/career/courier-deck.jpg)
+
+**Choose Independent Pilot → Market**. Buy one unit of Machine Parts. In **Contracts**, accept **Priority freight**. Launch and fly straight through the illuminated service gate. Your fee arrives on docking. Open Meridian’s market to sell your own cargo. **Logbook → Export save** keeps a portable backup.
+
+[First voyage](docs/PORT-GUIDE.md) · [Docking and patrols](docs/PORT-FLIGHT.md) · [Economy](docs/ECONOMY.md) · [OFFLINE-GAMES reuse](docs/OFFLINE-GAMES-CONVERGENCE.md) · [Review flights and evidence](evidence/fv-005b/README.md)
+
+![Approach to Meridian in the offline build](evidence/fv-005b/career/approach.jpg)
+
+## The Underworld
 
 The sky was only the beginning. Fly into Helix Deepworks, break the security shutter and follow the lights into the mountain. Bring down the generator and race the pistons back to daylight.
 
@@ -38,6 +50,7 @@ uv run --no-project python -m http.server 8000
 
 | Mode | Where to start |
 | --- | --- |
+| Independent Pilot | Trade seven commodities between seven ports. Choose freight, patrol, salvage or survey work, exchange hulls and fit upgrades. Career progress stays separate from other modes. |
 | The Underworld | Fly through eleven entrances across five regions. Choose four Story chapters, a second five-stage Arcade episode, six Instant Combat scenarios and four expeditions. |
 | Story | Follow Mara’s distress call in *A Signal in the Rift*. Stay close to Petrel after clearing its attackers. |
 | Arcade | Five linked stages from First Contact to the Guardian. Clear a stage to bank your local best and choose Next. |
@@ -104,7 +117,7 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 **Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for this work. **FV-005 awaits owner review.** The [new evidence](evidence/fv-005/README.md) separates offline flights, recorded inputs, software rendering and the four historical physical GPU measurements.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). **FV-005B awaits owner review.** The historical GPU measurements cover only FV-004B.
 
 ## Development
 

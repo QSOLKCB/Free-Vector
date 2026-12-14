@@ -106,6 +106,7 @@ export function instruments(canvas) {
       text(u.assist.toUpperCase(),275,74,12,amber,'right');
     }else if(g.mode==='arcade'||g.under&&g.living.stage)text('STAGE  '+g.living.stage+'/5',42,74,14,ice);
     else if(g.living?.scenario==='survival')text('WAVE  '+g.living.wave,42,74,14,ice);
+    else if(g.career)text('KILLS  '+a.airKills,42,74,14,ice,'left',92);
     else if(a.total)text('TARGETS  '+a.destroyed+'/'+a.total,42,74,14,ice);
     else text('SITES   '+g.discovered.length,42,74,14,ice);
     if(!g.under?.inside)text(g.route.length?'GATES  '+g.progress+' / '+g.route.length:region.toUpperCase(),275,74,13,ice,'right',122);

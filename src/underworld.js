@@ -1,5 +1,6 @@
 // Ruleset 6 extends the live flight envelope. No portal code writes a pose,
 // resets a timer or owns a second simulation.
+import { PORTS } from './ports.js';
 import { launch } from './living.js';
 import { distance, freeSky } from './director.js';
 import { freight } from './freight.js';
@@ -55,13 +56,14 @@ export function startDepths(g,extent,options){
     node:null,inside:false,cross:null,visits:0,visited:[],hazards:[],alarm:false,
     log:[],warning:'',goal:null,guide:null};
   if(approach)g.pos=facilities[region].nodes.approach.slice();
+  if(g.mode==='career')g.pos=PORTS[options.player.station].pos.slice();
   g.visited=[g.terrain.region(g.pos[0],g.pos[2])];
   installMachinery(g);
   locate(g);
   beginMission(g);
   locate(g);
   updateGuide(g);
-  if(free&&density!=='peaceful')freeSky(g,{x:0,y:0,z:-1});
+  if(free&&g.mode!=='career'&&density!=='peaceful')freeSky(g,{x:0,y:0,z:-1});
 }
 
 export function beforeFlight(g,input){

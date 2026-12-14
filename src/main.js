@@ -1,3 +1,4 @@
+import { createDesk } from './career-desk.js';
 import { MISSIONS } from './under-missions.js';
 import { depthClearance } from './depths.js';
 import { journal, chapters, stages, beginRecord, recordInput, recording, replayRecord } from './flight-log.js';
@@ -38,6 +39,7 @@ catch(e) {
 }
 const diagnostics=createDiagnostics();
 const photo=photoControls($('world'),opts,()=>{photoPending=true;},leavePhoto);
+const desk=createDesk($('port'),{setScreen,home,launch,seed:()=>opts.seed});
 function notice(message){
   clearTimeout(timer);
   $('notice').hidden=!message;
@@ -50,6 +52,7 @@ function setScreen(next) {
     photo.stop();
     photoPending=false;
   }
+  if(screen==='port')desk.close();
   if(screen==='map') hud.closeMap();
   $('options').replaceChildren();
   $('options').className='';
@@ -58,7 +61,8 @@ function setScreen(next) {
   screen=next;
   notice();
   $('home').hidden=next!=='home';
-  $('overlay').hidden=['home','flying','photo'].includes(next);
+  $('port').hidden=next!=='port';
+  $('overlay').hidden=['port','home','flying','photo'].includes(next);
   $('config').hidden=next!=='settings';
   $('hud').hidden=next==='flying'?hudHidden:next!=='map';
   controls.setPlaying(next==='flying');
@@ -134,8 +138,8 @@ function fly(){
 function launch(mode,options={},seed=opts.seed){
   launchOptions={...options};
   accolade='';
-  game=createGame(seed,mode,{...launchOptions,profile:currentProfile()});
-  tape=game.under&&(labEnabled||chapters.includes(game.under.scenario))?beginRecord(game,launchOptions):null;
+  game=createGame(seed,mode,{...launchOptions,profile:mode==='career'?undefined:currentProfile()});
+  tape=!game.career&&game.under&&(labEnabled||chapters.includes(game.under.scenario))?beginRecord(game,launchOptions):null;
   prepareFlight();
 }
 function prepareFlight(){
@@ -444,9 +448,12 @@ $('photo-save').onclick=()=>{
     setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   },'image/png');
 };
+function returnOption(){
+  return game.career?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
+}
 function pause(){
   panel('pause','Cinder Reach  /  '+game.seed,'Flight paused','',
-    [['Resume',fly,'resume'],['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),['Settings',configure],['Main menu',home]]);
+    [['Resume',fly,'resume'],...returnOption(),['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),['Settings',configure],['Main menu',home]]);
 }
 function result(){
   const won=game.status==='won',c=game.combat;
@@ -470,7 +477,8 @@ function result(){
   }
   const heading=!won?'Flight ended':arcade?(next?'Stage clear':'Arcade complete'):'Mission complete';
   const actions=[[arcade?'Replay stage':'Fly again',restart,'restart'],['Photo mode',openPhoto,'photo'],['Main menu',home]];
-  if(game.under)depthResults(actions,score,won);
+  if(game.career)actions.unshift(...returnOption());
+  else if(game.under)depthResults(actions,score,won);
   if(won&&game.mode==='story')actions.unshift(['Continue · The Missing Manifest',()=>deepBrief('manifest'),'continuation']);
   if(next)actions.unshift(['Next · '+STAGES[next.stage-1][0],()=>launch('arcade',next,game.seed),'next']);
   if(game.mode==='instant')actions.splice(1,0,['Other sorties',()=>{home();instant();}]);
@@ -480,6 +488,7 @@ function result(){
   quiet=setTimeout(()=>audio.pause(),1900);
 }
 function action(name){
+  if(screen==='port')return;
   if(document.querySelector('dialog[open]')) return;
   if(screen==='photo'&&name==='escape')return game.status==='flying'?pause():result();
   if(screen==='map'&&(name==='escape'||name==='pause'||name==='map')) return pause();
@@ -507,6 +516,7 @@ function action(name){
 }
 $('story').onclick=()=>narrative('story');
 $('underworld').onclick=depthMenu;
+$('career').onclick=()=>desk.enter();
 $('arcade').onclick=()=>narrative('arcade');
 $('instant').onclick=instant;
 $('expeditions').onclick=expeditions;
@@ -532,7 +542,7 @@ document.addEventListener('keydown',e=>{
   // title and the two-column sortie screens for keyboard-only pilots.
   const title=screen==='home';
   if(!title&&!['catalogue','operations','instant'].includes(screen))return;
-  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld':'.depths button,#actions button')];
+  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld,#career':'.depths button,#actions button')];
   const current=buttons.indexOf(document.activeElement);
   if(title&&current<0&&e.code==='Enter'&&document.activeElement===document.body&&!e.repeat){
     e.preventDefault();
@@ -561,6 +571,7 @@ function depthReport(){
     objective:game.living.objective});
 }
 window.flightReport=()=>({
+  player:structuredClone(desk.player()),career:structuredClone(game.career??null),
   under:depthReport(),
   screen,tick:game.tick,pos:[...game.pos],q:[...game.q],speed:game.speed,boosting:game.boosting,
   mode:game.mode,shield:game.shield,shots:game.shots.length,reason:game.reason,throttle:game.throttle,fuel:game.fuel,status:game.status,
@@ -602,8 +613,11 @@ function frame(now) {
     if(hud.draw(game,view.camera,cockpit,opts,fps)) audio.cue('warning');
     diagnostics.frame(now,game.tick-before,simMs,view.stats);
     if(game.status!=='flying'){
-      accolade=game.under?book.record(game,launchOptions.practice):records.record(game);
-      result();
+      if(game.career&&game.status==='won')desk.arrived(game.career.action);
+      else{
+        accolade=game.career?'Last dock retained':game.under?book.record(game,launchOptions.practice):records.record(game);
+        result();
+      }
     }
   } else if(screen==='photo'){
     if(photoPending)renderPhoto();
@@ -619,4 +633,4 @@ window.addEventListener('resize',()=>{
 });
 setScreen('home');
 frame(performance.now());
-for(const b of document.querySelectorAll('#home nav button,#underworld'))b.disabled=false;
+for(const b of document.querySelectorAll('#home nav button,#underworld,#career'))b.disabled=false;

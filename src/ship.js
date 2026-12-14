@@ -4,7 +4,12 @@ import * as T from '../vendor/three/three.module.min.js';
 
 const white = 0xf4f5ef, stone = 0xbcc7ce, edge = 0x77899b;
 const graphite = 0x263440, black = 0x0d151e, silver = 0xd0d7da;
-const blaze = 0xff4815, deep = 0xbd2e13, cyan = 0x66faff;
+const cyan = 0x66faff;
+const liveries = {
+  kestrel: [0xff4815, 0xbd2e13, '07'],
+  swift: [0x13dfed, 0x037bb8, '24'],
+  atlas: [0xffb629, 0xba6b13, '40']
+};
 
 function texture(w, h, draw) {
   const c = document.createElement('canvas');
@@ -17,7 +22,8 @@ function texture(w, h, draw) {
   return tex;
 }
 
-export function createShip() {
+export function createShip(hull='kestrel') {
+  const [blaze,deep,serial] = liveries[hull];
   const group = new T.Group(), panels = new Map(), flares = [], jets = [];
   // Engraved access plates, fasteners and service marks. Repeating the sheet in
   // hull space keeps even the tiny triangular cheeks on the same texel scale.
@@ -78,11 +84,11 @@ export function createShip() {
     map:texture(512,256,c=>{
       c.fillStyle='#111e28';
       c.font='italic 900 218px sans-serif';
-      c.fillText('07',8,196);
+      c.fillText(serial,8,196);
       c.fillRect(17,212,266,10);
       c.font='bold 31px monospace';
       c.fillText('FV   //',310,74);
-      c.fillText('KESTREL',310,119);
+      c.fillText(hull.toUpperCase(),310,119);
       for (let x=310; x<448; x+=13) c.fillRect(x,156,x%3===0?9:5,67);
     })
   });

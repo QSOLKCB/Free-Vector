@@ -1,8 +1,12 @@
-# Free-Vector v0.5.0 · The Underworld
+# Free-Vector v0.5.1 · The Independent Pilot
 
 ## Take off offline
 
-Extract **Free-Vector-v0.5.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.5.1-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+**First pay day** · Choose **Independent Pilot**. Pick up Machine Parts at the market, leave at least four spaces in the hold and book Priority freight. Launch toward Meridian. Hold W without turning, cross the luminous ring and sell your personal cargo on arrival. Check the Shipyard for the Swift.
+
+A career is local to the current browser and location. Export a JSON backup under **Logbook** before moving or replacing the game. Import it from the same tab in your new copy. The original world seed travels with the pilot. Use one active window per captain. **Return to port** restores the last checkpoint. Cancelling a contract is a separate action with a reputation penalty. See the [port guide](docs/PORT-GUIDE.md) and [flight guide](docs/PORT-FLIGHT.md).
 
 **First descent** · Select **The Underworld → Industrial Assault**. Start level with Manual steering, hold Space and accelerate with W. Clear the shutter, turret and generator and leave through the north exit. Try **Tunnel Run** with Classic Assist for a gentler introduction. **M** opens a facility schematic. Release the controls to let assistance centre an aligned pass. Use S before a branch. [Flight guide](docs/UNDERWORLD.md)
 
@@ -52,7 +56,7 @@ Fly through lime rings to unlock weapons. Gold bars restore ammunition, aqua cro
 | Free flight | Patrol the continuous 128 × 128 km world without a timer or choose Peaceful for a quiet survey. Approach a site within 950 m with a clear line of sight to discover it. |
 | Launch training | Destroy five drones in 150 seconds. Each takes three hits. Choose **FV-001 original range** for the historical 18 × 18 km terrain and flight rules. |
 
-Sealed portals are landmarks. Underground flight is planned for FV-005. **Restart** keeps the seed, departure, encounter setting and selected durability. It restores the initial loadout and world, then clears route progress, discoveries and waypoints.
+Sealed portals in the older configurations remain landmarks. Pick a mountain approach from The Underworld to fly into an active facility. **Restart** keeps the seed, departure, encounter setting and selected durability. It restores the initial loadout and world, then clears route progress, discoveries and waypoints.
 
 ## Default controls
 
@@ -97,9 +101,11 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.5.0-Offline.zip
+ZIP=dist/Free-Vector-v0.5.1-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.5.0-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.5.1-Offline.zip.sha256)
+bun scripts/economy-corpus.js > dist/economy.json
+cmp dist/economy.json evidence/fv-005b/economy.json
 bun src/replay.js > dist/range.json
 cmp dist/range.json evidence/replay.json
 bun scripts/expedition-replay.js > dist/expeditions.json
@@ -130,18 +136,20 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.5.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.5.1-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-005B-Review.json
 ```
+
+The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
 
 ## Exercise the packaged game
 
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.5.0-Offline.zip
+ZIP=dist/Free-Vector-v0.5.1-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
@@ -149,7 +157,9 @@ pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
 "${pilot[@]}" scripts/smoke_depth_audio.py --chromium "$CHROME" > dist/checks/depth-audio.json
 "${pilot[@]}" scripts/smoke_depth_chart.py "$ZIP" --chromium "$CHROME" --out dist/checks/chart
-for check in underworld atmosphere living browser mission regions; do
+"${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out dist/checks/patrol --patrol
+"${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out dist/checks/backup --backup
+for check in career underworld atmosphere living browser mission regions; do
   "${pilot[@]}" "scripts/smoke_$check.py" "$ZIP" --chromium "$CHROME" --out "dist/checks/$check" || break
 done
 "${pilot[@]}" scripts/smoke_explore.py "$ZIP" --chromium "$CHROME" --out dist/checks/explore --full
@@ -185,4 +195,4 @@ To compare five simulated seconds outside and inside the same entrance at cruise
 "${pilot[@]}" scripts/smoke_underworld.py "$ZIP" --chromium "$CHROME" --hardware --quality high --hd --scenes rift --out dist/checks/underworld-hardware
 ```
 
-Use the [FV-005 flight card](evidence/fv-005/OWNER-REVIEW.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.
+Use the [FV-005B flight card](evidence/fv-005b/README.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.

@@ -1,6 +1,6 @@
 # Working on Free-Vector
 
-Keep the game easy to start and the rules easy to inspect. Read [the roadmap](ROADMAP.md) before extending the scope. Trent approved FV-001, FV-002 and FV-003. Preserve the owner-approved 120 Hz handling contract. The [FV-004 baseline](evidence/fv-004b/baseline.json) is accepted for FV-004B. Keep Classic Atmospheric separately selectable. Trent approved the [exact FV-004B baseline](evidence/fv-005/baseline.json) for FV-005. Keep FV-006 closed until the owner accepts the FV-005 candidate.
+Keep the game easy to start and the rules easy to inspect. Read [the roadmap](ROADMAP.md) before extending the scope. Trent approved FV-001, FV-002 and FV-003. Preserve the owner-approved 120 Hz handling contract. The [FV-004 baseline](evidence/fv-004b/baseline.json) is accepted for FV-004B. Keep Classic Atmospheric separately selectable. Trent approved the [exact FV-004B baseline](evidence/fv-005/baseline.json) for FV-005. Trent approved the [exact FV-005 candidate](evidence/fv-005b/baseline.json) for progression. FV-005B needs its own review. Treat flight, port settlement and persistence as separate contracts. Keep donors read-only and preserve their source notices.
 
 - Preserve Apache-2.0, all third-party notices and original work. Keep reference material out of the distribution.
 - Maintain a static, offline-first game. Use browser modules, local WebGL 2, Web Audio, Bun tests and small Python utilities. Prefer uv for Python commands. Keep browser automation separate from runtime code.

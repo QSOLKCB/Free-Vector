@@ -195,6 +195,11 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     // The remaining route and personal bearing have different colours.
     const points=[px,py];
     for(const t of route.slice(g.progress))points.push(...projectTarget(t));
+    if(g.career){
+      const {field,cleared,dock}=g.career;
+      if(field&&!cleared)points.push(...projectTarget(field));
+      points.push(...projectTarget(dock));
+    }
     c.setLineDash([6,5]);
     if(points.length>2)path(points,'#ffc573c0',1.5);
     if(g.waypoint)path([px,py,...projectTarget(g.waypoint)],ice,1.5);
@@ -227,6 +232,13 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
           nearest=d;
         }
       }
+    }
+    if(g.career){
+      const {dock,cleared}=g.career;
+      const [x,y]=projectTarget(dock);
+      circle(x,y,13,'#092334',5);
+      circle(x,y,13,cleared?ice:amber,2);
+      if(hover&&Math.hypot(x-hover.x,y-hover.y)<=15)tooltip={name:dock.name+' · '+dock.pos[1]+' m',x,y};
     }
     if(g.under&&objective&&!underground(g,objective.pos))diamond(...projectTarget(objective),10,amber);
     for(const marker of combatSymbols(g,view,view.span/side)){

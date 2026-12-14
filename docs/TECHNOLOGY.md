@@ -1,5 +1,9 @@
 # Technology review
 
+## FV-005B · Career convergence
+
+The [OFFLINE-GAMES assessment](OFFLINE-GAMES-CONVERGENCE.md) and [source inventory](../evidence/fv-005b/donor-lock.json) pin Vagrant Stars, Ironwake and INV-012. Free-Vector adapts parts of four game files. Its own [economic corpus](../scripts/economy-corpus.js) compares transfers against an independent integer calculation. An additional [donor verifier](../scripts/verify_donor.py) checks the original files and measures differences in the adapted logic. The [shared-universe note](SHARED-UNIVERSE.md) records definitions, units and conflicts across the five projects.
+
 ## FV-005 · Interior geometry, activity and performance
 
 Checked the six QSOLKCB default heads below on 14 December 2026. The 12 linked files and six root licences were fetched by exact commit. For each, hashing the UTF-8 content with its Git blob header reproduced the object ID in the corresponding tree. All six root licences match Apache-2.0 blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`. This verifies file identity. Donor builds and tests were **NOT RUN**. The review requires no new code, art, sound, runtime library or build tool from these projects. Future imports would require checking per-file rights and nested dependencies, retaining applicable notices and recording changes.
