@@ -1,8 +1,14 @@
-# Free-Vector v0.4.1 · The Atmospheric Frontier
+# Free-Vector v0.5.0 · The Underworld
 
 ## Take off offline
 
-Extract **Free-Vector-v0.4.1-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.5.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+**First descent** · Select **The Underworld → Industrial Assault**. Start level with Manual steering, hold Space and accelerate with W. Clear the shutter, turret and generator and leave through the north exit. Try **Tunnel Run** with Classic Assist for a gentler introduction. **M** opens a facility schematic. Release the controls to let assistance centre an aligned pass. Use S before a branch. [Flight guide](docs/UNDERWORLD.md)
+
+**Start a longer flight** · Choose **The Missing Manifest** to rescue Finch, investigate the missing cargo and reach the freight exchange. Story checkpoints are local to the browser and restore by replaying your inputs. Practice never unlocks another chapter. The first Arcade stage is **Tunnel Run**. Launch a later stage directly to practise it.
+
+**Surface departure** · Free Flight offers **Take off · Surface + Underworld** and **Legacy takeoff**. Choose the former for natural mountain approaches. Legacy airspace and FV-003 patrols require the latter. In the Underworld menu, **Free flight · Mountain approaches** starts you opposite a portal and defaults to Peaceful.
 
 **First ascent** · Choose **Expeditions → Cloudbreak → Take off**. Follow the amber gates through cloud at 2,300–3,500 m. Pitch down after Zenith. **Glasswing Bore** starts lined up for a level flight through a solid tunnel and cavern. Cross the final gate outdoors.
 
@@ -91,9 +97,9 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.4.1-Offline.zip
+ZIP=dist/Free-Vector-v0.5.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.4.1-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.5.0-Offline.zip.sha256)
 bun src/replay.js > dist/range.json
 cmp dist/range.json evidence/replay.json
 bun scripts/expedition-replay.js > dist/expeditions.json
@@ -112,6 +118,11 @@ bun scripts/vertical-observatory.js > dist/vertical.json
 cmp dist/vertical.json evidence/fv-004b/vertical.json
 bun scripts/velocity-corpus.js > dist/velocity.json
 cmp dist/velocity.json evidence/fv-004b/velocity.json
+for study in depths depth-turns deep-replay deep-endurance; do
+  bun "scripts/$study.js" > "dist/$study.json" && cmp "dist/$study.json" "evidence/fv-005/$study.json" || break
+done
+bun scripts/turning-clearance.js > dist/turns.json
+cmp dist/turns.json evidence/fv-005/turns.json
 bun scripts/world-corpus.js > dist/corpus.json
 bun scripts/sortie-corpus.js > dist/sorties.json
 bun scripts/patrol-corpus.js > dist/patrols.json
@@ -119,7 +130,7 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.4.1-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.5.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
 uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended
@@ -130,13 +141,15 @@ uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.4.1-Offline.zip
+ZIP=dist/Free-Vector-v0.5.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_http.py --chromium "$CHROME" --output dist/checks/http.json
 "${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
-for check in atmosphere living browser mission regions; do
+"${pilot[@]}" scripts/smoke_depth_audio.py --chromium "$CHROME" > dist/checks/depth-audio.json
+"${pilot[@]}" scripts/smoke_depth_chart.py "$ZIP" --chromium "$CHROME" --out dist/checks/chart
+for check in underworld atmosphere living browser mission regions; do
   "${pilot[@]}" "scripts/smoke_$check.py" "$ZIP" --chromium "$CHROME" --out "dist/checks/$check" || break
 done
 "${pilot[@]}" scripts/smoke_explore.py "$ZIP" --chromium "$CHROME" --out dist/checks/explore --full
@@ -166,4 +179,10 @@ nvidia-smi --query-gpu=name,driver_version --format=csv > dist/checks/gpu-driver
 
 All trials use 1920 × 1080 High. A capture **PASS** confirms measurement. Check `mean60Fps`, frame intervals, renderer and simulation ticks per second separately. See [performance](docs/PERFORMANCE.md) for historical comparisons and the separate `--software` trials. Physical RTX 5060 Ti performance remains **NOT RUN** until measured.
 
-Record the FV-004B decision against the exact commit, tree and ZIP SHA-256. Compare both profiles, the cloud transition, patrol frequency above the deck and bore clearance. Check stage difficulty, radio readability, the next-stage button, rescue pressure and regional patrol frequency. Include the GPU, driver, browser and preset. Check launch orientation, inverted turns, low passes at full boost, all three cameras, weapon feel, lock feedback, blast readability, map use, audio balance, photo resume and restart. Headless Chromium has sometimes produced an initial mouse delta. Physical mouse feel, controller operation and gameplay quality remain **OWNER VALIDATION REQUIRED**.
+To compare five simulated seconds outside and inside the same entrance at cruise, run this separate hardware trial. Leave the default window dimensions and controls alone during capture. It rejects recognised software fallbacks. Keep the renderer string, resolution, frame intervals, preset, CPU, GPU and driver with the receipt.
+
+```bash
+"${pilot[@]}" scripts/smoke_underworld.py "$ZIP" --chromium "$CHROME" --hardware --quality high --hd --scenes rift --out dist/checks/underworld-hardware
+```
+
+Use the [FV-005 flight card](evidence/fv-005/OWNER-REVIEW.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.

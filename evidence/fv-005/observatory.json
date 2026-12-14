@@ -1,0 +1,452 @@
+{
+  "sourceSha256": {
+    "scripts/observatory.js": "38e8798f164a7292c842bb1b3983766b469f64ac38e599ca7e24e8074e1e0145",
+    "src/sim.js": "70c7571a3d0ad2beb03e622a3ec2b15f0a21dffd0321a53b8dc4b767621922d0",
+    "src/expedition.js": "4a72f2ad56742f798093143552d042ecb0c1d7864e8a921cd00215bddbf246b4",
+    "src/lab.js": "e863de725c298674b133ff0d52f5a129ccaf406f927816a212ec6ae842baf1ff",
+    "src/terrain.js": "1ac5e40971d384d68b9fe65068ed2bef52c084a133502da4482573784b69491c",
+    "src/landscape.js": "b4805c7e74d131ab716e422d2803673750f32f0c0928d0818fdcd57fd5e66e33",
+    "src/geography.js": "d3da198b88b24d88d020891918708e7845f54c73a07104b8207d1ce7a4e2448b",
+    "src/atlas.js": "57a403fedae594850558296e16c284a20c975f8f85a973fac012740a17f43f2e",
+    "src/structures.js": "88e472051f43a5dd0b46a23641a4cfa6378a37ab63eb61e037ee451a3dae9476",
+    "src/hull.js": "45aea7260158eeb9150d68aabbefff0de3ddb69a2d7cfd1ee563fb2229e554e3",
+    "vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+    "vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+  },
+  "format": "free-vector.observatory.v1",
+  "runtime": "1.4.5",
+  "platform": "linux-x64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "seed": 49619,
+  "scope": "Bun CPU simulation and terrain geometry, no WebGL",
+  "gpu": "NOT RUN",
+  "commonRoute": [
+    {
+      "widthKm": 18,
+      "firstPassMs": {
+        "n": 169,
+        "p50": 0.37216300000000047,
+        "p95": 1.6598089999999956,
+        "max": 14.358428000000004
+      },
+      "repeatPassMs": {
+        "n": 169,
+        "p50": 0.016033999999990556,
+        "p95": 0.04306399999995847,
+        "max": 6.014827000000196
+      },
+      "checksum": 256679.2916407585,
+      "coldHighMs": 193.16737799999987,
+      "transitionMs": {
+        "n": 12,
+        "p50": 16.608756000000085,
+        "p95": 28.203252999999904,
+        "max": 28.203252999999904
+      },
+      "active": 169,
+      "meanTickPerBatchMs": {
+        "n": 120,
+        "p50": 0.0009377333333380496,
+        "p95": 0.003288233333334271,
+        "max": 0.317499300000001
+      },
+      "end": [
+        0,
+        215,
+        -1549.9999999999436
+      ],
+      "verticalCentre": {
+        "meanPerBatchMs": {
+          "n": 80,
+          "p50": 0.0005948500000044987,
+          "p95": 0.0007876499999952102,
+          "max": 0.0022202999999990426
+        },
+        "contacts": 185
+      },
+      "airframe": null
+    },
+    {
+      "widthKm": 64,
+      "firstPassMs": {
+        "n": 169,
+        "p50": 0.7131009999998241,
+        "p95": 3.3272940000001654,
+        "max": 9.71097699999973
+      },
+      "repeatPassMs": {
+        "n": 169,
+        "p50": 0.024167000000034022,
+        "p95": 0.046098999999685475,
+        "max": 10.102184000000307
+      },
+      "checksum": 343898.7268819809,
+      "coldHighMs": 368.61101099999996,
+      "transitionMs": {
+        "n": 12,
+        "p50": 17.63396799999964,
+        "p95": 59.040030000000115,
+        "max": 59.040030000000115
+      },
+      "active": 169,
+      "meanTickPerBatchMs": {
+        "n": 120,
+        "p50": 0.0029908333333272213,
+        "p95": 0.00883693333332,
+        "max": 0.8281637333333493
+      },
+      "end": [
+        0,
+        215,
+        -1549.9999999999436
+      ],
+      "verticalCentre": {
+        "meanPerBatchMs": {
+          "n": 80,
+          "p50": 0.00043565000000853613,
+          "p95": 0.0006339499999739928,
+          "max": 0.17711184999998295
+        },
+        "contacts": 182
+      },
+      "airframe": {
+        "meanPerBatchMs": {
+          "n": 80,
+          "p50": 0.030016599999999016,
+          "p95": 0.10563054999997804,
+          "max": 0.40751769999997123
+        },
+        "contacts": 428
+      },
+      "structureProbe": {
+        "boxes": 2114,
+        "referenceQueries": 17,
+        "count": 1000,
+        "repeatFrozenCheckMs": 373.3579759999993,
+        "warmSweepMs": 1.0189799999998286
+      }
+    },
+    {
+      "widthKm": 128,
+      "firstPassMs": {
+        "n": 169,
+        "p50": 0.4078079999999318,
+        "p95": 4.603751000002376,
+        "max": 14.662115000002814
+      },
+      "repeatPassMs": {
+        "n": 169,
+        "p50": 0.011546999998245155,
+        "p95": 0.023153999998612562,
+        "max": 0.9863399999994726
+      },
+      "checksum": 343898.7268819809,
+      "coldHighMs": 187.60465900000054,
+      "transitionMs": {
+        "n": 12,
+        "p50": 23.206829999999172,
+        "p95": 68.42426299999715,
+        "max": 68.42426299999715
+      },
+      "active": 169,
+      "meanTickPerBatchMs": {
+        "n": 120,
+        "p50": 0.004157233333413993,
+        "p95": 0.007720900000034211,
+        "max": 0.7300059666666736
+      },
+      "end": [
+        0,
+        215,
+        -1549.9999999999436
+      ],
+      "verticalCentre": {
+        "meanPerBatchMs": {
+          "n": 80,
+          "p50": 0.00040415000003122257,
+          "p95": 0.0006749999998646672,
+          "max": 0.3143081500000335
+        },
+        "contacts": 182
+      },
+      "airframe": {
+        "meanPerBatchMs": {
+          "n": 80,
+          "p50": 0.032161599999926696,
+          "p95": 0.3067062500000247,
+          "max": 0.9549918999999136
+        },
+        "contacts": 428
+      },
+      "structureProbe": {
+        "boxes": 7682,
+        "referenceQueries": 17,
+        "count": 1000,
+        "repeatFrozenCheckMs": 3708.502252000002,
+        "warmSweepMs": 0.27776599999924656
+      }
+    }
+  ],
+  "endurance": [
+    {
+      "geometryHz": 60,
+      "positionSamples": 72000,
+      "sites": 88,
+      "boxes": 2114,
+      "widthKm": 64,
+      "seconds": 1200,
+      "ticks": 144000,
+      "turns": 9,
+      "distanceMetres": 519248.76805548905,
+      "maxSpeed": 620,
+      "status": "flying",
+      "end": [
+        5870.090277777754,
+        2827.019549595909,
+        -29886.20774404082
+      ],
+      "maxGeometryBytes": 6975360,
+      "maxCacheBytes": 4194304,
+      "maxPrepared": 27,
+      "meanTickPerSecondBatchMs": {
+        "n": 1200,
+        "p50": 0.003249233333356945,
+        "p95": 0.03732439999992797,
+        "max": 0.8046159666666729
+      },
+      "chunkTransitionMs": {
+        "n": 406,
+        "p50": 0.16418499999963387,
+        "p95": 1.0873609999998735,
+        "max": 9.012633999998798
+      },
+      "betweenTransitionsMs": {
+        "n": 71593,
+        "p50": 0.0005510000000867876,
+        "p95": 0.4330160000008618,
+        "max": 124.35494800000015
+      },
+      "final": {
+        "chunks": 169,
+        "lodChunks": 120,
+        "predictChunks": 27,
+        "builds": 11344,
+        "disposed": 11148,
+        "geometryBytes": 6975360,
+        "transitionMs": 0.20249200000034762,
+        "maxTransitionMs": 9.00567299999966,
+        "buildMs": 8910.115501000007,
+        "cache": {
+          "hits": 56649280,
+          "misses": 5684903,
+          "evicted": 5297,
+          "cacheChunks": 1024,
+          "capacity": 1024,
+          "cacheBytes": 4194304,
+          "hitRate": 0.9087995907478245
+        }
+      },
+      "teardown": {
+        "created": 11131,
+        "released": 11131,
+        "disposed": 11344
+      },
+      "memorySamples": [
+        {
+          "label": "start",
+          "tick": 0,
+          "rss": 89268224,
+          "heapUsed": 7924795,
+          "external": 4526763,
+          "geometryBytes": 0,
+          "cacheBytes": 376832
+        },
+        {
+          "label": "flight",
+          "tick": 120,
+          "rss": 83886080,
+          "heapUsed": 16857570,
+          "external": 12061794,
+          "geometryBytes": 6975360,
+          "cacheBytes": 1327104
+        },
+        {
+          "label": "flight",
+          "tick": 36000,
+          "rss": 108785664,
+          "heapUsed": 19471596,
+          "external": 14590972,
+          "geometryBytes": 6567360,
+          "cacheBytes": 3997696
+        },
+        {
+          "label": "flight",
+          "tick": 72000,
+          "rss": 110424064,
+          "heapUsed": 20445693,
+          "external": 15145613,
+          "geometryBytes": 6975360,
+          "cacheBytes": 4194304
+        },
+        {
+          "label": "flight",
+          "tick": 108000,
+          "rss": 113049600,
+          "heapUsed": 20493414,
+          "external": 15170294,
+          "geometryBytes": 6975360,
+          "cacheBytes": 4194304
+        },
+        {
+          "label": "flight",
+          "tick": 144000,
+          "rss": 113602560,
+          "heapUsed": 20449061,
+          "external": 14925829,
+          "geometryBytes": 6975360,
+          "cacheBytes": 4194304
+        },
+        {
+          "label": "disposed",
+          "tick": 144000,
+          "rss": 96055296,
+          "heapUsed": 12638410,
+          "external": 8353946,
+          "geometryBytes": 0,
+          "cacheBytes": 4194304
+        }
+      ]
+    },
+    {
+      "geometryHz": 60,
+      "positionSamples": 72000,
+      "sites": 296,
+      "boxes": 7682,
+      "widthKm": 128,
+      "seconds": 1200,
+      "ticks": 144000,
+      "turns": 5,
+      "distanceMetres": 519248.7680554621,
+      "maxSpeed": 620,
+      "status": "flying",
+      "end": [
+        -43619.53055555536,
+        2827.019549595909,
+        -61909.2014940385
+      ],
+      "maxGeometryBytes": 6975360,
+      "maxCacheBytes": 4136960,
+      "maxPrepared": 27,
+      "meanTickPerSecondBatchMs": {
+        "n": 1200,
+        "p50": 0.004404599999937394,
+        "p95": 0.038859874999980094,
+        "max": 0.4891930999998901
+      },
+      "chunkTransitionMs": {
+        "n": 404,
+        "p50": 0.20052099999884376,
+        "p95": 0.84873399999924,
+        "max": 16.90994800000044
+      },
+      "betweenTransitionsMs": {
+        "n": 71595,
+        "p50": 0.0005509999973583035,
+        "p95": 0.4240730000019539,
+        "max": 96.52741500000047
+      },
+      "final": {
+        "chunks": 169,
+        "lodChunks": 120,
+        "predictChunks": 27,
+        "builds": 11206,
+        "disposed": 11010,
+        "geometryBytes": 6975360,
+        "transitionMs": 0.5652929999996559,
+        "maxTransitionMs": 16.86867600000187,
+        "buildMs": 8428.678867999817,
+        "cache": {
+          "hits": 55796494,
+          "misses": 5759299,
+          "evicted": 5685,
+          "cacheChunks": 1010,
+          "capacity": 1024,
+          "cacheBytes": 4136960,
+          "hitRate": 0.9064377417735484
+        }
+      },
+      "teardown": {
+        "created": 11077,
+        "released": 11077,
+        "disposed": 11206
+      },
+      "memorySamples": [
+        {
+          "label": "start",
+          "tick": 0,
+          "rss": 111366144,
+          "heapUsed": 11855272,
+          "external": 6918856,
+          "geometryBytes": 0,
+          "cacheBytes": 1179648
+        },
+        {
+          "label": "flight",
+          "tick": 120,
+          "rss": 100630528,
+          "heapUsed": 20784297,
+          "external": 14190441,
+          "geometryBytes": 6975360,
+          "cacheBytes": 1912832
+        },
+        {
+          "label": "flight",
+          "tick": 36000,
+          "rss": 120086528,
+          "heapUsed": 22540728,
+          "external": 15766696,
+          "geometryBytes": 6975360,
+          "cacheBytes": 3444736
+        },
+        {
+          "label": "flight",
+          "tick": 72000,
+          "rss": 123359232,
+          "heapUsed": 22281219,
+          "external": 15551923,
+          "geometryBytes": 6043440,
+          "cacheBytes": 4096000
+        },
+        {
+          "label": "flight",
+          "tick": 108000,
+          "rss": 122531840,
+          "heapUsed": 23187243,
+          "external": 16070395,
+          "geometryBytes": 6543360,
+          "cacheBytes": 4120576
+        },
+        {
+          "label": "flight",
+          "tick": 144000,
+          "rss": 124997632,
+          "heapUsed": 23953275,
+          "external": 16460891,
+          "geometryBytes": 6975360,
+          "cacheBytes": 4136960
+        },
+        {
+          "label": "disposed",
+          "tick": 144000,
+          "rss": 109506560,
+          "heapUsed": 16020202,
+          "external": 9925002,
+          "geometryBytes": 0,
+          "cacheBytes": 4136960
+        }
+      ]
+    }
+  ],
+  "baseline": "35c69cddd05e2dec0b7e6686991c66b824e6058f",
+  "status": "PASS"
+}

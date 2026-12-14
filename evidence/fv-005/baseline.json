@@ -1,0 +1,21 @@
+{
+  "milestone": "FV-004B",
+  "pr": 6,
+  "merge": "5a186c54e6371411f45827d7203e647fa2a36512",
+  "candidate": "18717b990624b81e87e6b25f9cc4c46a0ff8a522",
+  "tree": "70d0823299795093e9a173a3ca2b41aa2e719ee5",
+  "zipSha256": "604fc7268dbd562b01f7a8faf6bef8f32a8d04c316fa47e90f8d9ace41d16dee",
+  "investigationSha256": "a2c903c1ce1e1795e76d577bdd56784406cc4e5990689a9fc8c5fa6a4a408a5b",
+  "owner": "Trent Slade",
+  "date": "2026-12-14",
+  "decision": "PASS",
+  "scope": "The owner approved the reviewed FV-004B atmospheric gameplay baseline for progression to FV-005. No FV-005 acceptance, merge, release or tag.",
+  "source": "Owner FV-005 implementation authorisation after independent ZIP and 29-member manifest verification. Prior owner and benchmark receipts retained as recorded.",
+  "reproduction": "Both Git trees agree. Bun 1.4.5 passed 203 tests and 182648 assertions. Two Python tests, extended evidence verification, offline rebuild and six Chromium smoke flights passed.",
+  "hardware": {
+    "free-gpu.json": "46a7383f486bbd6a4fb1e13d287ab81f00fc111fedcaf4b3e3bf6adee75730a3",
+    "lab-gpu.json": "0f5af7e6e01d4b5a9e1829754c1eac6c0707bf3acae23eeeb6e0510f856e8924",
+    "living-gpu.json": "77ee06f2b923ee5812772ef7b130df2ced8730476da331be7f1ac0b2dd18fa9c",
+    "warzone-gpu.json": "60b1dcb118be17455c33df1aeac9f38a361a78149c4b71379196b45bc7289b45"
+  }
+}

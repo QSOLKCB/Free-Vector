@@ -1,0 +1,361 @@
+{
+  "checks": [
+    "title keyboard navigation, fresh Arcade record and eight Instant Combat choices",
+    "real pointer lock on launch without firing",
+    "chase, cockpit, map and pause",
+    "settings, rebind and preset change",
+    "one synthetic mouse tap under real lock damages a target",
+    "blur event clears held inputs on resume",
+    "roll, yaw and six restarts within resource bounds",
+    "pitch, high-speed terrain loss and recovery",
+    "free flight, keyboard fallback and held acquisition click suppressed",
+    "lock loss pauses"
+  ],
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "externalRequests": [],
+  "impact": {
+    "atmosphere": null,
+    "boosting": true,
+    "cinematic": false,
+    "clearance": 8.159062208626608,
+    "cockpit": false,
+    "combat": null,
+    "discovered": [],
+    "fuel": 67.16666666666573,
+    "hudHidden": false,
+    "living": null,
+    "mode": "training",
+    "photo": null,
+    "pos": [
+      0,
+      8.159062208626608,
+      2400.630493440179
+    ],
+    "progress": 0,
+    "projectiles": [],
+    "q": [
+      -0.5734953275823592,
+      0,
+      0,
+      0.8192088312763739
+    ],
+    "quality": "retro",
+    "reason": "Terrain impact",
+    "region": "rift",
+    "route": [],
+    "ruleset": 2,
+    "screen": "result",
+    "seed": 49619,
+    "shield": 0,
+    "shots": 0,
+    "speed": 620,
+    "stats": {
+      "calls": 27,
+      "clouds": null,
+      "combat": null,
+      "geometries": 66,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 187,
+        "builds": 357,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8971140869926295,
+          "hits": 1728380,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 276,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 1.2000000029802322
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 18217,
+      "under": null
+    },
+    "status": "lost",
+    "targets": [
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 0.33962264150943394,
+    "tick": 209,
+    "under": null,
+    "visited": [
+      "rift"
+    ],
+    "waypoint": null
+  },
+  "offline": true,
+  "renderer": "SwiftShader",
+  "restartResources": [
+    {
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 53,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 166.2999999895692,
+        "builds": 262,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.859795004480873,
+          "hits": 1215567,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 181,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 14.300000004470348
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 78151,
+      "under": null
+    },
+    {
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 54,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 173.59999998658895,
+        "builds": 300,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8774233045371064,
+          "hits": 1418890,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 219,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 3.399999998509884
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 78151,
+      "under": null
+    },
+    {
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 57,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 182.09999997913837,
+        "builds": 338,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8911011355214559,
+          "hits": 1622001,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 257,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 4.399999998509884
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 78151,
+      "under": null
+    },
+    {
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 57,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 182.09999997913837,
+        "builds": 338,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.891109211604763,
+          "hits": 1622136,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 257,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 4.399999998509884
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 78151,
+      "under": null
+    },
+    {
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 57,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 182.09999997913837,
+        "builds": 338,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.891114774432022,
+          "hits": 1622229,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 257,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 4.399999998509884
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 78151,
+      "under": null
+    },
+    {
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 57,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 182.09999997913837,
+        "builds": 338,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8911319378537031,
+          "hits": 1622516,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 257,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 28.600000001490116,
+        "predictChunks": 0,
+        "transitionMs": 4.399999998509884
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 78151,
+      "under": null
+    }
+  ],
+  "screenshots": {
+    "chase.jpg": "18827ce099d4582dc4601fc62bc6761d42fb091c048fe6339d376a685d0b877c",
+    "cockpit.jpg": "0928b2c0fdac13c023da2b53a236f56c3befbd6e1e7edb72a56891d93956a835",
+    "map.jpg": "768ccb2f504bd4a20478969bd4953a3ac1489c119f8c60fa21930d513d64a159",
+    "menu.jpg": "ae7bea1cd4bf5d5b28869a914ac127ed043c6ce4de997dfd353ed0a07def67a3"
+  },
+  "status": "PASS",
+  "zipSha256": "16f4e78a5599f70ce9b36d3687384364a58f55f6bb60f0db0e75738c8c76b95d"
+}

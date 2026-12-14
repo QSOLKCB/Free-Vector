@@ -53,7 +53,7 @@ export function ahead(g,nose,range,side=0,lift=0){
 function retire(g){
   const c=g.combat;
   function retained(t){
-    if(!t.air||((t.hp||g.tick-t.deadTick<360)&&distance(t.pos,g.pos)<7800&&!t.arrived))return true;
+    if(t.depth||!t.air||((t.hp||g.tick-t.deadTick<360)&&distance(t.pos,g.pos)<7800&&!t.arrived))return true;
     if(c.focus===t.id){c.focus=null;c.lock=0;}
     delete g.encounters[t.id];
     return false;

@@ -8,6 +8,7 @@ import { createSky } from './sky.js';
 import { CLOUD_BASE, UPPER, CEILING } from './atmosphere.js';
 import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
+import { createDepthView } from './depth-view.js';
 import { createShip } from './ship.js';
 
 const V = T.Vector3;
@@ -165,7 +166,7 @@ export function createView(canvas) {
   const bolts=pool(makeBolt(glow),pools.bolts);
   const light = new T.PointLight(0xff6630,0,360,1.35);
   scene.add(light);
-  let terrain,world,settlements,flashAt=-100,impactAt=-100,layout;
+  let terrain,world,depth,settlements,flashAt=-100,impactAt=-100,layout;
   const palette=[0xe9916f,0xc1c0ce,0x9cddd2,0xffdaa3].map(c=>new T.Color(c));
   const rim=new T.Color(0x9dcaed);
   const peach=new T.Color(0xf1bda0), tint=new T.Color(), trail=new V();
@@ -197,6 +198,12 @@ export function createView(canvas) {
     canvas.style.imageRendering=quality==='retro'?'pixelated':'auto';
     camera.aspect=innerWidth/innerHeight;
   }
+  // Keep the complete near plane on the same side of the wall as the pilot,
+  // including the corners at wide photo FOVs.
+  function clearance(){
+    return depth?Math.max(1,camera.near*Math.hypot(1,
+      Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect))):1;
+  }
   function reset(){
     bursts.clear();
     arsenal?.reset();
@@ -227,9 +234,11 @@ export function createView(canvas) {
     const {quality,motion,bloom,effects}=opts;
     resize(quality);
     if(world!==g.terrain){
+      depth?.dispose();
       terrain?.dispose();
       terrain=createLandscape(scene,g.terrain);
       world=g.terrain;
+      depth=g.under?createDepthView(scene,g.under.facilities,terrain.stone):null;
     }
     // A site can vanish while the underlying terrain stays resident.
     if(boxes!==g.boxes||sites!==g.sites){
@@ -273,7 +282,7 @@ export function createView(canvas) {
         camera.quaternion.multiply(directionRotation.setFromEuler(
           orbitAngles.set(-photo.pitch*rad,photo.yaw*rad,0,'YXZ')));
         offset.set(0,0,photo.distance).applyQuaternion(camera.quaternion);
-        const t=obstacle(g,g.pos,base.copy(camera.position).add(offset).toArray(),1);
+        const t=obstacle(g,g.pos,base.copy(camera.position).add(offset).toArray(),clearance());
         const distance=t===null?photo.distance:Math.max(0,t*photo.distance-.25);
         if(distance<11){
           model.visible=false;
@@ -304,7 +313,7 @@ export function createView(canvas) {
           previousTime=time;
           if(trail.dot(offset)<.5*offset.lengthSq())trail.copy(offset);
           const back=base.copy(camera.position).add(trail);
-          if(obstacle(g,g.pos,back.toArray(),1)!==null) model.visible=false;
+          if(obstacle(g,g.pos,back.toArray(),clearance())!==null) model.visible=false;
           else camera.position.add(trail);
         }
       }
@@ -339,7 +348,8 @@ export function createView(canvas) {
     else if(g.combat)arm().draw(g,camera,opts);
     else bursts.update(g.tick,camera,effects);
     gates.forEach(({group,rim,field,beacon},i)=>{
-      const gate=g.route?.[g.progress+i];
+      const mark=g.under&&i===0?g.living?.mark:null;
+      const gate=mark?.pos&&mark.hp===undefined&&mark.radius ? mark : g.route?.[g.progress+i];
       group.visible=!!gate&&!menu&&opts.markers!==false;
       if(!group.visible)return;
       group.position.fromArray(gate.pos);
@@ -363,15 +373,16 @@ export function createView(canvas) {
     scene.fog.density=.00024-.00014*strato;
     terrain.update(camera,quality,flow,velocity.toArray(),air);
     settlements?.update(camera,quality,flow);
-    sky.update(camera,quality,flow,renderer,air,strato);
+    const closed=depth?.update(g,camera,opts,flow)??false;
+    sky.update(camera,quality,flow,renderer,air,strato,closed);
     renderer.render(scene,camera);
   }
   function stats(){
-    const clouds=sky.stats(), extra=clouds?1:0;
+    const clouds=sky.stats(), under=depth?.stats(), extra=clouds&&!under?.closed?1:0;
     // renderer.info.render resets on each pass. Include the offscreen triangle.
     return {
       ...renderer.info.memory, calls:renderer.info.render.calls+extra,
-      triangles:renderer.info.render.triangles+extra,clouds,
+      triangles:renderer.info.render.triangles+extra,clouds,under,
       textureBytes:textureBytes(scene)+(clouds?.noiseBytes??0),
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };

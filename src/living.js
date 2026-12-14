@@ -199,13 +199,13 @@ function setup(g,s){
   }
 }
 
-export function launch(g,extent,o){
+export function launch(g,extent,o,depth=false){
   const stage=g.mode==='arcade'?integer(o.stage??1,1,5):0;
-  const s=stage?arcade[stage-1]:g.mode==='instant'?
+  const s=depth?'living':stage?arcade[stage-1]:g.mode==='instant'?
     choice(o.scenario??'dogfight',Object.keys(SCENARIOS),'scenario'):g.mode;
   const region=({ground:'iron',convoy:'iron',survival:'verdant',fleet:'iron',guardian:'glass',
     firestorm:'ash',living:o.start,custom:o.start})[s]??'rift';
-  const density=s==='living'||s==='custom'?choice(o.density??'frontier',densities,'density'):
+  const density=s==='living'||s==='custom'?choice(o.density??'frontier',depth?[...densities,'peaceful']:densities,'density'):
     (stage>=4||['fleet','survival','guardian'].includes(s))?'hostile':'frontier';
   deploy(g,extent,region,12,s==='ground'?'hammer':'roam');
   // Archived traces opt into the original objective roster explicitly.
@@ -238,6 +238,10 @@ export function launch(g,extent,o){
     cache(c,'recovery','shield',ahead(g,north,850));
   }
   if(g.atmosphere)setDeparture(g);
+  if(depth){
+    if(o.scenario==='free' && o.density!=='peaceful')authorities(g);
+    return; // Prepare all solid geometry before any new flight dispatch.
+  }
   setup(g,s);
   weigh(g);
 }

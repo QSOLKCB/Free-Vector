@@ -1,0 +1,329 @@
+bun test v1.4.5 (a7733435c)
+
+tests/atmosphere-collision.test.js:
+(pass) atmospheric hull, projectile and terrain reference comparisons cover the speed envelope [863.56ms]
+(pass) one thin plate stops a full-speed Pulse and then the boosting Kestrel [2.55ms]
+(pass) boosted vertical dives stop at the nose and an upper climb stops at the flight boundary [0.65ms]
+(pass) a boost step over six metres can leave a supply sphere it started inside [5.86ms]
+
+tests/depth-view.test.js:
+(pass) 1,000 world-space view rays against the independent sealed box sweep [418.09ms]
+(pass) all active equipment uses the physical min/max after every translation and removal [119.57ms]
+(pass) frustum excludes sky only inside, capacity stays fixed across 1,000 alternating views [209.95ms]
+
+tests/living-observatory.test.js:
+(pass) FV-003 control trajectory includes every tick on five starting lanes [517.95ms]
+(pass) a burst counts once, ends do not invent engagements, no contacts have a null onset [0.21ms]
+(pass) forward sampling uses body axes, nominal distance and real occlusion [0.19ms]
+(pass) a default Instant launch presents a clear hostile and hostile fire inside ten seconds [30.70ms]
+(pass) fresh encounters reproduce dirty one-second starts including projectiles and AI [546.06ms]
+
+tests/combat-replay.test.js:
+(pass) lab peaceful verifies across render schedules and settles once [100.84ms]
+(pass) hammer peaceful verifies across render schedules and settles once [864.38ms]
+(pass) strike peaceful verifies across render schedules and settles once [374.51ms]
+(pass) assault peaceful verifies across render schedules and settles once [191.03ms]
+(pass) hammer frontier verifies across render schedules and settles once [876.82ms]
+(pass) strike frontier verifies across render schedules and settles once [520.75ms]
+(pass) assault frontier verifies across render schedules and settles once [397.53ms]
+(pass) changing density, replay rules, one steering command or outcome invalidates the receipt [51.26ms]
+(pass) clearing all relays cannot skip the ordered gates, nor can gates alone win [10.39ms]
+(pass) peaceful flight and quiet expeditions keep old rules, armed sandbox has full magazines [13.54ms]
+
+tests/combat-view.test.js:
+(pass) all seven live projectiles produce matching trail colours and stable photo frames [130.57ms]
+(pass) shield ripple follows a confirmed hit, then fades while damage smoke persists [15.59ms]
+(pass) Iron Hammer cascade lights, fragments, smoke and terrain-conforming marks age on flight ticks [24.90ms]
+(pass) overload sheds cosmetics, restart empties the pools and disposal spares shared glow [94.65ms]
+(pass) traffic hulls track velocity, fit their contact radii and reuse one batch per family [48.70ms]
+(pass) enemy fire, shield depletion, static crowns and dead aircraft use independent visuals [13.39ms]
+
+tests/hull.test.js:
+(pass) every rigid Kestrel triangle is covered, including cockpit, lights, fins and tail [58.56ms]
+(pass) FV-001 reproduced wing-tip miss at 620 m/s now stops before penetration [0.80ms]
+(pass) an intervening ridge catches only the outer wing between two clear poses on a chunk seam [0.29ms]
+(pass) full half-roll crosses a gantry even though both endpoint poses clear it [18.41ms]
+(pass) mixed-axis turns catch a point on each rotating corner at an interior time [48.49ms]
+(pass) fin and exhaust bell contact depend on orientation, including inversion [0.27ms]
+(pass) vertical and inverted dives protect the nose ahead of the arcade clearance [0.10ms]
+(pass) grazing a thin plate from 65 to 620 m/s, with independent nose contact fractions [21.93ms]
+(pass) independent corner support on affine slopes across positive and negative chunk boundaries [8.92ms]
+(pass) independent point rays agree with indexed structures, tangencies and padded camera path [2.76ms]
+(pass) the same narrow barrier stops the pulse first and then the airframe [8.62ms]
+
+tests/occlusion.test.js:
+(pass) 1,000 last-tick impacts agree with independent mesh and shield rays [28.99ms]
+(pass) a Hunter needs uninterrupted line of sight and reaches a distant off-axis core [15.95ms]
+(pass) a thin overhead beam intercepts the Hunter arc despite clear centreline lock [1.66ms]
+(pass) directly destroyed wall still shields its far side from that shockwave [5.14ms]
+(pass) a real ridge shields the far side of a secondary blast [7.42ms]
+(pass) all seven projectile types retire after the last swept chord [2.58ms]
+(pass) a stationary plate wins an exact contact tie even after rounding the sphere root [0.80ms]
+(pass) Hunter lock has a finite range and a newly obscured flight stays ballistic [1.06ms]
+(pass) terrain wins a site roof tie before site damage is attributed [0.66ms]
+
+tests/armoury.test.js:
+(pass) seven selectable weapons fire at the expected cadence and apply only travelled hits [53.27ms]
+(pass) both slots reject locked weapons and cycle only unlocked entries [3.46ms]
+(pass) a short Ion magazine completes only funded pulses across a switch [13.19ms]
+(pass) held triggers exhaust each finite inventory without underflow and Pulse remains available [58.10ms]
+(pass) at capacity, refusing a shot costs no ammunition and expiry releases all slots [29.44ms]
+(pass) fly-through supplies collect once, clear the mark, respect caps and preserve locked slots [2.65ms]
+(pass) a grazing pickup uses the full movement segment and rejects a blocked final sight line [1.39ms]
+(pass) temporary fields protect against own blast and double launch power for exactly 12 seconds [25.08ms]
+(pass) zero shield from a nearby detonation ends the flight and suppresses further fire [1.53ms]
+(pass) Iron Hammer removes the refinery solids only from the active sortie and chains through two cells [18.95ms]
+(pass) each family drops one recoverable supply, including an unlock from a crystal [11.43ms]
+(pass) a dense four-stage chain queues each dead object at most once and never recurses in one tick [13.29ms]
+(pass) 1,000 combat restarts discard active shots, inventory changes, deaths, pending blasts and loot [938.12ms]
+
+tests/hud.test.js:
+(pass) live contact marks retain mover identities and cannot turn cargo into a target [1.89ms]
+(pass) incoming warning uses nearest live closing contact relative to the moving pilot [0.10ms]
+(pass) lock, ammunition and combat messages have independent confirmation rules [0.31ms]
+(pass) stacked supply and core have separate chart marks preserving true altitude, retired marks vanish [0.24ms]
+(pass) both cameras and all display tiers read combat, hide the secondary row and clear stale notices [7.71ms]
+
+tests/expedition.test.js:
+(pass) both editions fly the original drone approach with identical stick response [4.73ms]
+(pass) all five mission receipts regenerate and replay through four render schedules [473.87ms]
+(pass) stale configuration, rules, inputs and settlement are rejected [30.45ms]
+(pass) one-way gate crossings, exact rim, misses, wrong order and duplicate visits [0.42ms]
+(pass) a chart mark cannot complete a scan, and an occluded approach is rejected [0.17ms]
+(pass) 1000 restarts discard the flight log, command queue, waypoint and mutable route state [92.17ms]
+(pass) exploration and course geometry support both sizes and fresh seeds [411.02ms]
+
+tests/atmosphere.test.js:
+(pass) The atmospheric profile is explicit and cannot reinterpret historical sorties [23.01ms]
+(pass) Unmodified flight commands give the identical FV-004 controller response in the expanded sky [18.46ms]
+(pass) Classic target speed falls smoothly with terrain clearance, independently of sea level [1.48ms]
+(pass) Cloud boundaries are continuous acoustic transitions and never reset flight or fuel [0.26ms]
+(pass) The original ceiling stays at 4 km, the new airspace stops at 12 km [0.09ms]
+(pass) Nine ordered gates force both cloud passages. Playback survives frame scheduling and rejects edits [108.11ms]
+
+tests/terrain.test.js:
+(pass) 1,000 seeds: corridor knots, target clearance and independently regenerated seams [1877.40ms]
+(pass) land and water crossings include vertical, boundary, tangent and stationary paths [0.30ms]
+(pass) a fast crossing whose endpoints both clear the surface still hits the intervening mountain [0.08ms]
+(pass) swept contacts agree with independent ray intersections of rendered triangle buffers [91.36ms]
+(pass) resource use stays bounded across preset changes, chunk crossings and teardown [146.74ms]
+
+tests/endurance.test.js:
+(pass) texture estimate counts shared maps once and includes rectangular mip levels [0.49ms]
+(pass) diagnostics are opt-in and do not accumulate nodes or stale ticks across sessions [10.22ms]
+(pass) four-minute boost and terrain residency across distant turns at both widths [2115.83ms]
+
+tests/vertical-observatory.test.js:
+(pass) quiet routes contribute tails, never a spurious attack or a zero inter-episode gap [0.21ms]
+(pass) an input-only Warzone pilot can climb and dive through a live cloud deck in one sortie [4975.16ms]
+
+tests/altitude-combat.test.js:
+(pass) cloud ambushes and split high patrols can exchange fire with the pilot and Union [388.03ms]
+(pass) a continuous climb reaches live traffic over the deck without exceeding the flight ceiling [726.69ms]
+(pass) fraction of line inside the deck changes fresh NPC sightings independently of rendering [16.60ms]
+(pass) the ceiling limits atmospheric registration and leaves the old ceiling intact [7.61ms]
+(pass) upper Custom Battle replenishes an entire formation near the upper boundary [3.64ms]
+
+tests/sound.test.js:
+(pass) combat dispatch separates launch, registered damage, obstruction and pickup sounds [0.23ms]
+(pass) combat cues follow the local right axis through a roll, yaw and distance changes [0.19ms]
+(pass) paused positional voices release all transient nodes after a cascade [27.28ms]
+(pass) incoming launches have distinct sounds, positional mixing and a bounded priority [1.26ms]
+(pass) flyby engines select the nearest live airframe on each side without touching game state [0.35ms]
+(pass) squadron fire and radio use dedicated signals and preserve result headroom [0.81ms]
+
+tests/underworld.test.js:
+(pass) ruleset 6 refuses invalid courses, unsupported departures and incompatible worlds [37.39ms]
+(pass) manual surface flight follows the FV-004B trajectory exactly on both profiles [113.67ms]
+(pass) Classic and Guided centre a displaced hull through both apertures, with bounded correction and pilot override [599.17ms]
+(pass) moving machinery stays on its track and clears a central window even on alarm [31.97ms]
+(pass) closed shutter physically stops an unarmed transit [142.30ms]
+(pass) free flight replay reconstructs map orders, a continuous live portal crossing and fire [426.67ms]
+(pass) an abandoned, unrelated or practice win cannot settle a chapter or episode [122.14ms]
+
+tests/chart.test.js:
+(pass) north-up navigation projects and selects every site at either world size [10.65ms]
+(pass) cursor anchor survives zoom, pan stays on map, no snap to off-map sites [0.33ms]
+(pass) bearing uses the horizontal plane, distance includes altitude [0.15ms]
+(pass) paused map uses one raster, releases captures and listeners and changes only the waypoint [28.34ms]
+
+tests/structures.test.js:
+(pass) site recipes depend on seed and ID, never construction order or detail [13.78ms]
+(pass) solids leave safe approach lanes, open both spans and physically close the bore [386.16ms]
+(pass) baked landmark faces lie inside solids, with bounded residency and disposal [366.35ms]
+
+tests/under-navigation.test.js:
+(pass) surface marks select every real mouth and preserve full altitude [57.56ms]
+(pass) free-flight guidance is local and a bearing never replaces a live objective [56.87ms]
+(pass) facility chart distinguishes all stations, selects both ends of shafts and releases inputs [277.99ms]
+(pass) mission alerts preserve objective text and show an absolute deadline and verified boss state [59.01ms]
+(pass) acoustic transitions use the nearest room and never advance combat or radio state [30.41ms]
+
+tests/living.test.js:
+(pass) five consecutive cleared stages carry exactly their own score, across two frame schedules [476.49ms]
+(pass) cleared practice and failed or abandoned Arcade flights cannot advance the run [425.33ms]
+(pass) a real escort and a surviving delivery precede Reach and the final revelation [168.00ms]
+(pass) ignoring distress costs both ships, and a restart creates an untouched cargo manifest [173.40ms]
+(pass) custom bounds, inventory, team wins and timeout do not leak between flights [112.40ms]
+(pass) v4 replay rejects altered inputs and divergent events and isolates previous rulesets [61.34ms]
+(pass) departure never restarts a flight or clears a surviving ground site’s damage [60.71ms]
+(pass) low hull cannot permanently suppress encounters in an empty sector [5.71ms]
+(pass) Petrel waits for a distant pilot and parked time cannot earn escort cover [38.27ms]
+(pass) eight Guardians can reinforce at the ceiling in every world corner [28.60ms]
+(pass) a blocked wave leaves no partial objectives or IDs and retries once clear [8.76ms]
+
+tests/formation-view.test.js:
+(pass) convoy guidance can select a live Union craft without changing focus [3.07ms]
+(pass) title traffic and battle use bounded batches, unobstructed projections and ephemeral wreckage [37.97ms]
+
+tests/freight.test.js:
+(pass) traffic appears before the first frame and remains trackable outside the combat roster [26.09ms]
+(pass) Union has observable departures in five regions and remains independent of combat [0.69ms]
+(pass) cargo routes retain stable identities without any terrain lookups after dispatch [64.27ms]
+(pass) civilian clearance envelopes enclose every physical site part [75.90ms]
+(pass) follow complete routes through joins and wraps, checking clearance, derivative and destinations [93.60ms]
+
+tests/hostile.test.js:
+(pass) encounters respect the chosen density, historical range, laboratory and survey modes [12.22ms]
+(pass) a real patrol emits a travelling bolt before shield loss in unmodified free flight [11.56ms]
+(pass) pursuit uses the last visible position, breaks off at close range and returns after memory expires [3.05ms]
+(pass) terrain and static structures screen both air patrols and ground installations [5.70ms]
+(pass) a moving scout climbs before touching a ridge or a thin beam between sensor updates [3.93ms]
+(pass) crossing a moving scout hits its shield even with both endpoints clear [3.18ms]
+(pass) incoming contact uses relative motion and guard expires before the next hit [2.71ms]
+(pass) seeker overflow reaches hull, zero shield still permits fire and a breach ends the flight once [2.67ms]
+(pass) killed patrols cease pursuit and fire, drop one salvage and stay dead across sector changes [3.27ms]
+(pass) wounded patrols retain damage after eviction and recover on restart only [4.81ms]
+(pass) simultaneous emplacements cannot exceed 32 active incoming shots [3.47ms]
+(pass) salvage retains sixteen drops, favours spent slots, and forgets evicted marks [3.09ms]
+(pass) destroying an active installation ends its fire and leaves the other emplacements awake [23.46ms]
+
+tests/geography.test.js:
+(pass) geography receipt covers 1,000 seeds, seam traversals, reversed builds and cache conflicts [4457.92ms]
+(pass) legacy valley, authored banks and distant terrain survive seed and size changes [2.68ms]
+(pass) coarse and exact buffers share every seam attribute, winding and full footprint [139.49ms]
+(pass) look-ahead fills the next High window and releases staged geometry on abrupt turns [570.85ms]
+(pass) grid positions are exact and subcell binary32 position error stays under 2 mm in the play area [17.94ms]
+
+tests/deep-replay.test.js:
+(pass) A held trigger opens Helix, crosses both mouths and settles only after real damage [1002.95ms]
+(pass) Input edits and substituted event identities invalidate a replay even with identical totals [176.68ms]
+(pass) Both guardians dispatch reinforcements, only Inferno requires a timed physical exit [1526.62ms]
+(pass) A repeated out-and-back pass, sustained vault orbit and fresh launches use ordinary controls [1424.14ms]
+
+tests/camera.test.js:
+(pass) independent photo rigs wrap yaw and protect the poles and lens [0.12ms]
+(pass) secondary acquisition never fires and a short tap is consumed once [1.71ms]
+(pass) slot commands are separate one-shot inputs and clear on photo and blur [0.90ms]
+(pass) controller secondary release gate and edge-triggered cycling survive resume [1.52ms]
+
+tests/squadron.test.js:
+(pass) command transfers to the next live wingman and the group reforms [7.22ms]
+(pass) one-hop squad reports expire, do not chain or permit blind shots [5.48ms]
+(pass) family personalities affect movement, attack pattern and recovery [13.22ms]
+(pass) an independent raid attacks cargo and a Union escort can shoot back [8.58ms]
+(pass) only a living transport can settle at a visible destination, exactly once [5.27ms]
+(pass) an obscured route endpoint does not settle and a returning wingman cannot pass through a beam [3.14ms]
+(pass) both Union and Dominion bolts respect thin solid geometry [3.01ms]
+(pass) registration rejects blocked, duplicate, dead and over-cap units without inflating objectives [5.09ms]
+(pass) pursuit visits each leg in order before escape [7.73ms]
+(pass) opposing fighters open space and the escort returns to its charge [9.79ms]
+(pass) a nearer escort intercepts a hostile bolt on the final tick of its life [3.14ms]
+(pass) both unopposed runners can clear every physical leg on twelve worlds [956.50ms]
+(pass) a pilot following the actual Rift without firing loses to the escaping runner [99.11ms]
+(pass) twelve seeded deliveries per route reach the destination under the real flight clock [1380.01ms]
+(pass) a final-tick pulse destroys the last runner before it can escape [34.42ms]
+(pass) the same crossing with a surviving runner records one escape and fails the chase [2.99ms]
+(pass) Union fire and a due detonation can each stop a runner on its last tick [5.37ms]
+
+tests/clearance.test.js:
+(pass) arcade 2 requires every deployed hostile before clearance [268.05ms]
+(pass) arcade 3 requires every deployed hostile before clearance [72.80ms]
+(pass) arcade 5 requires every deployed hostile before clearance [77.65ms]
+(pass) instant ground requires every deployed hostile before clearance [242.77ms]
+(pass) instant guardian requires every deployed hostile before clearance [83.92ms]
+(pass) story story requires every deployed hostile before clearance [205.40ms]
+(pass) convoy arrival and timed or team-score victory allow survivors [24.89ms]
+(pass) a late live defender invalidates an in-progress countdown even if the tally is stale [24.48ms]
+
+tests/under-combat.test.js:
+(pass) all seven loadouts fire across a portal with real lock, supply and impact accounting [337.45ms]
+(pass) the shutter blocks detection, hostile fire and splash on its own destruction tick [60.68ms]
+(pass) helix field consumes overkill and only its own live support identities gate reactivation [100.78ms]
+(pass) inferno field consumes overkill and only its own live support identities gate reactivation [148.81ms]
+(pass) Inferno pulses on a 720 tick cadence only in the low chamber and respect protection [105.66ms]
+(pass) runners and shaft patrols use clear chords and pass the north mouth in all districts [2153.88ms]
+(pass) surface pilots retain identity and damage while steering through a mouth [29.79ms]
+(pass) peaceful and combat Free Flight rosters are separate, bounded and cannot resurrect [76.67ms]
+(pass) both sides clear a retracting leaf once the physical face moves past the ray [30.33ms]
+(pass) blocked guardian deployment and partial reserve placement do not commit phantom objectives [126.22ms]
+(pass) three simulated minutes of cavern combat keep live actors clear and incoming volleys bounded [716.95ms]
+
+tests/records.test.js:
+(pass) arcade record accepts only improved wins, never practice, loss or abandonment [1.83ms]
+(pass) blocked device storage keeps a session record [0.05ms]
+
+tests/sim.test.js:
+(pass) airframe > vertical climb, full pitch loop and inversion without a world-up clamp [0.39ms]
+(pass) airframe > roll changes local yaw direction, explicit levelling restores bank [0.82ms]
+(pass) airframe > nonzero cruise, bounded acceleration and depletion with recharge hysteresis [2.77ms]
+(pass) airframe > long mixed-axis flight stays finite, unit length and bounded [57.50ms]
+(pass) airframe > zone crossing stops at the boundary and settles once [0.38ms]
+(pass) airframe > high-speed dive stops at swept clearance, a glancing scrape rebounds [0.23ms]
+(pass) practice range > segment intersection includes tangency, launch inside and an entire crossed shield [0.08ms]
+(pass) practice range > a real ridge blocks assisted and unassisted shots even with both endpoints clear [0.98ms]
+(pass) practice range > first contact wins, including terrain ties, no duplicate damage [0.23ms]
+(pass) practice range > assist changes launch direction, damage waits for physical impact [2.46ms]
+(pass) practice range > free flight has no objectives and sustained fire has a strict bound [20.39ms]
+(pass) practice range > timeout, no win by waiting or holding fire on the initial bearing [68.60ms]
+(pass) practice range > keyboard-only pilot finishes without aim assist or direct mouse deltas [11.50ms]
+(pass) practice range > recorded controls alone destroy all drones, each settles once [12.17ms]
+(pass) time and state isolation > 30, 60, 144 and 165 Hz render schedules yield the same mission state [48.76ms]
+(pass) time and state isolation > reset drops residual debt, suspension clamps and rejects invalid time [0.30ms]
+(pass) time and state isolation > repeatable same-runtime receipt, changed command or rules detected [64.62ms]
+(pass) time and state isolation > 1000 restarts replace all previous transient state and mutable route coordinates [53.04ms]
+
+tests/controls.test.js:
+(pass) standard controller neutral dead zone, axes, shoulders and actions [0.28ms]
+(pass) acquisition, release, click latch, inversion and focus isolation [0.53ms]
+
+tests/under-missions.test.js:
+(pass) The four chapter journal restores from real flight commands and resumes without reissuing events [4677.55ms]
+(pass) The public witness route defends the transfer vault and leaves by the western relief mouth [534.54ms]
+(pass) Practice, abandoned flights, damaged tapes and flights outside Story cannot earn a checkpoint [187.27ms]
+(pass) Every arcade stage and expedition remains directly selectable without journal state [506.83ms]
+(pass) An alarm needs an outbound crossing of the assigned exit before the deadline [226.71ms]
+(pass) A duplicate destruction receipt cannot grant score or stand in for another defender [296.35ms]
+(pass) Failed cargo rescue and escaped runners cannot settle their respective objectives [255.24ms]
+(pass) Beneath waits for physical clearance before offering the laboratory turn on Classic Atmospheric [1867.79ms]
+
+tests/depths.test.js:
+(pass) bounded earthworks keep surrounding heights, old launch pads and original atlas intact [87.82ms]
+(pass) every portal handles both directions, exact endpoints, off-axis and reversed sweeps [49.65ms]
+(pass) static solids meet only on boundaries and freight clears the exterior posts [88.56ms]
+(pass) a lift goes vertically through genuine rock and the connected halls allow pitched turns [130.89ms]
+(pass) at 800 m/s the first hull impact precedes the centre at a floor, wall or ceiling [50.70ms]
+(pass) thin moving leaf crosses spatial buckets and cannot jump through a shot or hull [0.74ms]
+
+tests/cavern.test.js:
+(pass) the bore is isolated from the shared atlas, historical modes and other sorties [42.47ms]
+(pass) entire northbound flight cylinder clears every structure and terrain knot [108.23ms]
+(pass) continuous boosted rolls cross all seven gates exactly once with both handling profiles [61.12ms]
+(pass) all four walls stop rotating hulls and line of sight at the two shafts, seams and vault [40.43ms]
+(pass) flight and pulse simulation resolve real contacts with the ceiling [12.33ms]
+(pass) one disposable site mesh matches every solid corner and independent ray intersections [99.44ms]
+
+tests/lab.test.js:
+(pass) Lab is opt-in, immutable and preserves the First Flight reference [0.44ms]
+(pass) Lab refuses corrupt or unbounded tuning without changing the selection [0.36ms]
+(pass) Fixed-input lab runs replay and separate handling from presentation [26.42ms]
+(pass) All five regional layers follow clearance, with dry legacy audio fallback [0.35ms]
+(pass) Site audio favours nearest source, rolls with the ship and fades at range [0.24ms]
+
+tests/materials.test.js:
+(pass) Veil Falls foam, sheets and bounded spray share a datum and flight clock [116.80ms]
+
+ 247 pass
+ 0 fail
+ 196162 expect() calls
+Ran 247 tests across 38 files. [50.93s]

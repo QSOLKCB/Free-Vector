@@ -72,6 +72,15 @@ function select(g,input){
   }
 }
 
+// A shutter's aim point is inside its own rigid leaf. Accept the first
+// face of that exact target, never a different wall on the same ray.
+function visibleTarget(g,p,t){
+  if(obstacle(g,p,t.pos)===null)return true;
+  if(!g.under||!t.site||t.site!==t.id)return false;
+  const contact=boxContact(g.boxes,p,t.pos);
+  return contact?.site===t.site&&contact.t<(g.terrain.sweep(p,t.pos)??Infinity);
+}
+
 function acquire(g,nose){
   const c=g.combat;
   let best=null,score=.914;
@@ -80,7 +89,7 @@ function acquire(g,nose){
     const d=distance(g.pos,t.pos);
     if(d>3600)continue;
     const s=direction(g.pos,t.pos).dot(nose)-d*.000003+(t.id===c.focus ? .003 : 0);
-    if(s>score&&obstacle(g,g.pos,t.pos)===null){best=t;score=s;}
+    if(s>score&&visibleTarget(g,g.pos,t)){best=t;score=s;}
   }
   if(c.focus!==best?.id){c.lock=0;c.focus=best?.id??null;}
   if(best&&c.lock<1){
@@ -136,7 +145,17 @@ function trigger(g,nose,input,focus){
 function damage(g,t,amount,pos,weapon,ally=false){
   if(!t.hp||amount<=0)return;
   const c=g.combat;
-  const dealt=Math.min(t.hp,amount);
+  // A closed guardian field consumes the projectile but reports no hit.
+  // Crossing the overdrive threshold latches immediately, even when two
+  // impacts or a detonation share this tick. The next phase owns the rest.
+  if(t.shielded){
+    g.events.push({type:'deflect',pos:pos.slice(),id:t.id,weapon});
+    return;
+  }
+  const floor=t.depth&&t.kind==='guardian'&&g.under.boss.phase==='exposed'?t.maxHp/2:0;
+  const dealt=Math.min(t.hp-floor,amount);
+  if(floor&&t.hp-dealt===floor)t.shielded=true;
+  if(dealt<=0)return;
   t.hp-=dealt;
   if(t.air)t.shield=Math.max(0,t.shield-dealt);
   const detail={id:t.id,weapon,kind:t.kind,name:t.name,site:t.site,radius:t.radius};
@@ -144,7 +163,7 @@ function damage(g,t,amount,pos,weapon,ally=false){
   g.events.push({...detail,type:'hit',pos:pos.slice(),amount:dealt});
   if(t.hp)return;
   t.deadTick=g.tick;
-  if(t.role||t.air)t.state='dead';
+  if(t.role||t.air||t.depth)t.state='dead';
   if(t.air){
     g.encounters[t.id]=0;
     if(!ally)c.airKills++;
@@ -213,7 +232,7 @@ function projectiles(g){
     const w=WEAPONS[shot.weapon],a=shot.pos;
     if(shot.follow){
       const follow=c.objects.find(o=>o.id===shot.follow);
-      if(!follow?.hp||obstacle(g,a,follow.pos)!==null)shot.follow=null;
+      if(!follow?.hp||!visibleTarget(g,a,follow))shot.follow=null;
       else{
         const v=new Vector3().fromArray(shot.vel).normalize();
         const to=direction(a,follow.pos);

@@ -15,7 +15,8 @@ const panels = {
     ['markers','Objective markers',true],['secondaryHUD','Secondary indicator',true],['fps','Frame counter',false]
   ],
   sound:[
-    ['master','Master',72,0,100],['effectsVol','Effects',80,0,100],['music','Music',36,0,100]
+    ['master','Master',72,0,100],['effectsVol','Effects',80,0,100],['music','Music',36,0,100],
+    ['radioVol','Radio and PA',80,0,100],['environmentVol','Environment',80,0,100]
   ]
 };
 const storageKey='fv.001.preferences';
@@ -24,7 +25,7 @@ function initial() {
   try { data=JSON.parse(localStorage.getItem(storageKey)); } catch {}
   const opts={keys:{...defaults}};
   for(const [k,,def,low,hi] of Object.values(panels).flat()) {
-    const value=data?.[k];
+    const value=data?.[k]??(['radioVol','environmentVol'].includes(k)?data?.effectsVol:undefined);
     const valid=Array.isArray(low)?low.includes(value):typeof def==='boolean'
       ?typeof value==='boolean':Number.isInteger(value)&&value>=low&&value<=hi;
     opts[k]=valid?value:def;

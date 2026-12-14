@@ -1,6 +1,17 @@
-# Architecture · v0.4.1
+# Architecture · v0.5.0
 
 Free-Vector is a static browser application. The source uses ES modules. The [portable build](../scripts/package_offline.py) puts the same entry point, style sheet and local dependencies into one HTML file with a SHA-256 inline script policy. Both paths run without an account or remote service.
+
+## One continuous world
+
+Ruleset 6 enters through `createGame(seed, 'underworld', options)`. [The coordinator](../src/underworld.js) calls the existing living-world launcher for the accepted flight envelope, installs the graded terrain and closed rock solids, then adds the machines, roster and objectives. Every portal and interior is present in world coordinates before the first tick. Entry never triggers a load. Historical flight modes retain their original geometry and versions.
+
+1. [Machinery](../src/machines.js) translates its solid leaves on integer ticks. [Steering help](TUNNEL-ASSISTANCE.md) may supply relative input before ordinary steering, engines and the swept hull.
+2. The movement segment yields a portal event and nearest room. Surface patrols and the [interior pilot](../src/interior-pilot.js) consult the same world solids. Projectiles resolve before guardian transitions and mission settlement.
+3. [Objectives](../src/under-missions.js) consume individually named evidence. [The journal](../src/flight-log.js) keeps a bounded command log and saves only valid Story checkpoints. Restore builds a fresh world and verifies the replay before replacing the active flight. An interrupted session may retain its last checkpoint. No persistent economic or shared career state exists.
+4. [Rendering](UNDERWORLD-VISUALS.md), [navigation and sound](UNDERGROUND-NAVIGATION.md) consume the published state. A physical box is independent of whether the camera can see it. Launch resets the HUD and view. Audio uses a shared bounded graph.
+
+See [portal membership](PORTALS.md), [geometry](INTERIOR-GEOMETRY.md), [combat](UNDERGROUND-COMBAT.md) and [continuity](CORPOWARS-CONTINUITY.md) for the detailed boundaries.
 
 ## Atmospheric flights
 

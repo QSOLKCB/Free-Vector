@@ -1,6 +1,6 @@
 # Free-Vector roadmap
 
-**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. The owner authorised [FV-004](evidence/fv-004b/baseline.json) as the baseline for [FV-004B](docs/ATMOSPHERE.md), the current review candidate. Flight handling is protected. Changes to the reference profile require a separate owner decision.
+**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. The owner authorised [FV-004](evidence/fv-004b/baseline.json) as the baseline for [FV-004B](docs/ATMOSPHERE.md), the atmospheric milestone. Trent then accepted the [exact FV-004B candidate and archive](evidence/fv-005/baseline.json) for [FV-005](docs/UNDERWORLD.md). The Underworld is awaiting a separate owner decision. FV-006 remains closed. Flight handling is protected. Changes to the reference profile require a separate owner decision.
 
 ## Generation I · The Free Vector
 
@@ -11,9 +11,9 @@
 | v0.3.0 | FV-003 — THE ARMOURY | Fly four combat operations, hunt patrols, raid defended installations and track civilian cargo | Verify seven weapons, shield and hull damage, patrols, destruction, salvage and the paused camera |
 | v0.4.0 | FV-004 — HOSTILE SKIES — THE LIVING WORLD | Fly five Arcade stages, an original rescue chapter and eight quick battles. Join regional patrols and convoy raids | Verify flight equivalence, encounter pacing, squadron limits, civilian outcomes, progression, offline flights and owner review |
 | v0.4.1 | FV-004B — THE ATMOSPHERIC FRONTIER | Fly through the cloud deck, fight in upper air, race Cloudbreak and traverse the experimental Glasswing Bore. Classic Atmospheric is optional | Compare protected handling and patrol timing, replay both profiles, qualify 800 m/s collision, check sealed geometry and collect owner feedback |
-| v0.5.0 | FV-005 — THE UNDERWORLD | Fly continuously into a mountain, through hazards and chambers, then back outside | Prove clearance and exit reachability. Compare assisted and manual traversal |
+| v0.5.0 | FV-005 — THE UNDERWORLD | Explore five mountain networks, fight two guardians, escape an alarm, and follow four linked Story missions | Check bidirectional crossings, identity-based mission settlement, manual and assisted handling, checkpoints, replay and offline flight. Owner review required |
 | v0.6.0 | FV-006 — ALIEN HORIZONS | Choose between distinct planetary environments | Check landmark and navigation readability in each environment |
-| v0.7.0 | FV-007 — THE CAMPAIGN | Carry progress between sorties with verified objectives and extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |
+| v0.7.0 | FV-007 — CORPORATE SOVEREIGNTY | Build a multi-planet campaign from [the continuity record](docs/CORPOWARS-CONTINUITY.md). Carry progress between sorties with verified extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |
 | v0.8.0 | FV-008 — THE SPECTACLE | Fly through larger destruction effects with positional sound, reverb and enhanced lighting | Compare presentation tiers against identical simulation traces |
 | v0.9.0 | FV-009 — THE FLIGHT OBSERVATORY | Compare hardware presets, benchmark and inspect endurance runs | Publish sustained frame times, memory bounds and exact hardware |
 | v1.0.0 | FV-010 — THE FREE VECTOR | Complete the campaign from the standalone distribution | Verify full owner playthrough, package identity, notices and recovery |

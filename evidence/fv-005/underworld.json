@@ -1,0 +1,2740 @@
+{
+  "benchmark": {
+    "exterior": {
+      "firstTick": 190,
+      "fps": 3.6409711198170838,
+      "intervals": 25,
+      "lastTick": 754,
+      "meanAtLeast60FPS": "FAIL",
+      "meanMs": 274.65199999999953,
+      "medianCalls": 88,
+      "medianTriangles": 76088,
+      "p95Ms": 616.6999999999825
+    },
+    "interior": {
+      "firstTick": 1686,
+      "fps": 2.6569540236247513,
+      "intervals": 24,
+      "lastTick": 2256,
+      "meanAtLeast60FPS": "FAIL",
+      "meanMs": 376.3708333333331,
+      "medianCalls": 92.5,
+      "medianTriangles": 88356.0,
+      "p95Ms": 783.3000000000175
+    }
+  },
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "flights": {
+    "glass": {
+      "alarm": false,
+      "changes": [
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "approach",
+          "objective": "",
+          "phase": null,
+          "tick": 0
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "entry",
+          "objective": "",
+          "phase": null,
+          "tick": 368
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "gate",
+          "objective": "",
+          "phase": null,
+          "tick": 630
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "bend",
+          "objective": "",
+          "phase": null,
+          "tick": 810
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "hub",
+          "objective": "",
+          "phase": null,
+          "tick": 1082
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "arena",
+          "objective": "",
+          "phase": null,
+          "tick": 1426
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "escape",
+          "objective": "",
+          "phase": null,
+          "tick": 1883
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "exit",
+          "objective": "",
+          "phase": null,
+          "tick": 2321
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "outside",
+          "objective": "",
+          "phase": null,
+          "tick": 2703
+        }
+      ],
+      "end": {
+        "kills": 0,
+        "pos": [
+          7800,
+          560,
+          4264.973958333763
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 3057,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "outside",
+          "objective": "",
+          "phase": null,
+          "region": "glass",
+          "scenario": "free",
+          "visits": 2
+        }
+      },
+      "frames": 126,
+      "incoming": 0,
+      "insideKills": 0,
+      "insideShots": 0,
+      "maxStep": 155.0000000000091,
+      "maxTicks": 30,
+      "peakSpeed": 620,
+      "resources": {
+        "calls": 86,
+        "geometries": 134,
+        "textureBytes": 10869080,
+        "textures": 14,
+        "triangles": 72576
+      },
+      "shots": 0,
+      "start": {
+        "atmosphere": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "buffer": [
+          1152,
+          648
+        ],
+        "kills": 0,
+        "mode": "underworld",
+        "pos": [
+          7800,
+          560,
+          15640
+        ],
+        "quality": "classic",
+        "reason": "",
+        "ruleset": 6,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 0,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "",
+          "phase": null,
+          "region": "glass",
+          "scenario": "free",
+          "visits": 0
+        }
+      },
+      "transitions": [
+        {
+          "inside": false,
+          "pos": [
+            7800,
+            560,
+            15640
+          ],
+          "speed": 155,
+          "tick": 0,
+          "visits": 0
+        },
+        {
+          "inside": true,
+          "pos": [
+            7800,
+            560,
+            13766.5885416669
+          ],
+          "speed": 620,
+          "tick": 540,
+          "visits": 1
+        },
+        {
+          "inside": false,
+          "pos": [
+            7800,
+            560,
+            6596.855208333785
+          ],
+          "speed": 549.4999999999986,
+          "tick": 2409,
+          "visits": 2
+        }
+      ],
+      "windows": {
+        "exterior": [],
+        "interior": []
+      }
+    },
+    "guardian": {
+      "alarm": false,
+      "changes": [
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "hub",
+          "objective": "Destroy both shield nodes",
+          "phase": "shielded",
+          "tick": 0
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "arena",
+          "objective": "Destroy both shield nodes",
+          "phase": "shielded",
+          "tick": 585
+        },
+        {
+          "alarm": false,
+          "kills": 2,
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "exposed",
+          "tick": 767
+        },
+        {
+          "alarm": false,
+          "kills": 2,
+          "node": "arena",
+          "objective": "Destroy the reserve guard",
+          "phase": "critical",
+          "tick": 1077
+        },
+        {
+          "alarm": false,
+          "kills": 3,
+          "node": "arena",
+          "objective": "Destroy the reserve guard",
+          "phase": "critical",
+          "tick": 1227
+        },
+        {
+          "alarm": false,
+          "kills": 4,
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "critical",
+          "tick": 1377
+        },
+        {
+          "alarm": false,
+          "kills": 5,
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "dead",
+          "tick": 1634
+        }
+      ],
+      "end": {
+        "kills": 5,
+        "pos": [
+          7599.137096355212,
+          564.8679616250574,
+          -8948.655271024187
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 77,
+        "speed": 65,
+        "status": "won",
+        "tick": 1634,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix",
+            "depth:v1/49619/guardian/leg/0/guardian",
+            "depth:v1/49619/guardian/complete"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "dead",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      },
+      "frames": 79,
+      "incoming": 4,
+      "insideKills": 5,
+      "insideShots": 4,
+      "maxStep": 82.5,
+      "maxTicks": 30,
+      "mouse": [
+        [
+          415,
+          -253,
+          64
+        ],
+        [
+          585,
+          625,
+          -108
+        ],
+        [
+          767,
+          -343,
+          -6
+        ],
+        [
+          797,
+          11,
+          3
+        ],
+        [
+          807,
+          5,
+          2
+        ],
+        [
+          837,
+          13,
+          2
+        ],
+        [
+          867,
+          14,
+          0
+        ],
+        [
+          897,
+          13,
+          -2
+        ],
+        [
+          927,
+          14,
+          -4
+        ],
+        [
+          957,
+          14,
+          -5
+        ],
+        [
+          987,
+          13,
+          -8
+        ],
+        [
+          1017,
+          11,
+          -8
+        ],
+        [
+          1047,
+          7,
+          -8
+        ],
+        [
+          1077,
+          -351,
+          -52
+        ],
+        [
+          1227,
+          487,
+          203
+        ],
+        [
+          1377,
+          -266,
+          -112
+        ],
+        [
+          1397,
+          -6,
+          -3
+        ],
+        [
+          1399,
+          -1,
+          0
+        ],
+        [
+          1419,
+          -8,
+          -3
+        ],
+        [
+          1449,
+          -8,
+          -0.0
+        ],
+        [
+          1479,
+          4,
+          13
+        ],
+        [
+          1509,
+          18,
+          28
+        ],
+        [
+          1539,
+          29,
+          34
+        ],
+        [
+          1569,
+          35,
+          34
+        ],
+        [
+          1599,
+          41,
+          30
+        ],
+        [
+          1629,
+          48,
+          21
+        ]
+      ],
+      "peakSpeed": 330,
+      "resources": {
+        "calls": 93,
+        "geometries": 92,
+        "textureBytes": 10869080,
+        "textures": 14,
+        "triangles": 75972
+      },
+      "shots": 4,
+      "start": {
+        "atmosphere": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "buffer": [
+          1152,
+          648
+        ],
+        "kills": 0,
+        "mode": "underworld",
+        "pos": [
+          7600,
+          560,
+          -7285
+        ],
+        "quality": "classic",
+        "reason": "",
+        "ruleset": 6,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 0,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "hub",
+          "objective": "Destroy both shield nodes",
+          "phase": "shielded",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      },
+      "transitions": [
+        {
+          "inside": true,
+          "pos": [
+            7600,
+            560,
+            -7285
+          ],
+          "speed": 155,
+          "tick": 0,
+          "visits": 0
+        }
+      ],
+      "windows": {
+        "exterior": [],
+        "interior": []
+      }
+    },
+    "industry": {
+      "alarm": false,
+      "changes": [
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "approach",
+          "objective": "Enter south portal",
+          "phase": null,
+          "tick": 0
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "entry",
+          "objective": "Enter south portal",
+          "phase": null,
+          "tick": 405
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "entry",
+          "objective": "Enter south portal",
+          "phase": null,
+          "tick": 631
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "entry",
+          "objective": "Clear turret and generator \u00b7 2",
+          "phase": null,
+          "tick": 751
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "gate",
+          "objective": "Clear turret and generator \u00b7 2",
+          "phase": null,
+          "tick": 897
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "bend",
+          "objective": "Clear turret and generator \u00b7 2",
+          "phase": null,
+          "tick": 1248
+        },
+        {
+          "alarm": false,
+          "kills": 2,
+          "node": "bend",
+          "objective": "Clear turret and generator \u00b7 1",
+          "phase": null,
+          "tick": 1363
+        },
+        {
+          "alarm": false,
+          "kills": 2,
+          "node": "hub",
+          "objective": "Clear turret and generator \u00b7 1",
+          "phase": null,
+          "tick": 1573
+        },
+        {
+          "alarm": false,
+          "kills": 2,
+          "node": "arena",
+          "objective": "Clear turret and generator \u00b7 1",
+          "phase": null,
+          "tick": 2070
+        },
+        {
+          "alarm": false,
+          "kills": 3,
+          "node": "arena",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "tick": 2209
+        },
+        {
+          "alarm": false,
+          "kills": 3,
+          "node": "escape",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "tick": 2683
+        },
+        {
+          "alarm": false,
+          "kills": 3,
+          "node": "exit",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "tick": 3157
+        }
+      ],
+      "end": {
+        "kills": 3,
+        "pos": [
+          7600,
+          560,
+          -11920.520833333323
+        ],
+        "reason": "Sector secured",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3340,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/1",
+            "depth:v1/49619/industry/leg/2/industry",
+            "depth:v1/49619/industry/leg/3/exit",
+            "depth:v1/49619/industry/complete"
+          ],
+          "node": "exit",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 2
+        }
+      },
+      "frames": 130,
+      "incoming": 1,
+      "insideKills": 2,
+      "insideShots": 11,
+      "maxStep": 82.5,
+      "maxTicks": 30,
+      "peakSpeed": 330,
+      "resources": {
+        "calls": 96,
+        "geometries": 127,
+        "textureBytes": 10869080,
+        "textures": 14,
+        "triangles": 77004
+      },
+      "shots": 11,
+      "start": {
+        "atmosphere": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "buffer": [
+          1152,
+          648
+        ],
+        "kills": 0,
+        "mode": "underworld",
+        "pos": [
+          7600,
+          560,
+          -2920
+        ],
+        "quality": "classic",
+        "reason": "",
+        "ruleset": 6,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 0,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "Enter south portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 0
+        }
+      },
+      "transitions": [
+        {
+          "inside": false,
+          "pos": [
+            7600,
+            560,
+            -2920
+          ],
+          "speed": 155,
+          "tick": 0,
+          "visits": 0
+        },
+        {
+          "inside": true,
+          "pos": [
+            7600,
+            560,
+            -4800.770833333323
+          ],
+          "speed": 330,
+          "tick": 751,
+          "visits": 1
+        },
+        {
+          "inside": false,
+          "pos": [
+            7600,
+            560,
+            -11920.520833333323
+          ],
+          "speed": 330,
+          "tick": 3340,
+          "visits": 2
+        }
+      ],
+      "windows": {
+        "exterior": [],
+        "interior": []
+      }
+    },
+    "reactor": {
+      "alarm": true,
+      "changes": [
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "approach",
+          "objective": "Enter south portal",
+          "phase": null,
+          "tick": 0
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "entry",
+          "objective": "Enter south portal",
+          "phase": null,
+          "tick": 404
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "entry",
+          "objective": "Destroy sentry and reactor \u00b7 2",
+          "phase": null,
+          "tick": 734
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "gate",
+          "objective": "Destroy sentry and reactor \u00b7 2",
+          "phase": null,
+          "tick": 916
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "bend",
+          "objective": "Destroy sentry and reactor \u00b7 2",
+          "phase": null,
+          "tick": 1250
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "bend",
+          "objective": "Destroy sentry and reactor \u00b7 1",
+          "phase": null,
+          "tick": 1370
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "hub",
+          "objective": "Destroy sentry and reactor \u00b7 1",
+          "phase": null,
+          "tick": 1574
+        },
+        {
+          "alarm": false,
+          "kills": 1,
+          "node": "arena",
+          "objective": "Destroy sentry and reactor \u00b7 1",
+          "phase": null,
+          "tick": 2094
+        },
+        {
+          "alarm": true,
+          "kills": 2,
+          "node": "arena",
+          "objective": "Escape north",
+          "phase": null,
+          "tick": 2274
+        },
+        {
+          "alarm": true,
+          "kills": 2,
+          "node": "escape",
+          "objective": "Escape north",
+          "phase": null,
+          "tick": 2694
+        },
+        {
+          "alarm": true,
+          "kills": 2,
+          "node": "exit",
+          "objective": "Escape north",
+          "phase": null,
+          "tick": 3156
+        },
+        {
+          "alarm": false,
+          "kills": 2,
+          "node": "exit",
+          "objective": "Escape north",
+          "phase": null,
+          "tick": 3346
+        }
+      ],
+      "end": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -13120.97916666669
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3346,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor",
+            "depth:v1/49619/reactor/leg/2/exit",
+            "depth:v1/49619/reactor/complete"
+          ],
+          "node": "exit",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 2
+        }
+      },
+      "frames": 142,
+      "incoming": 1,
+      "insideKills": 2,
+      "insideShots": 11,
+      "maxStep": 82.5,
+      "maxTicks": 30,
+      "peakSpeed": 330,
+      "resources": {
+        "calls": 117,
+        "geometries": 128,
+        "textureBytes": 10869080,
+        "textures": 14,
+        "triangles": 103516
+      },
+      "shots": 11,
+      "start": {
+        "atmosphere": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "buffer": [
+          1152,
+          648
+        ],
+        "kills": 0,
+        "mode": "underworld",
+        "pos": [
+          -7440,
+          560,
+          -4120
+        ],
+        "quality": "classic",
+        "reason": "",
+        "ruleset": 6,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 0,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "Enter south portal",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 0
+        }
+      },
+      "transitions": [
+        {
+          "inside": false,
+          "pos": [
+            -7440,
+            560,
+            -4120
+          ],
+          "speed": 155,
+          "tick": 0,
+          "visits": 0
+        },
+        {
+          "inside": true,
+          "pos": [
+            -7440,
+            560,
+            -5937.979166666691
+          ],
+          "speed": 330,
+          "tick": 734,
+          "visits": 1
+        },
+        {
+          "inside": false,
+          "pos": [
+            -7440,
+            560,
+            -13120.97916666669
+          ],
+          "speed": 330,
+          "tick": 3346,
+          "visits": 2
+        }
+      ],
+      "windows": {
+        "exterior": [],
+        "interior": []
+      }
+    },
+    "rift": {
+      "alarm": false,
+      "changes": [
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "approach",
+          "objective": "",
+          "phase": null,
+          "tick": 0
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "entry",
+          "objective": "",
+          "phase": null,
+          "tick": 720
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "gate",
+          "objective": "",
+          "phase": null,
+          "tick": 1776
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "bend",
+          "objective": "",
+          "phase": null,
+          "tick": 2496
+        }
+      ],
+      "end": {
+        "kills": 0,
+        "pos": [
+          0,
+          560,
+          15027.166666665149
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 2828,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "bend",
+          "objective": "",
+          "phase": null,
+          "region": "rift",
+          "scenario": "free",
+          "visits": 1
+        }
+      },
+      "frames": 119,
+      "incoming": 0,
+      "insideKills": 0,
+      "insideShots": 0,
+      "maxStep": 38.75000000003638,
+      "maxTicks": 30,
+      "peakSpeed": 155,
+      "resources": {
+        "calls": 100,
+        "geometries": 102,
+        "textureBytes": 10869080,
+        "textures": 14,
+        "triangles": 96936
+      },
+      "shots": 0,
+      "start": {
+        "atmosphere": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "buffer": [
+          1152,
+          648
+        ],
+        "kills": 0,
+        "mode": "underworld",
+        "pos": [
+          0,
+          560,
+          18680
+        ],
+        "quality": "classic",
+        "reason": "",
+        "ruleset": 6,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 0,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "",
+          "phase": null,
+          "region": "rift",
+          "scenario": "free",
+          "visits": 0
+        }
+      },
+      "transitions": [
+        {
+          "inside": false,
+          "pos": [
+            0,
+            560,
+            18680
+          ],
+          "speed": 155,
+          "tick": 0,
+          "visits": 0
+        },
+        {
+          "inside": true,
+          "pos": [
+            0,
+            560,
+            16879.416666664976
+          ],
+          "speed": 155,
+          "tick": 1394,
+          "visits": 1
+        }
+      ],
+      "windows": {
+        "exterior": [
+          [
+            190,
+            99.89999999999418,
+            88,
+            72234
+          ],
+          [
+            212,
+            183.39999999999418,
+            88,
+            72234
+          ],
+          [
+            242,
+            250,
+            88,
+            72234
+          ],
+          [
+            272,
+            450,
+            87,
+            71538
+          ],
+          [
+            286,
+            116.60000000000582,
+            87,
+            71538
+          ],
+          [
+            316,
+            616.6999999999825,
+            87,
+            71538
+          ],
+          [
+            320,
+            33.30000000001746,
+            87,
+            71538
+          ],
+          [
+            350,
+            350,
+            87,
+            71538
+          ],
+          [
+            380,
+            333.29999999998836,
+            87,
+            71538
+          ],
+          [
+            410,
+            599.8999999999942,
+            87,
+            71538
+          ],
+          [
+            440,
+            416.80000000001746,
+            87,
+            71538
+          ],
+          [
+            468,
+            233.29999999998836,
+            87,
+            71538
+          ],
+          [
+            482,
+            116.60000000000582,
+            88,
+            76088
+          ],
+          [
+            512,
+            283.29999999998836,
+            88,
+            76478
+          ],
+          [
+            534,
+            183.30000000001746,
+            89,
+            80488
+          ],
+          [
+            556,
+            183.39999999999418,
+            89,
+            80488
+          ],
+          [
+            564,
+            66.70000000001164,
+            89,
+            80488
+          ],
+          [
+            570,
+            49.89999999999418,
+            89,
+            80488
+          ],
+          [
+            600,
+            266.69999999998254,
+            89,
+            80488
+          ],
+          [
+            630,
+            333.4000000000233,
+            100,
+            96256
+          ],
+          [
+            660,
+            366.5,
+            100,
+            96280
+          ],
+          [
+            690,
+            650,
+            99,
+            94232
+          ],
+          [
+            720,
+            333.3999999999942,
+            98,
+            92184
+          ],
+          [
+            750,
+            316.6000000000058,
+            97,
+            90136
+          ],
+          [
+            754,
+            33.29999999998836,
+            97,
+            90136
+          ]
+        ],
+        "interior": [
+          [
+            1686,
+            700,
+            99,
+            96936
+          ],
+          [
+            1716,
+            400,
+            99,
+            96936
+          ],
+          [
+            1746,
+            333.30000000001746,
+            99,
+            96936
+          ],
+          [
+            1776,
+            666.5999999999767,
+            99,
+            96936
+          ],
+          [
+            1806,
+            350,
+            99,
+            96936
+          ],
+          [
+            1836,
+            783.3000000000175,
+            99,
+            96936
+          ],
+          [
+            1866,
+            1249.8999999999942,
+            96,
+            93496
+          ],
+          [
+            1896,
+            316.70000000001164,
+            95,
+            91448
+          ],
+          [
+            1898,
+            16.699999999982538,
+            95,
+            91448
+          ],
+          [
+            1900,
+            16.60000000000582,
+            95,
+            91448
+          ],
+          [
+            1902,
+            16.70000000001164,
+            95,
+            91448
+          ],
+          [
+            1904,
+            16.599999999976717,
+            94,
+            90752
+          ],
+          [
+            1934,
+            283.4000000000233,
+            91,
+            85960
+          ],
+          [
+            1964,
+            333.29999999998836,
+            90,
+            83912
+          ],
+          [
+            1994,
+            333.29999999998836,
+            90,
+            83912
+          ],
+          [
+            2024,
+            333.4000000000233,
+            90,
+            83912
+          ],
+          [
+            2054,
+            349.8999999999942,
+            90,
+            83912
+          ],
+          [
+            2076,
+            183.29999999998836,
+            90,
+            83912
+          ],
+          [
+            2106,
+            483.3999999999942,
+            90,
+            83912
+          ],
+          [
+            2136,
+            316.6000000000058,
+            89,
+            83216
+          ],
+          [
+            2166,
+            366.70000000001164,
+            88,
+            82520
+          ],
+          [
+            2196,
+            400,
+            88,
+            82520
+          ],
+          [
+            2226,
+            366.69999999998254,
+            88,
+            82520
+          ],
+          [
+            2256,
+            416.5,
+            88,
+            82520
+          ]
+        ]
+      }
+    },
+    "verdant": {
+      "alarm": false,
+      "changes": [
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "approach",
+          "objective": "",
+          "phase": null,
+          "tick": 8
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "entry",
+          "objective": "",
+          "phase": null,
+          "tick": 248
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "gate",
+          "objective": "",
+          "phase": null,
+          "tick": 524
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "bend",
+          "objective": "",
+          "phase": null,
+          "tick": 704
+        },
+        {
+          "alarm": false,
+          "kills": 0,
+          "node": "hub",
+          "objective": "",
+          "phase": null,
+          "tick": 1004
+        }
+      ],
+      "end": {
+        "kills": 0,
+        "pos": [
+          -7800,
+          560,
+          11129.531250000296
+        ],
+        "reason": "",
+        "screen": "map",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1104,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "hub",
+          "objective": "",
+          "phase": null,
+          "region": "verdant",
+          "scenario": "free",
+          "visits": 1
+        }
+      },
+      "frames": 50,
+      "incoming": 0,
+      "insideKills": 0,
+      "insideShots": 0,
+      "maxStep": 154.9999999999818,
+      "maxTicks": 30,
+      "peakSpeed": 620,
+      "resources": {
+        "calls": 110,
+        "geometries": 109,
+        "textureBytes": 10869080,
+        "textures": 14,
+        "triangles": 93560
+      },
+      "shots": 0,
+      "start": {
+        "atmosphere": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "buffer": [
+          1152,
+          648
+        ],
+        "kills": 0,
+        "mode": "underworld",
+        "pos": [
+          -7800,
+          560,
+          15549.666666666672
+        ],
+        "quality": "classic",
+        "reason": "",
+        "ruleset": 6,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 8,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "",
+          "phase": null,
+          "region": "verdant",
+          "scenario": "free",
+          "visits": 0
+        }
+      },
+      "transitions": [
+        {
+          "inside": false,
+          "pos": [
+            -7800,
+            560,
+            15549.666666666672
+          ],
+          "speed": 155,
+          "tick": 8,
+          "visits": 0
+        },
+        {
+          "inside": true,
+          "pos": [
+            -7800,
+            560,
+            13743.648263889054
+          ],
+          "speed": 620,
+          "tick": 416,
+          "visits": 1
+        }
+      ],
+      "windows": {
+        "exterior": [],
+        "interior": []
+      }
+    }
+  },
+  "inputs": "Playwright keys, synthetic key and mouse events for Guardian, no state edits or clock control",
+  "offline": true,
+  "quality": "classic",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "facility-map.jpg": "3ebae777edf5f987577d93d8066b157caa7d4401cae05d31a1dcfe419163c487",
+    "glass-daylight.jpg": "f4f027a5055d8e66c230b6385a15aa793936865a2d604d2e747ade5d85556e44",
+    "glass-tunnel.jpg": "8d7a067f36634b9ef1cf7a412c466105a9d9f353660f7448db76dd800d2c4f11",
+    "guardian-complete.jpg": "34c32812ea222afdd7e71df71f2e86dc3760e8c0b8b68dc6ce43900b16d5fb18",
+    "guardian-critical.jpg": "78fdecb6273d91b302af21ccaefafd2335d6bddd774da6399323f187ec384578",
+    "guardian.jpg": "165c77f0fddf7882a7f40c39880133d1ae83224205a32277833880b6f0c99231",
+    "industry-approach.jpg": "10143973aab8dec1c6273b6e091fd97336f7b4ddb650c77a165707c3a4819a78",
+    "industry-complete.jpg": "13aba1a1e98ff05aed26510892989a74f3531e3035d98675327f80eb1666a6f2",
+    "industry-entry.jpg": "fc8e1c051bed02a3b8abf5e34eaea61ea8151f612d0e3970d6152a39f9f731e7",
+    "industry-fight.jpg": "deb1317141bd176aac2ad158283db4eb1d1b49281ab38f83cd28e8e9f0af6940",
+    "industry-outbound.jpg": "154671453f77b91429ce08e4a9685e6b6537d3ce21962a54ca20a2be2f71f5cb",
+    "reactor-alarm.jpg": "b5235ed41260ba556b13c5563b377c5ae1f739d92865d5ba9aceb397bb1fff3c",
+    "reactor-approach.jpg": "ea866155d61a7ca3c3ec493dd7aec0c74aaa1dcb29b44074df2b6d1bfd4f2ae4",
+    "reactor-complete.jpg": "67327438294d3affa928e4ecd6fff179a318be4cae0145bd3b921441291c5d09",
+    "reactor-entry.jpg": "65e16155acdd999492a6bc350299ebfe0739d75c7fc9e04c0d4301fa22540288",
+    "reactor-outbound.jpg": "38a778c2c95345e211e0ae72735f0ded8c2d72fcbbccfb07c39516f100b6ed77",
+    "rift-tunnel.jpg": "25b7f7e6949bcb1327380bf24e4e957ead67f637efa1082726f23ec474912244",
+    "verdant-tunnel.jpg": "a5db74c7096e1c411b28da047d3f45238a5767189760a26c883b4f9c25c7336a"
+  },
+  "snapshots": {
+    "facility-map.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          -7800,
+          560,
+          11129.531250000296
+        ],
+        "reason": "",
+        "screen": "map",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1104,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "hub",
+          "objective": "",
+          "phase": null,
+          "region": "verdant",
+          "scenario": "free",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          -7800,
+          560,
+          11129.531250000296
+        ],
+        "reason": "",
+        "screen": "map",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1104,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "hub",
+          "objective": "",
+          "phase": null,
+          "region": "verdant",
+          "scenario": "free",
+          "visits": 1
+        }
+      }
+    },
+    "glass-daylight.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          7800,
+          560,
+          4344.790972222654
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 367.3749999999993,
+        "status": "flying",
+        "tick": 3029,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "outside",
+          "objective": "",
+          "phase": null,
+          "region": "glass",
+          "scenario": "free",
+          "visits": 2
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          7800,
+          560,
+          6251.558333333786
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 373.24999999999926,
+        "status": "flying",
+        "tick": 2499,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "exit",
+          "objective": "",
+          "phase": null,
+          "region": "glass",
+          "scenario": "free",
+          "visits": 2
+        }
+      }
+    },
+    "glass-tunnel.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          7800,
+          560,
+          11198.135069444832
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 396.00000000000034,
+        "status": "flying",
+        "tick": 1186,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "hub",
+          "objective": "",
+          "phase": null,
+          "region": "glass",
+          "scenario": "free",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          7800,
+          560,
+          13611.588541666919
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 620,
+        "status": "flying",
+        "tick": 570,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "entry",
+          "objective": "",
+          "phase": null,
+          "region": "glass",
+          "scenario": "free",
+          "visits": 1
+        }
+      }
+    },
+    "guardian-complete.jpg": {
+      "after": {
+        "kills": 5,
+        "pos": [
+          7599.137096355212,
+          564.8679616250574,
+          -8948.655271024187
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 77,
+        "speed": 65,
+        "status": "won",
+        "tick": 1634,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix",
+            "depth:v1/49619/guardian/leg/0/guardian",
+            "depth:v1/49619/guardian/complete"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "dead",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      },
+      "before": {
+        "kills": 5,
+        "pos": [
+          7599.137096355212,
+          564.8679616250574,
+          -8948.655271024187
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 77,
+        "speed": 65,
+        "status": "won",
+        "tick": 1634,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix",
+            "depth:v1/49619/guardian/leg/0/guardian",
+            "depth:v1/49619/guardian/complete"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "dead",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      }
+    },
+    "guardian-critical.jpg": {
+      "after": {
+        "kills": 5,
+        "pos": [
+          7599.137096355212,
+          564.8679616250574,
+          -8948.655271024187
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 77,
+        "speed": 65,
+        "status": "won",
+        "tick": 1634,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix",
+            "depth:v1/49619/guardian/leg/0/guardian",
+            "depth:v1/49619/guardian/complete"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "dead",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      },
+      "before": {
+        "kills": 4,
+        "pos": [
+          7593.25973881781,
+          565.9577938113675,
+          -8822.77883406438
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 77,
+        "speed": 65,
+        "status": "flying",
+        "tick": 1399,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/1"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "critical",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      }
+    },
+    "guardian.jpg": {
+      "after": {
+        "kills": 4,
+        "pos": [
+          7593.25973881781,
+          565.9577938113675,
+          -8822.77883406438
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 77,
+        "speed": 65,
+        "status": "flying",
+        "tick": 1399,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/guard/1"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "critical",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      },
+      "before": {
+        "kills": 2,
+        "pos": [
+          7563.147707982303,
+          551.5391203623017,
+          -8526.536786632803
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 65,
+        "status": "flying",
+        "tick": 807,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/-1",
+            "depth:v1/49619/guardian/down/guardian:v1/49619/guardian/helix/node/1"
+          ],
+          "node": "arena",
+          "objective": "Strike the Helix Sentinel",
+          "phase": "exposed",
+          "region": "iron",
+          "scenario": "guardian",
+          "visits": 0
+        }
+      }
+    },
+    "industry-approach.jpg": {
+      "after": {
+        "kills": 1,
+        "pos": [
+          7600,
+          560,
+          -4954.770833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 807,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate"
+          ],
+          "node": "entry",
+          "objective": "Clear turret and generator \u00b7 2",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          7600,
+          560,
+          -3535.770833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 291,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "Enter south portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 0
+        }
+      }
+    },
+    "industry-complete.jpg": {
+      "after": {
+        "kills": 3,
+        "pos": [
+          7600,
+          560,
+          -11920.520833333323
+        ],
+        "reason": "Sector secured",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3340,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/1",
+            "depth:v1/49619/industry/leg/2/industry",
+            "depth:v1/49619/industry/leg/3/exit",
+            "depth:v1/49619/industry/complete"
+          ],
+          "node": "exit",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 2
+        }
+      },
+      "before": {
+        "kills": 3,
+        "pos": [
+          7600,
+          560,
+          -11920.520833333323
+        ],
+        "reason": "Sector secured",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3340,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/1",
+            "depth:v1/49619/industry/leg/2/industry",
+            "depth:v1/49619/industry/leg/3/exit",
+            "depth:v1/49619/industry/complete"
+          ],
+          "node": "exit",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 2
+        }
+      }
+    },
+    "industry-entry.jpg": {
+      "after": {
+        "kills": 2,
+        "pos": [
+          7600,
+          560,
+          -6566.270833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1393,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0"
+          ],
+          "node": "bend",
+          "objective": "Clear turret and generator \u00b7 1",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 1,
+        "pos": [
+          7600,
+          560,
+          -4954.770833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 807,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate"
+          ],
+          "node": "entry",
+          "objective": "Clear turret and generator \u00b7 2",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 1
+        }
+      }
+    },
+    "industry-fight.jpg": {
+      "after": {
+        "kills": 2,
+        "pos": [
+          7600,
+          560,
+          -8098.020833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1950,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0"
+          ],
+          "node": "hub",
+          "objective": "Clear turret and generator \u00b7 1",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 2,
+        "pos": [
+          7600,
+          560,
+          -6566.270833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1393,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0"
+          ],
+          "node": "bend",
+          "objective": "Clear turret and generator \u00b7 1",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 1
+        }
+      }
+    },
+    "industry-outbound.jpg": {
+      "after": {
+        "kills": 3,
+        "pos": [
+          7600,
+          560,
+          -11920.520833333323
+        ],
+        "reason": "Sector secured",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3340,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/1",
+            "depth:v1/49619/industry/leg/2/industry",
+            "depth:v1/49619/industry/leg/3/exit",
+            "depth:v1/49619/industry/complete"
+          ],
+          "node": "exit",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 2
+        }
+      },
+      "before": {
+        "kills": 3,
+        "pos": [
+          7600,
+          560,
+          -10757.270833333323
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 2917,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/industry/down/shutter:iron",
+            "depth:v1/49619/industry/leg/0/entry",
+            "depth:v1/49619/industry/leg/1/gate",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/0",
+            "depth:v1/49619/industry/down/depth:v1/49619/industry/industry/1",
+            "depth:v1/49619/industry/leg/2/industry"
+          ],
+          "node": "escape",
+          "objective": "Leave by north portal",
+          "phase": null,
+          "region": "iron",
+          "scenario": "industry",
+          "visits": 1
+        }
+      }
+    },
+    "reactor-alarm.jpg": {
+      "after": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -11663.47916666669
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 2816,
+        "under": {
+          "alarm": true,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor"
+          ],
+          "node": "escape",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -10172.97916666669
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 2274,
+        "under": {
+          "alarm": true,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor"
+          ],
+          "node": "arena",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 1
+        }
+      }
+    },
+    "reactor-approach.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          -7440,
+          560,
+          -6212.979166666691
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 834,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry"
+          ],
+          "node": "entry",
+          "objective": "Destroy sentry and reactor \u00b7 2",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          -7440,
+          560,
+          -4700.479166666691
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 284,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [],
+          "node": "approach",
+          "objective": "Enter south portal",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 0
+        }
+      }
+    },
+    "reactor-complete.jpg": {
+      "after": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -13120.97916666669
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3346,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor",
+            "depth:v1/49619/reactor/leg/2/exit",
+            "depth:v1/49619/reactor/complete"
+          ],
+          "node": "exit",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 2
+        }
+      },
+      "before": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -13120.97916666669
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3346,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor",
+            "depth:v1/49619/reactor/leg/2/exit",
+            "depth:v1/49619/reactor/complete"
+          ],
+          "node": "exit",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 2
+        }
+      }
+    },
+    "reactor-entry.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          -7440,
+          560,
+          -7604.479166666691
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 84,
+        "speed": 330,
+        "status": "flying",
+        "tick": 1340,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry"
+          ],
+          "node": "bend",
+          "objective": "Destroy sentry and reactor \u00b7 2",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          -7440,
+          560,
+          -6212.979166666691
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 834,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry"
+          ],
+          "node": "entry",
+          "objective": "Destroy sentry and reactor \u00b7 2",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 1
+        }
+      }
+    },
+    "reactor-outbound.jpg": {
+      "after": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -13120.97916666669
+        ],
+        "reason": "Flight complete",
+        "screen": "result",
+        "shield": 100,
+        "speed": 330,
+        "status": "won",
+        "tick": 3346,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": false,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor",
+            "depth:v1/49619/reactor/leg/2/exit",
+            "depth:v1/49619/reactor/complete"
+          ],
+          "node": "exit",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 2
+        }
+      },
+      "before": {
+        "kills": 2,
+        "pos": [
+          -7440,
+          560,
+          -11965.97916666669
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 2926,
+        "under": {
+          "alarm": true,
+          "assist": "manual",
+          "inside": true,
+          "log": [
+            "depth:v1/49619/reactor/leg/0/entry",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/0",
+            "depth:v1/49619/reactor/down/depth:v1/49619/reactor/reactor/1",
+            "depth:v1/49619/reactor/leg/1/reactor"
+          ],
+          "node": "escape",
+          "objective": "Escape north",
+          "phase": null,
+          "region": "ash",
+          "scenario": "reactor",
+          "visits": 1
+        }
+      }
+    },
+    "rift-tunnel.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          0,
+          560,
+          15027.166666665149
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 2828,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "bend",
+          "objective": "",
+          "phase": null,
+          "region": "rift",
+          "scenario": "free",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          0,
+          560,
+          15727.249999998154
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 2286,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "gate",
+          "objective": "",
+          "phase": null,
+          "region": "rift",
+          "scenario": "free",
+          "visits": 1
+        }
+      }
+    },
+    "verdant-tunnel.jpg": {
+      "after": {
+        "kills": 0,
+        "pos": [
+          -7800,
+          560,
+          11504.586458333628
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 974,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "bend",
+          "objective": "",
+          "phase": null,
+          "region": "verdant",
+          "scenario": "free",
+          "visits": 1
+        }
+      },
+      "before": {
+        "kills": 0,
+        "pos": [
+          -7800,
+          560,
+          13743.648263889054
+        ],
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 620,
+        "status": "flying",
+        "tick": 416,
+        "under": {
+          "alarm": false,
+          "assist": "manual",
+          "inside": true,
+          "log": [],
+          "node": "entry",
+          "objective": "",
+          "phase": null,
+          "region": "verdant",
+          "scenario": "free",
+          "visits": 1
+        }
+      }
+    }
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 648,
+    "width": 1152
+  },
+  "windowColumns": [
+    "tick",
+    "rafMs",
+    "calls",
+    "triangles"
+  ],
+  "zipSha256": "16f4e78a5599f70ce9b36d3687384364a58f55f6bb60f0db0e75738c8c76b95d"
+}

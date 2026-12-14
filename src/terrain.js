@@ -84,7 +84,7 @@ export function createTerrain(seed) {
 }
 
 // Both rulesets use the same triangle split, barycentric height and sweep.
-function surface(knot) {
+export function surface(knot) {
   function ground(x, z) {
     const u = x / CELL, v = z / CELL
     const i = Math.floor(u), j = Math.floor(v)

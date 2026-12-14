@@ -1,4 +1,4 @@
-# Invariants and evidence · FV-004B
+# Invariants and evidence · FV-005
 
 The deterministic contract covers identical code, ruleset, world configuration, departure, activity, encounter density, range durability, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate. The [FV-004 record](../evidence/fv-004b/baseline.json) identifies the exact accepted baseline for the atmospheric work.
 
@@ -82,3 +82,19 @@ An aircraft or armed site on the hostile roster participates from successful pla
 - The [velocity corpus](VELOCITY-COLLISION.md) exercises swept hull, terrain and projectile queries at 0.5 m/s increments. Analytic bounds explain the intervals between samples. [Cavern tests](../tests/cavern.test.js) independently check structural faces, rails, projectile occlusion and full traversal.
 - [Pacing trials](VERTICAL-PACING.md) compare 90 expanded flights with 15 original ones. A combat opportunity is an unobstructed geometric condition. The trials separately count directed shots and damage.
 - [Ten new traces](../evidence/fv-004b/replay.json) cover a continuous climb and dive, two courses and two Custom Battles under each handling profile. Each runs again at 24 and 165 FPS. Only flight inputs drive playback. The [verifier](../scripts/verify_evidence.py) also reproduces the original four generations.
+
+## Ruleset 6
+
+The [accepted baseline](../evidence/fv-005/baseline.json) and historical traces remain separately identified. The new replay includes the scenario, seed, flight profile, tunnel assistance, departure and tick commands. The two recorded schedules exercise the same authoritative 120 Hz steps. Graphics, audio, culling, map rendering and diagnostic overlays cannot issue objective credit. Selecting a waypoint is recorded as pilot input.
+
+| Contract | Evidence and boundary |
+| --- | --- |
+| Solid space | Outside the [graded footprint](INTERIOR-GEOMETRY.md) retain the old terrain knots. Inside use the graded foundation plus the complement of passage volumes. Validate graph connectivity and a swept 90 m margin for mandatory links at admission. Fail on a broken link. |
+| Continuity | Portal classification examines one movement segment. Identity, pose, speed, clock, supplies and shots stay in one simulation. [Paired controls](../scripts/depths.js) cross the opening and strike the jamb. [Hull tests](../tests/depths.test.js) include 800 m/s and moving-leaf contact. |
+| Windows | The two translating leaves keep at least 164 m open. A separate solid gate needs verified destruction. Emergency retraction cannot eliminate the safe lane. [Tests](../tests/underworld.test.js) exercise manual equivalence, both steering options, a closed gate and live fire in transit. |
+| Combat | Moving projectiles and the hull test relative translation. Visibility and area checks conservatively include machine movement. Defeated units stop acting. Guardian damage depends on named power links and reserves. [Combat tests](../tests/under-combat.test.js) exercise those conditions. |
+| Identity | Each named target, escort event, objective step and completion has its own key. A second observation cannot substitute for a missing key. A sector requires all assigned receipts and a clear final roster. A timed escape additionally requires the designated outward crossing. This applies the INV-012 distinction between conserved totals and unique claims. |
+| Progression | Only a won, ordered chapter can extend the completed prefix. Practice and abandonment cannot award a chapter. Replay reconstruction must match the checkpoint tick and fingerprint before resume. [Negative cases](../tests/under-missions.test.js) include stale evidence, false portals and an overdue extraction. |
+| Resources | Five frozen layouts per flight, 20 translating solids, bounded actor/effect pools and a finite journal. [Endurance](../scripts/deep-endurance.js) checks restart identity and collection counts through repeated transit. Separate renderer and sound tests check resource reuse. Counts cannot establish a bound on external driver allocations. |
+
+The [review record](../evidence/fv-005/README.md) separates calculations, executable fixtures, observed browser flights and the outstanding owner decision. Finite coverage gives no universal proof of all seeds, pilot trajectories or frame times.

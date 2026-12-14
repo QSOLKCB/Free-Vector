@@ -445,7 +445,7 @@ export function createLandscape(scene, terrain) {
     }
   }
   return {
-    update,
+    update,stone,
     stats:()=>({chunks:tiles.size,lodChunks,predictChunks:staged.size,builds,disposed,geometryBytes,
       transitionMs,maxTransitionMs,buildMs,cache:terrain.stats?.()}),
     dispose() {

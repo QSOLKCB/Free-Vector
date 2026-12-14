@@ -184,7 +184,9 @@ export function createSky(scene) {
   scene.add(sky);
   return {
     stats:()=>clouds?.stats(),
-    update(camera,quality,time,renderer,activeAir,strato) {
+    update(camera,quality,time,renderer,activeAir,strato,closed=false) {
+      sky.visible=!closed;
+      if(closed){clouds?.hide();return;}
       uniforms.peach.value.copy(scene.fog.color).convertLinearToSRGB();
       uniforms.time.value=time;
       uniforms.activeAir.value=activeAir;

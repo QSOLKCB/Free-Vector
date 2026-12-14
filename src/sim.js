@@ -13,6 +13,8 @@ import { prepareCavern } from './cavern.js';
 import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosphere.js';
 import { createTerrain } from './terrain.js';
 
+import { startDepths, beforeFlight, afterMove, settleDepths } from './underworld.js';
+
 export const HZ = 120;
 export const LIMITS = Object.freeze({
   extent: 9000, ceiling: 4000, clearance: 8, seconds: 150,
@@ -51,16 +53,17 @@ export function createClassic(seed = 1, mode = 'training') {
 
 export function createGame(seed = 1, mode = 'training', options={}) {
   const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}=options;
+  const deep=mode==='underworld';
   const bore=mode==='cavern',course=bore||mode==='cloudbreak';
-  const atmospheric=options.atmosphere!==undefined||course;
-  if(atmospheric&&!(course||mode==='free'&&density==='peaceful'||mode==='living'||
+  const atmospheric=options.atmosphere!==undefined||course||deep;
+  if(atmospheric&&!(deep||course||mode==='free'&&density==='peaceful'||mode==='living'||
       mode==='instant'&&options.scenario==='custom'))throw RangeError('Unsupported atmospheric flight');
   if (mode==='legacy') return createClassic(seed);
   if(!Object.hasOwn(DENSITY,density))throw new RangeError('Unknown encounter density');
   const live=density!=='peaceful'&&(mode==='free'||mode!=='lab'&&Object.hasOwn(OPERATIONS,mode));
   const combat=live||Object.hasOwn(OPERATIONS,mode);
   const living=['arcade','instant','story','living'].includes(mode);
-  if (!course && !living && !combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
+  if (!deep && !course && !living && !combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
     throw new RangeError('Unknown flight mode');
   const g=initial(seed,mode,null);
   g.profile=profile===REFERENCE ? REFERENCE : validateProfile(profile);
@@ -68,6 +71,10 @@ export function createGame(seed = 1, mode = 'training', options={}) {
   if(atmospheric){
     g.atmosphere=airspace(options.atmosphere===undefined?{}:options.atmosphere);
     if(course&&g.atmosphere.departure!=='surface')throw RangeError('The course requires a surface start');
+  }
+  if(deep){
+    startDepths(g,extent,options);
+    return g;
   }
   if(living)launch(g,extent,options);
   else{
@@ -250,17 +257,19 @@ export function step(g, input = {}) {
   g.tick++;
   if (g.mode === 'training') g.remaining = (LIMITS.seconds * HZ - g.tick) / HZ;
   const previous=g.pos, oldQ=g.ruleset>=2?g.q.slice():null;
-  const nose = steer(g, input);
+  const nose = steer(g, g.under?beforeFlight(g,input):input);
   engines(g, input);
   move(g, nose, oldQ);
   if (g.status !== 'flying') return;
   if(g.combat){
     explore(g,previous);
-    if(g.living)direct(g,nose);
+    if(g.under)afterMove(g,previous,nose);
+    else if(g.living)direct(g,nose);
     combatTick(g,previous,nose,input);
     const c=g.combat;
     if(c.hull===0)return finish(g,'lost','Hull breached');
     if(!g.shield&&c.hull===undefined)return finish(g,'lost','Shield depleted');
+    if(g.under)return settleDepths(g,previous,finish);
     if(g.living)return adjudicate(g,finish);
     if(c.total && c.destroyed===c.total && g.progress===g.route.length){
       c.settleAt??=g.tick+100;

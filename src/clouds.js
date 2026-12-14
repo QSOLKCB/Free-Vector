@@ -161,6 +161,7 @@ export function createClouds(scene,weather,geometry) {
     return mesh;
   });
   return {
+    hide(){for(const mesh of layers)mesh.visible=false;},
     draw(renderer,camera,quality,time,horizon){
       renderer.getDrawingBufferSize(screen);
       const [size,steps]=budgets[quality];

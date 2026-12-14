@@ -54,11 +54,17 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE ATMOSPHERIC FRONTIER   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE UNDERWORLD   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+Choose The Underworld > Industrial Assault for a straight first pass. Hold
+Space to break the shutter and its defenders. Keep level along the lights.
+M opens the chart. Try free flight with Guided Training before a side shaft.
+For the new story, choose The Missing Manifest. Cleared chapters unlock the
+next flight. Resume a saved story checkpoint from The Underworld.
 
 Fly Expeditions > Cloudbreak for a guided ascent and dive. Choose Glasswing
 Bore for the experimental enclosed route. Free Flight and Instant Combat >

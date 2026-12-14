@@ -11,6 +11,7 @@ from package_offline import ROOT, build, verify_archive
 PREVIOUS = ROOT / "evidence" / "fv-002"
 ARMOURY = ROOT / "evidence" / "fv-003"
 EVIDENCE = ROOT / "evidence" / "fv-004"
+UNDER = ROOT / "evidence" / "fv-005"
 FRONTIER = ROOT / "evidence" / "fv-004b"
 HISTORICAL_BENCHMARKS = {"warzone-benchmark", "combat-benchmark"}
 # Keep historical capture verification separate from the candidate reports.
@@ -90,12 +91,89 @@ def verify_clearance(flights):
                 "Surviving or unaccounted defender in " + scene)
 
 
+def verify_underworld(current, historic, extended):
+    def report(name):
+        return json.loads((UNDER / (name + ".json")).read_bytes())
+
+    base = report("baseline")
+    require(base["decision"] == "PASS" and
+            base["merge"] == "5a186c54e6371411f45827d7203e647fa2a36512" and
+            base["candidate"] == "18717b990624b81e87e6b25f9cc4c46a0ff8a522" and
+            base["tree"] == "70d0823299795093e9a173a3ca2b41aa2e719ee5" and
+            base["zipSha256"] == historic ==
+            "604fc7268dbd562b01f7a8faf6bef8f32a8d04c316fa47e90f8d9ace41d16dee", "FV-004B identity")
+    for key in ("free", "living", "warzone", "lab"):
+        name = key + "-gpu.json"
+        file = UNDER / "fv-004b-hardware" / name
+        require(sha(file) == base["hardware"][name], name)
+        data = json.loads(file.read_bytes())
+        require(data["zipSha256"] == historic and data["mean60Fps"] ==
+                ("PASS" if key in ("warzone", "lab") else "FAIL"), name)
+    geo = report("depths")
+    require(geo["status"] == "PASS" and not geo["failures"] and geo["layouts"] == 5000
+            and geo["comparisons"] >= 1000 and geo["blockedControls"] >= 1000
+            and geo["traversals"] >= 1000 and len(geo["portals"]) == 11
+            and all(p["inbound"] and p["outbound"] for p in geo["portals"].values()), "Physical portals")
+    endurance = report("deep-endurance")
+    require(endurance["status"] == "PASS" and endurance["restart"]["cycles"] >= 1000
+            and endurance["orbit"]["ticks"] >= 108000 and len(endurance["flights"]) == 5,
+            "Underground endurance")
+    replay = report("deep-replay")
+    flights = replay["flights"]
+    require(replay["schedules"] == [24, 165] and len(flights) ==
+            len({r["trace"]["options"]["scenario"] for r in flights}) == 19, "Underworld roster")
+    for r in flights:
+        result = r["result"]
+        ledger = result["ledger"]
+        require(r["trace"]["ruleset"] == 6 and result["status"] == "won"
+                and ledger and len(set(ledger)) == len(ledger), "Individual objective identity")
+    if extended:
+        require(subprocess.check_output(["bun", "scripts/turning-clearance.js"], cwd=ROOT) ==
+                (UNDER / "turns.json").read_bytes(), "Different turning distances")
+        for name in ("depths", "depth-turns", "deep-endurance", "deep-replay"):
+            require(subprocess.check_output(["bun", f"scripts/{name}.js"], cwd=ROOT) ==
+                    (UNDER / f"{name}.json").read_bytes(), f"Different {name} receipt")
+
+    audio = report("depth-audio")
+    require(audio["status"] == "PASS" and audio["transitions"] >= 1000 and not audio["errors"]
+            and audio["sourceSha256"] == sha(ROOT / "src/audio.js"), "Interior acoustics")
+    browser = report("underworld")
+    require(browser["status"] == "PASS" and browser["offline"] and browser["zipSha256"] == current
+            and not browser["errors"] and not browser["unexpectedRequests"], "Packaged underground flight")
+    required = {"industry-entry.jpg", "industry-fight.jpg", "industry-complete.jpg", "reactor-alarm.jpg",
+                "reactor-complete.jpg", "guardian-critical.jpg", "glass-daylight.jpg", "rift-tunnel.jpg",
+                "verdant-tunnel.jpg", "facility-map.jpg"}
+    require(required.issubset(browser["screenshots"]), "Missing flight captures")
+    for file, digest in browser["screenshots"].items():
+        require(sha(UNDER / file) == digest, file)
+    chart = report("chart/chart")
+    require(chart["status"] == "PASS" and not chart["errors"] and chart["offline"]
+            and chart["zipSha256"] == current and chart["waypoint"]["node"] == "exit"
+            and set(chart["screenshots"]) == {"cut.jpg", "surface.jpg", "facility.jpg"}, "Facility chart")
+    for file, digest in chart["screenshots"].items():
+        require(sha(UNDER / "chart" / file) == digest, file)
+    for name in ("industry", "reactor", "guardian", "rift", "glass", "verdant"):
+        flight = browser["flights"][name]
+        require(flight["end"]["under"]["region"] and flight["frames"] > 0, name)
+        if name in ("industry", "reactor"):
+            require([t["inside"] for t in flight["transitions"]] == [False, True, False]
+                    and flight["insideShots"] and flight["insideKills"] and
+                    flight["end"]["status"] == "won", name)
+        if name == "reactor":
+            require(flight["alarm"], "Reactor siren")
+        if name == "guardian":
+            require(flight["end"]["status"] == "won" and flight["end"]["kills"] == 5, name)
+
+
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (FRONTIER / (path.name + ".sha256")).read_text()
+    sidecar = (UNDER / (path.name + ".sha256")).read_text()
     require(sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
+    current = digest
+    digest = (FRONTIER / "Free-Vector-v0.4.1-Offline.zip.sha256").read_text().split()[0]
+    verify_underworld(current, digest, extended)
     baseline = json.loads((EVIDENCE / "baseline.json").read_text())
     require(baseline["decision"] == "PASS" and
             baseline["merge"] == "0b96c0a112db8f55fdaa215fb9d7328e5bf30981" and
@@ -109,12 +187,14 @@ def verify(path, extended=False):
     for name in ("browser", "mission", "regions", "expedition", "benchmark", "combat-benchmark", "warzone-benchmark", "cascade",
                  "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
         folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
+        if name in ("audio", "browser"):
+            folder = UNDER
         r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
             require(r["sourceSha256"] == sha(ROOT / "src/audio.js"), "Audio source changed")
         else:
-            expected_zip = {ARMOURY: baseline["zipSha256"], EVIDENCE: historic, FRONTIER: digest}[folder]
+            expected_zip = {ARMOURY: baseline["zipSha256"], EVIDENCE: historic, FRONTIER: digest, UNDER: current}[folder]
             require(r["zipSha256"] == expected_zip, f"{name} used a different package")
     for name, expected, requests in (
         ("atmosphere", {key + ".jpg" for key in (
@@ -144,6 +224,8 @@ def verify(path, extended=False):
         r = reports[name]
         require(r["offline"] and not r[requests] and set(r["screenshots"]) == expected, name)
         folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
+        if name in ("audio", "browser"):
+            folder = UNDER
         for filename in expected:
             require(sha(folder / filename) == r["screenshots"][filename], filename)
     verify_crossings(reports["atmosphere"])
@@ -268,7 +350,7 @@ def verify(path, extended=False):
     zone = reports["warzone-benchmark"]
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
-    obs = json.loads((FRONTIER / "observatory.json").read_bytes())
+    obs = json.loads((UNDER / "observatory.json").read_bytes())
     require(obs["status"] == "PASS" and obs["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
             [r["widthKm"] for r in obs["commonRoute"]] == [18, 64, 128] and
             [r["widthKm"] for r in obs["endurance"]] == [64, 128], "World comparison")
@@ -278,14 +360,14 @@ def verify(path, extended=False):
                 counts["created"] == counts["released"] > 0, "Endurance or disposal")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((FRONTIER / "http.json").read_bytes())
+    http = json.loads((UNDER / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
     require(http["status"] == "PASS" and not http["errors"] and not http["externalRequests"]
             and http["final"]["speed"] == 220 and
             hashlib.sha256(manifest.encode()).hexdigest() == http["sourceSha256"], "HTTP lab")
-    return digest
+    return current
 
 
 def git(*args):
@@ -305,9 +387,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v5", commit=commit, tree=tree,
+        result = dict(format="free-vector.review.v6", commit=commit, tree=tree,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence={f.name: sha(f) for f in sorted(FRONTIER.iterdir()) if f.is_file()})
+                      evidence={f.relative_to(UNDER).as_posix(): sha(f) for f in sorted(UNDER.rglob("*")) if f.is_file()})
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)
