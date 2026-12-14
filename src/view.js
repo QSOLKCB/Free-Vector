@@ -11,6 +11,7 @@ import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createDepthView } from './depth-view.js';
 import { orbitalView } from './orbit-view.js';
+import { networkView } from './network-view.js';
 import { createPortView } from './port-view.js';
 import { ENVELOPES, chaseDistance } from './fleet-geometry.js';
 import { createShip } from './ship.js';
@@ -156,7 +157,7 @@ export function createView(canvas) {
   let planet=PLANETS.pad,heading;
   const horizon=new T.Color(),skyTint=new T.Color();
   const sky=createSky(scene);
-  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation;
+  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation,network;
   const glow=glowMap();
   scene.add(ship.group);
   const bursts=burstPool(scene,glow);
@@ -269,6 +270,8 @@ export function createView(canvas) {
       planet=PLANETS[leg?.planet]??PLANETS.pad;
       outpost?.dispose();
       outpost=station?orbitalView(scene,station,glow,planet):null;
+      network?.dispose();
+      network=station&&g.network?networkView(scene,g.network,glow,planet):null;
       heading=leg?.departureNormal??leg?.gates.find(gate=>gate.port===leg.planet)?.normal;
       if(heading?.[1]){
         const h=Math.hypot(heading[0],heading[2]);
@@ -372,6 +375,7 @@ export function createView(canvas) {
     camera.updateMatrixWorld();
     port?.update(camera,flow);
     outpost?.update(camera,flow);
+    network?.update(camera,flow,g);
     drones.forEach((m,i)=>{
       const target=g.targets[i];
       m.visible=!menu&&target?.hp>0;
@@ -442,7 +446,7 @@ export function createView(canvas) {
       ...renderer.info.memory, calls:renderer.info.render.calls+extra,
       triangles:renderer.info.render.triangles+extra,clouds,under,
       textureBytes:textureBytes(scene)+(clouds?.noiseBytes??0),
-      orbital:outpost?.stats(),surveyBytes:sky.surveyBytes(),
+      orbital:outpost?.stats(),network:network?.stats(),surveyBytes:sky.surveyBytes(),
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };
   }

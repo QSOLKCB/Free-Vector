@@ -28,9 +28,11 @@ The orbital outpost is 9.5 km north of each world's hub on the map. For the easi
 | Brimstone | Kiln Anchorage | Kiln Halo | Phase sink |
 | Noctis | Far Signal | Midnight Watch | Chorus Swarm |
 
-Each world has three one-time finds. In addition to the limb probe, look southwest of the outpost at 17.8 km for the derelict and east, slightly north, at 20.3 km for the research pod. **M** opens the tactical map. From 10 km up, the **Service corridor** panel lists the outpost, a descent gate and the three signals. Select a signal, then steer to its position **and altitude**. The map looks down on the terrain, so crossing a symbol at the wrong height misses the find. [Map controls and approach cues](PLANETARY-NAVIGATION.md#local-orbit-and-re-entry).
+The original Ascension route has three one-time orbital finds per world. In addition to the limb probe, look southwest of the outpost at 17.8 km for the derelict and east, slightly north, at 20.3 km for the research pod. **M** opens the tactical map. Without a charter, from 10 km up the **Service corridor** panel lists the outpost, a descent gate and the three signals. Select a signal, then steer to its position **and altitude**. The map looks down on the terrain, so crossing a symbol at the wrong height misses the find. [Map controls and approach cues](PLANETARY-NAVIGATION.md#local-orbit-and-re-entry).
 
-Dock to bank your finds, wrecks and bounties. Each leg can log 64 reward events. The hub treasury limits payment at its outpost. The orbital Concourse offers **Repair**, **Resupply** and a choice of surface approaches. **Logbook** can export your docked career. To install equipment, collect a stored ship, trade or book a carrier, descend to a surface port.
+Dock to bank your finds, wrecks and bounties. Each leg can log 64 reward events. The hub treasury limits payment at its outpost. The orbital Concourse offers **Repair**, **Resupply** and a choice of surface approaches. **Logbook** can export your docked career. After [joining the network](ORBITAL-NETWORK.md), the Orbit desk adds two trading stops at 23.5 km, between three physical lanes. They offer markets, ships, fittings, storage and jobs. Descend for interplanetary carriers. Without a charter all trading stays on the surface.
+
+**First lane.** From the relay, set an exchange bearing, launch and boost through the first markers. Ride with pitch and yaw neutral. Steer or brake to break away. The route ends 2,500 m short of docking. Pick either of the two additional signals on the chartered chart to leave the shipping route. Stay below the broken hauler and slow down to scan the telescope. [Lane guidance and limits](TRADE-LANES.md).
 
 ## Returning safely
 

@@ -32,6 +32,18 @@ export const ARSENAL=Object.freeze([...WEAPONS,
   advanced(54,12,'Nova Bloom',   0xff4b32,1000,168,94,20,12,265),
   advanced(40,13,'Echo Prism',   0xcf92ff,1820,255,67,10,26)
 ]);
+// These heads share the permanent Pulse slot. They never create a second
+// magazine and each emitted bolt keeps its own immutable profile in flight.
+const emitter=(name,energy,color,speed,life,interval,damage)=>Object.freeze({
+  ...spec(1,name,color,speed,life,interval,damage,0),emitter:name.toLowerCase(),energy});
+export const EMITTERS=Object.freeze({
+  pulsar:emitter('Pulsar',4,0xc288ff,1660,105,16,1),
+  daystar:emitter('Daystar',8,0xffcf53,2800,162,32,3),
+});
+export function loadedProfile(c,id){
+  const head=id===1&&EMITTERS[c.emitter];
+  return head&&c.energy>=head.energy?head:ARSENAL[id];
+}
 const speedTick=120, lockTicks=54;
 
 export function grantLab(g,id){
@@ -136,7 +148,7 @@ function acquire(g,nose){
 // before inserting the first projectile so a full pool cannot split a fan.
 function volley(g,w,heading,focus){
   const c=g.combat,id=w.id;
-  const spread=id===8?[0,-.043,.043,-.086,.086]:id===11?[0,-.28,.28]:[0];
+  const spread=w.emitter==='pulsar'?[-.009,.009]:id===8?[0,-.043,.043,-.086,.086]:id===11?[0,-.28,.28]:[0];
   if(g.shots.length+spread.length>48)return false;
   if(!Number.isFinite(c.energy)||c.energy<w.energy){
     if(!(g.tick<c.lowUntil)){
@@ -147,7 +159,7 @@ function volley(g,w,heading,focus){
   }
   const attitude=new Quaternion().fromArray(g.q);
   let origin=g.pos;
-  if(g.career){
+  if(g.career&&!w.emitter){
     const pin=hardpoints(g.career.hull)[g.career.fitted.indexOf(id)];
     if(!pin)return false;
     const offset=new Vector3().fromArray(pin).applyQuaternion(attitude);
@@ -158,6 +170,7 @@ function volley(g,w,heading,focus){
   for(const turn of spread){
     const vel=heading.clone().addScaledVector(right,turn).normalize().multiplyScalar(w.speed).toArray();
     g.shots.push(identifyShot(g,{weapon:id,pos:origin.slice(),vel,life:w.life,
+      ...(w.emitter?{emitter:w.emitter}:{}),
       power:g.tick<c.powerUntil?2:1,follow:id===11?focus.id:null}));
   }
   c.energy-=w.energy;
@@ -172,7 +185,7 @@ function trigger(g,nose,input,focus){
   const burst=c.burst>0;
   if(burst?g.tick<c.nextIon:g.cooldown||!(input.fire||input.secondary))return;
   const id=burst?2:input.secondary?c.secondary:c.primary;
-  const w=ARSENAL[id];
+  const w=loadedProfile(c,id);
   if(!c.unlocked[id]||g.shots.length>=48||(id!==1&&c.ammo[id]<1)){
     c.burst=0;
     if(id!==1&&!c.ammo[id]&&!burst){
@@ -208,7 +221,7 @@ function trigger(g,nose,input,focus){
     c.burst=burst?c.burst-1:Math.min(c.ammo[2],2);
     c.nextIon=g.tick+4;
   }
-  g.events.push({type:'fire',pos:g.pos.slice(),weapon:id});
+  g.events.push({type:'fire',pos:g.pos.slice(),weapon:id,...(w.emitter?{emitter:w.emitter}:{})});
 }
 
 // Only one call can take an object across zero. Each dead volatile can
@@ -316,7 +329,7 @@ function projectiles(g){
   const c=g.combat;
   let keep=0;
   for(const shot of g.shots){
-    const w=ARSENAL[shot.weapon],a=shot.pos;
+    const w=shot.emitter?EMITTERS[shot.emitter]:ARSENAL[shot.weapon],a=shot.pos;
     if(shot.follow){
       const follow=c.objects.find(o=>o.id===shot.follow);
       if(!follow?.hp||!visibleTarget(g,a,follow))shot.follow=null;

@@ -3,7 +3,7 @@
 // shots and drones. Detail lives on the faces. The soft lights have no mass.
 import * as T from '../vendor/three/three.module.min.js';
 
-const roles=['spine','reactor','array','gantry','habitat','fin','mast'];
+const roles=['spine','reactor','array','gantry','habitat','fin','mast','wreck','basalt','mineral'];
 const vertexShader=`
   attribute float kind;
   varying float role;
@@ -32,6 +32,7 @@ const fragmentShader=`
   uniform float clock;
   uniform float opacity;
   uniform vec3 skyTint;
+  uniform vec3 signalColor;
   float stripe(float t,float r){
     return 1.-smoothstep(r,r+max(.006,fwidth(t)),abs(t));
   }
@@ -54,9 +55,12 @@ const fragmentShader=`
     float panel=.67+.25*hash-.32*grate(plates,.443);
     vec3 col=mix(vec3(.19,.275,.37),vec3(.88,.93,.99),panel);
     float band=abs(fract(uv.x*max(1.,floor(sz.x/94.)))-.5);
-    vec3 hot=vec3(1.,.41,.092), ice=vec3(.15,.93,1.);
+    vec3 hot=vec3(1.,.41,.092), ice=signalColor;
     vec3 emit=vec3(0.);
-    if(part==2){
+    if(part==7){
+      col=mix(vec3(.18,.08,.04),vec3(.25,.35,.42),hash)*panel;
+      emit=hot*stripe(band-.42,.016)*step(.81,hash)*(.6+.4*sin(clock*6.));
+    }else if(part==2){
       // Solar collectors, bus bars and narrow iridescent cell boundaries.
       col=vec3(.032,.105,.225)+vec3(.082,.03,.21)*hash;
       col+=.20*grate(plates,.465)+.13*fine*grate(plates*4.,.43);
@@ -95,31 +99,41 @@ const fragmentShader=`
   }
 `;
 
-export function orbitalView(scene,station,glow,planet){
-  const root=new T.Group();
-  root.name=station.name;
-  const boxes=station.boxes;
+// Each physical face, from a relay to a ruined freighter, uses a shared
+// axis-aligned unit cube. The station and field batches own their resources.
+export function orbitalPanels(boxes,planet,signalColor=new T.Vector3(.15,.93,1.),shader=fragmentShader){
   const geometry=new T.BoxGeometry(1,1,1);
   geometry.setAttribute('kind',new T.InstancedBufferAttribute(
     Float32Array.from(boxes,b=>Math.max(0,roles.indexOf(b.role))),1));
   const uniforms={
-    clock:{value:0}, opacity:{value:1},
+    clock:{value:0}, opacity:{value:1}, signalColor:{value:signalColor},
     skyTint:{value:new T.Color(planet.sky).convertLinearToSRGB()}
   };
   const panels=new T.InstancedMesh(geometry,new T.ShaderMaterial({
-    uniforms,vertexShader,fragmentShader,transparent:true
+    uniforms,vertexShader,fragmentShader:shader,transparent:true
   }),boxes.length);
   // Transparent for the distant fade only, otherwise write depth before
   // projecting the beacons and service aperture.
   panels.renderOrder=-19;
+  const m=new T.Matrix4();
+  boxes.forEach(({min,max},i)=>{
+    m.makeScale(...min.map((v,k)=>max[k]-v)).setPosition(...min.map((v,k)=>(max[k]+v)/2));
+    panels.setMatrixAt(i,m);
+  });
+  return panels;
+}
+
+export function orbitalView(scene,station,glow,planet){
+  const root=new T.Group();
+  root.name=station.name;
+  const boxes=station.boxes,panels=orbitalPanels(boxes,planet);
+  const {geometry}=panels,{uniforms}=panels.material;
   const marker=new T.SpriteMaterial({map:glow,color:0xff7030,
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false});
   const blue=marker.clone();blue.color.setHex(0x37efff);
-  const m=new T.Matrix4(), centre=new T.Vector3(...station.pos);
-  boxes.forEach(({min,max,role},i)=>{
+  const centre=new T.Vector3(...station.pos);
+  boxes.forEach(({min,max,role})=>{
     const [x,y,z]=min.map((v,k)=>(max[k]+v)/2);
-    m.makeScale(...min.map((v,k)=>max[k]-v)).setPosition(x,y,z);
-    panels.setMatrixAt(i,m);
     if(['mast','gantry','fin','reactor','array'].includes(role)){
       const lamp=new T.Sprite(role==='gantry'||role==='reactor'?blue:marker);
       lamp.scale.setScalar(role==='reactor'?142:84);

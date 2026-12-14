@@ -57,7 +57,7 @@ export function startDepths(g,extent,options){
     node:null,inside:false,cross:null,visits:0,visited:[],hazards:[],alarm:false,
     log:[],warning:'',goal:null,guide:null};
   if(approach)g.pos=facilities[region].nodes.approach.slice();
-  if(g.mode==='career')g.pos=(options.player.berth?stationFor(g.worldId):STATIONS[options.player.station]).pos.slice();
+  if(g.mode==='career')g.pos=(options.networkOrigin??(options.player.berth?stationFor(g.worldId):STATIONS[options.player.station])).pos.slice();
   g.visited=[g.terrain.region(g.pos[0],g.pos[2])];
   installMachinery(g);
   locate(g);

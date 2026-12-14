@@ -8,6 +8,10 @@ import { upgradePilot } from './fleet-ledger.js';
 export const SLOT='fv.independent.v2';
 export const MAX_BYTES=2400000, MAX_ENTRIES=7200;
 export const reserve=24000;
+// An orbital delivery cannot spend the slot needed to descend afterwards.
+export function reservedLandings(p){
+  return Number(!!p.berth)+Number(!!p.mission);
+}
 const encoder=new TextEncoder();
 const bytes=s=>encoder.encode(s).length;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -111,7 +115,8 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
   }
   function write(log){
     const value=JSON.stringify(log);
-    if((log.player.mission||log.player.berth)&&(log.entries.length>=MAX_ENTRIES||bytes(value)>MAX_BYTES-reserve))
+    const pending=reservedLandings(log.player);
+    if(pending&&(log.entries.length+pending>MAX_ENTRIES||bytes(value)>MAX_BYTES-pending*reserve))
       throw Error('Space reserved for the final docking receipt. Land on the surface or export your logbook.');
     if(bytes(value)>MAX_BYTES)throw Error('Logbook full. Export a copy before starting a new career.');
     assertCurrent();
@@ -127,6 +132,7 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
     get canDepart(){return current.entries.length<MAX_ENTRIES&&bytes(raw)<=MAX_BYTES-reserve;},
     // Reserve both the orbital arrival and a subsequent surface landing.
     get canStage(){return current.entries.length+2<=MAX_ENTRIES&&bytes(raw)<=MAX_BYTES-2*reserve;},
+    get canBookOrbit(){return current.entries.length+3<=MAX_ENTRIES&&bytes(raw)<=MAX_BYTES-3*reserve;},
     get ticket(){return {id:current.id,rev:current.player.rev};},
     open(seed){
       return locked(async()=>{

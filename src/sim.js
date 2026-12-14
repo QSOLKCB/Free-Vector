@@ -15,6 +15,9 @@ import { createTerrain } from './terrain.js';
 
 import { beginCareerFlight, careerTick } from './career-flight.js';
 import { installOrbit, updateDomain } from './orbit.js';
+import { laneSteering, lanePass } from './trade-lanes.js';
+import { networkFor } from './orbital-layout.js';
+import { NETWORK_PORTS } from './orbital-economy.js';
 import { STATIONS } from './worlds.js';
 import { startDepths, beforeFlight, afterMove, settleDepths } from './underworld.js';
 
@@ -77,15 +80,23 @@ export function createGame(seed = 1, mode = 'training', options={}) {
   }
   if(career){
     const p=options.player;
-    if(!p||p.seed!==g.seed||!Object.hasOwn(STATIONS,p.station)||STATIONS[p.station].world!==(p.version===3?p.world:"cinder")||g.atmosphere.departure!=='surface'||
+    const charter=p?.version===3&&p.network?.version===1;
+    const yard=charter&&Object.hasOwn(NETWORK_PORTS,p.station)?NETWORK_PORTS[p.station]:null;
+    const station=yard??(p&&Object.hasOwn(STATIONS,p.station)?STATIONS[p.station]:null);
+    if(!station||p.seed!==g.seed||yard&&p.berth?.id!==yard.id||station.world!==(p.version===3?p.world:"cinder")||g.atmosphere.departure!=='surface'||
         extent!==64000||profile!==REFERENCE)throw RangeError('Invalid career launch');
     if(p.version===3)g.worldId=p.world;
     const orbital=options.ascension===true&&p.version===3;
     if(p.berth&&!orbital)throw RangeError('Orbital berth requires Ascension');
-    startDepths(g,extent,{scenario:'free',start:STATIONS[p.station].region,density,approach:false,player:p});
-    g.ruleset=p.version===3?9:p.version===2?8:7;
+    if(charter&&orbital){
+      g.network=networkFor(p.world,p.seed);
+      g.networkOrigins=['orbit',...g.network.stations.map(s=>s.id)];
+    }
+    if(yard&&!g.network)throw RangeError('Network berth requires a chartered flight');
+    startDepths(g,extent,{scenario:'free',start:station.region,density,approach:false,player:p,networkOrigin:yard});
+    g.ruleset=g.network?10:p.version===3?9:p.version===2?8:7;
     if(orbital){
-      installOrbit(g,options.orbitPractice===true,p.hull);
+      installOrbit(g,options.orbitPractice===true,p.hull,charter);
       if(options.surfaceOnly)g.orbit.surfaceOnly=true;
     }
     beginCareerFlight(g,p,options.to);
@@ -158,6 +169,11 @@ function engines(g, input) {
   const { min, acceleration, braking, ignition } = g.profile??LIMITS;
   const { max, boost } = g.atmosphere?limitsAt(g):g.profile??LIMITS;
   g.throttle = Math.max(0, bounded(g.throttle + bounded(input.throttle) * 0.8 / HZ));
+  if(g.lane){
+    g.boosting=false;
+    g.speed=approach(g.speed,800,640/HZ);
+    return;
+  }
   g.boosting = !!input.boost && !g.overheat && g.fuel > 0;
   if (g.boosting) {
     g.fuel = Math.max(0, g.fuel - 20 / (g.fit?.endurance??1) / HZ);
@@ -285,9 +301,11 @@ export function step(g, input = {}) {
   const previous=g.pos, oldQ=g.ruleset>=2?g.q.slice():null;
   if(g.orbit)g.orbit.previousQ=oldQ;
   const nose = steer(g, g.under?beforeFlight(g,input):input);
+  if(g.lane)laneSteering(g,nose,input);
   engines(g, input);
   move(g, nose, oldQ);
   if(g.orbit)updateDomain(g);
+  if(g.network)lanePass(g,previous,nose,input);
   if (g.status !== 'flying') return;
   if(g.combat){
     explore(g,previous);

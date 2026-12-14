@@ -104,6 +104,6 @@ export function frameReport(g,camera){
     projectiles:g.shots.concat(c.incoming).map(actor),
     target:c.focus,destination:leg?.dock?.id??null,waypoint:g.waypoint?.pos?nav(g.waypoint):null,
     navigation:[...(leg?.gates??[]),leg?.field,leg?.signal,leg?.wreck].filter(t=>t?.pos).map(nav),
-    solids:orbit.station.boxes.map(box=>projectBox(world,box)),
+    solids:(g.network?[...orbit.station.boxes,...g.network.boxes]:orbit.station.boxes).map(box=>projectBox(world,box)),
   };
 }

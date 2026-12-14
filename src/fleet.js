@@ -61,23 +61,64 @@ export const KITS=table([
   kit('surge','Aphelion drive',forge,'engine',2,3,9300,[],'+28% acceleration · +12% cruise'),
 ]);
 
+// Charter-only stock. Historical missions and catalogues enumerate just the
+// v2 tables. A parked ship has no journal version, so inspection and flight
+// look up a definition by stable ID after the ledger has admitted that ID.
+export const NETWORK_HULLS=table([
+  frame('starhawk',bastion,'Orbital fighter','Broad stabilisers and four drives. Strong shields for close escort, small hold.',20,5,3,164,
+    [1.12,1.13,1.19,1.03,1.08],{name:'Starhawk',hp:166,cargo:13,tier:3,price:31500,level:4,
+      ports:['cinderEast','vesperEast','brimstoneEast','noctisEast']}),
+  frame('pathfinder',lantern,'Deep survey','Long cruising legs and twice the stock sensor range. Two powered mounts.',16,2,2,136,
+    [1.02,1.03,1.14,1.18,1.02],{name:'Pathfinder',hp:119,cargo:25,tier:2,price:19500,level:3,
+      ports:['cinderEast','iskraEast','pelagosEast','noctisWest']}),
+  frame('corsair',forge,'Pursuit skiff','Sharp braking and fast roll response in a narrow hull. Light shield support.',12,3,1,96,
+    [1.21,1.23,1.34,1.1,1.12],{name:'Corsair',hp:93,cargo:8,tier:2,price:11600,level:2,
+      ports:['cinderEast','vesperWest','aureliaEast','noctisEast']}),
+  frame('titan',tern,'Orbital freighter','Twin container trains and a large shield socket. Allow extra room to stop.',22,2,3,114,
+    [.74,.69,.75,.88,.85],{name:'Titan Hauler',hp:218,cargo:92,tier:2,price:126000,level:7,
+      ports:['cinderEast','aureliaEast','brimstoneEast','pelagosEast']}),
+]);
+
+export const NETWORK_KITS=table([
+  kit('pulsar','Pulsar',forge,'emitter',1,2,850,['cinderWest','vesperEast','pelagosWest','iskraEast'],
+    'Pulse upgrade · two violet bolts · 4 energy · standard Pulse on low charge'),
+  kit('daystar','Daystar',lantern,'emitter',2,3,3200,['aureliaEast','brimstoneWest','noctisEast'],
+    'Pulse upgrade · long golden bolt · 8 energy · standard Pulse on low charge'),
+  kit('gyre','Gyre vanes',forge,'engine',1,3,2150,['cinderEast','vesperWest','brimstoneEast'],
+    '+8% turn rates · +12% braking'),
+  kit('relay','Beacon lens',lantern,'sensor',1,2,1350,['iskraWest','pelagosWest','noctisWest'],
+    '2.1× sensor range · multiplies native range'),
+  kit('cradle','Deep cradle',tern,'cargo',2,5,5100,['cinderWest','aureliaWest','brimstoneWest'],
+    '+22 cargo · −15% acceleration · −10% braking'),
+  kit('iris','Iris field',bastion,'shield',2,5,7300,['vesperWest','iskraEast','noctisEast'],
+    '+80 shield · −10% agility'),
+  kit('capacitor','Sunwell',reach,'plant',2,4,3900,['aureliaWest','pelagosEast','noctisWest'],
+    '+75 energy · +25% energy recovery'),
+]);
+export const ALL_HULLS=Object.freeze({...FLEET,...NETWORK_HULLS});
+export const ALL_KITS=Object.freeze({...KITS,...NETWORK_KITS});
+export const hullsFor=p=>p.version===3&&p.network?ALL_HULLS:FLEET;
+export const kitsFor=p=>p.version===3&&p.network?ALL_KITS:KITS;
+
 export function fitStats(p){
-  const spec=FLEET[p.hull],has=id=>p.equipment.includes(id);
+  const spec=ALL_HULLS[p.hull],has=id=>p.equipment.includes(id);
   let used=0,armed=0;
   for(const id of p.equipment){
-    used+=KITS[id].cost;
-    if(KITS[id].weapon)armed++;
+    used+=ALL_KITS[id].cost;
+    if(ALL_KITS[id].weapon)armed++;
   }
-  return {...spec,used,armed,
-    cargo:spec.cargo+(has('rack')?10:0),
-    shield:has('aegis')?200:has('bulwark')?160:has('screen')?125:100,
+  const emitter=has('pulsar')?'pulsar':has('daystar')?'daystar':null;
+  return {...spec,used,armed,...(emitter?{emitter}:{}),
+    cargo:spec.cargo+(has('rack')?10:has('cradle')?22:0),
+    shield:has('aegis')?200:has('iris')?180:has('bulwark')?160:has('screen')?125:100,
     armor:has('plate')?.7:1,
-    energy:spec.energy+(has('dynamo')?50:0),
-    cooling:has('ember')?2:has('radiator')?1.5:1,
-    sensor:has('echo')?2.4:has('scanner')?1.6:1,
+    energy:spec.energy+(has('dynamo')?50:has('capacitor')?75:0),
+    cooling:(has('ember')?2:has('radiator')?1.5:1)*(has('capacitor')?1.25:1),
+    sensor:(has('echo')?2.4:has('scanner')?1.6:has('relay')?2.1:1)*(p.hull==='pathfinder'?2:1),
     counter:has('chaff'),
-    agility:spec.agility*(has('plate')?.94:1),
-    accel:spec.accel*(has('rack')?.9:1)*(has('surge')?1.28:has('vector')?1.18:1),
+    agility:spec.agility*(has('plate')?.94:1)*(has('iris')?.9:1)*(has('gyre')?1.08:1),
+    brake:spec.brake*(has('gyre')?1.12:1)*(has('cradle')?.9:1),
+    accel:spec.accel*(has('rack')?.9:has('cradle')?.85:1)*(has('surge')?1.28:has('vector')?1.18:1),
     cruise:spec.cruise*(has('surge')?1.12:has('vector')?1.08:1),
     endurance:has('burner')?1.35:1};
 }

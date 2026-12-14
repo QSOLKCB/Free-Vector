@@ -43,3 +43,7 @@ The six surface functions, station and discovery layouts, local route chart, pla
 ## FV-006A · Orbital presentation
 
 The patch survey texture, atmospheric limb, stars and nebula, paired gantries, trusses, panels and beacon lights are original procedural work in `src/orbit-sky.js`, `src/orbit.js` and `src/orbit-view.js`. The sound transition uses the local Web Audio graph. The existing spacecraft, surface art, cloud layers and Three.js notices carry over. No donor assets, external texture service or new runtime package ships. [Revision and source register](ASCENSION-SOURCES.md) · [Observed views](../evidence/fv-006a/README.md).
+
+## The Orbital Network
+
+Free-Vector builds its exchange decks, lifting cranes, repair slips, recorder wrecks, asteroid clusters, lane illumination, crew silhouettes and player hulls locally. The procedural meshes, materials, icons, chart and emitter sounds are project work under Apache-2.0. The local Three.js distribution and MIT notice are unchanged. The flight images under `evidence/fv-006b/voyage` are frames captured from the packaged game. See [design influences, licences and rejected imports](ORBITAL-SOURCES.md) and the [file-level source record](../evidence/fv-006b/donor-sources.json).

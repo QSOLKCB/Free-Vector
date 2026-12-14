@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // A preview is a disposable view of the current ticket. The ledger answers
 // every affordability and fit question again at the moment of settlement.
-import { STATIONS, WORLDS } from './worlds.js';
-import { dealerPorts } from './network.js';
+import { WORLDS, STATIONS as SURFACE } from './worlds.js';
+import { ALL_PORTS as STATIONS, NETWORK_PORTS } from './orbital-economy.js';
 import { SITES, sitesFor } from './signals.js';
-import { FLEET, KITS, fitStats } from './fleet.js';
-import { checkLoadout } from './fleet-ledger.js';
+import { ALL_HULLS as FLEET, ALL_KITS as KITS, fitStats, hullsFor, kitsFor } from './fleet.js';
+import { checkLoadout, sellers } from './fleet-ledger.js';
 import { ALL_SITES } from './discoveries.js';
 import { equipmentPrice, hullQuote, levelOf, repairCost, resupplyCost, transact } from './career.js';
 import { tradeIn } from './career-data.js';
@@ -51,16 +51,22 @@ function fitProblem(ship){
 // Rebuilding the station on a selection also disarms held input. The roster
 // keeps the scroll and focus of the last inspection, even after settlement.
 export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text}){
-  const available=item=>p.version===3?dealerPorts(item):item.ports;
+  const available=item=>sellers(p,item);
   function dealers(item) {
     const list=available(item);
-    if(list.length===Object.keys(p.markets).length)return 'Every surface port';
-    return list.map(id=>p.version===3&&STATIONS[id].world!==p.world?location(id):station(id))
-      .join(' · ')||'Discovery only';
+    const every=Object.keys(SURFACE).every(id=>list.includes(id));
+    const orbit=list.filter(id=>NETWORK_PORTS[id]);
+    if(every&&orbit.length===7&&orbit.every(id=>NETWORK_PORTS[id].family==='yard'))
+      return 'Every surface port and orbital shipyard';
+    return [every?'Every surface port':'',...(every?orbit:list)
+      .map(id=>p.version===3&&STATIONS[id].world!==p.world?location(id):station(id))].filter(Boolean).join(' · ')||'Discovery only';
   }
-  const yard=tab==='shipyard', catalogue=yard?FLEET:KITS;
+  const yard=tab==='shipyard', catalogue=yard?hullsFor(p):kitsFor(p);
   const key=yard?'inspect':'item';
-  const pick=prefs[key]??(yard?(p.station==='outpost'&&p.hull==='kestrel'?'swift':p.hull):'ion');
+  const local=NETWORK_PORTS[p.station]&&Object.values(catalogue).find(item=>
+    available(item).includes(p.station)&&!item.weapon&&item.id!=='kestrel'&&!item.ports.some(id=>SURFACE[id]));
+  const pick=Object.hasOwn(catalogue,prefs[key])?prefs[key]:
+    local?.id??(yard?(p.station==='outpost'&&p.hull==='kestrel'?'swift':p.hull):'ion');
   const ship=fitStats(p);
   const roster=Object.values(catalogue).map((product,i)=>{
     const {id,name,price}=product;
@@ -163,7 +169,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
         </div>
         <div class="yd-orbit"><canvas id="port-preview" data-hull="${pick}" aria-label="${target.name} inspection"></canvas></div>
         <div class="yd-caption">
-          <p>${target.about}</p>
+          <p>${p.network&&target.id==='leviathan'?'Armoured freight deck. Start turns and braking early.':target.about}</p>
           <p><b class="pd-ice">Flight</b> · Surface, ascent, local orbit and re-entry. Carriers for other worlds.</p>
           <p><b class="pd-ice">Dealers</b> · ${dealers(target)}</p>
           <p class="yd-tier"><b class="${rank>=target.level?'pd-ice':'pd-sun'}">Level ${target.level} required</b> · Your level ${rank}</p>
@@ -212,7 +218,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
     return `<div id="port-detail" class="yd-outfit" data-kit="${pick}">
       <div class="yd-heading">
         <div><b class="pd-label">${ship.name} · Tier ${ship.tier} · Shields ${ship.shieldTier}</b>
-        <span>Pulse Cannon · Unlimited</span></div>
+        <span>${ship.emitter?KITS[ship.emitter].name+' · Pulse backup':'Pulse Cannon · Unlimited'}</span></div>
         <div class="pd-row">
           ${serviceButtons({p,button,root,perform,tab,to})}
         </div>

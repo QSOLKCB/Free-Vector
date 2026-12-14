@@ -1,8 +1,12 @@
-# Free-Vector v0.6.1 · The Ascension
+# Free-Vector v0.6.2 · The Orbital Network
 
 ## Take off offline
 
-Extract **Free-Vector-v0.6.1-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.6.2-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+**Open the network** · In Independent Pilot, export a backup in Logbook. Select **Join network → Join for free** on the Concourse. The charter records a permanent choice for this pilot. You keep your cash, ship, equipment, home berth and earlier history. Leave the offer untouched to play Ascension rules.
+
+**Make your first sale** · Start at Courier Deck, buy Machine Parts and set a bearing from **Orbit** for Meridian Exchange. Boost in a straight line, cross the blue ring and open **Market**. Buy Fuel Cells, take an **Orbital express** job, then launch for Sawtooth Yards. Hold boost through the entrance. Leave your pitch and yaw centred to ride the lane. After release, keep aiming through the gate to dock and save. See [a worked voyage](docs/PORT-GUIDE.md) and [lane controls](docs/TRADE-LANES.md).
 
 **Try the climb first** · Choose **Free Flight**, set density to **Peaceful**, then choose **Ascension · Practice**. Use the default launch alignment and hold **W** plus **Left Shift**. Open the chart with **M** above 10 km. The game pauses until you resume. Fly through Beacon Nine and select **Practise re-entry**. For combat, try it again on Frontier. Practice uses a temporary pilot.
 
@@ -118,12 +122,19 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.6.1-Offline.zip
+ZIP=dist/Free-Vector-v0.6.2-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.6.1-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.6.2-Offline.zip.sha256)
 bun scripts/frames-check.js
 uv run --no-project python scripts/frames-exact.py
 bun scripts/ascension-flight.js --metrics dist/flight-cost.json | cmp - evidence/fv-006a/flights.json
+bun scripts/network-flight.js | cmp - evidence/fv-006b/lanes.json
+bun scripts/network-traffic.js | cmp - evidence/fv-006b/traffic.json
+bun scripts/network-explore.js | cmp - evidence/fv-006b/explore.json
+bun scripts/orbital-ledger.js | cmp - evidence/fv-006b/ledger.json
+bun scripts/orbital-fleet.js | cmp - evidence/fv-006b/orbital-fleet.json
+bun scripts/orbital-survey.js --metrics dist/survey.json --cost dist/cost.json
+cmp dist/survey.json evidence/fv-006b/survey.json
 bun scripts/orbital-patrol.js | cmp - evidence/fv-006a/patrol.json
 bun scripts/berth-check.js | cmp - evidence/fv-006a/berth.json
 bun tests/galactic-ledger.js | cmp - evidence/fv-006/ledger.json
@@ -171,10 +182,10 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.1-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.2-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006A-Review.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006B-Review.json
 ```
 
 The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
@@ -197,10 +208,11 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.6.1-Offline.zip
+ZIP=dist/Free-Vector-v0.6.2-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_network.py "$ZIP" --chromium "$CHROME" --out dist/checks/network
 "${pilot[@]}" scripts/smoke_ascension.py "$ZIP" --chromium "$CHROME" --out dist/checks/voyage
 "${pilot[@]}" scripts/smoke_orbit_practice.py "$ZIP" --chromium "$CHROME" --out dist/checks/practice
 "${pilot[@]}" scripts/smoke_http.py --chromium "$CHROME" --output dist/checks/http.json
@@ -268,4 +280,4 @@ Use the same ZIP and Bash variables. Keep the Chromium window in front. Let the 
   --hardware --hd --quality high --out dist/checks/ascension-desktop
 ```
 
-For manual flights, follow the [owner review card](evidence/fv-006a/README.md). Physical controller tests, dedicated GPU measurements and enjoyment need separate records.
+For manual flights, follow the [Orbital Network review card](evidence/fv-006b/README.md). The hardware script above measures the relay route only. Physical controller tests, dedicated GPU measurements and enjoyment need separate records.

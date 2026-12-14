@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // One airborne leg. The captain's docked snapshot is never modified here.
+import { ALL_PORTS, NETWORK_PORTS, assignment } from './orbital-economy.js';
 import { orbitalSites } from './orbit.js';
 import { WORLDS, STATIONS } from './worlds.js';
 import { sitesFor } from './signals.js';
@@ -8,7 +9,7 @@ import { pendingCredits } from './career.js';
 import { nearestDiscovery, sweepDiscoveries } from './discoveries.js';
 import { obstacle } from './expedition.js';
 import { GEAR, HULLS, MAX_EVENTS } from './career-data.js';
-import { KITS, fitStats } from './fleet.js';
+import { ALL_KITS as KITS, fitStats } from './fleet.js';
 import { ahead, call, distance, freeSky } from './director.js';
 import { supplyForFit } from './sorties.js';
 import { spawn } from './squadron.js';
@@ -31,17 +32,6 @@ export function crossedGate(a,b,{pos,normal,radius}){
 
 function account(g){
   return g.career.to==='orbit'?g.orbit.station.hub:g.career.to;
-}
-
-function assignment(mission,a,b,normal,length){
-  if(!mission||!['survey','salvage'].includes(mission.kind))return null;
-  // A reachable dog-leg. The centre line intentionally misses both jobs.
-  const survey=mission.kind==='survey',offset=(survey?1:-1)*Math.min(620,length*.085);
-  const pos=a.map((v,i)=>v+(b[i]-v)*.44);
-  pos[0]-=normal[2]*offset;
-  pos[2]+=normal[0]*offset;
-  return {id:mission.id+'/field',name:survey?'Survey beacon':'Lost recorder',
-    pos,radius:survey?150:100};
 }
 
 function patrol(g,nose){
@@ -69,9 +59,9 @@ export function cyclePort(g,port){
 
 function activity(g,previous){
   const leg=g.career,source=g.captain;
-  const expanded=g.orbit&&g.pos[1]>10000?orbitalSites(source.world):
+  const expanded=g.orbit&&g.pos[1]>10000?(g.orbitalSignals??orbitalSites(source.world)):
     source.version===3?sitesFor(source.world):source.version===2,sensor=g.fit?.sensor??1;
-  if(!leg.departed&&distance(g.pos,leg.from==='orbit'?g.orbit.station.pos:STATIONS[leg.from].pos)>600)leg.departed=true;
+  if(!leg.departed&&distance(g.pos,leg.from==='orbit'?g.orbit.station.pos:ALL_PORTS[leg.from].pos)>600)leg.departed=true;
   function log(kind,subject,label){
     const id='v1/'+source.rev+'/'+kind+'/'+subject;
     if(leg.events.length>=MAX_EVENTS||leg.events.some(e=>e.id===id))return false;
@@ -88,8 +78,13 @@ function activity(g,previous){
   }
   // Wreck rewards use the actual swept pickup event. Discovery fields
   // also require clear sight to their centre, including near portal mouths.
+  if(g.network)leg.scanWarning=false;
   if(leg.events.length<MAX_EVENTS)for(const site of sweepDiscoveries(previous,g.pos,leg.known,expanded)){
     if(obstacle(g,g.pos,site.pos)!==null)continue;
+    if(g.network&&g.network.sites.includes(site)&&site.kind==='survey'&&g.speed>500){
+      leg.scanWarning=true;
+      continue;
+    }
     const label=site.gear?(expanded?KITS:GEAR)[site.gear].name+' kit':site.name;
     if(!log(site.kind,site.id,label))continue;
     leg.known.push(site.id);
@@ -128,13 +123,15 @@ function task(g){
 }
 
 export function beginCareerFlight(g,p,to){
-  const from=p.berth?'orbit':p.station;
+  const from=p.berth&&!Object.hasOwn(NETWORK_PORTS,p.station)?'orbit':p.station;
+  const ports=g.orbit?.surfaceOnly?[]:g.network?.stations??[];
+  if(g.network)g.orbitalSignals=[...orbitalSites(p.world),...(g.network?.sites??[])];
   const sector=WORLDS[p.version===3?p.world:'cinder'];
-  if((!sector.ports.includes(to)&&!(g.orbit&&!g.orbit.surfaceOnly&&to==='orbit'))||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
+  if((!sector.ports.includes(to)&&!ports.some(s=>s.id===to)&&!(g.orbit&&!g.orbit.surfaceOnly&&to==='orbit'))||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
     throw RangeError('Choose the booked destination');
   const remote=g.orbit?.station;
-  const a=from==='orbit'?remote.pos:STATIONS[from].pos;
-  const b=to==='orbit'?remote.pos:STATIONS[to].pos,length=distance(a,b);
+  const a=from==='orbit'?remote.pos:ALL_PORTS[from].pos;
+  const b=to==='orbit'?remote.pos:ALL_PORTS[to].pos,length=distance(a,b);
   const normal=b.map((v,i)=>(v-a[i])/length);
   const nose={x:normal[0],y:normal[1],z:normal[2]};
   const half=Math.atan2(-nose.x,-nose.z)/2;
@@ -150,6 +147,7 @@ export function beginCareerFlight(g,p,to){
     g.fit=frame;
     g.shield=frame.shield;
     c.energy=frame.energy;
+    if(frame.emitter)c.emitter=frame.emitter;
     c.unlocked=Array(14).fill(false);
   }
   c.mission=('career:v'+p.version+'/')+(p.mission?.id??from+'/'+to);
@@ -163,19 +161,25 @@ export function beginCareerFlight(g,p,to){
   c.ammo=p.ammo.slice();
   c.secondary=fitted.includes(4)?4:fitted[0]??1;
   const mission=p.mission?{id:p.mission.id,kind:p.mission.kind}:null;
-  const gates=(mission?[STATIONS[to]]:sector.ports.map(id=>STATIONS[id])).map(port=>{
+  const gates=(mission?(Object.hasOwn(NETWORK_PORTS,to)?[]:[STATIONS[to]]):sector.ports.map(id=>STATIONS[id])).map(port=>{
     const d=distance(a,port.pos);
     return gate(port,d?port.pos.map((v,i)=>(v-a[i])/d):normal);
   });
   if(remote&&!mission&&!g.orbit.surfaceOnly)gates.push({id:remote.id,port:'orbit',name:remote.name,
     pos:remote.pos,normal:remote.normal,radius:remote.radius,orbital:true});
+  for(const station of ports){
+    if(mission&&station.id!==to)continue;
+    const {id,name,pos,normal,radius}=station;
+    gates.push({id,port:id,name,pos,normal,radius,orbital:true});
+  }
   // Read-only quotes for pending earnings. No ledger mutation during flight.
   g.captain=p;
   // Sky stays fixed to the booked or initial bearing even when the pilot diverts.
   g.career={from,to,planet:p.version===3?sector.sky:to,hull:p.hull,fitted,mission,proof:null,action:null,
     cleared:!mission||mission.kind==='courier',dock:gates.find(d=>d.port===to),gates,
     departed:false,events:[],known:p.discoveries.slice(),pending:0,
-    field:assignment(mission,a,b,normal,length)};
+    field:assignment(p.mission,a,b,normal,length)};
+  if(g.network)g.career.laneEntries=0;
   if(p.version===3){
     const h=Math.hypot(nose.x,nose.z);
     g.career.departureNormal=nose.y?[nose.x/h,0,nose.z/h]:normal;
@@ -213,7 +217,7 @@ export function careerTick(g,previous,finish){
   leg.action={type:'flight',to:account(g),ticks:g.tick,hp:Math.ceil(c.hull),
     ammo:c.ammo.map((n,i)=>leg.fitted.includes(i)?n:0),
     kills:c.airKills,proof:leg.proof,lost:false};
-  if(leg.to==='orbit')leg.action.outpost=g.orbit.station.id;
+  if(arrived.orbital)leg.action.outpost=arrived.id;
   if(leg.events.length)leg.action.events=leg.events.slice();
   if(leg.from===leg.to)leg.action.returned=true;
   finish(g,'won','Docked at '+leg.dock.name);

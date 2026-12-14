@@ -69,11 +69,13 @@ export const ADMISSION=freeze(Object.fromEntries([
   'kestrel','swift','atlas','peregrine','nomad','vindicator','spectre','leviathan','wraith','sovereign'
 ].map(id=>[id,local])));
 
-export function installOrbit(g,practice=false,hull='kestrel'){
-  if(!Object.hasOwn(ADMISSION,hull))throw RangeError('Unqualified orbital airframe');
+export const CHARTER_ADMISSION=freeze({...ADMISSION,starhawk:local,pathfinder:local,corsair:local,titan:local});
+export function installOrbit(g,practice=false,hull='kestrel',charter=!!g.network){
+  const craft=charter?CHARTER_ADMISSION:ADMISSION;
+  if(!Object.hasOwn(craft,hull))throw RangeError('Unqualified orbital airframe');
   const station=stationFor(g.worldId);
-  g.orbit={version:1,domain:domainAt(g.pos[1]),ceiling:ORBIT_CEILING,station,practice,capabilities:ADMISSION[hull],crossings:0};
-  g.boxes=freeze([...g.boxes,...station.boxes]);
+  g.orbit={version:1,domain:domainAt(g.pos[1]),ceiling:ORBIT_CEILING,station,practice,capabilities:craft[hull],crossings:0};
+  g.boxes=freeze([...g.boxes,...station.boxes,...(g.network?.boxes??[])]);
 }
 
 export function updateDomain(g){

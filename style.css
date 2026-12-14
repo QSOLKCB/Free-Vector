@@ -523,3 +523,43 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
   .yd-orders{display:flex}
   .yd-panel .yd-heading>div+div{text-align:left}
 }
+
+/* Local orbital charts share one patch scale. Amber denotes physical hazards,
+   solid cyan stations carry the current berth, orange shows a selected route. */
+.pd-tabs.oc-tabs{grid-template-columns:repeat(9,minmax(0,1fr))}
+.oc-chart{background:radial-gradient(ellipse at 51% 155%,#286381,#10263f 41%,transparent 61%),
+  radial-gradient(ellipse at 30% 0,#123141,transparent 60%),#04101e}
+.oc-chart .oc-lit{stroke:#ffb075;fill:#ffd7b9}
+.oc-chart .oc-idle{stroke:#80e8ed;fill:#0b3c4d}
+.oc-chart .oc-unit{font:700 11px monospace;letter-spacing:.045em}
+.oc-chart [data-node]{cursor:pointer}
+.oc-chart [data-node]:hover{color:#ffdc98}
+.oc-heading{padding:13px 18px;border-bottom:1px solid var(--line)}
+#port .oc-heading p{margin-top:4px}
+.oc-overview .pd-courseplan{gap:12px;min-width:0}
+.oc-overview .pd-row{gap:7px}
+.oc-guide,.oc-stock{display:grid;gap:4px}
+.oc-guide{border-left:2px solid var(--ice);padding-left:12px}
+.oc-stock b{color:#f2faff}
+.oc-join{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:12px;background:linear-gradient(115deg,#104556aa,#0b243d);border:1px solid #5fd5db55}
+#port .oc-join p{margin-top:3px;font-size:.93em;line-height:1.25}
+#port .oc-join button{white-space:nowrap;padding-inline:10px;border-color:#6ce3ec99;color:#9afaff}
+@media(max-width:1120px),(max-height:720px){
+  #port .oc-tabs button{font-size:.76em;gap:5px}
+  #port .oc-tabs button svg{width:16px}
+}
+@media(max-width:970px){
+  #port .oc-tabs button svg{display:none}
+  .oc-join{gap:8px;flex-wrap:wrap}
+}
+@media(max-width:760px){
+  .pd-tabs.oc-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .oc-overview .pd-courseplan{order:-1}
+}
+@media(max-height:800px){
+  .oc-overview .pd-courseplan{gap:7px}
+  .oc-heading,.oc-join{padding-block:8px}
+  #port .oc-overview .pd-courseplan p{line-height:1.32}
+  #port .oc-overview .oc-book{padding-block:10px}
+}

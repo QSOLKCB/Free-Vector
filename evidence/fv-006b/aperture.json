@@ -1,0 +1,509 @@
+{
+  "source": "v0.6.1 unmodified station parts. Point sweep from a valid gate crossing, first 1,000 m. Bearings tested in isolation.",
+  "results": [
+    {
+      "world": "cinder",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          14185,
+          18556.25,
+          -20402.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "cinder",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "cinder",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          14895,
+          18556.25,
+          -20402.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "cinder",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "iskra",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          -2135,
+          18556.25,
+          -13822.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "iskra",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "iskra",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071333,
+        "point": [
+          -1425,
+          18556.25,
+          -13822.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "iskra",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "vesper",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          3915,
+          18556.25,
+          -7252.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "vesper",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "vesper",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          4625,
+          18556.25,
+          -7252.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "vesper",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "aurelia",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          3925,
+          18556.25,
+          -15332.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "aurelia",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "aurelia",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          4635,
+          18556.25,
+          -15332.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "aurelia",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "pelagos",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          -2755,
+          18556.25,
+          -6872.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "pelagos",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "pelagos",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          -2045,
+          18556.25,
+          -6872.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "pelagos",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "brimstone",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          -5675,
+          18556.25,
+          -12462.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "brimstone",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "brimstone",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          -4965,
+          18556.25,
+          -12462.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "brimstone",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "noctis",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          2145,
+          18556.25,
+          -12802.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "noctis",
+      "offset": [
+        -220,
+        0,
+        0
+      ],
+      "bearing": [
+        -5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    },
+    {
+      "world": "noctis",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        12000,
+        5000,
+        -18000
+      ],
+      "hit": {
+        "distanceMetres": 249.79053725071327,
+        "point": [
+          2855,
+          18556.25,
+          -12802.5
+        ],
+        "part": "habitat"
+      }
+    },
+    {
+      "world": "noctis",
+      "offset": [
+        220,
+        0,
+        0
+      ],
+      "bearing": [
+        5600,
+        5000,
+        -34000
+      ],
+      "hit": null
+    }
+  ]
+}

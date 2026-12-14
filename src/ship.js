@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Kestrel 07 and the shipyard fleet. Sections run from the nose (-Z) towards the exhausts (+Z).
 // Batch all rigid panels by finish. No loaders or per-frame geometry churn.
-import { FLEET } from './fleet.js';
+import { ALL_HULLS as FLEET } from './fleet.js';
 import { FRAMES, hardpoints } from './fleet-geometry.js';
 import * as T from '../vendor/three/three.module.min.js';
 
@@ -18,6 +18,10 @@ const liveries = {
   spectre:[0x9222df,0x35106f,'18',0xb46cff],
   leviathan:[0xffce38,0x934811,'76',0xff9d64],
   wraith:[0x10caff,0x00669b,'05',0x48dfff],
+  starhawk:[0xfc2271,0x682746,'32',0xff6ba8],
+  pathfinder:[0x35f4f9,0x067584,'48',0x5df6ff],
+  corsair:[0xcfef2b,0x557413,'16',0xcaff58],
+  titan:[0xfe6733,0x973922,'92',0xff9648],
   sovereign:[0xfce482,0xad732d,'01',0xfff092]
 };
 
@@ -365,6 +369,7 @@ export function createShip(hull='kestrel') {
 // airframe. Decorations are additional faces within the declared envelopes.
 function fleetPanels(id,h,{face,body,light,glass,decal,engine},blaze,deep,plasma){
   const armour={wraith:0x33455b,leviathan:0xadb5b2,vindicator:0x697786,
+    starhawk:0x8995ae,pathfinder:0xffeecc,corsair:0x4c5862,titan:0x9cabb7,
     sovereign:0x434356,nomad:0xfff2e0}[id]??white;
   const skin=[armour,armour,edge,graphite,graphite],rim=[blaze,blaze,deep,graphite,black];
   body(0,h.body,h.body.slice(1).map((_,i)=>i===0?rim:skin));

@@ -57,3 +57,9 @@ uv run --no-project python scripts/frames-exact.py --reference /path/to/INVARIAN
 ~~~
 
 Use the published budgets when comparing platforms. Measured residuals describe this finite run. A sign, threshold classification after a hypothetical re-import, or last decimal place may vary on another runtime. No claim of universal floating-point equivalence, global coverage or mathematical novelty is made.
+
+## Orbital Network qualification
+
+No enlargement of the coordinate envelope was necessary. A charter uses the volume above and north of each original relay, leaving the same origin and ceiling. The exchange has a local translation of (−5600, 5000, −34000) metres from that relay. The yard has (+5600, 5000, −34000). The exchange to yard axis is east. Lane progress is the signed dot product of the patch displacement from the entrance with the directed unit axis. Reversing endpoints changes the traversal direction while preserving the physical route ID.
+
+The [survey](../scripts/orbital-survey.js) checks 75,600 forward frame cases in 1,008 layouts using independent meridian constants, with 1e−7 m position and 1e−9 m/s velocity budgets. A separate impact oracle has a 1e−8 fraction budget. Neither tolerance authorises a different gate, lane, reward or collision decision. The Vesper 12,000 m point still reconstructs just below the threshold. All discrete decisions remain in authoritative patch coordinates. Read [geometry and retained failures](ORBITAL-GEOMETRY.md) before moving either endpoint.

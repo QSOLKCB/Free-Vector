@@ -75,7 +75,7 @@ function* combatSymbols(g,view,metresPerPixel) {
 }
 
 function orbitMarks(g){
-  return g.orbit&&!g.career.mission?orbitalSites(g.worldId).filter(s=>!g.career.known.includes(s.id)):[];
+  return g.orbit&&!g.career.mission?(g.orbitalSignals??orbitalSites(g.worldId)).filter(s=>!g.career.known.includes(s.id)):[];
 }
 
 export function selectPoint(g,view,u,v,threshold) {
@@ -231,6 +231,18 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     const [px,py]=at(g.pos[0],g.pos[2]);
     const route=g.route||[],active=route[g.progress];
     const projectTarget=t=>at(t.pos[0],t.pos[2]);
+    if(g.network&&high){
+      // Project the actual rock envelopes and the trimmed lane endpoints.
+      for(const rock of g.network.rocks){
+        const [x,y]=projectTarget(rock);
+        if(visible(x,y))circle(x,y,Math.max(1.5,rock.radius*side/view.span),amber,1,true);
+      }
+      for(const l of g.network.lanes){
+        const a=at(l.start[0],l.start[2]),b=at(l.end[0],l.end[2]);
+        path([...a,...b],'#2cefeeab',2);
+        for(const [x,y] of [a,b])circle(x,y,4,ice,1.6);
+      }
+    }
     const targets=g.targets.filter(t=>t.hp);
     const objective=g.combat?objectivePriority(g):active||targets[0];
     const target=g.waypoint||objective;
@@ -327,7 +339,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
         const size=gate===dock?13:9;
         if(gate.orbital){
           circle(x,y,size+5,ice,1);
-          if(!wide)text(gate.name.toUpperCase()+'  ↑18.5',x+size+10,y,12,ice);
+          if(!wide)text(gate.name.toUpperCase()+'  ↑'+(gate.pos[1]/1000).toFixed(1),x+size+10,y,12,ice);
         }
         circle(x,y,size,'#092334',5);
         circle(x,y,size,gate===dock?(cleared?ice:amber):white,2);
@@ -339,7 +351,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       }
       for(const site of orbitMarks(g)){
         const [x,y]=projectTarget(site);
-        if(!visible(x,y)||wide)continue;
+        if(!visible(x,y)||(wide&&!g.network))continue;
         diamond(x,y,7,mint);
         if(hover&&Math.hypot(x-hover.x,y-hover.y)<=closest)tooltip={name:site.name+' · '+site.pos[1]+' m',x,y};
       }
@@ -394,18 +406,20 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(high&&!g.career.mission&&!g.orbit.surfaceOnly){
       const leg=g.career;
       const descent=leg.dock.orbital?leg.gates.find(p=>p.port===g.orbit.station.hub):leg.dock;
-      const list=[leg.gates.find(p=>p.orbital),descent,...orbitalSites(g.worldId)];
-      text('SERVICE CORRIDOR',right,top+179,14,ice);
+      const list=g.network?[...leg.gates.filter(p=>p.orbital),descent,...g.network.sites]:
+        [leg.gates.find(p=>p.orbital),descent,...orbitalSites(g.worldId)];
+      const row=(side-356)/list.length;
+      text(g.network?'ORBITAL NETWORK':'SERVICE CORRIDOR',right,top+179,14,ice);
       text('LIMIT 30 KM',right+width,top+179,13,faint,'right');
       list.forEach((t,i)=>{
-        const y=top+198+i*gap,logged=leg.known.includes(t.id);
-        const label=i===0?'↑ '+t.name:i===1?'↓ '+t.name:t.kind+' · '+t.name.split(' · ').at(-1);
-        button(label.toUpperCase(),right,y,width,gap-4,()=>{
-          if(i<2)cyclePort(g,t.port);
+        const y=top+198+i*row,logged=leg.known.includes(t.id);
+        const label=t.port?(t.orbital?'↑ ':'↓ ')+t.name:t.kind+' · '+t.name.split(' · ').at(-1);
+        button(label.toUpperCase(),right,y,width,row-4,()=>{
+          if(t.port)cyclePort(g,t.port);
           else g.waypoint={name:t.name,pos:t.pos.slice(),discovery:t.id};
           view=viewport(view.extent,t.pos[0],t.pos[2],12288);
-        },logged?faint:i<2?white:mint,'left');
-        text(logged?'LOGGED':(t.pos[1]/1000).toFixed(2)+' KM',right+width-12,y+gap/2-2,12,ice,'right');
+        },logged?faint:t.port?white:mint,'left');
+        text(logged?'LOGGED':(t.pos[1]/1000).toFixed(2)+' KM',right+width-12,y+row/2-2,12,ice,'right');
       });
     }else if(g.terrain.region){
       text('REGIONS     '+g.visited.length+' / 5',right,top+179,14,ice);
@@ -445,7 +459,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     const legend=g.combat
       ? [['CORE',contactColor],['SUPPLY',pickupColor],['OBJECTIVE',amber],[traffic?'MARK':'PILOT / MARK',ice]]
       : [['SITE',white],['FOUND',mint],['OBJECTIVE',amber],['PILOT / MARK',ice]];
-    if(traffic)legend.push(['DOMINION',hostileColor],['UNION',civilianColor]);
+    if(traffic)legend.push([g.network&&high?'HOSTILE':'DOMINION',hostileColor],['UNION',civilianColor]);
     for(const [i,[label,color]] of legend.entries()){
       const x=left+i*side/legend.length, y=bottom+29;
       if(i>=4)trafficGlyph(path,x+6,y,5,i===4);
@@ -604,7 +618,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       game=g;
       if(g.under&&(g.under.inside||g.under.goal))show(g.under.near);
       view=g.orbit&&g.pos[1]>=10000?
-        viewport(g.terrain.extent,g.pos[0],g.pos[2],Math.max(26000,2.3*Math.hypot(
+        viewport(g.terrain.extent,g.pos[0],g.pos[2],Math.max(g.network?88000:26000,2.3*Math.hypot(
           g.orbit.station.pos[0]-g.pos[0],g.orbit.station.pos[2]-g.pos[2]))):
         g.combat?viewport(g.terrain.extent,g.pos[0],g.pos[2],8192):viewport(g.terrain.extent||9000);
       sheet=document.createElement('canvas');

@@ -1,7 +1,7 @@
 // Presentation only. Each frame is reconstructed from the tick and two short
 // event histories. No visual callback can hit a target or finish a mission.
 import * as T from '../vendor/three/three.module.min.js';
-import { ARSENAL } from './armoury.js';
+import { ARSENAL, EMITTERS } from './armoury.js';
 import { CELL } from './terrain.js';
 import { createTrafficView } from './traffic-view.js';
 import { onStation } from './combat-instruments.js';
@@ -165,18 +165,19 @@ export function createCombatView(scene,glow){
     attitude=q;
   }
   function projectile(s,camera,player){
-    const w=s.weapon, c=ARSENAL[w].color;
+    const w=s.weapon, c=(s.emitter?EMITTERS[s.emitter]:ARSENAL[w]).color;
     direction.fromArray(s.vel).normalize();
     origin(s.pos,rotation.setFromUnitVectors(forward,direction));
     // Clip the luminous volumes to avoid a near-camera whiteout on launch.
     const range=anchor.distanceTo(camera.position), clearance=anchor.distanceTo(offset.fromArray(player));
     if(clearance<10||range<20)return;
-    const r=size[w]*clamp(range/96), len=Math.min(streak[w],clearance-9);
+    const r=size[w]*clamp(range/96), len=Math.min(s.emitter==='daystar'?168:streak[w],clearance-9);
     part(beam,c,0,0,-len/2,r*1.15,r*1.15,len);
     if(w!==7)part(shard,white,0,0,0,r,r,w<3?r*6:r*1.7);
     // A dark core reads through the Singularity's displaced halo.
     part(flare,c,0,0,w===7?-3*r:-r,8*r,8*r,1);
     if(w===1){
+      if(s.emitter==='daystar')ring(c,1.7*r,time*4);
       part(beam,c,0,0,-len*.35,2*r,2*r,len*.7);
     }else if(w===2){
       for(const side of [-1,1]){

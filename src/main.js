@@ -621,6 +621,7 @@ function depthReport(){
     objective:game.living.objective});
 }
 window.flightReport=()=>({
+  lane:game.lane?{id:game.lane.id,from:game.lane.from,to:game.lane.to,length:game.lane.length,distance:game.lane.distance}:null,
   orbit:structuredClone(game.orbit??null),ascensionLog:structuredClone(ascensionLog),
   survey:frameReport(game,view.camera),
   worldId:game.worldId??null,planet:game.career?.planet??null,player:structuredClone(desk.player()),career:structuredClone(game.career??null),
@@ -645,7 +646,7 @@ function tick(){
     notice(written?'Story checkpoint saved':'Checkpoint unavailable on disk');
   }
   for(const e of game.events){
-    if(game.orbit&&['domain','discover','hit','destroy','pickup','won','lost','impact'].includes(e.type))logAscent(e);
+    if(game.orbit&&['domain','laneEnter','laneExit','discover','hit','destroy','pickup','won','lost','impact'].includes(e.type))logAscent(e);
     audio.cue(e.type,e,game);
     view.event(e,game.tick,game);
     hud.event(e,game.tick);

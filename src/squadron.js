@@ -247,7 +247,10 @@ function command(g,active,traffic,posts,player){
     for(const t of group){
       let cargo=null;
       if(t.order==='escort'){
-        for(const other of convoy)if(!cargo||distance(t.pos,other.pos)<distance(t.pos,cargo.pos))cargo=other;
+        for(const other of convoy){
+          if(t.escortId&&t.escortId!==other.id)continue;
+          if(!cargo||distance(t.pos,other.pos)<distance(t.pos,cargo.pos))cargo=other;
+        }
       }
       decide(g,t,group,sight,cargo,cfg.period);
     }
@@ -421,4 +424,12 @@ export function squadTick(g,previous,damage){
 // Commit route progress only after all sides' projectiles have resolved.
 export function settleArrivals(g,traffic){
   for(const t of traffic)if(t.hp&&!t.arrived&&t.route.length)arrival(g,t);
+  if(g.network&&g.waypoint?.object){
+    const id=g.waypoint.object;
+    if(id.startsWith('packet:v1/')||id.startsWith('corsair:v1:')||id.startsWith('customs:v1/')){
+      const craft=traffic.find(t=>t.id===id&&t.hp&&!t.arrived)??g.combat.freighters.find(t=>t.id===id);
+      if(craft)g.waypoint.pos=craft.pos.slice();
+      else g.waypoint=null;
+    }
+  }
 }
