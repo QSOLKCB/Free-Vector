@@ -1,5 +1,9 @@
 # Shipped assets and dependencies
 
+## FV-005C · Controls
+
+The controller panel and map cursor use native HTML, CSS and canvas rendering. No vendor logos, fonts or button artwork were added. [The source assessment](CONTROLLER-SOURCES.md) records the existing menu adaptation and new confirmation pattern. Both carry Apache-2.0 headers. The offline guide retains the donor notice. Evidence screenshots are captures of this game with simulated devices.
+
 | Item | Origin and method | Terms |
 | --- | --- | --- |
 | Planetary skies | Original [palettes](../src/planets.js), procedurally lit concourse portraits and [celestial shader](../src/planet-sky.js). The game reuses its existing noise textures and meshes. [Gameplay captures](../evidence/planetary-skies/) come from the offline build. | Project Apache-2.0 |

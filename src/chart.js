@@ -4,7 +4,7 @@ import { cyclePort } from './career-flight.js';
 import {
   contactColor, pickupColor, pickupLabel, hostile, trafficGlyph, hostileColor, civilianColor, affiliation, objectivePriority, onStation,
 } from './combat-instruments.js';
-import { drawDepthChart, portalSymbols, underground } from './depth-chart.js';
+import { chartProjection, drawDepthChart, portalSymbols, underground } from './depth-chart.js';
 import { HUBS, REGIONS } from './atlas.js';
 
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
@@ -147,6 +147,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
   let game,view,sheet,raster,layout,drag,hover,frame;
   const buttons=[];
   let depth=null,cut=null;
+  let cursor=null, motion=null;
   function show(id,level=null){
     depth=id;
     cut=level;
@@ -155,12 +156,24 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
   function request(){
     if(!frame)frame=requestAnimationFrame(()=>{frame=0;render();});
   }
+  function reticle(){
+    if(!cursor)return;
+    const {x,y}=hover;
+    for(const [color,width] of [['#01141f',5],[white,2]]){
+      circle(x,y,10,color,width);
+      for(const i of [-1,1]){
+        path([x+6*i,y,x+17*i,y],color,width);
+        path([x,y+6*i,x,y+17*i],color,width);
+      }
+    }
+  }
   function render(){
     const g=game;
     const {w,h}=setup(true);
     const side=Math.min(h-130,w-424,760),left=(w-side-360)/2,top=(h-side)/2;
     const right=left+side+22,width=338;
     layout={w,h,x:left,y:top,wMap:side};
+    if(cursor)hover={x:left+side*cursor.u,y:top+side*cursor.v};
     const at=(x,z)=>{const [u,v]=project(view,x,z);return [left+u*side,top+v*side];};
     const visible=(x,z)=>x>=left&&x<=left+side&&z>=top&&z<=top+side;
     function rect(x,y,a,b,col){c.fillStyle=col;c.fillRect(x,y,a,b);}
@@ -180,7 +193,8 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     buttons.length=0;
     rect(0,0,w,h,'rgba(1,11,19,.94)');
     if(depth){
-      drawDepthChart({c,g,left,top,side,right,width,text,rect,button,buttons,circle,line:path,hover,depth,show,cut});
+      drawDepthChart({c,g,left,top,side,right,width,text,rect,button,buttons,circle,line:path,hover,depth,show,cut,pad:!!cursor});
+      reticle();
       canvas.style.cursor=buttons.some(b=>inside(hover,b))?'pointer':'default';
       return;
     }
@@ -334,6 +348,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     }
     c.restore();
     c.strokeStyle='#74bcc7';c.lineWidth=1;c.strokeRect(left,top,side,side);
+    reticle();
 
     rect(right,top,width,151,panel);
     const cx=right+16,color=g.waypoint?ice:amber;
@@ -380,12 +395,14 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     button('PILOT',right+110,bottom-138,104,40,()=>{view=viewport(view.extent,g.pos[0],g.pos[2],8192);});
     button('−',right+220,bottom-138,56,40,()=>{view=zoom(view,2);});
     button('+',right+282,bottom-138,56,40,()=>{view=zoom(view,.5);});
-    text('DRAG  Pan    SCROLL  Zoom',right,bottom-71,14,white);
+    text(cursor?'MOVE TO EDGE  Pan   LB/RB  Zoom':'DRAG  Pan    SCROLL  Zoom',right,bottom-71,14,white);
     if(g.under){
       button('FACILITY MAP',right+203,bottom-59,135,37,()=>show(g.waypoint?.facility||g.under.near));
-      text(g.career&&!g.career.mission?'○ CHOOSE SERVICE GATE':'□ PORTAL  /  CLICK TO MARK',right,bottom-42,13,ice);
-    }else text('CLICK  Set waypoint',right,bottom-45,14,white);
-    text('ESC  Return to pause menu',right,bottom-11,14,ice);
+      const open=g.career&&!g.career.mission;
+      const guide=open?'○ CHOOSE SERVICE GATE':'□ PORTAL  /  CLICK TO MARK';
+      text(cursor?'A  Mark   X  Clear'+(open?'   L3  Gate':''):guide,right,bottom-42,13,ice);
+    }else text(cursor?'A  Mark   X  Clear':'CLICK  Set waypoint',right,bottom-45,14,white);
+    text(cursor?(g.under?'Y  Facility    B  Back':'B  Back'):'ESC  Return to pause menu',right,bottom-11,14,ice);
 
     const legend=g.combat
       ? [['CORE',contactColor],['SUPPLY',pickupColor],['OBJECTIVE',amber],[traffic?'MARK':'PILOT / MARK',ice]]
@@ -405,6 +422,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       hover&&visible(hover.x,hover.y)?'crosshair':'default';
   }
   function pointer(e){
+    cursor=motion=null;
     const box=canvas.getBoundingClientRect();
     const x=(e.clientX-box.left)*layout.w/box.width,y=(e.clientY-box.top)*layout.h/box.height;
     const u=(x-layout.x)/layout.wMap,v=(y-layout.y)/layout.wMap;
@@ -433,13 +451,91 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(!drag||drag.id!==e.pointerId)return;
     if(e.type==='pointerup'){
       move(e);
-      if(!drag.moved&&hover.onMap){
-        const pin=selectPoint(game,view,hover.u,hover.v,13*view.span/layout.wMap);
-        if(pin.port)cyclePort(game,pin.port);
-        else game.waypoint=pin;
-      }
+      if(!drag.moved&&hover.onMap)mark(hover);
     }
     drag=null;request();
+  }
+  function mark({u,v}){
+    const pin=selectPoint(game,view,u,v,13*view.span/layout.wMap);
+    if(pin.port)cyclePort(game,pin.port);
+    else game.waypoint=pin;
+  }
+  // A pad owns a normalised cursor, never a second source of waypoints.
+  // Start on a real station on the schematic, including on a vertical lift.
+  function startCursor(){
+    if(!depth)return {u:.5,v:.5};
+    const f=game.under.facilities[depth],side=layout.wMap;
+    const node=game.under.near===depth?game.under.node:'approach';
+    const [x,y]=chartProjection(f,0,0,side,cut!==null)(f.nodes[node]||f.nodes.approach);
+    return {u:x/side,v:y/side};
+  }
+  function moveCursor(dx,dy,now){
+    // Nudge six logical pixels per tap, then repeat by elapsed time.
+    // Cap catch-up after suspension below the station picking radius.
+    let px=6;
+    if(motion&&motion.dx===dx&&motion.dy===dy){
+      if(now<motion.repeat)return false;
+      const pulses=1+Math.floor((now-motion.repeat)/20);
+      motion.repeat+=pulses*20;
+      px*=Math.min(2,pulses);
+    }else motion={dx,dy,repeat:now+140};
+    const scale=px/(layout.wMap*Math.hypot(dx,dy));
+    let u=cursor.u+dx*scale,v=cursor.v+dy*scale;
+    if(!depth&&(u<0||u>1||v<0||v>1)){
+      // Page the relief half a sheet at a time. Keep the world point
+      // under the cursor and avoid regenerating the raster every frame.
+      const [x,z]=unproject(view,u,v);
+      const {extent,span}=view;
+      const next=viewport(extent,u<0||u>1?x:view.x,v<0||v>1?z:view.z,span);
+      if(next.x!==view.x||next.z!==view.z)view=next;
+      [u,v]=project(view,x,z);
+    }
+    cursor={u:clamp(u,0,1),v:clamp(v,0,1)};
+    return true;
+  }
+  function padMap({held,pressed},now=performance.now()){
+    if(!game||drag)return;
+    const dx=Number(held.has('right'))-Number(held.has('left'));
+    const dy=Number(held.has('down'))-Number(held.has('up'));
+    if(!dx&&!dy)motion=null;
+    if(!pressed.size&&!dx&&!dy)return;
+    cursor??=startCursor();
+    if(dx||dy){
+      if(!moveCursor(dx,dy,now))return;
+    }else if(pressed.size===1){
+      const key=pressed.values().next().value;
+      if(key==='clear')game.waypoint=null;
+      if(key==='port'&&cyclePort(game)){
+        show(null);
+        const [x,,z]=game.career.dock.pos;
+        view=viewport(view.extent,x,z,8192);
+        cursor=startCursor();
+      }
+      if(key==='layer'&&game.under){
+        show(depth?null:game.waypoint?.facility||game.under.near);
+        cursor=startCursor();
+      }
+      if(key==='tabLeft'||key==='tabRight'){
+        const next=key==='tabRight';
+        if(depth){
+          const ids=Object.keys(game.under.facilities);
+          show(ids[(ids.indexOf(depth)+ids.length+(next?1:-1))%ids.length]);
+          cursor=startCursor();
+        }else{
+          const anchor=unproject(view,cursor.u,cursor.v);
+          view=zoom(view,next ? .5 : 2,cursor.u,cursor.v);
+          const [u,v]=project(view,...anchor);
+          cursor={u,v};
+        }
+      }
+      if(key==='use'){
+        if(depth){
+          const p={x:layout.x+cursor.u*layout.wMap,y:layout.y+cursor.v*layout.wMap};
+          buttons.find(b=>inside(p,b))?.fn();
+        }else mark(cursor);
+      }
+    }
+    render();
   }
   function wheel(e){
     e.preventDefault();
@@ -458,6 +554,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(frame)cancelAnimationFrame(frame);
     frame=0;
     show(null);
+    cursor=motion=null;
     game=sheet=view=raster=drag=hover=layout=null;
     buttons.length=0;
     canvas.style.pointerEvents=canvas.style.cursor=canvas.style.touchAction='';
@@ -479,5 +576,5 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     }
     render();
   }
-  return {map,closeMap};
+  return {map,closeMap,padMap};
 }

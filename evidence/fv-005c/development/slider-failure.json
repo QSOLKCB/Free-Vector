@@ -1,0 +1,24 @@
+{
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "errors": [
+    "Page.fill: Error: Malformed value\nCall log:\n  - waiting for locator(\"#device-dead\")\n    - locator resolved to <input min=\"0\" max=\".8\" step=\".01\" type=\"range\" id=\"device-dead\"/>\n    - fill(\"0.10\")\n  - attempting fill action\n    - waiting for element to be visible, enabled and editable\n"
+  ],
+  "inputs": "Synthetic raw Gamepad API, real controls panel, pointer, keyboard and browser flight",
+  "offline": true,
+  "physical": "NOT RUN",
+  "quality": "retro",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "buttons.jpg": "9fff8db555512e657b88c37be92ca3bb653fc7eac2e1e9be92866c2b6559ec56",
+    "failure.jpg": "a2b92cb6ee4f112c472a7996db46ead1fa773f1b8e003a856303cf0db42cb41d"
+  },
+  "status": "FAIL",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "bb7eb90c8bcdbe3be04123709da7190270652dfc740f10b870d56849f124c450"
+}

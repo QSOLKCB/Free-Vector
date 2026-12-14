@@ -327,3 +327,71 @@ output{min-width:42px;text-align:right}
   #port .pd-world-name{font-size:18px}
   .pd-world img{max-width:54%;mask-image:linear-gradient(90deg,transparent,#000 60%)}
 }
+
+/* Universal Pilot · compact live input monitor and calibration bench */
+.panel:has(#config:not([hidden]) #device-deck){width:min(830px,94vw);padding:clamp(16px,3vh,30px)}
+.panel:has(#device-deck) :is(.tabs,#actions){margin-top:12px}
+#device-deck{font-size:13px;line-height:1.4;color:#d7e6ee;--rim:#94e4ff35}
+#device-deck p{margin:8px 0 0;color:#b7cfdb}
+#device-deck small{font-size:12px;letter-spacing:.12em}
+#device-deck button{min-height:35px;min-width:0;padding:4px 12px;letter-spacing:.06em;font-size:11px;text-align:center}
+#device-deck button:disabled{cursor:default;opacity:.46}
+#device-deck select{height:35px;font:600 13px Arial,sans-serif;text-transform:none;text-overflow:ellipsis}
+#device-deck :is(select,input){min-width:0;max-width:100%;accent-color:var(--ice)}
+.dc-top,#device-routing{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
+#device-routing{margin-top:10px}
+.dc-grid{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);margin-top:12px;gap:16px}
+.dc-monitor,#device-help{background:linear-gradient(125deg,#113646,#07131f);border:1px solid var(--rim);border-left:3px solid var(--ice);padding:14px 16px}
+#device-help{margin-top:12px;padding:24px;font-size:15px}
+#device-state{float:right;color:#fdb689;font-size:11px;letter-spacing:.04em}
+#device-source{width:100%}
+.dc-readout,#device-held{font:13px monospace}
+.dc-readout,.dc-line,.dc-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.dc-readout{margin:12px 0 8px}
+.dc-readout b,#device-status{color:var(--ice)}
+#device-meters{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;max-height:114px;overflow:auto;scrollbar-width:thin}
+#device-meters div{display:flex;gap:5px;align-items:center;justify-content:space-between;font:11px monospace;color:#99b5c6}
+#device-meters div.chosen{color:var(--ice);font-weight:bold}
+#device-meters meter{width:100%;min-width:0;height:17px}
+#device-meters meter::-webkit-meter-bar{background:#05111b;border-color:#ade1ed26}
+#device-meters meter::-webkit-meter-optimum-value{background:#468598}
+#device-meters .chosen meter::-webkit-meter-optimum-value{background:var(--ice)}
+#device-held{margin-top:10px;padding-top:10px;border-top:1px solid var(--rim);color:#ffb890;max-height:55px;overflow:auto}
+#device-deck #device-test{width:100%;margin-top:10px;min-height:30px}
+#device-test[aria-pressed=true]{color:#ffb890;border-color:var(--hot)}
+#device-settings{min-width:0;padding-top:4px}
+#device-settings label{border:0;min-height:34px}
+#device-settings input[type=range]{width:55%}
+#device-button-panel label{margin:8px 0}
+#device-button-panel select{width:70%}
+.dc-line select{flex:1}
+.dc-triplet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.dc-triplet input{background:#071520;color:var(--ice);border:1px solid var(--rim);padding:5px 8px;width:100%;font:600 13px monospace}
+#device-deck .dc-triplet button{width:100%;min-height:28px;margin-top:3px;font-size:10px;padding:4px}
+.dc-actions{margin-top:12px;border-top:1px solid var(--rim);padding-top:12px;flex-wrap:wrap}
+.dc-actions button{flex:auto}
+#device-status{margin-top:9px;font-size:13px;overflow-wrap:anywhere}
+@media(max-width:660px){
+  #config .tabs{flex-wrap:wrap}
+  .dc-grid{grid-template-columns:minmax(0,1fr)}
+  .dc-top,#device-routing{grid-template-columns:minmax(0,1fr) auto}
+  #device-slot,#device-target{grid-column:1/-1}
+}
+
+/* A browser may keep pointer focus styling when a pilot switches to a pad. */
+body.pad-active :is(button,select,input,.pd-journal):focus{
+  outline:3px solid #86f9ff;outline-offset:-3px;box-shadow:0 0 15px #42dcff48;
+}
+body.pad-active nav button:focus{background:#164354;border-color:var(--ice);color:white}
+.pd-controls{display:none}
+body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 monospace;letter-spacing:.04em}
+.pilot-confirm{
+  width:min(470px,90vw);background:linear-gradient(140deg,#102634,#051320);
+  border:1px solid #44707f;border-top:3px solid var(--hot);color:#f4faff;
+  padding:clamp(18px,3vw,32px);box-shadow:0 18px 70px #01060bc9;
+}
+.pilot-confirm::backdrop{background:#000c18b8;backdrop-filter:blur(4px)}
+.pilot-confirm h2{font-size:clamp(20px,3vw,31px);margin:0 0 12px;text-transform:uppercase}
+.pilot-confirm p{line-height:1.5;color:#cbdfed;margin:0 0 20px}
+.pilot-confirm .pd-row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.pilot-confirm button{padding:12px 20px}

@@ -1,0 +1,25 @@
+{
+  "backup": {
+    "identicalRestore": true,
+    "reset": true,
+    "revisions": 1,
+    "sha256": "b8dcd48a203d36c7169460e30084c70b362830270d4044a02cb4e95ccc135981",
+    "tamperedBalance": "rejected"
+  },
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "inputs": "Playwright mouse and keys, no state edits or clock control",
+  "offline": true,
+  "quality": "classic",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {},
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "a21c2ac0761e35620e70b053055db7873905c4c940aa4edcec3ada497d0000f3"
+}

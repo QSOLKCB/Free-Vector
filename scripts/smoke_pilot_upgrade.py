@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Reopen an unmodified v0.5.1 booking after replacing the game in place."""
+"""Reopen an unmodified v0.5.1 or v0.5.2 booking after replacing the game in place."""
 import argparse
 from hashlib import sha256
 import json
@@ -17,8 +17,9 @@ from smoke_underworld import FLAGS
 def check(page, path, args, report):
     previous = args.previous.read_bytes()
     report["previous"] = sha256(previous).hexdigest()
-    require(report["previous"] == "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0",
-            "Use the merged v0.5.1 portable build")
+    require(report["previous"] in ("8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e",
+                                   "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"),
+            "Use the merged v0.5.1 or v0.5.2 portable build")
     path.write_bytes(read_game(previous))
     page.goto(path.as_uri())
     enter(page, "#career")

@@ -5,6 +5,7 @@ import { PORTS } from './ports.js';
 import { PLANETS } from './planets.js';
 import { REGIONS } from './atlas.js';
 import { createWorld } from './terrain.js';
+import { confirmOrder } from './confirm.js';
 import { portControls } from './port-controls.js';
 import { DISCOVERIES } from './discoveries.js';
 import { EVENT_PAY, MAX_EVENTS } from './career-data.js';
@@ -234,7 +235,7 @@ function profile(id) {
 
 export function showPort(root,{
   player:p, tab='overview', to='outpost', message='', busy=false, volatile=false,
-  perform, depart, leave, selectTab, download, restore, reset, receipts=[], portKey='N',
+  perform, depart, leave, selectTab, download, restore, reset, backup, recover, receipts=[], portKey='N',
 }) {
   const here=PORTS[p.station], hull=HULLS[p.hull], job=p.mission, board=job?[]:offers(p);
   const destinations=ports.filter(stop=>stop!==here);
@@ -335,7 +336,8 @@ export function showPort(root,{
           <p>${j.description} ${j.kind==='patrol'?'Includes combat in Peaceful.':''}</p>
           <div class="pd-row pd-last"><span>${PORTS[j.to].name} · ${PLANETS[j.to].name} · ${distance(here.id,j.to)}</span>
             ${job?button('abandon','Cancel job',()=>{
-              if(confirm('Cancel '+j.name+'? You forfeit payment and lose up to 4 reputation with '+FACTIONS[j.faction].name+'.'))perform({type:'abandon'},tab,to);
+              confirmOrder(root,'Cancel job?',j.name+' · Forfeit payment and lose up to 4 reputation with '+FACTIONS[j.faction].name+'.',
+                'Cancel job',()=>perform({type:'abandon'},tab,to),'Keep job');
             }):button('accept-'+i,'Accept',()=>perform(take,'overview',j.to),reason.ok?'':reason.text)}
           </div>${reason&&!reason.ok?'<p class="pd-sun">'+text(reason.text)+'</p>':''}
         </div>`;
@@ -382,7 +384,8 @@ export function showPort(root,{
           ${shed.length?'<p class="pd-sun">Sells '+shed.join(', ')+'</p>':''}
           ${trial&&!trial.ok&&h.ports.includes(here.id)?'<p>'+text(trial.text)+'</p>':''}
           ${button('hull-'+id,active?'Flying now':net<0?'Receive '+credits(-net):'Trade · '+credits(net),()=>{
-            if(confirm('Trade '+hull.name+' for '+h.name+'? '+(shed.length?'Also sell '+shed.join(', ')+'. ':'')+(net<0?'Receive '+credits(-net):'Pay '+credits(net))))perform(action,tab,to);
+            confirmOrder(root,'Trade airframes?',hull.name+' → '+h.name+'. '+(shed.length?'Also sell '+shed.join(', ')+'. ':'')+
+              (net<0?'Receive '+credits(-net):'Pay '+credits(net))+'.','Trade in',()=>perform(action,tab,to));
           },active?'Already owned':trial.ok?'':trial.text,'pd-last')}
         </div>`;
       }).join('')}</div>`;
@@ -415,7 +418,8 @@ export function showPort(root,{
       return `<p title="${text(r.id)}">${text(r.text)}${lines?'<br><span class="pd-ice">'+lines+'</span>':''}</p>`;
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
-      ${button('export','Export save',download)}${button('import','Import',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
+      ${button('export','Export save',download)}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
           <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Next level',next?credits(next):'Maximum')}${metric('Ports',p.visited.length+' / '+ports.length)}</div>
@@ -432,7 +436,7 @@ export function showPort(root,{
       </div>
       <div class="pd-hold"><b class="pd-label">In transit · Scheduled freight</b>
       ${p.transit.map(t=>`<span>${GOODS[t.good].name} × ${t.qty} → ${PORTS[t.to].name}</span>`).join('')||'No freight in transit'}</div>
-      <p>Export a backup before changing browsers, moving an offline copy or starting a new pilot.</p>`;
+      <p>Local backup keeps one copy ${volatile?'until this page closes':'in this browser'}. You cannot roll back a pilot’s transactions. Export a file before moving the game.</p>`;
   }
 
   const sections={overview,intel,contracts,market,shipyard,outfit,log};
@@ -463,7 +467,8 @@ export function showPort(root,{
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</button>`).join('')}
     </div>
     <div class="pd-body">
-      <div role="status" id="port-message">${volatile?'<b class="pd-sun">Session only · Export a backup in Logbook. </b>':''}${text(message||tips[tab]||'')}${landing?' · '+landing:''}</div>
+      <div role="status" id="port-message">${volatile?'<b class="pd-sun">Session only · Export a backup in Logbook. </b>':''}${text(message||tips[tab]||'')}${landing?' · '+landing:''}
+        <span class="pd-controls">↑ ↓ Focus · ← → Adjust · Shoulders switch tabs · Confirm once per order</span></div>
       ${sections[tab]()}
     </div>
   </div>`;

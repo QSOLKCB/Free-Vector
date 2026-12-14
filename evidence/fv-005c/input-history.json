@@ -1,0 +1,95 @@
+{
+  "format": "free-vector.input-history.v1",
+  "runtime": "Bun 1.4.5",
+  "status": "PASS",
+  "scope": "Synthetic normalized commands, fixed seed, profile and tick order. Physical hardware NOT RUN.",
+  "seed": 49619,
+  "hz": 120,
+  "ticks": 192,
+  "rigs": [
+    "keyboard + mouse",
+    "standard",
+    "generic",
+    "HOTAS + pedals",
+    "HOSAS",
+    "mixed"
+  ],
+  "schedules": {
+    "hz30": [
+      4
+    ],
+    "hz120": [
+      1
+    ],
+    "hz240": [
+      0.5
+    ],
+    "uneven": [
+      0.5,
+      1.5,
+      3,
+      3
+    ]
+  },
+  "flights": [
+    {
+      "handling": "fv004",
+      "reference": {
+        "initial": "e15eaa26331adb8a0e01f9ad41f74a3e6354f3455049666b9884eaf96ba0fa66",
+        "commands": "1d52e7097b8fc1d53a2024d1e09d63fcdbfb0c5def1d685169e2226f3936d016",
+        "trajectory": "6a5defb8dc9fb29fadbf853c9d7ce3a5c980a4734a899a2ae6b9e6b33da81a9d",
+        "final": "bf383daa6abd0221b5233c33303180b1ed2170ea0e17c15b9d1d8f7548d35b16"
+      },
+      "comparisons": 24
+    },
+    {
+      "handling": "classic-v1",
+      "reference": {
+        "initial": "e0a9c1ecd1cb0d2cdc42237b9d11d662ff7c8bff0fcbef7ff462f7c20493d127",
+        "commands": "1d52e7097b8fc1d53a2024d1e09d63fcdbfb0c5def1d685169e2226f3936d016",
+        "trajectory": "0723e6b851823e6c4f611065c40886aecf0db39d036b2ecca412d07909ecfe4c",
+        "final": "5e1a8aaa6c38e805286aef24d714d61131a5ae4811d75de11e6ffeeaf57b8a36"
+      },
+      "comparisons": 24
+    }
+  ],
+  "arbitration": [
+    0,
+    -0.25,
+    -0.25,
+    0.25,
+    -1
+  ],
+  "lever": {
+    "ticks": 640,
+    "commands": "121a65e3a0a758676a6a86dc9b33e18ea5771aa7da9bd73c9db8751e797d5deb",
+    "final": "8bdda5ab2c15efb7805d0d949526fea173453320109d932121d56082d64b77a7",
+    "ticksPerSample": [
+      1,
+      4
+    ]
+  },
+  "sampling": {
+    "seen": {
+      "fire": [
+        true,
+        false
+      ],
+      "final": "e3c2c16b0c529d76b67a2d627f045ae3ccadcc3f429e666e7923e0d7f4cb5a9b"
+    },
+    "missed": {
+      "fire": [
+        false,
+        false
+      ],
+      "final": "883f7b31eb49c1ee6f31befc274a2fdb31c4f860e2f3959f2512a14ca0f962d6"
+    }
+  },
+  "replay": {
+    "scenario": "manifest",
+    "device": "HOTAS + pedals",
+    "ticks": 192,
+    "final": "87b2a81bed86e6805c9f04666d98789075f42c615312d92e79a51606a3188140",
+    "tapeSha256": "fd6dd9739defdba9dc97c9129693d8b8fe3fd34726736b08230f2f0f4a621ae7"
+  }
+}

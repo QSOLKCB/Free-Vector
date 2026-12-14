@@ -1,0 +1,78 @@
+{
+  "arrival": {
+    "pos": [
+      11399.82165768324,
+      2270,
+      -14130.194813423477
+    ],
+    "shield": 100,
+    "tick": 2079
+  },
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "contact": {
+    "pos": [
+      14444.932174384423,
+      2270,
+      -10803.847975115155
+    ],
+    "shield": 100,
+    "shots": 1,
+    "tick": 109
+  },
+  "dockAction": {
+    "ammo": [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    "hp": 100,
+    "kills": 1,
+    "lost": false,
+    "proof": "job:v1/49619/pad/0/patrol/yard",
+    "ticks": 2079,
+    "to": "yard",
+    "type": "flight"
+  },
+  "errors": [],
+  "inputs": "Playwright mouse and keys, no state edits or clock control",
+  "intercept": {
+    "pos": [
+      13974.826137624827,
+      2270,
+      -11317.371448391015
+    ],
+    "shield": 92,
+    "tick": 648
+  },
+  "job": {
+    "description": "Defeat one hostile aircraft before docking.",
+    "faction": "union",
+    "from": "pad",
+    "id": "job:v1/49619/pad/0/patrol/yard",
+    "kind": "patrol",
+    "name": "Break the blockade",
+    "reward": 2550,
+    "to": "yard"
+  },
+  "offline": true,
+  "quality": "classic",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "patrol-paid.jpg": "4bc2ad09627e9c41c4ec3c7389173a68613db6009f4519707a8e684303981058",
+    "patrol.jpg": "2a1db4f8ae80dae58a6a6b2ef94d6efcf5e66122b095578ea15dcd41a642669e"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "a21c2ac0761e35620e70b053055db7873905c4c940aa4edcec3ada497d0000f3"
+}

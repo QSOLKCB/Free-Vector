@@ -222,7 +222,7 @@ export function drawDepthChart(ui){
   else if(pick&&['gate','escape'].includes(key)){
     const machine=u.hazards.find(b=>b.key===key&&b.facility===depth);
     if(machine)text(machine.role.toUpperCase()+'   /   '+(machine.period/120).toFixed(2)+' s CYCLE',a,top+125,14,amber);
-  }else text('CLICK A STATION TO SET A BEARING',a,top+125,14,white);
+  }else text(ui.pad?'A  Mark station    X  Clear':'CLICK A STATION TO SET A BEARING',a,top+125,14,white);
   text('FACILITIES',right,top+191,14,ice);
   text(u.assist.toUpperCase()+'  /  '+u.visits+' TRANSITS',right+width,top+191,13,muted,'right');
   const step=(side-376)/5;
@@ -243,5 +243,5 @@ export function drawDepthChart(ui){
     text(u.alarm?'EVACUATE  /  FOLLOW RED':'MISSION',right,bottom-80,14,accent);
     text((g.living.objective||'Explore the facility').toUpperCase(),right,bottom-53,14,white,'left',width);
   }
-  text('ESC  Return to pause menu',right,bottom-11,14,ice);
+  text(ui.pad?'LB/RB  Facility   Y  Surface   B  Back':'ESC  Return to pause menu',right,bottom-11,14,ice);
 }

@@ -6,7 +6,19 @@
 
 # Free-Vector
 
-**The Independent Pilot · Planetary skies · v0.5.2 candidate**
+**FV-005C · The Universal Pilot · v0.5.3 candidate**
+
+Connect a standard pad, press and release a button and centre the sticks. The D-pad moves focus, the bottom face button confirms, the right one goes back and the shoulders switch tabs. Start **Independent Pilot** to take a contract or just fly. Release buttons between screens. Crossing the ring docks your ship.
+
+**Settings → Controllers** shows live inputs. Combine two sticks, add a throttle or pedals, remap flight and menu buttons, adjust the response curve and carry your settings in a separate JSON file.
+
+[Compatibility matrix](docs/CONTROLLERS.md#compatibility-matrix) · [Control setup](docs/CONTROLLERS.md) · [Input equivalence](docs/INPUT-EQUIVALENCE.md) · [Review flights](evidence/fv-005c/README.md)
+
+| Calibrating a rudder | Trading with a controller |
+| --- | --- |
+| ![Raw and calibrated axes](evidence/fv-005c/rig/calibration.jpg) | ![Controller focus at the commodity exchange](evidence/fv-005c/universal/market.jpg) |
+
+## Independent Pilot
 
 Pick a destination on the concourse to preview its planet. Fly to **Meridian** under Iskra’s aurora, **Transfer Yard** beneath the twin moons of Vesper or **Cinder Watch** during Brimstone’s eclipse. [Compare all seven skies](docs/PORT-GUIDE.md#choose-a-sky).
 
@@ -125,7 +137,7 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 **Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. The new skies await owner review. The historical GPU measurements cover only FV-004B.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. FV-005C awaits owner review. The historical GPU measurements cover only FV-004B.
 
 ## Development
 

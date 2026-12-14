@@ -1,6 +1,14 @@
 # Changelog
 
-## v0.5.2 candidate · Independent Pilot — Planetary skies
+## v0.5.3 candidate · FV-005C — The Universal Pilot
+
+- Use standard pads or combine selected browser devices across flight, combat, the tactical map and station services. Remap controls, calibrate a stick or lever and export the rig as a separate profile.
+- Dock with controls held safely. Context changes and reconnects now require a fresh neutral sample. Observed taps survive frames with no simulation tick.
+- Navigate ship exchanges, contract cancellations, resets and restores with in-game confirmations. Keep one local pilot backup alongside file export and import.
+- Compare [command histories and replay outcomes](docs/INPUT-EQUIVALENCE.md). [Compatibility](docs/CONTROLLERS.md) distinguishes synthetic checks from physical hardware.
+- Recorded [Trent’s v0.5.2 acceptance](evidence/fv-005c/baseline.json). Preserved the seven skies, career rules, existing replay readers and both 120 Hz flight profiles.
+
+## v0.5.2 · Independent Pilot — Planetary skies
 
 - Added six planetary variations alongside the original Cinder Reach. Each port previews its route’s atmosphere in the concourse. The HUD, pause screen and tactical chart identify the current world.
 - Introduced procedural auroras, twin moons, a binary sunset, a lagoon moon, a solar eclipse and a star field. Local haze, rock, water, cloud and aircraft lighting vary with the route.

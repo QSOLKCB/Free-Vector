@@ -1,0 +1,4 @@
+PilotGamepad => context reset and fresh press, no arming with uncentred lever, no raw device mapping
+CaptainGamepad => context reset and fresh press, no arming with uncentred lever, no raw device mapping
+FlightGamepad => no raw mapping or arming with uncentred lever
+createGamepadMapper => raw pad, independent profile copy, ignores multiple excursions but gives a single button priority over simultaneous axis movement

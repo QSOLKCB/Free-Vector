@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 import { MAX_BYTES, pilotLog, SLOT } from './pilot-log.js';
 import { showPort } from './port-ui.js';
+import { confirmOrder } from './confirm.js';
+import { portControls } from './port-controls.js';
+
+const BACKUP=SLOT+'.backup';
 
 // Only the active flight can supply a docking action. Port menus can request
 // other transactions against the exact revision that priced the order.
@@ -8,11 +12,15 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
   const log=pilotLog(storage);
-  let stop,boarding,active=false,busy=false;
+  let stop,boarding,active=false,busy=false,sessionCopy=null;
+  function back(){
+    if(active&&!busy)home();
+  }
   function close(){
     active=false;
     stop?.();
     stop=null;
+    document.querySelector('#pilot-confirm[open]')?.close();
   }
   function download(){
     if(log.raw===null)return;
@@ -36,11 +44,13 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     add('Retry',retry);
     if(log.raw!==null)add('Export last save',download);
     if(!landing){
+      add('Restore local backup',recover);
       add('Import logbook',restore);
       add('New pilot',reset);
     }
     add(landing?'Discard flight · Main menu':'Main menu',home);
     panel.querySelector('button').focus();
+    stop=portControls(root,back);
   }
   async function change(fn,success,failure){
     if(busy||!active)return;
@@ -59,29 +69,68 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     if(log.snapshot)show('log',undefined,message);
     else recovery(message,()=>enter());
   }
-  function restore(){
+  // Controller-only pilots can keep one explicit copy in this browser.
+  // This slot never feeds orders. A restore uses the existing full replay
+  // verifier, same-pilot prefix check and conditional primary save.
+  const copy=()=>storage?storage.getItem(BACKUP):sessionCopy;
+  function backup(){
+    let before;
+    try{before=copy();}catch{return report('Cannot read local backups. Export a file instead.');}
+    const raw=log.raw;
+    const where=storage?'this browser':'this session only';
+    confirmOrder(root,'Back up locally?',(before===null?'Save a copy':'Replace the previous backup')+
+      ' in '+where+'. Your current pilot stays active.','Back up',()=>{
+      function save(){
+        if(copy()!==before||log.raw!==raw||(storage&&storage.getItem(SLOT)!==raw))
+          throw Error('Pilot or backup changed. Reopen Independent Pilot.');
+        if(storage)storage.setItem(BACKUP,raw);
+        else sessionCopy=raw;
+      }
+      change(()=>navigator.locks?navigator.locks.request(SLOT,save):save(),
+        ()=>report('Backup saved in '+where+'.'),
+        err=>report('No backup written. '+err));
+    });
+  }
+  function askRestore(source,read){
+    confirmOrder(root,'Restore pilot?','Verify '+source+' and replace the current pilot if valid. Export first to keep both.','Restore',()=>{
+      change(async()=>log.restore(await read()),()=>show('overview',undefined,'Logbook restored.'),report);
+    });
+  }
+  function recover(){
+    let raw;
+    try{raw=copy();}catch{return report('Cannot read the local backup.');}
+    if(raw===null)return report('No local backup here. Choose Back up locally in Logbook to create one.');
+    askRestore('the local backup',()=>{
+      if(copy()!==raw)throw Error('The backup changed. Select it again.');
+      return raw;
+    });
+  }
+  function restore(event){
+    if(event?.isTrusted===false&&navigator.userActivation?.isActive===false)
+      return report('File import needs a click or key press. Use Restore local for a controller backup.');
+    const page=root.firstElementChild;
     const input=document.createElement('input');
     input.type='file';
     input.accept='.json,application/json';
     input.onchange=()=>{
       const file=input.files[0];
-      if(!file||!active)return;
+      if(!file||!active||busy||page!==root.firstElementChild)return;
       if(file.size>MAX_BYTES)return report('File exceeds the logbook limit.');
-      if(confirm('Check this backup and replace the current pilot if valid? Export first to keep both.'))
-        change(async()=>log.restore(await file.text()),()=>show('overview',undefined,'Logbook restored.'),report);
+      askRestore('the selected file',()=>file.text());
     };
     input.click();
   }
   function reset(){
-    if(confirm('Start a new pilot and replace the current save? Export first to keep a copy.'))
+    confirmOrder(root,'Start a new pilot?','Replace the current save. Back up first to keep a copy.','New pilot',()=>{
       change(()=>log.reset(seed()),()=>show('overview',undefined,'New pilot registered.'),report);
+    });
   }
   function show(tab='overview',to,message=''){
     stop?.();
     const {player,entries}=log.snapshot, ticket=log.ticket;
     stop=showPort(root,{
       player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,
-      selectTab:show,leave:()=>{if(!busy)home();},download,restore,reset,
+      selectTab:show,leave:back,download,restore,reset,backup,recover,
       perform(action,next,destination){
         if(action.type==='flight')return;
         change(()=>log.commit(ticket,action),r=>show(next,destination,r.text),reason=>show(tab,to,reason));
@@ -114,5 +163,5 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     }
     save();
   }
-  return {enter,arrived,close,player:()=>log.snapshot?.player??null};
+  return {enter,arrived,back,close,player:()=>log.snapshot?.player??null};
 }

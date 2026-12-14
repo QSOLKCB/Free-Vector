@@ -1,4 +1,8 @@
-# Invariants and evidence · FV-005B
+# Invariants and evidence · FV-005C
+
+## FV-005C · Input equivalence
+
+Under matched initial conditions and all other authoritative inputs, [identical ordered tick commands](INPUT-EQUIVALENCE.md) give equivalent transitions in the declared deterministic runtime. The [retained negative control](../evidence/fv-005c/input-history.json) shows why equivalent gestures cannot be assumed to produce the same history. [Transition tests](../tests/pilot-devices.test.js) check reconnects, identity changes, bounded calibration and edge consumption. [Controller-only browser flights](../scripts/smoke_universal.py) check individual receipt identities at the station. Physical testing remains separate.
 
 The deterministic contract covers identical code, ruleset, world configuration, departure, activity, encounter density, range durability, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate. The [FV-004 record](../evidence/fv-004b/baseline.json) identifies the exact accepted baseline for the atmospheric work.
 

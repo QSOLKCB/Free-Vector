@@ -1,0 +1,27 @@
+{
+  "runtime": "Bun 1.4.5",
+  "scope": "Synthetic input only. Both named regression tests failed on the intermediate working files and passed after correction.",
+  "preCorrectionBlobs": {
+    "src/pilot-devices.js": "b5be8754436a3851e3f32a42b2e299c62f6ab8cb",
+    "src/controls.js": "f181afc72c641d9882dc208ce118ab50b05e1bca"
+  },
+  "regressionFile": "tests/pilot-devices.test.js",
+  "cases": [
+    {
+      "test": "queued fire and boost wait behind a cycle, then run once or continue while held",
+      "pollsBeforeFirstTick": [[], [15], [2, 6, 7]],
+      "failureAtTick1": {"cycle": 1, "fire": true, "secondary": true, "boost": true},
+      "correctedAtTick1": {"cycle": 1, "fire": false, "secondary": false, "boost": false},
+      "afterReleaseAtTick2": {"cycle": 0, "fire": true, "secondary": true, "boost": true},
+      "afterReleaseAtTick3": {"cycle": 0, "fire": false, "secondary": false, "boost": false}
+    },
+    {
+      "test": "quantised rest can arm a zero-dead-zone stick without erasing the live value",
+      "center": 0,
+      "dead": 0,
+      "rawRest": 0.00003051850947599719,
+      "freshPressAfterRestBeforeFix": {"fire": false, "yaw": 0},
+      "freshPressAfterRestAfterFix": {"fire": true, "yaw": 0.00003051850947599719}
+    }
+  ]
+}
