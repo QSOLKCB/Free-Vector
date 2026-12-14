@@ -2,6 +2,22 @@
 
 Select **Independent Pilot** on the title screen. A fresh captain starts on Courier Deck with a Kestrel 07, 2,500 credits, an unlimited Pulse Cannon, a fully loaded Fusion Rocket launcher and fourteen spaces in the hold.
 
+## Choose a sky
+
+Use **First bearing** or click a destination on the chart. The concourse shows the selected world. A booked contract selects its own route. Try **Transfer Yard** first to see the moons on a short flight, then set course for **Cinder Watch** to catch the eclipse.
+
+| Choose this port | Launch world | Look for |
+| --- | --- | --- |
+| Courier Deck | [Cinder Reach](../evidence/planetary-skies/pad.jpg) | The original sunrise and ringed planet |
+| Meridian | [Iskra](../evidence/planetary-skies/outpost.jpg) | Green auroral curtains over icy peaks |
+| Transfer Yard | [Vesper](../evidence/planetary-skies/yard.jpg) | Two moons above violet shale |
+| Reach Observatory | [Aurelia](../evidence/planetary-skies/reach.jpg) | Two suns in ochre dust |
+| Water Lab | [Pelagos](../evidence/planetary-skies/pool.jpg) | A pale moon, green terraces and jade water |
+| Cinder Watch | [Brimstone](../evidence/planetary-skies/magma.jpg) | The exposed solar corona over basalt |
+| Vacant Works | [Noctis](../evidence/planetary-skies/ruin.jpg) | A diagonal band of stars over cobalt flats |
+
+You fly the atmospheric leg. All seven worlds use the same terrain, landmarks and discoveries. No orbital transfer is simulated. Your planet stays fixed while you steer or switch the target with **N** or **M**. If you divert, your actual docking ring still determines your payment and next starting port. To see another sky, choose its route on your next departure. Free Flight and the other modes retain their original appearance.
+
 ## Take off and roam
 
 Choose **Take off & roam** to go straight into open flight with Frontier encounters. You can earn your next ship through combat, exploration, salvage or trading. Contracts are optional. Select **Peaceful** to explore without ambient hostiles.

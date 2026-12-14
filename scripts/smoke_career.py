@@ -166,6 +166,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--quality", choices=("retro", "classic", "high", "ultra"), default="classic")
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument("--planets", action="store_true", help="Compare the seven destination skies")
     extra.add_argument("--roam", action="store_true", help="Free hunt and dock away from the chosen marker")
     extra.add_argument("--freelance", action="store_true", help="Find and bank a discovery without a contract")
     extra.add_argument("--backup", action="store_true", help="Exercise verified Logbook downloads and imports")
@@ -175,7 +176,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     viewport = {"width": 1920, "height": 1080} if args.hd else {"width": 1280, "height": 720}
-    scenario = next((n for n in ("backup", "patrol", "freelance", "roam") if getattr(args, n)), "career")
+    scenario = next((n for n in ("backup", "patrol", "freelance", "roam", "planets") if getattr(args, n)), "career")
     report = dict(status="FAIL", offline=True, viewport=viewport, quality=args.quality, errors=[],
                   inputs="Playwright mouse and keys, no state edits or clock control",
                   requestedHardware=args.hardware, unexpectedRequests=[], screenshots={}, checkpoints={})
@@ -214,7 +215,10 @@ def main():
                 require(not any(sw in report["renderer"].lower() for sw in ("swiftshader", "llvmpipe")),
                         "Software fallback in desktop run")
             try:
-                if args.roam:
+                if args.planets:
+                    from smoke_planets import fly_planets
+                    fly_planets(page, args, report)
+                elif args.roam:
                     from smoke_roam import roam
                     roam(page, args, report)
                 elif args.freelance:

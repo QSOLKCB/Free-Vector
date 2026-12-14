@@ -144,7 +144,8 @@ export function beginCareerFlight(g,p,to){
   });
   // Read-only quotes for pending earnings. No ledger mutation during flight.
   g.captain=p;
-  g.career={from,to,hull:p.hull,fitted,mission,proof:null,action:null,
+  // Sky stays fixed to the booked or initial bearing even when the pilot diverts.
+  g.career={from,to,planet:to,hull:p.hull,fitted,mission,proof:null,action:null,
     cleared:!mission||mission.kind==='courier',dock:gates.find(d=>d.port===to),gates,
     departed:false,events:[],known:p.discoveries.slice(),pending:0,
     field:assignment(mission,a,b,normal,length)};

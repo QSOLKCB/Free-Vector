@@ -202,6 +202,7 @@ output{min-width:42px;text-align:right}
 .pd-mast,.pd-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .pd-mast{padding:clamp(16px,2.7vh,28px) var(--pad);background:linear-gradient(100deg,#0d203788,#244c5c61),repeating-linear-gradient(-64deg,#dce3ff06 0 2px,transparent 2px 9px)}
 .pd-mast h2{margin:.14em 0 0;font-size:clamp(24px,3.1vw,40px)}
+.pd-mast h2 span{font:700 .49em Arial;letter-spacing:.04em;color:#adc7d6;white-space:nowrap;vertical-align:.15em}
 .pd-stats{margin-left:auto;gap:clamp(10px,2.5vw,40px);margin-right:12px}
 #port .pd-stats .pd-label,#port .pd-trace .pd-label{color:#9ab7c6}
 .pd-tabs{display:grid;grid-template-columns:repeat(7,1fr);background:#04151fe8;border-block:1px solid var(--line)}
@@ -216,6 +217,11 @@ output{min-width:42px;text-align:right}
 .pd-sun{color:#ffa176}
 .pd-overview{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--pad)}
 .pd-plot{align-self:center;border:1px solid var(--line);background:#071722}
+.pd-world{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(88px,11vh,120px);overflow:hidden;background:#051222;border-bottom:1px solid var(--line)}
+.pd-world img{position:absolute;z-index:-1;inset:0 0 0 auto;height:100%;width:auto;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.pd-world>div{width:65%;padding:12px 18px;text-shadow:0 1px 4px #020913}
+#port .pd-world-name{font:italic 900 clamp(21px,2vw,30px) Arial;letter-spacing:-.03em;text-transform:uppercase;margin:2px 0}
+#port .pd-world p{color:#d7ebfa}
 .pd-chart{display:block;width:100%;color:#f5feff;user-select:none}
 .pd-chart text{fill:currentColor;stroke:#06111b;stroke-width:3.5px;stroke-linejoin:round;paint-order:stroke;font:bold 13px Arial,sans-serif}
 .pd-chart [data-stop]{cursor:pointer}
@@ -256,11 +262,12 @@ output{min-width:42px;text-align:right}
 #port td button:is(:hover,:focus-visible):enabled{background:#20566a}
 .pd-journal{max-height:200px;overflow:auto}
 #port .pd-journal p{margin-bottom:10px}
-@media(max-height:720px){
+@media(max-height:800px){
   #port{padding-block:8px}
-  .pd-deck{max-width:990px}
   .pd-mast{padding-block:13px}
   .pd-mast h2{font-size:28px}
+  .pd-world{min-height:76px}
+  .pd-world>div{padding-block:7px}
   .pd-body{gap:11px;padding-block:14px}
   .pd-card{gap:10px}
   .pd-courseplan{gap:8px}
@@ -269,10 +276,19 @@ output{min-width:42px;text-align:right}
   #port td{padding-block:5px}
   #port button.primary{min-height:41px}
 }
+@media(max-height:720px){
+  .pd-deck{max-width:990px}
+}
+@media(min-width:761px) and (max-width:1100px){
+  .pd-mast h2 span{display:block;font-size:12px;margin-top:4px}
+}
 @media(max-width:920px){
   .pd-tabs svg{display:none}
   .pd-overview{grid-template-columns:1fr 1fr}
   .pd-mast{gap:10px}
+  .pd-world>div{padding-inline:10px}
+  .pd-world img{max-width:60%;object-fit:cover;object-position:66% center}
+  .pd-mast h2 span{font-size:12px}
   .pd-stats{margin-right:0}
   .pd-route{display:none}
   .pd-trace{padding:10px}
@@ -308,4 +324,6 @@ output{min-width:42px;text-align:right}
 }
 @media(max-width:390px){
   #port .pd-tabs button{font-size:.68em;padding-inline:1px}
+  #port .pd-world-name{font-size:18px}
+  .pd-world img{max-width:54%;mask-image:linear-gradient(90deg,transparent,#000 60%)}
 }

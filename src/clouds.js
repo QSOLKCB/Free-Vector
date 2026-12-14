@@ -56,6 +56,8 @@ const march=`
   uniform float clock;
   uniform float budget;
   uniform vec3 horizon;
+  uniform vec3 cloudLight;
+  uniform float cover;
   varying vec3 ray;
   layout(location=0) out vec4 nearMist;
   layout(location=1) out vec4 middleMist;
@@ -80,6 +82,7 @@ const march=`
     float light=smoothstep(.15,1.,h+1.65*(front.x-shade)+.3*(ripple-.25)+.12*rolls);
     vec3 col=mix(vec3(.30,.373,.546),vec3(1.173,1.08,.962),light);
     col+=vec3(.27,.19,.09)*glint*(.56+.44*ripple);
+    col*=cloudLight;
     col=mix(col,horizon,.47*smoothstep(5500.,FAR_LIMIT,t));
     return vec4(col*alpha,alpha);
   }
@@ -97,7 +100,16 @@ const march=`
     // Preserve the original window onto the planet from the surface.
     // Restore full extinction before the camera enters the cloud base.
     float clearing=smoothstep(.934,.999,dot(d,normalize(vec3(.17,.32,-1.))));
-    float extinction=1.-.78*clearing*smoothstep(0.,1250.,BOTTOM-cameraPosition.y);
+    float below=smoothstep(0.,1250.,BOTTOM-cameraPosition.y);
+    float extinction=1.-.78*clearing*below;
+    // Vary coverage below the deck. Preserve the dense cloud interior.
+    float aperture=smoothstep(0.,30.,BOTTOM-cameraPosition.y);
+    if(cover<1.) {
+      // Keep the atmosphere luminous on very long grazing rays, and
+      // show the new suns through breaks in the cloud at departure.
+      float veil=smoothstep(.0,.18,d.y);
+      extinction*=mix(1.,cover*(.04+.62*veil),aperture);
+    }
     float transmission=1.;
     // A static interleaved gradient breaks up grazing-angle bands without temporal noise.
     float jitter=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005838))));
@@ -114,6 +126,15 @@ const march=`
       else deck+=sampleLight*(1.-deck.a);
       transmission*=1.-sampleLight.a;
       t=end;
+    }
+    if(cover<1.){
+      // Fade the underside into the limb rather than drawing a hard line
+      // where nearly horizontal rays start intersecting the cloud deck.
+      float fade=mix(1.,smoothstep(.0,.155,d.y),aperture);
+      nearMist*=fade;
+      middleMist*=fade;
+      farMist*=fade;
+      deck*=fade;
     }
   }
 `;
@@ -143,7 +164,7 @@ export function createClouds(scene,weather,geometry) {
   const defines={BOTTOM:CLOUD_BASE.toFixed(1),TOP:CLOUD_TOP.toFixed(1),NEAR_LIMIT:bounds[0].toFixed(1),
     CUT1:bounds[1].toFixed(1),CUT2:bounds[2].toFixed(1),CUT3:bounds[3].toFixed(1),FAR_LIMIT:bounds[4].toFixed(1)};
   const screen=new T.Vector2(), clip=new T.Vector2();
-  const uniforms={vapour:{value:volume},weather:{value:weather},clock:{value:0},budget:{value:0},horizon:{value:new T.Color()}};
+  const uniforms={cover:{value:1},cloudLight:{value:new T.Color()},vapour:{value:volume},weather:{value:weather},clock:{value:0},budget:{value:0},horizon:{value:new T.Color()}};
   const pass=new T.Mesh(geometry,new T.ShaderMaterial({
     uniforms,defines,glslVersion:T.GLSL3,vertexShader,fragmentShader:march,depthTest:false,depthWrite:false
   }));
@@ -162,7 +183,7 @@ export function createClouds(scene,weather,geometry) {
   });
   return {
     hide(){for(const mesh of layers)mesh.visible=false;},
-    draw(renderer,camera,quality,time,horizon){
+    draw(renderer,camera,quality,time,horizon,planet){
       renderer.getDrawingBufferSize(screen);
       const [size,steps]=budgets[quality];
       const scale=Math.min(1,size/Math.max(screen.x,screen.y));
@@ -174,6 +195,8 @@ export function createClouds(scene,weather,geometry) {
       uniforms.clock.value=time;
       uniforms.budget.value=steps;
       uniforms.horizon.value.copy(horizon);
+      uniforms.cover.value=planet?.cover??1;
+      uniforms.cloudLight.value.set(planet&&planet.style!=='rings'?planet.cloud:0xffffff).convertLinearToSRGB();
       renderer.setRenderTarget(target);
       renderer.render(pass,camera);
       renderer.setRenderTarget(null);

@@ -1,5 +1,7 @@
 import * as T from '../vendor/three/three.module.min.js'
 import { CELL, SIDE, CHUNK } from './terrain.js'
+import { horizonShader } from './planet-sky.js'
+import { PLANETS, SKY_STYLE } from './planets.js'
 import { HUBS } from './atlas.js'
 
 // Build a seamless four-channel detail atlas. Each octave wraps separately,
@@ -88,6 +90,12 @@ const vertexShader = `
 const fragmentShader = `
   uniform sampler2D stone;
   uniform vec3 haze;
+  uniform int planetStyle;
+  uniform vec3 middleSky;
+  ${horizonShader}
+  uniform vec3 lowRock;
+  uniform vec3 highRock;
+  uniform vec3 ocean;
   uniform float density;
   uniform float clock;
   uniform float detail;
@@ -150,6 +158,10 @@ const fragmentShader = `
           col = mix(col,vec3(.87,1.,1.),min(.94,spray));
         }
       #endif
+      if (planetStyle!=0) {
+        float shine=dot(col,vec3(.24,.62,.14));
+        col=mix(col,ocean*shine*1.52,.77)+.18*haze*fresnel;
+      }
       if (biome.x > 0.) {
         // In the northwest the same physical reference plane carries lava.
         // Advection of the crust is purely cosmetic.
@@ -224,6 +236,20 @@ const fragmentShader = `
         vec3 ochre = mix(vec3(.43,.199,.126),vec3(.856,.486,.297),bands.g);
         albedo = mix(albedo,mix(dune,ochre,steep),biome.w);
       }
+      // Grade the unlit geological layers. Preserve their bedding, facets,
+      // roughness, glints and lava emission independently of the local sky.
+      if(planetStyle!=0){
+        float grade=dot(albedo,vec3(.32,.54,.14));
+        float mineralBand=smoothstep(.19,.71,grade+.21*bands.r-.11*steep);
+        if(planetStyle==${SKY_STYLE.aurora}){
+          float snow=smoothstep(-60.,160.,pos.y+80.*weather.b-280.*steep);
+          mineralBand=max(mineralBand*.68,snow);
+        }
+        if(planetStyle==${SKY_STYLE.lagoon})
+          mineralBand=mix(mineralBand,1.-steep,.44);
+        vec3 surface=mix(lowRock,highRock,mineralBand);
+        albedo=mix(albedo,surface,.88);
+      }
       albedo *= max(.26,1. + mottling*(1.03+.32*detail));
       float sunlit = max(0.,dot(n,sun) + grit*.38 + grain*.39) * light.x;
       float oxidation = smoothstep(.10,.24,rock.b*.58 + weather.r*.42 - .29 + grit*.23);
@@ -254,7 +280,15 @@ const fragmentShader = `
     // Tint only the intermediate haze so the horizon still meets the sky.
     vec3 scatter = biome.x*vec3(.28,-.15,-.20) + biome.y*vec3(-.06,-.045,.03)
                  + biome.z*vec3(-.29,.127,.134) + biome.w*vec3(.24,.128,-.089);
-    col = mix(col,air + scatter*(1.-fog),pow(fog,.57));
+    if(planetStyle!=0){
+      // Give the nearer ridges contrast even when flying at gate altitude.
+      // Fade to the exact horizon colour before the resident tile edge.
+      fog=mix(.055*min(1.,d),1.,smoothstep(.98,2.17,d));
+      vec3 edge=aerialHaze(normalize(pos-cameraPosition),haze,middleSky);
+      air=mix(haze*.55,edge,smoothstep(.0,.94,fog));
+      scatter*=.17;
+    }
+    col = mix(col,air + scatter*(1.-fog),planetStyle==0 ? pow(fog,.57) : fog);
     gl_FragColor = vec4(col,1.);
   }
 `
@@ -365,7 +399,13 @@ export function createLandscape(scene, terrain) {
   const tiles = new Map(), staged = new Map()
   const expanded = !!terrain.extent
   const stone = stoneTexture()
+  let current
   const uniforms = {
+    planetStyle: { value: 0 },
+    middleSky: { value: new T.Color() },
+    lowRock: { value: new T.Color() },
+    highRock: { value: new T.Color() },
+    ocean: { value: new T.Color() },
     stone: { value: stone },
     haze: { value: new T.Color() },
     density: { value: 0 },
@@ -396,7 +436,15 @@ export function createLandscape(scene, terrain) {
     cache.delete(key)
   }
 
-  function update(camera, quality, time, velocity, air=false) {
+  function update(camera, quality, time, velocity, air=false, planet=PLANETS.pad) {
+    if(current!==planet){
+      current=planet
+      uniforms.planetStyle.value=SKY_STYLE[planet.style]
+      uniforms.middleSky.value.set(planet.sky).convertLinearToSRGB()
+      uniforms.lowRock.value.set(planet.rock).convertLinearToSRGB()
+      uniforms.highRock.value.set(planet.land).convertLinearToSRGB()
+      uniforms.ocean.value.set(planet.sea).convertLinearToSRGB()
+    }
     const r = radii[quality] ?? radii.high
     uniforms.haze.value.copy(scene.fog.color).convertLinearToSRGB()
     uniforms.density.value = Math.max(scene.fog.density, 2.2 / (CHUNK * r))

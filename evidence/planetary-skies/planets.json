@@ -1,0 +1,142 @@
+{
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "inputs": "Playwright mouse and keys, no state edits or clock control",
+  "legacy": {
+    "mode": "free",
+    "planet": null
+  },
+  "offline": true,
+  "quality": "classic",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "reroute": {
+    "planet": "outpost",
+    "to": "yard"
+  },
+  "screenshots": {
+    "concourse.jpg": "65ff5d0aaab58ff266e1b59d98ba889d80a8314346d89f01cde17adcd2a8d9f8",
+    "magma.jpg": "98c6e5b0c52332ab2f71a229e665aa1deaa246d116661df4cece31d194f603e7",
+    "outpost.jpg": "09980d992cb28d4b13d64d0618ef4d06fadb49bfd55e95d8826544e566bca56c",
+    "pad.jpg": "e439d5eb7838b03f4aa1fa00d8ebde60ad9c74f6eb3c151d2c4745a255fc1a8e",
+    "pool.jpg": "2cab3419d057f88420ef9882d27aedfdd0bff1fd17739992c8f6c129acb0a253",
+    "reach.jpg": "008c5125f191c1922a275de3c24eb8efa56ca533934aae219b81cb7e784c9666",
+    "ruin.jpg": "54535151c980c2035678fa5ad3abb6accf48edbf8e9e0798d73351831b40ac8c",
+    "yard.jpg": "38db5dcd5127a9d7291b7b8e157806b789728f51f9ee15f6d8574f5c1cc09eae"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "worlds": {
+    "magma": {
+      "from": "pad",
+      "planet": "magma",
+      "sky": [
+        151,
+        72,
+        65
+      ],
+      "terrain": [
+        135,
+        70,
+        70
+      ],
+      "tick": 72
+    },
+    "outpost": {
+      "from": "pad",
+      "planet": "outpost",
+      "sky": [
+        94,
+        148,
+        187
+      ],
+      "terrain": [
+        103,
+        135,
+        164
+      ],
+      "tick": 74
+    },
+    "pad": {
+      "from": "outpost",
+      "planet": "pad",
+      "sky": [
+        138,
+        162,
+        183
+      ],
+      "terrain": [
+        180,
+        179,
+        190
+      ],
+      "tick": 46
+    },
+    "pool": {
+      "from": "pad",
+      "planet": "pool",
+      "sky": [
+        125,
+        168,
+        167
+      ],
+      "terrain": [
+        99,
+        155,
+        136
+      ],
+      "tick": 33
+    },
+    "reach": {
+      "from": "pad",
+      "planet": "reach",
+      "sky": [
+        239,
+        202,
+        138
+      ],
+      "terrain": [
+        171,
+        108,
+        78
+      ],
+      "tick": 43
+    },
+    "ruin": {
+      "from": "pad",
+      "planet": "ruin",
+      "sky": [
+        83,
+        97,
+        156
+      ],
+      "terrain": [
+        74,
+        77,
+        126
+      ],
+      "tick": 42
+    },
+    "yard": {
+      "from": "pad",
+      "planet": "yard",
+      "sky": [
+        128,
+        88,
+        155
+      ],
+      "terrain": [
+        149,
+        101,
+        149
+      ],
+      "tick": 108
+    }
+  },
+  "zipSha256": "8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e"
+}

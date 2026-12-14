@@ -1,5 +1,6 @@
 // Wall and machinery shaders share the surface world's tileable stone atlas.
 // The original landscape works in graded display colours so haze matches it.
+import { horizonShader } from './planet-sky.js';
 export const wallVertex=`
   attribute float dug;
   varying float interior;
@@ -46,6 +47,13 @@ const patina=`
 `;
 
 export const wallFragment=patina+`
+  ${horizonShader}
+  uniform bool graded;
+  uniform vec3 skyTint;
+
+  vec3 exteriorHaze(){
+    return graded ? aerialHaze(normalize(p-cameraPosition),haze,skyTint) : haze;
+  }
   uniform vec3 accent,lightBand,rock,mist,origin,hub,vault,hero,beam,guide;
   uniform int district;
   uniform vec4 portal[3];
@@ -109,7 +117,7 @@ export const wallFragment=patina+`
       }
     }
     float fog=1.-exp(-sq(d*density));
-    return mix(c,haze,pow(fog,.58));
+    return mix(c,exteriorHaze(),pow(fog,.58));
   }
 
   vec3 deck(vec3 q,vec4 map,float d){
@@ -277,7 +285,7 @@ export const wallFragment=patina+`
       }
       bool outside=abs(q.z)>3600.||abs(q.x)>2400.;
       if(outside&&q.y>480.)c+=enamel*(.68+.56*sin(3.*clock));
-      c=mix(c,outside?haze:mist,1.-exp(-sq(d*(outside?density:.00058))));
+      c=mix(c,outside?exteriorHaze():mist,1.-exp(-sq(d*(outside?density:.00058))));
     }else{
       c=interior>.5?lining(q,uv,map,d):exterior(q,uv,map,d);
     }

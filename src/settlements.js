@@ -1,5 +1,6 @@
 // One solid mesh per nearby site. All the rings, vents, antennae and crowns
 // stay inside their own collision boxes. See docs/LANDMARKS.md.
+import { horizonShader } from './planet-sky.js'
 import * as T from '../vendor/three/three.module.min.js'
 
 const finish = {
@@ -121,6 +122,9 @@ const fragmentShader = `
   varying vec3 p,uv3;
   varying vec4 ink;
   uniform vec3 haze;
+  uniform vec3 skyTint;
+  uniform bool graded;
+  ${horizonShader}
   uniform float clock,density;
   float hash(vec2 v) {
     vec3 r=fract(v.xyx*.1031);
@@ -258,7 +262,8 @@ const fragmentShader = `
     vec3 col=color*(vec3(.47,.52,.63)*(.89+.19*n.y)+facing*vec3(.69,.53,.36))+emit;
     float d=distanceM*density;
     float fog=1.-exp(-d*d);
-    vec3 air=mix(vec3(.43,.552,.716),haze,smoothstep(.09,.94,fog));
+    vec3 distantHaze=graded ? aerialHaze(normalize(p-cameraPosition),haze,skyTint) : haze;
+    vec3 air=mix(vec3(.43,.552,.716),distantHaze,smoothstep(.09,.94,fog));
     gl_FragColor=vec4(mix(col,air,pow(fog,.57)),1.);
   }
 `
@@ -323,7 +328,7 @@ const vapourFragment = `
 const ranges = {retro:4800, classic:6000, high:7380, ultra:8660}
 
 export function createSettlements(scene,terrain,sites,boxes) {
-  const uniforms = { clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
+  const uniforms = { graded:{value:false}, skyTint:{value:new T.Color()}, clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
   const alloy = new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})
   const mist = new T.ShaderMaterial({uniforms,vertexShader:vapourVertex,fragmentShader:vapourFragment,
     transparent:true,depthWrite:false})
@@ -339,7 +344,9 @@ export function createSettlements(scene,terrain,sites,boxes) {
     nearby.delete(id)
   }
   return {
-    update(camera,quality,flow) {
+    update(camera,quality,flow,airTint) {
+      uniforms.graded.value=!!airTint
+      if(airTint)uniforms.skyTint.value.copy(airTint)
       const radius = ranges[quality] ?? ranges.high
       uniforms.clock.value = flow
       uniforms.haze.value.copy(scene.fog.color).convertLinearToSRGB()

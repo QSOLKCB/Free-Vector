@@ -1,6 +1,7 @@
 """Link the reviewed ZIP to the career, flights and replay of each generation."""
 import argparse
 import hashlib
+from itertools import combinations
 import json
 import math
 from pathlib import Path
@@ -14,6 +15,7 @@ ARMOURY = ROOT / "evidence" / "fv-003"
 EVIDENCE = ROOT / "evidence" / "fv-004"
 UNDER = ROOT / "evidence" / "fv-005"
 PILOT = ROOT / "evidence" / "fv-005b"
+SKIES = ROOT / "evidence" / "planetary-skies"
 FRONTIER = ROOT / "evidence" / "fv-004b"
 HISTORICAL_BENCHMARKS = {"warzone-benchmark", "combat-benchmark"}
 # Keep historical capture verification separate from the candidate reports.
@@ -53,8 +55,21 @@ def verify_baseline():
     return review["zipSha256"]
 
 
-def pilot_capture(digest, run, shots):
-    folder = PILOT / run
+def verify_pilot_history():
+    # Pin the pre-update capture set without changing the original review decision.
+    path = SKIES / "FV-005B-Review.json"
+    require(sha(path) == "4ebd430a09fc62818ba122a5e06e7127002e726f0f5439c959dfea421fdde1d9",
+            "Original Independent Pilot review receipt")
+    review = json.loads(path.read_bytes())
+    require(review["evidence"] == evidence_manifest(PILOT), "FV-005B historical evidence changed")
+    require((PILOT / (review["archive"] + ".sha256")).read_text() ==
+            f'{review["zipSha256"]}  {review["archive"]}\n', "FV-005B checksum")
+    return review["zipSha256"]
+
+
+def pilot_capture(digest, run, shots, folder=None):
+    if folder is None:
+        folder = SKIES / run
     r = json.loads((folder / f"{run}.json").read_bytes())
     require(r["status"] == "PASS" and r["offline"] and r["zipSha256"] == digest and
             not r["errors"] and not r["unexpectedRequests"], "Offline Independent Pilot " + run)
@@ -62,6 +77,28 @@ def pilot_capture(digest, run, shots):
     for name, expected in r["screenshots"].items():
         require(sha(folder / name) == expected, name)
     return r
+
+
+def verify_planets(digest):
+    ports = {"pad", "outpost", "yard", "reach", "pool", "magma", "ruin"}
+    r = pilot_capture(digest, "planets", ports | {"concourse"}, SKIES)
+    require(set(r["worlds"]) == ports and len(set(r["screenshots"].values())) == len(ports) + 1,
+            "Missing planet or repeated capture")
+    for port, flight in r["worlds"].items():
+        require(flight["planet"] == port and flight["from"] in ports - {port} and flight["tick"] > 0,
+                "Unexpected destination for " + port)
+        for field in ("sky", "terrain"):
+            rgb = flight[field]
+            require(len(rgb) == 3 and all(0 <= channel <= 255 for channel in rgb), port + " " + field)
+    # Compare every pair in this exact set of captured images. The bound
+    # catches a reused colour treatment. It is no test of human preference.
+    for field in ("sky", "terrain"):
+        differences = [math.dist(a[field], b[field]) for a, b in combinations(r["worlds"].values(), 2)]
+        require(min(differences) > 10, f"Indistinct {field} captures")
+    require(r["reroute"]["planet"] == "outpost" and r["reroute"]["to"] == "yard",
+            "Changing a bearing changed the planet")
+    require(r["legacy"]["mode"] == "free" and r["legacy"]["planet"] is None,
+            "Career sky leaked into Free Flight")
 
 
 def verify_pilot(digest):
@@ -283,13 +320,18 @@ def verify_underworld(current, historic, extended):
 
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (PILOT / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.5.1-Offline.zip" and
+    sidecar = (SKIES / (path.name + ".sha256")).read_text()
+    require(path.name == "Free-Vector-v0.5.2-Offline.zip" and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
     current = digest
     underworld = verify_baseline()
+    pilot = verify_pilot_history()
+    upgrade = pilot_capture(current, "upgrade", {"chart", "cockpit"})
+    require(upgrade["unchangedBooking"] and upgrade["previous"] == pilot and
+            len(upgrade["priorLogSha256"]) == 64, "Original logbook failed to reopen")
+    verify_planets(current)
     verify_pilot(current)
     digest = (FRONTIER / "Free-Vector-v0.4.1-Offline.zip.sha256").read_text().split()[0]
     verify_underworld(underworld, digest, extended)
@@ -302,7 +344,7 @@ def verify(path, extended=False):
             "FV-003 reviewed baseline")
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
-    for folder, expected_zip in ((UNDER, underworld), (PILOT, current)):
+    for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, current)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -473,7 +515,7 @@ def verify(path, extended=False):
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
     old = json.loads((UNDER / "observatory.json").read_bytes())
-    obs = json.loads((PILOT / "observatory.json").read_bytes())
+    obs = json.loads((SKIES / "observatory.json").read_bytes())
     for run in (old, obs):
         require(run["status"] == "PASS" and run["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
                 [r["widthKm"] for r in run["commonRoute"]] == [18, 64, 128] and
@@ -485,7 +527,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((PILOT / "http.json").read_bytes())
+    http = json.loads((SKIES / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -514,7 +556,7 @@ def main():
                 "Checkout changed during verification")
         result = dict(format="free-vector.review.v7", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(PILOT))
+                      evidence=evidence_manifest(SKIES))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

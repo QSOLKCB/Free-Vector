@@ -2,6 +2,7 @@
 
 | Item | Origin and method | Terms |
 | --- | --- | --- |
+| Planetary skies | Original [palettes](../src/planets.js), procedurally lit concourse portraits and [celestial shader](../src/planet-sky.js). The game reuses its existing noise textures and meshes. [Gameplay captures](../evidence/planetary-skies/) come from the offline build. | Project Apache-2.0 |
 | Independent Pilot | Original [projected gates](../src/port-view.js), Kestrel-family markings, procedural signals, dealer illustrations, terminal, route chart, signage and [game captures](../evidence/fv-005b/). Four [adapted OFFLINE-GAMES sources](OFFLINE-GAMES-CONVERGENCE.md) supply selected captain, goods, event and controller logic. | Apache-2.0 with [donor notice](../OFFLINE-GAMES-NOTICE.txt) also embedded in START-HERE.txt |
 | The Underworld | Original geometry, procedural steel and rock surfaces, signal pylons, signs, guardian models and machine skins in [the visual pipeline](UNDERWORLD-VISUALS.md). Locally generated echo, machinery, tracker variations, dialogue cues and [gameplay captures](../evidence/fv-005/) | Project Apache-2.0 |
 | Beneath the Surface | Original dialogue, crew and missions. [Continuity](CORPOWARS-CONTINUITY.md) identifies the limited in-universe references. No story files, media or models imported from other games. | Project Apache-2.0 for original work |
