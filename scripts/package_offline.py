@@ -54,11 +54,24 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE INDEPENDENT PILOT   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE UNIVERSAL PILOT   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+Controller setup is in Settings > Controllers. For automatic mapping press a
+button on a standard gamepad, release and centre the sticks. Use D-pad to
+move or adjust, A/Cross to choose, B/Circle to return, shoulders for tabs.
+LS steers, RS rolls and changes throttle. Right trigger fires, left trigger
+boosts. X/Square fires secondary, Y/Triangle changes view. L3 cycles service
+gates. View/Select opens the chart. D-pad cycles weapons during flight.
+In the chart move with LS, zoom with shoulders, confirm a mark or press
+X/Square to clear. Start/Options pauses. Release buttons between screens.
+For sticks, levers and pedals, stage each device and apply together. Check
+each binding before flight. Physical support depends on the browser and OS.
+Export profiles separately from logbooks. The local backup and restore
+commands in Logbook work without the operating system file picker.
 
 Independent Pilot now previews a planet for each route. Try Meridian for
 Iskra’s aurora or Vacant Works for the Noctis night sky. Your initial

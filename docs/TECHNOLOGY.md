@@ -1,5 +1,9 @@
 # Technology review
 
+## FV-005C · Controller research
+
+[Controller sources](CONTROLLER-SOURCES.md) pins VANILLAJS and OFFLINE-GAMES down to the files consulted. We retained the existing menu adaptation, adapted in-page confirmations and added an independent mapper for multiple devices. No new runtime dependency. [INVARIANT issue 18](https://github.com/QSOLKCB/INVARIANT/issues/18) is the question tested in [Input equivalence](INPUT-EQUIVALENCE.md). All three repositories remain read-only.
+
 ## FV-005B · Career convergence
 
 The [OFFLINE-GAMES assessment](OFFLINE-GAMES-CONVERGENCE.md) and [source inventory](../evidence/fv-005b/donor-lock.json) pin Vagrant Stars, Ironwake and INV-012. Free-Vector adapts parts of four game files. Its own [economic corpus](../scripts/economy-corpus.js) compares transfers against an independent integer calculation. An additional [donor verifier](../scripts/verify_donor.py) checks the original files and measures differences in the adapted logic. The [shared-universe note](SHARED-UNIVERSE.md) records definitions, units and conflicts across the five projects.

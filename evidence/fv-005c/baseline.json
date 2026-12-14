@@ -1,0 +1,20 @@
+{
+  "tree": "185d48fdeb30a9e333c031a5de15be4480bf6e86",
+  "zipSha256": "8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e",
+  "archive": "Free-Vector-v0.5.2-Offline.zip",
+  "candidate": "eed0b4873fd808f3cc22c5ad566abfa17f112cac",
+  "merge": "c24029942900484a24a5c437843668a4a60e87b0",
+  "receiptSha256": "4ed0a5c83271c87c026d9629fc30248bb85b9a166b3d42e50c99b169af7b93e9",
+  "decision": "PASS",
+  "scope": "Independent Pilot with seven planetary skies, approved for FV-005C. No qualification of v0.5.3 or physical devices.",
+  "owner": "Trent Slade",
+  "statement": "PASS the merged v0.5.2 Independent Pilot baseline and proceed",
+  "regression": {
+    "bun": "1.4.5",
+    "passed": 305,
+    "assertions": 200516,
+    "failed": 0,
+    "pythonPassed": 2,
+    "archiveRebuilt": true
+  }
+}

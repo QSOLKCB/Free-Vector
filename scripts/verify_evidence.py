@@ -15,6 +15,7 @@ ARMOURY = ROOT / "evidence" / "fv-003"
 EVIDENCE = ROOT / "evidence" / "fv-004"
 UNDER = ROOT / "evidence" / "fv-005"
 PILOT = ROOT / "evidence" / "fv-005b"
+UNIVERSAL = ROOT / "evidence" / "fv-005c"
 SKIES = ROOT / "evidence" / "planetary-skies"
 FRONTIER = ROOT / "evidence" / "fv-004b"
 HISTORICAL_BENCHMARKS = {"warzone-benchmark", "combat-benchmark"}
@@ -69,7 +70,7 @@ def verify_pilot_history():
 
 def pilot_capture(digest, run, shots, folder=None):
     if folder is None:
-        folder = SKIES / run
+        folder = UNIVERSAL / run
     r = json.loads((folder / f"{run}.json").read_bytes())
     require(r["status"] == "PASS" and r["offline"] and r["zipSha256"] == digest and
             not r["errors"] and not r["unexpectedRequests"], "Offline Independent Pilot " + run)
@@ -81,7 +82,7 @@ def pilot_capture(digest, run, shots, folder=None):
 
 def verify_planets(digest):
     ports = {"pad", "outpost", "yard", "reach", "pool", "magma", "ruin"}
-    r = pilot_capture(digest, "planets", ports | {"concourse"}, SKIES)
+    r = pilot_capture(digest, "planets", ports | {"concourse"}, UNIVERSAL)
     require(set(r["worlds"]) == ports and len(set(r["screenshots"].values())) == len(ports) + 1,
             "Missing planet or repeated capture")
     for port, flight in r["worlds"].items():
@@ -318,18 +319,68 @@ def verify_underworld(current, historic, extended):
             require(flight["end"]["status"] == "won" and flight["end"]["kills"] == 5, name)
 
 
+def verify_skies_history():
+    receipt = UNIVERSAL / "Planetary-Skies-Review.json"
+    base = json.loads((UNIVERSAL / "baseline.json").read_bytes())
+    review = json.loads(receipt.read_bytes())
+    require(sha(receipt) == base["receiptSha256"] ==
+            "4ed0a5c83271c87c026d9629fc30248bb85b9a166b3d42e50c99b169af7b93e9" and
+            base["decision"] == "PASS" and base["merge"] == "c24029942900484a24a5c437843668a4a60e87b0" and
+            base["candidate"] == review["commit"] == "eed0b4873fd808f3cc22c5ad566abfa17f112cac" and
+            base["tree"] == review["tree"] == "185d48fdeb30a9e333c031a5de15be4480bf6e86" and
+            base["zipSha256"] == review["zipSha256"] and review["extended"], "Independent Pilot acceptance")
+    require(review["evidence"] == evidence_manifest(SKIES), "Planetary skies evidence changed")
+    return review["zipSha256"]
+
+
+def verify_controllers(current):
+    gamepad = pilot_capture(current, "universal", {"devices", "market", "flight", "chart", "confirm", "logbook"})
+    c = gamepad["checkpoints"]
+    stages = ("registered", "bought", "booked", "delivered", "sold", "traded", "equipped")
+    require([c[s]["rev"] for s in stages] == list(range(7)) and
+            [c[s]["credits"] for s in stages] == [2500, 2294, 2294, 4174, 5164, 1014, 264] and
+            c["reset"] == c["registered"] and
+            c["equipped"] == c["restored"] == c["reloaded"] and c["restored"]["hull"] == "swift" and
+            c["equipped"]["equipment"] == ["fusion", "ion"] and gamepad["logbook"]["uniqueReceipts"] == 6 and
+            gamepad["logbook"]["identicalRestore"], "Controller transactions or backup")
+    t, trace, dock = gamepad["transitions"], gamepad["trace"], gamepad["dockAction"]
+    require(gamepad["physical"] == "NOT RUN" and t["heldBuyRevision"] == 1 and t["heldArrivalRevision"] == 3 and
+            t["launch"]["shots"] == 0 and gamepad["map"]["waypoint"] and
+            gamepad["flight"]["shots"] > 0 and gamepad["flight"]["boosting"] and
+            trace["samples"] > 12 and trace["discontinuities"] == 0 and
+            trace["end"]["tick"] == dock["ticks"] and trace["end"]["status"] == "won" and
+            dock["proof"] == c["booked"]["mission"] == gamepad["job"]["id"] and
+            dock["to"] == c["delivered"]["station"] == "outpost", "Controller flight or gate")
+    rig = pilot_capture(current, "rig", {"buttons", "calibration", "rig-flight"})
+    p = rig["profile"]
+    require(rig["physical"] == "NOT RUN" and p["malformed"] == "rejected" and p["restored"] and
+            p["devices"] == 3 and p["pedalOutput"] == .25 and rig["flight"]["cockpit"] and
+            abs(rig["flight"]["q"][1]) > .01 and rig["flight"]["throttle"] == 1 and
+            rig["reconnect"]["heldShots"] == 0 < rig["reconnect"]["freshShots"], "Rig input profile")
+    before = json.loads((UNIVERSAL / "transition-before.json").read_bytes())
+    after = json.loads((UNIVERSAL / "transition-after.json").read_bytes())
+    require(before == dict(tapBetweenTicks=False, wasFiring=True, pauseOnAttach=True, replacementHeldFire=True)
+            and after == dict(tapBetweenTicks=True, wasFiring=True, pauseOnAttach=False, replacementHeldFire=False),
+            "Transition counterexamples")
+    for script, name in (("input-transition", "transition-after"), ("input-equivalence", "input-history")):
+        require(subprocess.check_output(["bun", f"scripts/{script}.js"], cwd=ROOT) ==
+                (UNIVERSAL / f"{name}.json").read_bytes(), "Controller qualification differs " + name)
+
+
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (SKIES / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.5.2-Offline.zip" and
+    sidecar = (UNIVERSAL / (path.name + ".sha256")).read_text()
+    require(path.name == "Free-Vector-v0.5.3-Offline.zip" and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
     current = digest
     underworld = verify_baseline()
     pilot = verify_pilot_history()
+    skies = verify_skies_history()
+    verify_controllers(current)
     upgrade = pilot_capture(current, "upgrade", {"chart", "cockpit"})
-    require(upgrade["unchangedBooking"] and upgrade["previous"] == pilot and
+    require(upgrade["unchangedBooking"] and upgrade["previous"] == skies and
             len(upgrade["priorLogSha256"]) == 64, "Original logbook failed to reopen")
     verify_planets(current)
     verify_pilot(current)
@@ -344,7 +395,7 @@ def verify(path, extended=False):
             "FV-003 reviewed baseline")
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
-    for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, current)):
+    for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, skies), (UNIVERSAL, current)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -515,7 +566,7 @@ def verify(path, extended=False):
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
     old = json.loads((UNDER / "observatory.json").read_bytes())
-    obs = json.loads((SKIES / "observatory.json").read_bytes())
+    obs = json.loads((UNIVERSAL / "observatory.json").read_bytes())
     for run in (old, obs):
         require(run["status"] == "PASS" and run["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
                 [r["widthKm"] for r in run["commonRoute"]] == [18, 64, 128] and
@@ -527,7 +578,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((SKIES / "http.json").read_bytes())
+    http = json.loads((UNIVERSAL / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -554,9 +605,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v7", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v8", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(SKIES))
+                      evidence=evidence_manifest(UNIVERSAL))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

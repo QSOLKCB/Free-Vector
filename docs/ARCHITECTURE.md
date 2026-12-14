@@ -1,4 +1,10 @@
-# Architecture · v0.5.1
+# Architecture · v0.5.3
+
+## Universal Pilot
+
+The [device reader](../src/pilot-devices.js) resolves device identity, actions and axes. The [editor](../src/device-panel.js) owns a draft separate from both the live profile and the pilot. A single frame poll routes actions to one screen. The editor also observes raw readings for display without issuing commands. A station redraw or modal changes the context token, even when the screen name is unchanged. The controls adapter owns the bounded command queue. The simulation and replay readers see only the established tick fields.
+
+A controller and pointer invoke the same station buttons. [Confirmations](../src/confirm.js) are bound to the displayed page, with cancellation selected first. The primary pilot slot and order validation remain unchanged. A local backup uses a separate slot and restores via the normal replay and revision checks. Neither focus changes nor a controller profile can submit a flight settlement.
 
 Free-Vector is a static browser application. The source uses ES modules. The [portable build](../scripts/package_offline.py) puts the same entry point, style sheet and local dependencies into one HTML file with a SHA-256 inline script policy. Both paths run without an account or remote service.
 
@@ -34,7 +40,7 @@ See [portal membership](PORTALS.md), [geometry](INTERIOR-GEOMETRY.md), [combat](
 ## One flight
 
 1. [Main](../src/main.js) selects a seed, activity, departure, encounter density, handling profile and optional range durability. The [flight lab](FLIGHT-LAB.md) can apply a different immutable profile on the next launch.
-2. [Controls](../src/controls.js) combine standard gamepad input, held keys, two trigger latches, slot commands and accumulated mouse deltas. Acquiring pointer lock consumes the click. The next tick consumes relative motion and selection changes once. Leaving flight clears inputs. Map, pause, [photo mode](CAMERA.md) and results release the pointer and stop simulation time.
+2. [Controls](../src/controls.js) combine [calibrated controller samples](CONTROLLERS.md#input-contract), held keys, two trigger latches, slot commands and accumulated mouse deltas. Acquiring pointer lock consumes the click. The next tick consumes relative motion and selection changes once. Leaving flight clears inputs. Map, pause, [photo mode](CAMERA.md) and results release the pointer and stop simulation time.
 3. [Simulation](../src/sim.js) advances at 120 Hz. Each tick turns the ship, updates propulsion, sweeps its motion and processes the active ruleset. [Expedition logic](../src/expedition.js) owns route progress, discoveries and visited regions. Restart creates a fresh flight and logbook.
 4. Presentation consumes the events emitted by each tick, including between renders. [View](../src/view.js) derives the camera and model pose from the flight state. A blocked chase path brings the camera to the cockpit. The [chart](../src/chart.js) samples a north-up relief image while paused. Setting a waypoint changes [guidance](NAVIGATION.md) only.
 5. [Audio](../src/audio.js) starts on user interaction. Wind responds to speed and height. Regional beds crossfade and nearby machinery, vents and waterfalls use stereo panning. The tracker, engine and [combat cues](COMBAT-AUDIO.md) are synthesised locally.

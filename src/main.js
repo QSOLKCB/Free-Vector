@@ -1,3 +1,4 @@
+import {stepMenu} from './port-controls.js';
 import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
 import { createDesk } from './career-desk.js';
@@ -521,6 +522,7 @@ function action(name){
       setScreen('map');
       $('overlay').hidden=true;
       hud.map(game);
+      if(document.body.classList.contains('pad-active'))hud.padMap({held:new Set(),pressed:new Set(['map'])});
       break;
     case 'unlocked': notice('Mouse free · Click to capture or use the arrow keys');
   }
@@ -596,7 +598,7 @@ window.flightReport=()=>({
 });
 function tick(){
   if(game.status!=='flying') return;
-  const input=controls.read();
+  const input=controls.read(game.throttle);
   if(tape)recordInput(tape,game,input);
   step(game,input);
   if(tape&&game.under?.checkpoint===game.tick&&!launchOptions.practice){
@@ -609,11 +611,56 @@ function tick(){
     hud.event(e,game.tick);
   }
 }
+// Use the active panel itself as the input context. Replacing a station
+// order, opening a modal or returning to the same page disarms confirmation.
+function controllerMenu(now){
+  const dialog=document.querySelector('dialog[open]');
+  const root=dialog??$(screen==='home'?'home':screen==='port'?'port':screen==='photo'?'photo-tools':'overlay');
+  if((screen==='settings'&&$('device-deck')?.hasAttribute('data-testing'))||root.inert||screen==='port'&&!dialog&&!root.firstElementChild){
+    controls.resetPad();
+    return;
+  }
+  const context=dialog??(screen==='port'?root.firstElementChild:
+    screen==='settings'?$('fields').firstElementChild??root:root);
+  const sample=controls.poll(context,now);
+  if(!sample)return;
+  const {held,pressed}=sample;
+  if(!dialog&&screen==='map'){
+    if(pressed.has('back')||pressed.has('pause')||pressed.has('map'))return pause();
+    hud.padMap(sample,now);
+    return;
+  }
+  if(!held.size)return;
+  if(!dialog&&screen==='photo'){
+    if(pressed.has('layer')||root.hidden&&pressed.has('use'))return $('photo-hide').click();
+    if(pressed.has('back')||pressed.has('pause'))return leavePhoto();
+    if(held.has('tabLeft')||held.has('tabRight')){
+      const dir=Number(held.has('tabRight'))-Number(held.has('tabLeft'));
+      photo.state.yaw=(photo.state.yaw+dir*2+360)%360;
+      photoPending=true;
+      return;
+    }
+  }
+  if(!dialog&&screen==='home'&&!root.contains(document.activeElement))$('story').focus({preventScroll:true});
+  stepMenu(sample,root,()=>{
+    if(dialog)return dialog.close();
+    if(screen==='port')return desk.back();
+    if(screen==='pause')return fly();
+    if(screen!=='home')back();
+  });
+}
+for(const e of ['pointerdown','keydown'])document.addEventListener(e,()=>document.body.classList.remove('pad-active'),true);
+
 function frame(now) {
   const dt=Math.max(0,(now-last)/1000);
   last=now;
   if(dt>0) fps=fps*.93+.07/dt;
+  const prior=screen;
   if(screen==='flying') controls.poll();
+  else controllerMenu(now);
+  // A menu press may just have launched, paused, or resumed the flight.
+  // Never simulate the elapsed menu time against a new input context.
+  if(prior!==screen){requestAnimationFrame(frame);return;}
   if(screen==='flying') {
     const start=performance.now(),before=game.tick;
     clock.advance(dt,tick);

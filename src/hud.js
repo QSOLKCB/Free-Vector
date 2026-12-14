@@ -17,7 +17,7 @@ const ice='#8af9ff', white='#fcffff', amber='#ffbe56', dark='rgba(3,17,27,.78)';
 const pad=n=>String(Math.floor(n)).padStart(2,'0');
 export function instruments(canvas) {
   const c=canvas.getContext('2d');
-  const {map,closeMap}=tacticalChart(canvas,c,setup,text,path,circle);
+  const {map,closeMap,padMap}=tacticalChart(canvas,c,setup,text,path,circle);
   let w,h,x,y,hit,damage,warn,kill,notice,down,pickup,hitId,reject;
   function reset(){closeMap();hit=damage=warn=kill=-500;notice=down=pickup=hitId=reject=null;}
   reset();
@@ -588,5 +588,5 @@ export function instruments(canvas) {
     }
     return false;
   }
-  return {draw,map,closeMap,event,reset};
+  return {draw,map,closeMap,padMap,event,reset};
 }

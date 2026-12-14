@@ -1,4 +1,5 @@
 import {defaults,labels,shortKey} from './controls.js';
+import {devicePanel} from './device-panel.js';
 
 const panels = {
   flight:[
@@ -52,16 +53,23 @@ export const opts=initial();
 
 export function preferences(controls,apply,notify) {
   const fields=document.querySelector('#fields');
-  const tabs=document.querySelectorAll('[data-tab]');
+  const tabs=document.querySelectorAll('#config .tabs [data-tab]');
+  let closeDevices;
   const save=()=>{
     apply();
     try { localStorage.setItem(storageKey,JSON.stringify(opts)); }
     catch { notify('Preferences active for this session'); }
   };
   function render(tab='flight'){
+    closeDevices?.();
+    closeDevices=null;
     controls.bind(null);
     for(const b of tabs) b.classList.toggle('active',b.dataset.tab===tab);
     fields.replaceChildren();
+    if(tab==='controllers'){
+      closeDevices=devicePanel(fields);
+      return;
+    }
     if(tab==='keys'){
       for(const [name,label] of Object.entries(labels)){
         const row=document.createElement('div'), key=document.createElement('button');

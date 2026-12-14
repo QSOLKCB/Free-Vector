@@ -12,8 +12,8 @@ def check_backup(page, report):
     def load(payload):
         with page.expect_file_chooser() as chooser:
             enter(page, "#port-import")
-        page.once("dialog", lambda dialog: dialog.accept())
         chooser.value.set_files(dict(name="pilot.json", mimeType="application/json", buffer=payload))
+        enter(page, "#pilot-accept")
 
     def export():
         with page.expect_download() as dl:
@@ -33,8 +33,8 @@ def check_backup(page, report):
     load(json.dumps(bad, ensure_ascii=False, separators=(",", ":")).encode())
     wait(page, "document.querySelector('#port-message').innerText.includes('verification failed')")
     require(export() == original, "Invalid checkpoint changed the save")
-    page.once("dialog", lambda dialog: dialog.accept())
     enter(page, "#port-reset")
+    enter(page, "#pilot-accept")
     wait(page, "flightReport().player.rev===0")
     enter(page, "#port-tab-log")
     load(original)

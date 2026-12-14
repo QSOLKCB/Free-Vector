@@ -1,8 +1,10 @@
-# Free-Vector v0.5.2 · The Independent Pilot
+# Free-Vector v0.5.3 · The Universal Pilot
 
 ## Take off offline
 
-Extract **Free-Vector-v0.5.2-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.5.3-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+**Try a controller** · Press a button, let go and centre the sticks. Use the D-pad to focus Independent Pilot, A/Cross to select and the shoulders to reach Contracts. On a booked flight, accelerate with the right stick forward and fly through the service gate. Use **Settings → Controllers** for calibration and mixed devices. [Compatibility and layout](docs/CONTROLLERS.md)
 
 **Choose a sky** · In Independent Pilot, change **First bearing** or click another port on the concourse chart. Your launch world preview changes immediately. Meridian gives you Iskra’s aurora on your first flight. The seven looks share the existing geography and economy. Your sky stays fixed until the next launch, even when you change the marker in flight. [Planet guide](docs/PORT-GUIDE.md#choose-a-sky)
 
@@ -80,9 +82,10 @@ Sealed portals in the older configurations remain landmarks. Pick a mountain app
 | Tactical map | M | View / Back |
 | Pause | Escape | Start |
 | Toggle instruments | H | — |
-| Photo mode | P | — |
+| Photo mode | P | Right stick click |
+| Cycle unbooked service gates | N | Left stick click |
 
-A click to capture the pointer leaves both triggers idle. If capture fails, use the arrows and keyboard triggers or click the flight scene again. Escape releases the pointer. On a gamepad, release fire and boost after connecting or resuming. Use mouse or keyboard for menus.
+A click to capture the pointer leaves both triggers idle. If capture fails, use the arrows and keyboard triggers or click the flight scene again. Escape releases the pointer. On a gamepad, release fire and boost after connecting or resuming. Use D-pad up/down to move, left/right to change values, A/Cross to activate and B/Circle to go back. Map controls and local backup are in the [controller guide](docs/CONTROLLERS.md).
 
 **M** pauses flight on the [tactical map](docs/NAVIGATION.md). Pick a region, scroll to zoom, drag to pan and click a symbol or terrain to set a waypoint. In combat, look for amber objectives, coral contacts and mint supply crosses. **Clear waypoint** restores course guidance. Press **M** or **Escape**, then **Resume**.
 
@@ -107,9 +110,9 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.5.2-Offline.zip
+ZIP=dist/Free-Vector-v0.5.3-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.5.2-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.5.3-Offline.zip.sha256)
 bun scripts/logbook-endurance.js > dist/logbook.json
 cmp dist/logbook.json evidence/fv-005b/logbook.json
 bun scripts/career-voyage.js > dist/voyage.json
@@ -148,10 +151,10 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.5.2-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.5.3-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/Planetary-Skies-Review.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-005C-Review.json
 ```
 
 The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
@@ -162,8 +165,10 @@ Run from a checkout with the approved commit available locally. This runs the sa
 
 ```sh
 original="$(mktemp -d)"
-git archive 88eb71bfae4b090ef73191e094ea3c0ab125f770 | tar -x -C "$original"
+git archive c24029942900484a24a5c437843668a4a60e87b0 | tar -x -C "$original"
 bun scripts/free-flight-contract.js "$original" > dist/approved-flight.json
+bun scripts/free-flight-contract.js > dist/current-flight.json
+cmp dist/current-flight.json dist/approved-flight.json
 cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 ```
 
@@ -172,7 +177,7 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.5.2-Offline.zip
+ZIP=dist/Free-Vector-v0.5.3-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
@@ -180,6 +185,9 @@ pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
 "${pilot[@]}" scripts/smoke_depth_audio.py --chromium "$CHROME" > dist/checks/depth-audio.json
 "${pilot[@]}" scripts/smoke_depth_chart.py "$ZIP" --chromium "$CHROME" --out dist/checks/chart
+for activity in universal rig; do
+  "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out "dist/checks/$activity" "--$activity" --quality retro || break
+done
 for activity in planets patrol freelance roam; do
   "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out "dist/checks/$activity" "--$activity" || break
 done
@@ -220,4 +228,4 @@ To compare five simulated seconds outside and inside the same entrance at cruise
 "${pilot[@]}" scripts/smoke_underworld.py "$ZIP" --chromium "$CHROME" --hardware --quality high --hd --scenes rift --out dist/checks/underworld-hardware
 ```
 
-Use the [planetary flight card](evidence/planetary-skies/README.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.
+Use the [Universal Pilot flight card](evidence/fv-005c/README.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.

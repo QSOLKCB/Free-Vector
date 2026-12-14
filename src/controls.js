@@ -1,3 +1,5 @@
+import {PilotReader,getPads} from './pilot-devices.js';
+
 export const defaults = {
   up:'ArrowUp', down:'ArrowDown', left:'ArrowLeft', right:'ArrowRight',
   bankLeft:'KeyA', bankRight:'KeyD', faster:'KeyW', slower:'KeyS',
@@ -25,8 +27,18 @@ export function padInput(pad) {
 
 export function inputs(canvas,opts,action) {
   const held=new Set();
-  let dx=0,dy=0,trigger=false,tap=false,own=false,previous={},playing=false,padSafe=false;
+  let dx=0,dy=0,trigger=false,tap=false,own=false,playing=false;
   let capture=null, secondary=false, altTap=false, select=0, selectSecondary=0, cycle=0, cycleSecondary=0;
+  const reader=new PilotReader();
+  let sampled=null;
+  const pending=[];
+  function resetPad(){
+    reader.reset();
+    sampled=null;
+    pending.length=0;
+  }
+  window.addEventListener('gamepadconnected',resetPad);
+  window.addEventListener('gamepaddisconnected',resetPad);
   function clearTriggers() {
     trigger=tap=secondary=altTap=false;
   }
@@ -34,9 +46,8 @@ export function inputs(canvas,opts,action) {
     held.clear();
     dx=dy=0;
     clearTriggers();
-    padSafe=false;
+    resetPad();
     select=selectSecondary=cycle=cycleSecondary=0;
-    previous={};
   }
   function lock() {
     if(!playing||document.pointerLockElement===canvas) return;
@@ -49,7 +60,7 @@ export function inputs(canvas,opts,action) {
   function setPlaying(value) {
     playing=value;
     clear();
-    if(value) lock();
+    if(value && !document.body?.classList.contains('pad-active')) lock();
     else {
       own=false;
       if(document.pointerLockElement===canvas) document.exitPointerLock();
@@ -122,37 +133,65 @@ export function inputs(canvas,opts,action) {
   };
   window.addEventListener('blur',blur);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) blur(); });
-  function poll() {
-    const device=Array.from(navigator.getGamepads?.() || []).find(p=>p?.mapping==='standard');
-    const pad=padInput(device);
-    const heldButton=i=>!!device?.buttons[i]?.pressed;
-    pad.secondary=heldButton(2);
-    pad.cycle=Number(heldButton(15))-Number(heldButton(14));
-    pad.cycleSecondary=Number(heldButton(12))-Number(heldButton(13));
-    if(previous.cycle===0) cycle=pad.cycle||cycle;
-    if(previous.cycleSecondary===0) cycleSecondary=pad.cycleSecondary||cycleSecondary;
-    if(device&&!previous.connected) padSafe=false;
-    pad.connected=!!device;
-    if(!pad.fire&&!pad.secondary&&!pad.boost) padSafe=true;
-    for(const k of ['camera','map','pause']){
-      if(pad[k]&&!previous[k]&&previous[k]!==undefined) action(k);
+  // Presentation actions consume the edge at poll time. Simulation actions
+  // wait for an actual 120 Hz tick, including on displays faster than 120 Hz.
+  function poll(context='flight',now=0) {
+    if(document.hidden||document.hasFocus?.()===false){
+      resetPad();
+      return null;
     }
-    if(playing) previous=pad;
+    const pad=reader.sample(getPads(),context,now);
+    if(!pad.armed){
+      sampled=null;
+      pending.length=0;
+      return null;
+    }
+    if(pad.held.size||playing&&Object.values(pad.axes).some(v=>v))document.body?.classList.add('pad-active');
+    if(context!=='flight'||!playing)return pad;
+    sampled=pad;
+    const edges=pad.pressed;
+    for(const name of ['pause','map','photo','camera','hud','port']){
+      if(edges.has(name)){
+        action(name);
+        if(!playing)return null;
+      }
+    }
+    if(edges.size&&pending.length<32){
+      const diff=(a,b)=>Number(edges.has(a))-Number(edges.has(b));
+      const cmd={cycle:diff('next','prev'),cycleSecondary:diff('nextSecondary','prevSecondary'),
+        fire:edges.has('fire'),secondary:edges.has('secondary'),boost:edges.has('boost')};
+      for(let n=1;n<=7;n++){
+        if(edges.has('slot'+n))cmd.select=n;
+        if(edges.has('secondary'+n))cmd.selectSecondary=n;
+      }
+      if(Object.values(cmd).some(Boolean))pending.push(cmd);
+    }
+    return pad;
   }
   const key=name=>Number(held.has(opts.keys[name]));
-  function read() {
+  function read(throttle=0) {
+    const previous=sampled?.axes??{};
+    const edge=pending.shift()??{};
+    // A held level may extend an already dispatched press, never jump
+    // ahead of its queued edge when several polls precede this tick.
+    const active=k=>sampled?.held.has(k)&&!pending.some(next=>next[k]);
+    // Absolute hardware uses the existing 0.8/s slew rate. Re-evaluate at
+    // each tick, never snap the simulated throttle or write to the aircraft.
+    const rate=key('faster')-key('slower')+(previous.throttle||0);
+    const lever=previous.lever===undefined?0:Math.max(-1,Math.min(1,(previous.lever-throttle)*150));
     const factor=opts.sensitivity*.00002;
     const pitch=opts.inverted?-1:1;
     const input={
       pitch:(key('up')-key('down')+(previous.pitch||0))*pitch,
       yaw:Math.max(key('right'),key('yawRight'))-Math.max(key('left'),key('yawLeft'))+(previous.yaw||0),
       roll:key('bankRight')-key('bankLeft')+(previous.roll||0),
-      throttle:key('faster')-key('slower')+(previous.throttle||0),
+      throttle:rate||lever,
       dx:dx*factor, dy:dy*factor*pitch,
-      fire:!!(tap||trigger||key('fire')||(padSafe&&previous.fire)),
-      secondary:!!(altTap||secondary||key('secondary')||(padSafe&&previous.secondary)),
-      select,selectSecondary,cycle,cycleSecondary,
-      boost:!!(key('boost')||(padSafe&&previous.boost)),
+      fire:!!(tap||trigger||key('fire')||edge.fire||active('fire')),
+      secondary:!!(altTap||secondary||key('secondary')||edge.secondary||active('secondary')),
+      select:select||edge.select||0,selectSecondary:selectSecondary||edge.selectSecondary||0,
+      cycle:cycle||edge.cycle||0,cycleSecondary:cycleSecondary||edge.cycleSecondary||0,
+      boost:!!(key('boost')||edge.boost||active('boost')),
       level:opts.level,assist:opts.assist
     };
     dx=dy=0;
@@ -160,5 +199,5 @@ export function inputs(canvas,opts,action) {
     select=selectSecondary=cycle=cycleSecondary=0;
     return input;
   }
-  return {read,poll,setPlaying,bind:fn=>{capture=fn;}};
+  return {read,poll,resetPad,setPlaying,bind:fn=>{capture=fn;}};
 }

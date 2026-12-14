@@ -1,0 +1,72 @@
+# The Universal Pilot · v0.5.3
+
+Choose **Settings → Controllers**. Press a button on each controller you want to use, release the buttons and centre the sticks. Leave an independent lever where you want the throttle. The editor lists the devices this browser exposes. A standard pad works without setup. Start with the D-pad and the bottom face button.
+
+![Controller editor showing calibrated pedal input](../evidence/fv-005c/rig/calibration.jpg)
+
+## Compatibility matrix
+
+**PASS** here means that the named synthetic representation passed the stated test. The browser runs use real Chromium, real game screens, the extracted ZIP and synthetic Gamepad API samples. No test emulates a manufacturer's USB, wireless or OS driver. Hardware and comfort are separate review items.
+
+| Device or combination | How to use it | Synthetic result | Physical qualification |
+| --- | --- | --- | --- |
+| Xbox-style standard pad | Automatic, A confirms, B backs out | PASS · standard layout and full browser career | NOT RUN |
+| PlayStation-style standard pad | Automatic when reported as standard, Cross confirms, Circle backs out | PASS · same positional mapping, no model-specific detection | NOT RUN |
+| Generic USB pad | Automatic if standard, otherwise start with Standard pad and correct each index | PASS · reordered raw axes and buttons in Bun | NOT RUN |
+| Flight stick | Flight stick preset, inspect roll, assign any free buttons | PASS · raw preset, live remap, cockpit control | NOT RUN |
+| HOTAS | Add the stick and independent throttle separately, or assign a spare axis on the combined device | PASS · three-device Chromium flight and Bun histories | NOT RUN |
+| HOSAS | Use Flight stick and Second stick, remove roll from the first if needed | PASS · dual-stick Bun history | NOT RUN |
+| Separate throttle | Throttle preset or assign Throttle lever to the chosen axis | PASS · two tick groupings and a browser flight from idle to full | NOT RUN |
+| Rudder pedals, shared axis | Rudder pedals preset or assign Yaw | PASS · asymmetric calibration and browser steering | NOT RUN |
+| Two independent pedal axes | Separate L / R pedals, set both idle ends | PASS · Bun endpoint and simultaneous-input checks | NOT RUN |
+| Mixed keyboard, mouse and controllers | Keep keyboard bindings, add all desired devices to one profile | PASS · mixed Bun history, browser setup and flight | NOT RUN |
+
+For firmware that exposes a hat switch as a single encoded axis, bind separate buttons or a pair of usable axes if available. The game does not decode vendor-specific hat values. It has no native HID driver, force feedback or device pairing service. Physical support depends on what the OS, browser and connection expose. See [MDN's Gamepad API guide](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API). A keyboard or pointer remains available when no controllers appear. Click or press a key if the browser requires activation for sound, fullscreen or a file picker.
+
+## Standard pad
+
+The game uses the standard positional layout. Button legends on the map use Xbox names. A changed mapping takes precedence.
+
+| Action | Xbox positions | PlayStation positions |
+| --- | --- | --- |
+| Move focus, change selected value | D-pad up/down, left/right | Same |
+| Confirm, back, change tabs | A, B, LB/RB | Cross, Circle, L1/R1 |
+| Pitch and yaw | Left stick | Left stick |
+| Roll | Right stick sideways or LB/RB | Right stick sideways or L1/R1 |
+| Throttle rate | Right stick up/down | Right stick up/down |
+| Primary, secondary | RT or A, X | R2 or Cross, Square |
+| Afterburner | LT or B | L2 or Circle |
+| Cycle primary, secondary | D-pad left/right, down/up | Same |
+| Camera, photo mode | Y, right stick click | Triangle, R3 |
+| Next freelance gate | Left stick click | L3 |
+| Chart, pause | View, Menu | Create/Share, Options when mapped to buttons 8 and 9 |
+| Chart marker, clear, layer | A, X, Y | Cross, Square, Triangle |
+| Zoom or change facility | LB/RB | L1/R1 |
+
+On a surface chart, use the left stick or D-pad to move the cursor. Hold the direction against an edge to pan. Mark a destination, or cycle gates with the left stick button. A booking reserves its assigned gate. Back opens Pause. Choose Resume to fly. The clock stays stopped during chart use. In photo mode the shoulders turn the camera. Move focus to the lens and range sliders to adjust them. Back resumes flight.
+
+At a station use the shoulders to switch tabs. Up and down step between active controls. Left and right adjust a selector or move between services. Check the illuminated focus border before pressing confirm. Release controls on every transition. If the menu appears unresponsive, centre both sticks, release triggers and check for a displaced or noisy mapped axis.
+
+## Calibrate and carry a rig
+
+1. Pick a device by slot and name. Choose a preset and **Use preset**. This stages settings. A custom profile lists every controller you use, including a standard pad if desired. Automatic mode uses the lowest visible standard slot.
+2. Pick a physical input. Observe the bars and pressed button numbers. **Test inputs** suspends controller navigation for ten seconds so moving controls cannot trigger menu actions. Use a pointer or keys to set calibration during that window.
+3. For each signed axis, move to its lowest raw value, rest position and highest raw value and capture each with its **Set** button. Use **Invert** if needed. Increase the dead zone only enough to stop drift. A curve above 1 softens small inputs. The flight-wide Invert pitch setting still applies after calibration.
+4. Choose **Throttle rate** for a spring-centred stick. Choose **Throttle lever** for an absolute control. The idle end includes the dead zone. A single rudder axis uses Yaw. For independent brake axes choose Left pedal and Right pedal. At rest both outputs should read zero. Invert each axis independently as required.
+5. Give each button a flight action and a separate menu action. A trigger may fire in flight and confirm on deck. Assign Confirm and Back before relying on a raw controller on its own.
+6. **Apply profile** switches the active mapping and attempts to save it. The status reports whether it will last only this session. Test an easy flight and reconnect once before relying on it for a contract.
+7. **Export JSON** saves the current draft independently of the pilot. **Import JSON** opens it as a draft. Match each saved device to the correct local slot with **Move** or **Swap**. Check identical sticks after unplugging them. Browser IDs and indices are not permanent serial numbers. **Reset all → Apply profile** restores automatic control. The profile includes device names, slots and mappings, with no career or account data.
+
+**Save management.** Logbook → Back up locally keeps one explicit copy of the current pilot. Restore local uses the same receipt validator as a file import. It refuses earlier or conflicting history for the same active pilot. An in-game confirmation starts on Cancel. Verify the action before moving focus to accept. The local copy shares the browser's storage limits and can be lost with site data. Export a file before reinstalling, changing paths or switching browsers. OS file pickers are outside the game's control.
+
+## Input contract
+
+The [device reader](../src/pilot-devices.js) accepts up to eight device slots per rig, indexed from 0 to 63, with 32 axes and 128 buttons per slot. Version 1 stores unique indices, bounded calibration and known action names. Imports are limited to 256 KiB. A device must match both slot and name. A malformed draft cannot overwrite an active mapping. Permission errors yield an empty device list.
+
+- A signed value is clamped to its calibration range and scaled independently on either side of centre. Remove dead zone d, rescale the remaining magnitude by 1/(1−d), then raise to the selected exponent. The direction follows the sign and inversion. Output magnitude is bounded by 1. Absolute axes use their full travel and have a low-end dead zone.
+- The largest absolute signed command per role wins, with lower device slot and then lower axis index breaking ties. The first mapped absolute axis per role wins. Split pedals contribute right minus left and beat direct yaw only at greater magnitude. Buttons provide digital fallback when an axis is zero. Keyboard steering combines additively with the device before the existing flight limits apply.
+- An explicit non-zero throttle rate overrides the lever. Otherwise each tick commands the bounded difference between lever and throttle multiplied by 150. The accepted engine already advances at 0.8 per second and 120 ticks per second. No profile changes acceleration or writes directly to speed.
+- A frame samples the current controller state. A held trigger or boost continues after its queued press reaches a tick. It cannot jump ahead of an earlier queued selection. The [flight adapter](../src/controls.js) queues up to 32 press samples in order and consumes one per tick, including taps observed between ticks. At capacity new edges are dropped. Keyboard selection takes precedence over a simultaneous pad selection. Mouse movement and keyboard events keep their original paths.
+- Screen, slot, device, profile and focus transitions disarm commands. After a neutral sample a fresh press can activate an action. For flight arming, a signed axis within 0.0005 raw units of its stored centre counts as neutral to allow for three-decimal capture. Live values still use the chosen dead zone. Absolute axes need no centring. A menu direction plus confirm cannot place an order. Only vertical navigation repeats, initially after 400 ms and then every 150 ms. The chart uses continuous cursor motion. A gate crossing alone can submit the flight settlement.
+
+See [input equivalence](INPUT-EQUIVALENCE.md) for the executable scope and negative cases, [controller donor research](CONTROLLER-SOURCES.md) for provenance and the [owner flight card](../evidence/fv-005c/README.md) for physical checks.
