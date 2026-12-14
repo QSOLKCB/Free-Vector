@@ -1,0 +1,159 @@
+{
+  "runtime": "Bun 1.4.5",
+  "scope": "Headless CPU timings and post-GC process samples in bytes. No rendering.",
+  "transitMs": 5735.469771000004,
+  "samples": [
+    {
+      "tick": 77720,
+      "rss": 130244608,
+      "heapUsed": 16973560,
+      "terrain": {
+        "hits": 6160795,
+        "misses": 2754,
+        "evicted": 105,
+        "cacheChunks": 299,
+        "capacity": 1024,
+        "cacheBytes": 1224704,
+        "hitRate": 0.9995531795074558
+      }
+    },
+    {
+      "tick": 113720,
+      "rss": 125857792,
+      "heapUsed": 15904063,
+      "terrain": {
+        "hits": 9576708,
+        "misses": 7238,
+        "evicted": 106,
+        "cacheChunks": 306,
+        "capacity": 1024,
+        "cacheBytes": 1253376,
+        "hitRate": 0.9992447787164076
+      }
+    },
+    {
+      "tick": 149720,
+      "rss": 124465152,
+      "heapUsed": 15940350,
+      "terrain": {
+        "hits": 12997308,
+        "misses": 7240,
+        "evicted": 106,
+        "cacheChunks": 306,
+        "capacity": 1024,
+        "cacheBytes": 1253376,
+        "hitRate": 0.999443271692334
+      }
+    },
+    {
+      "tick": 185720,
+      "rss": 128135168,
+      "heapUsed": 15740469,
+      "terrain": {
+        "hits": 16417038,
+        "misses": 7240,
+        "evicted": 106,
+        "cacheChunks": 306,
+        "capacity": 1024,
+        "cacheBytes": 1253376,
+        "hitRate": 0.999559189146701
+      }
+    },
+    {
+      "tick": 221720,
+      "rss": 128475136,
+      "heapUsed": 15664078,
+      "terrain": {
+        "hits": 19837460,
+        "misses": 7240,
+        "evicted": 106,
+        "cacheChunks": 306,
+        "capacity": 1024,
+        "cacheBytes": 1253376,
+        "hitRate": 0.9996351670723166
+      }
+    },
+    {
+      "tick": 257720,
+      "rss": 127025152,
+      "heapUsed": 15673054,
+      "terrain": {
+        "hits": 23257685,
+        "misses": 7240,
+        "evicted": 106,
+        "cacheChunks": 306,
+        "capacity": 1024,
+        "cacheBytes": 1253376,
+        "hitRate": 0.999688801919628
+      }
+    },
+    {
+      "tick": 293720,
+      "rss": 128049152,
+      "heapUsed": 15675747,
+      "terrain": {
+        "hits": 26677095,
+        "misses": 7241,
+        "evicted": 106,
+        "cacheChunks": 306,
+        "capacity": 1024,
+        "cacheBytes": 1253376,
+        "hitRate": 0.999728642301611
+      }
+    }
+  ],
+  "orbitTickUs": 75.15984820833197,
+  "fixedHeight": [
+    {
+      "altitudeM": 8000,
+      "domain": "upper",
+      "ticks": 3600,
+      "km": 8.973154513884841,
+      "shots": 258,
+      "usPerTick": 72.02484333333511,
+      "terrain": {
+        "hits": 28102751,
+        "misses": 7763,
+        "evicted": 109,
+        "cacheChunks": 312,
+        "capacity": 1024,
+        "cacheBytes": 1277952,
+        "hitRate": 0.9997238399838579
+      }
+    },
+    {
+      "altitudeM": 14000,
+      "domain": "near",
+      "ticks": 3600,
+      "km": 11.914707638884774,
+      "shots": 258,
+      "usPerTick": 74.37366916666684,
+      "terrain": {
+        "hits": 28765518,
+        "misses": 7904,
+        "evicted": 110,
+        "cacheChunks": 314,
+        "capacity": 1024,
+        "cacheBytes": 1286144,
+        "hitRate": 0.9997253020513167
+      }
+    },
+    {
+      "altitudeM": 18500,
+      "domain": "orbit",
+      "ticks": 3600,
+      "km": 14.903178124996618,
+      "shots": 258,
+      "usPerTick": 68.59842472222226,
+      "terrain": {
+        "hits": 29429763,
+        "misses": 8047,
+        "evicted": 110,
+        "cacheChunks": 316,
+        "capacity": 1024,
+        "cacheBytes": 1294336,
+        "hitRate": 0.9997266440676124
+      }
+    }
+  ]
+}

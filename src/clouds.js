@@ -58,6 +58,8 @@ const march=`
   uniform vec3 horizon;
   uniform vec3 cloudLight;
   uniform float cover;
+  uniform float opacity;
+  uniform float limbSine;
   uniform bool frontier;
   varying vec3 ray;
   layout(location=0) out vec4 nearMist;
@@ -119,6 +121,10 @@ const march=`
       float veil=smoothstep(.0,.18,d.y);
       extinction*=mix(1.,cover*(.04+.62*veil),aperture);
     }
+    if(opacity<1.){
+      float limbFade=smoothstep(0.,.055,-d.y-limbSine);
+      extinction*=opacity*mix(1.,limbFade,smoothstep(0.,.24,1.-opacity));
+    }
     float transmission=1.;
     // A static interleaved gradient breaks up grazing-angle bands without temporal noise.
     float jitter=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005838))));
@@ -173,7 +179,7 @@ export function createClouds(scene,weather,geometry) {
   const defines={BOTTOM:CLOUD_BASE.toFixed(1),TOP:CLOUD_TOP.toFixed(1),NEAR_LIMIT:bounds[0].toFixed(1),
     CUT1:bounds[1].toFixed(1),CUT2:bounds[2].toFixed(1),CUT3:bounds[3].toFixed(1),FAR_LIMIT:bounds[4].toFixed(1)};
   const screen=new T.Vector2(), clip=new T.Vector2();
-  const uniforms={frontier:{value:false},cover:{value:1},cloudLight:{value:new T.Color()},vapour:{value:volume},weather:{value:weather},clock:{value:0},budget:{value:0},horizon:{value:new T.Color()}};
+  const uniforms={limbSine:{value:0},opacity:{value:1},frontier:{value:false},cover:{value:1},cloudLight:{value:new T.Color()},vapour:{value:volume},weather:{value:weather},clock:{value:0},budget:{value:0},horizon:{value:new T.Color()}};
   const pass=new T.Mesh(geometry,new T.ShaderMaterial({
     uniforms,defines,glslVersion:T.GLSL3,vertexShader,fragmentShader:march,depthTest:false,depthWrite:false
   }));
@@ -192,7 +198,9 @@ export function createClouds(scene,weather,geometry) {
   });
   return {
     hide(){for(const mesh of layers)mesh.visible=false;},
-    draw(renderer,camera,quality,time,horizon,planet,frontier=false){
+    draw(renderer,camera,quality,time,horizon,planet,frontier=false,opacity=1,limb=0){
+      uniforms.limbSine.value=limb;
+      uniforms.opacity.value=opacity;
       renderer.getDrawingBufferSize(screen);
       const [size,steps]=budgets[quality];
       const scale=Math.min(1,size/Math.max(screen.x,screen.y));
@@ -211,7 +219,7 @@ export function createClouds(scene,weather,geometry) {
       renderer.render(pass,camera);
       renderer.setRenderTarget(null);
     },
-    stats:()=>({width:target.width,height:target.height,steps:uniforms.budget.value,
+    stats:()=>({visible:layers.some(m=>m.visible),width:target.width,height:target.height,steps:uniforms.budget.value,
       noiseBytes:volume.image.data.byteLength,bufferBytes:4*4*target.width*target.height}),
     dispose(){
       for(const mesh of layers){

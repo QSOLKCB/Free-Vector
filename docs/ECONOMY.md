@@ -6,11 +6,19 @@ For a first trading run from Courier Deck, buy five Machine Parts, book **Priori
 
 The player starts with 2,500 credits, 14 cargo spaces, full hull and one fitted Fusion magazine. Pulse energy is unlimited. A direct first courier job alone takes net worth from 7,120 to 9,000, just enough for rank 2 and the Swift exchange. Historic v1 follows current net worth. V2 and v3 retain a rank earned since migration.
 
+## Local orbital service
+
+At a surface Concourse choose **First bearing → Orbit** without a contract. From Courier Deck, hold throttle towards Beacon Nine for a first survey. Crossing the probe's signal at 14 km logs 1,100 credits pending. The first successful docking pays the claim once, capped by the receiving treasury. Each world has a probe, a derelict and a research pod. These add 21 permanent discoveries to the existing 83. Each key includes the world and kind, for example `space|cinder|survey`. Re-entering space cannot reset a claim. Patrol bounties and actual wreck pickups retain their separate flight-scoped IDs. The shared limit is 64 pending events per freelance flight.
+
+The seven service rings have **no new treasury or stock**. Docking at one pays from that world's existing hub account and uses its faction standing. Repairs and magazine refills pay back into the same treasury at surface rates. Trade, contracts, ship changes, lockers, equipment fitting and carrier bookings require a surface dock. Personal cargo stays with the pilot. Nothing changes the commercial day during ascent, descent, a service order or an interrupted save. A committed landing advances it once, including a landing back at the same physical berth.
+
+A freelance pilot may head straight back down after a discovery. A contract pilot may fly through space but must land at the assigned surface gate to settle. The [journal](CAREER-COMPATIBILITY.md) checks that an orbital receipt allows enough ticks at 800 m/s for the straight segments through any ordered orbital signals. This conservative bound subtracts the endpoint radii on each segment. Only the simulation checks the swept gate crossing, flight path and actual pickup contacts.
+
 ## The station carrier
 
 At seed 49619, a new captain can buy five Machine Parts at Courier Deck for 515 credits. Transfer to Iskra with those five lots for 120 credits. Sell them for 2,840 credits at Floe Exchange. That leaves **4,705 credits**, enough for a Cold sink to improve energy recovery and a Signal comb to extend survey range. The starting Kestrel can use both. Another option is to launch from Floe Exchange, look for the ice lens survey on the way to Polar Array and sell there. Check the new day's quote on arrival.
 
-Any port can book another world's hub. The carrier takes the active craft with its equipment, hull condition, ammunition and personal hold. Hangared ships and stored fittings stay where you left them. Finish or abandon an active contract before travelling. Cancel the dialogue to leave the current logbook untouched.
+Any surface port can book another world's hub. The carrier takes the active craft with its equipment, hull condition, ammunition and personal hold. Hangared ships and stored fittings stay where you left them. Finish or abandon an active contract before travelling. Cancel the dialogue to leave the current logbook untouched.
 
 A transfer costs 100 credits plus 10 per fare band and 2 per lot in the hold. Count the shortest path around the published order Cinder Reach → Iskra → Vesper → Aurelia → Pelagos → Brimstone → Noctis → Cinder Reach. These are tariffs. Every trip is direct.
 
@@ -58,13 +66,13 @@ Start with an empty hold at Courier Deck. The Swift costs 4,150 credits after ex
 
 These opportunities can span multiple flights. A bookable courier job is a fifth route. Check the treasury at your intended landing port. Freelance payouts come from that port up to its remaining balance. An empty treasury cannot pay the difference. Selecting another port changes the pending quote. The final gate determines the payer.
 
-An independent leg can return to its launch port. The ship must first move more than 600 metres from that port, then physically cross its gate again. The receipt carries a return flag and a conservative minimum of 153 simulation ticks. This follows from 600 metres outbound and at least another 420 metres back to the 180-metre gate, at most 800 m/s and 120 ticks per second. Flight sensors establish the actual crossing. The minimum alone cannot do so.
+An independent leg can return to its launch port. The ship must first move more than 600 metres from that port, then physically cross its gate again. Both surface and orbital return sensors require a return flag and a minimum of 153 simulation ticks. The 240-metre orbital aperture retains the same arming delay as a surface port. This follows from 600 metres outbound and at least another 420 metres back to the 180-metre gate, at most 800 m/s and 120 ticks per second. Flight sensors establish the actual crossing. The minimum alone cannot do so.
 
 ### Recoveries and receipts
 
 Each independent leg admits up to 64 distinct events. The [flight observer](../src/career-flight.js) emits each identity as `v1/revision/kind/subject`. The log binds that list to the captain and the revision at departure. Stale and duplicate events reject the entire command. The bounty count cannot exceed the confirmed kill count. A destroyed opponent and its recovered wreck are two separate events. A new flight starts a new set of combatants. Wreck pickups are brokered as scrap on arrival and do not create any market goods.
 
-[Named sites](../src/discoveries.js) persist by subject across flights. A survey, abandoned lot or cache can pay once per captain. The ledger checks the site's actual kind and refuses a second claim even with a fresh revision. A recovered kit can wait for a compatible airframe. Install it once, free of charge at any port. A cache containing a kit already fitted or waiting for installation pays its 70% resale value instead. Aborting before docking discards the flight's pending discoveries and credits.
+[Named sites](../src/discoveries.js) persist by subject across flights. A survey, abandoned lot or cache can pay once per captain. The ledger checks the site's actual kind and refuses a second claim even with a fresh revision. A recovered kit can wait for a compatible airframe. Install it once, free of charge at any surface port. A cache containing a kit already fitted or waiting for installation pays its 70% resale value instead. Aborting before docking discards the flight's pending discoveries and credits.
 
 Bounties and salvage each add one standing point with the receiving port's faction. Surveys and caches each add four. Freelance earnings count actual paid credits after any treasury limit. V3 adds [eight sites per new planet](../src/signals.js) to the 35 Cinder Reach sites (25 in v1). The ledger checks each static claim against the current world, kind and subject. New aircraft and their recoverable wrecks can continue to appear after the last named discovery.
 
@@ -171,9 +179,12 @@ bun test tests/career.test.js tests/fleet-log.test.js tests/shipyard-corpus.test
 bun scripts/fleet-progression.js
 bun scripts/economy-corpus.js
 bun tests/galactic-ledger.js
-bun test tests/galactic-ledger.test.js
+bun test tests/galactic-ledger.test.js tests/orbital-berth.test.js
+bun scripts/berth-check.js
 bun test
 ```
+
+The [orbital corpus](../scripts/berth-check.js) uses synthetic arrival receipts for 1,000 deterministic histories across seven worlds. It checks independent cash and stock totals, individual hub transfers, freight identities, service costs, claim identities, failed writes, retries and restores. The [results](../evidence/fv-006a/berth.json) hash each final canonical journal followed by a newline in scenario order. The [berth tests](../tests/orbital-berth.test.js) also fly a Kestrel through both gates with fixed simulation inputs and preserve a migrated fleet across export and return.
 
 The [v3 oracle](../tests/galactic-ledger.js) checks 1,000 seeded histories beginning with a v2 pilot and outstanding freight. It uses the public event calendar and independent tables, BigInt quote arithmetic, tariff calculations, endpoint balances and freight identities. The [regression cases](../tests/galactic-ledger.test.js) include a deliberately misdirected fare and a duplicated freight identifier. Both corruptions preserve aggregate totals. The endpoint and identity comparisons catch them.
 

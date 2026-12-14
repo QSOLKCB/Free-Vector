@@ -52,6 +52,25 @@ function dial(){
   });
 }
 
+// Four non-solid rows of fixed arrows on each side of the orbital plane.
+// Keep the central aperture clear and share one draw across the whole lane.
+function approachLights(){
+  const vertices=[];
+  for(const direction of [-1,1])for(let i=1;i<=4;i++)for(let k=0;k<4;k++){
+    const angle=k*Math.PI/2;
+    const point=(r,t,z)=>vertices.push(r*Math.cos(angle)-t*Math.sin(angle),
+      r*Math.sin(angle)+t*Math.cos(angle),direction*z);
+    const z=.76*i,r=1.14+i*.07;
+    for(const side of [-1,1]){
+      point(r,0,z-.12);point(r+.048,side*.106,z+.08);point(r+.016,0,z-.03);
+      point(r+.016,0,z-.03);point(r+.048,side*.106,z+.08);point(r+.059,side*.106,z+.17);
+    }
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));
+  return geometry;
+}
+
 function sign(dock){
   return paint(1024,160,c=>{
     c.beginPath();
@@ -64,7 +83,7 @@ function sign(dock){
     c.fillStyle='#ffffff';
     c.fillText(dock.name.toUpperCase(),512,88,870);
     c.fillStyle='#7af5ff';c.font='bold 37px monospace';
-    const code=STATIONS[dock.port].faction.toUpperCase();
+    const code=dock.orbital?'ORBITAL':STATIONS[dock.port].faction.toUpperCase();
     c.fillText(code+'   /   SERVICE GATE   /   '+dock.pos[1]+' M',512,139,698);
   });
 }
@@ -88,16 +107,19 @@ export function createPortView(scene,leg){
   const gates=leg.gates.map(dock=>{
     const gate=new T.Group();
     gate.position.fromArray(dock.pos);
-    gate.rotation.y=Math.atan2(dock.normal[0],dock.normal[2]);
+    gate.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(...dock.normal).normalize());
     gate.scale.setScalar(dock.radius);
     group.add(gate);
     const wheel=surface(disc,{map:projection},gate);
     const banner=surface(plaque,{map:sign(dock)});
     banner.position.copy(gate.position);
-    banner.position.y+=1.63*dock.radius;
+    const lift=new T.Vector3(0,1.63*dock.radius,0).applyQuaternion(gate.quaternion);
+    if(!dock.orbital&&lift.y<0)lift.negate();
+    banner.position.add(lift);
     banner.scale.setScalar(dock.radius);
     const rim=surface(torus,{color:0xfaffff},gate);
-    return {gate,wheel,banner,rim,dock};
+    const lane=dock.orbital?surface(approachLights(),{color:0x77ffff},gate):null;
+    return {gate,wheel,banner,rim,dock,lane};
   });
 
   const ticks=[];
@@ -144,7 +166,7 @@ export function createPortView(scene,leg){
   }
   return {
     update(camera,time){
-      for(const {gate,dock,banner,wheel,rim} of gates){
+      for(const {gate,dock,banner,wheel,rim,lane} of gates){
         const selected=dock===leg.dock;
         const armed=dock.port!==leg.from||leg.departed;
         gate.visible=armed&&gate.position.distanceTo(camera.position)<8700;
@@ -152,6 +174,10 @@ export function createPortView(scene,leg){
         if(banner.visible)banner.quaternion.copy(camera.quaternion);
         wheel.material.color.setHex(!leg.cleared?0x5d6871:selected?0xffffff:0x96dbe1);
         rim.material.color.setHex(!leg.cleared?0xff693b:selected?0xfaffff:0x72e2ff);
+        if(lane){
+          lane.visible=leg.cleared;
+          lane.material.opacity=.80+.19*Math.sin(time*4);
+        }
         if(selected){
           guides.visible=gate.visible&&leg.cleared;
           guides.position.copy(gate.position);

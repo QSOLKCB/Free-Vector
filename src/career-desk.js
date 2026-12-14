@@ -129,9 +129,9 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
   }
   function show(tab='overview',to,message=''){
     stop?.();
-    const {player,entries}=log.snapshot, ticket=log.ticket;
+    const {player,entries}=log.snapshot, ticket=log.ticket, surfaceOnly=!log.canStage;
     stop=showPort(root,{
-      player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,
+      player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,surfaceOnly,
       selectTab:show,leave:back,download,restore,reset,backup,recover,
       original:log.snapshot.expansion?()=>download(true):null,
       perform(action,next,destination){
@@ -142,7 +142,8 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
         if(!active||busy)return;
         if(!log.canDepart)return report('Logbook full. Export a copy before starting a new career.');
         boarding=ticket;
-        launch('career',{player,to:destination,density,atmosphere:{handling,departure:'surface'}},player.seed);
+        const ascension=player.version===3&&(!!player.berth||!surfaceOnly);
+        launch('career',{player,to:destination,ascension,surfaceOnly,density,atmosphere:{handling,departure:'surface'}},player.seed);
       }
     });
   }

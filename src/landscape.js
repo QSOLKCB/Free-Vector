@@ -102,6 +102,7 @@ const fragmentShader = `
   uniform float detail;
   uniform float overhead;
   uniform bool careerDeck;
+  uniform float skyFade;
   uniform vec3 companionLight;
   uniform vec2 veil;
   varying vec3 pos;
@@ -312,7 +313,7 @@ const fragmentShader = `
       distanceFade=mix(distanceFade,corridor,climb);
     }
     col = mix(col,air + scatter*(1.-fog),distanceFade);
-    gl_FragColor = vec4(col,1.);
+    gl_FragColor = vec4(mix(col,haze,skyFade),1.);
   }
 `
 
@@ -437,13 +438,14 @@ export function createLandscape(scene, terrain) {
     veil: { value: new T.Vector2(...HUBS.verdant).add(new T.Vector2(0,68)) },
     detail: { value: 1 },
     overhead: {value:0},
+    skyFade:{value:0},
     careerDeck:{value:false}
   }
   const defines = expanded ? { REACH: 1 } : {}
   if (terrain.worldId && terrain.worldId !== 'cinder') defines.FRONTIER=1
   const land = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines })
   const sea = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines: { ...defines, WATER: 1 } })
-  let previous = '', forecast = '', queue = []
+  let previous = '', forecast = '', queue = [], hidden=false
   let builds=0, disposed=0, geometryBytes=0, lodChunks=0
   let buildMs=0, transitionMs=0, maxTransitionMs=0
   function build(tile) {
@@ -462,7 +464,25 @@ export function createLandscape(scene, terrain) {
     cache.delete(key)
   }
 
-  function update(camera, quality, time, velocity, air=false, planet=PLANETS.pad, heading, careerDeck=false) {
+  function update(camera, quality, time, velocity, air=false, planet=PLANETS.pad, heading, careerDeck=false, orbital=false) {
+    uniforms.skyFade.value=orbital ? T.MathUtils.smoothstep(camera.position.y,9000,10000) : 0
+    // Hide the tiles at full haze. Retain them for another 1.5 km so
+    // flying along that threshold does not dispose and rebuild every frame.
+    const hide=uniforms.skyFade.value===1
+    if (hide!==hidden) {
+      hidden=hide
+      for (const mesh of tiles.values()) mesh.visible=!hidden
+    }
+    if (hide && camera.position.y>=11500) {
+      for (const [key, mesh] of tiles) evict(tiles,key,mesh)
+      for (const [key, mesh] of staged) evict(staged,key,mesh)
+      previous=forecast=''
+      queue.length=lodChunks=0
+      return
+    }
+    // Start preparing invisibly on descent, with a guard band so small
+    // changes on the release threshold do not cause allocation churn.
+    if (hide && (camera.position.y>11300 || !(velocity?.[1]<0))) return
     if(current!==planet){
       current=planet
       uniforms.planetStyle.value=SKY_STYLE[planet.style]
@@ -490,16 +510,24 @@ export function createLandscape(scene, terrain) {
     const view = [x,z,r].join(',')
     if (view !== previous) {
       const start=performance.now()
+      let budget=3
       const wanted=windowAt(x,z,r,expanded)
       for (const [key,mesh] of tiles) if (!wanted.has(key)) evict(tiles,key,mesh)
       lodChunks=0
       for (const [key,tile] of wanted) {
         if (tile.coarse) lodChunks++
         if (tiles.has(key)) continue
+        if (hide && !budget--) {
+          // Partial windows are never advertised as current. If the pilot
+          // changes direction the first visible draw still fills all gaps.
+          previous=''
+          return
+        }
         // Misses fill synchronously before the next draw, even after a
         // sudden turn, a stalled frame or a complete switch of location.
         const mesh=staged.get(key) ?? build(tile)
         staged.delete(key)
+        mesh.visible=!hide
         tiles.set(key,mesh)
         scene.add(mesh)
       }
@@ -508,7 +536,7 @@ export function createLandscape(scene, terrain) {
       previous=view
       forecast=''
     }
-    if (!expanded) return
+    if (hide || !expanded) return
     // Spend a bounded amount of spare work each frame on the predicted
     // window. The time or success of preparation has no simulation effect.
     const ax = Math.floor((px+1.75*(velocity?.[0]||0))/CHUNK)

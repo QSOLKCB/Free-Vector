@@ -10,6 +10,7 @@ import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { STATIONS, WORLDS } from './worlds.js';
 import { SITES } from './signals.js';
+import { orbitalSites, stationFor } from './orbit.js';
 import { COMMODITIES, advanceNetwork, jobName, lanesFor, priceAt, promoteFleet, transfer } from './network.js';
 import { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, hash, tradeIn } from './career-data.js';
 export { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES } from './career-data.js';
@@ -83,7 +84,7 @@ export function standing(rep) {
 // Dispatch is deterministic for a dock day. The price of the reward and
 // the route are locked on acceptance. Any intervening trade retires old IDs.
 export function offers(p) {
-  if (p.mission) return [];
+  if (p.mission || p.berth) return [];
   const from = p.station, {faction, pos} = STATIONS[from], market = p.markets[from];
   const network=p.version===3?lanesFor(p.world):LANES;
   const local=p.version===3?WORLDS[p.world].ports:ports;
@@ -143,6 +144,7 @@ function marketDay(p) {
 }
 
 export function maxBuy(p, good) {
+  if(p.berth)return 0;
   const price = priceAt(p, p.station, good).buy;
   return Math.max(0, Math.min(p.markets[p.station].stock[good], cargoFree(p), Math.floor(p.credits / price)));
 }
@@ -250,8 +252,9 @@ function readEvent(p, event) {
   if (!id.startsWith(prefix)) return null;
   const subject = id.slice(prefix.length);
   const sites=p.version===3?SITES:p.version===2?ALL_SITES:DISCOVERIES;
-  if (validId(sites, subject)) {
-    const site = sites[subject];
+  const site = validId(sites,subject)?sites[subject]:
+    p.version===3 && orbitalSites(p.world).find(s=>s.id===subject);
+  if (site) {
     if(p.version===3&&site.world!==p.world)return null;
     return site.kind === kind && !p.discoveries.includes(subject) ? site : null;
   }
@@ -316,23 +319,57 @@ function settleEvents(p, leg) {
   return text;
 }
 
+// Ordered orbital signals define a minimum possible route. Subtract
+// both hit radii on each segment and allow a millimetre of roundoff.
+// This excludes impossible short claims. The actual swept gate and
+// pickup sensors live in the simulation. Historical v3 routes bypass it.
+function checkOrbitalDistance(p,leg,outbound){
+  if(p.version!==3)return;
+  const sites=orbitalSites(p.world), relay=stationFor(p.world);
+  const stops=[];
+  for(const {kind,id} of leg.events??[]){
+    const site=sites.find(s=>id==='v1/'+p.rev+'/'+kind+'/'+s.id);
+    if(site)stops.push(site);
+  }
+  if(!p.berth&&!outbound&&!stops.length)return;
+  let last=(p.berth?relay:STATIONS[p.station]).pos, radius=0, minimum=0;
+  stops.push(outbound?relay:{pos:STATIONS[leg.to].pos,radius:180});
+  for(const next of stops){
+    const d=Math.hypot(...next.pos.map((x,i)=>x-last[i]));
+    minimum+=Math.max(0,d-radius-next.radius);
+    last=next.pos;
+    radius=next.radius;
+  }
+  check(leg.ticks*800 >= (minimum-.001)*120,'Insufficient flight time for this route.');
+}
+
 function dock(p, leg) {
   const m = p.mission;
   check(p.version===3?validId(STATIONS,leg.to)&&STATIONS[leg.to].world===p.world:
     validId(PORTS,leg.to),'Invalid destination.');
-  if (leg.to === p.station) {
-    // At least 600 m out, then back to the 180 m aperture at no more
-    // than 800 m/s. The departure sensor is authoritative in flight.
+  // The surface hub sponsors a separate physical berth. Crossing a
+  // layer never calls this function.
+  const outbound=Object.hasOwn(leg,'outpost'), fromOrbit=!!p.berth;
+  let relay;
+  if(outbound||fromOrbit){
+    check(p.version===3&&!m,'Complete the contract at its surface gate.');
+    relay=stationFor(p.world);
+    check(!outbound||leg.to===WORLDS[p.world].hub&&leg.outpost===relay.id,'Wrong orbital outpost.');
+  }
+  if (leg.to === p.station && outbound===fromOrbit) {
+    // Both same-berth returns require 600 m clearance and 153 ticks.
+    // The departure sensor is authoritative in flight.
     check(!m && leg.returned === true && leg.ticks >= 153, 'No departure recorded.');
   } else check(!Object.hasOwn(leg, 'returned'), 'Unexpected return marker.');
   check(leg.lost === false && count(leg.ticks) && leg.ticks > 0 && count(leg.kills), 'No valid arrival.');
   check(count(leg.hp) && leg.hp >= 1 && leg.hp <= p.hp && validAmmo(p, leg.ammo), 'Invalid loadout.');
   check(leg.proof === (m?.id ?? null), 'Contract receipt mismatch.');
-  let text = 'Docked at ' + STATIONS[leg.to].name + '.';
+  let text = 'Docked at ' + (outbound?relay:STATIONS[leg.to]).name + '.';
   if (Object.hasOwn(leg, 'events')) {
     check(Array.isArray(leg.events), 'Expected flight events.');
     if (leg.events.length) text += settleEvents(p, leg);
   }
+  checkOrbitalDistance(p,leg,outbound);
   if (m) {
     check(m.from === p.station && leg.to === m.to, 'Wrong contract route.');
     check(m.kind !== 'patrol' || leg.kills > 0, 'Patrol requires an intercept.');
@@ -345,7 +382,11 @@ function dock(p, leg) {
     text = m.name + ' complete · +' + m.reward + ' cr · ' + FACTIONS[m.faction].name + ' +' + change + '.';
   }
   p.station = leg.to;
-  if (!p.visited.includes(leg.to)) p.visited.push(leg.to);
+  if(outbound)p.berth={domain:'orbit',id:relay.id};
+  else{
+    if(fromOrbit)delete p.berth;
+    if(!p.visited.includes(leg.to))p.visited.push(leg.to);
+  }
   p.stats.flights++;
   p.stats.kills += leg.kills;
   p.hp = leg.hp;
@@ -365,6 +406,11 @@ function charge(p, cost) {
 }
 
 function apply(p, action) {
+  if(p.berth){
+    check(p.version===3&&p.berth.domain==='orbit'&&p.berth.id===stationFor(p.world).id&&
+      p.station===WORLDS[p.world].hub&&!p.mission,'Invalid orbital checkpoint.');
+    check(['flight','repair','resupply'].includes(action.type),'Surface service only. Descend to a local port.');
+  }
   if(p.version>=2 && fleetOrders.includes(action.type))
     return fleetOrder(p,action,levelOf(p),charge,check);
   switch (action.type) {
@@ -421,6 +467,7 @@ export function transact(player, action) {
     check(action && (order||validId(fields, action.type)), 'Unknown command.');
     const keys = order?['id']:fields[action.type].slice();
     if (action.type === 'flight') {
+      if(player.version===3&&Object.hasOwn(action,'outpost'))keys.push('outpost');
       for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
     }
     check(Object.keys(action).length === keys.length + 1 && Object.hasOwn(action, 'type') &&

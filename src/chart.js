@@ -1,3 +1,4 @@
+import { orbitalSites, SPACE_NAMES } from './orbit.js';
 import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
@@ -73,11 +74,15 @@ function* combatSymbols(g,view,metresPerPixel) {
   }
 }
 
+function orbitMarks(g){
+  return g.orbit&&!g.career.mission?orbitalSites(g.worldId).filter(s=>!g.career.known.includes(s.id)):[];
+}
+
 export function selectPoint(g,view,u,v,threshold) {
   const [x,z]=unproject(view,clamp(u,0,1),clamp(v,0,1));
   let nearest=null;
   if(g.career&&!g.career.mission){
-    for(const item of [...g.career.gates,g.career.signal]){
+    for(const item of [...g.career.gates,g.career.signal,...orbitMarks(g)]){
       if(!item)continue;
       const [a,,b]=item.pos;
       const d=Math.hypot(x-a,z-b);
@@ -89,7 +94,7 @@ export function selectPoint(g,view,u,v,threshold) {
     }
     if(nearest){
       const pin={name:nearest.name,pos:nearest.pos.slice()};
-      if(nearest===g.career.signal)pin.discovery=nearest.id;
+      if(!nearest.normal)pin.discovery=nearest.id;
       else pin.port=nearest.port;
       return pin;
     }
@@ -202,7 +207,8 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     text((PLANETS[g.career?.planet]??PLANETS.pad).name.toUpperCase(),left,top-31,24,white);
     text('N ↑   /   '+range(view.span)+' ACROSS',left+side,top-30,14,ice,'right');
     const traffic=g.combat?.density&&g.combat.density!=='peaceful';
-    text(traffic?'MAP  /  '+g.combat.density.toUpperCase():'TACTICAL MAP',right,top-30,16,ice);
+    const high=g.orbit&&g.pos[1]>=10000;
+    text(g.orbit?SPACE_NAMES[g.orbit.domain].toUpperCase()+' · '+(g.pos[1]/1000).toFixed(1)+' KM':traffic?'MAP  /  '+g.combat.density.toUpperCase():'TACTICAL MAP',right,top-30,16,ice);
     text('FLIGHT PAUSED',right+width,top-30,14,amber,'right');
 
     // Reuse the old sheet during an active drag. Redraw at the new
@@ -220,6 +226,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       path([x,top,x,top+side],'#cafbff25');
       path([left,y,left+side,y],'#cafbff25');
     }
+    if(high)rect(left,top,side,side,'rgba(1,9,26,.56)');
     const wide=view.span>48000;
     const [px,py]=at(g.pos[0],g.pos[2]);
     const route=g.route||[],active=route[g.progress];
@@ -318,6 +325,10 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
         const [x,y]=projectTarget(gate);
         if(!visible(x,y))continue;
         const size=gate===dock?13:9;
+        if(gate.orbital){
+          circle(x,y,size+5,ice,1);
+          if(!wide)text(gate.name.toUpperCase()+'  ↑18.5',x+size+10,y,12,ice);
+        }
         circle(x,y,size,'#092334',5);
         circle(x,y,size,gate===dock?(cleared?ice:amber):white,2);
         const d=hover?Math.hypot(x-hover.x,y-hover.y):Infinity;
@@ -325,6 +336,12 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
           closest=d;
           tooltip={name:gate.name+' · '+gate.pos[1]+' m',x,y};
         }
+      }
+      for(const site of orbitMarks(g)){
+        const [x,y]=projectTarget(site);
+        if(!visible(x,y)||wide)continue;
+        diamond(x,y,7,mint);
+        if(hover&&Math.hypot(x-hover.x,y-hover.y)<=closest)tooltip={name:site.name+' · '+site.pos[1]+' m',x,y};
       }
       if(signal){
         const [x,y]=projectTarget(signal);
@@ -366,11 +383,31 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(g.waypoint){
       button('CLEAR WAYPOINT',cx,top+97,width-32,36,()=>{g.waypoint=null;});
     }else{
-      text('SELECT ON MAP',cx,top+119,13,ice);
+      if(g.orbit&&target){
+        const [dx,dy,dz]=target.pos.map((v,i)=>v-g.pos[i]);
+        const angle=Math.round(180/Math.PI*Math.atan2(dy,Math.hypot(dx,dz)));
+        text('ALT '+Math.round(target.pos[1])+' M    PITCH '+(angle>0?'+':'')+angle+'°',cx,top+119,14,ice);
+      }else text('SELECT ON MAP',cx,top+119,13,ice);
     }
 
     const gap=(side-356)/5;
-    if(g.terrain.region){
+    if(high&&!g.career.mission&&!g.orbit.surfaceOnly){
+      const leg=g.career;
+      const descent=leg.dock.orbital?leg.gates.find(p=>p.port===g.orbit.station.hub):leg.dock;
+      const list=[leg.gates.find(p=>p.orbital),descent,...orbitalSites(g.worldId)];
+      text('SERVICE CORRIDOR',right,top+179,14,ice);
+      text('LIMIT 30 KM',right+width,top+179,13,faint,'right');
+      list.forEach((t,i)=>{
+        const y=top+198+i*gap,logged=leg.known.includes(t.id);
+        const label=i===0?'↑ '+t.name:i===1?'↓ '+t.name:t.kind+' · '+t.name.split(' · ').at(-1);
+        button(label.toUpperCase(),right,y,width,gap-4,()=>{
+          if(i<2)cyclePort(g,t.port);
+          else g.waypoint={name:t.name,pos:t.pos.slice(),discovery:t.id};
+          view=viewport(view.extent,t.pos[0],t.pos[2],12288);
+        },logged?faint:i<2?white:mint,'left');
+        text(logged?'LOGGED':(t.pos[1]/1000).toFixed(2)+' KM',right+width-12,y+gap/2-2,12,ice,'right');
+      });
+    }else if(g.terrain.region){
       text('REGIONS     '+g.visited.length+' / 5',right,top+179,14,ice);
       const status=g.combat?'SITES FOUND  '+g.discovered.length:g.discovered.length+' / '+g.sites.length+' SITES';
       text(status,right+width,top+179,13,faint,'right');
@@ -566,7 +603,10 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       closeMap();
       game=g;
       if(g.under&&(g.under.inside||g.under.goal))show(g.under.near);
-      view=g.combat?viewport(g.terrain.extent,g.pos[0],g.pos[2],8192):viewport(g.terrain.extent||9000);
+      view=g.orbit&&g.pos[1]>=10000?
+        viewport(g.terrain.extent,g.pos[0],g.pos[2],Math.max(26000,2.3*Math.hypot(
+          g.orbit.station.pos[0]-g.pos[0],g.orbit.station.pos[2]-g.pos[2]))):
+        g.combat?viewport(g.terrain.extent,g.pos[0],g.pos[2],8192):viewport(g.terrain.extent||9000);
       sheet=document.createElement('canvas');
       sheet.width=sheet.height=relief;
       canvas.style.pointerEvents='auto';

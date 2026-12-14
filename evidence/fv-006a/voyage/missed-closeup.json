@@ -1,0 +1,97 @@
+{
+  "status": "FAIL",
+  "zipSha256": "49ca49c45bfbe8568f8e9df41ff5c0e2e68fa1ef42c6cf8cc8bd1452437ddd7b",
+  "errors": [
+    "ValueError Missing or duplicate capture"
+  ],
+  "offline": true,
+  "unexpectedRequests": [],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "quality": "retro",
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "reopened": "be4ef64a827acd64e118f990a0eae9061bf50788435e75a9d1d78ee8f90f5ec6",
+  "note": "First attempt. Both legs physically docked. The close-up request at 17,500 m ran after docking on the busy SwiftShader host. This failed the required capture set. Repeated both flights from the original export, requesting the two approach frames earlier and spacing out descent captures. No frames or flight segments are spliced into the repeat.",
+  "missing": "outpost.jpg",
+  "requestedAtM": [
+    16100,
+    17500
+  ],
+  "repeatAtM": [
+    15800,
+    17200
+  ],
+  "rawReceiptSha256": "9f4c53e61945bd98852455133e22eee61d2e88eb81abe53e4570dfaad6e543ca",
+  "intercept": {
+    "domain": "orbit",
+    "hull": 100,
+    "kills": 6,
+    "pending": 4760,
+    "pos": [
+      14540,
+      16326.319899211581,
+      -19093.906309952574
+    ],
+    "q": [
+      0.5226872289306591,
+      0,
+      0,
+      0.8525245220595058
+    ],
+    "shield": 100,
+    "shots": 10,
+    "speed": 490,
+    "station": "orbit",
+    "status": "flying",
+    "tick": 4451
+  },
+  "firstInterceptSha256": "4c9b33be3a133a51894148bea471ca353df056e2818a829fbc319aa0b5d9bcc9",
+  "ascent": {
+    "domain": "orbit",
+    "hull": 100,
+    "kills": 7,
+    "pending": 5850,
+    "pos": [
+      14540,
+      18503.277068785363,
+      -20201.908075736843
+    ],
+    "q": [
+      0.5226872289306591,
+      0,
+      0,
+      0.8525245220595058
+    ],
+    "shield": 100,
+    "shots": 10,
+    "speed": 490,
+    "station": "orbit",
+    "status": "won",
+    "tick": 4957
+  },
+  "descent": {
+    "domain": "surface",
+    "hull": 100,
+    "kills": 6,
+    "pending": 4300,
+    "pos": [
+      14540,
+      2268.1869521977455,
+      -10698.93875821899
+    ],
+    "q": [
+      -3.04577844596832e-17,
+      -0.8675136547378967,
+      -0.49741336817912063,
+      5.311989102456936e-17
+    ],
+    "shield": 77,
+    "shots": 11,
+    "speed": 620,
+    "station": "pad",
+    "status": "won",
+    "tick": 4807
+  }
+}

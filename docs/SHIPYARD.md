@@ -1,6 +1,6 @@
 # The Shipyard · Independent Pilot
 
-**Pick a job for your next ship.** At every concourse you can inspect the whole fleet, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
+**Pick a job for your next ship.** At every surface concourse you can inspect the whole fleet, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
 
 The table lists Cinder Reach dealers. Each remote hub has its own stock. **System** lists the locations of parked hulls and stored kits. Carriers accept every hull in the roster with a legal personal load. Only the active hull travels. A vessel parked at Floe Exchange remains there when another vessel travels to Brimstone.
 
@@ -19,7 +19,7 @@ The table lists Cinder Reach dealers. Each remote hub has its own stock. **Syste
 
 ## Beyond Cinder Reach
 
-| World | Dealers by location, in addition to Kestrel 07 at every port |
+| World | Dealers by location, in addition to Kestrel 07 at every surface port |
 | --- | --- |
 | Iskra | Floe Exchange sells Nomad. Polar Array sells Swift and Spectre. Blue Ice Cut sells Atlas. |
 | Vesper | Vitreous Quay sells Peregrine. Choir Mine sells Wraith. Lenticular sells Swift. |
@@ -29,6 +29,10 @@ The table lists Cinder Reach dealers. Each remote hub has its own stock. **Syste
 | Noctis | Far Signal sells Spectre. Umbra Works sells Wraith. Blue Shift sells Nomad and Peregrine. |
 
 Choose **Shipyard** to compare a model with the active vessel and check its rank and fitting requirements. **Outfitter** shows local equipment. V3 preserves existing loadouts, ammunition and fleet serials. The [route trials](../scripts/horizons-flight.js) include every model at each new port and a manual pass through each new facility.
+
+## Flight capability in Ascension
+
+All ten airframes can fly atmospheric, ascent, near-space, local orbital and re-entry legs on the current world. The starting Kestrel 07 can climb immediately without a conversion. Installed equipment, loaded magazines and cargo accompany the active vessel. Existing acceleration, turn response and boost differences still apply. At a service ring, **Concourse** offers repairs, resupply and departure. To fit recovered kits, switch to a parked ship or book interplanetary transport, return to the appropriate surface station. See [spaceflight](SPACEFLIGHT.md) and [career saves](CAREER-COMPATIBILITY.md).
 
 ## Three flights to try
 
@@ -50,7 +54,7 @@ Pulse is permanent. Each installed weapon uses one powered mount and some fittin
 
 Rank uses the highest verified fleet net worth, starting from the actual migrated checkpoint. Equipping or selling a ship does not take away a rank already earned. Cash still limits purchases. The opening courier payment and Swift exchange remain possible in one trip. The price curve gives the interceptor and explorer a place near the observed 37,180-credit checkpoint. One captain's history cannot establish typical earnings or justify a time gate. Compare the [four scripted routes](../evidence/fv-005d/progression.json) with live flights before changing the prices.
 
-The five manufacturers are local Free-Vector brands. The keys in [MAKERS](../src/fleet.js) are stable within the fleet catalogue. No relationship to a CorpoWars character or historical event is implied. These are atmospheric airframes with freight measured in hold units. A future schema can qualify a type for transatmospheric passage, orbital service, deep-space navigation or capital operations independently. No hull carries those permissions today. See [technology and source identities](SHIPYARD-SOURCES.md).
+The five manufacturers are local Free-Vector brands. The keys in [MAKERS](../src/fleet.js) are stable within the fleet catalogue. No relationship to a CorpoWars character or historical event is implied. Freight is measured in hold units. Deep-space navigation and capital operations remain future work. Interplanetary travel still uses the paid carrier network. See [technology and source identities](SHIPYARD-SOURCES.md).
 
 ## Backups
 

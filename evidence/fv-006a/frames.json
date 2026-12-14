@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "cases": 1024,
+  "worlds": [
+    "cinder",
+    "iskra",
+    "vesper",
+    "aurelia",
+    "pelagos",
+    "brimstone",
+    "noctis"
+  ],
+  "cycles": 64,
+  "roundTrips": 65536,
+  "realCommandSteps": 1024,
+  "transverseHits": 1024,
+  "clearMisses": 1024,
+  "rebases": 1024,
+  "wrongTransformRejected": 1024,
+  "limits": {
+    "metres": 1e-7,
+    "metresPerSecond": 1e-9,
+    "angularRate": 1e-10,
+    "attitudeChord": 1e-12,
+    "contactTick": 1e-8
+  },
+  "peak": {
+    "point": 9.458744898438454e-11,
+    "inverse": 1.0186340659856796e-10,
+    "velocity": 2.2737367544323206e-12,
+    "attitude": 4.847302891456678e-16,
+    "angular": 2.5579538487363607e-13,
+    "coast": 5.820766091346741e-11,
+    "rebased": 4.547473508864641e-13,
+    "repeatedPosition": 2.3283064365386963e-9,
+    "repeatedOrientation": 4.824252893212741e-15,
+    "repeatedVelocity": 3.8198777474462986e-11,
+    "camera": 9.458744898438454e-11,
+    "realStep": 9.822542779147625e-11,
+    "realVelocity": 9.094947017729282e-13,
+    "realAttitude": 6.329245045284194e-16,
+    "boxCentre": 8.731149137020111e-11,
+    "solidHit": 3.2779334802057747e-12,
+    "threshold": 2.9103830456733704e-11
+  },
+  "boundaryExample": {
+    "local": [
+      1,
+      12000,
+      0
+    ],
+    "recovered": [
+      1,
+      11999.99999999997,
+      0
+    ],
+    "physical": "near",
+    "ifReclassified": "upper"
+  }
+}

@@ -40,3 +40,11 @@ At a station, use Tab or Shift+Tab to move focus, the arrow keys to change a sel
 Selecting a planet changes the preview only. Payment transfers the active ship with its installed equipment, ammunition, hull condition and personal cargo in one saved order. Check **Hangars and lockers** under the selected world to locate stored assets. Return to their recorded ports to switch ships or retrieve fittings. Carrier travel is instantaneous and leaves the commercial day unchanged. No orbital piloting or in-transit save is involved.
 
 The System panel lists up to two positive spreads before fare. The Market shows all goods and allows comparisons against local stations and other planets' arrival hubs. Every fare includes 2 cr per personal cargo unit. Prices can change with stock. Check the fare again after shopping and keep enough cash to travel. A preview reserves neither stock nor money.
+
+## Local orbit and re-entry
+
+Choose **Orbit** in **Concourse → First bearing** to fly to your world's outpost. A contract reserves its surface destination. The **System** chart still books surface-to-surface carrier passage between planets. [First flight and all seven outposts](SPACEFLIGHT.md).
+
+In open flight, **N** or a left stick click cycles service gates and clears any waypoint. **M** or **View** pauses flight for the tactical map. A double ring marks the outpost. Zoom in for the green discovery diamonds. From 10 km up, **Service corridor** lists the orbital ring, the selected surface approach or home hub, and the three local signals. Use the mouse to click a row, or use the [controller cursor](CONTROLLERS.md#ascension-controls) on the map itself. A gate changes your destination. A discovery sets a waypoint. Neither moves the ship.
+
+Check the target altitude and pitch when steering to a gate. Above 12 km, the left HUD shows your current pitch above or below the horizon. If another mark obscures the approach, clear it or cycle gates. Use **Esc** or **M** to return to the pause menu, then **Resume**. Follow the ring through the clouds, correcting for terrain. An unmarked chart point creates a low surface waypoint, so pick the actual gate or signal for orbital navigation.

@@ -113,3 +113,7 @@ The [accepted baseline](../evidence/fv-005/baseline.json) and historical traces 
 | Resources | Five frozen layouts per flight, 20 translating solids, bounded actor/effect pools and a finite journal. [Endurance](../scripts/deep-endurance.js) checks restart identity and collection counts through repeated transit. Separate renderer and sound tests check resource reuse. Counts cannot establish a bound on external driver allocations. |
 
 The [review record](../evidence/fv-005/README.md) separates calculations, executable fixtures, observed browser flights and the outstanding owner decision. Finite coverage gives no universal proof of all seeds, pilot trajectories or frame times.
+
+## FV-006A · Representation and flight
+
+A [static change of frame](COORDINATE-FRAMES.md) preserves discrete identities exactly. Test forward coordinates, rates, attitude, contacts and local motion against independent references within the published budgets. Keep layer tests on the physical patch values. A changed speed governor is a change of dynamics. [Flight tests](ASCENSION-TRIALS.md) exercise actual commands and reversals separately. No coordinate, altitude or target selection event posts to the ledger. Only a physical service crossing ends the live leg successfully. Journal retries, flight event uniqueness and the hub account balance have separate checks.

@@ -6,12 +6,13 @@ import { FACILITIES } from './remote-facilities.js';
 import { systemPanel } from './system-chart.js';
 import { COMMODITIES, dealerPorts, fare, IMPORTS, lanesFor } from './network.js';
 import { sitesFor } from './signals.js';
+import { orbitalSites, stationFor } from './orbit.js';
 import { PLANETS } from './planets.js';
 import { createWorld } from './terrain.js';
 import { confirmOrder } from './confirm.js';
 import { portControls } from './port-controls.js';
 import { FLEET, KITS, fitStats } from './fleet.js';
-import { dealerPanel } from './dealers.js';
+import { dealerPanel, serviceButtons } from './dealers.js';
 import { mountPreview } from './ship-preview.js';
 import { EVENT_PAY, MAX_EVENTS } from './career-data.js';
 import {
@@ -29,7 +30,8 @@ const TABS = {
   log: ['Logbook', 'M4 3h16v18H4zM8 3v18M11 8h6M11 12h4'],
   system: ['System', 'M3 17Q0 14 10 8Q19 3 21 7Q24 10 14 16Q5 21 3 17M19 12a7 7 0 1 1 0-1Z'],
 };
-const totalSites=Object.keys(WORLDS).reduce((n,id)=>n+sitesFor(id).length,0);
+const localSites=id=>[...sitesFor(id),...orbitalSites(id)];
+const totalSites=Object.keys(WORLDS).reduce((n,id)=>n+localSites(id).length,0);
 const activity = {survey:'Survey',cache:'Gear cache',salvage:'Salvage',bounty:'Bounty'};
 function eventSummary(events) {
   if(!events?.length)return '';
@@ -44,7 +46,8 @@ const credits = n => fmt(n) + ' cr';
 const signed = n => (n > 0 ? '+' : '') + fmt(n);
 const metric = (label, value) => `<div><b class="pd-label">${label}</b><strong>${value}</strong></div>`;
 const text = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const distance = (a,b) => (Math.hypot(...STATIONS[a].pos.map((v,i) => v-STATIONS[b].pos[i])) / 1000).toFixed(1) + ' km';
+const span = (a,b) => (Math.hypot(...a.pos.map((v,i) => v-b.pos[i])) / 1000).toFixed(1) + ' km';
+const distance = (a,b) => span(STATIONS[a],STATIONS[b]);
 function select(id,label,items,value,locked = false) {
   const options = items.map(([key,name]) => `<option value="${key}" ${key === value ? 'selected' : ''}>${name}</option>`).join('');
   return `<label class="pd-label">${label}<select id="port-${id}" ${locked?'disabled':''}>${options}</select></label>`;
@@ -182,12 +185,19 @@ function terrainImage(seed,world) {
   return relief.src;
 }
 
-function chart(p,to,systemWorld) {
+function chart(p,to,systemWorld,surfaceOnly=false) {
   const world=systemWorld??WORLDS[p.world];
   const ports=world.ports.map(id=>STATIONS[id]);
-  const sites=sitesFor(world.id);
-  const [u,v]=plot(STATIONS[to].pos);
-  const [x,y]=systemWorld?[u,v]:plot(STATIONS[p.station].pos);
+  const sites=sitesFor(world.id), relay=stationFor(world.id);
+  const [u,v]=plot((to==='orbit'?relay:STATIONS[to]).pos);
+  const [x,y]=systemWorld?[u,v]:plot((p.berth?relay:STATIONS[p.station]).pos);
+  const [a,b]=plot(relay.pos);
+  const marker=surfaceOnly&&!p.berth?'':`<g transform="translate(${a} ${b})" class="${p.berth?'pd-ice':to==='orbit'?'pd-sun':''}"
+    ${!systemWorld&&!p.mission&&!p.berth?'data-stop="orbit"':''}>
+    <circle r="6" stroke="currentColor" stroke-width="2" fill="#051525"/>
+    <ellipse rx="12" ry="3.5" transform="rotate(-27)" stroke="currentColor" fill="none"/>
+    <text x="-17" y="3" text-anchor="end">Orbit · ${relay.pos[1]/1000} km</text>
+  </g>`;
   const cavern=FACILITIES[world.id];
   let entrance='';
   if(cavern){
@@ -198,7 +208,7 @@ function chart(p,to,systemWorld) {
     </g>`;
   }
   function mark(port) {
-    const [a,b]=plot(port.pos), here=port.id===p.station, next=port.id===to;
+    const [a,b]=plot(port.pos), here=!p.berth&&port.id===p.station, next=port.id===to;
     const left=port.id==='yard'||a>400;
     return `<g transform="translate(${a} ${b})" class="${here?'pd-ice':next?'pd-sun':''}" ${!systemWorld&&!p.mission&&!here?'data-stop="'+port.id+'"':''}>
       ${here||next?'<circle r="10" stroke="currentColor" fill="none"/>':''}
@@ -219,21 +229,25 @@ function chart(p,to,systemWorld) {
     <path stroke="#a8f7fc" opacity=".44" fill="none" stroke-dasharray="2 4"
       d="${Object.values(lanesFor(world.id)).map(lane=>'M'+lane.map(id=>plot(STATIONS[id].pos).join(' ')).join('L')).join('')}"/>
     <path stroke="#ff9664" stroke-width="2.5" stroke-dasharray="7 3" d="M${x} ${y}L${u} ${v}" class="pd-course"/>
-    ${entrance}${found.join('')}${ports.map(mark).join('')}
+    ${entrance}${found.join('')}${ports.map(mark).join('')}${marker}
     <g class="pd-ice"><path fill="currentColor" d="M23 31l7-19 7 19-7-4z"/><text x="44" y="28">N</text>
       <path d="M20 293v5h38v-5" stroke="currentColor" fill="none"/><text x="67" y="300">5 km</text></g>
     </svg>`;
 }
 
 export function showPort(root,{
-  player:p, tab='overview', to='outpost', message='', busy=false, volatile=false,
+  player:p, tab='overview', to, message='', busy=false, volatile=false, surfaceOnly=false,
   perform, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N',
 }) {
-  const world=WORLDS[p.world];
-  const ports=world.ports.map(id=>STATIONS[id]),sites=sitesFor(world.id);
-  const here=STATIONS[p.station], hull=fitStats(p), job=p.mission, board=job?[]:offers(p);
+  const world=WORLDS[p.world], relay=stationFor(world.id), orbit=!!p.berth;
+  const tabs=orbit?{overview:TABS.overview,log:TABS.log}:TABS;
+  if(!Object.hasOwn(tabs,tab))tab='overview';
+  const ports=world.ports.map(id=>STATIONS[id]),sites=localSites(world.id);
+  const here=orbit?relay:STATIONS[p.station], hull=fitStats(p), job=p.mission, board=offers(p);
   const destinations=ports.filter(stop=>stop!==here);
-  to=job?.to??(destinations.some(s=>s.id===to)?to:destinations[0].id);
+  to??=orbit?world.hub:'outpost';
+  const climbing=!surfaceOnly&&!orbit&&!job&&to==='orbit';
+  to=job?.to??(climbing||destinations.some(s=>s.id===to)?to:destinations[0].id);
   const prefs=preferences.get(root)??{density:'frontier',handling:'fv004',qty:'1'};
   // Restore focus after the save operation temporarily sets the panel inert.
   const prev=prefs.pendingFocus||(root.contains(document.activeElement)?document.activeElement.id:'');
@@ -252,11 +266,26 @@ export function showPort(root,{
       perform(action,target,route);
     },trial.ok?'':trial.text,cls);
   }
-  const destination=()=>select('destination',job?'Contract destination':'First bearing · '+text(portKey)+' cycles ports in flight',
-    destinations.map(s=>[s.id,s.name+' · '+distance(here.id,s.id)]),to,!!job);
+  function destination(){
+    const choices=destinations.map(s=>[s.id,s.name+' · '+span(here,s)]);
+    if(!job&&!orbit&&!surfaceOnly)choices.push(['orbit','Orbit · '+relay.name+' · '+span(here,relay)]);
+    return select('destination',job?'Contract destination':'First bearing · '+text(portKey)+' cycles ports in flight',
+      choices,to,!!job);
+  }
+
+  function services(){
+    const finds=orbitalSites(p.world);
+    return `<div class="pd-call"><b class="pd-label">Orbital service · ${relay.pos[1]/1000} km</b>
+      <p>Dock at a surface gate for trade, fittings, contracts and carrier passage.</p>
+      <div class="pd-row pd-links">
+        ${serviceButtons({p,button,root,perform,tab,to})}
+      </div>
+    </div>
+    <div class="pd-row pd-rates">${finds.map(s=>metric(activity[s.kind],p.discoveries.includes(s.id)?'Logged':s.name.split(' · ').at(-1))).join('')}</div>`;
+  }
 
   function overview() {
-    const next=STATIONS[to];
+    const next=climbing?relay:STATIONS[to];
     const rumours=sites.filter(s=>!p.discoveries.includes(s.id));
     const lead=rumours.find(s=>s.port===here.id)??rumours.find(s=>s.port===to)??rumours[0];
     let cargo='';
@@ -264,11 +293,11 @@ export function showPort(root,{
     if(job?.qty)cargo+=`<span class="pd-sun">${COMMODITIES[job.good].name} × ${job.qty} · sealed</span>`;
     return `<div class="pd-overview">
       <div class="pd-plot">
-        ${preview(world)}
-        ${chart(p,to)}
+        ${preview(world,orbit?'Orbital berth':'Launch world')}
+        ${chart(p,to,undefined,surfaceOnly)}
         <div class="pd-row pd-trace">
-          ${metric('Docked',here.name)}<span class="pd-route">➝</span>${metric(world.regions[next.region],next.name)}
-          ${metric('Distance',distance(here.id,to))}
+          ${metric('Docked',here.name)}<span class="pd-route">➝</span>${metric(climbing?'Orbital outpost':world.regions[next.region],next.name)}
+          ${metric('Distance',span(here,next))}
         </div>
       </div>
       <div class="pd-courseplan">
@@ -277,7 +306,11 @@ export function showPort(root,{
           ${select('density','Encounters',[['peaceful','Peaceful'],['frontier','Frontier'],['hostile','Hostile'],['warzone','Warzone']],prefs.density)}
           ${select('handling','Handling',[['fv004','FV-004 · fixed'],['classic-v1','Classic Atmospheric']],prefs.handling)}
         </div>
-        ${job?`<div class="pd-call"><b class="pd-label">${job.kind} · booked · ${credits(job.reward)}</b>
+        ${orbit?services():climbing?`<div class="pd-call">
+          <b class="pd-label">Ascent · ${relay.name} · ${relay.pos[1]/1000} km</b>
+          <p>Fly through the clouds into orbit. Cross the lit ring to save, repair and resupply. Return to the surface for trade.</p>
+          <p class="pd-ice">${orbitalSites(p.world).filter(s=>!p.discoveries.includes(s.id)).length} signals left in local space</p>
+        </div>`:job?`<div class="pd-call"><b class="pd-label">${job.kind} · booked · ${credits(job.reward)}</b>
           <strong>${job.name}</strong><p>${job.description} ${job.kind==='patrol'?'Includes a hostile even in Peaceful.':''}</p></div>`:
           `<div class="pd-call">
             <b class="pd-label">${lead?STATIONS[lead.port].name+' · '+activity[lead.kind]:'Independent Pilot'}</b>
@@ -287,8 +320,8 @@ export function showPort(root,{
             ${button('network','System →',()=>selectTab('system',to))}</div>
           </div>
           <div class="pd-row pd-rates">${metric('Bounty',credits(EVENT_PAY.bounty))}${metric('Salvage',credits(EVENT_PAY.salvage))}${metric('Survey',credits(EVENT_PAY.survey))}</div>`}
-        <p>${job?'Fly through the destination ring to dock and save. '+(job.kind!=='courier'?'Clear the objective first.':''):'Dock at any ring to save. Use System for carrier passage to other worlds.'}</p>
-        ${button('depart',(job?'Launch · '+next.name:'Take off &amp; roam')+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg>',()=>depart(to,prefs.density,prefs.handling),'','primary')}
+        <p>${surfaceOnly?'Logbook near capacity · '+(orbit?'Next landing must be at a surface gate.':'Surface flight only · 12 km ceiling.'):job?'Fly through the destination ring to dock and save. '+(job.kind!=='courier'?'Clear the objective first.':''):orbit?'Fly through the selected surface gate to save your return.':climbing?'This is a piloted flight. The carrier network stays on the surface.':'Select Orbit under First bearing to climb into space. Dock at any ring to save.'}</p>
+        ${button('depart',(job?'Launch · '+next.name:orbit?'Descend · '+next.name:climbing?'Launch to orbit':'Take off &amp; roam')+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg>',()=>depart(to,prefs.density,prefs.handling),'','primary')}
       </div>
     </div>
     <div class="pd-row pd-hold"><b class="pd-label">Manifest</b>${cargo||'Hold empty'}<span>${cargoFree(p)} free</span></div>`;
@@ -319,7 +352,7 @@ export function showPort(root,{
       </div>`;
     }).join('')}</div>
     <p><b class="pd-ice">${source.name} shipyard</b> · Kestrel 07${stock.length?' / '+stock.join(' / '):''}</p>
-      <p>Fly without a contract for bounties and salvage. Dock to bank up to ${MAX_EVENTS} finds per flight, subject to port funds. Fit recovered gear free on a compatible ship at any port. Each named site pays once.</p>`;
+      <p>Fly without a contract for bounties and salvage. Dock to bank up to ${MAX_EVENTS} finds per flight, subject to port funds. Fit recovered gear free on a compatible ship at any surface port. Each named site pays once.</p>`;
   }
 
   function contracts() {
@@ -347,7 +380,7 @@ export function showPort(root,{
   function market() {
     const qty=Number(prefs.qty);
     // A price comparison is never a new local bearing or a travel order.
-    const target=STATIONS[prefs.compare??to],remote=target.world!==world.id;
+    const target=STATIONS[prefs.compare??to]??destinations[0],remote=target.world!==world.id;
     const others=Object.values(WORLDS).filter(w=>w.id!==world.id);
     const compare=select('destination','Compare resale at',[
       ...destinations.map(s=>[s.id,s.name+' · '+distance(here.id,s.id)]),
@@ -426,7 +459,7 @@ export function showPort(root,{
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
-    overview:job?'Check the contract and follow your assigned bearing.':'Choose a first bearing, then fly anywhere. Dock to save your earnings.',
+    overview:orbit?'Orbital berth · Choose a surface approach or launch to explore local space.':job?'Check the contract and follow your assigned bearing.':'Choose a first bearing, then fly anywhere. Dock to save your earnings.',
     intel:'Check rumours from any port for survey leads and equipment caches.',
     contracts:'Choose an optional job or launch from Concourse for freelance work.',
     market:'Buy and sell here. Compare resale prices by changing destination.',
@@ -437,7 +470,7 @@ export function showPort(root,{
   };
   root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
     <div class="pd-mast">
-      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[here.faction].name}</b><h2>${here.name} <span>/ ${world.name}</span></h2></div>
+      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[STATIONS[p.station].faction].name}</b><h2>${here.name} <span>/ ${world.name}</span></h2></div>
       <div class="pd-row pd-stats">
         ${metric('Level '+levelOf(p),hull.name)}
         ${metric('Hull',p.hp+' / '+hull.hp)}
@@ -446,8 +479,8 @@ export function showPort(root,{
       </div>
       ${button('exit','Menu',leave)}
     </div>
-    <div role="navigation" aria-label="Port services" class="pd-tabs">
-      ${Object.entries(TABS).map(([id,[name,path]])=>`<button data-tab="${id}" id="port-tab-${id}" ${tab===id?'aria-current="page"':''} ${busy?'disabled':''}>
+    <div role="navigation" aria-label="Port services" class="pd-tabs" ${orbit?'style="grid-template-columns:repeat(2,1fr)"':''}>
+      ${Object.entries(tabs).map(([id,[name,path]])=>`<button data-tab="${id}" id="port-tab-${id}" ${tab===id?'aria-current="page"':''} ${busy?'disabled':''}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</button>`).join('')}
     </div>
     <div class="pd-body">
@@ -458,7 +491,7 @@ export function showPort(root,{
   </div>`;
   if(!busy) {
     for(const [id,fn] of actions)byId(id).onclick=fn;
-    for(const id of Object.keys(TABS))byId('tab-'+id).onclick=()=>selectTab(id,to);
+    for(const id of Object.keys(tabs))byId('tab-'+id).onclick=()=>selectTab(id,to);
     for(const marker of root.querySelectorAll('[data-stop]'))marker.onclick=()=>go(marker.dataset.stop);
     if(byId('destination'))byId('destination').onchange=e=>{
       if(tab==='market'){

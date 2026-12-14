@@ -4,6 +4,7 @@
 import { STATIONS, WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
 import { sitesFor } from './signals.js';
+import { orbitalSites, stationFor } from './orbit.js';
 import { COMMODITIES, fare, priceAt } from './network.js';
 import { FLEET, KITS } from './fleet.js';
 import { transact } from './career.js';
@@ -59,7 +60,7 @@ export function systemPanel({p,to,prefs,root,button,select,selectTab,perform,pre
   const target=WORLDS[prefs.world??(p.world==='cinder'?'iskra':'cinder')];
   const local=target.id===p.world;
   const station=STATIONS[local?p.station:target.hub];
-  const sites=sitesFor(target.id);
+  const sites=[...sitesFor(target.id),...orbitalSites(target.id)];
   const found=sites.filter(s=>p.discoveries.includes(s.id));
   const stored=[];
   for(const ship of p.hangar)if(target.ports.includes(ship.station))
@@ -110,6 +111,7 @@ export function systemPanel({p,to,prefs,root,button,select,selectTab,perform,pre
         ${ticket()}
       </div>
     </div>
+    <div class="pd-hold"><b class="pd-label">Local orbit · ${stationFor(target.id).name}</b>Launch from the surface to reach the service ring. Carriers arrive at surface ports.</div>
     <div class="pd-hold"><b class="pd-label">${target.name} · Hangars and lockers</b>${stored.join(' · ')||'No stored assets'}</div>
     ${found.length?'<div class="pd-hold"><b class="pd-label">Logged signals</b>'+found.map(s=>text(s.name)).join(' · ')+'</div>':''}`;
 }

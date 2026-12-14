@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // One airborne leg. The captain's docked snapshot is never modified here.
+import { orbitalSites } from './orbit.js';
 import { WORLDS, STATIONS } from './worlds.js';
 import { sitesFor } from './signals.js';
 import { weatherTick } from './world-weather.js';
@@ -17,15 +18,19 @@ function gate(port,normal){
   return {id:'aperture:v1:'+port.id,port:port.id,name:port.name,pos:port.pos,normal,radius:180};
 }
 
-// Apertures are vertical, two-sided, and face along the booked corridor.
+// Surface-only legs retain vertical apertures. Orbital passages have a full 3D normal.
 // Only a swept centre crossing counts. A flyby parallel to the plane,
 // starting exactly in the plane, or a pass outside the rim cannot authorise docking.
 export function crossedGate(a,b,{pos,normal,radius}){
-  const side=p=>(p[0]-pos[0])*normal[0]+(p[2]-pos[2])*normal[2];
+  const side=p=>(p[0]-pos[0])*normal[0]+(p[2]-pos[2])*normal[2]+(p[1]-pos[1])*normal[1];
   const u=side(a),v=side(b);
   if(u===0||u*v>0)return false;
   const t=u/(u-v);
   return Math.hypot(...a.map((n,i)=>n+t*(b[i]-n)-pos[i]))<=radius;
+}
+
+function account(g){
+  return g.career.to==='orbit'?g.orbit.station.hub:g.career.to;
 }
 
 function assignment(mission,a,b,normal,length){
@@ -57,20 +62,21 @@ export function cyclePort(g,port){
   leg.to=target.port;
   leg.dock=target;
   g.waypoint=null;
-  leg.pending=pendingCredits(g.captain,leg.events,leg.to);
+  leg.pending=pendingCredits(g.captain,leg.events,account(g));
   task(g);
   return true;
 }
 
 function activity(g,previous){
   const leg=g.career,source=g.captain;
-  const expanded=source.version===3?sitesFor(source.world):source.version===2,sensor=g.fit?.sensor??1;
-  if(!leg.departed&&distance(g.pos,STATIONS[leg.from].pos)>600)leg.departed=true;
+  const expanded=g.orbit&&g.pos[1]>10000?orbitalSites(source.world):
+    source.version===3?sitesFor(source.world):source.version===2,sensor=g.fit?.sensor??1;
+  if(!leg.departed&&distance(g.pos,leg.from==='orbit'?g.orbit.station.pos:STATIONS[leg.from].pos)>600)leg.departed=true;
   function log(kind,subject,label){
     const id='v1/'+source.rev+'/'+kind+'/'+subject;
     if(leg.events.length>=MAX_EVENTS||leg.events.some(e=>e.id===id))return false;
     leg.events.push({kind,id});
-    const pending=pendingCredits(source,leg.events,leg.to);
+    const pending=pendingCredits(source,leg.events,account(g));
     const increase=pending-leg.pending;
     leg.pending=pending;
     leg.receipt={tick:g.tick,label:label+(increase?' +'+increase+' CR':'')};
@@ -122,15 +128,21 @@ function task(g){
 }
 
 export function beginCareerFlight(g,p,to){
-  const from=p.station;
+  const from=p.berth?'orbit':p.station;
   const sector=WORLDS[p.version===3?p.world:'cinder'];
-  if(!sector.ports.includes(to)||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
+  if((!sector.ports.includes(to)&&!(g.orbit&&!g.orbit.surfaceOnly&&to==='orbit'))||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
     throw RangeError('Choose the booked destination');
-  const a=STATIONS[from].pos,b=STATIONS[to].pos,length=distance(a,b);
+  const remote=g.orbit?.station;
+  const a=from==='orbit'?remote.pos:STATIONS[from].pos;
+  const b=to==='orbit'?remote.pos:STATIONS[to].pos,length=distance(a,b);
   const normal=b.map((v,i)=>(v-a[i])/length);
-  const nose={x:normal[0],y:0,z:normal[2]};
+  const nose={x:normal[0],y:normal[1],z:normal[2]};
   const half=Math.atan2(-nose.x,-nose.z)/2;
   g.q=[0,Math.sin(half),0,Math.cos(half)];
+  if(nose.y){
+    const pitch=Math.asin(nose.y)/2,s=Math.sin(pitch),c=Math.cos(pitch);
+    g.q=[Math.cos(half)*s,Math.sin(half)*c,-Math.sin(half)*s,Math.cos(half)*c];
+  }
   const c=g.combat;
   const expanded=p.version>=2;
   const frame=expanded?fitStats(p):HULLS[p.hull],kits=expanded?KITS:GEAR;
@@ -155,6 +167,8 @@ export function beginCareerFlight(g,p,to){
     const d=distance(a,port.pos);
     return gate(port,d?port.pos.map((v,i)=>(v-a[i])/d):normal);
   });
+  if(remote&&!mission&&!g.orbit.surfaceOnly)gates.push({id:remote.id,port:'orbit',name:remote.name,
+    pos:remote.pos,normal:remote.normal,radius:remote.radius,orbital:true});
   // Read-only quotes for pending earnings. No ledger mutation during flight.
   g.captain=p;
   // Sky stays fixed to the booked or initial bearing even when the pilot diverts.
@@ -162,7 +176,10 @@ export function beginCareerFlight(g,p,to){
     cleared:!mission||mission.kind==='courier',dock:gates.find(d=>d.port===to),gates,
     departed:false,events:[],known:p.discoveries.slice(),pending:0,
     field:assignment(mission,a,b,normal,length)};
-  if(p.version===3)g.career.departureNormal=normal;
+  if(p.version===3){
+    const h=Math.hypot(nose.x,nose.z);
+    g.career.departureNormal=nose.y?[nose.x/h,0,nose.z/h]:normal;
+  }
   g.living.title=frame.name+' · '+(mission?.kind??'freelance');
   if(mission?.kind==='patrol')patrol(g,nose);
   if(c.density!=='peaceful')freeSky(g,nose);
@@ -193,9 +210,10 @@ export function careerTick(g,previous,finish){
   // The courier's proof is the crossing itself. Supply pickups may
   // replenish a mounted magazine, but never create installed equipment.
   leg.proof=leg.mission?.id??null;
-  leg.action={type:'flight',to:leg.to,ticks:g.tick,hp:Math.ceil(c.hull),
+  leg.action={type:'flight',to:account(g),ticks:g.tick,hp:Math.ceil(c.hull),
     ammo:c.ammo.map((n,i)=>leg.fitted.includes(i)?n:0),
     kills:c.airKills,proof:leg.proof,lost:false};
+  if(leg.to==='orbit')leg.action.outpost=g.orbit.station.id;
   if(leg.events.length)leg.action.events=leg.events.slice();
   if(leg.from===leg.to)leg.action.returned=true;
   finish(g,'won','Docked at '+leg.dock.name);

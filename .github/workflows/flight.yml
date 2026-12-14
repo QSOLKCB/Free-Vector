@@ -59,7 +59,7 @@ jobs:
       - name: Exercise the chart, regional departures and expeditions
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -82,7 +82,7 @@ jobs:
       - name: Fly the packaged arsenal, engagements and combat sorties
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -107,7 +107,7 @@ jobs:
       - name: Fly the Story rescue, Arcade, Free Flight and Instant Combat
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -128,7 +128,7 @@ jobs:
       - name: Cross the cloud deck, engage patrols and clear the enclosed flight trial
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -149,7 +149,7 @@ jobs:
       - name: Check interior acoustics and fly a continuous industrial assault
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -172,7 +172,7 @@ jobs:
       - name: Freelance, trade, fly contracts and verify persistence offline
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -199,10 +199,32 @@ jobs:
       - name: Visit seven worlds and carry a pilot through a clean offline restore
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
           chrome="$(command -v google-chrome)"
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/horizons" --horizons --quality retro
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/planets" --planets --quality retro
+
+  ascension:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Fly from a v3 save to Beacon Nine, restore and return to port
+        run: |
+          python3 scripts/package_offline.py
+          (cd dist && sha256sum --check ../evidence/fv-006a/*.zip.sha256)
+          python3 -m venv "$RUNNER_TEMP/flight"
+          py="$RUNNER_TEMP/flight/bin/python"
+          "$py" -m pip install 'playwright==1.62.0'
+          chrome="$(command -v google-chrome)"
+          "$py" scripts/smoke_ascension.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/voyage"
+          "$py" scripts/smoke_orbit_practice.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/practice"

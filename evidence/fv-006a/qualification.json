@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "scope": "Rebuild, tests, synthetic qualifications and offline browser gates. Performance and hardware separate.",
+  "zipSha256": "49ca49c45bfbe8568f8e9df41ff5c0e2e68fa1ef42c6cf8cc8bd1452437ddd7b",
+  "owner": "OWNER VALIDATION REQUIRED",
+  "bun": {
+    "version": "1.4.5",
+    "passed": 418,
+    "failed": 0,
+    "assertions": 276048,
+    "files": 67,
+    "seconds": 65.78
+  },
+  "pythonPassed": 2,
+  "reference": {
+    "source": "b544a6d6b2c5185b31b6b35fd7a4d416741cd772",
+    "sha256": "9c695480521b5960f926480408ff1ca505ce389548604090414cccfac77cc85b",
+    "identical": true,
+    "routes": 16,
+    "ticks": 57600,
+    "inputHash": "8a87443e7b0acf8dd581f6cecd08d174a66b60ebf720fb674252515278120a87",
+    "inputComparisons": 48
+  },
+  "archiveVerification": "PASS",
+  "vendor": "PASS",
+  "physicalController": "NOT RUN",
+  "physicalGPU": "NOT RUN",
+  "physicalEndurance": "NOT RUN",
+  "contention": {
+    "initialBun": "Interrupted after two 5000 ms timeouts while several SwiftShader browsers ran at once. Full isolated rerun used unchanged bun test.",
+    "timeouts": [
+      "a skipped recorder, observation or hostile cannot be replaced by an early crossing [5432.38ms]",
+      "look-ahead fills the next High window and releases staged geometry on abrupt turns [176109.63ms]"
+    ],
+    "pilotMenu": "Parallel rerun stopped after commodity sale to free capacity.",
+    "practiceStallMs": 177009.6
+  }
+}

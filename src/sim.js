@@ -14,6 +14,7 @@ import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosph
 import { createTerrain } from './terrain.js';
 
 import { beginCareerFlight, careerTick } from './career-flight.js';
+import { installOrbit, updateDomain } from './orbit.js';
 import { STATIONS } from './worlds.js';
 import { startDepths, beforeFlight, afterMove, settleDepths } from './underworld.js';
 
@@ -79,8 +80,14 @@ export function createGame(seed = 1, mode = 'training', options={}) {
     if(!p||p.seed!==g.seed||!Object.hasOwn(STATIONS,p.station)||STATIONS[p.station].world!==(p.version===3?p.world:"cinder")||g.atmosphere.departure!=='surface'||
         extent!==64000||profile!==REFERENCE)throw RangeError('Invalid career launch');
     if(p.version===3)g.worldId=p.world;
+    const orbital=options.ascension===true&&p.version===3;
+    if(p.berth&&!orbital)throw RangeError('Orbital berth requires Ascension');
     startDepths(g,extent,{scenario:'free',start:STATIONS[p.station].region,density,approach:false,player:p});
     g.ruleset=p.version===3?9:p.version===2?8:7;
+    if(orbital){
+      installOrbit(g,options.orbitPractice===true,p.hull);
+      if(options.surfaceOnly)g.orbit.surfaceOnly=true;
+    }
     beginCareerFlight(g,p,options.to);
     return g;
   }
@@ -181,14 +188,14 @@ function move(g, nose, oldQ) {
   }
   let edge = Infinity;
   for (let i = 0; i < 3; ++i) {
-    const hi = i === 1 ? (g.atmosphere ? CEILING : ceiling) : extent;
+    const hi = i === 1 ? (g.atmosphere ? g.orbit?.ceiling??CEILING : ceiling) : extent;
     if (end[i] > hi || end[i] < -extent) {
       edge = Math.min(edge, ((end[i] > hi ? hi : -extent) - start[i]) / (end[i] - start[i]));
     }
   }
   if (edge < (ground ?? Infinity)) {
     stop(edge);
-    return finish(g, 'lost', 'Outside flight zone');
+    return finish(g, 'lost', g.orbit?'Left the survey patch':'Outside flight zone');
   }
   if (ground === null) {
     g.pos = end;
@@ -276,9 +283,11 @@ export function step(g, input = {}) {
   g.tick++;
   if (g.mode === 'training') g.remaining = (LIMITS.seconds * HZ - g.tick) / HZ;
   const previous=g.pos, oldQ=g.ruleset>=2?g.q.slice():null;
+  if(g.orbit)g.orbit.previousQ=oldQ;
   const nose = steer(g, g.under?beforeFlight(g,input):input);
   engines(g, input);
   move(g, nose, oldQ);
+  if(g.orbit)updateDomain(g);
   if (g.status !== 'flying') return;
   if(g.combat){
     explore(g,previous);

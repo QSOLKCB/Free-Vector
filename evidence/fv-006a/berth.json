@@ -1,0 +1,23 @@
+{
+  "format": "free-vector.berth.v1",
+  "scope": "synthetic settlement and journal replay",
+  "scenarios": 1000,
+  "worlds": {
+    "cinder": 143,
+    "iskra": 143,
+    "vesper": 143,
+    "aurelia": 143,
+    "pelagos": 143,
+    "brimstone": 143,
+    "noctis": 142
+  },
+  "flights": 2000,
+  "services": 2000,
+  "refusals": 8000,
+  "retries": 6857,
+  "interruptions": 1000,
+  "restores": 2000,
+  "failures": [],
+  "sha256": "36173c1babf674ce3aee5ba0d520e2b8d15c44fca35cb80d94caa226f05d6586",
+  "status": "PASS"
+}
