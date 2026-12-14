@@ -13,7 +13,7 @@ import unittest
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Free-Vector-v0.5.0-Offline.zip"
+NAME = "Free-Vector-v0.5.1-Offline.zip"
 
 
 class PackageTests(unittest.TestCase):
@@ -50,6 +50,8 @@ class PackageTests(unittest.TestCase):
                 self.assertIn(hashlib.sha256(data).hexdigest() + "  " + name, hashes)
                 if name.endswith("LICENSE"):
                     self.assertEqual(data, (ROOT / name).read_bytes())
+            self.assertIn((ROOT / "OFFLINE-GAMES-NOTICE.txt").read_bytes(),
+                          archive.read("Free-Vector/START-HERE.txt"))
             html = archive.read("Free-Vector/index.html").decode()
             self.assertNotIn('src="./src/main.js"', html)
             self.assertNotIn('href="./style.css"', html)
@@ -66,7 +68,7 @@ class PackageTests(unittest.TestCase):
         repo = self.work / "fixture project"
         for directory in ("scripts", "src"):
             (repo / directory).mkdir(parents=True)
-        for name in ("LICENSE", "scripts/package_offline.py", "scripts/verify_vendor.py"):
+        for name in ("LICENSE", "OFFLINE-GAMES-NOTICE.txt", "scripts/package_offline.py", "scripts/verify_vendor.py"):
             shutil.copyfile(ROOT / name, repo / name)
         shutil.copytree(ROOT / "vendor/three", repo / "vendor/three")
         shutil.copyfile(ROOT / "package.json", repo / "package.json")

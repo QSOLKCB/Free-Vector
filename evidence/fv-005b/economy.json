@@ -1,0 +1,14 @@
+{
+  "format": "free-vector.economy.v1",
+  "status": "PASS",
+  "seeds": 1000,
+  "enduranceDays": 1000,
+  "transactions": 9000,
+  "refusals": 7000,
+  "contracts": 1000,
+  "prices": 102900,
+  "dispatches": 20769,
+  "deliveries": 13762,
+  "failures": [],
+  "sha256": "eec12b6a676f7969041c2c48e352ac76b85b43cc4c04b28b4c0d6244fab893b6"
+}

@@ -1,6 +1,18 @@
-# Architecture · v0.5.0
+# Architecture · v0.5.1
 
 Free-Vector is a static browser application. The source uses ES modules. The [portable build](../scripts/package_offline.py) puts the same entry point, style sheet and local dependencies into one HTML file with a SHA-256 inline script policy. Both paths run without an account or remote service.
+
+## Independent Pilot
+
+The [port screen](../src/port-ui.js) requests orders from the [desk](../src/career-desk.js). It can preview the same pure [transaction rules](../src/career.js) against the docked snapshot. A flight receives its own copy of the equipment and ammunition, plus a destination and the optional assignment. The active captain stays docked until a successful write.
+
+Ruleset 7 initialises an ordinary surface and Underworld flight with the reference profile. The player selects fixed speeds or Classic Atmospheric. [Career flight](../src/career-flight.js) runs after movement, combat and underground settlement. It checks the field task and sweeps the final segment against every available ring. Unbooked flights can change bearing and visit any port, including the origin after departure. A booked assignment narrows admission to its own destination. The desk alone submits that result against the departure revision. The visible gate is projected light. Terrain and installations retain their own collision. The previous six flight rulesets have no access to this save slot.
+
+Open flight uses the ordinary encounter director. Bounties come from confirmed pilot kills. A wreck is a second, physical pickup with its own event. [Geographical discoveries](DISCOVERIES.md) use stable site identifiers. A flight can log 64 pending events. The port reprices them at the actual destination, debits its treasury, applies reputation and records discoveries inside the same transaction as the arrival. A cancelled leg cannot grant the pending credits. A booked leg uses its dispatch reward instead.
+
+The [pilot journal](../src/pilot-log.js) holds the whole ordered history plus a checkpoint in one local storage value. Each ID combines a fresh 128-bit captain identifier and the next revision. Replaying a command at its original revision returns its original receipt. A different command there is a conflict. The desk waits for the write before publishing the new player. A quota failure at the gate offers a retry. The still-docked snapshot remains valid. Web Locks serialise cooperative tabs when available. The fallback compares the old bytes immediately before writing and requires one active window. There is no general cross-device transaction guarantee.
+
+Restore regenerates the initial captain, replays economic orders, checks receipts and compares the entire canonical save byte string. The importer refuses a conflicting history or rollback of the active captain. Backups are exact exported files, including key order and whitespace. This is a local consistency check. A rewritten internally consistent journal cannot prove a flight happened. [Economic accounting](ECONOMY.md) and [flight evidence](PORT-FLIGHT.md) address different questions.
 
 ## One continuous world
 
@@ -8,7 +20,7 @@ Ruleset 6 enters through `createGame(seed, 'underworld', options)`. [The coordin
 
 1. [Machinery](../src/machines.js) translates its solid leaves on integer ticks. [Steering help](TUNNEL-ASSISTANCE.md) may supply relative input before ordinary steering, engines and the swept hull.
 2. The movement segment yields a portal event and nearest room. Surface patrols and the [interior pilot](../src/interior-pilot.js) consult the same world solids. Projectiles resolve before guardian transitions and mission settlement.
-3. [Objectives](../src/under-missions.js) consume individually named evidence. [The journal](../src/flight-log.js) keeps a bounded command log and saves only valid Story checkpoints. Restore builds a fresh world and verifies the replay before replacing the active flight. An interrupted session may retain its last checkpoint. No persistent economic or shared career state exists.
+3. [Objectives](../src/under-missions.js) consume individually named evidence. [The journal](../src/flight-log.js) keeps a bounded command log and saves only valid Story checkpoints. Restore builds a fresh world and verifies the replay before replacing the active flight. An interrupted session may retain its last checkpoint. Story checkpoints are independent of port records.
 4. [Rendering](UNDERWORLD-VISUALS.md), [navigation and sound](UNDERGROUND-NAVIGATION.md) consume the published state. A physical box is independent of whether the camera can see it. Launch resets the HUD and view. Audio uses a shared bounded graph.
 
 See [portal membership](PORTALS.md), [geometry](INTERIOR-GEOMETRY.md), [combat](UNDERGROUND-COMBAT.md) and [continuity](CORPOWARS-CONTINUITY.md) for the detailed boundaries.
@@ -42,7 +54,7 @@ Free flight and combat briefings default to Frontier in the browser. The Weapons
 
 [Living World](../src/living.js) translates bounded menu choices into a sortie. The [director](../src/director.js) schedules new free flights. The [squadron](../src/squadron.js) steers and resolves incoming fire inside the existing combat tick. Its callback uses the same destructive transition as player fire, with separate attribution. The mission then consumes confirmed kills and arrivals. Player loss takes priority. Dialogue and score never steer the craft.
 
-The menu carries a won stage’s verified score into the next launch. [Personal records](../src/records.js) use one optional local value. Restart restores initial stage options. Other modes get no arcade carry. There is no saved economy or career.
+The menu carries a won stage’s verified score into the next launch. [Personal records](../src/records.js) use one optional local value. Restart restores initial stage options. Other modes get no arcade carry. Arcade writes no captain data.
 
 ## World authority
 
@@ -76,7 +88,7 @@ Treat identifiers as local to a ruleset, seed, world extent and sortie configura
 | Route | `rift:v1:0` | First directional gate in that sortie |
 | Supply | `cache:v1:inbound-0` | Placed supply, or a drop keyed by its source object ID |
 
-The version prefix describes a definition. A future [Living Frontier](../ROADMAP.md) career will also need an independent durable occurrence ID for each accepted contract or transaction. A site, display name, tick or replay hash alone cannot identify an award across restarts. Keep the local economy, career save and flight simulation separate. A future offline ledger should validate and commit all changes atomically, record the outcome for audit and return the same result for a repeated occurrence. FV-003 writes no career state and issues no financial or inventory transactions. Local preferences hold settings only.
+The version prefix describes a definition. The [Living Frontier](../ROADMAP.md) programme requires an independent durable occurrence ID for each accepted contract or transaction. A site, display name, tick or replay hash alone cannot identify an award across restarts. Keep the local economy, career save and flight simulation separate. The offline ledger must validate and commit all changes atomically, record the outcome for audit and return the same result for a repeated occurrence. FV-003 writes no career state and issues no financial or inventory transactions. Local preferences hold settings only.
 
 ## Resource ownership
 

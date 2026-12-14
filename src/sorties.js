@@ -13,9 +13,20 @@ export const OPERATIONS = Object.freeze({
 const destructible=new Set(['fuel','power','mine','station','array','radar','defence','crystal','wreck']);
 const strength={fuel:9,power:16,mine:20,station:12,array:8,radar:9,defence:24,crystal:6,wreck:10};
 const titles={weapon:'Weapon online',ammo:'Ammunition',shield:'Shield repair',fuel:'Burner fuel',guard:'Shield field',power:'Overdrive'};
+// Career fitting is dock-only. Convert both pre-placed and newly spawned
+// caches before the map, HUD, weapon selector or collection can see them.
+export function supplyForFit(pickup, fitted){
+  if(pickup.kind==='weapon'&&!fitted.includes(pickup.weapon)){
+    pickup.kind='ammo';
+    pickup.name=titles.ammo;
+    pickup.weapon=0;
+  }
+}
 export function cache(c,id,kind,pos,weapon=0) {
   // One slot per placed cache or dead object, never a recurring spawn.
-  c.pickups.push({id:'cache:v1:'+id,kind,name:titles[kind],pos,radius:48,weapon,taken:false});
+  const pickup={id:'cache:v1:'+id,kind,name:titles[kind],pos,radius:48,weapon,taken:false};
+  if(c.fitted)supplyForFit(pickup,c.fitted);
+  c.pickups.push(pickup);
 }
 
 export function deploy(g,extent,start,rangeHP,mode=g.mode){

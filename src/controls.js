@@ -1,14 +1,14 @@
 export const defaults = {
   up:'ArrowUp', down:'ArrowDown', left:'ArrowLeft', right:'ArrowRight',
   bankLeft:'KeyA', bankRight:'KeyD', faster:'KeyW', slower:'KeyS',
-  yawLeft:'KeyQ', yawRight:'KeyE', fire:'Space', boost:'ShiftLeft', camera:'KeyV', map:'KeyM',
+  yawLeft:'KeyQ', yawRight:'KeyE', fire:'Space', boost:'ShiftLeft', camera:'KeyV', map:'KeyM', port:'KeyN',
   secondary:'KeyF', alternate:'KeyX', photo:'KeyP', hud:'KeyH',
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Digit'+(i+1)]))
 };
 export const labels = {
   up:'Pitch up',down:'Pitch down',left:'Turn left',right:'Turn right',bankLeft:'Roll left',bankRight:'Roll right',
   faster:'Throttle up',slower:'Throttle down',yawLeft:'Yaw left',yawRight:'Yaw right',
-  fire:'Primary fire',boost:'Afterburner',camera:'Camera',map:'Map',
+  fire:'Primary fire',boost:'Afterburner',camera:'Camera',map:'Map', port:'Next port (freelance)',
   secondary:'Secondary fire',alternate:'Assign secondary (hold)',photo:'Photo mode',hud:'Show / hide HUD',
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Select slot '+(i+1)]))
 };
@@ -110,7 +110,7 @@ export function inputs(canvas,opts,action) {
         if(held.has(opts.keys.alternate)) selectSecondary=n;
         else select=n;
       }
-      for(const name of ['camera','map','photo','hud']){
+      for(const name of ['camera','map','photo','hud','port']){
         if(e.code===opts.keys[name]) action(name);
       }
     }

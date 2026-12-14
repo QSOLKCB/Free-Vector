@@ -1,0 +1,44 @@
+{
+  "milestone": "FV-005",
+  "pr": 7,
+  "merge": "13cd20cbc84bc8e9a272564cfdde15f4ecc885cd",
+  "candidate": "88eb71bfae4b090ef73191e094ea3c0ab125f770",
+  "tree": "764878b4254711b8d8efc90634abac8fbaa357cb",
+  "zipSha256": "16f4e78a5599f70ce9b36d3687384364a58f55f6bb60f0db0e75738c8c76b95d",
+  "receiptSha256": "09c121654ef59dc4b66bbeb3414ef286a5e8c18f1449877f198d7a6f4344c541",
+  "receiptOrigin": "Original detached candidate receipt, generated before owner acceptance. Its 47 referenced files including screenshots are preserved under evidence/fv-005.",
+  "owner": "Trent Slade",
+  "date": "2026-12-14",
+  "decision": "PASS",
+  "scope": "Owner approved this exact FV-005 candidate for progression. FV-005B, merge and release approval are separate decisions.",
+  "source": "Owner statement after independent checkout, rebuild, testing and physical gameplay inspection. No new hardware timing was supplied.",
+  "ownerResults": {
+    "bun": "1.4.5",
+    "testsPassed": 247,
+    "failures": 0,
+    "assertions": 196162,
+    "testFiles": 38,
+    "seconds": 34.5,
+    "pythonTestsPassed": 2,
+    "vendor": "PASS",
+    "reproduciblePackage": "PASS",
+    "extendedVerification": "PASS",
+    "localHTTP": "PASS",
+    "physicalGameplay": "PASS",
+    "undergroundChromium": {
+      "Industrial Assault": "PASS",
+      "Reactor Assault and extraction": "PASS",
+      "Guardian Encounter": "PASS",
+      "Great Rift tunnel traversal": "PASS",
+      "Blackglass tunnel traversal and return to daylight": "PASS",
+      "Verdant Basin traversal and facility map": "PASS"
+    }
+  },
+  "openMeasurements": [
+    "FV-005 physical GPU benchmark",
+    "Long-duration physical hardware endurance",
+    "Physical controller qualification"
+  ],
+  "excluded": "The RTX 5060 Ti reports for FV-004B apply only to that archive.",
+  "independentReproduction": "Clean merged source. Bun 1.4.5, 247 tests passed, 196162 assertions, two Python tests passed, byte-identical offline ZIP, 47 archived file digests matched."
+}

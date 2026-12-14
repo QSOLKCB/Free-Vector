@@ -1,0 +1,65 @@
+{
+  "action": {
+    "ammo": [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    "events": [
+      {
+        "id": "v1/0/bounty/wing:v1:49619/iron/1/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/0/bounty/wing:v1:49619/iron/1/D1",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/0/bounty/wing:v1:49619/iron/2/D0",
+        "kind": "bounty"
+      }
+    ],
+    "hp": 100,
+    "kills": 3,
+    "lost": false,
+    "proof": null,
+    "ticks": 1664,
+    "to": "outpost",
+    "type": "flight"
+  },
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "inputs": "Playwright mouse and keys, no state edits or clock control",
+  "offline": true,
+  "paid": 1350,
+  "pending": {
+    "credits": 450,
+    "first": {
+      "id": "v1/0/bounty/wing:v1:49619/iron/1/D0",
+      "kind": "bounty"
+    },
+    "incomeSoFar": 0,
+    "tick": 219
+  },
+  "quality": "retro",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "roam-paid.jpg": "3323a352fb85fb9f4acbb5266efd33adf36cde58a59369c96be03033c69644f3",
+    "roam.jpg": "feeaa8bf3ddfb177b19c217fb06783c03c1ef93b3bc2c33437281662a8278572"
+  },
+  "selected": "yard",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"
+}

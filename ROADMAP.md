@@ -1,6 +1,6 @@
 # Free-Vector roadmap
 
-**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. The owner authorised [FV-004](evidence/fv-004b/baseline.json) as the baseline for [FV-004B](docs/ATMOSPHERE.md), the atmospheric milestone. Trent then accepted the [exact FV-004B candidate and archive](evidence/fv-005/baseline.json) for [FV-005](docs/UNDERWORLD.md). The Underworld is awaiting a separate owner decision. FV-006 remains closed. Flight handling is protected. Changes to the reference profile require a separate owner decision.
+**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. The owner authorised [FV-004](evidence/fv-004b/baseline.json) as the baseline for [FV-004B](docs/ATMOSPHERE.md), the atmospheric milestone. Trent then accepted the [exact FV-004B candidate and archive](evidence/fv-005/baseline.json) for [FV-005](docs/UNDERWORLD.md). He approved [The Underworld](evidence/fv-005b/baseline.json) following an independent rebuild and physical playthrough. PR #7 is merged. FV-005B brings the first local career forward. Independent Pilot awaits its own review. Alien Horizons is the next planetary milestone. Flight handling is protected. Changes to the reference profile require a separate owner decision.
 
 ## Generation I · The Free Vector
 
@@ -11,12 +11,17 @@
 | v0.3.0 | FV-003 — THE ARMOURY | Fly four combat operations, hunt patrols, raid defended installations and track civilian cargo | Verify seven weapons, shield and hull damage, patrols, destruction, salvage and the paused camera |
 | v0.4.0 | FV-004 — HOSTILE SKIES — THE LIVING WORLD | Fly five Arcade stages, an original rescue chapter and eight quick battles. Join regional patrols and convoy raids | Verify flight equivalence, encounter pacing, squadron limits, civilian outcomes, progression, offline flights and owner review |
 | v0.4.1 | FV-004B — THE ATMOSPHERIC FRONTIER | Fly through the cloud deck, fight in upper air, race Cloudbreak and traverse the experimental Glasswing Bore. Classic Atmospheric is optional | Compare protected handling and patrol timing, replay both profiles, qualify 800 m/s collision, check sealed geometry and collect owner feedback |
-| v0.5.0 | FV-005 — THE UNDERWORLD | Explore five mountain networks, fight two guardians, escape an alarm, and follow four linked Story missions | Check bidirectional crossings, identity-based mission settlement, manual and assisted handling, checkpoints, replay and offline flight. Owner review required |
+| v0.5.0 | FV-005 — THE UNDERWORLD | Explore five mountain networks, fight two guardians, escape an alarm, and follow four linked Story missions | Check bidirectional crossings, identity-based mission settlement, manual and assisted handling, checkpoints, replay and offline flight. Owner PASS |
+| v0.5.1 | FV-005B — THE INDEPENDENT PILOT | Roam for bounties, survey readings, wrecks and rare gear. Trade, take optional jobs, dock at seven ports and upgrade a ship | Check finite inventories and credit transfers, unique settlements, save interruption, portable restoration, flight continuity and owner review |
 | v0.6.0 | FV-006 — ALIEN HORIZONS | Choose between distinct planetary environments | Check landmark and navigation readability in each environment |
 | v0.7.0 | FV-007 — CORPORATE SOVEREIGNTY | Build a multi-planet campaign from [the continuity record](docs/CORPOWARS-CONTINUITY.md). Carry progress between sorties with verified extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |
 | v0.8.0 | FV-008 — THE SPECTACLE | Fly through larger destruction effects with positional sound, reverb and enhanced lighting | Compare presentation tiers against identical simulation traces |
 | v0.9.0 | FV-009 — THE FLIGHT OBSERVATORY | Compare hardware presets, benchmark and inspect endurance runs | Publish sustained frame times, memory bounds and exact hardware |
 | v1.0.0 | FV-010 — THE FREE VECTOR | Complete the campaign from the standalone distribution | Verify full owner playthrough, package identity, notices and recovery |
+
+## Gameplay priority
+
+Keep Free Flight's accepted handling, encounter director, activity level and exploration choices intact. The independent career takes priority over additional scripted Story content. Ordinary ships, dealers, discoveries and jobs must remain available without campaign progress. Tune reward rates against short return flights and longer self-directed voyages. The next review should check whether the pilot has good reasons to return to each region and whether different ships remain worth flying. Preserve the existing Story and continuity for FV-007.
 
 ## Campaign direction
 
@@ -24,16 +29,24 @@
 - **The Machine Dominion** crosses a volcanic planet, toxic factories and an ocean installation.
 - **Beyond the Horizon** moves through an asteroid field, an orbital megastructure and the machine homeworld.
 
-Training and exploration remain independent of campaign progress. FV-003 groups ships on patrol. Their attack decisions are individual. FV-004 introduces coordinated squad tactics and one self-contained story. The multi-planet campaign belongs to FV-007. Underground facilities require continuous physical flight through a verified entrance and exit before FV-005 can be accepted.
+Training and exploration remain independent of campaign progress. FV-003 groups ships on patrol. Their attack decisions are individual. FV-004 introduces coordinated squad tactics and one self-contained story. The multi-planet campaign belongs to FV-007. FV-005 connects underground facilities through physical mountain openings.
 
 ## Generation II · The Living Frontier (proposed)
 
 Let the pilot choose a livelihood while keeping arcade flight central. A complete short trip should work offline, from launch to landing, without mandatory management screens.
 
+FV-005B brings forward a first version of the four systems below. It introduces an optional local captain, seven atmospheric service gates, a commercial day per completed flight, finite account balances and stock, scheduled freight, four job types and three airframes. [Current boundaries](docs/ECONOMY.md) and [shared definitions](docs/SHARED-UNIVERSE.md) establish what can carry across games.
+
 1. **Ports and ownership.** Turn selected settlements and orbital stations into landable destinations. Give ports, ship types, owned craft, installed upgrades, factions and commodities stable versioned identifiers. Keep the pilot's local career separate from the live flight.
 2. **Freight and markets.** Introduce deterministic production, consumption and trade. A Union freighter should depart with stock deducted at its origin and unload that same consignment at the destination. Prices respond to local availability. Verify stock and credit conservation including explicit sources and sinks. Remote simulation should reproduce the same deliveries as nearby traffic.
 3. **Contracts and reputation.** Generate offers from actual shortages, discoveries, local hazards and available capacity. Allow trading, exploration, combat and salvage careers. Track which faction offered the job, what event fulfilled it, departure and expiry, and the unique settlement receipt. Test abandonment, conflicts and duplicate recovery.
 4. **Local career ledger.** Commit balances, ship ownership, inventory, reputation and contract state atomically against the originating career revision. Use integer accounting, a stable transaction ID and an auditable before/after record. Replaying an identical request returns the first result. A conflicting payload or stale revision cannot mutate balances. Test interrupted writes, migrations and replay after restoration.
+
+### Generation II · Spaceflight studies
+
+- **Vagrant Stars** offers a working example of three-dimensional space combat, connected star systems, jump gates, trade lanes, station approaches and orbital docking. Evaluate route selection, asteroid hazards, deep-space encounters and interstellar navigation together on one small system. Keep the atmospheric controls and qualify transitions before adopting orbital controls.
+- **Ironwake** offers capital ships, broadside arcs, turrets, directional shields, deflectors, mining, fleet encounters and heavy commercial progression. Test those choices in a dedicated heavy-vessel prototype. Its planar steering and wallet-only market would change Free-Vector’s contracts.
+- The [pinned assessment](docs/OFFLINE-GAMES-CONVERGENCE.md) describes when either implementation can transfer. Ship, cargo, station, faction and equipment mappings require explicit units and versioned identities. Neither study requires a common engine or shared saves.
 
 ## Generation III · Beyond the Frontier (proposed)
 

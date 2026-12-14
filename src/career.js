@@ -1,0 +1,405 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 QSOL–IMC / Trent Slade and contributors.
+// Modified for Free-Vector from QSOLKCB/OFFLINE-GAMES, 2ccc87108316327ff19b622d62952114d555aee7,
+// VAGRANT_STARS/js/sim/player.js. Changes include finite double-entry markets,
+// sealed freight, integer standings, the Kestrel family and atomic draft updates.
+// No browser state, rendering, randomness or wall clock enters these rules.
+import { DISCOVERIES } from './discoveries.js';
+import { PORTS } from './ports.js';
+import { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, hash, tradeIn, priceAt } from './career-data.js';
+export { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, priceAt, marketEvent } from './career-data.js';
+
+const ports = Object.keys(PORTS);
+const goods = Object.keys(GOODS);
+const accounts = (keys, value) => Object.fromEntries(keys.map(key => [key, value(key)]));
+const validId = (table, id) => typeof id === 'string' && Object.hasOwn(table, id);
+const count = n => Number.isSafeInteger(n) && n >= 0;
+
+export function newPlayer(seed = 1) {
+  if (!count(seed) || seed > 0xffffffff) throw RangeError('Unsigned 32-bit career seed required');
+  const markets = accounts(ports, id => ({
+    credits: 1000000,
+    stock: accounts(goods, good => {
+      const [maker, buyer] = LANES[good];
+      const draw = hash(seed, ports.indexOf(id) * goods.length + goods.indexOf(good));
+      return id === maker ? 36 + draw % 10 : id === buyer ? 3 + draw % 4 : 8 + draw % 9;
+    }),
+  }));
+  return {
+    version: 1, seed, rev: 0, day: 0, station: 'pad',
+    credits: 2500, hull: 'kestrel', hp: HULLS.kestrel.hp,
+    equipment: ['fusion'], ammo: [0, 0, 0, 0, GEAR.fusion.capacity, 0, 0, 0], cargo: {},
+    rep: accounts(Object.keys(FACTIONS), id => FACTIONS[id].start),
+    mission: null, markets, transit: [],
+    produced: accounts(goods, () => 0), consumed: accounts(goods, () => 0),
+    discoveries: [], recovered: [],
+    stats: {kills: 0, flights: 0, trades: 0, missions: 0, earned: 0, losses: 0,
+      bounties: 0, salvage: 0, surveys: 0, caches: 0, freelance: 0},
+    visited: ['pad'],
+  };
+}
+
+// Contract freight occupies space but is never personal property.
+export const cargoUsed = p => Object.values(p.cargo).reduce((s, n) => s + n, 0) +
+  (p.mission?.kind === 'courier' ? p.mission.qty : 0);
+export const cargoFree = p => HULLS[p.hull].cargo - cargoUsed(p);
+export const equipmentValue = p => p.equipment.reduce((s, id) => s + GEAR[id].price, 0);
+export function netWorth(p) {
+  const cargo = Object.entries(p.cargo).reduce((s, [id, n]) => s + GOODS[id].price * n, 0);
+  return p.credits + tradeIn(HULLS[p.hull].price + equipmentValue(p)) + cargo;
+}
+const LEVELS = [0, 9000, 16000, 28000, 46000, 72000, 110000, 160000, 230000, 330000, 470000, 680000];
+export function levelOf(p) {
+  const worth = netWorth(p);
+  let level = 1;
+  while (level < LEVELS.length && worth >= LEVELS[level]) level++;
+  return level;
+}
+export const nextLevelAt = p => LEVELS[levelOf(p)] ?? null;
+
+function adjustRep(p, faction, delta) {
+  const old = p.rep[faction];
+  p.rep[faction] = Math.max(-100, Math.min(100, old + delta));
+  return p.rep[faction] - old;
+}
+export function standing(rep) {
+  return rep <= -60 ? 'Hunted' : rep <= -35 ? 'Hostile' : rep < -10 ? 'Wary' :
+    rep < 30 ? 'Neutral' : rep < 65 ? 'Friendly' : 'Trusted';
+}
+
+// Dispatch is deterministic for a dock day. The price of the reward and
+// the route are locked on acceptance. Any intervening trade retires old IDs.
+export function offers(p) {
+  if (p.mission) return [];
+  const from = p.station, {faction, pos} = PORTS[from], market = p.markets[from];
+  const board = [];
+  function post(kind, to, name, description, base, freight = {}) {
+    const id = ['job:v1', p.seed, from, p.rev, kind, to].join('/');
+    const metres = Math.hypot(...PORTS[to].pos.map((x, i) => x - pos[i]));
+    const reward = base + 120 * Math.floor(metres / 5000) + 6 * p.rep[faction];
+    if (market.credits >= reward)
+      board.push({id, kind, from, to, faction, reward, name, description, ...freight});
+  }
+  const good = goods.find(g => LANES[g][0] === from), dest = LANES[good][1];
+  const shortage = 18 - p.markets[dest].stock[good];
+  const qty = Math.min(4, market.stock[good], cargoFree(p), shortage);
+  if (qty > 0) post('courier', dest, 'Priority freight',
+    'Deliver ' + qty + ' sealed units of ' + GOODS[good].name + '.',
+    960 + 200 * qty, {good, qty});
+
+  const routes = ports.filter(id => id !== from && id !== dest);
+  const index = hash(p.seed + p.day, ports.indexOf(from)) % routes.length;
+  const route = offset => routes[(index + offset) % routes.length];
+  post('survey', route(0), 'Chart the approach', 'Fly through the survey beacon before docking.', 1550);
+  post('salvage', route(1), 'Black box', 'Recover the lost recorder before docking.', 1870);
+  post('patrol', route(2), 'Break the blockade', 'Defeat one hostile aircraft before docking.', 2550);
+  return board;
+}
+
+// Each flight advances one commercial day, regardless of flight duration.
+// A delivered lot is removed before that lane may dispatch its successor.
+function marketDay(p) {
+  p.day++;
+  for (const {to, good, qty} of p.transit) p.markets[to].stock[good] += qty;
+  p.transit = [];
+  for (const good of goods) {
+    const [from, to] = LANES[good];
+    const source = p.markets[from].stock, sink = p.markets[to].stock;
+    const made = Math.max(0, Math.min(4, 72 - source[good]));
+    const used = Math.min(3, sink[good]);
+    source[good] += made;
+    sink[good] -= used;
+    p.produced[good] += made;
+    p.consumed[good] += used;
+
+    const qty = Math.min(3, source[good], 18 - sink[good]);
+    if (qty <= 0) continue;
+    source[good] -= qty;
+    const id = ['freight:v1', p.seed, p.day, good].join('/');
+    p.transit.push({id, from, to, good, qty});
+  }
+}
+
+export function maxBuy(p, good) {
+  const price = priceAt(p, p.station, good).buy;
+  return Math.max(0, Math.min(p.markets[p.station].stock[good], cargoFree(p), Math.floor(p.credits / price)));
+}
+
+function trade(p, {type, good, qty}) {
+  check(validId(GOODS, good) && count(qty) && qty > 0, 'Choose a commodity and a whole quantity.');
+  const market = p.markets[p.station], {buy, sell} = priceAt(p, p.station, good);
+  const held = p.cargo[good] ?? 0;
+  if (type === 'buy') {
+    check(qty <= cargoFree(p), 'Not enough cargo space.');
+    check(qty <= market.stock[good], 'Insufficient port stock.');
+    charge(p, buy * qty);
+    market.stock[good] -= qty;
+    p.cargo[good] = held + qty;
+    return 'Bought ' + qty + ' ' + GOODS[good].name + ' for ' + buy * qty + ' cr.';
+  }
+  check(qty <= held, 'You do not hold that much.');
+  charge(p, -sell * qty);
+  p.cargo[good] = held - qty;
+  if (!p.cargo[good]) delete p.cargo[good];
+  market.stock[good] += qty;
+  p.stats.trades += qty;
+  p.stats.earned += sell * qty;
+  return 'Sold ' + qty + ' ' + GOODS[good].name + ' for ' + sell * qty + ' cr.';
+}
+
+export function hullQuote(p, hullId) {
+  const next = HULLS[hullId];
+  let refund = tradeIn(HULLS[p.hull].price);
+  for (const id of p.equipment) if (GEAR[id].tier > next.tier) refund += tradeIn(GEAR[id].price);
+  return next.price - refund;
+}
+function buyHull(p, hullId) {
+  check(validId(HULLS, hullId), 'Unknown ship.');
+  const next = HULLS[hullId];
+  check(hullId !== p.hull, 'You already fly one.');
+  check(next.ports.includes(p.station), 'Available at ' + dealers(next) + '.');
+  check(levelOf(p) >= next.level, 'Requires rank ' + next.level + '.');
+  check(cargoUsed(p) <= next.cargo, 'Your cargo will not fit. Sell some first.');
+  charge(p, hullQuote(p, hullId));
+  p.equipment = p.equipment.filter(id => {
+    if (GEAR[id].tier <= next.tier) return true;
+    p.ammo[GEAR[id].weapon] = 0;
+    return false;
+  });
+  p.hull = hullId;
+  p.hp = next.hp;
+  return 'The ' + next.name + ' is yours. Fly her well.';
+}
+const dealers = item => item.ports.map(id => PORTS[id].name).join(', ');
+export const equipmentPrice = (p, id) => p.recovered.includes(id) ? 0 : GEAR[id].price;
+function install(p, id) {
+  check(validId(GEAR, id), 'Unknown equipment.');
+  const item = GEAR[id];
+  check(!p.equipment.includes(id), 'Already installed.');
+  check(item.tier <= HULLS[p.hull].tier, 'Requires a tier ' + item.tier + ' ship.');
+  const price = equipmentPrice(p, id);
+  check(!price || item.ports.includes(p.station), 'Available at ' + dealers(item) + '.');
+  charge(p, price);
+  if (!price) p.recovered.splice(p.recovered.indexOf(id), 1);
+  p.equipment.push(id);
+  p.ammo[item.weapon] = item.capacity;
+  return item.name + ' installed and supplied.';
+}
+
+const fullRepair = p => (HULLS[p.hull].hp - Math.max(25, p.hp)) * 4;
+export const repairCost = p => p.hp < 25 && fullRepair(p) > p.credits ? 0 : fullRepair(p);
+export const resupplyCost = p => p.equipment.reduce((total, id) => {
+  const {weapon, unit, capacity} = GEAR[id];
+  return total + unit * (capacity - p.ammo[weapon]);
+}, 0);
+
+function accept(p, id) {
+  check(!p.mission, 'Finish or abandon the current contract first.');
+  const m = offers(p).find(job => job.id === id);
+  check(m, 'Offer expired. Check the current board.');
+  p.mission = m;
+  const origin = p.markets[m.from];
+  origin.credits -= m.reward;
+  if (m.kind === 'courier') origin.stock[m.good] -= m.qty;
+  return m.name + ' booked for ' + PORTS[m.to].name + '.';
+}
+function abandon(p) {
+  const m = p.mission;
+  check(m, 'No active contract.');
+  const origin = p.markets[m.from];
+  origin.credits += m.reward;
+  if (m.kind === 'courier') origin.stock[m.good] += m.qty;
+  const change = adjustRep(p, m.faction, -4);
+  p.mission = null;
+  return 'Contract returned. Standing ' + change + '.';
+}
+
+// Flights own the crossing, kill and pickup sensors. Their bounded, ordered
+// event list is priced again at docking. A static subject lives for the
+// whole career. A combat subject lives only within its launch revision.
+const counters = {bounty: 'bounties', salvage: 'salvage', survey: 'surveys', cache: 'caches'};
+function readEvent(p, event) {
+  if (!event || Object.keys(event).length !== 2 ||
+      !Object.hasOwn(event, 'kind') || !Object.hasOwn(event, 'id')) return null;
+  const {kind, id} = event;
+  if (!validId(EVENT_PAY, kind) || typeof id !== 'string' || id.length > 160) return null;
+  const prefix = 'v1/' + p.rev + '/' + kind + '/';
+  if (!id.startsWith(prefix)) return null;
+  const subject = id.slice(prefix.length);
+  if (validId(DISCOVERIES, subject)) {
+    const site = DISCOVERIES[subject];
+    return site.kind === kind && !p.discoveries.includes(subject) ? site : null;
+  }
+  const wreck = kind === 'salvage' && subject.startsWith('wreck:');
+  if (!wreck && kind !== 'bounty') return null;
+  const actor = wreck ? subject.slice(6) : subject;
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9:_/.+,@-]*$/.test(actor) || actor.startsWith('wreck:') ||
+      actor.startsWith('v1/') || validId(DISCOVERIES, actor)) return null;
+  return {kind};
+}
+
+function value(p, source) {
+  if (source.kind !== 'cache') return EVENT_PAY[source.kind];
+  const {gear} = source;
+  return p.equipment.includes(gear) || p.recovered.includes(gear) ? tradeIn(GEAR[gear].price) : 0;
+}
+
+export function award(p, event) {
+  const source = readEvent(p, event);
+  return source && value(p, source);
+}
+
+function tally(p, events, to) {
+  check(Array.isArray(events) && events.length <= MAX_EVENTS && !p.mission, 'Invalid flight manifest.');
+  const seen = new Set(), totals = {bounties: 0, salvage: 0, surveys: 0, caches: 0};
+  const manifest = {equipment: p.equipment, recovered: p.recovered.slice(), discoveries: p.discoveries.slice()};
+  let gross = 0, points = 0;
+  for (const event of events) {
+    const source = readEvent(p, event);
+    check(source && !seen.has(event.id), 'Duplicate, stale or invalid flight event.');
+    seen.add(event.id);
+    const amount = value(manifest, source);
+    gross += amount;
+    points += source.kind === 'survey' || source.kind === 'cache' ? 4 : 1;
+    totals[counters[source.kind]]++;
+    if (source.id) manifest.discoveries.push(source.id);
+    if (source.kind === 'cache' && !amount) manifest.recovered.push(source.gear);
+  }
+  const paid = Math.min(gross, p.markets[to].credits);
+  return {gross, paid, points, totals, manifest};
+}
+
+export function pendingCredits(p, events, to) {
+  return tally(p, events, to).paid;
+}
+
+function settleEvents(p, leg) {
+  const {gross, paid, points, totals, manifest} = tally(p, leg.events, leg.to);
+  check(totals.bounties <= leg.kills, 'Bounty count exceeds confirmed kills.');
+  p.discoveries = manifest.discoveries;
+  p.recovered = manifest.recovered;
+  for (const [key, n] of Object.entries(totals)) p.stats[key] += n;
+  p.markets[leg.to].credits -= paid;
+  p.credits += paid;
+  p.stats.earned += paid;
+  p.stats.freelance += paid;
+  const {faction} = PORTS[leg.to];
+  const delta = adjustRep(p, faction, points);
+  let text = ' +' + paid + ' cr · ' + FACTIONS[faction].name + ' +' + delta + '.';
+  if (paid < gross) text += ' Treasury exhausted.';
+  if (totals.caches) text += ' Caches processed · ' + totals.caches + '.';
+  return text;
+}
+
+function dock(p, leg) {
+  const m = p.mission;
+  check(validId(PORTS, leg.to), 'Invalid destination.');
+  if (leg.to === p.station) {
+    // At least 600 m out, then back to the 180 m aperture at no more
+    // than 800 m/s. The departure sensor is authoritative in flight.
+    check(!m && leg.returned === true && leg.ticks >= 153, 'No departure recorded.');
+  } else check(!Object.hasOwn(leg, 'returned'), 'Unexpected return marker.');
+  check(leg.lost === false && count(leg.ticks) && leg.ticks > 0 && count(leg.kills), 'No valid arrival.');
+  check(count(leg.hp) && leg.hp >= 1 && leg.hp <= p.hp && validAmmo(p, leg.ammo), 'Invalid loadout.');
+  check(leg.proof === (m?.id ?? null), 'Contract receipt mismatch.');
+  let text = 'Docked at ' + PORTS[leg.to].name + '.';
+  if (Object.hasOwn(leg, 'events')) {
+    check(Array.isArray(leg.events), 'Expected flight events.');
+    if (leg.events.length) text += settleEvents(p, leg);
+  }
+  if (m) {
+    check(m.from === p.station && leg.to === m.to, 'Wrong contract route.');
+    check(m.kind !== 'patrol' || leg.kills > 0, 'Patrol requires an intercept.');
+    if (m.kind === 'courier') p.markets[m.to].stock[m.good] += m.qty;
+    p.credits += m.reward;
+    p.stats.earned += m.reward;
+    p.stats.missions++;
+    const change = adjustRep(p, m.faction, 8);
+    p.mission = null;
+    text = m.name + ' complete · +' + m.reward + ' cr · ' + FACTIONS[m.faction].name + ' +' + change + '.';
+  }
+  p.station = leg.to;
+  if (!p.visited.includes(leg.to)) p.visited.push(leg.to);
+  p.stats.flights++;
+  p.stats.kills += leg.kills;
+  p.hp = leg.hp;
+  p.ammo = leg.ammo.slice();
+  marketDay(p);
+  return text;
+}
+
+// A signed cost transfers credits between the captain and the current port.
+// Sealed contracts use their own disjoint escrow account instead.
+function charge(p, cost) {
+  const market = p.markets[p.station];
+  check(cost <= p.credits, 'Not enough credits.');
+  check(-cost <= market.credits, 'Port treasury too low.');
+  p.credits -= cost;
+  market.credits += cost;
+}
+
+function apply(p, action) {
+  switch (action.type) {
+    case 'buy':
+    case 'sell': return trade(p, action);
+    case 'equip': return install(p, action.id);
+    case 'hull': return buyHull(p, action.id);
+    case 'accept': return accept(p, action.id);
+    case 'abandon': return abandon(p);
+    case 'flight': return dock(p, action);
+    case 'repair': {
+      check(p.hp < HULLS[p.hull].hp, 'Hull intact.');
+      const price = repairCost(p);
+      charge(p, price);
+      p.hp = price ? HULLS[p.hull].hp : 25;
+      return price ? 'Hull restored.' : 'Emergency patch to 25 HP.';
+    }
+    case 'resupply': {
+      const price = resupplyCost(p);
+      check(price > 0, 'Magazines full.');
+      charge(p, price);
+      for (const id of p.equipment) p.ammo[GEAR[id].weapon] = GEAR[id].capacity;
+      return 'Magazines replenished.';
+    }
+  }
+}
+
+function validAmmo(p, ammo) {
+  if (!Array.isArray(ammo) || ammo.length !== 8) return false;
+  const capacity = Array(8).fill(0);
+  for (const id of p.equipment) capacity[GEAR[id].weapon] = GEAR[id].capacity;
+  return capacity.every((limit, i) => count(ammo[i]) && ammo[i] <= limit);
+}
+
+const fields = {
+  buy: ['good', 'qty'], sell: ['good', 'qty'], hull: ['id'], equip: ['id'], accept: ['id'],
+  abandon: [], repair: [], resupply: [], flight: ['to', 'ticks', 'hp', 'ammo', 'kills', 'proof', 'lost'],
+};
+class Refusal extends Error {}
+function check(ok, message) { if (!ok) throw new Refusal(message); }
+
+// Inputs are generated from newPlayer and prior admitted commands, never
+// from an imported snapshot. Failed commands expose no draft mutations.
+export function transact(player, action) {
+  try {
+    check(action && validId(fields, action.type), 'Unknown command.');
+    const keys = fields[action.type].slice();
+    if (action.type === 'flight') {
+      for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
+    }
+    check(Object.keys(action).length === keys.length + 1 && Object.hasOwn(action, 'type') &&
+      keys.every(key => Object.hasOwn(action, key)), 'Unexpected command fields.');
+    const draft = structuredClone(player);
+    const text = apply(draft, action);
+    draft.rev++;
+    check(draft.rev <= 0x7fffffff && count(draft.rev) && count(draft.credits) &&
+      count(netWorth(draft)) && Object.values(draft.stats).every(count) &&
+      goods.every(g => count(draft.produced[g]) && count(draft.consumed[g])) &&
+      ports.every(id => count(draft.markets[id].credits) &&
+        goods.every(g => count(draft.markets[id].stock[g]))), 'Ledger bounds exceeded.');
+    return {ok: true, text, player: draft};
+  } catch (error) {
+    if (!(error instanceof Refusal)) throw error;
+    return {ok: false, text: error.message, player};
+  }
+}

@@ -13,6 +13,8 @@ import { prepareCavern } from './cavern.js';
 import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosphere.js';
 import { createTerrain } from './terrain.js';
 
+import { beginCareerFlight, careerTick } from './career-flight.js';
+import { PORTS } from './ports.js';
 import { startDepths, beforeFlight, afterMove, settleDepths } from './underworld.js';
 
 export const HZ = 120;
@@ -52,8 +54,8 @@ export function createClassic(seed = 1, mode = 'training') {
 }
 
 export function createGame(seed = 1, mode = 'training', options={}) {
-  const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}=options;
-  const deep=mode==='underworld';
+  const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density=mode==='career'?'frontier':'peaceful'}=options;
+  const career=mode==='career',deep=mode==='underworld'||career;
   const bore=mode==='cavern',course=bore||mode==='cloudbreak';
   const atmospheric=options.atmosphere!==undefined||course||deep;
   if(atmospheric&&!(deep||course||mode==='free'&&density==='peaceful'||mode==='living'||
@@ -71,6 +73,15 @@ export function createGame(seed = 1, mode = 'training', options={}) {
   if(atmospheric){
     g.atmosphere=airspace(options.atmosphere===undefined?{}:options.atmosphere);
     if(course&&g.atmosphere.departure!=='surface')throw RangeError('The course requires a surface start');
+  }
+  if(career){
+    const p=options.player;
+    if(!p||p.seed!==g.seed||!Object.hasOwn(PORTS,p.station)||g.atmosphere.departure!=='surface'||
+        extent!==64000||profile!==REFERENCE)throw RangeError('Invalid career launch');
+    startDepths(g,extent,{scenario:'free',start:PORTS[p.station].region,density,approach:false,player:p});
+    g.ruleset=7;
+    beginCareerFlight(g,p,options.to);
+    return g;
   }
   if(deep){
     startDepths(g,extent,options);
@@ -269,7 +280,11 @@ export function step(g, input = {}) {
     const c=g.combat;
     if(c.hull===0)return finish(g,'lost','Hull breached');
     if(!g.shield&&c.hull===undefined)return finish(g,'lost','Shield depleted');
-    if(g.under)return settleDepths(g,previous,finish);
+    if(g.under){
+      settleDepths(g,previous,finish);
+      if(g.career&&g.status==='flying')careerTick(g,previous,finish);
+      return;
+    }
     if(g.living)return adjudicate(g,finish);
     if(c.total && c.destroyed===c.total && g.progress===g.route.length){
       c.settleAt??=g.tick+100;

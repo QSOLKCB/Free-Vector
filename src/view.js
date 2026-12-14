@@ -9,6 +9,7 @@ import { CLOUD_BASE, UPPER, CEILING } from './atmosphere.js';
 import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createDepthView } from './depth-view.js';
+import { createPortView } from './port-view.js';
 import { createShip } from './ship.js';
 
 const V = T.Vector3;
@@ -149,7 +150,7 @@ export function createView(canvas) {
   fill.position.set(-.45,.6,.4);
   scene.add(new T.HemisphereLight(0xd2efff,0x806050,1.75),sun,fill);
   const sky=createSky(scene);
-  const ship=createShip();
+  let ship=createShip(),hull='kestrel',leg,port;
   const glow=glowMap();
   scene.add(ship.group);
   const bursts=burstPool(scene,glow);
@@ -252,6 +253,19 @@ export function createView(canvas) {
       arsenal=undefined;
     }
     const p=g.profile??REFERENCE;
+    const activeLeg=menu?undefined:g.career;
+    if(leg!==activeLeg){
+      port?.dispose();
+      leg=activeLeg;
+      port=leg?createPortView(scene,leg):null;
+      const next=leg?.hull??'kestrel';
+      if(hull!==next){
+        ship.dispose();
+        hull=next;
+        ship=createShip(hull);
+        scene.add(ship.group);
+      }
+    }
     const model=ship.group;
     model.visible=menu||!!photo||!cockpit;
     const activeView=menu?'title':photo?'photo':cockpit?'cockpit':cinematic?'cinematic':'chase';
@@ -321,6 +335,7 @@ export function createView(canvas) {
     ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom&&p.glow);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
+    port?.update(camera,flow);
     drones.forEach((m,i)=>{
       const target=g.targets[i];
       m.visible=!menu&&target?.hp>0;
@@ -348,7 +363,7 @@ export function createView(canvas) {
     else if(g.combat)arm().draw(g,camera,opts);
     else bursts.update(g.tick,camera,effects);
     gates.forEach(({group,rim,field,beacon},i)=>{
-      const mark=g.under&&i===0?g.living?.mark:null;
+      const mark=g.under&&!g.career&&i===0?g.living?.mark:null;
       const gate=mark?.pos&&mark.hp===undefined&&mark.radius ? mark : g.route?.[g.progress+i];
       group.visible=!!gate&&!menu&&opts.markers!==false;
       if(!group.visible)return;
