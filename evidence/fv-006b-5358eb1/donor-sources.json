@@ -1,0 +1,163 @@
+{
+  "format": "free-vector.orbital-network.donors.v1",
+  "adelaideDate": "2026-12-15",
+  "scope": "Read-only source review. These are design references. No donor test counts or donor assets transferred.",
+  "identity": "GitHub main commit and tree at inspection. SHA-1 blobs recomputed from checked-out bytes or pinned files. PR #20 is a separate revision.",
+  "sources": [
+    {
+      "repository": "QSOLKCB/GALAXY",
+      "ref": "main",
+      "commit": "f219bb427b3a9b0c93900169d903f48f410ae67a",
+      "tree": "83742145ee6f79a5d14a83c07113904b3cc3399f",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "LICENSES/MPL-2.0.txt": "d0a1fa1482eea82e19510e7920cbe3a03e41f691",
+        "NOTICE.md": "025398b9df686875092bff17d2c9eb173fe04d0c",
+        "galaxy-core.js": "c09920329a95dc26c947034f0e0508f610c9a4c6",
+        "renderer.js": "4832d10e45c4039d22ed0a0c77a0213899c0bd34"
+      }
+    },
+    {
+      "repository": "QSOLKCB/FOUNDRY",
+      "ref": "main",
+      "commit": "366eeb755ec2dfcaad4fa8af287f48352a447064",
+      "tree": "015edbcb3c06ab736c0fbb940e5660d6e431a6d9",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "foundry/lod-policy.js": "98be33fc213ad01c7b325713f29c781151d80d78",
+        "foundry/model-bounds.js": "f08527117e37d27c6f04f95c105255d8cf78f440",
+        "foundry/preview-resources.js": "42e4b64f1a1c2baebe72677035ffd848a31b29bb",
+        "foundry/catalog.js": "16b4c58b51e1edee53a27f4280eca2f33a0ebd0e",
+        "foundry/glb.js": "ca05880ce646da61d222781793a1e2db7e0a05ca",
+        "foundry/lab-budget.js": "bec8ed199ec7f66c6d2f88e65192409d39135be0"
+      }
+    },
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "ref": "main",
+      "commit": "a44fba969df9af058d778e92fea87824ffb574f8",
+      "tree": "832c24c605705f5c3f74cf8f305e2e9ef2431f6a",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "NOTICE": "ced2dc6add646224f2ba4b353963dc24476aa02a",
+        "modules/collision/index.js": "60975e1e1d5914f0610de2e3ed3cbb241ce7f571",
+        "modules/flight/index.js": "01da403f0251ff21c45689e8eafc17d7a9c9ad12",
+        "modules/gamepad/index.js": "03caf233f6e1e4cffa68fcd1aee20ceda4fe3604",
+        "modules/input/index.js": "86ace0c541434c01a1ede954a8a2e67ad77f5a6f",
+        "modules/lead-solver/index.js": "a39427287fb93fbca08919e3b7df16f74a3c261c",
+        "modules/orbital-physics/index.js": "be914d72a720862da3814fe17d9cec5e1fc0136d",
+        "demos/space-lab/geometry.js": "e7cccf1f0beba4f9e64806513503848821ac0a0b",
+        "demos/space-lab/world.js": "3528eb1e9cc06ac4983189bd824d123051e83d36",
+        "modules/geometry/index.js": "921ec893482a37e2503886ef42af3cd0bb2baca4"
+      }
+    },
+    {
+      "repository": "QSOLKCB/OPT",
+      "ref": "main",
+      "commit": "90ac117a0cf9473b48f8a045bdb02fffce5941c8",
+      "tree": "77ea8215cdcd650ec45a0363ca5379f155ee5c79",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "optimizations/OPT-INV-002-invariant-gated-work-elimination.md": "8453766dfcf8dad940ae3de9cef30fa82dc38b6a",
+        "optimizations/OPT-OBS-001-retain-unsuccessful-measurements.md": "705a2c950ec396ca881c7d681d68a0a759ce201a",
+        "optimizations/OPT-CACHE-001-working-set-aware-cache-capacity.md": "da95a61fdce22e81e078fca65d07ca62d8cb24ca",
+        "optimizations/OPT-PRUNE-001-bound-driven-search-space-pruning.md": "6b896273aae879ff8f5f379f9358ad721b308e41",
+        "optimizations/OPT-REDUCE-001-early-working-set-reduction.md": "4be8dcac5f80f6850c2e12d8ae4612c2dfb9d1d9"
+      }
+    },
+    {
+      "repository": "QSOLKCB/INVARIANT",
+      "ref": "prior-main",
+      "commit": "47bec78c46485f98d6b247fa60fce4bb32fc8555",
+      "tree": "8b3043976ee4ba3ce55c866ee4526901e7019a53",
+      "blobs": {
+        "CATALOG.json": "6fe2d52ce80079746e7e09ba53b5718b29ccac54",
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "invariants/INV-012.md": "acff4c975fe331634382b036cb9a5bc1197bb6f8"
+      }
+    },
+    {
+      "repository": "QSOLKCB/OFFLINE-GAMES",
+      "ref": "main",
+      "commit": "2ccc87108316327ff19b622d62952114d555aee7",
+      "tree": "e3544b662557b9178989aeb1570866b515a21469",
+      "blobs": {
+        "HOW_TO_MAKE_OFFLINE_GAMES.md": "2634a3c881eb1666446011b5feecdbd141a52646",
+        "IRONWAKE/NOTICE.md": "9c585edadb5778c840aae879bba25e97ec29bd46",
+        "IRONWAKE/js/render.js": "eaae5b2eb950ba22d14e5fc62ba28489017fff92",
+        "IRONWAKE/js/selection.js": "6078b9a2f56dcf0085106bce30f39125498d1e71",
+        "IRONWAKE/js/sim/ai.js": "1ca1b30e4d302080e790ca57f649bb9621846b42",
+        "IRONWAKE/js/sim/campaign.js": "717249ce82962c9f7da269c0436b5a6c56e9b3fd",
+        "IRONWAKE/js/sim/data.js": "3bdbf5b43eb6668f1641ca747ab722c9bb4c414d",
+        "IRONWAKE/js/sim/encounters.js": "a9d7ea1604e6f1f8dffd5c4d151e7ee192cab8d0",
+        "IRONWAKE/js/sim/missions.js": "ec450248955361c771c8cbc19dc50fba935379a5",
+        "IRONWAKE/js/sim/models.js": "f413b20c25292ca1c6c251d65a781e7e6ad4faef",
+        "IRONWAKE/js/sim/player.js": "cb96b0c4ade7025c1c9245c35628800a1e34dc53",
+        "IRONWAKE/js/sim/world.js": "6b59a198f000735c9ca68720bcaeeae3d6318fa1",
+        "IRONWAKE/js/ui.js": "eab02e94951b8557711342a3c0dfceab8fe56002",
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "NOTICE": "f923e851dc9a0439ccabde43fcebfb2af4a5c708",
+        "VAGRANT_STARS/NOTICE.md": "b911a769e700932150ff908504eb77d5e6bff980",
+        "VAGRANT_STARS/js/render.js": "67e5d4dcbc31026e8fe48107d167bfac66c2a519",
+        "VAGRANT_STARS/js/selection.js": "6078b9a2f56dcf0085106bce30f39125498d1e71",
+        "VAGRANT_STARS/js/sim/ai.js": "094582cd37d2574adeef2ea0dccf6fb35aad3e9a",
+        "VAGRANT_STARS/js/sim/data.js": "8c1f0e4713dfa876815e01a3ca983ffa5cb8456b",
+        "VAGRANT_STARS/js/sim/encounters.js": "8493b5017c1e234dc3a6133d70fdf007ce86ecc4",
+        "VAGRANT_STARS/js/sim/hazards.js": "6c28e63b97186a2c8313dee5076d49f60980d886",
+        "VAGRANT_STARS/js/sim/missions.js": "1e4f955d7d66e3218f44ec8b8650764facbe707b",
+        "VAGRANT_STARS/js/sim/models.js": "f0fc90df1c5dc2a2de70149c3c744eae55804f55",
+        "VAGRANT_STARS/js/sim/player.js": "8887c7768182a926c56849439f9b06f7b602fcef",
+        "VAGRANT_STARS/js/sim/world.js": "9bc48b143c44d0aace9d4d4754c4a3e250831ae5",
+        "VAGRANT_STARS/js/ui.js": "ccf0907cf888da628594666ac789cff18415e7ad"
+      }
+    },
+    {
+      "repository": "QSOLKCB/4XGAMES",
+      "ref": "main",
+      "commit": "214827c22daa06b223386990ddd6885d9c22c342",
+      "tree": "5deeab88defeb1739ded4ffba846081b38cc851e",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "NOTICE": "5d4b25362bb685b0608ff62cb53179afc620b2c6",
+        "js/content.js": "afb0843a9abeb95afe778438c32933b4d06223f1",
+        "js/core.js": "f5d9b6ba992339b098dc54344e08b29f5630f4ee",
+        "js/render.js": "0cbb74773898ad85195e418e5886f08af205829d"
+      }
+    },
+    {
+      "repository": "QSOLKCB/INVARIANT",
+      "ref": "main",
+      "commit": "3c61c5fbbfc5e29037fea07dd637b731950818f4",
+      "tree": "d437fc43fe8da3fa9a037df9df945ff46ef06a93",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "docs/FLIGHT-REPRESENTATION.md": "3fb49c472c63f57e028df2927625a31546801646",
+        "invariants/INV-012.md": "acff4c975fe331634382b036cb9a5bc1197bb6f8",
+        "invariants/INV-013.md": "46d27556c1280a247df9d6fc0463757499c185ba",
+        "invariants/INV-014.md": "27d4d05d217681735a90e6e1fcd024f8960cd5d8",
+        "invariants/INV-015.md": "1178e1a414cb6e2fe94d98e1a13221969a02c264",
+        "invariants/inv012.py": "58cca06ecb51ecfd75b55f2888dfe515e57dd4de",
+        "invariants/inv013.py": "e81b7b179046c16f863d2265f7d19cc9d14bd23c",
+        "invariants/inv014.py": "2675b59bfd9fc72496f92acef0ff3275995a87c5",
+        "invariants/inv015.py": "96f0ed1d0454411a3795749ab713f30d3ac7e6e2"
+      }
+    },
+    {
+      "repository": "QSOLKCB/INVARIANT",
+      "ref": "PR #20 head",
+      "commit": "a7f19e1f9f1abea05912727d055a8cd84cb60abb",
+      "tree": "fb7b06764a4f734e561d8ac7427f85281827170c",
+      "blobs": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "docs/FLIGHT-REPRESENTATION.md": "3fb49c472c63f57e028df2927625a31546801646",
+        "invariants/INV-012.md": "acff4c975fe331634382b036cb9a5bc1197bb6f8",
+        "invariants/INV-013.md": "46d27556c1280a247df9d6fc0463757499c185ba",
+        "invariants/INV-014.md": "27d4d05d217681735a90e6e1fcd024f8960cd5d8",
+        "invariants/inv012.py": "58cca06ecb51ecfd75b55f2888dfe515e57dd4de",
+        "invariants/inv013.py": "e81b7b179046c16f863d2265f7d19cc9d14bd23c",
+        "invariants/inv014.py": "2675b59bfd9fc72496f92acef0ff3275995a87c5"
+      }
+    }
+  ],
+  "verifiedPathRevisionPairs": 82
+}

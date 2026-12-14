@@ -213,6 +213,7 @@ CHROME="$(command -v chromium || command -v google-chrome || command -v chromium
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_network.py "$ZIP" --chromium "$CHROME" --out dist/checks/network
+"${pilot[@]}" scripts/smoke_orbital_sidebar.py "$ZIP" --chromium "$CHROME" --out dist/checks/sidebar
 "${pilot[@]}" scripts/smoke_ascension.py "$ZIP" --chromium "$CHROME" --out dist/checks/voyage
 "${pilot[@]}" scripts/smoke_orbit_practice.py "$ZIP" --chromium "$CHROME" --out dist/checks/practice
 "${pilot[@]}" scripts/smoke_http.py --chromium "$CHROME" --output dist/checks/http.json

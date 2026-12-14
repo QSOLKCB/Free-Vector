@@ -1,0 +1,17 @@
+{
+  "milestone": "FV-006A",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "scope": "Progression to FV-006B only. Owner accepts the baseline investigation. No merge, tag or release approval.",
+  "dateAdelaide": "2026-12-15",
+  "candidate": "4249b8ae5c627b7a0238d8f633fb7876ca1102d3",
+  "merged": "47903953f4081ddc3dc2eb53b131996f71b88d13",
+  "tree": "1aa6e2b8e459293d08c8b0822a30f9b7e1e13678",
+  "zipSha256": "49ca49c45bfbe8568f8e9df41ff5c0e2e68fa1ef42c6cf8cc8bd1452437ddd7b",
+  "baselineInvestigationSha256": "1b1ec99c46ece4b68911744f331e2ad1b51cd306ef994684ac80cfb1e16b13be",
+  "reproduced": {"bun":418,"assertions":276048,"python":4,"directDockings":500,"referenceTicks":57600,"syntheticControls":144,"verifiedEvidenceFiles":58,"packagedRoundTrip":"PASS"},
+  "software60FPS": "FAIL",
+  "physicalGpu": "NOT RUN",
+  "physicalPeripherals": "NOT RUN",
+  "hardwareEndurance": "NOT RUN"
+}

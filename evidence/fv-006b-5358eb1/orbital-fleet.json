@@ -1,0 +1,210 @@
+{
+  "format": "free-vector.orbital-fleet.v1",
+  "scope": "Bun control replay on Peaceful, existing Ascension Chromium pilot, no position or balance edits.",
+  "initial": "33508e4566c934728def8f06b3eedac0fa933612a6de4f342476711ca248e0ba",
+  "legs": [
+    {
+      "to": "cinderEast",
+      "hull": "kestrel",
+      "origin": [
+        14540,
+        18500,
+        -20200
+      ],
+      "ticks": 5454,
+      "distanceM": 34823,
+      "commands": {
+        "boost": true,
+        "throttle": 1,
+        "fire": false
+      },
+      "lanes": 1,
+      "crossings": [],
+      "enhanced": 0,
+      "standard": 0,
+      "sha256": "e416c8f6f5ffc1b5fff865ff673b9ff15af3d7318298303bf30d369495864008"
+    },
+    {
+      "to": "cinderWest",
+      "hull": "corsair",
+      "origin": [
+        20140,
+        23500,
+        -54200
+      ],
+      "ticks": 1814,
+      "distanceM": 11201,
+      "commands": {
+        "boost": true,
+        "throttle": 1,
+        "fire": false
+      },
+      "lanes": 1,
+      "crossings": [],
+      "enhanced": 0,
+      "standard": 0,
+      "sha256": "f9983993320760e90f2dd65263e81ff0697bf0b9f7ea7e2158dc87ff909d1971"
+    },
+    {
+      "to": "pad",
+      "hull": "corsair",
+      "origin": [
+        8940,
+        23500,
+        -54200
+      ],
+      "ticks": 10903,
+      "distanceM": 48727,
+      "commands": {
+        "boost": true,
+        "throttle": 1,
+        "fire": true
+      },
+      "lanes": 0,
+      "crossings": [
+        "near",
+        "upper",
+        "above",
+        "cloud",
+        "surface"
+      ],
+      "enhanced": 432,
+      "standard": 286,
+      "sha256": "2e55bb2cf7c2abd1020200243e2962bcb04255c15d6596472bce7a67400ee037"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/3",
+      "action": {
+        "type": "charter"
+      },
+      "text": "Orbital network charter v1 · 14 commercial berths connected.",
+      "delta": 0
+    },
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/4",
+      "action": {
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hp": 100,
+        "kills": 0,
+        "lost": false,
+        "outpost": "cinderEast",
+        "proof": null,
+        "ticks": 5454,
+        "to": "cinderEast",
+        "type": "flight"
+      },
+      "text": "Docked at Sawtooth Yards.",
+      "delta": 0
+    },
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/5",
+      "action": {
+        "id": "corsair",
+        "type": "hull"
+      },
+      "text": "Traded into Corsair.",
+      "delta": -7750
+    },
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/6",
+      "action": {
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hp": 93,
+        "kills": 0,
+        "lost": false,
+        "outpost": "cinderWest",
+        "proof": null,
+        "ticks": 1814,
+        "to": "cinderWest",
+        "type": "flight"
+      },
+      "text": "Docked at Meridian Exchange.",
+      "delta": 0
+    },
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/7",
+      "action": {
+        "good": "machinery",
+        "qty": 1,
+        "type": "sell"
+      },
+      "text": "Sold 1 Machine Parts for 568 cr.",
+      "delta": 568
+    },
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/8",
+      "action": {
+        "id": "pulsar",
+        "type": "equip"
+      },
+      "text": "Pulsar installed.",
+      "delta": -850
+    },
+    {
+      "id": "9e03231d327cff9a1ec8d74103d8c801/9",
+      "action": {
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hp": 93,
+        "kills": 0,
+        "lost": false,
+        "proof": null,
+        "ticks": 10903,
+        "to": "pad",
+        "type": "flight"
+      },
+      "text": "Docked at Courier Deck.",
+      "delta": 0
+    }
+  ],
+  "final": "86d91fa8148fa1a17f3a034b4f97c8313bcbb48bcaf4a5d47653031c1d0ecab7",
+  "balance": 215,
+  "serial": "airframe:v2/5",
+  "status": "PASS"
+}

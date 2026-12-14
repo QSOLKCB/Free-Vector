@@ -248,3 +248,4 @@ jobs:
           "$py" -m pip install 'playwright==1.62.0'
           chrome="$(command -v google-chrome)"
           "$py" scripts/smoke_network.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/network"
+          "$py" scripts/smoke_orbital_sidebar.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/sidebar"

@@ -1,0 +1,74 @@
+{
+  "status": "FAIL",
+  "offline": true,
+  "viewport": {
+    "width": 1160,
+    "height": 760
+  },
+  "quality": "retro",
+  "errors": [
+    "network: ValueError Unexpected sidebar result {'action': 'ark', 'tick': 88, 'to': 'pad', 'dock': 'pad', 'pending': 0, 'waypoint': None}",
+    "ascension: ValueError Unexpected sidebar result {'action': 'survey', 'tick': 76, 'to': 'pad', 'dock': 'pad', 'pending': 0, 'waypoint': None}"
+  ],
+  "unexpectedRequests": [],
+  "screenshots": {
+    "network-failure.jpg": "3f04211e7673bc01075615550f7b09e8ba2f3cceb764e63e59df12ed14b056a3",
+    "ascension-failure.jpg": "67208e6cbfd71a5fd261103df5765446821c96c6968b6eaa01deec6aff539433"
+  },
+  "cases": {
+    "network": {
+      "journalSha256": "92219f173ee6cb6f90d10132908c6005a096572240c6a4f0e5d1a6bfcb625746",
+      "actions": [
+        {
+          "action": "open",
+          "tick": 88,
+          "to": "cinderWest",
+          "dock": "cinderWest",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "ark",
+          "tick": 88,
+          "to": "pad",
+          "dock": "pad",
+          "pending": 0,
+          "waypoint": null
+        }
+      ]
+    },
+    "ascension": {
+      "journalSha256": "33508e4566c934728def8f06b3eedac0fa933612a6de4f342476711ca248e0ba",
+      "actions": [
+        {
+          "action": "open",
+          "tick": 76,
+          "to": "pad",
+          "dock": "pad",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "relay",
+          "tick": 76,
+          "to": "orbit",
+          "dock": "orbit",
+          "pending": 0,
+          "waypoint": null
+        },
+        {
+          "action": "survey",
+          "tick": 76,
+          "to": "pad",
+          "dock": "pad",
+          "pending": 0,
+          "waypoint": null
+        }
+      ]
+    }
+  },
+  "source": "33508e4566c934728def8f06b3eedac0fa933612a6de4f342476711ca248e0ba",
+  "zipSha256": "4c67520a80939060d311aa2fb12269a0135786456492088a1704e1e5a549ce94",
+  "chromium": "151.0.7922.34",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}
