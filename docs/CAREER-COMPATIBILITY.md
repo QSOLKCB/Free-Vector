@@ -4,6 +4,16 @@
 
 Keep your old export. Migration and reopening a migrated captain require Web Crypto for SHA-256. Use the extracted file in a compatible desktop browser, HTTPS or the loopback HTTP server. An insecure HTTP LAN address can disable this API and cause verification to fail. The same browser and origin can read the old primary slot automatically. A file opened from a different folder may have different storage. If you see a fresh captain, choose **Independent Pilot → Logbook → Import file** and select the original export. Check credits, cargo, bookings and ship before flying. File pickers may need a click or key. Local backup and recovery also work with controller input.
 
+## Ascension · optional v3 orbital records
+
+**Export before your first ascent.** Existing v1, v2 and v3 documents retain their original receipts. There is no new slot, fee or migration. Older builds cannot interpret an orbital flight receipt. Keep a pre-flight copy if you plan to reopen an earlier build.
+
+While airborne, closing the game or abandoning a sortie resumes the **last successful dock**. This applies even after a discovery or a descent through the clouds. A flight ending at an outpost records an explicit `outpost` on the flight action and a checkpoint `berth` with domain `orbit` and stable ID `orbital:v1/<world>`. In that checkpoint, `station` identifies the local surface hub responsible for the service account. **Concourse** launches from the recorded outpost. **Logbook → Export save** and **Import file** include the orbital berth. An ordinary surface landing clears the berth.
+
+The journal [replays](../src/galactic-log.js) the outpost ID, world, linked account, services and [discovery receipts](ECONOMY.md) before admitting a checkpoint. A surface hub and its outpost are different physical locations. Only a flight back to its exact starting berth uses the return marker. An accepted local job keeps its assigned surface destination even if the pilot visits space.
+
+Orbital departures from the surface require two available entries and 48,000 bytes of remaining journal capacity. Close to the limit the Concourse offers atmospheric launches only. An outpost save always reserves an entry and 24,000 bytes for a surface return. Repairs and resupply cannot consume that reserve. Browser storage limits apply separately. Export the last save if a browser write fails.
+
 ## Alien Horizons · v3
 
 1. Independent Pilot opens **fv.independent.v3** when present. On first use it checks **fv.independent.v2**, then **fv.independent.v1**. It creates a new pilot only if all three primaries are absent. Corrupt data goes to recovery. File import accepts canonical v1, v2 and v3 exports.
@@ -33,7 +43,7 @@ The [entry-count boundary check](../scripts/fleet-endurance.js) moves a full v1 
 ## Reproduce
 
 ~~~sh
-bun test tests/galactic-log.test.js tests/fleet-log.test.js tests/shipyard-corpus.test.js
+bun test tests/galactic-log.test.js tests/fleet-log.test.js tests/shipyard-corpus.test.js tests/orbital-berth.test.js
 bun scripts/expand-pilot.js /path/to/prior-export.json /path/to/new-copy.json
 ~~~
 

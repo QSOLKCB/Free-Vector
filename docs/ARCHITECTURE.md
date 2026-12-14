@@ -117,3 +117,7 @@ The version prefix describes a definition. The [Living Frontier](../ROADMAP.md) 
 | UI | Closing the map releases its handlers and raster. Photo controls bind once. PNG downloads revoke their temporary URLs. Restart clears clock debt, input, HUD and effects |
 
 The [observatory](PERFORMANCE.md) reports resource and timing counters. Browser tests observe copied state through `window.flightReport()`. The [invariants](INVARIANTS.md) describe replay scope and evidence. See [technology](TECHNOLOGY.md) and [asset provenance](ASSET-PROVENANCE.md) for reuse boundaries. Tunnel portals stay sealed until an interior geometry system exists.
+
+## FV-006A · Local orbit
+
+[Ascension](ASCENSION.md) extends the altitude envelope for an explicit v3 flight option. `src/orbit.js` registers the selected world's aperture, physical boxes, signals and hull admission. `src/frames.js` projects that same patch to static planet and local survey frames. Combat, terrain and docking continue in the original frame. The other six worlds need no active physics, WebGL scene or second flight loop. The carrier diagram remains independent of survey coordinates.

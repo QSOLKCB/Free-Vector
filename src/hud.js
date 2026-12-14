@@ -102,7 +102,7 @@ export function instruments(canvas) {
     box(27,26,264,card);
     const title=g.mode==='living'?'Free flight':g.living?.title||OPERATIONS[g.mode]?.[0]||'Free flight';
     const prefix=g.under&&g.living.stage?g.living.stage+'/5  ·  ':'';
-    const caption=g.career?PLANETS[g.career.planet].name+' · '+(g.career.mission?.kind??'freelance'):prefix+title;
+    const caption=g.career?PLANETS[g.career.planet].name+' · '+(g.orbit?.practice?'practice':g.career.mission?.kind??'freelance'):prefix+title;
     text(caption.toUpperCase(),42,47,16,white,'left',232);
     if(g.under?.inside){
       const u=g.under,f=u.facilities[u.near];
@@ -302,6 +302,14 @@ export function instruments(canvas) {
     const activeBoss=boss&&boss.phase!=='dead';
     const bonus=g.under&&(hazard||activeBoss)?null:g.living.bonus;
     let objective=g.living.objective;
+    if(g.orbit&&!g.career.mission){
+      const descending=g.pos[1]>=9000&&g.pos[1]<16400&&g.orbit.domain!=='orbit'&&
+        new Vector3(0,0,-1).applyQuaternion(new Quaternion().fromArray(g.q)).y<-.2;
+      const leg=g.career;
+      if(descending&&!leg.dock.orbital)objective='Re-entry · '+leg.dock.name+' · '+leg.dock.pos[1]+' m';
+      else if(g.orbit.practice)objective='Practice · fly through '+leg.dock.name;
+      else if(leg.dock.orbital&&leg.to!==leg.from)objective='Ascent · '+leg.pending+' cr at '+leg.dock.name;
+    }
     if(g.ruleset===5&&(['ground','guardian','firestorm'].includes(scenario)||phase==='assault')){
       const remaining=g.combat.total-g.combat.destroyed;
       objective=remaining?objective+' · '+remaining+' left':'Clear · stay airborne';
@@ -382,7 +390,7 @@ export function instruments(canvas) {
     const altitude=g.under?depthClearance(g):py-g.terrain.height(px,pz);
     const pending=g.targets.filter(t=>t.hp);
     const route=g.route||[],next=route[g.progress];
-    const region=(WORLDS[g.worldId]?.regions??REGIONS)[g.terrain.region?.(px,pz)]||'Cinder Reach';
+    const region=g.orbit&&py>=CEILING?'High frontier':(WORLDS[g.worldId]?.regions??REGIONS)[g.terrain.region?.(px,pz)]||'Cinder Reach';
     const focus=focusTarget(combat);
     const objective=combat?objectivePriority(g):next||pending[0];
     const guidance=depthMarker(g,objective);
@@ -495,9 +503,9 @@ export function instruments(canvas) {
     }
     if(g.atmosphere){
       const air=airReport(g), classic=air.handling==='classic-v1';
-      const label={surface:'LOW AIR',cloud:'IN CLOUD',above:'ABOVE DECK',upper:'UPPER AIR'}[air.band];
+      const label={surface:'LOW AIR',cloud:'IN CLOUD',above:'ABOVE DECK',upper:'UPPER AIR',near:'NEAR SPACE',orbit:'LOCAL ORBIT'}[air.band];
       const climb=Math.round(forward.y*g.speed);
-      const speed=classic?Math.round(g.boosting?air.boost:air.max)+' M/S':'FV-004';
+      const speed=classic||g.orbit&&py>=CEILING?Math.round(g.boosting?air.boost:air.max)+' M/S':'FV-004';
       const top=h-174-(combat?.maxHull?42:0);
       box(27,top,206,35);
       if(g.under?.inside){
@@ -513,6 +521,10 @@ export function instruments(canvas) {
       box(27,top-33,206,28);
       text(rel+(delta>0?'+':'')+delta+(target?' M':' M/S'),42,top-19,13,white);
       if(g.under?.inside&&target&&Math.abs(delta)>100)text(delta>0?'ASCEND':'DIVE',218,top-19,12,amber,'right');
+      else if(g.orbit&&py>=CEILING){
+        const elevation=Math.round(Math.asin(Math.max(-1,Math.min(1,forward.y)))*180/Math.PI);
+        text((elevation>0?'+':'')+elevation+'°',218,top-19,12,ice,'right');
+      }
       else if(classic)text(g.boosting?'BOOST':'CLASSIC',218,top-19,12,amber,'right');
     }
     const cx=w-100,cy=98;
@@ -590,10 +602,11 @@ export function instruments(canvas) {
       text('PULSE CANNON    ∞',w-222,h-46,15,ice);
     }
     if(opts.fps)text(Math.round(fps)+' FPS',29,fpsY);
-    const margin=Math.min((g.terrain.extent||LIMITS.extent)-Math.max(Math.abs(px),Math.abs(pz)),(g.atmosphere?CEILING:LIMITS.ceiling)-py);
+    const margin=Math.min((g.terrain.extent||LIMITS.extent)-Math.max(Math.abs(px),Math.abs(pz)),(g.orbit?.ceiling??(g.atmosphere?CEILING:LIMITS.ceiling))-py);
     const ahead=g.pos.map((n,i)=>n+forward.getComponent(i)*g.speed*1.4);
     const surge=g.under?.surge<=180&&g.under.surge>0&&g.under.node==='arena';
-    const hazard=surge?'THERMAL SURGE  /  STAY ABOVE 480 M':g.under?.warning|| (margin<Math.max(750,g.speed*3)?'BOUNDARY  /  TURN BACK':
+    const hazard=surge?'THERMAL SURGE  /  STAY ABOVE 480 M':g.under?.warning|| (g.orbit&&g.orbit.ceiling-py<Math.max(1750,g.speed*5)?'30 KM LIMIT  /  PITCH DOWN':
+      margin<Math.max(750,g.speed*(g.orbit?5:3))?'BOUNDARY  /  TURN BACK':
       g.boxes&&boxSweep(g.boxes,g.pos,ahead,10)!==null?(g.under?.inside?'WALL  /  BREAK AWAY':'STRUCTURE  /  EVADE'):
       (altitude<36||g.terrain.sweep(g.pos,ahead,LIMITS.clearance)!==null)?'TERRAIN  /  PULL UP':'');
     if(g.living)mission(g,hazard,cockpit);

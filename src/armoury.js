@@ -5,7 +5,7 @@ import { hardpoints } from './fleet-geometry.js';
 import { obstacle } from './expedition.js';
 import { boxContact } from './hull.js';
 import { sphereEntry } from './contact.js';
-import { squadTick, settleArrivals } from './squadron.js';
+import { squadTick, settleArrivals, identifyShot } from './squadron.js';
 import { encounters } from './hostile.js';
 import { cache } from './sorties.js';
 
@@ -157,8 +157,8 @@ function volley(g,w,heading,focus){
   const right=new Vector3(1,0,0).applyQuaternion(attitude);
   for(const turn of spread){
     const vel=heading.clone().addScaledVector(right,turn).normalize().multiplyScalar(w.speed).toArray();
-    g.shots.push({weapon:id,pos:origin.slice(),vel,life:w.life,
-      power:g.tick<c.powerUntil?2:1,follow:id===11?focus.id:null});
+    g.shots.push(identifyShot(g,{weapon:id,pos:origin.slice(),vel,life:w.life,
+      power:g.tick<c.powerUntil?2:1,follow:id===11?focus.id:null}));
   }
   c.energy-=w.energy;
   return true;
@@ -199,8 +199,8 @@ function trigger(g,nose,input,focus){
     if(!volley(g,w,heading,focus))return;
   }else{
     const vel=heading.multiplyScalar(w.speed).toArray();
-    g.shots.push({weapon:id,pos:g.pos.slice(),vel,life:w.life,
-      power:g.tick<c.powerUntil?2:1,follow:id===5?focus.id:null});
+    g.shots.push(identifyShot(g,{weapon:id,pos:g.pos.slice(),vel,life:w.life,
+      power:g.tick<c.powerUntil?2:1,follow:id===5?focus.id:null}));
   }
   if(id!==1)c.ammo[id]--;
   if(!burst)g.cooldown=w.interval;

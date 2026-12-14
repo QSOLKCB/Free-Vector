@@ -25,6 +25,21 @@ const manifest=ship=>ship.equipment.map(id=>{
   return k.name+(k.weapon?' × '+ship.ammo[k.weapon]:'');
 }).join(' · ')||'Built-in Pulse only';
 
+// Outposts and surface outfitters share prices and confirmation behaviour.
+export function serviceButtons({p,button,root,perform,tab,to}){
+  const service=(type,name,price)=>{
+    const action={type}, result=transact(p,action);
+    return button(type,name+' · '+money(price),()=>{
+      confirmOrder(root,name+'?',FLEET[p.hull].name+' · '+money(price)+'. Balance '+money(p.credits-price)+'.',name,()=>{
+        perform(action,tab,to);
+      });
+    },result.ok?'':result.text);
+  };
+  const repair=repairCost(p);
+  return `${service('repair',p.hp<25&&!repair?'Patch to 25 HP':'Repair',repair)}
+    ${service('resupply','Resupply',resupplyCost(p))}`;
+}
+
 // A remote dealer can refuse a purchase before checking compatibility.
 // Still show any fitting problem now so the pilot can plan the journey.
 function fitProblem(ship){
@@ -39,7 +54,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
   const available=item=>p.version===3?dealerPorts(item):item.ports;
   function dealers(item) {
     const list=available(item);
-    if(list.length===Object.keys(p.markets).length)return 'Every port';
+    if(list.length===Object.keys(p.markets).length)return 'Every surface port';
     return list.map(id=>p.version===3&&STATIONS[id].world!==p.world?location(id):station(id))
       .join(' · ')||'Discovery only';
   }
@@ -149,6 +164,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
         <div class="yd-orbit"><canvas id="port-preview" data-hull="${pick}" aria-label="${target.name} inspection"></canvas></div>
         <div class="yd-caption">
           <p>${target.about}</p>
+          <p><b class="pd-ice">Flight</b> · Surface, ascent, local orbit and re-entry. Carriers for other worlds.</p>
           <p><b class="pd-ice">Dealers</b> · ${dealers(target)}</p>
           <p class="yd-tier"><b class="${rank>=target.level?'pd-ice':'pd-sun'}">Level ${target.level} required</b> · Your level ${rank}</p>
         </div>
@@ -193,22 +209,12 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
       return `<div>${label('After fitting',trial.ok?money(p.credits-pay):'—')}<p>${trial.ok?offer:'Check the requirements above.'}</p></div>
         ${request(choice,'Fit '+item.name+'?',offer+' Balance '+money(p.credits-pay)+'.',stored?'Retrieve':'Install',trial,'yd-action')}`;
     }
-    const service=(type,name,price)=>{
-      const action={type}, result=transact(p,action);
-      return button(type,name+' · '+money(price),()=>{
-        confirmOrder(root,name+'?',ship.name+' · '+money(price)+'. Balance '+money(p.credits-price)+'.',name,()=>{
-          perform(action,tab,to);
-        });
-      },result.ok?'':result.text);
-    };
-    const repair=repairCost(p);
     return `<div id="port-detail" class="yd-outfit" data-kit="${pick}">
       <div class="yd-heading">
         <div><b class="pd-label">${ship.name} · Tier ${ship.tier} · Shields ${ship.shieldTier}</b>
         <span>Pulse Cannon · Unlimited</span></div>
         <div class="pd-row">
-          ${service('repair',p.hp<25&&!repair?'Patch to 25 HP':'Repair',repair)}
-          ${service('resupply','Resupply',resupplyCost(p))}
+          ${serviceButtons({p,button,root,perform,tab,to})}
         </div>
       </div>
       <div class="yd-counters">

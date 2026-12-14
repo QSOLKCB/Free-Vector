@@ -82,3 +82,11 @@ See [input equivalence](INPUT-EQUIVALENCE.md) for the executable scope and negat
 ## System chart in Alien Horizons
 
 At a port, use a shoulder button to reach **System**. Move focus with the D-pad, change the planet with left and right, then choose **Review passage**. The dialog starts on Cancel. Release the button before selecting the travel action. A disconnected device must rearm in neutral. Check the fare, cargo and destination hub before confirming. A keyboard or pointer may be required for the operating system file picker. [Transfer and trade guide](PLANETARY-NAVIGATION.md).
+
+## Ascension controls
+
+The same flight bindings carry through ascent, combat and descent. Select **Free Flight → Ascension · Practice** to try this with a temporary Kestrel. For a career flight, use left/right on the Concourse **First bearing** selector to choose **Orbit**, then activate **Launch to orbit**. Release buttons and centre steering axes after screen changes. An independent throttle can stay in position.
+
+- **Keyboard and mouse.** In flight, **N** cycles service gates. **M** opens the chart. Drag to pan, scroll to zoom and click a gate or signal. Keyboard-only pilots can inspect the chart, return to flight and cycle gates with **N**. **M** or **Esc** returns to the pause menu.
+- **Standard pad.** Click the left stick to cycle gates in flight or on the chart. **View** opens the chart. Move the cursor with the left stick or D-pad, pan at an edge and zoom with **LB/RB**. Use **A/Cross** on the map symbol to mark a signal or select a gate. **X/Square** clears a waypoint. **B/Circle** returns to pause. Choose **Resume** to fly.
+- **Configured devices.** Check both contexts in **Settings → Controllers**. Use **Next service gate** and **Tactical map** in flight, **Next gate** and **Confirm / mark** in menus. The chart cursor selects symbols directly. Physical controller and mixed-rig testing for Ascension remains open.

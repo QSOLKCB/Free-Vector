@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "source": "QSOLKCB/INVARIANT",
+  "commit": "a7f19e1f9f1abea05912727d055a8cd84cb60abb",
+  "forwardAndInverse": 1944,
+  "constantVelocity": 27,
+  "scope": "rational controls only",
+  "comparedPinnedReference": false
+}

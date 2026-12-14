@@ -39,3 +39,7 @@ Run `uv run --no-project python scripts/verify_vendor.py` to check the reviewed 
 ## FV-006
 
 The six surface functions, station and discovery layouts, local route chart, planetary relief maps, material variations and regional audio are original procedural work in this repository. The seven established sky themes, installation families, tunnel geometry and locally vendored Three.js continue under their recorded terms. The [source register](HORIZONS-PROVENANCE.md) lists the investigated designs and pins. No donor binary, external terrain data, new third-party package or online runtime service was added.
+
+## FV-006A · Orbital presentation
+
+The patch survey texture, atmospheric limb, stars and nebula, paired gantries, trusses, panels and beacon lights are original procedural work in `src/orbit-sky.js`, `src/orbit.js` and `src/orbit-view.js`. The sound transition uses the local Web Audio graph. The existing spacecraft, surface art, cloud layers and Three.js notices carry over. No donor assets, external texture service or new runtime package ships. [Revision and source register](ASCENSION-SOURCES.md) · [Observed views](../evidence/fv-006a/README.md).

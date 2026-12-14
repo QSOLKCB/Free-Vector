@@ -1,0 +1,41 @@
+{
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "clocks": "normal browser RAF and fixed simulation",
+  "errors": [],
+  "inputs": "Synthetic keyboard and relative mouse, native file import and export, no game-state writes",
+  "milestones": {},
+  "offline": true,
+  "pose": {
+    "domain": "orbit",
+    "hudHidden": true,
+    "pos": [
+      14540,
+      18209.83901485945,
+      -19749.171745322037
+    ],
+    "q": [
+      -6.881086911337401e-18,
+      -0.9936656793840213,
+      -0.11237667735919092,
+      6.084447468401109e-17
+    ],
+    "screen": "flying",
+    "tick": 334
+  },
+  "quality": "high",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "scope": "Separate peaceful departure, HUD hidden",
+  "screenshots": {
+    "limb.jpg": "0142fa2580b32aaae1ad8f7dfaf54c64cc15ee5b484b764453d98e197a98cf7f"
+  },
+  "sourceSha256": "be4ef64a827acd64e118f990a0eae9061bf50788435e75a9d1d78ee8f90f5ec6",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "49ca49c45bfbe8568f8e9df41ff5c0e2e68fa1ef42c6cf8cc8bd1452437ddd7b"
+}

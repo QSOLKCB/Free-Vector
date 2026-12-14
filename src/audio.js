@@ -749,11 +749,13 @@ export class FlightAudio {
     }
     const thrust = unit((profile?.speedAudio ?? 1) * speed / 620);
     const near = 1 - unit(altitude / 180);
+    const thin=game?.orbit?unit((game.pos[1]-9200)/5900):0;
+    const vacuum=thin*thin*(3-2*thin);
     const lag = boosting ? .055 : .17;
-    smooth(this.turbine.playbackRate, .74 + 1.37 * thrust + (boosting ? .23 : 0), now, lag);
+    smooth(this.turbine.playbackRate, .74 + 1.37 * thrust + (boosting ? .23 : 0) - .22*vacuum, now, lag);
     smooth(this.engine.gain, .105 + .125 * thrust, now, .05);
     smooth(this.filter.frequency, 320 + 970 * thrust + near * 670 + (boosting ? 1340 : 0), now, lag);
-    smooth(this.wind.gain, windLevel * (zone ? .34 : 1) * (.095 + .22 * thrust + near * (.08 + .15 * thrust) +
+    smooth(this.wind.gain, windLevel * (1-vacuum) * (zone ? .34 : 1) * (.095 + .22 * thrust + near * (.08 + .15 * thrust) +
       (boosting ? .23 : 0)), now, lag);
     const {mix, pan} = soundField(game, altitude);
     if(zone){
@@ -763,7 +765,15 @@ export class FlightAudio {
       if(zone.region==='glass')mix.glass+=.32;
       if(zone.region==='verdant')mix.falls+=.32;
     }
-    const rate=frontiers[game?.worldId]?.rate??1;
+    // Reuse the six local beds for a filtered cabin tone and suspended
+    // chimes. Their transport keeps running across repeated re-entries.
+    if(vacuum){
+      for(const name in mix)mix[name]*=1-vacuum;
+      mix.glass+=.44*vacuum;
+      mix.rift+=.12*vacuum;
+      mix.ash+=.13*vacuum;
+    }
+    const rate=(frontiers[game?.worldId]?.rate??1)*(1-.31*vacuum);
     for (const name in this.layers) {
       const layer = this.layers[name];
       if(this.ambientRate!==rate)smooth(layer.source.playbackRate,rate,now,.23);

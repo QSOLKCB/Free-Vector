@@ -1,0 +1,5 @@
+{
+  "preAdmissionSha256": "5281b9fbad3310619803e83b7dcde435c23b88fbf8c15cf41cf82e54624bbb3a",
+  "postAdmissionSha256": "319c660792bdee0bedbc7d29e8c75b831f5bbd3642508d596b7ba70a52f2648b",
+  "changes": "Four synthetic control trace/final pairs cover g.orbit, which acquired the explicit capabilities table before packaging. All command digests, detected crossing ticks and remaining JSON fields match. Use post-admission results for extended replay."
+}

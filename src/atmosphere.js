@@ -35,7 +35,12 @@ export function limitsAt(g){
   // The laboratory reference and historical flight profiles are immutable.
   // Rated ship speeds scale the selected airspace limit, never its altitude.
   if(!g.fit)return limits;
-  return {max:limits.max*g.fit.cruise,boost:Math.min(MAX_SPEED,limits.boost*g.fit.boost)};
+  const max=limits.max*g.fit.cruise,boost=Math.min(MAX_SPEED,limits.boost*g.fit.boost);
+  if(!g.orbit||y<=CEILING)return {max,boost};
+  // Blend only the governor. Throttle, ignition, braking and fuel stay live.
+  const t=Math.min(1,(y-CEILING)/4000),weight=t*t*(3-2*t);
+  return {max:max+(Math.min(610,490*g.fit.cruise)-max)*weight,
+    boost:boost+(Math.min(MAX_SPEED,740*g.fit.boost)-boost)*weight};
 }
 
 // Hiss in the deck, quieter slipstream in thin air. Presentation only.
@@ -48,7 +53,7 @@ export function windLevel(y){
 export function airReport(g){
   if(!g.atmosphere)return null;
   const {max,boost}=limitsAt(g);
-  return {...g.atmosphere,band:band(g.pos[1]),max,boost,ceiling:CEILING};
+  return {...g.atmosphere,band:g.orbit?.domain??band(g.pos[1]),max,boost,ceiling:g.orbit?.ceiling??CEILING};
 }
 
 // A continuous line out of the Rift. Horizontal gate normals match the

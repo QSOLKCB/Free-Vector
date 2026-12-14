@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   ALIEN HORIZONS   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE ASCENSION   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
@@ -111,6 +111,11 @@ Try Instant Combat > Dogfight for a quick start, or Arcade for five scored
 stages. Your best cleared stage score stays local when storage is available.
 Story follows Petrel from distress call to safe arrival and the Reach assault.
 Listen for short radio calls and read the full transmission at the bottom.
+For an outbound and return training flight choose Free Flight > Ascension
+practice. Hold W and boost, follow the beacon through the clouds and dock
+at 18.5 km. Select Practise re-entry to fly home. In Independent Pilot choose
+the orbital outpost as your first bearing without an active contract. The
+last successful dock is your checkpoint. M opens the chart, N cycles gates.
 Free Flight starts on Frontier. Watch the radar for red patrols and blue cargo.
 Select Peaceful on the launch screen for a quiet exploration flight.
 Hostile and Warzone add more patrols. Watch your hull if your shields fail.

@@ -125,6 +125,7 @@ const fragmentShader = `
   uniform vec3 skyTint;
   uniform bool graded;
   uniform bool careerDeck;
+  uniform float skyFade;
   ${horizonShader}
   uniform float clock,density;
   float hash(vec2 v) {
@@ -271,7 +272,7 @@ const fragmentShader = `
     float groundRange=length(vec3(p.xz-cameraPosition.xz,(p.y-cameraPosition.y)*.105));
     float rangeM=mix(distanceM,groundRange,smoothstep(800.,3400.,cameraPosition.y));
     float gateFade=mix(.055*min(1.,density*rangeM),1.,smoothstep(1.18,2.17,density*rangeM));
-    gl_FragColor=vec4(mix(col,air,mix(pow(fog,.57),gateFade,over)),1.);
+    gl_FragColor=vec4(mix(mix(col,air,mix(pow(fog,.57),gateFade,over)),haze,skyFade),1.);
   }
 `
 
@@ -336,7 +337,7 @@ const ranges = {retro:4800, classic:6000, high:7380, ultra:8660}
 const portRanges = {retro:6400, classic:6400, high:7680, ultra:8960}
 
 export function createSettlements(scene,terrain,sites,boxes) {
-  const uniforms = { careerDeck:{value:false}, graded:{value:false}, skyTint:{value:new T.Color()}, clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
+  const uniforms = { skyFade:{value:0}, careerDeck:{value:false}, graded:{value:false}, skyTint:{value:new T.Color()}, clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
   const alloy = new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})
   const mist = new T.ShaderMaterial({uniforms,vertexShader:vapourVertex,fragmentShader:vapourFragment,
     transparent:true,depthWrite:false})
@@ -352,7 +353,16 @@ export function createSettlements(scene,terrain,sites,boxes) {
     nearby.delete(id)
   }
   return {
-    update(camera,quality,flow,airTint,careerDeck=false) {
+    update(camera,quality,flow,airTint,careerDeck=false,orbital=false) {
+      uniforms.skyFade.value=orbital?T.MathUtils.smoothstep(camera.position.y,9000,10000):0
+      const hidden=uniforms.skyFade.value===1
+      for (const mesh of nearby.values()) mesh.visible=!hidden
+      if(hidden){
+        if(camera.position.y<11500)return
+        for(const id of nearby.keys())remove(id)
+        lastRange=0
+        return
+      }
       uniforms.careerDeck.value=careerDeck
       uniforms.graded.value=!!airTint
       if(airTint)uniforms.skyTint.value.copy(airTint)

@@ -1,0 +1,39 @@
+{
+  "candidate": "51e9333978a649acaa238aad6286a06a65cf643a",
+  "merge": "24bbe6eee4270f3273a7ad2bcedcfe8df39251d5",
+  "tree": "8f47878be174f6e03dc0852be53d13be3fb4e227",
+  "archive": "Free-Vector-v0.6.0-Offline.zip",
+  "zipSha256": "517207eecd25810320f5353fece93a30056d96b0ba5eb3fae243592be9fd3013",
+  "receiptSha256": "343ed1a2bb49fad17df058c7847b9eacebbb8bec4d3accb7224d5fadc362b3c8",
+  "decision": "PASS",
+  "postMergeChecks": {
+    "run": 49343389808,
+    "passed": 8,
+    "pages": 49343389799,
+    "deployment": "success"
+  },
+  "physicalControllers": "NOT RUN",
+  "physicalGPU": "NOT RUN",
+  "physicalEndurance": "NOT RUN",
+  "regression": {
+    "version": "1.4.5",
+    "passed": 388,
+    "failed": 0,
+    "assertions": 274071,
+    "files": 61,
+    "pythonPassed": 2,
+    "reference": {
+      "source": "b544a6d6b2c5185b31b6b35fd7a4d416741cd772",
+      "sha256": "9c695480521b5960f926480408ff1ca505ce389548604090414cccfac77cc85b",
+      "identical": true,
+      "routes": 16,
+      "ticks": 57600,
+      "inputHash": "8a87443e7b0acf8dd581f6cecd08d174a66b60ebf720fb674252515278120a87",
+      "inputComparisons": 48
+    },
+    "externalManifestEntries": 54,
+    "extendedRebuild": "PASS"
+  },
+  "owner": "Trent Slade",
+  "statement": "I approve the merged v0.6.0 Alien Horizons baseline for progression to FV-006A — THE ASCENSION."
+}

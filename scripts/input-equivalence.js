@@ -277,3 +277,6 @@ function qualify(){
 }
 
 if(import.meta.main)console.log(JSON.stringify(qualify(),null,2));
+
+// Reuse the unchanged synthetic controls in the Ascension transition checks.
+export {command,fixture,rigs,schedules};

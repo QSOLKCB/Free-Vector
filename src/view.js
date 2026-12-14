@@ -10,6 +10,7 @@ import { CLOUD_BASE, UPPER, CEILING } from './atmosphere.js';
 import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createDepthView } from './depth-view.js';
+import { orbitalView } from './orbit-view.js';
 import { createPortView } from './port-view.js';
 import { ENVELOPES, chaseDistance } from './fleet-geometry.js';
 import { createShip } from './ship.js';
@@ -155,7 +156,7 @@ export function createView(canvas) {
   let planet=PLANETS.pad,heading;
   const horizon=new T.Color(),skyTint=new T.Color();
   const sky=createSky(scene);
-  let ship=createShip(),hull='kestrel',leg,port;
+  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation;
   const glow=glowMap();
   scene.add(ship.group);
   const bursts=burstPool(scene,glow);
@@ -259,12 +260,20 @@ export function createView(canvas) {
     }
     const p=g.profile??REFERENCE;
     const activeLeg=menu?undefined:g.career;
-    if(leg!==activeLeg){
+    const station=menu?undefined:g.orbit?.station;
+    if(leg!==activeLeg||station!==seenStation){
+      seenStation=station;
       port?.dispose();
       leg=activeLeg;
       port=leg?createPortView(scene,leg):null;
       planet=PLANETS[leg?.planet]??PLANETS.pad;
+      outpost?.dispose();
+      outpost=station?orbitalView(scene,station,glow,planet):null;
       heading=leg?.departureNormal??leg?.gates.find(gate=>gate.port===leg.planet)?.normal;
+      if(heading?.[1]){
+        const h=Math.hypot(heading[0],heading[2]);
+        heading=h>1e-6?[heading[0]/h,0,heading[2]/h]:[0,0,-1];
+      }
       horizon.set(planet.horizon);
       skyTint.set(planet.sky).convertLinearToSRGB();
       // Use bounced light to tie the airframe to the new environment.
@@ -355,11 +364,14 @@ export function createView(canvas) {
         }
       }
     }
-    ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom&&p.glow,
+    const thin=station?T.MathUtils.smoothstep(camera.position.y,10200,16000):0;
+    // A broader plume in thin air, without touching indicated speed.
+    ship.update(flow, !menu&&g.boosting, menu?190:g.speed*(1+.42*thin),bloom&&p.glow,
       activeLeg ? g.combat.hull/g.combat.maxHull : 1);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     port?.update(camera,flow);
+    outpost?.update(camera,flow);
     drones.forEach((m,i)=>{
       const target=g.targets[i];
       m.visible=!menu&&target?.hp>0;
@@ -410,22 +422,27 @@ export function createView(canvas) {
       +.25*T.MathUtils.smoothstep(y,UPPER,CEILING) : 0;
     if(planet===PLANETS.pad)scene.fog.color.lerp(rim,strato);
     else scene.fog.color.lerp(horizon,.95).lerp(tint.set(planet.sky),strato*.62);
-    scene.fog.density=.00024-.00014*strato;
-    terrain.update(camera,quality,flow,velocity.toArray(),air,planet,heading,!!leg?.departureNormal);
+    scene.fog.density=(.00024-.00014*strato)*(1-.91*thin);
+    scene.fog.color.multiplyScalar(1-.95*thin);
+    sun.intensity=2.1+1.18*thin;
+    ambient.intensity=1.75-.56*thin;
+    fill.intensity=1.15-.22*thin;
+    terrain.update(camera,quality,flow,velocity.toArray(),air,planet,heading,!!leg?.departureNormal,!!station);
     const airTint=planet===PLANETS.pad?null:skyTint;
-    settlements?.update(camera,quality,flow,airTint,!!leg?.departureNormal);
+    settlements?.update(camera,quality,flow,airTint,!!leg?.departureNormal,!!station);
     const closed=depth?.update(g,camera,opts,flow,airTint)??false;
     sky.update(camera,quality,flow,renderer,air,strato,closed,planet,heading,
-      !!leg?.departureNormal);
+      !!leg?.departureNormal,station?world:undefined);
     renderer.render(scene,camera);
   }
   function stats(){
-    const clouds=sky.stats(), under=depth?.stats(), extra=clouds&&!under?.closed?1:0;
+    const clouds=sky.stats(), under=depth?.stats(), extra=clouds?.visible&&!under?.closed?1:0;
     // renderer.info.render resets on each pass. Include the offscreen triangle.
     return {
       ...renderer.info.memory, calls:renderer.info.render.calls+extra,
       triangles:renderer.info.render.triangles+extra,clouds,under,
       textureBytes:textureBytes(scene)+(clouds?.noiseBytes??0),
+      orbital:outpost?.stats(),surveyBytes:sky.surveyBytes(),
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };
   }

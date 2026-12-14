@@ -1,3 +1,5 @@
+import { newV3, transact } from './career.js';
+import { frameReport } from './frames.js';
 import {stepMenu} from './port-controls.js';
 import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
@@ -146,7 +148,19 @@ function launch(mode,options={},seed=opts.seed){
   tape=!game.career&&game.under&&(labEnabled||chapters.includes(game.under.scenario))?beginRecord(game,launchOptions):null;
   prepareFlight();
 }
+// The observatory is a read-only consumer with a bounded history. It never
+// supplies career actions, random draws or command inputs.
+const ascensionLog=[];
+function logAscent({type,id,from,to,name,amount,bounty,weapon,wreck,pos}){
+  if(!game.orbit)return;
+  if(ascensionLog.length>=160)ascensionLog.shift();
+  ascensionLog.push({type,tick:game.tick,domain:game.orbit.domain,pos:game.pos.slice(),
+    eventPos:pos?.slice(),id,from,to,name,amount,bounty,weapon,wreck,
+    shield:game.shield,hull:game.combat.hull,kills:game.combat.airKills,speed:game.speed});
+}
 function prepareFlight(){
+  ascensionLog.length=0;
+  logAscent({type:'launch'});
   view.reset();hud.reset();
   hudHidden=false;
   cinematic=opts.camera==='cinematic';
@@ -373,7 +387,7 @@ function briefing(mode,from){
   const combat=OPERATIONS[mode];
   const [title,brief]=combat??trials[mode]??ACTIVITIES[mode]??(training?
     ['First flight','Destroy five orange drones in 2 min 30 sec. Hold fire for three hits per drone. Follow the amber arrow if a target slips behind you.']:
-    ['Free flight','Cross the clouds at 2,300–3,500 m. Classic Atmospheric rewards low passes with extra speed. Choose Peaceful for a quiet flight.']);
+    ['Free flight','Cross the clouds at 2,300–3,500 m. Classic Atmospheric rewards low passes with extra speed. Choose Peaceful for a quiet flight. Ascension practice starts on course for Beacon Nine and leaves your pilot untouched.']);
   panel('briefing','Cinder Reach  /  Kestrel 07',title,brief,
     [...(free?[['Take off · Surface + Underworld',()=>launch('underworld',{scenario:'free',
        atmosphere:selectedAir(),assist:$('tunnel-assist').value,start:$('start-region').value,
@@ -385,6 +399,9 @@ function briefing(mode,from){
        launch(active?'living':mode,{atmosphere:selectedAir(),start:$('start-region')?.value,
          rangeHP:Number($('range-hp')?.value??12),density,labWeapon});
      },'launch'],
+     ...(free?[['Ascension · Practice',()=>launch('career',{player:newV3(opts.seed),
+       ascension:true,orbitPractice:true,to:'orbit',density:$('density').value,
+       atmosphere:{handling:$('handling').value}}),'ascend']]:[]),
      ...(training?[['Weapons lab',()=>briefing('lab',()=>briefing('training')),'academy-lab'],
        ['FV-001 original range',()=>launch('legacy'),'legacy']]:[]),
      ['Back',from??(combat?operations:free||training?home:expeditions)]],combat||free?weaponsGuide():[
@@ -467,7 +484,7 @@ $('photo-save').onclick=()=>{
   },'image/png');
 };
 function returnOption(){
-  return game.career?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
+  return game.career&&!game.orbit?.practice?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
 }
 function pause(){
   panel('pause',(PLANETS[game.career?.planet]??PLANETS.pad).name+'  /  '+game.seed,'Flight paused','',
@@ -497,6 +514,11 @@ function result(){
   const actions=[[arcade?'Replay stage':'Fly again',restart,'restart'],['Photo mode',openPhoto,'photo'],['Main menu',home]];
   if(game.career)actions.unshift(...returnOption());
   else if(game.under)depthResults(actions,score,won);
+  if(won&&game.orbit?.practice&&game.career.action.outpost){
+    const berth=transact(game.captain,game.career.action);
+    if(berth.ok)actions.unshift(['Practise re-entry',()=>launch('career',
+      {...launchOptions,player:berth.player,to:'pad'},game.seed),'practise-return']);
+  }
   if(won&&game.mode==='story')actions.unshift(['Continue · The Missing Manifest',()=>deepBrief('manifest'),'continuation']);
   if(next)actions.unshift(['Next · '+STAGES[next.stage-1][0],()=>launch('arcade',next,game.seed),'next']);
   if(game.mode==='instant')actions.splice(1,0,['Other sorties',()=>{home();instant();}]);
@@ -599,6 +621,8 @@ function depthReport(){
     objective:game.living.objective});
 }
 window.flightReport=()=>({
+  orbit:structuredClone(game.orbit??null),ascensionLog:structuredClone(ascensionLog),
+  survey:frameReport(game,view.camera),
   worldId:game.worldId??null,planet:game.career?.planet??null,player:structuredClone(desk.player()),career:structuredClone(game.career??null),
   under:depthReport(),
   screen,tick:game.tick,pos:[...game.pos],q:[...game.q],speed:game.speed,boosting:game.boosting,
@@ -621,6 +645,7 @@ function tick(){
     notice(written?'Story checkpoint saved':'Checkpoint unavailable on disk');
   }
   for(const e of game.events){
+    if(game.orbit&&['domain','discover','hit','destroy','pickup','won','lost','impact'].includes(e.type))logAscent(e);
     audio.cue(e.type,e,game);
     view.event(e,game.tick,game);
     hud.event(e,game.tick);
@@ -686,9 +711,9 @@ function frame(now) {
     if(hud.draw(game,view.camera,cockpit,opts,fps)) audio.cue('warning');
     diagnostics.frame(now,game.tick-before,simMs,view.stats);
     if(game.status!=='flying'){
-      if(game.career&&game.status==='won')desk.arrived(game.career.action);
+      if(game.career&&!game.orbit?.practice&&game.status==='won')desk.arrived(game.career.action);
       else{
-        accolade=game.career?'Last dock retained':game.under?book.record(game,launchOptions.practice):records.record(game);
+        accolade=game.orbit?.practice?'Training only · no career settlement':game.career?'Last dock retained':game.under?book.record(game,launchOptions.practice):records.record(game);
         result();
       }
     }

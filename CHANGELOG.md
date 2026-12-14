@@ -1,6 +1,13 @@
 # Changelog
 
-## v0.6.0 candidate · FV-006 — Alien Horizons
+## v0.6.1 candidate · FV-006A — The Ascension
+
+- Fly to local orbit and back on all seven worlds with the same controls, ship and flight. Try the dedicated Kestrel practice round trip or keep rewards in Independent Pilot.
+- Escort Union traffic, confront orbital patrols and find a probe, derelict and research pod above each world. The chart gives gate altitudes and descent directions.
+- Dock at seven physical outposts. Repair, resupply and export the new berth using the existing v3 journal. Each outpost shares its surface hub's treasury.
+- The playable patch remains 128 km square. Powered flight extends to 30 km for Ascension flights. Travel between worlds still uses the surface carrier.
+
+## v0.6.0 · FV-006 — Alien Horizons
 
 - Visit six new physical worlds by carrier. Each has three ports, a distinct landscape, a buried facility, ambient traffic, regional patrols and eight persistent discoveries.
 - Compare fares and cargo bids, carry personal freight, fit local technology and return for stored vessels. Trade Phase Crystals, Reef Cultures and Quantum Circuits.

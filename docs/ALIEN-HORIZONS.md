@@ -25,7 +25,9 @@ Only the local surface simulates physics at 120 Hz. An admission check binds the
 
 Ambient patrols use the existing encounter director. Local leader choices and independent civilian routes carry regional activity. The freight on visible ships has no claim on market cargo. Peaceful travel keeps the existing exception for a pilot who explicitly accepts an interception contract. Travelling outside the active planet advances only the market accounts, once per successful local flight on any world. See the [economic ledger](ECONOMY.md).
 
-## Preparing for Ascension
+## FV-006 design boundary
+
+This table records the v0.6.0 design. [The Ascension](ASCENSION.md) implements the next step with one simulation and reversible survey coordinates. The carrier chart remains schematic.
 
 | Domain | v0.6.0 contract | Future boundary |
 | --- | --- | --- |

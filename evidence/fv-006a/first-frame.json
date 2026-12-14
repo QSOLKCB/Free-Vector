@@ -1,0 +1,124 @@
+{
+  "source": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49370649015/job/151942204373",
+  "observed": {
+    "status": "FAIL",
+    "error": "Missed a flight layer",
+    "tick": 4695,
+    "gate": "Beacon Nine",
+    "scope": "CI log reports a successful voyage and practice ascent docking. It does not contain the first observed frame."
+  },
+  "counterexample": {
+    "scope": "Independent fixed-step simulation of the same practice launch. Sampling every 30 ticks demonstrates the old assertion can reject an actual crossing.",
+    "input": {
+      "throttle": 1,
+      "boost": true
+    },
+    "seed": 49619,
+    "sampleTicks": 30,
+    "launch": {
+      "tick": 0,
+      "pos": [
+        14540,
+        2270,
+        -10700
+      ],
+      "domain": "surface"
+    },
+    "events": [
+      {
+        "tick": 22,
+        "pos": [
+          14540,
+          2301.1959845768633,
+          -10718.260126523735
+        ],
+        "domain": "cloud"
+      },
+      {
+        "tick": 324,
+        "pos": [
+          14540,
+          3504.3210431814646,
+          -11422.492292681573
+        ],
+        "domain": "above"
+      },
+      {
+        "tick": 733,
+        "pos": [
+          14540,
+          5202.534923373328,
+          -12416.517669257084
+        ],
+        "domain": "upper"
+      },
+      {
+        "tick": 2945,
+        "pos": [
+          14540,
+          12001.34022775939,
+          -16396.10179690083
+        ],
+        "domain": "near"
+      },
+      {
+        "tick": 4081,
+        "pos": [
+          14540,
+          16000.06771539503,
+          -18736.70014148115
+        ],
+        "domain": "orbit"
+      }
+    ],
+    "phases": [
+      {
+        "tick": 30,
+        "pos": [
+          14540,
+          2315.7044068207106,
+          -10726.752425434182
+        ],
+        "domain": "cloud"
+      },
+      {
+        "tick": 330,
+        "pos": [
+          14540,
+          3531.0748422960273,
+          -11438.152249033285
+        ],
+        "domain": "above"
+      },
+      {
+        "tick": 750,
+        "pos": [
+          14540,
+          5244.378188823171,
+          -12441.010030426123
+        ],
+        "domain": "upper"
+      },
+      {
+        "tick": 2970,
+        "pos": [
+          14540,
+          12060.679579671523,
+          -16430.835243799487
+        ],
+        "domain": "near"
+      },
+      {
+        "tick": 4110,
+        "pos": [
+          14540,
+          16102.264351260039,
+          -18796.519490878385
+        ],
+        "domain": "orbit"
+      }
+    ],
+    "lastTick": 4695,
+    "status": "won"
+  }
+}

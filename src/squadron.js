@@ -1,4 +1,4 @@
-// Cinder Reach, rulesets 4–8. Coordinates are metres, velocity is m/s.
+// Local flight, both sides of the atmospheric boundary. Coordinates are metres, velocity is m/s.
 // Decisions run every twelve ticks. Moving bodies and bolts sweep every tick.
 import { CEILING, CLOUD_BASE, CLOUD_TOP, UPPER } from './atmosphere.js';
 import { blocked, DENSITY } from './hostile.js';
@@ -37,7 +37,7 @@ export function spawn(g,{id,kind,pos,ally=kind==='cargo',squad=id,slot=0,require
     c.allies.some(t=>t.id===id)||active.filter(t=>t.ally===ally).length>=(ally?8:12))return null;
   const {radius}=frame, p=pos.slice(), bound=g.terrain.extent-radius;
   if(Math.max(Math.abs(p[0]),Math.abs(p[2]))>=bound)return null;
-  const top=g.atmosphere?CEILING-radius:3850;
+  const top=g.atmosphere?(g.orbit?.ceiling??CEILING)-radius:3850;
   p[1]=Math.min(top-50,Math.max(p[1],radius+20));
   while(p[1]<=top&&(blocked(g,p,p,radius)||reserved(g,p,p,radius)||distance(p,g.pos)<radius+25||
       active.some(t=>distance(t.pos,p)<t.radius+radius+15)))p[1]+=70;
@@ -103,6 +103,16 @@ function station(leader,slot){
   return add(add(leader.pos,forward,-rank*155),side,sign*rank*185);
 }
 
+// A single sortie-local serial covers the two projectile pools. Never
+// restart numbering when the pilot crosses a frame or returns to atmosphere.
+export function identifyShot(g,shot){
+  if(g.orbit){
+    const id=g.orbit.shotSerial=(g.orbit.shotSerial??0)+1;
+    shot.id='plume:v1/'+g.worldId+'/'+id;
+  }
+  return shot;
+}
+
 function fire(g,t,other,period){
   const c=g.combat;
   if(t.ready>g.tick||c.incoming.length>=32)return;
@@ -113,7 +123,7 @@ function fire(g,t,other,period){
   const aim=add(other.pos,other.vel,lead);
   const vel=unit(sub(aim,t.pos),speed);
   const shot={kind,source:t.id,ally:!!t.ally,target:other.id,vel,pos:t.pos.slice(),life:seeker?570:380};
-  c.incoming.push(shot);
+  c.incoming.push(identifyShot(g,shot));
   g.events.push({type:'incoming',pos:t.pos.slice(),kind,weapon:1,source:t.id,target:other.id,ally:shot.ally});
   t.runs=(t.runs??0)+1;
   const delay=boss?(t.hp<=t.maxHp/2 ? .41 : .54):heavy?1.18:t.kind==='scout'?1.14:1;
@@ -285,7 +295,7 @@ function fly(g,t,traffic){
   }
   const drive=unit(desired,Math.min(speed,Math.hypot(...desired)));
   const v=t.vel.map((x,i)=>x+.048*(drive[i]-x));
-  const bound=g.terrain.extent-t.radius, top=g.atmosphere?CEILING-t.radius:3850;
+  const bound=g.terrain.extent-t.radius, top=g.atmosphere?(g.orbit?.ceiling??CEILING)-t.radius:3850;
   let end=add(p,v,1/HZ);
   if(Math.abs(end[0])>=bound||Math.abs(end[2])>=bound||end[1]>top){
     t.state='return';

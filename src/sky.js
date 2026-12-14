@@ -4,6 +4,7 @@ import * as T from '../vendor/three/three.module.min.js';
 import { CLOUD_TOP } from './atmosphere.js';
 import { PLANETS, SKY_STYLE } from './planets.js';
 import { planetSky, horizonShader } from './planet-sky.js';
+import { surveyBuilder, limbSine, orbitShader } from './orbit-sky.js';
 import { createClouds } from './clouds.js';
 
 function weatherMap() {
@@ -60,6 +61,7 @@ const fragmentShader=`
 
   ${planetSky}
   ${horizonShader}
+  ${orbitShader}
 
   // Ray/sphere and ray/plane distances put the far arcs behind the planet
   // and the near arcs in front. The planet also eclipses the ring material.
@@ -122,7 +124,7 @@ const fragmentShader=`
     float dist=length(d-s);
     if(styleId==0)sky+=vec3(.32,.098,.027)*exp(-dist*2.7)*smoothstep(0.,.16,y);
     if(y>.23) sky+=texture2D(weather,d.xz/(y+.34)*1.65).b*smoothstep(.23,.73,y)*.84;
-    if(activeAir){
+    if(activeAir&&vacuum<1.){
       // A bright limb against the fading atmosphere. Keep a fixed celestial
       // frame so climbing, rolling and photo orbit never move the planet.
       vec3 space=mix(vec3(.15,.54,.82),vec3(.026,.099,.243),smoothstep(.01,.26,y));
@@ -139,7 +141,7 @@ const fragmentShader=`
       float light=textureLod(weather,front+vec2(.012,-.016),0.).r;
       vec3 distant=mix(vec3(.225,.427,.678),vec3(.965,.939,.929),
         smoothstep(.31,.85,plume.x+.75*(plume.x-light)+.18*(plume.y-.5)));
-      float edge=d.y+.000007*altitude;
+      float edge=d.y+limbSine;
       float limb=exp(-abs(edge)*22.);
       float silver=pow(max(0.,dot(d,s)),4.);
       vec3 edgeTint=mix(vec3(.822,.991,1.),vec3(1.21,.946,.732),silver);
@@ -158,6 +160,7 @@ const fragmentShader=`
       space+=vec3(.32,.18,.078)*exp(-dist*4.)*smoothstep(0.,.07,y);
       sky=mix(sky,space,strato);
     }
+    if(vacuum>0.)sky=deepSky(d,sky);
     sky=styleId==0?satellite(d,sky):destinationSky(sky,d);
     if(y>.01&&!activeAir) {
       // Two thin layers with different perspective and drift. Offset taps
@@ -185,6 +188,7 @@ const fragmentShader=`
       sky+=glow*(.54*exp(-dist*10.)+.58*exp(-dist*31.));
       sky=mix(sky,vec3(1.,1.,.989),1.-smoothstep(.024,.026,dist));
     }
+    if(vacuum>0.)sky=orbitalLimb(d,sky);
     gl_FragColor=vec4(sky,1.);
   }
 `;
@@ -192,8 +196,10 @@ const fragmentShader=`
 export function createSky(scene) {
   const map=weatherMap();
   let clouds;
-  let current;
+  let current, surveyWorld, build;
   const uniforms={
+    sector:{value:null},vacuum:{value:0},limbSine:{value:0},
+    landTint:{value:new T.Color()},rockTint:{value:new T.Color()},waterTint:{value:new T.Color()},
     styleId:{value:0},bearing:{value:new T.Vector2()},
     middleSky:{value:new T.Color()},zenith:{value:new T.Color()},accent:{value:new T.Color()},
     frontier:{value:false},activeAir:{value:false},strato:{value:0},peach:{value:new T.Color()},weather:{value:map},time:{value:0},quality:{value:2}};
@@ -206,11 +212,32 @@ export function createSky(scene) {
   scene.add(sky);
   return {
     stats:()=>clouds?.stats(),
-    update(camera,quality,time,renderer,activeAir,strato,closed=false,planet=PLANETS.pad,heading,frontier=false) {
+    surveyBytes:()=>uniforms.sector.value?.image.data.byteLength??0,
+    update(camera,quality,time,renderer,activeAir,strato,closed=false,planet=PLANETS.pad,heading,frontier=false,surface) {
+      if(surveyWorld!==surface){
+        uniforms.sector.value?.dispose();
+        uniforms.sector.value=null;
+        surveyWorld=surface;
+        build=null;
+      }
+      const altitude=camera.position.y;
+      const vacuum=surface?T.MathUtils.smoothstep(altitude,10000,15500):0;
+      // Stage one bounded latitude strip per frame on ascent. A direct
+      // outpost launch or unusually long frame completes it before use.
+      if(surface&&altitude>5500&&!uniforms.sector.value){
+        build??=surveyBuilder(surface);
+        uniforms.sector.value=build(altitude>=10000?256:8);
+        if(uniforms.sector.value)build=null;
+      }
+      uniforms.limbSine.value=limbSine(altitude,vacuum);
+      uniforms.vacuum.value=vacuum;
       sky.visible=!closed;
       if(closed){clouds?.hide();return;}
       if(current!==planet){
         current=planet;
+        uniforms.landTint.value.set(planet.land).convertLinearToSRGB();
+        uniforms.rockTint.value.set(planet.rock).convertLinearToSRGB();
+        uniforms.waterTint.value.set(planet.sea).convertLinearToSRGB();
         uniforms.styleId.value=SKY_STYLE[planet.style];
         uniforms.middleSky.value.set(planet.sky).convertLinearToSRGB();
         uniforms.zenith.value.set(planet.zenith).convertLinearToSRGB();
@@ -224,7 +251,8 @@ export function createSky(scene) {
       uniforms.strato.value=strato;
       if(activeAir){
         clouds??=createClouds(scene,map,geo);
-        clouds.draw(renderer,camera,quality,time,uniforms.peach.value,planet,frontier);
+        if(vacuum===1)clouds.hide();
+        else clouds.draw(renderer,camera,quality,time,uniforms.peach.value,planet,frontier,1-vacuum,uniforms.limbSine.value);
       }else if(clouds){
         clouds.dispose();
         clouds=undefined;
@@ -237,6 +265,7 @@ export function createSky(scene) {
       geo.dispose();
       material.dispose();
       map.dispose();
+      uniforms.sector.value?.dispose();
     }
   };
 }
