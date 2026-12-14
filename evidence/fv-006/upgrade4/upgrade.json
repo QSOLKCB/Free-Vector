@@ -1,0 +1,24 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "migration": {
+    "operation": "horizons:v2-to-v3",
+    "source": "fv.independent.v2",
+    "sourceSha256": "60c446dbbaaedf5fc8951d4254fa05bc7f4724d656533532f86902e65b3b732f",
+    "stateSha256": "a5e72861394d53544ec306a6b4bc6dbccfafd441cdeb669f74f514fc84fd51db",
+    "through": 2
+  },
+  "offline": true,
+  "originalDownload": true,
+  "previous": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51",
+  "priorLogSha256": "60c446dbbaaedf5fc8951d4254fa05bc7f4724d656533532f86902e65b3b732f",
+  "quality": "retro",
+  "screenshots": {
+    "chart.jpg": "6c691f3ef158212317171b777974906db52ec7bb5ee34c782fc910323f8910dc",
+    "cockpit.jpg": "4c1456cb18c744e8c4b8ed75ec4a77edd380cd6e7b14ca236c4cdeea6cc91181"
+  },
+  "status": "PASS",
+  "unchangedBooking": true,
+  "unexpectedRequests": [],
+  "zipSha256": "517207eecd25810320f5353fece93a30056d96b0ba5eb3fae243592be9fd3013"
+}

@@ -58,6 +58,7 @@ const march=`
   uniform vec3 horizon;
   uniform vec3 cloudLight;
   uniform float cover;
+  uniform bool frontier;
   varying vec3 ray;
   layout(location=0) out vec4 nearMist;
   layout(location=1) out vec4 middleMist;
@@ -103,8 +104,16 @@ const march=`
     float below=smoothstep(0.,1250.,BOTTOM-cameraPosition.y);
     float extinction=1.-.78*clearing*below;
     // Vary coverage below the deck. Preserve the dense cloud interior.
-    float aperture=smoothstep(0.,30.,BOTTOM-cameraPosition.y);
-    if(cover<1.) {
+    // On carrier worlds the lower bank is thin enough to keep service
+    // gates visible at 2700 m. Full extinction returns by 3100 m.
+    float aperture=frontier?1.-smoothstep(2790.,3100.,cameraPosition.y)
+                           :smoothstep(0.,30.,BOTTOM-cameraPosition.y);
+    if(frontier && cover==1.){
+      // Preserve low Reach cloud cover below the service corridor.
+      aperture=smoothstep(1720.,2250.,cameraPosition.y)
+              *(1.-smoothstep(2300.,2550.,cameraPosition.y));
+    }
+    if(cover<1.||frontier) {
       // Keep the atmosphere luminous on very long grazing rays, and
       // show the new suns through breaks in the cloud at departure.
       float veil=smoothstep(.0,.18,d.y);
@@ -127,7 +136,7 @@ const march=`
       transmission*=1.-sampleLight.a;
       t=end;
     }
-    if(cover<1.){
+    if(cover<1.||frontier){
       // Fade the underside into the limb rather than drawing a hard line
       // where nearly horizontal rays start intersecting the cloud deck.
       float fade=mix(1.,smoothstep(.0,.155,d.y),aperture);
@@ -164,7 +173,7 @@ export function createClouds(scene,weather,geometry) {
   const defines={BOTTOM:CLOUD_BASE.toFixed(1),TOP:CLOUD_TOP.toFixed(1),NEAR_LIMIT:bounds[0].toFixed(1),
     CUT1:bounds[1].toFixed(1),CUT2:bounds[2].toFixed(1),CUT3:bounds[3].toFixed(1),FAR_LIMIT:bounds[4].toFixed(1)};
   const screen=new T.Vector2(), clip=new T.Vector2();
-  const uniforms={cover:{value:1},cloudLight:{value:new T.Color()},vapour:{value:volume},weather:{value:weather},clock:{value:0},budget:{value:0},horizon:{value:new T.Color()}};
+  const uniforms={frontier:{value:false},cover:{value:1},cloudLight:{value:new T.Color()},vapour:{value:volume},weather:{value:weather},clock:{value:0},budget:{value:0},horizon:{value:new T.Color()}};
   const pass=new T.Mesh(geometry,new T.ShaderMaterial({
     uniforms,defines,glslVersion:T.GLSL3,vertexShader,fragmentShader:march,depthTest:false,depthWrite:false
   }));
@@ -183,7 +192,7 @@ export function createClouds(scene,weather,geometry) {
   });
   return {
     hide(){for(const mesh of layers)mesh.visible=false;},
-    draw(renderer,camera,quality,time,horizon,planet){
+    draw(renderer,camera,quality,time,horizon,planet,frontier=false){
       renderer.getDrawingBufferSize(screen);
       const [size,steps]=budgets[quality];
       const scale=Math.min(1,size/Math.max(screen.x,screen.y));
@@ -196,6 +205,7 @@ export function createClouds(scene,weather,geometry) {
       uniforms.budget.value=steps;
       uniforms.horizon.value.copy(horizon);
       uniforms.cover.value=planet?.cover??1;
+      uniforms.frontier.value=frontier;
       uniforms.cloudLight.value.set(planet&&planet.style!=='rings'?planet.cloud:0xffffff).convertLinearToSRGB();
       renderer.setRenderTarget(target);
       renderer.render(pass,camera);

@@ -2,6 +2,7 @@ import * as T from '../vendor/three/three.module.min.js'
 import { CELL, SIDE, CHUNK } from './terrain.js'
 import { horizonShader } from './planet-sky.js'
 import { PLANETS, SKY_STYLE } from './planets.js'
+import { seas, surfaces } from './frontier-materials.js'
 import { HUBS } from './atlas.js'
 
 // Build a seamless four-channel detail atlas. Each octave wraps separately,
@@ -100,6 +101,8 @@ const fragmentShader = `
   uniform float clock;
   uniform float detail;
   uniform float overhead;
+  uniform bool careerDeck;
+  uniform vec3 companionLight;
   uniform vec2 veil;
   varying vec3 pos;
   varying vec3 smoothN;
@@ -135,6 +138,9 @@ const fragmentShader = `
              * (1.-smoothstep(1.,6.,depth));
       col += (pow(spec,200.)*1.4 + pow(spec,8.)*.16) * vec3(1.,.93,.79);
       col += vec3(.28,.28,.21) * (1.-smoothstep(0.,1.8,depth + waves.z));
+      #ifdef FRONTIER
+      ${seas}
+      #else
       #ifdef REACH
         // Breakers follow the interpolated shoreline, including the bends
         // in the fault. Both patterns borrow the existing animated samples.
@@ -171,6 +177,7 @@ const fragmentShader = `
         magma += vec3(.32,.71,.16)*pow(heat,7.);
         col = mix(col,magma,biome.x);
       }
+      #endif
       if (pos.y > 0.) discard;
     #else
       vec3 facet = normalize(cross(dFdx(pos),dFdy(pos)));
@@ -194,6 +201,9 @@ const fragmentShader = `
       float vein = 1.-smoothstep(.06,.42,stoneDetail.a + warp.g*.18 - .08);
       float grain = (stoneDetail.g-.5)*.95 + (warp.g-.5)*.72;
       mottling += grain*.61 - vein*(.22+.16*steep);
+      #ifdef FRONTIER
+      ${surfaces}
+      #else
       vec3 sandstone = mix(vec3(.554,.214,.166),vec3(1.,.593,.319),
                           smoothstep(.26,.73,bands.r+grit*.52));
       sandstone *= .70 + .38 * bands.b + .25 * bands.g;
@@ -271,6 +281,7 @@ const fragmentShader = `
       #endif
       col *= .78 + .22*smoothstep(.1,5.,pos.y);
       col += fissure*vec3(1.4,.312,.028);
+      #endif
     #endif
     // Seen from above the deck, haze follows the horizontal distance to
     // the tile boundary. Keep nadir detail without exposing the tile edges.
@@ -283,12 +294,24 @@ const fragmentShader = `
     if(planetStyle!=0){
       // Give the nearer ridges contrast even when flying at gate altitude.
       // Fade to the exact horizon colour before the resident tile edge.
-      fog=mix(.055*min(1.,d),1.,smoothstep(.98,2.17,d));
+      #ifdef FRONTIER
+        fog=mix(.055*min(1.,d),1.,smoothstep(1.18,2.17,d));
+      #else
+        fog=mix(.055*min(1.,d),1.,smoothstep(.98,2.17,d));
+      #endif
       vec3 edge=aerialHaze(normalize(pos-cameraPosition),haze,middleSky);
       air=mix(haze*.55,edge,smoothstep(.0,.94,fog));
       scatter*=.17;
     }
-    col = mix(col,air + scatter*(1.-fog),planetStyle==0 ? pow(fog,.57) : fog);
+    float distanceFade=planetStyle==0 ? pow(fog,.57) : fog;
+    if(careerDeck && planetStyle==0){
+      // The Shipyard used the destination grade above the Plateau. Retain
+      // the Reach palette but open the same sightline from a carrier gate.
+      float climb=smoothstep(1500.,2260.,cameraPosition.y);
+      float corridor=mix(.055*min(1.,d),1.,smoothstep(1.18,2.17,d));
+      distanceFade=mix(distanceFade,corridor,climb);
+    }
+    col = mix(col,air + scatter*(1.-fog),distanceFade);
     gl_FragColor = vec4(col,1.);
   }
 `
@@ -402,6 +425,7 @@ export function createLandscape(scene, terrain) {
   let current
   const uniforms = {
     planetStyle: { value: 0 },
+    companionLight: { value: new T.Vector3(0,0,1) },
     middleSky: { value: new T.Color() },
     lowRock: { value: new T.Color() },
     highRock: { value: new T.Color() },
@@ -412,9 +436,11 @@ export function createLandscape(scene, terrain) {
     clock: { value: 0 },
     veil: { value: new T.Vector2(...HUBS.verdant).add(new T.Vector2(0,68)) },
     detail: { value: 1 },
-    overhead: {value:0}
+    overhead: {value:0},
+    careerDeck:{value:false}
   }
   const defines = expanded ? { REACH: 1 } : {}
+  if (terrain.worldId && terrain.worldId !== 'cinder') defines.FRONTIER=1
   const land = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines })
   const sea = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines: { ...defines, WATER: 1 } })
   let previous = '', forecast = '', queue = []
@@ -436,7 +462,7 @@ export function createLandscape(scene, terrain) {
     cache.delete(key)
   }
 
-  function update(camera, quality, time, velocity, air=false, planet=PLANETS.pad) {
+  function update(camera, quality, time, velocity, air=false, planet=PLANETS.pad, heading, careerDeck=false) {
     if(current!==planet){
       current=planet
       uniforms.planetStyle.value=SKY_STYLE[planet.style]
@@ -445,12 +471,20 @@ export function createLandscape(scene, terrain) {
       uniforms.highRock.value.set(planet.land).convertLinearToSRGB()
       uniforms.ocean.value.set(planet.sea).convertLinearToSRGB()
     }
-    const r = radii[quality] ?? radii.high
+    uniforms.careerDeck.value=careerDeck
+    if (defines.FRONTIER && planet.style==='dust') {
+      const x=heading?.[0]??0, z=heading?.[2]??-1
+      uniforms.companionLight.value.set(x+.16*z,.24,z-.16*x).normalize()
+    }
+    // A high service gate would see almost exclusively haze on a flat
+    // world at a four-tile radius. One more distant ring in v3 Retro
+    // gives a 6.4 km window without enlarging the high-detail neighbourhood.
+    const r = careerDeck && quality==='retro' ? 5 : radii[quality] ?? radii.high
     uniforms.haze.value.copy(scene.fog.color).convertLinearToSRGB()
     uniforms.density.value = Math.max(scene.fog.density, 2.2 / (CHUNK * r))
     uniforms.clock.value = time
     uniforms.overhead.value = air ? T.MathUtils.smoothstep(camera.position.y,800,3400) : 0
-    uniforms.detail.value = (r-4)/3
+    uniforms.detail.value = ((radii[quality] ?? radii.high)-4)/3
     const { x:px, z:pz } = camera.position
     const x = Math.floor(px/CHUNK), z = Math.floor(pz/CHUNK)
     const view = [x,z,r].join(',')

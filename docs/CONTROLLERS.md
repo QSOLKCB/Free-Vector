@@ -78,3 +78,7 @@ The [device reader](../src/pilot-devices.js) accepts up to eight device slots pe
 - Screen, slot, device, profile and focus transitions disarm commands. After a neutral sample a fresh press can activate an action. For flight arming, a signed axis within 0.0005 raw units of its stored centre counts as neutral to allow for three-decimal capture. Live values still use the chosen dead zone. Absolute axes need no centring. A menu direction plus confirm cannot place an order. Only vertical navigation repeats, initially after 400 ms and then every 150 ms. The chart uses continuous cursor motion. A gate crossing alone can submit the flight settlement.
 
 See [input equivalence](INPUT-EQUIVALENCE.md) for the executable scope and negative cases, [controller donor research](CONTROLLER-SOURCES.md) for provenance and the [original device flight card](../evidence/fv-005c/README.md) and [Shipyard trials](../evidence/fv-005d/README.md) for physical checks.
+
+## System chart in Alien Horizons
+
+At a port, use a shoulder button to reach **System**. Move focus with the D-pad, change the planet with left and right, then choose **Review passage**. The dialog starts on Cancel. Release the button before selecting the travel action. A disconnected device must rearm in neutral. Check the fare, cargo and destination hub before confirming. A keyboard or pointer may be required for the operating system file picker. [Transfer and trade guide](PLANETARY-NAVIGATION.md).

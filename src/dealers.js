@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // A preview is a disposable view of the current ticket. The ledger answers
 // every affordability and fit question again at the moment of settlement.
-import { PORTS } from './ports.js';
+import { STATIONS, WORLDS } from './worlds.js';
+import { dealerPorts } from './network.js';
+import { SITES, sitesFor } from './signals.js';
 import { FLEET, KITS, fitStats } from './fleet.js';
 import { checkLoadout } from './fleet-ledger.js';
 import { ALL_SITES } from './discoveries.js';
@@ -12,9 +14,8 @@ import { confirmOrder } from './confirm.js';
 const num=n=>n.toLocaleString('en-AU');
 const money=n=>num(n)+' cr';
 const rate=n=>Math.round(100*n)+'%';
-const station=id=>PORTS[id].name;
-const dealers=x=>x.ports.length===Object.keys(PORTS).length?'Every port':
-  x.ports.map(station).join(' · ')||'Discovery only';
+const station=id=>STATIONS[id].name;
+const location=id=>station(id)+' / '+WORLDS[STATIONS[id].world].name;
 const label=(name,value)=>`<div><b class="pd-label">${name}</b><strong>${value}</strong></div>`;
 const remaining=(title,n)=>n<0?label(title+' gap','<span class="pd-sun">'+money(-n)+'</span>'):label('After '+title,money(n));
 const points=n=>n+(n===1?' fit point':' fit points');
@@ -35,12 +36,20 @@ function fitProblem(ship){
 // Rebuilding the station on a selection also disarms held input. The roster
 // keeps the scroll and focus of the last inspection, even after settlement.
 export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text}){
+  const available=item=>p.version===3?dealerPorts(item):item.ports;
+  function dealers(item) {
+    const list=available(item);
+    if(list.length===Object.keys(p.markets).length)return 'Every port';
+    return list.map(id=>p.version===3&&STATIONS[id].world!==p.world?location(id):station(id))
+      .join(' · ')||'Discovery only';
+  }
   const yard=tab==='shipyard', catalogue=yard?FLEET:KITS;
   const key=yard?'inspect':'item';
   const pick=prefs[key]??(yard?(p.station==='outpost'&&p.hull==='kestrel'?'swift':p.hull):'ion');
   const ship=fitStats(p);
   const roster=Object.values(catalogue).map((product,i)=>{
-    const {id,name,price,ports}=product;
+    const {id,name,price}=product;
+    const ports=available(product);
     const stored=yard?p.hangar.find(v=>v.hull===id):
       p.locker.find(v=>v.id===id&&v.station===p.station)??p.locker.find(v=>v.id===id);
     const owned=yard?p.hull===id:p.equipment.includes(id);
@@ -83,7 +92,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
 
   function hangar(){
     const target=FLEET[pick], parked=p.hangar.find(v=>v.hull===pick);
-    const active=pick===p.hull, local=target.ports.includes(p.station);
+    const active=pick===p.hull, local=available(target).includes(p.station);
     const heading=active?'Active ship':parked?'Hangar · '+station(parked.station):
       local?'In stock':'Remote dealer';
     const mounted=active?p:parked;
@@ -104,7 +113,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
       if(mounted){
         const action={type:'switch',id:mounted.vessel};
         const trial=!active&&transact(p,action);
-        return `<div><b class="pd-label">${active?'Flying now':'Stored at '+station(parked.station)} · ${mounted.hp} / ${target.hp} HP</b>
+        return `<div><b class="pd-label">${active?'Flying now':'Stored at '+location(parked.station)} · ${mounted.hp} / ${target.hp} HP</b>
           <p>${manifest(mounted)}</p>
           <p>${spec.used} / ${target.capacity} fit points · ${spec.armed} / ${target.mounts} hardpoints in use</p>
           ${!active&&!trial.ok?`<span class="pd-sun">${text(trial.text)}</span>`:''}</div>
@@ -158,13 +167,15 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
     const amount=equipmentPrice(p,pick), sale=tradeIn(item.price);
     const saved=p.locker.filter(v=>v.id===pick), stored=saved.find(v=>v.station===p.station);
     const slot=item.weapon?'Hardpoint':item.slot;
-    const lead=Object.values(ALL_SITES).find(s=>s.gear===pick&&!p.discoveries.includes(s.id));
+    const unseen=s=>s.gear===pick&&!p.discoveries.includes(s.id);
+    const lead=p.version===3?(sitesFor(p.world).find(unseen)??Object.values(SITES).find(unseen)):
+      Object.values(ALL_SITES).find(unseen);
     const choice={type:owned?'store':stored?'retrieve':'equip',id:pick};
     const trial=transact(p,choice);
     const fit=!owned&&fitProblem({...p,equipment:[...p.equipment,pick]});
     const use=owned?-1:1;
     const serial=item.weapon?' · '+item.capacity+' rounds · '+money(item.unit)+' per round':'';
-    const price=owned?'Fitted':stored?'Local locker':recovered?'Recovered':item.ports.length?money(amount):'Find in flight';
+    const price=owned?'Fitted':stored?'Local locker':recovered?'Recovered':available(item).length?money(amount):'Find in flight';
     function purchase(){
       if(owned){
         const sell={type:'sellKit',id:pick}, offer=transact(p,sell);
@@ -214,8 +225,8 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
         </div>
         <p>${item.effect}</p>
         <p>${points(item.cost)}${serial}</p>
-        <p><b class="pd-ice">Dealers</b> · ${dealers(item)}${lead?' · Check '+station(lead.port)+' rumours':''}</p>
-        ${saved.length?`<p><b class="pd-ice">Locker</b> · ${saved.map(s=>station(s.station)+(item.weapon?' × '+s.ammo:'')).join(' · ')}</p>`:''}
+        <p><b class="pd-ice">Dealers</b> · ${dealers(item)}${lead?' · Check '+location(lead.port)+' rumours':''}</p>
+        ${saved.length?`<p><b class="pd-ice">Locker</b> · ${saved.map(s=>location(s.station)+(item.weapon?' × '+s.ammo:'')).join(' · ')}</p>`:''}
         <p id="port-denial">${trial.ok?
           `<b class="pd-ice">${owned?'Can store':'Compatible'}</b> · ${ship.used+use*item.cost} / ${ship.capacity} fit points after ${owned?'storage':'installation'}`:
           `<b class="pd-sun">${text(trial.text)}${fit&&fit!==trial.text?' '+text(fit):''}</b>`}</p>

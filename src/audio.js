@@ -415,6 +415,16 @@ export function combatPosition(game, point) {
 const emitters = {
   vent: 'ash', mine: 'iron', power: 'iron', fuel: 'iron', falls: 'falls'
 };
+// Revoice the same six loops on the carrier worlds. Each has a two-part
+// bed and a playback ratio. Terrain emitters can still rise above the bed.
+const frontiers={
+  iskra:     {rate:1.25,  bed:{rift:.084, glass:.047}},
+  vesper:    {rate:.75,   bed:{glass:.104, iron:.029}},
+  aurelia:   {rate:1.125, bed:{rift:.051, iron:.074}},
+  pelagos:   {rate:.938,  bed:{falls:.125, verdant:.044}},
+  brimstone: {rate:.875,  bed:{ash:.134, rift:.036}},
+  noctis:    {rate:.625,  bed:{verdant:.033, glass:.091}}
+};
 export function soundField(game, altitude) {
   const mix = {rift: 0, glass: 0, ash: 0, verdant: 0, iron: 0, falls: 0};
   const pan = {iron: 0, ash: 0, falls: 0};
@@ -426,7 +436,13 @@ export function soundField(game, altitude) {
   const ry = 2 * (qx*qy + qz*qw);
   const rz = 2 * (qx*qz - qy*qw);
   const region = game.terrain.region(x, z);
-  mix[region] = .025 + .09 * (1 - unit(altitude / 600));
+  const bed=frontiers[game.worldId]?.bed;
+  mix[region] = (.025 + .09 * (1 - unit(altitude / 600))) * (bed ? .38 : 1);
+  if(bed){
+    const level=(1-.74*unit(y/6000))*(.62+.38*(1-unit(altitude/1200)));
+    for(const layer in bed)mix[layer]+=level*bed[layer];
+    if(game.career?.thermal)mix.ash+=.12;
+  }
   const strongest = {iron: 0, ash: 0, falls: 0};
   for (const site of game.sites) {
     const layer = emitters[site.kind];
@@ -456,8 +472,8 @@ function ambience(c, destination, gain, loop) {
     const pan = directional ? c.createStereoPanner() : null;
     pan?.connect(destination);
     const level = gain(pan || destination);
-    loop(clip, level);
-    layers[name] = {level, pan};
+    const source=loop(clip, level);
+    layers[name] = {level, pan, source};
   }
   function filtered(rate) {
     let value = 0;
@@ -680,6 +696,7 @@ export class FlightAudio {
     this.ambient = gain(this.master);
     this.radio = gain(this.master);
     this.layers = ambience(c, this.ambient, gain, loop);
+    this.ambientRate=1;
   }
 
   arrange(name) {
@@ -746,11 +763,14 @@ export class FlightAudio {
       if(zone.region==='glass')mix.glass+=.32;
       if(zone.region==='verdant')mix.falls+=.32;
     }
+    const rate=frontiers[game?.worldId]?.rate??1;
     for (const name in this.layers) {
       const layer = this.layers[name];
+      if(this.ambientRate!==rate)smooth(layer.source.playbackRate,rate,now,.23);
       smooth(layer.level.gain, mix[name], now, .21);
       if (layer.pan) smooth(layer.pan.pan, pan[name], now, .1);
     }
+    this.ambientRate=rate;
   }
 
   cue(name, event, game) {

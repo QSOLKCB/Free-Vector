@@ -16,10 +16,10 @@ const scans = {
   survey:['falls','pool','magma','caldera','forge'],
 };
 let database;
-function world(seed,extent){
-  if(database?.terrain.seed===seed && database.terrain.extent===extent) return database;
-  const terrain=createWorld(seed,extent);
-  const sites=layout(seed,extent).map(s=>{
+export function world(seed,extent=64000,worldId='cinder'){
+  if(database?.terrain.seed===seed && database.terrain.extent===extent && database.terrain.worldId===worldId) return database;
+  const terrain=createWorld(seed,extent,worldId);
+  const sites=layout(seed,extent,worldId).map(s=>{
     const ground=terrain.height(s.x,s.z);
     return Object.freeze({...s,ground,pos:Object.freeze([s.x,ground+(['bridge','arch'].includes(s.kind)?180:350),s.z])});
   });
@@ -35,7 +35,7 @@ function world(seed,extent){
 
 export function prepare(g,extent,start){
   if(!Object.hasOwn(REGIONS,start)) throw new RangeError('Unknown departure');
-  Object.assign(g,world(g.seed,extent),{
+  Object.assign(g,world(g.seed,extent,g.worldId),{
     ruleset:2, start, route:[], progress:0, waypoint:null, discovered:[], visited:[],
   });
   const site=id=>g.sites.find(s=>s.id===id);

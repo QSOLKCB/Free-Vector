@@ -1,3 +1,4 @@
+import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
 import { shortKey } from './controls.js';
 import { airReport, CEILING } from './atmosphere.js';
@@ -148,6 +149,11 @@ export function instruments(canvas) {
         c.fillStyle=color;c.fillRect(start,top+60,109*fraction,5);
       }
       top+=90;
+    }
+    if(g.career?.thermal){
+      box(27,top,264,30);
+      text(g.career.thermal.toUpperCase(),42,top+16,14,amber,"left",231);
+      top+=36;
     }
     if(g.career&&!g.career.mission){
       const {receipt,signal,wreck}=g.career;
@@ -376,7 +382,7 @@ export function instruments(canvas) {
     const altitude=g.under?depthClearance(g):py-g.terrain.height(px,pz);
     const pending=g.targets.filter(t=>t.hp);
     const route=g.route||[],next=route[g.progress];
-    const region=REGIONS[g.terrain.region?.(px,pz)]||'Cinder Reach';
+    const region=(WORLDS[g.worldId]?.regions??REGIONS)[g.terrain.region?.(px,pz)]||'Cinder Reach';
     const focus=focusTarget(combat);
     const objective=combat?objectivePriority(g):next||pending[0];
     const guidance=depthMarker(g,objective);

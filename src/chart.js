@@ -1,3 +1,4 @@
+import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
 // North-up chart. Bounds use metres and the canvas uses logical HUD pixels.
@@ -296,7 +297,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(view.span===2*view.extent&&g.terrain.region){
       for(const [key,[x,z]] of Object.entries(HUBS)){
         const u=left+side*(.5+.263*Math.sign(x)), v=top+side*(z ? .5+.29*Math.sign(z) : .14);
-        text(REGIONS[key].toUpperCase(),u,v,14,'#ecf8ffde','center');
+        text((WORLDS[g.worldId]?.regions??REGIONS)[key].toUpperCase(),u,v,14,'#ecf8ffde','center');
       }
     }
     for(const t of [...targets,...route.slice(g.progress)]){
@@ -377,7 +378,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       for(const [i,[key,hub]] of Object.entries(HUBS).entries()){
         const y=top+198+i*gap;
         const visited=g.visited.includes(key);
-        button(REGIONS[key].toUpperCase(),right,y,width,gap-4,
+        button((WORLDS[g.worldId]?.regions??REGIONS)[key].toUpperCase(),right,y,width,gap-4,
           ()=>{view=viewport(view.extent,hub[0],hub[1],16384);},visited?white:faint,'left');
         text(visited?'VISITED':'LOCATE',right+width-13,y+gap/2-2,12,visited?mint:ice,'right');
       }

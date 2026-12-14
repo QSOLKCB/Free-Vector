@@ -51,6 +51,7 @@ const fragmentShader=`
   uniform float time;
   uniform float quality;
   uniform bool activeAir;
+  uniform bool frontier;
   uniform float strato;
   varying vec3 ray;
   const vec3 sun=vec3(.55,.42,-.72);
@@ -195,7 +196,7 @@ export function createSky(scene) {
   const uniforms={
     styleId:{value:0},bearing:{value:new T.Vector2()},
     middleSky:{value:new T.Color()},zenith:{value:new T.Color()},accent:{value:new T.Color()},
-    activeAir:{value:false},strato:{value:0},peach:{value:new T.Color()},weather:{value:map},time:{value:0},quality:{value:2}};
+    frontier:{value:false},activeAir:{value:false},strato:{value:0},peach:{value:new T.Color()},weather:{value:map},time:{value:0},quality:{value:2}};
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthWrite:false});
@@ -205,7 +206,7 @@ export function createSky(scene) {
   scene.add(sky);
   return {
     stats:()=>clouds?.stats(),
-    update(camera,quality,time,renderer,activeAir,strato,closed=false,planet=PLANETS.pad,heading) {
+    update(camera,quality,time,renderer,activeAir,strato,closed=false,planet=PLANETS.pad,heading,frontier=false) {
       sky.visible=!closed;
       if(closed){clouds?.hide();return;}
       if(current!==planet){
@@ -219,10 +220,11 @@ export function createSky(scene) {
       uniforms.peach.value.copy(scene.fog.color).convertLinearToSRGB();
       uniforms.time.value=time;
       uniforms.activeAir.value=activeAir;
+      uniforms.frontier.value=frontier;
       uniforms.strato.value=strato;
       if(activeAir){
         clouds??=createClouds(scene,map,geo);
-        clouds.draw(renderer,camera,quality,time,uniforms.peach.value,planet);
+        clouds.draw(renderer,camera,quality,time,uniforms.peach.value,planet,frontier);
       }else if(clouds){
         clouds.dispose();
         clouds=undefined;

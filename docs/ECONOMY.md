@@ -1,10 +1,49 @@
-# Independent Pilot • Cinder Reach exchange
+# Independent Pilot • Planetary markets
 
-**Launch without a contract to fly wherever you want.** Every port accepts your flight. Pick a heading and fly, pursue hostiles, look for wreckage, follow a local rumour or carry your own goods. The next successful dock settles that flight. A contract reserves a specific route and replaces freelance awards with the agreed fee. All these activities work from a new captain without playing Story.
+**Launch without a contract to fly wherever you want.** Every port on your current world accepts a freelance flight. Pick a heading and fly, pursue hostiles, look for wreckage, follow a local rumour or carry your own goods. The next successful dock settles that flight. A contract reserves a specific route and replaces freelance awards with the agreed fee. All these activities work from a new captain without playing Story.
 
 For a first trading run from Courier Deck, buy five Machine Parts, book **Priority freight** and launch for Meridian. Both loads fit in the starting Kestrel. The four sealed crates occupy space but belong to the dispatcher. Flying through Meridian's ring pays 1,880 credits and releases those crates. Sell the five personal units at the new day's price. The sale is a separate decision. The opening route also works without any speculative purchase.
 
-The player starts with 2,500 credits, 14 cargo spaces, full hull and one fitted Fusion magazine. Pulse energy is unlimited. A direct first courier job alone takes net worth from 7,120 to 9,000, just enough for rank 2 and the Swift exchange. Historic v1 follows current net worth. V2 retains a rank earned since migration.
+The player starts with 2,500 credits, 14 cargo spaces, full hull and one fitted Fusion magazine. Pulse energy is unlimited. A direct first courier job alone takes net worth from 7,120 to 9,000, just enough for rank 2 and the Swift exchange. Historic v1 follows current net worth. V2 and v3 retain a rank earned since migration.
+
+## The station carrier
+
+At seed 49619, a new captain can buy five Machine Parts at Courier Deck for 515 credits. Transfer to Iskra with those five lots for 120 credits. Sell them for 2,840 credits at Floe Exchange. That leaves **4,705 credits**, enough for a Cold sink to improve energy recovery and a Signal comb to extend survey range. The starting Kestrel can use both. Another option is to launch from Floe Exchange, look for the ice lens survey on the way to Polar Array and sell there. Check the new day's quote on arrival.
+
+Any port can book another world's hub. The carrier takes the active craft with its equipment, hull condition, ammunition and personal hold. Hangared ships and stored fittings stay where you left them. Finish or abandon an active contract before travelling. Cancel the dialogue to leave the current logbook untouched.
+
+A transfer costs 100 credits plus 10 per fare band and 2 per lot in the hold. Count the shortest path around the published order Cinder Reach → Iskra → Vesper → Aurelia → Pelagos → Brimstone → Noctis → Cinder Reach. These are tariffs. Every trip is direct.
+
+The departure station collects the fare. One receipt pays, moves the active ship and records arrival. There is no separate arrival claim, pending cargo account or flight reward. An ordinary flight can dock only on its own planet. The **commercial clock advances on an actual flight settlement**, never on carrier travel. Repeated transfers cannot refill a market, retire a shipment or reroll prices.
+
+## The 25-port network
+
+The seven historical Cinder Reach routes continue unchanged. Each row below is a closed local freight route. Each station makes the listed good for the next station in its row, and the last station supplies the first. The same route supplies local courier contracts.
+
+| World | Hub and export | Second port and export | Third port and export |
+| --- | --- | --- | --- |
+| Iskra | Floe Exchange · Water Ice | Polar Array · Fuel Cells | Blue Ice Cut · Raw Ore |
+| Vesper | Vitreous Quay · Phase Crystals | Choir Mine · Raw Ore | Lenticular · Provisions |
+| Aurelia | Sundial · Fuel Cells | Heliostat Six · Machine Parts | Anvil Crossing · Provisions |
+| Pelagos | Tidemark · Reef Cultures | Kelp Clinic · Med Gel | Deepwater Rig · Provisions |
+| Brimstone | Kiln Anchorage · Hull Alloys | Basalt Mill · Raw Ore | Vulcan Probe · Fuel Cells |
+| Noctis | Far Signal · Quantum Circuits | Umbra Works · Machine Parts | Blue Shift · Raw Ore |
+
+All ten goods use an indivisible lot of one cargo space. The three additions have their own producer, local buyer and premium import market.
+
+| Good and key | Base credits | Source | Local buyer | Premium import buyers |
+| --- | ---: | --- | --- | --- |
+| Phase Crystals · `crystals` | 315 | Vitreous Quay | Choir Mine | Far Signal |
+| Reef Cultures · `cultures` | 158 | Tidemark | Kelp Clinic | Kiln Anchorage |
+| Quantum Circuits · `circuits` | 420 | Far Signal | Umbra Works | Heliostat Six and Transfer Yard |
+
+Importers also pay a premium for Machine Parts at Floe Exchange and Polar Array, Hull Alloys at Vitreous Quay, Water Ice at Sundial, Fuel Cells at Tidemark and Med Gel at Umbra Works. Fly ice to Aurelia in bulk to cover the carrier fare. Read the destination price before buying. Every buyer has a finite treasury.
+
+### V3 opening balances
+
+[The network](../src/network.js) applies the `horizons:v2-to-v3` endowment once per upgraded captain. New v3 careers start with that same endowment. Each new station receives 1,000,000 credits. The captain receives no credits or goods from the expansion. All seven earlier accounts, outstanding freight and sealed orders persist. Their three new stock keys open at zero. The new goods' cumulative production and consumption counters start at zero.
+
+Remote ports use the table order above and the original seven commodity keys followed by crystals, cultures and circuits. The stock draw is `hash(seed, 100 + 10 × portIndex + goodIndex)` with zero-based indices. Each new producer opens with 36 plus the draw modulo 10, each local buyer with 3 plus the draw modulo 4. Premium imports and unrelated new goods start at zero. Other goods start with 8 plus the draw modulo 9. Each arrival reads existing accounts even on the first visit.
 
 ## Four ways to finance another ship
 
@@ -23,15 +62,15 @@ An independent leg can return to its launch port. The ship must first move more 
 
 ### Recoveries and receipts
 
-Each independent leg admits up to 64 distinct events. The [flight observer](../src/career-flight.js) emits each identity as `v1/revision/kind/subject`. The log binds that list to the captain and the revision at departure. Stale and duplicate events reject the entire command. The bounty count cannot exceed the confirmed kill count. A destroyed opponent and its recovered wreck are two separate events. A new flight starts a new set of combatants. Wreck pickups are brokered as scrap on arrival and do not create any of the seven market goods.
+Each independent leg admits up to 64 distinct events. The [flight observer](../src/career-flight.js) emits each identity as `v1/revision/kind/subject`. The log binds that list to the captain and the revision at departure. Stale and duplicate events reject the entire command. The bounty count cannot exceed the confirmed kill count. A destroyed opponent and its recovered wreck are two separate events. A new flight starts a new set of combatants. Wreck pickups are brokered as scrap on arrival and do not create any market goods.
 
 [Named sites](../src/discoveries.js) persist by subject across flights. A survey, abandoned lot or cache can pay once per captain. The ledger checks the site's actual kind and refuses a second claim even with a fresh revision. A recovered kit can wait for a compatible airframe. Install it once, free of charge at any port. A cache containing a kit already fitted or waiting for installation pays its 70% resale value instead. Aborting before docking discards the flight's pending discoveries and credits.
 
-Bounties and salvage each add one standing point with the receiving port's faction. Surveys and caches each add four. Freelance earnings count actual paid credits after any treasury limit. A 35-site catalogue (25 in v1) gives exploration a finite endpoint. New aircraft and their recoverable wrecks can continue to appear after the last named discovery.
+Bounties and salvage each add one standing point with the receiving port's faction. Surveys and caches each add four. Freelance earnings count actual paid credits after any treasury limit. V3 adds [eight sites per new planet](../src/signals.js) to the 35 Cinder Reach sites (25 in v1). The ledger checks each static claim against the current world, kind and subject. New aircraft and their recoverable wrecks can continue to appear after the last named discovery.
 
-## Where the goods go
+## Cinder Reach and the commercial clock
 
-Every good has a producer and an industrial or civilian user. The seven ports also buy and sell one another's exports. Base value is the accounting value of one cargo space, in credits.
+Each of the original seven goods has a producer and an industrial or civilian user on Cinder Reach. Base value is the accounting value of one cargo space, in credits.
 
 | Good | Base | Producer | User |
 | --- | ---: | --- | --- |
@@ -43,26 +82,27 @@ Every good has a producer and an industrial or civilian user. The seven ports al
 | Hull Alloys | 130 | Transfer Yard | Reach Observatory |
 | Med Gel | 210 | Reach Observatory | Courier Deck |
 
-Each port has its own stock for each good. Initial stock is seeded between 36 and 45 units at a producer, 3 and 6 at a user, and 8 and 16 elsewhere. The shop debits one balance and credits its counterparty for both cargo and credits. A purchase requires stock, cash and space. A sale requires personal inventory and enough port funds.
+Each port has its own stock for each good. On Cinder Reach, initial stock for the original seven is seeded between 36 and 45 units at a producer, 3 and 6 at a user, and 8 and 16 elsewhere. The shop debits one balance and credits its counterparty for both cargo and credits. A purchase requires stock, cash and space. A sale requires personal inventory and enough port funds.
 
-One successful docking advances **one commercial day**. Pauses, quick retries, menus and real time leave all markets stationary. For each good, after player delivery the following operations happen in order.
+One successful flight advances **one commercial day** across all worlds. Pauses, quick retries, menus and real time leave all markets stationary. For each good, after player delivery the following operations happen in order.
 
 1. Unload the previous day's freight into the receiving port. Clear the completed in-transit account.
 2. Produce up to four units at the source towards a stock of 72. A surplus from a player sale survives intact. Consume up to three units at the user.
 3. Send up to three remaining source units towards a target stock of 18 at the user. Debit the source now. Only the next docking credits the destination.
+4. In v3 each premium importer consumes up to four units from its import stock. Only goods actually held there can be consumed.
 
-A freight lot uses the identity `freight:v1/seed/day/good` within one career. Each day retires all prior lots and can issue at most seven new ones. The model is an aggregate schedule. A ship sighted in the separate 120 Hz civilian traffic system cannot manufacture, destroy or duplicate a market lot. The schedule never assumes that a rendered freighter reached a port. There is no freight loss mechanic in this version.
+A Cinder Reach freight lot uses the identity `freight:v1/seed/day/good` within one career. The 18 additional lanes use `freight:v3/seed/day/from/to/good`. Each day retires all prior lots and can issue at most 25 new ones in v3 or seven in earlier versions. The model is an aggregate schedule. A ship sighted in the separate 120 Hz civilian traffic system cannot manufacture, destroy or duplicate a market lot. The schedule never assumes that a rendered freighter reached a port. There is no freight loss mechanic in this version.
 
 ## Reading a price
 
 The posted quote applies to the entire requested lot. The next order uses the new stock level.
 
-- Start with 42% of base value at a producer, 220% at a user, or 100% elsewhere.
+- Start with 42% of base value at a producer, 220% at a local user, 250% at a premium importer or 100% elsewhere.
 - Discount by one percentage point for every six units in stock, capped at ten points.
 - Apply the port's daily shortage (175%) or glut (55%) to the affected commodity only. A quiet day uses 100%.
 - Multiply the three integer percentages and base value, add 500,000, then take the floor after dividing by 1,000,000. This rounds the purchase price to the nearest credit, ties upward. The port pays the floor of seven eighths of that price for a sale. Both prices have a one-credit minimum.
 
-The market display compares today's quotes. Arrival changes the day before the next sale. The opening route has enough margin to remain profitable even at opposing price extremes while Meridian has funds. The port and commodity key order is part of the version 1 market-event rule. Changing either would change old logbooks.
+The market display compares today's quotes. A flight changes the day before the next sale. The opening route has enough margin to remain profitable even at opposing price extremes while Meridian has funds. The port and commodity key order is part of the version 1 market-event rule. Cinder Reach keeps its seven-good calendar. New stations use indices 7–24 with the ten-good calendar.
 
 ## Contracts and progression
 
@@ -113,14 +153,14 @@ All ports carry the Kestrel. The table describes dealer availability. Only the s
 
 ## Correctness boundary
 
-For each commodity independently, the disjoint accounts are the seven port stocks, the personal hold, a sealed courier consignment if any, and outstanding freight. With total stock `S` over those accounts, `S + cumulative consumption − cumulative production` must always equal the seeded endowment. Production and consumption change only at docking. There is no implicit loss sink. Port credits, captain cash and escrow must separately sum to **7,002,500** credits. Hull resale estimates and cargo valuations are never cash balances.
+For each commodity independently, the disjoint accounts are the 25 v3 port stocks (seven in v1 and v2), the personal hold, a sealed courier consignment if any, and outstanding freight. With total stock `S` over those accounts, `S + cumulative consumption − cumulative production` must always equal the seeded endowment. Production and consumption change only at docking. There is no implicit loss sink. Port credits, captain cash and escrow must separately sum to **25,002,500** credits in v3 and **7,002,500** credits before expansion. Hull resale estimates and cargo valuations are never cash balances.
 
 [INV-012](https://github.com/QSOLKCB/INVARIANT/blob/47bec78c46485f98d6b247fa60fce4bb32fc8555/invariants/INV-012.md) establishes the additive identity for a properly guarded transfer. A second well-balanced payment would still conserve those totals. The separate safeguards are significant.
 
-- [Career rules](../src/career.js) build a private draft from a generated captain. A rejected transaction returns the exact starting captain. A success increments the revision once. State counters and closing balances must be non-negative safe integers. Market generation uses fixed-width integer hashing. At the largest catalogue price and price factors the quote numerator including rounding is at most 1,001,500,000. Even 7,200 successful arrivals add at most 28,800 units to any single commodity.
-- [Fleet log](../src/fleet-log.js) binds an order to the captain and expected revision. Matching retries return the prior receipt. Conflicting payloads are rejected. The station board cannot submit a flight action. An already paid or abandoned job cannot settle even under a new transaction ID.
+- [Career rules](../src/career.js) build a private draft from a generated captain. A rejected transaction returns the exact starting captain. A success increments the revision once. State counters and closing balances must be non-negative safe integers. Market generation uses fixed-width integer hashing. At the largest catalogue price and price factors the quote numerator including rounding is at most 1,838,000,000. Even 8,800 arrivals at four units per day on all 25 lanes would add at most 880,000 units across all commodities.
+- [Galactic log](../src/galactic-log.js) binds an order to the captain and expected revision. Matching retries return the prior receipt. Conflicting payloads are rejected. The station board cannot submit a flight action. An already paid or abandoned job cannot settle even under a new transaction ID.
 - Recovery rebuilds the complete ordered journal from its seed and compares the receipts and checkpoint. Imports are local backups. Replay validates their internal consistency and cannot prove that a human flew a claimed trajectory. The log is an offline single-player record with no external authority.
-- The [current journal](CAREER-COMPATIBILITY.md) permits 7,200 entries and 2,400,000 bytes. The v1 journal has limits of 6,000 entries and 2,000,000 UTF-8 bytes. Export a copy before starting another captain. Economic replay depends on the exact v1 catalogue, command and settlement rules. Preserving prior flight rulesets alone would be insufficient to migrate this log.
+- The [current journal](CAREER-COMPATIBILITY.md) permits 8,800 entries and 3,000,000 UTF-8 bytes. V2 allows 7,200 entries and 2,400,000 bytes. The v1 journal has limits of 6,000 entries and 2,000,000 UTF-8 bytes. Export a copy before starting another captain. Economic replay depends on the exact v1 catalogue, command and settlement rules. Preserving prior flight rulesets alone would be insufficient to migrate this log.
 
 ## Reproducing the checks
 
@@ -130,7 +170,11 @@ Run from the repository root.
 bun test tests/career.test.js tests/fleet-log.test.js tests/shipyard-corpus.test.js
 bun scripts/fleet-progression.js
 bun scripts/economy-corpus.js
+bun tests/galactic-ledger.js
+bun test tests/galactic-ledger.test.js
 bun test
 ```
 
-The [corpus](../scripts/economy-corpus.js) independently computes prices and account endpoints using BigInt. It exercises 1,000 seeded economic histories and a separate 1,000-day route. The [four career paths](../tests/freelance-reference.test.js) are also checked against independent opening balances, receipt retries and same-total conflicts. These tests use synthetic arrival receipts. Flight, journal, extracted browser and controller measurements have their own evidence scopes. The [reuse assessment](OFFLINE-GAMES-CONVERGENCE.md) identifies the original source files and links to the independent donor probes.
+The [v3 oracle](../tests/galactic-ledger.js) checks 1,000 seeded histories beginning with a v2 pilot and outstanding freight. It uses the public event calendar and independent tables, BigInt quote arithmetic, tariff calculations, endpoint balances and freight identities. The [regression cases](../tests/galactic-ledger.test.js) include a deliberately misdirected fare and a duplicated freight identifier. Both corruptions preserve aggregate totals. The endpoint and identity comparisons catch them.
+
+The [earlier corpus](../scripts/economy-corpus.js) independently computes prices and account endpoints using BigInt. It exercises 1,000 seeded economic histories and a separate 1,000-day route. The [four career paths](../tests/freelance-reference.test.js) are also checked against independent opening balances, receipt retries and same-total conflicts. These tests use synthetic arrival receipts. Flight, journal, extracted browser and controller measurements have their own evidence scopes. The [reuse assessment](OFFLINE-GAMES-CONVERGENCE.md) identifies the original source files and links to the independent donor probes.

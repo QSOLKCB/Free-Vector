@@ -64,9 +64,17 @@ function line(terrain,sites,name,stops,seconds,lift) {
 }
 
 function network(terrain) {
-  const sites=layout(terrain.seed,terrain.extent)
+  const sites=layout(terrain.seed,terrain.extent,terrain.worldId)
   // Bounds of the permanent map catalogue. Its sites all have level centres.
   for (const s of sites) s.top=terrain.height(s.x,s.z)+476
+  if(terrain.worldId&&terrain.worldId!=='cinder'){
+    // Local commerce runs between the actual service platforms. Traffic
+    // follows both directions independently of the aggregate stock ledger.
+    const ports=sites.slice(0,3).map(s=>({...s,dispatch:true}))
+    const name=terrain.worldId+'-'
+    return [line(terrain,sites,name+'Line',ports,2,180),
+      line(terrain,sites,name+'Express',ports.slice().reverse(),1.5,420)]
+  }
   const find=id=>sites.find(s=>s.id===id)
   const pad=find('pad'), town=find('outpost')
   const via=(x,z,dispatch=true)=>({x,z,dispatch})

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Reopen an unmodified v0.5.1, v0.5.2 or v0.5.3 booking after replacing the game in place."""
+"""Reopen an unmodified v0.5.1–v0.5.4 booking after replacing the game in place."""
 import argparse
 from hashlib import sha256
 import json
@@ -17,10 +17,11 @@ from smoke_underworld import FLAGS
 def check(page, path, args, report):
     previous = args.previous.read_bytes()
     report["previous"] = sha256(previous).hexdigest()
-    require(report["previous"] in ("a21c2ac0761e35620e70b053055db7873905c4c940aa4edcec3ada497d0000f3",
+    yard = "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51"
+    require(report["previous"] in (yard, "a21c2ac0761e35620e70b053055db7873905c4c940aa4edcec3ada497d0000f3",
                                    "8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e",
                                    "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"),
-            "Use the merged v0.5.1, v0.5.2 or v0.5.3 portable build")
+            "Use the merged v0.5.1–v0.5.4 portable build")
     path.write_bytes(read_game(previous))
     page.goto(path.as_uri())
     enter(page, "#career")
@@ -32,7 +33,7 @@ def check(page, path, args, report):
     wait(page, "flightReport().player?.rev===2")
     captain = page.evaluate("flightReport().player")
     require(captain["mission"]["to"] == "outpost", "Unexpected courier route")
-    slot = "localStorage.getItem('fv.independent.v1')"
+    slot = f"localStorage.getItem('fv.independent.v{captain['version']}')"
     before = page.evaluate(slot)
     report["priorLogSha256"] = sha256(before.encode()).hexdigest()
 
@@ -46,27 +47,35 @@ def check(page, path, args, report):
     enter(page, "#done")
     report["quality"] = "retro"
     enter(page, "#career")
-    page.locator(".pd-world[data-world=outpost]").wait_for(state="visible")
-    next_slot = "localStorage.getItem('fv.independent.v2')"
+    page.locator(".pd-world[data-world=pad]").wait_for(state="visible")
+    next_slot = "localStorage.getItem('fv.independent.v3')"
     after = page.evaluate(next_slot)
     prior, current = json.loads(before), json.loads(after)
     ship = page.evaluate("flightReport().player")
+    legacy = captain["version"] == 1
+    require(legacy == (report["previous"] != yard), "Unexpected previous journal version")
     require(page.evaluate(slot) == before and current["entries"] == prior["entries"] and
-            current["id"] == prior["id"] and ship == current["player"] and ship["version"] == 2 and
-            ship["ammo"] == captain["ammo"] + [0]*6 and not ship["hangar"] and not ship["locker"] and
-            all(ship[k] == v for k, v in captain.items() if k not in ("version", "ammo")),
+            current["id"] == prior["id"] and ship == current["player"] and ship["version"] == 3 and
+            ship["world"] == "cinder" and ship["ammo"] == captain["ammo"] + ([0]*6 if legacy else []) and
+            not ship["hangar"] and not ship["locker"] and
+            all(ship[k] == v for k, v in captain.items() if k not in ("version", "ammo", "markets", "produced", "consumed")),
             "Updated build changed an existing log or booking")
-    report["migration"] = current["migration"]
+    for name in ("produced", "consumed"):
+        require(captain[name].items() <= ship[name].items(), "Historical totals changed")
+    for key, market in captain["markets"].items():
+        require(market["credits"] == ship["markets"][key]["credits"] and
+                market["stock"].items() <= ship["markets"][key]["stock"].items(), "Historical market changed")
+    report["migration"] = current["expansion"]
     require(report["migration"]["sourceSha256"] == report["priorLogSha256"] and
             report["migration"]["through"] == 2, "Wrong migration prefix")
     enter(page, "#port-tab-log")
     with page.expect_download() as download:
         enter(page, "#port-original")
-    require(download.value.path().read_bytes() == before.encode(), "Export altered the v1 journal")
+    require(download.value.path().read_bytes() == before.encode(), "Export altered the legacy journal")
     report["originalDownload"] = True
     enter(page, "#port-tab-overview")
     enter(page, "#port-depart")
-    wait(page, LOCKED + " && flightReport().planet==='outpost'")
+    wait(page, LOCKED + " && flightReport().planet==='pad' && flightReport().worldId==='cinder'")
     page.keyboard.press("v")
     wait(page, "flightReport().cockpit && flightReport().tick>60")
     capture(page, args.out, report, "cockpit.jpg")

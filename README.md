@@ -6,17 +6,19 @@
 
 # Free-Vector
 
-**FV-005D · The Shipyard · v0.5.4 candidate**
+**FV-006 · Alien Horizons · v0.6.0 candidate**
 
-Earn a ship on your first run. Buy 14 Machine Parts at Courier Deck in lots of 10, 2 and 2, carry them through Meridian’s ring and sell them on arrival. Compare a **Swift** exchange with saving up to park your Kestrel and keep both. Or skip commerce and let bounties, wrecks and survey work pay for your next fitting.
+Start **Independent Pilot** and open **System** at any port. Load five Machine Parts on Cinder Reach, compare their selling price on Iskra and check the carrier fare. Fly north-west from Floe Exchange to Polar Array to scan a glacial research signal. Buy a Cold sink with the proceeds or head for a second world with a hold full of Water Ice.
 
-| Inspect all ten airframes | Take the Peregrine into Frontier patrols |
-| --- | --- |
-| ![Sovereign at Vacant Works](evidence/fv-005d/shipyard/sovereign.jpg) | ![Peregrine in flight](evidence/fv-005d/shipyard/continued.jpg) |
+| Iskra · ice fields | Pelagos · island chain | Noctis · impact basins |
+| --- | --- | --- |
+| ![Iskra in flight](evidence/fv-006/iskra.jpg) | ![Pelagos in flight](evidence/fv-006/surfaces/pelagos.jpg) | ![Noctis in flight](evidence/fv-006/noctis.jpg) |
 
-**Returning pilot** · Export your old logbook before changing game folders. Independent Pilot reads the original journal, keeps the checkpoint recoverable and writes your fleet to a separate slot. Use **Logbook → Import file** if the new browser location cannot see the old save.
+Seven physical surfaces, 25 ports and 83 persistent finds share one career. Carriers transfer your active vessel and personal cargo instantly. Other hulls and locker contents stay at their own ports. Orbital flight is a future milestone.
 
-[Compare the fleet](docs/SHIPYARD.md) · [Hangars and fittings](docs/DEALERS.md) · [Six new range trials](docs/SHIPYARD-RANGE.md) · [Save compatibility](docs/CAREER-COMPATIBILITY.md) · [Shipyard flight card](evidence/fv-005d/README.md)
+**Returning pilot** · Export your current logbook before changing game folders. The game verifies v1 and v2 histories and opens a separate v3 slot. Earlier flights, hangars and equipment remain on Cinder Reach. Use **Logbook → Import file** when the browser cannot see your previous save.
+
+[How to fly](GETTING_STARTED.md) · [System chart](docs/PLANETARY-NAVIGATION.md) · [World guide](docs/ALIEN-HORIZONS.md) · [Compare the fleet](docs/SHIPYARD.md) · [Save compatibility](docs/CAREER-COMPATIBILITY.md) · [Owner flight card](evidence/fv-006/README.md)
 
 ## Fly with your own controls
 
@@ -32,11 +34,11 @@ Connect a standard pad, press and release a button and centre the sticks. The D-
 
 ## Independent Pilot
 
-Pick a destination on the concourse to preview its planet. Fly to **Meridian** under Iskra’s aurora, **Transfer Yard** beneath the twin moons of Vesper or **Cinder Watch** during Brimstone’s eclipse. [Compare all seven skies](docs/PORT-GUIDE.md#choose-a-sky).
+Use **Concourse** for local flights. **System** compares distant hubs. At Vesper, look for the twin canyons below the violet mesas. On Brimstone, stay above 85 m over lava. Listen for the surf as you pass the offshore rigs of Pelagos. Check **Rumours** for signals to survey and caches to recover.
 
-| Iskra | Vesper | Brimstone |
-| --- | --- | --- |
-| ![Aurora](evidence/planetary-skies/outpost.jpg) | ![Twin moons](evidence/planetary-skies/yard.jpg) | ![Eclipse](evidence/planetary-skies/magma.jpg) |
+| Check local prices | Review cargo and fare |
+| --- | --- |
+| ![System chart](evidence/fv-006/horizons/system.jpg) | ![Transfer confirmation](evidence/fv-006/horizons/transfer.jpg) |
 
 Start on Courier Deck with a Kestrel 07 and 2,500 credits. Choose **Independent Pilot → Take off & roam** to launch directly into Frontier patrols. Earn bounties, collect wreckage and hunt for 35 discoveries across Cinder Reach. **N** cycles port bearings. You can fly off course and cash in at any service ring.
 
@@ -147,9 +149,9 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 [The seven weapons](docs/ARMOURY.md) · [Combat instruments](docs/COMBAT-HUD.md) · [Photo mode](docs/CAMERA.md) · [Cargo routes](docs/FREIGHT.md) · [Effects](docs/SPECTACLE.md) · [Sound](docs/COMBAT-AUDIO.md) · [Water and rock](docs/MATERIALS.md)
 
-**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
+**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Independent Pilot saves recovered salvage and remaining hull on docking.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. The Shipyard awaits a separate owner decision. The historical GPU measurements cover only FV-004B.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Alien Horizons awaits its own flight review. The historical GPU measurements cover only FV-004B.
 
 ## Development
 

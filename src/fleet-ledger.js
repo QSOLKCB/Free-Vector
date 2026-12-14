@@ -4,16 +4,19 @@
 import { FLEET, KITS, fitStats } from './fleet.js';
 import { GOODS, tradeIn } from './career-data.js';
 import { PORTS } from './ports.js';
+import { STATIONS } from './worlds.js';
+import { COMMODITIES, dealerPorts } from './network.js';
 
 export const fleetOrders=Object.freeze(['hull','buyShip','switch','equip','store','retrieve','sellKit']);
-const dealers=item=>item.ports.map(port=>PORTS[port].name).join(', ');
+const sellers=(p,item)=>p.version===3?dealerPorts(item):item.ports;
+const dealers=(p,item)=>sellers(p,item).map(port=>STATIONS[port].name).join(', ');
 const valid=(items,key)=>typeof key==='string'&&Object.hasOwn(items,key);
 const paidValue=id=>tradeIn(KITS[id].price);
 const shipValue=s=>tradeIn(FLEET[s.hull].price)+s.equipment.reduce((n,k)=>n+paidValue(k),0);
 export function fleetWorth(p){
   return p.credits+shipValue(p)+p.hangar.reduce((n,s)=>n+shipValue(s),0)+
     p.locker.reduce((n,e)=>n+paidValue(e.id),0)+
-    Object.entries(p.cargo).reduce((n,[k,q])=>n+GOODS[k].price*q,0);
+    Object.entries(p.cargo).reduce((n,[k,q])=>n+(p.version===3?COMMODITIES:GOODS)[k].price*q,0);
 }
 
 // Vessel serials are scoped by the journal ID. A revision can issue at most
@@ -57,17 +60,19 @@ export function checkLoadout(s,check){
 }
 
 export function checkFleet(p,check){
+  const stations=p.version===3?STATIONS:PORTS;
+  if(p.version===3)check(STATIONS[p.station]?.world===p.world,'Ship is on a different world.');
   const serials=new Set(),types=new Set(),bins=new Set();
   for(const s of [p,...p.hangar]){
     check(typeof s.vessel==='string'&&!serials.has(s.vessel)&&!types.has(s.hull),'Duplicate vessel.');
-    check(valid(PORTS,s.station),'Unknown hangar.');
+    check(valid(stations,s.station),'Unknown hangar.');
     serials.add(s.vessel);
     types.add(s.hull);
     checkLoadout(s,check);
   }
   for(const e of p.locker){
     const key=e.station+'/'+e.id;
-    check(valid(PORTS,e.station)&&valid(KITS,e.id)&&!bins.has(key)&&
+    check(valid(stations,e.station)&&valid(KITS,e.id)&&!bins.has(key)&&
       Number.isSafeInteger(e.ammo)&&e.ammo>=0&&e.ammo<=KITS[e.id].capacity,'Invalid station storage.');
     bins.add(key);
   }
@@ -82,7 +87,7 @@ export function fleetOrder(p,{type,id},rank,charge,check){
     const index=p.hangar.findIndex(s=>s.vessel===id);
     check(index>=0,'Unknown stored ship.');
     const next=p.hangar[index];
-    check(next.station===p.station,'Visit '+PORTS[next.station].name+' to board this ship.');
+    check(next.station===p.station,'Visit '+STATIONS[next.station].name+' to board this ship.');
     p.hangar[index]=park(p);
     Object.assign(p,next);
     return 'Boarded '+FLEET[p.hull].name+'.';
@@ -91,7 +96,7 @@ export function fleetOrder(p,{type,id},rank,charge,check){
     check(valid(FLEET,id),'Unknown ship.');
     const next=FLEET[id],exchange=type==='hull';
     check(p.hull!==id&&!p.hangar.some(s=>s.hull===id),'Already owned.');
-    check(next.ports.includes(p.station),'Available at '+dealers(next)+'.');
+    check(sellers(p,next).includes(p.station),'Available at '+dealers(p,next)+'.');
     check(rank>=next.level,'Requires rank '+next.level+'.');
     charge(p,next.price-(exchange?tradeIn(FLEET[p.hull].price):0));
     if(!exchange){
@@ -117,8 +122,8 @@ export function fleetOrder(p,{type,id},rank,charge,check){
       const voucher=p.recovered.indexOf(id);
       if(voucher!==-1)p.recovered.splice(voucher,1);
       else{
-        check(k.ports.length>0,'Recovery only. Check local Rumours.');
-        check(k.ports.includes(p.station),'Available at '+dealers(k)+'.');
+        check(sellers(p,k).length>0,'Recovery only. Check local Rumours.');
+        check(sellers(p,k).includes(p.station),'Available at '+dealers(p,k)+'.');
         charge(p,k.price);
       }
     }

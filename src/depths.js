@@ -1,5 +1,7 @@
 // Cinder Reach, metres. The graded heightfield is the foundation of each
 // mountain. Its closed rock solids are the complement of the passage boxes.
+import { FACILITIES } from './remote-facilities.js';
+import { worldSeed } from './worlds.js';
 import { CELL, surface } from './terrain.js';
 import { boxSweep } from './hull.js';
 import { girders } from './girders.js';
@@ -64,8 +66,9 @@ export function depthClearance(g,p=g.pos){
   return t===null?gap:t*gap;
 }
 
-function floorPlan(id,seed){
-  const [name,x,z,side,hub,arena,secret,bypass]=works[id];
+function floorPlan(id,seed,remote){
+  const [name,x,z,side,hub,arena,secret,bypass]=remote?
+    [remote.name,remote.x,remote.z,works[id][3],remote.hub,remote.arena,remote.secret,remote.bypass]:works[id];
   let state=(seed^Math.imul(x,347)^Math.imul(z,983))>>>0;
   const roll=n=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return Math.floor(state*n/4294967296);};
   const at=(dx,y,dz)=>[x+dx,y,z+dz];
@@ -273,10 +276,11 @@ function excavate(base,facilities){
   return Object.freeze({...base,...surface(knot),mapHeight});
 }
 
-export function facilitiesFor(seed){
-  const catalog={};
-  for(const id in works){
-    const f=floorPlan(id,seed);
+export function facilitiesFor(seed,worldId='cinder'){
+  const catalog={},remote=FACILITIES[worldId];
+  if(!remote&&worldId!=='cinder')throw RangeError('Unknown excavation');
+  for(const id of remote?[remote.region]:Object.keys(works)){
+    const f=floorPlan(id,worldSeed(seed,worldId),remote);
     // Fail closed before admitting a disconnected or obstructed variant.
     for(const cell of f.voids){
       if(cell.min[1]<=30||cell.max[1]>=1640)throw Error('Open cap '+id+' '+cell.key+' seed '+seed);
@@ -313,7 +317,7 @@ function seal(tree){
 let cached;
 export function installDepths(g){
   if(cached?.base!==g.terrain||cached.seed!==g.seed){
-    const facilities=seal(facilitiesFor(g.seed));
+    const facilities=seal(facilitiesFor(g.seed,g.terrain.worldId));
     cached={base:g.terrain,seed:g.seed,facilities,terrain:excavate(g.terrain,facilities)};
   }
   const {facilities,terrain}=cached;

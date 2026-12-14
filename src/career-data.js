@@ -68,19 +68,24 @@ export function hash(a, b) {
 const TRADED = Object.keys(GOODS);
 const STATIONS = Object.keys(PORTS);
 export function marketEvent(seed, stationId, day) {
-  const index = STATIONS.indexOf(stationId), h = hash(seed + day * 7919, index);
+  return marketDraw(seed, STATIONS.indexOf(stationId), day, TRADED);
+}
+export function marketDraw(seed,index,day,traded) {
+  const h = hash(seed + day * 7919, index);
   if (h % 5 > 2) return null;
-  const good = TRADED[(h >>> 4) % TRADED.length], shortage = (h >>> 9) % 2 === 0;
+  const good = traded[(h >>> 4) % traded.length], shortage = (h >>> 9) % 2 === 0;
   return {good, percent: shortage ? 175 : 55, text: shortage ? 'Shortage +75%' : 'Glut −45%'};
 }
 
 export function priceAt(p, stationId, goodId) {
   const [from, to] = LANES[goodId];
   const basis = stationId === from ? 42 : stationId === to ? 220 : 100;
+  return quote(p, stationId, goodId, GOODS[goodId].price, basis, marketEvent(p.seed, stationId, p.day));
+}
+export function quote(p, stationId, goodId, value, basis, today) {
   const pressure = 100 - Math.min(10, Math.floor(p.markets[stationId].stock[goodId] / 6));
-  const today = marketEvent(p.seed, stationId, p.day);
   const event = today?.good === goodId ? today : null;
-  const gross = GOODS[goodId].price * basis * pressure * (event?.percent ?? 100);
+  const gross = value * basis * pressure * (event?.percent ?? 100);
   const buy = Math.max(1, Math.floor((gross + 500000) / 1000000));
   return {buy, sell: Math.max(1, Math.floor(buy * 7 / 8)), event: event?.text ?? ''};
 }

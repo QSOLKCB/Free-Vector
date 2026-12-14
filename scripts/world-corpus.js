@@ -10,7 +10,7 @@ function check(ok, seed, reason) {
 // Independent oracle. Cast a 3-D ray through every triangle of both chunks.
 // The physical water/lava plane is tested analytically at Y=0. This never
 // evaluates the production barycentric height or grid walk to find contact.
-function rayTest(chunks,a,b) {
+export function rayTest(chunks,a,b) {
   const origin = new Vector3(...a), dir = new Vector3(...b).sub(origin)
   const length = dir.length(), ray = new Ray(origin,dir.normalize())
   const nw = new Vector3(), ne = new Vector3(), sw = new Vector3(), se = new Vector3()
