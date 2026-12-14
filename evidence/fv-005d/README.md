@@ -55,6 +55,8 @@ uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receip
 
 ## Failures and limits
 
+- **FAIL** · In the [first Independent Pilot CI run](https://github.com/QSOLKCB/Free-Vector/actions/runs/49327652915/job/151787803841), a closed New pilot dialog was still attached when Restore opened. The global selector found both buttons. The browser checks now require the open modal, exact action name and affirmative control. An isolated fixture keeps the closed copy in the DOM alongside the live Restore control. It passed 50 consecutive trials and the [packaged backup rerun](backup/backup.json). The first fixture integration tried to reuse a single-page Playwright context and failed before assertions. It now uses a separate offline context. No runtime bytes changed.
+
 - **FAIL** · An [interim build](observations/provisional-view.json) still indexed the legacy colour table on firing Lumen Thread. The revised combat renderer uses the extended table. The final career trial fired it in combat.
 - **FAIL** · The first [upgrade screenshot](observations/upgrade-timeout.json) exceeded the 30-second host deadline under overlapping software-rendered workloads. The original download had matched. The rerun used RETRO with 90 seconds for browser operations. All three final upgrade probes use the same settings.
 - **FAIL** · The diagonal Sovereign approach in the [reservoir trial](fleet-flight.json) struck a moving shutter on tick 25,369. No claim settled. An alternate approach aimed 215 m north of centre passed. Early overhanging Swift and Atlas panels were fitted within their original collision template.

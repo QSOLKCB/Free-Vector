@@ -138,7 +138,7 @@ def verify_pilot(digest):
             math.dist(arrival["pos"], [11400, 2270, -14130]) < 3, "Patrol intercept and Transfer Yard arrival")
 
     backup = pilot_capture(digest, "backup", set())["backup"]
-    require(backup["identicalRestore"] and backup["tamperedBalance"] == "rejected"
+    require(backup["closedDialogIgnored"] and backup["identicalRestore"] and backup["tamperedBalance"] == "rejected"
             and backup["reset"] and backup["revisions"] == 1 and len(backup["sha256"]) == 64,
             "Pilot backup and restore")
 

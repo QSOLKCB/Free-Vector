@@ -88,8 +88,7 @@ def fly_shipyard(page, args, report, observe):
         before = log()
         focus(selector)
         send(buttons=[0], frames=5)
-        require(page.evaluate("document.querySelector('#pilot-confirm')?.open && "
-                              "document.activeElement.id==='pilot-cancel'") and log() == before,
+        require(page.evaluate("document.querySelector('dialog#pilot-confirm[open] #pilot-cancel') === document.activeElement") and log() == before,
                 "Held order did not stop at safe default for " + selector)
         send()
         if cancel:

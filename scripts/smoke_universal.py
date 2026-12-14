@@ -102,8 +102,7 @@ def fly_universal(page, args, report, observe):
     def confirm(selector, cancel=False, screenshot=False):
         focus(selector)
         send(buttons=[0], frames=8)
-        require(page.evaluate("document.querySelector('#pilot-confirm')?.open && "
-                              "document.activeElement.id==='pilot-cancel'"),
+        require(page.evaluate("document.querySelector('dialog#pilot-confirm[open] #pilot-cancel') === document.activeElement"),
                 "Held press did not stop at safe default for " + selector)
         if screenshot:
             shot("confirm")

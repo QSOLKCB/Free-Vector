@@ -1,9 +1,10 @@
 {
   "backup": {
+    "closedDialogIgnored": true,
     "identicalRestore": true,
     "reset": true,
     "revisions": 1,
-    "sha256": "f6d1a5ded375e7b19fbcb1f6088d830def21509c27551578930e645706890377",
+    "sha256": "57b20a68691d1c8e4eb0c8a4a16d3ab781a825495584be23736f6bd20559b5d9",
     "tamperedBalance": "rejected"
   },
   "checkpoints": {},

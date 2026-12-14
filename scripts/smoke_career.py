@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 from benchmark import LIMIT, read_game
 from smoke_explore import LOCKED, capture, require, wait
 from smoke_living import enter
+from smoke_logbook import accept_order
 from smoke_underworld import FLAGS
 
 # Compare consecutive observed positions with the speed envelope and count
@@ -145,7 +146,7 @@ def fly(page, args, report):
     page.locator("#port-hull-swift").wait_for(state="visible")
     shot("shipyard")
     page.click("#port-hull-swift")
-    enter(page, "#pilot-accept")
+    accept_order(page, "Trade in")
     traded = captain("tradedIn", 5)
     require(traded["hull"] == "swift" and traded["credits"] == sold["credits"] - 4150 and
             traded["markets"]["outpost"]["credits"] == final["credits"] + 4150 and
