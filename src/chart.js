@@ -413,12 +413,14 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       text('LIMIT 30 KM',right+width,top+179,13,faint,'right');
       list.forEach((t,i)=>{
         const y=top+198+i*row,logged=leg.known.includes(t.id);
-        const label=t.port?(t.orbital?'↑ ':'↓ ')+t.name:t.kind+' · '+t.name.split(' · ').at(-1);
+        // Discovery records also have a sponsoring port; only gates have a normal.
+        const gate=!!t.normal;
+        const label=gate?(t.orbital?'↑ ':'↓ ')+t.name:t.kind+' · '+t.name.split(' · ').at(-1);
         button(label.toUpperCase(),right,y,width,row-4,()=>{
-          if(t.port)cyclePort(g,t.port);
+          if(gate)cyclePort(g,t.port);
           else g.waypoint={name:t.name,pos:t.pos.slice(),discovery:t.id};
           view=viewport(view.extent,t.pos[0],t.pos[2],12288);
-        },logged?faint:t.port?white:mint,'left');
+        },logged?faint:gate?white:mint,'left');
         text(logged?'LOGGED':(t.pos[1]/1000).toFixed(2)+' KM',right+width-12,y+row/2-2,12,ice,'right');
       });
     }else if(g.terrain.region){
