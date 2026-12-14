@@ -103,6 +103,37 @@ def verify_pilot(digest):
             and backup["reset"] and backup["revisions"] == 1 and len(backup["sha256"]) == 64,
             "Pilot backup and restore")
 
+    freelance = pilot_capture(digest, "freelance", {"rumours", "survey", "discovered", "freelance-paid"})
+    old, new, pending = (freelance[k] for k in ("start", "arrived", "pending"))
+    expected = [{"id": "v1/0/survey/western-shelf", "kind": "survey"}]
+    require(freelance["defaultDensity"] == "frontier" and old["station"] == "pad" and
+            new["station"] == "reach" and not old["mission"] and not new["mission"] and
+            old["rev"] == 0 and new["rev"] == 1 and new["stats"]["missions"] == 0 and
+            new["credits"] - old["credits"] == pending["credits"] == 1100 and
+            new["rep"]["reach"] - old["rep"]["reach"] == 4 and
+            pending["events"] == freelance["dockAction"]["events"] == expected and
+            new["discoveries"] == ["western-shelf"] and new == freelance["reloaded"] and
+            freelance["approach"]["tick"] < pending["tick"] < freelance["arrival"]["tick"] and
+            not freelance["trace"]["discontinuities"], "Unbooked survey and persistence")
+    reference = (PILOT / "free-flight.json").read_bytes()
+    require(sha(PILOT / "free-flight.json") == "9c695480521b5960f926480408ff1ca505ce389548604090414cccfac77cc85b" and
+            subprocess.check_output(["bun", "scripts/free-flight-contract.js"], cwd=ROOT) == reference,
+            "FV-005 Free Flight differs")
+
+    roam = pilot_capture(digest, "roam", {"roam", "roam-paid"})
+    order = roam["action"]
+    events = order["events"]
+    require(roam["selected"] == "yard" and order["to"] == "outpost" and
+            order["proof"] is None and roam["pending"]["incomeSoFar"] == 0 and
+            roam["pending"]["first"] in events and len({e["id"] for e in events}) == len(events) and
+            sum(e["kind"] == "bounty" for e in events) == order["kills"] > 0 and
+            roam["paid"] == sum({"bounty": 450, "salvage": 320}[e["kind"]] for e in events),
+            "Open hunt settlement or change of course")
+    require(subprocess.check_output(["bun", "scripts/logbook-endurance.js"], cwd=ROOT) ==
+            (PILOT / "logbook.json").read_bytes(), "Logbook boundary changed")
+    voyage = (PILOT / "voyage.json").read_bytes()
+    require(subprocess.check_output(["bun", "scripts/career-voyage.js"], cwd=ROOT) == voyage,
+            "Independent career voyage differs")
     path = PILOT / "economy.json"
     eco = json.loads(path.read_bytes())
     require(eco["format"] == "free-vector.economy.v1" and eco["status"] == "PASS" and not eco["failures"] and

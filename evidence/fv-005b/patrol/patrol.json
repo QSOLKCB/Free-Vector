@@ -1,24 +1,24 @@
 {
   "arrival": {
     "pos": [
-      11399.258959692032,
+      11399.680983185479,
       2270,
-      -14130.809480337439
+      -14130.348480151906
     ],
     "shield": 100,
-    "tick": 2074
+    "tick": 2034
   },
   "checkpoints": {},
   "chromium": "151.0.7922.34",
   "contact": {
     "pos": [
-      14438.826901179753,
+      14445.804356270804,
       2270,
-      -10810.517111131725
+      -10802.895241398503
     ],
     "shield": 100,
     "shots": 1,
-    "tick": 116
+    "tick": 108
   },
   "dockAction": {
     "ammo": [
@@ -35,7 +35,7 @@
     "kills": 1,
     "lost": false,
     "proof": "job:v1/49619/pad/0/patrol/yard",
-    "ticks": 2074,
+    "ticks": 2034,
     "to": "yard",
     "type": "flight"
   },
@@ -43,12 +43,12 @@
   "inputs": "Playwright mouse and keys, no state edits or clock control",
   "intercept": {
     "pos": [
-      13967.848682533775,
+      14038.495415330672,
       2270,
-      -11324.993318124238
+      -11247.82188707536
     ],
     "shield": 92,
-    "tick": 656
+    "tick": 575
   },
   "job": {
     "description": "Defeat one hostile aircraft before docking.",
@@ -65,8 +65,8 @@
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "requestedHardware": false,
   "screenshots": {
-    "patrol-paid.jpg": "2a70d018c658b32bdecdf586877ffd2fbee750c2c449a1313dd3ace1594a5882",
-    "patrol.jpg": "72b296d4cb6133552bb44fcfe994dcfc5faa3c797c68dd173ad399856590de71"
+    "patrol-paid.jpg": "89189128b537cbf01adc952405958f1d8aca49fa8e1b432d23a2adfc09a38fed",
+    "patrol.jpg": "c749f3b7e7e35a78f70540a2f170c7157b4af1ba9e332ce49ee119910d1089ce"
   },
   "status": "PASS",
   "unexpectedRequests": [],
@@ -74,5 +74,5 @@
     "height": 720,
     "width": 1280
   },
-  "zipSha256": "1c1a14ac501ac1ac04f8ef2b2095282952c8fab343e830192043a1d8e33a14c0"
+  "zipSha256": "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"
 }

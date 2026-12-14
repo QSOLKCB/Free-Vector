@@ -4,9 +4,10 @@
 // VAGRANT_STARS/js/sim/player.js. Changes include finite double-entry markets,
 // sealed freight, integer standings, the Kestrel family and atomic draft updates.
 // No browser state, rendering, randomness or wall clock enters these rules.
+import { DISCOVERIES } from './discoveries.js';
 import { PORTS } from './ports.js';
-import { GOODS, FACTIONS, HULLS, GEAR, LANES, hash, tradeIn, priceAt } from './career-data.js';
-export { GOODS, FACTIONS, HULLS, GEAR, LANES, priceAt, marketEvent } from './career-data.js';
+import { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, hash, tradeIn, priceAt } from './career-data.js';
+export { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, priceAt, marketEvent } from './career-data.js';
 
 const ports = Object.keys(PORTS);
 const goods = Object.keys(GOODS);
@@ -31,7 +32,9 @@ export function newPlayer(seed = 1) {
     rep: accounts(Object.keys(FACTIONS), id => FACTIONS[id].start),
     mission: null, markets, transit: [],
     produced: accounts(goods, () => 0), consumed: accounts(goods, () => 0),
-    stats: {kills: 0, flights: 0, trades: 0, missions: 0, earned: 0, losses: 0},
+    discoveries: [], recovered: [],
+    stats: {kills: 0, flights: 0, trades: 0, missions: 0, earned: 0, losses: 0,
+      bounties: 0, salvage: 0, surveys: 0, caches: 0, freelance: 0},
     visited: ['pad'],
   };
 }
@@ -154,6 +157,7 @@ function buyHull(p, hullId) {
   check(validId(HULLS, hullId), 'Unknown ship.');
   const next = HULLS[hullId];
   check(hullId !== p.hull, 'You already fly one.');
+  check(next.ports.includes(p.station), 'Available at ' + dealers(next) + '.');
   check(levelOf(p) >= next.level, 'Requires rank ' + next.level + '.');
   check(cargoUsed(p) <= next.cargo, 'Your cargo will not fit. Sell some first.');
   charge(p, hullQuote(p, hullId));
@@ -166,12 +170,17 @@ function buyHull(p, hullId) {
   p.hp = next.hp;
   return 'The ' + next.name + ' is yours. Fly her well.';
 }
+const dealers = item => item.ports.map(id => PORTS[id].name).join(', ');
+export const equipmentPrice = (p, id) => p.recovered.includes(id) ? 0 : GEAR[id].price;
 function install(p, id) {
   check(validId(GEAR, id), 'Unknown equipment.');
   const item = GEAR[id];
   check(!p.equipment.includes(id), 'Already installed.');
   check(item.tier <= HULLS[p.hull].tier, 'Requires a tier ' + item.tier + ' ship.');
-  charge(p, item.price);
+  const price = equipmentPrice(p, id);
+  check(!price || item.ports.includes(p.station), 'Available at ' + dealers(item) + '.');
+  charge(p, price);
+  if (!price) p.recovered.splice(p.recovered.indexOf(id), 1);
   p.equipment.push(id);
   p.ammo[item.weapon] = item.capacity;
   return item.name + ' installed and supplied.';
@@ -205,13 +214,99 @@ function abandon(p) {
   return 'Contract returned. Standing ' + change + '.';
 }
 
+// Flights own the crossing, kill and pickup sensors. Their bounded, ordered
+// event list is priced again at docking. A static subject lives for the
+// whole career. A combat subject lives only within its launch revision.
+const counters = {bounty: 'bounties', salvage: 'salvage', survey: 'surveys', cache: 'caches'};
+function readEvent(p, event) {
+  if (!event || Object.keys(event).length !== 2 ||
+      !Object.hasOwn(event, 'kind') || !Object.hasOwn(event, 'id')) return null;
+  const {kind, id} = event;
+  if (!validId(EVENT_PAY, kind) || typeof id !== 'string' || id.length > 160) return null;
+  const prefix = 'v1/' + p.rev + '/' + kind + '/';
+  if (!id.startsWith(prefix)) return null;
+  const subject = id.slice(prefix.length);
+  if (validId(DISCOVERIES, subject)) {
+    const site = DISCOVERIES[subject];
+    return site.kind === kind && !p.discoveries.includes(subject) ? site : null;
+  }
+  const wreck = kind === 'salvage' && subject.startsWith('wreck:');
+  if (!wreck && kind !== 'bounty') return null;
+  const actor = wreck ? subject.slice(6) : subject;
+  if (!/^[a-zA-Z0-9][a-zA-Z0-9:_/.+,@-]*$/.test(actor) || actor.startsWith('wreck:') ||
+      actor.startsWith('v1/') || validId(DISCOVERIES, actor)) return null;
+  return {kind};
+}
+
+function value(p, source) {
+  if (source.kind !== 'cache') return EVENT_PAY[source.kind];
+  const {gear} = source;
+  return p.equipment.includes(gear) || p.recovered.includes(gear) ? tradeIn(GEAR[gear].price) : 0;
+}
+
+export function award(p, event) {
+  const source = readEvent(p, event);
+  return source && value(p, source);
+}
+
+function tally(p, events, to) {
+  check(Array.isArray(events) && events.length <= MAX_EVENTS && !p.mission, 'Invalid flight manifest.');
+  const seen = new Set(), totals = {bounties: 0, salvage: 0, surveys: 0, caches: 0};
+  const manifest = {equipment: p.equipment, recovered: p.recovered.slice(), discoveries: p.discoveries.slice()};
+  let gross = 0, points = 0;
+  for (const event of events) {
+    const source = readEvent(p, event);
+    check(source && !seen.has(event.id), 'Duplicate, stale or invalid flight event.');
+    seen.add(event.id);
+    const amount = value(manifest, source);
+    gross += amount;
+    points += source.kind === 'survey' || source.kind === 'cache' ? 4 : 1;
+    totals[counters[source.kind]]++;
+    if (source.id) manifest.discoveries.push(source.id);
+    if (source.kind === 'cache' && !amount) manifest.recovered.push(source.gear);
+  }
+  const paid = Math.min(gross, p.markets[to].credits);
+  return {gross, paid, points, totals, manifest};
+}
+
+export function pendingCredits(p, events, to) {
+  return tally(p, events, to).paid;
+}
+
+function settleEvents(p, leg) {
+  const {gross, paid, points, totals, manifest} = tally(p, leg.events, leg.to);
+  check(totals.bounties <= leg.kills, 'Bounty count exceeds confirmed kills.');
+  p.discoveries = manifest.discoveries;
+  p.recovered = manifest.recovered;
+  for (const [key, n] of Object.entries(totals)) p.stats[key] += n;
+  p.markets[leg.to].credits -= paid;
+  p.credits += paid;
+  p.stats.earned += paid;
+  p.stats.freelance += paid;
+  const {faction} = PORTS[leg.to];
+  const delta = adjustRep(p, faction, points);
+  let text = ' +' + paid + ' cr · ' + FACTIONS[faction].name + ' +' + delta + '.';
+  if (paid < gross) text += ' Treasury exhausted.';
+  if (totals.caches) text += ' Caches processed · ' + totals.caches + '.';
+  return text;
+}
+
 function dock(p, leg) {
   const m = p.mission;
-  check(validId(PORTS, leg.to) && leg.to !== p.station, 'Invalid destination.');
+  check(validId(PORTS, leg.to), 'Invalid destination.');
+  if (leg.to === p.station) {
+    // At least 600 m out, then back to the 180 m aperture at no more
+    // than 800 m/s. The departure sensor is authoritative in flight.
+    check(!m && leg.returned === true && leg.ticks >= 153, 'No departure recorded.');
+  } else check(!Object.hasOwn(leg, 'returned'), 'Unexpected return marker.');
   check(leg.lost === false && count(leg.ticks) && leg.ticks > 0 && count(leg.kills), 'No valid arrival.');
   check(count(leg.hp) && leg.hp >= 1 && leg.hp <= p.hp && validAmmo(p, leg.ammo), 'Invalid loadout.');
   check(leg.proof === (m?.id ?? null), 'Contract receipt mismatch.');
   let text = 'Docked at ' + PORTS[leg.to].name + '.';
+  if (Object.hasOwn(leg, 'events')) {
+    check(Array.isArray(leg.events), 'Expected flight events.');
+    if (leg.events.length) text += settleEvents(p, leg);
+  }
   if (m) {
     check(m.from === p.station && leg.to === m.to, 'Wrong contract route.');
     check(m.kind !== 'patrol' || leg.kills > 0, 'Patrol requires an intercept.');
@@ -288,7 +383,10 @@ function check(ok, message) { if (!ok) throw new Refusal(message); }
 export function transact(player, action) {
   try {
     check(action && validId(fields, action.type), 'Unknown command.');
-    const keys = fields[action.type];
+    const keys = fields[action.type].slice();
+    if (action.type === 'flight') {
+      for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
+    }
     check(Object.keys(action).length === keys.length + 1 && Object.hasOwn(action, 'type') &&
       keys.every(key => Object.hasOwn(action, key)), 'Unexpected command fields.');
     const draft = structuredClone(player);

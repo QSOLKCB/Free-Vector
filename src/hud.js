@@ -1,3 +1,4 @@
+import { shortKey } from './controls.js';
 import { airReport, CEILING } from './atmosphere.js';
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
 import { OPERATIONS } from './sorties.js';
@@ -93,7 +94,7 @@ export function instruments(canvas) {
     if(e.type==='discover'||e.type==='checkpoint')
       notice={tick,message:(e.type==='discover'?'FOUND   ':'PASSED   ')+e.name.toUpperCase()};
   }
-  function operation(g,guidance,focus,region) {
+  function operation(g,guidance,focus,region,opts) {
     const a=g.combat;
     const card=guidance?121:76;
     box(27,26,264,card);
@@ -145,6 +146,28 @@ export function instruments(canvas) {
         c.fillStyle=color;c.fillRect(start,top+60,109*fraction,5);
       }
       top+=90;
+    }
+    if(g.career&&!g.career.mission){
+      const {receipt,signal,wreck}=g.career;
+      const hint=shortKey(opts.keys?.port??'KeyN');
+      const signalNow=signal??wreck;
+      box(27,top,264,signalNow?80:30);
+      text('['+hint+'] NEXT GATE',42,top+16,13,ice,'left',120);
+      text('FLY IN TO DOCK',275,top+16,12,white,'right');
+      if(signalNow){
+        const {bearing,distance}=course(g.pos,signalNow.pos);
+        const name=signal?signal.kind+' · '+signal.name:'Wreck salvage';
+        text(name.toUpperCase(),42,top+41,14,amber,'left',231);
+        const dy=Math.round(signalNow.pos[1]-g.pos[1]);
+        text('BRG '+bearing+'   '+(dy>0?'+':'')+dy+' M',42,top+63,13,white);
+        text(distance,275,top+63,13,white,'right');
+      }
+      top+=signalNow?86:36;
+      if(receipt&&g.tick-receipt.tick<3*HZ){
+        box(27,top,264,30);
+        text(receipt.label.toUpperCase(),42,top+16,14,pickupColor,'left',231);
+        top+=36;
+      }
     }
     for(const item of [pickup,down,notice]){
       if(!item||g.tick-item.tick>=2*HZ)continue;
@@ -422,7 +445,7 @@ export function instruments(canvas) {
     c.restore();
     const training=g.mode==='training';
     let fpsY;
-    if(combat)fpsY=operation(g,guidance,focus,region)+15;
+    if(combat)fpsY=operation(g,guidance,focus,region,opts)+15;
     else{
       if(g.tick-kill<88) text('DRONE DOWN',x,y+97,17,amber,'center');
       const scanning=g.mode==='survey'||g.mode==='impact';
@@ -505,6 +528,7 @@ export function instruments(canvas) {
     if(combat){
       for(const obj of combat.objects)if(obj.hp>0&&!hostile(obj))radar(obj.pos,3,contactColor,true);
       for(const p of combat.pickups)if(!p.taken)radar(p.pos,4,pickupColor,true,'plus');
+      if(g.career?.signal)radar(g.career.signal.pos,8,amber,true,'ring');
       if(traffic){
         let nearest,closest=Infinity;
         const counts={hostile:0,cargo:0};

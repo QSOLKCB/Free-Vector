@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "seed": 49619,
+  "syntheticPrefix": 5998,
+  "entries": 6000,
+  "bytes": 903746,
+  "retries": 5,
+  "writes": 2,
+  "settled": 1,
+  "sha256": "f6bfd2fdd2766cec5623ef4daf4f5c0f8ad7706a443c59f9277ab104407fa077"
+}

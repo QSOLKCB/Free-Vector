@@ -8,13 +8,15 @@
 
 **FV-005B · The Independent Pilot · v0.5.1 candidate**
 
-Start on Courier Deck with a Kestrel 07 and 2,500 credits. Buy a load of Machine Parts, take a freight contract and fly the 6.3 km run to Meridian. Trade in your ship, go looking for a missing recorder or take an interception job on the next leg.
+Start on Courier Deck with a Kestrel 07 and 2,500 credits. Choose **Independent Pilot → Take off & roam** to launch directly into Frontier patrols. Earn bounties, collect wreckage and hunt for 25 discoveries across Cinder Reach. **N** cycles port bearings. You can fly off course and cash in at any service ring.
+
+For a first find, set your bearing to **Reach Observatory** and launch without a contract. Stay level for the turquoise survey signal about 4 km out. Dock at Reach, check your standing and open **Rumours** for the next lead.
 
 ![The Independent Pilot route chart and trading desk](evidence/fv-005b/career/courier-deck.jpg)
 
-**Choose Independent Pilot → Market**. Buy one unit of Machine Parts. In **Contracts**, accept **Priority freight**. Launch and fly straight through the illuminated service gate. Your fee arrives on docking. Open Meridian’s market to sell your own cargo. **Logbook → Export save** keeps a portable backup.
+**For a trade run**, choose **Independent Pilot → Market**. Buy one unit of Machine Parts. In **Contracts**, accept **Priority freight**. Launch and fly straight through the illuminated service gate. Your fee arrives on docking. Open Meridian’s market to sell your own cargo. **Logbook → Export save** keeps a portable backup.
 
-[First voyage](docs/PORT-GUIDE.md) · [Docking and patrols](docs/PORT-FLIGHT.md) · [Economy](docs/ECONOMY.md) · [OFFLINE-GAMES reuse](docs/OFFLINE-GAMES-CONVERGENCE.md) · [Review flights and evidence](evidence/fv-005b/README.md)
+[First voyage](docs/PORT-GUIDE.md) · [Finding hidden equipment](docs/DISCOVERIES.md) · [Docking and patrols](docs/PORT-FLIGHT.md) · [Economy](docs/ECONOMY.md) · [OFFLINE-GAMES reuse](docs/OFFLINE-GAMES-CONVERGENCE.md) · [Review flights and evidence](evidence/fv-005b/README.md)
 
 ![Approach to Meridian in the offline build](evidence/fv-005b/career/approach.jpg)
 

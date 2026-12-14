@@ -3,7 +3,8 @@ import { test, expect } from 'bun:test';
 import {
   newPlayer, GOODS, HULLS, GEAR, LANES, offers, priceAt, marketEvent, maxBuy,
   cargoFree, cargoUsed, levelOf, nextLevelAt, standing, netWorth, hullQuote,
-  equipmentValue, repairCost, resupplyCost, transact,
+  equipmentValue, repairCost, resupplyCost, transact, award, equipmentPrice,
+  pendingCredits, MAX_EVENTS, EVENT_PAY,
 } from '../src/career.js';
 import { tradeIn } from '../src/career-data.js';
 
@@ -181,17 +182,29 @@ test('trade-in checks cargo including sealed freight, refunds only displaced gea
   // Fund a broker test fixture via a matching reserve debit.
   swift.credits += 50000;
   swift.markets.outpost.credits -= 50000;
-  const atlas = send(swift,{type:'hull',id:'atlas'});
-  let p = atlas;
-  for (const id of Object.keys(GEAR)) {
-    if (!p.equipment.includes(id)) p = send(p,{type:'equip',id});
+  reject(swift,{type:'hull',id:'atlas'}); // no heavy dealer here
+  reject(swift,{type:'equip',id:'singularity'});
+  let p = swift;
+  for (const [id, gear] of Object.entries(GEAR)) {
+    if (!p.equipment.includes(id)) {
+      if (!gear.ports.includes(p.station)) p = send(p,flight(p,gear.ports[0]));
+      p = send(p,{type:'equip',id});
+    }
     reject(p,{type:'equip',id});
-    expect(p.ammo[GEAR[id].weapon]).toBe(GEAR[id].capacity);
+    expect(p.ammo[gear.weapon]).toBe(gear.capacity);
   }
-  const laden = book(send(p,{type:'buy',good:'provisions',qty:11}));
+  p = send(p,flight(p,'yard'));
+  const atlas = send(p,{type:'hull',id:'atlas'});
+  expect(atlas.equipment).toEqual(['fusion','ion','plasma','hunter','shock']);
+  expect(atlas.ammo[7]).toBe(0);
+  expect(atlas.credits).toBe(p.credits - 16000 + 5600 + 3850);
+  expect(HULLS.atlas.cargo).toBeGreaterThan(HULLS.swift.cargo);
+  expect(HULLS.atlas.hp).toBeGreaterThan(HULLS.swift.hp);
+  reject(send(atlas,flight(atlas,'ruin')),{type:'equip',id:'singularity'});
+  const laden = book(send(atlas,{type:'buy',good:'alloys',qty:11}));
   expect(cargoUsed(laden)).toBe(15);
   reject(laden,{type:'hull',id:'kestrel'});
-  const quote = 5500 - 11200 - 1400 - 1855 - 3850;
+  const quote = 5500 - 5600 - 1400 - 1855 - 3850;
   expect(hullQuote(p,'kestrel')).toBe(quote);
   const q = send(p,{type:'hull',id:'kestrel'});
   expect(q.credits).toBe(p.credits - quote);
@@ -223,4 +236,110 @@ test('condition and resupply settle with the local dealer, never minting credits
   expect(patched.hp).toBe(25);
   expect(patched.credits).toBe(0);
   reject(patched,{type:'repair'});
+});
+
+const incident = (p, kind, subject) => ({kind, id:['v1',p.rev,kind,subject].join('/')});
+
+test('freelance credit belongs to the landing port, with separate identities for each recovered lot', () => {
+  const p = newPlayer();
+  const events = [
+    incident(p,'bounty','wing:v1:1/iron/1/D0'),
+    incident(p,'salvage','wreck:wing:v1:1/iron/1/D0'),
+    incident(p,'salvage','freight-pod'),
+    incident(p,'survey','western-shelf'),
+  ];
+  expect(events.map(e=>award(p,e))).toEqual([450,320,320,1100]);
+  expect(pendingCredits(p,events,'reach')).toBe(2190);
+  const leg = {...flight(p,'reach'),events,kills:1};
+  const q = send(p,leg);
+  expect(q.markets.pad.credits).toBe(p.markets.pad.credits);
+  expect(q.markets.reach.credits).toBe(p.markets.reach.credits - 2190);
+  expect(q.credits).toBe(p.credits + 2190);
+  expect(q.rep.reach).toBe(7);
+  expect(q.stats).toMatchObject({freelance:2190,surveys:1,bounties:1,salvage:2,earned:2190});
+  expect(q.discoveries).toEqual(['freight-pod','western-shelf']);
+  expect(treasury(q)).toBe(treasury(p));
+  reject(q,{...leg,to:'pad'});
+  for (const [kind,id] of [['survey','western-shelf'],['salvage','freight-pod']])
+    reject(q,{...flight(q,'pad'), events:[incident(q,kind,id)]});
+  // A different deployment may have its own wreck with the same simulation ID.
+  const r = send(q,{...flight(q,'pad'),events:[incident(q,'salvage','wreck:wing:v1:1/iron/1/D0')]});
+  expect(r.stats.salvage).toBe(3);
+  expect(r.credits).toBe(q.credits + 320);
+});
+
+test('invalid, stale, excess and mislabelled freelance evidence rejects the entire leg', () => {
+  const p = newPlayer();
+  const bounty = incident(p,'bounty','border:v1:1/false');
+  const leg = {...flight(p,'outpost'),kills:2};
+  const invalid = [bounty,bounty];
+  reject(p,{...leg,events:invalid});
+  reject(p,{...leg,events:[bounty],kills:0});
+  reject(p,{...leg,events:[bounty],lost:true});
+  reject(p,{...leg,events:{}});
+  for (const evt of [
+    {kind:'survey',id:'v1/1/survey/western-shelf'}, {kind:'cache',id:'v1/0/bounty/western-shelf'},
+    {kind:'cache',id:'v1/0/cache/assembly-crate',price:100}, {kind:'__proto__',id:'v1/0/__proto__/test'},
+    incident(p,'cache','unknown-place'), incident(p,'salvage','wreck:freight-pod'),
+    incident(p,'salvage','unverified'), incident(p,'survey','freight-pod'),
+    incident(p,'bounty','western-shelf'), incident(p,'bounty','x'.repeat(161)),
+    incident(p,'salvage','wreck:'), null,
+  ]) {
+    expect(award(p,evt)).toBeNull();
+    reject(p,{...leg,events:[bounty,evt]});
+  }
+  const q = book(p);
+  reject(q,{...flight(q),events:[incident(q,'survey','western-shelf')]});
+  const full = Array.from({length:MAX_EVENTS},(_,i)=>incident(p,'bounty','h'+i));
+  const settled = send(p,{...leg,events:full,kills:MAX_EVENTS});
+  expect(settled.stats.freelance).toBe(MAX_EVENTS * EVENT_PAY.bounty);
+  reject(p,{...leg,events:[...full,bounty],kills:MAX_EVENTS+1});
+});
+
+test('a recovery is installed free once at a compatible dealer or brokered if already fitted', () => {
+  const p = newPlayer();
+  const events = [incident(p,'cache','buried-light'),incident(p,'cache','assembly-crate')];
+  const q = send(p,{...flight(p,'magma'),events});
+  expect(q.recovered).toEqual(['singularity','ion']);
+  expect(equipmentPrice(q,'ion')).toBe(0);
+  expect(q.stats.caches).toBe(2);
+  reject(q,{type:'equip',id:'singularity'}); // incompatible hull
+  const r = send(q,{type:'equip',id:'ion'}); // no local stock required
+  expect(r.recovered).toEqual(['singularity']);
+  expect(r.credits).toBe(p.credits);
+  reject(r,{type:'equip',id:'ion'});
+  const s = send(r,{...flight(r,'outpost'),events:[incident(r,'survey','arch-wind'),
+    incident(r,'survey','opal-echo')]});
+  const swift = send(s,{type:'hull',id:'swift'});
+  const fitted = send(swift,{type:'equip',id:'singularity'});
+  expect(fitted.recovered).toEqual([]);
+  expect(fitted.ammo[7]).toBe(9);
+  expect(fitted.credits).toBe(swift.credits);
+  expect(treasury(fitted)).toBe(treasury(p));
+  const owner = send(p,{type:'equip',id:'ion'});
+  const duplicate = incident(owner,'cache','assembly-crate');
+  expect(award(owner,duplicate)).toBe(525);
+  const sold = send(owner,{...flight(owner,'pool'),events:[duplicate]});
+  expect(sold.credits).toBe(owner.credits + 525);
+  expect(sold.recovered).toEqual([]);
+  expect(sold.stats.caches).toBe(1);
+  expect(treasury(sold)).toBe(treasury(p));
+});
+
+test('finite port funds limit rewards, return-to-base needs an admissible departure record', () => {
+  const p = newPlayer();
+  p.markets.pad.credits = 100;
+  const leg = flight(p,'pad');
+  reject(p,leg);
+  reject(p,{...leg,returned:true,ticks:152});
+  reject(p,{...leg,returned:true,to:'pool'});
+  const events = [incident(p,'salvage','freight-pod')];
+  expect(pendingCredits(p,events,'pad')).toBe(100);
+  const q = send(p,{...leg,returned:true,events});
+  expect(q.stats.freelance).toBe(100);
+  expect(q.credits).toBe(p.credits + 100);
+  expect(q.markets.pad.credits).toBe(0);
+  expect(q.visited).toEqual(['pad']);
+  expect(q.day).toBe(1);
+  expect(treasury(q)).toBe(treasury(p));
 });

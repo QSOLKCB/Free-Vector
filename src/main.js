@@ -1,3 +1,4 @@
+import { cyclePort } from './career-flight.js';
 import { createDesk } from './career-desk.js';
 import { MISSIONS } from './under-missions.js';
 import { depthClearance } from './depths.js';
@@ -39,7 +40,7 @@ catch(e) {
 }
 const diagnostics=createDiagnostics();
 const photo=photoControls($('world'),opts,()=>{photoPending=true;},leavePhoto);
-const desk=createDesk($('port'),{setScreen,home,launch,seed:()=>opts.seed});
+const desk=createDesk($('port'),{setScreen,home,launch,seed:()=>opts.seed,portKey:()=>key('port')});
 function notice(message){
   clearTimeout(timer);
   $('notice').hidden=!message;
@@ -498,6 +499,15 @@ function action(name){
   }
   switch(name){
     case 'escape': case 'pause': pause(); break;
+    case 'port':
+      if(game.career){
+        if(game.career.mission)notice('Destination reserved by contract');
+        else{
+          cyclePort(game);
+          notice('Service gate · '+game.career.dock.name);
+        }
+      }
+      break;
     case 'camera': {
       const wasCockpit=cockpit;
       cockpit=!cockpit&&!cinematic;

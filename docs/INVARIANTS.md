@@ -4,7 +4,9 @@ The deterministic contract covers identical code, ruleset, world configuration, 
 
 | Contract | Check and scope |
 | --- | --- |
-| Flight and docking | [Direct and assigned routes](../tests/career-flight.test.js) exercise both handling profiles, the booked ring plane, field events, permitted loadouts and post-arrival quiescence. Career flights retain 120 Hz. |
+| Free Flight protection | [Reference inputs](../scripts/free-flight-contract.js) hash 57,600 ticks across 16 flights from the accepted tree. Compare pilot pose, motion, live squadrons, shots and events. This finite same-runtime check leaves qualitative judgement with the owner. |
+| Unbooked progress | [Continuous voyage](../scripts/career-voyage.js) uses flight inputs and port orders to reach all seven ports without an assignment. Every arrival is reopened and retried. [Independent checks](../tests/freelance-reference.test.js) separate bounty, salvage, survey and trade income. |
+| Flight and docking | [Direct and assigned routes](../tests/career-flight.test.js) exercise both handling profiles, gate planes including an unselected destination, field events, permitted loadouts and post-arrival quiescence. Career flights retain 120 Hz. |
 | Finite goods | Per commodity, opening stock plus recorded production equals all station holdings, personal cargo, sealed freight, scheduled transfers and cumulative consumption. [Independent endpoint calculations](../scripts/economy-corpus.js) also check credit and escrow movements. |
 | Settlement identity | A repeat at the same captain and revision must return the original receipt, a different payload must fail, and a stale contract cannot pay under a fresh revision. [Journal tests](../tests/pilot-log.test.js) also exercise write refusal, replay and import conflicts. |
 | Time | Integer 120 Hz ticks. Replay the five [mission traces](../evidence/fv-002/replay.json) at 30, 60, 144 and 165 Hz. A callback supplies at most 250 ms of simulation time |

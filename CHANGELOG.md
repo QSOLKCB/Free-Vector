@@ -2,7 +2,9 @@
 
 ## v0.5.1 candidate · FV-005B — The Independent Pilot
 
-- Added an optional career with seven Cinder Reach ports. Fly freight, survey, salvage or patrol assignments and dock by crossing the selected service ring.
+- Added an optional career with seven Cinder Reach ports. Roam with the existing Frontier director and dock wherever you choose. A booked flight instead reserves its assigned destination for freight, survey, salvage or patrol work.
+- Added cash bounties, wreck recovery, 25 geographical discoveries, local rumours and five recoverable equipment kits. Compare a tier-three Swift with the larger, tougher tier-two Atlas. Dealers stock different airframes and equipment around the world.
+- Compared the approved Free Flight implementation with the new build over [16 repeatable routes](evidence/fv-005b/free-flight.json).
 - Adapted captain, valuation, catalogue and controller logic from Vagrant Stars and market events from Ironwake. [Pinned sources, changes and tests](docs/OFFLINE-GAMES-CONVERGENCE.md).
 - Introduced finite stock, local treasuries, scheduled cargo, production, consumption and reserved contract rewards. Prices change with the port, day and inventory.
 - Added Swift and Atlas variants, exchange quotes, equipment tiers, repairs, resupply, faction standing, wealth ranks and an exportable local logbook. Failed flights restore the last dock.

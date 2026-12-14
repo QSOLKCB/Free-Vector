@@ -12,12 +12,16 @@
 | v0.4.0 | FV-004 — HOSTILE SKIES — THE LIVING WORLD | Fly five Arcade stages, an original rescue chapter and eight quick battles. Join regional patrols and convoy raids | Verify flight equivalence, encounter pacing, squadron limits, civilian outcomes, progression, offline flights and owner review |
 | v0.4.1 | FV-004B — THE ATMOSPHERIC FRONTIER | Fly through the cloud deck, fight in upper air, race Cloudbreak and traverse the experimental Glasswing Bore. Classic Atmospheric is optional | Compare protected handling and patrol timing, replay both profiles, qualify 800 m/s collision, check sealed geometry and collect owner feedback |
 | v0.5.0 | FV-005 — THE UNDERWORLD | Explore five mountain networks, fight two guardians, escape an alarm, and follow four linked Story missions | Check bidirectional crossings, identity-based mission settlement, manual and assisted handling, checkpoints, replay and offline flight. Owner PASS |
-| v0.5.1 | FV-005B — THE INDEPENDENT PILOT | Choose cargo, work a contract, fly between seven ports, dock and upgrade a ship | Check finite inventories and credit transfers, unique settlements, save interruption, portable restoration, flight continuity and owner review |
+| v0.5.1 | FV-005B — THE INDEPENDENT PILOT | Roam for bounties, survey readings, wrecks and rare gear. Trade, take optional jobs, dock at seven ports and upgrade a ship | Check finite inventories and credit transfers, unique settlements, save interruption, portable restoration, flight continuity and owner review |
 | v0.6.0 | FV-006 — ALIEN HORIZONS | Choose between distinct planetary environments | Check landmark and navigation readability in each environment |
 | v0.7.0 | FV-007 — CORPORATE SOVEREIGNTY | Build a multi-planet campaign from [the continuity record](docs/CORPOWARS-CONTINUITY.md). Carry progress between sorties with verified extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |
 | v0.8.0 | FV-008 — THE SPECTACLE | Fly through larger destruction effects with positional sound, reverb and enhanced lighting | Compare presentation tiers against identical simulation traces |
 | v0.9.0 | FV-009 — THE FLIGHT OBSERVATORY | Compare hardware presets, benchmark and inspect endurance runs | Publish sustained frame times, memory bounds and exact hardware |
 | v1.0.0 | FV-010 — THE FREE VECTOR | Complete the campaign from the standalone distribution | Verify full owner playthrough, package identity, notices and recovery |
+
+## Gameplay priority
+
+Keep Free Flight's accepted handling, encounter director, activity level and exploration choices intact. The independent career takes priority over additional scripted Story content. Ordinary ships, dealers, discoveries and jobs must remain available without campaign progress. Tune reward rates against short return flights and longer self-directed voyages. The next review should check whether the pilot has good reasons to return to each region and whether different ships remain worth flying. Preserve the existing Story and continuity for FV-007.
 
 ## Campaign direction
 

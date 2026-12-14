@@ -3,7 +3,7 @@
     "identicalRestore": true,
     "reset": true,
     "revisions": 1,
-    "sha256": "cf9503629a260d2966229aa537aa664b74694158e0c41c09635ecf8de8872503",
+    "sha256": "1e09905b9248014a545a9abe0e47e2499e1113b42e911433ca4c37c0cc25eb71",
     "tamperedBalance": "rejected"
   },
   "checkpoints": {},
@@ -21,5 +21,5 @@
     "height": 720,
     "width": 1280
   },
-  "zipSha256": "1c1a14ac501ac1ac04f8ef2b2095282952c8fab343e830192043a1d8e33a14c0"
+  "zipSha256": "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"
 }

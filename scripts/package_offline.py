@@ -60,11 +60,14 @@ Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
 
-Independent Pilot starts at Courier Deck. Try buying Machine Parts at the
-market, then accept the first courier job. Launch, fly level through the
-Meridian ring and sell your cargo. Your assignments, purchases and arrivals
-save at port. Leaving a flight restores the last port. Export your logbook
-before moving the game, clearing site storage or changing browsers.
+Independent Pilot starts at Courier Deck. Fly without a contract to collect
+bounties, salvage, survey readings and rare equipment. Look under Rumours
+for local leads. Try the Reach Observatory bearing for a first discovery.
+N cycles service gates. Cross any open ring to dock and claim earnings.
+For a trade run, buy Machine Parts, accept Priority freight, fly through
+Meridian's ring and sell your cargo. Select Peaceful for quiet trading.
+Leaving a flight restores the last port. Export your logbook before moving
+the game, clearing site storage or changing browsers.
 
 Choose The Underworld > Industrial Assault for a straight first pass. Hold
 Space to break the shutter and its defenders. Keep level along the lights.

@@ -55,7 +55,9 @@ function collect(g,previous){
     }
     clearMark(g,p.id);
     p.taken=true;
-    g.events.push({type:'pickup',kind:p.kind,id:p.id,name,pos:p.pos.slice(),weapon:id});
+    const receipt={type:'pickup',kind:p.kind,id:p.id,name,pos:p.pos.slice(),weapon:id};
+    if(p.wreck)receipt.wreck=p.wreck;
+    g.events.push(receipt);
   }
 }
 
@@ -177,6 +179,7 @@ function damage(g,t,amount,pos,weapon,ally=false){
     g.sites=Object.freeze(g.sites.filter(s=>s.id!==t.site));
   }
   const [x,y,z]=t.pos,ground=g.terrain.height(x,z);
+  if(g.career&&!g.career.mission&&t.air&&!ally)detail.bounty=true;
   g.events.push({...detail,type:'destroy',pos:t.pos.slice(),ground});
   if(t.kind==='fuel'||t.kind==='power'||t.kind==='mine'){
     c.queue.push({...detail,due:g.tick+(t.kind==='fuel'?27:43),pos:t.pos.slice(),ground});
@@ -190,7 +193,9 @@ function damage(g,t,amount,pos,weapon,ally=false){
     }
     const loot={scout:'shield',interceptor:'ammo',heavy:'weapon',guardian:'weapon'}[t.kind];
     cache(c,t.id,loot,t.pos.slice(),loot==='weapon'?(t.kind==='guardian'?7:5):0);
-    c.pickups.at(-1).salvage=true;
+    const drop=c.pickups.at(-1);
+    drop.salvage=true;
+    if(g.career&&!g.career.mission)drop.wreck='wreck:'+t.id;
   }else if(t.kind!=='drone'){
     const loot=({fuel:'fuel',power:'power',relay:'guard',mine:'ammo',radar:'shield',crystal:'weapon'})[t.kind]??'shield';
     cache(c,t.id,loot,[x,y,z],loot==='weapon'?7:0);

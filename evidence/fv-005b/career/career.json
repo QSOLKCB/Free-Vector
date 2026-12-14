@@ -3,12 +3,12 @@
     "pos": [
       14540,
       2270,
-      -16127.979166666635
+      -16146.06249999996
     ],
     "quality": "classic",
     "ruleset": 7,
     "speed": 330,
-    "tick": 2034
+    "tick": 2048
   },
   "checkpoints": {
     "accepted": {
@@ -19,15 +19,20 @@
       "day": 0,
       "hull": "kestrel",
       "missionId": "job:v1/49619/pad/1/courier/outpost",
-      "playerSha256": "32ab21c6fd063d8559004c9795a0b58d84f105d9c76f0b6e063c2443c4d98156",
+      "playerSha256": "db2fa5c511c168030b255bb6686967d6b282843dcdab65214cfee32257ad4eab",
       "rev": 2,
       "station": "pad",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 0,
         "flights": 0,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 0,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 0
       }
     },
@@ -39,15 +44,20 @@
       "day": 0,
       "hull": "kestrel",
       "missionId": null,
-      "playerSha256": "9d32de1be2d0390aa308d2d58e573c60c886db649bc3aeca8c6413acd5adcffc",
+      "playerSha256": "b5a6da6452049ce188902399fc07afc12883fcd7f40e0af4ab503605dfce2fde",
       "rev": 1,
       "station": "pad",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 0,
         "flights": 0,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 0,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 0
       }
     },
@@ -59,15 +69,20 @@
       "day": 1,
       "hull": "kestrel",
       "missionId": null,
-      "playerSha256": "00579136e6dfcf7d07632f755f5bee1c05bdd89802d0588c43c7277c76dab903",
+      "playerSha256": "661d0fbd28de4030b0952360301ae6ccfba2fcbaf82fdf1cc858e060c653fb18",
       "rev": 3,
       "station": "outpost",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 1880,
         "flights": 1,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 1,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 0
       }
     },
@@ -77,15 +92,20 @@
       "day": 1,
       "hull": "swift",
       "missionId": null,
-      "playerSha256": "7c5bd4f7452aab6e78ed8073e15e181eeca7712342f83a01b144d3469dc63d6e",
+      "playerSha256": "096000b7caf088c95c19cc722412ceef459b77ad96972134120522e3ec48e69a",
       "rev": 5,
       "station": "outpost",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 2375,
         "flights": 1,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 1,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 1
       }
     },
@@ -97,15 +117,20 @@
       "day": 0,
       "hull": "kestrel",
       "missionId": "job:v1/49619/pad/1/courier/outpost",
-      "playerSha256": "32ab21c6fd063d8559004c9795a0b58d84f105d9c76f0b6e063c2443c4d98156",
+      "playerSha256": "db2fa5c511c168030b255bb6686967d6b282843dcdab65214cfee32257ad4eab",
       "rev": 2,
       "station": "pad",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 0,
         "flights": 0,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 0,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 0
       }
     },
@@ -115,15 +140,20 @@
       "day": 1,
       "hull": "kestrel",
       "missionId": null,
-      "playerSha256": "23765fe032362d54e2c3264f616ce58cf370ad6d543bd709a7eae7b77acaf39d",
+      "playerSha256": "eeec1a1c593265118ed23f8c15c7eb995f05e4bb5c0c5a9fe2e5c142f965ac89",
       "rev": 4,
       "station": "outpost",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 2375,
         "flights": 1,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 1,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 1
       }
     },
@@ -133,15 +163,20 @@
       "day": 0,
       "hull": "kestrel",
       "missionId": null,
-      "playerSha256": "557a0bc7bf45819c36a7ad0c1388de859d9910288e1f514c081aed7ece938ead",
+      "playerSha256": "f1a22bcfdf7a700c43a25ed0d6fc3d38d136fdd310d53e23a2073bb8290c9d12",
       "rev": 0,
       "station": "pad",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 0,
         "flights": 0,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 0,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 0
       }
     },
@@ -151,15 +186,20 @@
       "day": 1,
       "hull": "swift",
       "missionId": null,
-      "playerSha256": "7c5bd4f7452aab6e78ed8073e15e181eeca7712342f83a01b144d3469dc63d6e",
+      "playerSha256": "096000b7caf088c95c19cc722412ceef459b77ad96972134120522e3ec48e69a",
       "rev": 5,
       "station": "outpost",
       "stats": {
+        "bounties": 0,
+        "caches": 0,
         "earned": 2375,
         "flights": 1,
+        "freelance": 0,
         "kills": 0,
         "losses": 0,
         "missions": 1,
+        "salvage": 0,
+        "surveys": 0,
         "trades": 1
       }
     }
@@ -180,7 +220,7 @@
     "kills": 0,
     "lost": false,
     "proof": "job:v1/49619/pad/1/courier/outpost",
-    "ticks": 2352,
+    "ticks": 2359,
     "to": "outpost",
     "type": "flight"
   },
@@ -203,14 +243,14 @@
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "requestedHardware": false,
   "screenshots": {
-    "approach.jpg": "0eb8e40e0988abae1cf483bc7e5b7d3672ee71df3eb0517fe0999970fb0b4f9a",
-    "contracts.jpg": "8183e047b5c63ed91411ddf91df9fdfa028e588b9c014912f95d7653b21cc0e8",
-    "courier-deck.jpg": "499c192dbde176ddf28467916057df32696668a851240c6778a3d059fae8f0a4",
-    "log.jpg": "3b414587f08780995086da98f8a9e2196c9ae78bb3fcc575924d7b70bdda7b45",
-    "market.jpg": "ada6608f057f9891efa6e87b55731d3b027d87f4514133c64ed1a760ccc6dad7",
-    "meridian.jpg": "b70a6815b67054b12a82435c47566a66dbc1d358816e80d5f511930ab6aece6d",
-    "outfit.jpg": "bbe687704d6419a55b5dd3171d03d03d5eddb1535f196ed5f72a65c8153ffb3e",
-    "shipyard.jpg": "d0e22f2cbc897bd29e20c05160c6b3ddbaeb0371ba313872b706692244931b19"
+    "approach.jpg": "7446256f88d3ace03182da204f9c070e8194949d92dc6a6865efd81007b74673",
+    "contracts.jpg": "8b8b371b1a9899f28cdcf5b3b3ed56111b85f692d021cfd0210bbfd488c1fc5f",
+    "courier-deck.jpg": "acfe2fbd4496e6f78d84ac5df55d02be53e1c2936fbe411b54a2cc7c58fb1e1a",
+    "log.jpg": "e76c64c50ea9cf8cba2768cf3915ecc85bfdf1664705713b104eb842b2e5cc3d",
+    "market.jpg": "38a02f952ada20efbad77d38d8a1e5066b7e02cc84ec69871a62f951ad2dcc7d",
+    "meridian.jpg": "7bea5f87a51bd116ddf902fe6573bc4e45abf6bf7d50a9b4caa3547d703684f3",
+    "outfit.jpg": "7eb38b0fdbd186e2f5592e6da197a08d8bf23659b2325bb81dd7b3099baa4e6d",
+    "shipyard.jpg": "b36a7a4edfbf8f33c38b6ec922bb73e0c475103f5ef959634b7a701f620cd64c"
   },
   "status": "PASS",
   "trace": {
@@ -219,15 +259,15 @@
       "pos": [
         14540,
         2270,
-        -17002.479166666635
+        -17001.31249999996
       ],
       "speed": 330,
       "status": "won",
-      "tick": 2352
+      "tick": 2359
     },
     "maxStep": 82.5,
     "maxTicks": 30,
-    "samples": 93,
+    "samples": 122,
     "start": {
       "pos": [
         14540,
@@ -245,5 +285,5 @@
     "height": 720,
     "width": 1280
   },
-  "zipSha256": "1c1a14ac501ac1ac04f8ef2b2095282952c8fab343e830192043a1d8e33a14c0"
+  "zipSha256": "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"
 }

@@ -4,7 +4,7 @@ import { showPort } from './port-ui.js';
 
 // Only the active flight can supply a docking action. Port menus can request
 // other transactions against the exact revision that priced the order.
-export function createDesk(root,{setScreen,home,launch,seed}){
+export function createDesk(root,{setScreen,home,launch,seed,portKey}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
   const log=pilotLog(storage);
@@ -67,7 +67,7 @@ export function createDesk(root,{setScreen,home,launch,seed}){
       const file=input.files[0];
       if(!file||!active)return;
       if(file.size>MAX_BYTES)return report('File exceeds the logbook limit.');
-      if(confirm('Replace the current pilot with this verified backup? Export first to keep both.'))
+      if(confirm('Check this backup and replace the current pilot if valid? Export first to keep both.'))
         change(async()=>log.restore(await file.text()),()=>show('overview',undefined,'Logbook restored.'),report);
     };
     input.click();
@@ -80,7 +80,7 @@ export function createDesk(root,{setScreen,home,launch,seed}){
     stop?.();
     const {player,entries}=log.snapshot, ticket=log.ticket;
     stop=showPort(root,{
-      player,receipts:entries,tab,to,message,volatile:!storage,
+      player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,
       selectTab:show,leave:()=>{if(!busy)home();},download,restore,reset,
       perform(action,next,destination){
         if(action.type==='flight')return;

@@ -1,6 +1,6 @@
 {
   "chromium": "151.0.7922.34",
-  "diagnostics": "1.1 FPS  883.30 ms/frame\n34 Hz  13.33 \u00b5s/tick\n108 calls  108355 triangles\n12 maps  ~6.84 MiB\n169 tiles  120 coarse  9 ahead\n6.24 MiB terrain  27 freed\nStream 39.50 ms  peak 39.50\nCache 469/1024  82.6% hits",
+  "diagnostics": "2.1 FPS  483.30 ms/frame\n62 Hz  13.33 \u00b5s/tick\n108 calls  108355 triangles\n12 maps  ~6.84 MiB\n169 tiles  120 coarse  11 ahead\n6.29 MiB terrain  27 freed\nStream 17.80 ms  peak 17.80\nCache 471/1024  82.5% hits",
   "errors": [],
   "externalRequests": [],
   "final": {
@@ -24,24 +24,24 @@
         "structureBoxes": 7682
       },
       "terrain": {
-        "buildMs": 840.2000000327826,
-        "builds": 205,
+        "buildMs": 140.2999999895692,
+        "builds": 207,
         "cache": {
-          "cacheBytes": 1921024,
-          "cacheChunks": 469,
+          "cacheBytes": 1929216,
+          "cacheChunks": 471,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8261411274065661,
-          "hits": 952834,
-          "misses": 200521
+          "hitRate": 0.8254159502540303,
+          "hits": 957726,
+          "misses": 202569
         },
         "chunks": 169,
         "disposed": 27,
-        "geometryBytes": 6543360,
+        "geometryBytes": 6591360,
         "lodChunks": 120,
-        "maxTransitionMs": 39.5,
-        "predictChunks": 9,
-        "transitionMs": 39.5
+        "maxTransitionMs": 17.799999997019768,
+        "predictChunks": 11,
+        "transitionMs": 17.799999997019768
       },
       "textureBytes": 7176112,
       "textures": 12,
@@ -49,14 +49,14 @@
       "under": null
     },
     "throttle": 1,
-    "tick": 306
+    "tick": 276
   },
-  "fullThrottleTick": 138,
+  "fullThrottleTick": 90,
   "initialSpeed": 155,
   "path": "/Free-Vector/?lab=1",
   "renderer": "SwiftShader",
-  "requests": 61,
+  "requests": 62,
   "scope": "Loopback HTTP source",
-  "sourceSha256": "28500d3d3dd59da03c1c54fd6687a76ef9620e25bf811e82a28a20ef280b067d",
+  "sourceSha256": "bcfcf7c09d6de9c7cbbfdcbec3d99cb89be72d2a203e075427eb3db015f48b52",
   "status": "PASS"
 }

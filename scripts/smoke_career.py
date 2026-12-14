@@ -23,10 +23,14 @@ from smoke_underworld import FLAGS
 OBSERVE = """() => {
   const r=window.courierTrace={samples:0,maxStep:0,maxTicks:0,discontinuities:0};
   function observe(){
-    const {mode,tick,pos,speed,status,screen}=flightReport();
+    const {mode,tick,pos,speed,status,screen,career,player}=flightReport();
     if(mode==='career' && (screen==='flying'||r.start)){
       const now={tick,pos,speed,status};
       r.start??=now;
+      // Taking a screenshot can occupy the host long enough to miss a
+      // survey fly-through. Observe its first visible frame on the page.
+      if(career.events?.length&&!r.pending)
+        r.pending={tick,pos,events:career.events,credits:career.pending,screen,action:career.action,player};
       if(r.end){
         const ticks=tick-r.end.tick;
         const delta=Math.hypot(...pos.map((x,i)=>x-r.end.pos[i]));
@@ -162,6 +166,8 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--quality", choices=("retro", "classic", "high", "ultra"), default="classic")
     extra = parser.add_mutually_exclusive_group()
+    extra.add_argument("--roam", action="store_true", help="Free hunt and dock away from the chosen marker")
+    extra.add_argument("--freelance", action="store_true", help="Find and bank a discovery without a contract")
     extra.add_argument("--backup", action="store_true", help="Exercise verified Logbook downloads and imports")
     extra.add_argument("--patrol", action="store_true", help="Fly the patrol scenario in smoke_patrol.py")
     parser.add_argument("--hd", action="store_true", help="Render at 1920 × 1080")
@@ -169,6 +175,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     viewport = {"width": 1920, "height": 1080} if args.hd else {"width": 1280, "height": 720}
+    scenario = next((n for n in ("backup", "patrol", "freelance", "roam") if getattr(args, n)), "career")
     report = dict(status="FAIL", offline=True, viewport=viewport, quality=args.quality, errors=[],
                   inputs="Playwright mouse and keys, no state edits or clock control",
                   requestedHardware=args.hardware, unexpectedRequests=[], screenshots={}, checkpoints={})
@@ -207,7 +214,13 @@ def main():
                 require(not any(sw in report["renderer"].lower() for sw in ("swiftshader", "llvmpipe")),
                         "Software fallback in desktop run")
             try:
-                if args.backup:
+                if args.roam:
+                    from smoke_roam import roam
+                    roam(page, args, report)
+                elif args.freelance:
+                    from smoke_freelance import fly_freelance
+                    fly_freelance(page, args, report, OBSERVE)
+                elif args.backup:
                     from smoke_logbook import check_backup
                     check_backup(page, report)
                 elif args.patrol:
@@ -225,8 +238,7 @@ def main():
     except Exception as exc:
         report["errors"].append(str(exc)[:1000])
     result = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
-    filename = "backup.json" if args.backup else "patrol.json" if args.patrol else "career.json"
-    (args.out / filename).write_text(result + "\n", encoding="utf-8")
+    (args.out / f"{scenario}.json").write_text(result + "\n", encoding="utf-8")
     print(report["status"], str(report["errors"])[:360])
     return int(report["status"] != "PASS")
 

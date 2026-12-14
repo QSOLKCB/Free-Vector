@@ -168,7 +168,7 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: '1.4.5'
-      - name: Trade, fly a courier contract and verify persistence offline
+      - name: Freelance, trade, fly contracts and verify persistence offline
         run: |
           python3 scripts/package_offline.py
           (cd dist && sha256sum --check ../evidence/fv-005b/*.zip.sha256)
@@ -179,3 +179,4 @@ jobs:
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/career"
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/patrol" --patrol
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/backup" --backup
+          "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/freelance" --freelance

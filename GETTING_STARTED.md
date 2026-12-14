@@ -4,7 +4,11 @@
 
 Extract **Free-Vector-v0.5.1-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
 
-**First pay day** · Choose **Independent Pilot**. Pick up Machine Parts at the market, leave at least four spaces in the hold and book Priority freight. Launch toward Meridian. Hold W without turning, cross the luminous ring and sell your personal cargo on arrival. Check the Shipyard for the Swift.
+**Fly on your own terms** · Choose **Independent Pilot → Take off & roam**. The first bearing points to Meridian. Frontier uses the existing encounter director. Press **N** to cycle bearings or choose a gate on the **M** chart. No booking is needed to explore, hunt, trade or recover salvage. Cross a ring to collect and save. To dock back at your home port, fly more than 600 m away first.
+
+**Follow a rumour** · From Courier Deck select **Reach Observatory**. Launch without a booking. The first survey signal is 4 km ahead at 2,270 m. Fly through, then dock to bank 1,100 credits. Look for the five rare equipment caches around facility approaches. [Discovery guide with spoilers](docs/DISCOVERIES.md)
+
+**First trade** · Choose **Independent Pilot**. Pick up Machine Parts at the market, leave at least four spaces in the hold and book Priority freight. Choose Peaceful for a quiet crossing. Launch toward Meridian. Hold W without turning, cross the luminous ring and sell your personal cargo on arrival. Check the Shipyard for the Swift.
 
 A career is local to the current browser and location. Export a JSON backup under **Logbook** before moving or replacing the game. Import it from the same tab in your new copy. The original world seed travels with the pilot. Use one active window per captain. **Return to port** restores the last checkpoint. Cancelling a contract is a separate action with a reputation penalty. See the [port guide](docs/PORT-GUIDE.md) and [flight guide](docs/PORT-FLIGHT.md).
 
@@ -104,6 +108,12 @@ uv run --no-project python scripts/package_offline.py
 ZIP=dist/Free-Vector-v0.5.1-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 (cd dist && sha256sum -c Free-Vector-v0.5.1-Offline.zip.sha256)
+bun scripts/logbook-endurance.js > dist/logbook.json
+cmp dist/logbook.json evidence/fv-005b/logbook.json
+bun scripts/career-voyage.js > dist/voyage.json
+cmp dist/voyage.json evidence/fv-005b/voyage.json
+bun scripts/free-flight-contract.js > dist/free-flight.json
+cmp dist/free-flight.json evidence/fv-005b/free-flight.json
 bun scripts/economy-corpus.js > dist/economy.json
 cmp dist/economy.json evidence/fv-005b/economy.json
 bun src/replay.js > dist/range.json
@@ -144,6 +154,17 @@ uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receip
 
 The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
 
+### Compare Free Flight with the accepted source
+
+Run from a checkout with the approved commit available locally. This runs the same measurements against a temporary copy, leaving the current branch in place.
+
+```sh
+original="$(mktemp -d)"
+git archive 88eb71bfae4b090ef73191e094ea3c0ab125f770 | tar -x -C "$original"
+bun scripts/free-flight-contract.js "$original" > dist/approved-flight.json
+cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
+```
+
 ## Exercise the packaged game
 
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
@@ -157,7 +178,9 @@ pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
 "${pilot[@]}" scripts/smoke_depth_audio.py --chromium "$CHROME" > dist/checks/depth-audio.json
 "${pilot[@]}" scripts/smoke_depth_chart.py "$ZIP" --chromium "$CHROME" --out dist/checks/chart
-"${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out dist/checks/patrol --patrol
+for activity in patrol freelance roam; do
+  "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out "dist/checks/$activity" "--$activity" || break
+done
 "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out dist/checks/backup --backup
 for check in career underworld atmosphere living browser mission regions; do
   "${pilot[@]}" "scripts/smoke_$check.py" "$ZIP" --chromium "$CHROME" --out "dist/checks/$check" || break

@@ -7,7 +7,7 @@ export const SLOT='fv.independent.v1';
 export const MAX_BYTES=2_000_000, MAX_ENTRIES=6000;
 // Leave space for scheduled freight and the arrival receipt, even if
 // the last order booked a contract. The limit never evicts old identities.
-const arrivalReserve=4096;
+const arrivalReserve=24000;
 const bytes=s=>new TextEncoder().encode(s).length;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const invalid=()=>{throw Error('Logbook verification failed. The previous save is untouched.');};

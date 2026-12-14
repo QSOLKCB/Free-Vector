@@ -26,22 +26,28 @@ export const FACTIONS = catalogue({
   foundry: {name: 'Foundry Guild', start: 0},
   reach: {name: 'Reach Survey', start: 0},
 });
+export const MAX_EVENTS = 64;
+export const EVENT_PAY = Object.freeze({bounty: 450, salvage: 320, survey: 1100, cache: 0});
+
 export const HULLS = catalogue({
-  kestrel: {name: 'Kestrel 07', hp: 100, cargo: 14, tier: 1, price: 5500, level: 1},
-  swift: {name: 'Swift', hp: 130, cargo: 24, tier: 2, price: 8000, level: 2},
-  atlas: {name: 'Atlas', hp: 175, cargo: 40, tier: 3, price: 16000, level: 3},
+  kestrel: {name: 'Kestrel 07', hp: 100, cargo: 14, tier: 1, price: 5500, level: 1,
+    ports: Object.freeze(Object.keys(PORTS))},
+  swift: {name: 'Swift', hp: 130, cargo: 24, tier: 3, price: 8000, level: 2,
+    ports: Object.freeze(['outpost', 'reach', 'ruin'])},
+  atlas: {name: 'Atlas', hp: 175, cargo: 40, tier: 2, price: 16000, level: 3,
+    ports: Object.freeze(['yard', 'pool', 'magma'])},
 });
-function kit(weapon, tier, price, unit) {
+function kit(weapon, tier, price, unit, ports) {
   const {name, capacity} = WEAPONS[weapon];
-  return {name, weapon, tier, price, unit, capacity, slot: weapon};
+  return {name, weapon, tier, price, unit, capacity, slot: weapon, ports: Object.freeze(ports)};
 }
 export const GEAR = catalogue({
-  ion: kit(2, 1, 750, 1),
-  plasma: kit(3, 1, 1400, 3),
-  fusion: kit(4, 1, 1100, 4),
-  hunter: kit(5, 2, 2000, 8),
-  shock: kit(6, 2, 2650, 12),
-  singularity: kit(7, 3, 5500, 30),
+  ion: kit(2, 1, 750, 1, ['pad', 'outpost', 'pool']),
+  plasma: kit(3, 1, 1400, 3, ['pad', 'yard', 'magma']),
+  fusion: kit(4, 1, 1100, 4, ['pad', 'yard', 'ruin']),
+  hunter: kit(5, 2, 2000, 8, ['outpost', 'reach']),
+  shock: kit(6, 2, 2650, 12, ['magma', 'yard']),
+  singularity: kit(7, 3, 5500, 30, ['ruin']),
 });
 export const tradeIn = price => Math.floor((7 * price + 5) / 10);
 export const LANES = catalogue({

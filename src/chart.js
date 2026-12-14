@@ -1,3 +1,4 @@
+import { cyclePort } from './career-flight.js';
 // North-up chart. Bounds use metres and the canvas uses logical HUD pixels.
 import {
   contactColor, pickupColor, pickupLabel, hostile, trafficGlyph, hostileColor, civilianColor, affiliation, objectivePriority, onStation,
@@ -65,7 +66,7 @@ function* combatSymbols(g,view,metresPerPixel) {
     if(Math.abs(x-view.x)>view.span/2)continue;
     let offset=stacked.has(x+','+z)?16*metresPerPixel:0;
     if(x+offset>view.x+view.span/2)offset=-offset;
-    const name=pickupLabel(p);
+    const name=p.wreck?'Wreck · '+pickupLabel(p):pickupLabel(p);
     yield {x:x+offset,z,pos:p.pos,name,pickup:p.id,label:name};
   }
 }
@@ -73,6 +74,24 @@ function* combatSymbols(g,view,metresPerPixel) {
 export function selectPoint(g,view,u,v,threshold) {
   const [x,z]=unproject(view,clamp(u,0,1),clamp(v,0,1));
   let nearest=null;
+  if(g.career&&!g.career.mission){
+    for(const item of [...g.career.gates,g.career.signal]){
+      if(!item)continue;
+      const [a,,b]=item.pos;
+      const d=Math.hypot(x-a,z-b);
+      const [u,v]=project(view,a,b);
+      if(d<=threshold&&u>=0&&u<=1&&v>=0&&v<=1){
+        nearest=item;
+        threshold=d;
+      }
+    }
+    if(nearest){
+      const pin={name:nearest.name,pos:nearest.pos.slice()};
+      if(nearest===g.career.signal)pin.discovery=nearest.id;
+      else pin.port=nearest.port;
+      return pin;
+    }
+  }
   const symbols=combatSymbols(g,view,threshold/13);
   for(const site of [...(g.sites||[]),...symbols,...portalSymbols(g)]){
     const d=Math.hypot(site.x-x,site.z-z);
@@ -233,13 +252,6 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
         }
       }
     }
-    if(g.career){
-      const {dock,cleared}=g.career;
-      const [x,y]=projectTarget(dock);
-      circle(x,y,13,'#092334',5);
-      circle(x,y,13,cleared?ice:amber,2);
-      if(hover&&Math.hypot(x-hover.x,y-hover.y)<=15)tooltip={name:dock.name+' · '+dock.pos[1]+' m',x,y};
-    }
     if(g.under&&objective&&!underground(g,objective.pos))diamond(...projectTarget(objective),10,amber);
     for(const marker of combatSymbols(g,view,view.span/side)){
       const [x,y]=at(marker.x,marker.z);
@@ -282,6 +294,27 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       const [x,y]=projectTarget(g.waypoint);
       diamond(x,y,10,ice);
       circle(x,y,3,ice,1,true);
+    }
+    if(g.career){
+      const {gates,dock,cleared,signal}=g.career;
+      let closest=13;
+      for(const gate of gates){
+        const [x,y]=projectTarget(gate);
+        if(!visible(x,y))continue;
+        const size=gate===dock?13:9;
+        circle(x,y,size,'#092334',5);
+        circle(x,y,size,gate===dock?(cleared?ice:amber):white,2);
+        const d=hover?Math.hypot(x-hover.x,y-hover.y):Infinity;
+        if(d<=closest){
+          closest=d;
+          tooltip={name:gate.name+' · '+gate.pos[1]+' m',x,y};
+        }
+      }
+      if(signal){
+        const [x,y]=projectTarget(signal);
+        diamond(x,y,9,mint,true);
+        if(hover&&Math.hypot(x-hover.x,y-hover.y)<=closest)tooltip={name:signal.name,x,y};
+      }
     }
     // Project the quaternion's forward axis onto the XZ map plane.
     const [a,b,d,e]=g.q;
@@ -349,7 +382,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     text('DRAG  Pan    SCROLL  Zoom',right,bottom-71,14,white);
     if(g.under){
       button('FACILITY MAP',right+203,bottom-59,135,37,()=>show(g.waypoint?.facility||g.under.near));
-      text('□ PORTAL  /  CLICK TO MARK',right,bottom-42,13,ice);
+      text(g.career&&!g.career.mission?'○ CHOOSE SERVICE GATE':'□ PORTAL  /  CLICK TO MARK',right,bottom-42,13,ice);
     }else text('CLICK  Set waypoint',right,bottom-45,14,white);
     text('ESC  Return to pause menu',right,bottom-11,14,ice);
 
@@ -399,8 +432,11 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(!drag||drag.id!==e.pointerId)return;
     if(e.type==='pointerup'){
       move(e);
-      if(!drag.moved&&hover.onMap)
-        game.waypoint=selectPoint(game,view,hover.u,hover.v,13*view.span/layout.wMap);
+      if(!drag.moved&&hover.onMap){
+        const pin=selectPoint(game,view,hover.u,hover.v,13*view.span/layout.wMap);
+        if(pin.port)cyclePort(game,pin.port);
+        else game.waypoint=pin;
+      }
     }
     drag=null;request();
   }

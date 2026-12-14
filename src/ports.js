@@ -11,5 +11,5 @@ export const PORTS=Object.freeze({
   reach:port('reach','Reach Observatory','rift','reach',1270,-6360),
   pool:port('pool','Water Lab','verdant','union',-12700,11200),
   magma:port('magma','Cinder Watch','ash','foundry',-13900,-11200),
-  ruin:port('ruin','Vacant Works','glass','reach',14500,12300)
+  ruin:port('ruin','Vacant Works','glass','reach',15550,12300)
 });

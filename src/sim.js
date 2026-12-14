@@ -54,7 +54,7 @@ export function createClassic(seed = 1, mode = 'training') {
 }
 
 export function createGame(seed = 1, mode = 'training', options={}) {
-  const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}=options;
+  const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density=mode==='career'?'frontier':'peaceful'}=options;
   const career=mode==='career',deep=mode==='underworld'||career;
   const bore=mode==='cavern',course=bore||mode==='cloudbreak';
   const atmospheric=options.atmosphere!==undefined||course||deep;
