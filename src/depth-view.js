@@ -182,7 +182,7 @@ function machinery(shared){
 export function createDepthView(scene,facilities,stone){
   const root=new T.Group(), atlas=stencils();
   root.name='Below Cinder Reach';
-  const shared={atlas:{value:atlas},stone:{value:stone},haze:{value:new T.Color()},density:{value:0},
+  const shared={graded:{value:false},skyTint:{value:new T.Color()},atlas:{value:atlas},stone:{value:stone},haze:{value:new T.Color()},density:{value:0},
     clock:{value:0},detail:{value:1},alarm:{value:0},lighting:{value:1},hero:{value:new V()},
     beam:{value:new V()},guide:{value:new V()},danger:{value:0},surge:{value:0}};
   const drive=machinery(shared);
@@ -193,7 +193,9 @@ export function createDepthView(scene,facilities,stone){
   root.add(drive.mesh);
   scene.add(root);
 
-  function update(g,camera,opts,flow){
+  function update(g,camera,opts,flow,airTint){
+    shared.graded.value=!!airTint;
+    if(airTint)shared.skyTint.value.copy(airTint);
     const {under:u}=g;
     const range=showRanges[opts.quality]??showRanges.high;
     shared.haze.value.copy(scene.fog.color).convertLinearToSRGB();

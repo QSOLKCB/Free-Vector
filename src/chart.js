@@ -1,3 +1,4 @@
+import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
 // North-up chart. Bounds use metres and the canvas uses logical HUD pixels.
 import {
@@ -183,7 +184,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       canvas.style.cursor=buttons.some(b=>inside(hover,b))?'pointer':'default';
       return;
     }
-    text('CINDER REACH',left,top-31,24,white);
+    text((PLANETS[g.career?.planet]??PLANETS.pad).name.toUpperCase(),left,top-31,24,white);
     text('N ↑   /   '+range(view.span)+' ACROSS',left+side,top-30,14,ice,'right');
     const traffic=g.combat?.density&&g.combat.density!=='peaceful';
     text(traffic?'MAP  /  '+g.combat.density.toUpperCase():'TACTICAL MAP',right,top-30,16,ice);

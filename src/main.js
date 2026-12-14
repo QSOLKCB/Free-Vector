@@ -1,3 +1,4 @@
+import { PLANETS } from './planets.js';
 import { cyclePort } from './career-flight.js';
 import { createDesk } from './career-desk.js';
 import { MISSIONS } from './under-missions.js';
@@ -453,7 +454,7 @@ function returnOption(){
   return game.career?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
 }
 function pause(){
-  panel('pause','Cinder Reach  /  '+game.seed,'Flight paused','',
+  panel('pause',(PLANETS[game.career?.planet]??PLANETS.pad).name+'  /  '+game.seed,'Flight paused','',
     [['Resume',fly,'resume'],...returnOption(),['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),['Settings',configure],['Main menu',home]]);
 }
 function result(){
@@ -581,7 +582,7 @@ function depthReport(){
     objective:game.living.objective});
 }
 window.flightReport=()=>({
-  player:structuredClone(desk.player()),career:structuredClone(game.career??null),
+  planet:game.career?.planet??null,player:structuredClone(desk.player()),career:structuredClone(game.career??null),
   under:depthReport(),
   screen,tick:game.tick,pos:[...game.pos],q:[...game.q],speed:game.speed,boosting:game.boosting,
   mode:game.mode,shield:game.shield,shots:game.shots.length,reason:game.reason,throttle:game.throttle,fuel:game.fuel,status:game.status,

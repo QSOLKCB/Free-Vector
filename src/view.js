@@ -4,6 +4,7 @@ import { createSettlements } from './settlements.js';
 import { obstacle } from './expedition.js';
 import { labEnabled, REFERENCE } from './lab.js';
 import { textureBytes } from './diagnostics.js';
+import { PLANETS } from './planets.js';
 import { createSky } from './sky.js';
 import { CLOUD_BASE, UPPER, CEILING } from './atmosphere.js';
 import { PULSE, HZ } from './sim.js';
@@ -148,7 +149,10 @@ export function createView(canvas) {
   sun.position.set(.55,.42,-.72);
   const fill = new T.DirectionalLight(0xffcfb4,1.15);
   fill.position.set(-.45,.6,.4);
-  scene.add(new T.HemisphereLight(0xd2efff,0x806050,1.75),sun,fill);
+  const ambient=new T.HemisphereLight(0xd2efff,0x806050,1.75);
+  scene.add(ambient,sun,fill);
+  let planet=PLANETS.pad,heading;
+  const horizon=new T.Color(),skyTint=new T.Color();
   const sky=createSky(scene);
   let ship=createShip(),hull='kestrel',leg,port;
   const glow=glowMap();
@@ -258,6 +262,23 @@ export function createView(canvas) {
       port?.dispose();
       leg=activeLeg;
       port=leg?createPortView(scene,leg):null;
+      planet=PLANETS[leg?.planet]??PLANETS.pad;
+      heading=leg?.gates.find(gate=>gate.port===leg.planet)?.normal;
+      horizon.set(planet.horizon);
+      skyTint.set(planet.sky).convertLinearToSRGB();
+      // Use bounced light to tie the airframe to the new environment.
+      // Restore all three lights on return to a historical mode.
+      const original=planet===PLANETS.pad;
+      ambient.color.set(0xd2efff);
+      ambient.groundColor.set(0x806050);
+      fill.color.set(0xffcfb4);
+      sun.color.set(0xffead0);
+      if(!original){
+        ambient.color.lerp(horizon,.48);
+        ambient.groundColor.lerp(tint.set(planet.land),.46);
+        fill.color.lerp(tint.set(planet.sky),.55);
+        sun.color.lerp(tint.set(planet.cloud),.53);
+      }
       const next=leg?.hull??'kestrel';
       if(hull!==next){
         ship.dispose();
@@ -384,12 +405,14 @@ export function createView(canvas) {
     const y=camera.position.y;
     const strato=air ? .75*T.MathUtils.smoothstep(y,CLOUD_BASE,UPPER+1300)
       +.25*T.MathUtils.smoothstep(y,UPPER,CEILING) : 0;
-    scene.fog.color.lerp(rim,strato);
+    if(planet===PLANETS.pad)scene.fog.color.lerp(rim,strato);
+    else scene.fog.color.lerp(horizon,.95).lerp(tint.set(planet.sky),strato*.62);
     scene.fog.density=.00024-.00014*strato;
-    terrain.update(camera,quality,flow,velocity.toArray(),air);
-    settlements?.update(camera,quality,flow);
-    const closed=depth?.update(g,camera,opts,flow)??false;
-    sky.update(camera,quality,flow,renderer,air,strato,closed);
+    terrain.update(camera,quality,flow,velocity.toArray(),air,planet);
+    const airTint=planet===PLANETS.pad?null:skyTint;
+    settlements?.update(camera,quality,flow,airTint);
+    const closed=depth?.update(g,camera,opts,flow,airTint)??false;
+    sky.update(camera,quality,flow,renderer,air,strato,closed,planet,heading);
     renderer.render(scene,camera);
   }
   function stats(){

@@ -1,3 +1,4 @@
+import { PLANETS } from './planets.js';
 import { shortKey } from './controls.js';
 import { airReport, CEILING } from './atmosphere.js';
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
@@ -100,7 +101,8 @@ export function instruments(canvas) {
     box(27,26,264,card);
     const title=g.mode==='living'?'Free flight':g.living?.title||OPERATIONS[g.mode]?.[0]||'Free flight';
     const prefix=g.under&&g.living.stage?g.living.stage+'/5  ·  ':'';
-    text(prefix+title.toUpperCase(),42,47,16,white,'left',232);
+    const caption=g.career?PLANETS[g.career.planet].name+' · '+(g.career.mission?.kind??'freelance'):prefix+title;
+    text(caption.toUpperCase(),42,47,16,white,'left',232);
     if(g.under?.inside){
       const u=g.under,f=u.facilities[u.near];
       text(f.rooms[u.node].name.toUpperCase(),42,74,14,ice,'left',158);

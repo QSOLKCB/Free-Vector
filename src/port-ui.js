@@ -2,6 +2,7 @@
 // A dock is a view over a validated captain. Requests leave through perform()
 // or depart(). Nothing in this module edits the captain, even for previews.
 import { PORTS } from './ports.js';
+import { PLANETS } from './planets.js';
 import { REGIONS } from './atlas.js';
 import { createWorld } from './terrain.js';
 import { portControls } from './port-controls.js';
@@ -45,6 +46,103 @@ const distance = (a,b) => (Math.hypot(...PORTS[a].pos.map((v,i) => v-PORTS[b].po
 function select(id,label,items,value,locked = false) {
   const options = items.map(([key,name]) => `<option value="${key}" ${key === value ? 'selected' : ''}>${name}</option>`).join('');
   return `<label class="pd-label">${label}<select id="port-${id}" ${locked?'disabled':''}>${options}</select></label>`;
+}
+
+// The same seven destinations can be previewed repeatedly while trading.
+// Paint each miniature lazily, with its flight palette and a private noise
+// field. No renderer, animation clock or pilot state is needed at the dock.
+const portraits = new Map();
+function portrait(id) {
+  if (portraits.has(id)) return portraits.get(id);
+  const {sky,zenith,horizon,accent,land,style}=PLANETS[id];
+  const sheet=document.createElement('canvas');
+  sheet.width=600;
+  sheet.height=240;
+  const c=sheet.getContext('2d');
+  let seed=ports.findIndex(p=>p.id===id)+1;
+  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const field=Float32Array.from({length:4096},random);
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const at=(x,y)=>field[(x&63)+64*(y&63)];
+  function noise(x,y) {
+    const i=Math.floor(x),j=Math.floor(y),f=x-i;
+    return mix(mix(at(i,j),at(i+1,j),f),mix(at(i,j+1),at(i+1,j+1),f),y-j);
+  }
+  const x=368,y=194,r=176;
+  const glow=c.createRadialGradient(x,y,r,x,y,335);
+  glow.addColorStop(0,horizon);
+  glow.addColorStop(.09,sky);
+  glow.addColorStop(.56,zenith);
+  glow.addColorStop(1,'#051222');
+  c.fillStyle=glow;
+  c.fillRect(0,0,sheet.width,sheet.height);
+  c.fillStyle='white';
+  for(let i=0;i<210;i++){
+    c.globalAlpha=random();
+    const size=.7+random()*2;
+    c.fillRect(random()*sheet.width,random()*sheet.height,size,size);
+  }
+  c.globalAlpha=1;
+  function rings(start){
+    c.save();
+    c.translate(x,y);
+    c.rotate(-.27);
+    c.scale(1,.21);
+    c.strokeStyle=horizon;
+    for(let n=205;n<283;n+=3){
+      if(n>250&&n<260)continue;
+      c.lineWidth=2.7;
+      c.globalAlpha=.16+random()*.61;
+      c.beginPath();c.arc(0,0,n,start,start+Math.PI);c.stroke();
+    }
+    c.restore();
+  }
+  if(style==='rings')rings(Math.PI);
+  if(style==='twins'||style==='eclipse'){
+    for(const [u,v,radius] of style==='twins'?[[510,47,25],[551,72,13]]:[[490,65,46]]){
+      const light=c.createRadialGradient(u+radius*.28,v+radius*.36,0,u,v,radius);
+      light.addColorStop(0,'#030918');
+      light.addColorStop(.94,style==='twins'?accent:'#120916');
+      light.addColorStop(1,horizon);
+      c.fillStyle=light;
+      c.beginPath();c.arc(u,v,radius,0,2*Math.PI);c.fill();
+    }
+  }
+  const colours=[land,sky,accent,horizon].map(hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
+  const frame=c.getImageData(0,0,sheet.width,sheet.height);
+  for(let j=y-r;j<sheet.height;j++)for(let i=x-r;i<=x+r;i++){
+    const a=(i-x)/r,b=(j-y)/r;
+    const z=Math.sqrt(1-a*a-b*b);
+    if(!(z>0))continue;
+    // Project bands on a sphere and light the upper left limb.
+    const u=4*a+z,v=7*b-2*a+noise(u,5*b);
+    const f=noise(u,v)*.5+noise(3*u,4*v)*.25+noise(8*u,14*v)*.16+random()*.09;
+    const clouds=Math.min(1,Math.max(0,5*(f-.48)));
+    const light=Math.max(0,-.7*a-.56*b+.13*z);
+    const rim=(1-z)**4;
+    const pixel=4*(i+j*sheet.width);
+    for(let k=0;k<3;k++){
+      const rock=mix(colours[0][k],colours[1][k],f);
+      const vapour=mix(rock,colours[2][k],clouds);
+      frame.data[pixel+k]=vapour*(.09+1.5*light)+rim*colours[3][k]*(.35+light);
+    }
+  }
+  c.putImageData(frame,0,0);
+  if(style==='rings')rings(0);
+  const url=sheet.toDataURL();
+  portraits.set(id,url);
+  return url;
+}
+
+function preview(id) {
+  const planet=PLANETS[id];
+  return `<div class="pd-world" data-world="${id}" aria-live="polite">
+    <img alt="" src="${portrait(id)}">
+    <div><b class="pd-label">Launch world</b>
+      <strong class="pd-world-name">${text(planet.name)}</strong>
+      <p>${text(planet.description)}</p>
+    </div>
+  </div>`;
 }
 
 // One north-up, non-authoritative shaded relief per seed, using the tactical
@@ -160,7 +258,7 @@ export function showPort(root,{
     },trial.ok?'':trial.text,cls);
   }
   const destination=()=>select('destination',job?'Contract destination':tab==='market'?'Compare resale at':'First bearing · '+text(portKey)+' cycles ports in flight',
-    destinations.map(s=>[s.id,s.name+' · '+distance(here.id,s.id)]),to,!!job);
+    destinations.map(s=>[s.id,s.name+' · '+PLANETS[s.id].name+' · '+distance(here.id,s.id)]),to,!!job);
 
   function overview() {
     const next=PORTS[to];
@@ -171,6 +269,7 @@ export function showPort(root,{
     if(job?.qty)cargo+=`<span class="pd-sun">${GOODS[job.good].name} × ${job.qty} · sealed</span>`;
     return `<div class="pd-overview">
       <div class="pd-plot">
+        ${preview(to)}
         ${chart(p,to)}
         <div class="pd-row pd-trace">
           ${metric('Docked',here.name)}<span class="pd-route">➝</span>${metric(REGIONS[next.region],next.name)}
@@ -192,7 +291,7 @@ export function showPort(root,{
             ${button('board','Contracts →',()=>selectTab('contracts',to))}</div>
           </div>
           <div class="pd-row pd-rates">${metric('Bounty',credits(EVENT_PAY.bounty))}${metric('Salvage',credits(EVENT_PAY.salvage))}${metric('Survey',credits(EVENT_PAY.survey))}</div>`}
-        <p>${job?'Fly through the destination ring to dock and save. '+(job.kind!=='courier'?'Clear the objective first.':''):'No contract needed. Fly through any port ring to cash in and save.'}</p>
+        <p>${job?'Fly through the destination ring to dock and save. '+(job.kind!=='courier'?'Clear the objective first.':''):'Your first bearing sets the world for this flight. Dock at any ring to cash in and save.'}</p>
         ${button('depart',(job?'Launch · '+next.name:'Take off &amp; roam')+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg>',()=>depart(to,prefs.density,prefs.handling),'','primary')}
       </div>
     </div>
@@ -207,7 +306,7 @@ export function showPort(root,{
     return `<div class="pd-row pd-title">
       <div><strong>${source.name} · ${count} / ${reports.length} found</strong>
         <p>${REGIONS[source.region]} · Fly through a signal to claim it in open flight.</p></div>
-      <div class="pd-row">${select('source','Rumours from',ports.map(s=>[s.id,s.name]),source.id)}
+      <div class="pd-row">${select('source','Rumours from',ports.map(s=>[s.id,s.name+' · '+PLANETS[s.id].name]),source.id)}
         ${!job?button('plot',source===here?'Prepare flight →':'Set bearing →',()=>selectTab('overview',source===here?to:source.id)):''}
       </div>
     </div>
@@ -234,7 +333,7 @@ export function showPort(root,{
           <div class="pd-row"><b class="pd-label">${j.kind} · ${FACTIONS[j.faction].name}</b><strong class="pd-sun">${credits(j.reward)}</strong></div>
           <strong>${j.name}</strong>
           <p>${j.description} ${j.kind==='patrol'?'Includes combat in Peaceful.':''}</p>
-          <div class="pd-row pd-last"><span>${PORTS[j.to].name} · ${distance(here.id,j.to)}</span>
+          <div class="pd-row pd-last"><span>${PORTS[j.to].name} · ${PLANETS[j.to].name} · ${distance(here.id,j.to)}</span>
             ${job?button('abandon','Cancel job',()=>{
               if(confirm('Cancel '+j.name+'? You forfeit payment and lose up to 4 reputation with '+FACTIONS[j.faction].name+'.'))perform({type:'abandon'},tab,to);
             }):button('accept-'+i,'Accept',()=>perform(take,'overview',j.to),reason.ok?'':reason.text)}
@@ -350,7 +449,7 @@ export function showPort(root,{
   };
   root.innerHTML=`<div class="pd-deck">
     <div class="pd-mast">
-      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[here.faction].name}</b><h2>${here.name}</h2></div>
+      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[here.faction].name}</b><h2>${here.name} <span>/ ${PLANETS[here.id].name}</span></h2></div>
       <div class="pd-row pd-stats">
         ${metric('Level '+levelOf(p),hull.name)}
         ${metric('Hull',p.hp+' / '+hull.hp)}

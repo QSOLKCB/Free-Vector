@@ -1,0 +1,15 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "offline": true,
+  "previous": "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0",
+  "priorLogSha256": "7a1fc203bc694825480cab0c10e82ed134f651eec0949ccde838880d04327c35",
+  "screenshots": {
+    "chart.jpg": "6592d3a472eb7002931ac973556f8974080b5d4221da8a057b3d610700684d8d",
+    "cockpit.jpg": "fa54c3efe66e64ccd3517337bcc502829d63d614fb5e22d8ac234f1e9448ae77"
+  },
+  "status": "PASS",
+  "unchangedBooking": true,
+  "unexpectedRequests": [],
+  "zipSha256": "8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e"
+}

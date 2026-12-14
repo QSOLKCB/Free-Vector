@@ -60,6 +60,10 @@ Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
 
+Independent Pilot now previews a planet for each route. Try Meridian for
+Iskra’s aurora or Vacant Works for the Noctis night sky. Your initial
+bearing sets the planet for this flight. Diversions only move the marker.
+
 Independent Pilot starts at Courier Deck. Fly without a contract to collect
 bounties, salvage, survey readings and rare equipment. Look under Rumours
 for local leads. Try the Reach Observatory bearing for a first discovery.

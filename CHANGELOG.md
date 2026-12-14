@@ -1,6 +1,13 @@
 # Changelog
 
-## v0.5.1 candidate · FV-005B — The Independent Pilot
+## v0.5.2 candidate · Independent Pilot — Planetary skies
+
+- Added six planetary variations alongside the original Cinder Reach. Each port previews its route’s atmosphere in the concourse. The HUD, pause screen and tactical chart identify the current world.
+- Introduced procedural auroras, twin moons, a binary sunset, a lagoon moon, a solar eclipse and a star field. Local haze, rock, water, cloud and aircraft lighting vary with the route.
+- The initial bearing or booked destination sets the look at launch. Diversions keep the sky stable. Existing terrain geometry, service gates, logbooks, contracts, flight controls and other modes are unchanged.
+- Added a [packaged browser flight check](scripts/smoke_planets.py) covering all seven looks, a mid-flight diversion, actual docking, discarded flights and return to Free Flight.
+
+## v0.5.1 · FV-005B — The Independent Pilot
 
 - Added an optional career with seven Cinder Reach ports. Roam with the existing Frontier director and dock wherever you choose. A booked flight instead reserves its assigned destination for freight, survey, salvage or patrol work.
 - Added cash bounties, wreck recovery, 25 geographical discoveries, local rumours and five recoverable equipment kits. Compare a tier-three Swift with the larger, tougher tier-two Atlas. Dealers stock different airframes and equipment around the world.

@@ -6,19 +6,25 @@
 
 # Free-Vector
 
-**FV-005B · The Independent Pilot · v0.5.1 candidate**
+**The Independent Pilot · Planetary skies · v0.5.2 candidate**
+
+Pick a destination on the concourse to preview its planet. Fly to **Meridian** under Iskra’s aurora, **Transfer Yard** beneath the twin moons of Vesper or **Cinder Watch** during Brimstone’s eclipse. [Compare all seven skies](docs/PORT-GUIDE.md#choose-a-sky).
+
+| Iskra | Vesper | Brimstone |
+| --- | --- | --- |
+| ![Aurora](evidence/planetary-skies/outpost.jpg) | ![Twin moons](evidence/planetary-skies/yard.jpg) | ![Eclipse](evidence/planetary-skies/magma.jpg) |
 
 Start on Courier Deck with a Kestrel 07 and 2,500 credits. Choose **Independent Pilot → Take off & roam** to launch directly into Frontier patrols. Earn bounties, collect wreckage and hunt for 25 discoveries across Cinder Reach. **N** cycles port bearings. You can fly off course and cash in at any service ring.
 
 For a first find, set your bearing to **Reach Observatory** and launch without a contract. Stay level for the turquoise survey signal about 4 km out. Dock at Reach, check your standing and open **Rumours** for the next lead.
 
-![The Independent Pilot route chart and trading desk](evidence/fv-005b/career/courier-deck.jpg)
+![The Independent Pilot route chart and trading desk](evidence/planetary-skies/career/courier-deck.jpg)
 
 **For a trade run**, choose **Independent Pilot → Market**. Buy one unit of Machine Parts. In **Contracts**, accept **Priority freight**. Launch and fly straight through the illuminated service gate. Your fee arrives on docking. Open Meridian’s market to sell your own cargo. **Logbook → Export save** keeps a portable backup.
 
-[First voyage](docs/PORT-GUIDE.md) · [Finding hidden equipment](docs/DISCOVERIES.md) · [Docking and patrols](docs/PORT-FLIGHT.md) · [Economy](docs/ECONOMY.md) · [OFFLINE-GAMES reuse](docs/OFFLINE-GAMES-CONVERGENCE.md) · [Review flights and evidence](evidence/fv-005b/README.md)
+[First voyage](docs/PORT-GUIDE.md) · [Finding hidden equipment](docs/DISCOVERIES.md) · [Docking and patrols](docs/PORT-FLIGHT.md) · [Economy](docs/ECONOMY.md) · [OFFLINE-GAMES reuse](docs/OFFLINE-GAMES-CONVERGENCE.md) · [Review flights and evidence](evidence/planetary-skies/README.md)
 
-![Approach to Meridian in the offline build](evidence/fv-005b/career/approach.jpg)
+![Approach to Meridian in the offline build](evidence/planetary-skies/career/approach.jpg)
 
 ## The Underworld
 
@@ -119,7 +125,7 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 **Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). **FV-005B awaits owner review.** The historical GPU measurements cover only FV-004B.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. The new skies await owner review. The historical GPU measurements cover only FV-004B.
 
 ## Development
 
