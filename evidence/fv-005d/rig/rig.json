@@ -1,0 +1,46 @@
+{
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "flight": {
+    "cockpit": true,
+    "q": [
+      0,
+      -0.11039950191687986,
+      0,
+      0.9938872923910965
+    ],
+    "shots": 0,
+    "throttle": 1,
+    "tick": 365
+  },
+  "inputs": "Synthetic raw Gamepad API, real controls panel, pointer, keyboard and browser flight",
+  "offline": true,
+  "physical": "NOT RUN",
+  "profile": {
+    "devices": 3,
+    "malformed": "rejected",
+    "pedalOutput": 0.25,
+    "restored": true,
+    "sha256": "f4262fb84810a3b6b97fec14dac074549eb22eb54f19213a244ef882c600e899"
+  },
+  "quality": "retro",
+  "reconnect": {
+    "freshShots": 3,
+    "heldShots": 0
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "buttons.jpg": "2e85ba6e562321a5d4f3bcd9e21d3f2f2fdd893251141b7681c061fa3a127d9a",
+    "calibration.jpg": "44c1338b7632a38ba08b3f13170820c07d3c827165b70bee0252ab1f14d60f57",
+    "rig-flight.jpg": "32323565b24032686f8e99a179556012ce51ec135fd9b72556b0678206faaa09"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51"
+}

@@ -4,6 +4,7 @@ export const defaults = {
   up:'ArrowUp', down:'ArrowDown', left:'ArrowLeft', right:'ArrowRight',
   bankLeft:'KeyA', bankRight:'KeyD', faster:'KeyW', slower:'KeyS',
   yawLeft:'KeyQ', yawRight:'KeyE', fire:'Space', boost:'ShiftLeft', camera:'KeyV', map:'KeyM', port:'KeyN',
+  prev:'BracketLeft',next:'BracketRight',
   secondary:'KeyF', alternate:'KeyX', photo:'KeyP', hud:'KeyH',
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Digit'+(i+1)]))
 };
@@ -11,10 +12,11 @@ export const labels = {
   up:'Pitch up',down:'Pitch down',left:'Turn left',right:'Turn right',bankLeft:'Roll left',bankRight:'Roll right',
   faster:'Throttle up',slower:'Throttle down',yawLeft:'Yaw left',yawRight:'Yaw right',
   fire:'Primary fire',boost:'Afterburner',camera:'Camera',map:'Map', port:'Next port (freelance)',
+  prev:'Previous weapon',next:'Next weapon',
   secondary:'Secondary fire',alternate:'Assign secondary (hold)',photo:'Photo mode',hud:'Show / hide HUD',
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Select slot '+(i+1)]))
 };
-export const shortKey = code => code.replace(/^Key|^Digit|^Arrow/,'').replace(/^ShiftLeft$/,'Shift');
+export const shortKey = code => code.replace(/^Key|^Digit|^Arrow/,'').replace(/^ShiftLeft$/,'Shift').replace(/^BracketLeft$/,'[').replace(/^BracketRight$/,']');
 export function padInput(pad) {
   const axis=i=>{
     const a=pad?.axes[i] || 0;
@@ -117,6 +119,11 @@ export function inputs(canvas,opts,action) {
       held.add(e.code);
       if(e.code===opts.keys.fire) tap=true;
       if(e.code===opts.keys.secondary) altTap=true;
+      if(e.code===opts.keys.prev||e.code===opts.keys.next){
+        const direction=e.code===opts.keys.next?1:-1;
+        if(held.has(opts.keys.alternate))cycleSecondary=direction;
+        else cycle=direction;
+      }
       for(let n=1;n<=7;n++) if(e.code===opts.keys['slot'+n]){
         if(held.has(opts.keys.alternate)) selectSecondary=n;
         else select=n;
@@ -160,7 +167,7 @@ export function inputs(canvas,opts,action) {
       const diff=(a,b)=>Number(edges.has(a))-Number(edges.has(b));
       const cmd={cycle:diff('next','prev'),cycleSecondary:diff('nextSecondary','prevSecondary'),
         fire:edges.has('fire'),secondary:edges.has('secondary'),boost:edges.has('boost')};
-      for(let n=1;n<=7;n++){
+      for(let n=1;n<=13;n++){
         if(edges.has('slot'+n))cmd.select=n;
         if(edges.has('secondary'+n))cmd.selectSecondary=n;
       }

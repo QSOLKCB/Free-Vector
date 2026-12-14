@@ -1,5 +1,6 @@
 // Physical envelopes, independent of scene visibility. See docs/COLLISION.md.
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
+import { ENVELOPES } from './fleet-geometry.js';
 import { CELL } from './terrain.js';
 
 // Local metres. The core covers the nacelles. Mirrored pieces cover the fins,
@@ -138,12 +139,12 @@ function prism(p, q, r) {
 }
 const sea = { faces: [Y], edges: [], range: () => [-Infinity, 0] };
 
-function nearby(terrain, boxes, a, b) {
+function nearby(terrain, boxes, a, b, broad) {
   const result = [];
-  const floor = Math.min(a[1], b[1]) - BROAD;
+  const floor = Math.min(a[1], b[1]) - broad;
   if (floor <= 0) result.push(sea);
-  const start = i => Math.floor((Math.min(a[i], b[i]) - BROAD) / CELL);
-  const end = i => Math.floor((Math.max(a[i], b[i]) + BROAD) / CELL);
+  const start = i => Math.floor((Math.min(a[i], b[i]) - broad) / CELL);
+  const end = i => Math.floor((Math.max(a[i], b[i]) + broad) / CELL);
   for (let i = start(0); i <= end(0); i++) {
     for (let j = start(2); j <= end(2); j++) {
       const u = terrain.knot(i, j), v = terrain.knot(i + 1, j);
@@ -155,8 +156,8 @@ function nearby(terrain, boxes, a, b) {
       if (Math.max(t, v, w) >= floor) result.push(prism([x + CELL, t, z + CELL], q, r));
     }
   }
-  for (const box of candidates(boxes, a, b, BROAD)) {
-    if (slab(box, relative(box,a), b, BROAD) !== null) {
+  for (const box of candidates(boxes, a, b, broad)) {
+    if (slab(box, relative(box,a), b, broad) !== null) {
       result.push({
         structure: true, faces: BASIS, edges: BASIS, delta: box.delta,
         range: axis => [support(axis, box.max, box.min), support(axis, box.min, box.max)],
@@ -168,7 +169,7 @@ function nearby(terrain, boxes, a, b) {
 
 // Continuous separating-axis test for fixed orientation and linear movement.
 // All pieces share the same axes. Project the static object only once per axis.
-function sweepPieces(object, axes, a, velocity, pad, start, finish) {
+function sweepPieces(object, axes, a, velocity, pad, start, finish, pieces) {
   const tests = [];
   function project(axis) {
     if (!dot(axis, axis)) return;
@@ -186,7 +187,7 @@ function sweepPieces(object, axes, a, velocity, pad, start, finish) {
     }
   }
   let earliest = Infinity;
-  piece: for (const { min, max } of HULL) {
+  piece: for (const { min, max } of pieces) {
     let enter = start, exit = Math.min(earliest, finish);
     for (const { local, lo, hi, speed } of tests) {
       const left = lo - support(local, min, max), right = hi - support(local, max, min);
@@ -206,14 +207,19 @@ function sweepPieces(object, axes, a, velocity, pad, start, finish) {
 // The path is a linear centre and shortest-arc SLERP. Freeze each interval at
 // its middle orientation, then thicken every box enough to contain its entire
 // rotation. Each translation is swept, including both interval endpoints.
-export function hullSweep(terrain, boxes, a, b, oldQ, newQ) {
+export function hullSweep(terrain, boxes, a, b, oldQ, newQ, hull) {
   let first = terrain.sweep(a, b, 8) ?? Infinity;
   let kind = 'terrain';
-  const objects = nearby(terrain, boxes, a, b);
+  const shape = ENVELOPES[hull];
+  const radius = shape?.radius ?? RADIUS;
+  // At an interval of 0.02 radians the rotated midpoint needs at most
+  // 2R sin(.005) per face. Inflate the sphere by the diagonal of that pad.
+  const broad = shape ? radius * 1.018 + .0001 : BROAD;
+  const objects = nearby(terrain, boxes, a, b, broad);
   if (objects.length && first > 0) {
     const from = new Quaternion().fromArray(oldQ), to = new Quaternion().fromArray(newQ);
     const angle = from.angleTo(to), count = Math.max(1, Math.ceil(angle / MAX_ARC));
-    const pad = 2 * RADIUS * Math.sin(angle / (4 * count)) + .00001;
+    const pad = 2 * radius * Math.sin(angle / (4 * count)) + .00001;
     const velocity = minus(b, a);
     for (let i = 0; i < count && i / count < first; i++) {
       const q = new Quaternion().slerpQuaternions(from, to, (i + .5) / count);
@@ -221,7 +227,7 @@ export function hullSweep(terrain, boxes, a, b, oldQ, newQ) {
       for (const object of objects) {
         const origin = relative(object,a);
         const speed = object.delta ? minus(velocity,object.delta) : velocity;
-        const t = sweepPieces(object, axes, origin, speed, pad, i / count, (i + 1) / count);
+        const t = sweepPieces(object, axes, origin, speed, pad, i / count, (i + 1) / count, shape?.boxes ?? HULL);
         if (t < first) {
           first = t;
           kind = object.structure ? 'structure' : 'terrain';

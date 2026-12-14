@@ -1,0 +1,33 @@
+{
+  "format": "free-vector.shipyard.v1",
+  "scope": "Synthetic funded docks, v2 transactions and synthetic courier arrivals. No pilot saves, real-time duration or physical flights.",
+  "status": "PASS",
+  "seeds": 1000,
+  "completed": 1000,
+  "accepted": {
+    "hull": 2000,
+    "buyShip": 1000,
+    "switch": 2000,
+    "store": 1230,
+    "retrieve": 1230,
+    "resupply": 968,
+    "sellKit": 1230,
+    "equip": 4176
+  },
+  "rejected": {
+    "owned": 2000,
+    "missing": 4000,
+    "full": 1032,
+    "cash": 1000,
+    "location": 2768,
+    "tier": 105,
+    "duplicate": 149,
+    "slot": 55,
+    "mounts": 7
+  },
+  "sealed": 22000,
+  "comparisons": 24950,
+  "failures": [],
+  "matrix": 260,
+  "sha256": "8c57cd8ce97ca98a7f07e9a308d613d12975fd13243cf1d2abd6a02781512c8a"
+}

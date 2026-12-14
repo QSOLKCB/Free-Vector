@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "Synthetic entry limits, one booked arrival and boundary retries",
+  "seed": 49619,
+  "sourceEntries": 6000,
+  "entries": 7200,
+  "migration": {
+    "operation": "fleet:v1-to-v2",
+    "source": "fv.independent.v1",
+    "through": 6000,
+    "sourceSha256": "e6285989053e74c1e480da8b798f60529c2da9ffff038e2d0dab34b7d8c9e58a",
+    "stateSha256": "2efacc9f9d6fa1d2a7ce952fe0a9a6f5879b5e7e7f80ec3e88ea33af442fbfcd"
+  },
+  "sourceBytes": 902957,
+  "finalBytes": 1066120,
+  "retriedRevisions": [
+    0,
+    5999,
+    6000,
+    7197,
+    7198,
+    7199
+  ],
+  "writes": 2,
+  "settled": 1,
+  "sha256": "9c015dd94f633618fb7232392589af23dbb82488e3a07d014bc52b18925b5e40"
+}

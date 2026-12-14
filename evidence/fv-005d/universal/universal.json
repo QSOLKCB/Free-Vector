@@ -1,0 +1,252 @@
+{
+  "checkpoints": {
+    "booked": {
+      "cargo": {
+        "machinery": 2
+      },
+      "credits": 2294,
+      "day": 0,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "kestrel",
+      "mission": "job:v1/49619/pad/1/courier/outpost",
+      "rev": 2,
+      "station": "pad"
+    },
+    "bought": {
+      "cargo": {
+        "machinery": 2
+      },
+      "credits": 2294,
+      "day": 0,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "kestrel",
+      "mission": null,
+      "rev": 1,
+      "station": "pad"
+    },
+    "delivered": {
+      "cargo": {
+        "machinery": 2
+      },
+      "credits": 4174,
+      "day": 1,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "kestrel",
+      "mission": null,
+      "rev": 3,
+      "station": "outpost"
+    },
+    "equipped": {
+      "cargo": {},
+      "credits": 264,
+      "day": 1,
+      "equipment": [
+        "fusion",
+        "ion"
+      ],
+      "hull": "swift",
+      "mission": null,
+      "rev": 6,
+      "station": "outpost"
+    },
+    "registered": {
+      "cargo": {},
+      "credits": 2500,
+      "day": 0,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "kestrel",
+      "mission": null,
+      "rev": 0,
+      "station": "pad"
+    },
+    "reloaded": {
+      "cargo": {},
+      "credits": 264,
+      "day": 1,
+      "equipment": [
+        "fusion",
+        "ion"
+      ],
+      "hull": "swift",
+      "mission": null,
+      "rev": 6,
+      "station": "outpost"
+    },
+    "reset": {
+      "cargo": {},
+      "credits": 2500,
+      "day": 0,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "kestrel",
+      "mission": null,
+      "rev": 0,
+      "station": "pad"
+    },
+    "restored": {
+      "cargo": {},
+      "credits": 264,
+      "day": 1,
+      "equipment": [
+        "fusion",
+        "ion"
+      ],
+      "hull": "swift",
+      "mission": null,
+      "rev": 6,
+      "station": "outpost"
+    },
+    "sold": {
+      "cargo": {},
+      "credits": 5164,
+      "day": 1,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "kestrel",
+      "mission": null,
+      "rev": 4,
+      "station": "outpost"
+    },
+    "traded": {
+      "cargo": {},
+      "credits": 1014,
+      "day": 1,
+      "equipment": [
+        "fusion"
+      ],
+      "hull": "swift",
+      "mission": null,
+      "rev": 5,
+      "station": "outpost"
+    }
+  },
+  "chromium": "151.0.7922.34",
+  "dockAction": {
+    "ammo": [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "hp": 100,
+    "kills": 0,
+    "lost": false,
+    "proof": "job:v1/49619/pad/1/courier/outpost",
+    "ticks": 1647,
+    "to": "outpost",
+    "type": "flight"
+  },
+  "errors": [],
+  "flight": {
+    "boosting": true,
+    "shots": 1,
+    "speed": 184.33333333333326,
+    "throttle": 0.3929559748427672,
+    "tick": 90
+  },
+  "inputs": "Synthetic standard Gamepad API samples, real browser frames, controller-only actions",
+  "job": {
+    "description": "Deliver 4 sealed units of Machine Parts.",
+    "faction": "union",
+    "from": "pad",
+    "good": "machinery",
+    "id": "job:v1/49619/pad/1/courier/outpost",
+    "kind": "courier",
+    "name": "Priority freight",
+    "qty": 4,
+    "reward": 1880,
+    "to": "outpost"
+  },
+  "logbook": {
+    "identicalRestore": true,
+    "sha256": "c4cd78f7418aeaaf49a812c367b30596adb71b349456db43fdbeea54d226d15a",
+    "uniqueReceipts": 6
+  },
+  "map": {
+    "tick": 77,
+    "waypoint": {
+      "name": "Pilot mark",
+      "pos": [
+        14579.009523809524,
+        700,
+        -10799.458333333287
+      ]
+    }
+  },
+  "offline": true,
+  "physical": "NOT RUN",
+  "quality": "retro",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "chart.jpg": "0a288d21aabc4c50c1ec80c692357861314eb37b75b898f35be0c8799e76989b",
+    "confirm.jpg": "2f6e0b335d7fceba894a7c6ef5bf5541a2a1ca502faee6afed274421ef107b43",
+    "devices.jpg": "fecd94e80080e7ca268b8cb84c46ee80fcd48275ca7b1c02cfeb0bc198d4b2f1",
+    "flight.jpg": "e6e87396eb19ec5837567ff446467839a652bab653e009455248fd4a879a15de",
+    "logbook.jpg": "0e321df2a2e2bdc55ef4f27301057a5ea9f09e21fd05351a6c83712e6b9cd82c",
+    "market.jpg": "918fbde5e20bc52786f49760492aa2cc12455b2e8073a96092855352e9859b84"
+  },
+  "status": "PASS",
+  "trace": {
+    "discontinuities": 0,
+    "end": {
+      "pos": [
+        14540,
+        2270,
+        -17001.579166666288
+      ],
+      "speed": 557.3333333333338,
+      "status": "won",
+      "tick": 1647
+    },
+    "maxStep": 154.9999999999818,
+    "maxTicks": 30,
+    "samples": 373,
+    "start": {
+      "pos": [
+        14540,
+        2270,
+        -10700
+      ],
+      "speed": 155,
+      "status": "flying",
+      "tick": 0
+    }
+  },
+  "transitions": {
+    "heldArrivalRevision": 3,
+    "heldBuyRevision": 1,
+    "launch": {
+      "planet": "outpost",
+      "quality": "retro",
+      "shots": 0,
+      "tick": 55
+    }
+  },
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51"
+}

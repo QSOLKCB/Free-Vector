@@ -1,4 +1,12 @@
-# The Universal Pilot · v0.5.3
+# The Universal Pilot · v0.5.4
+
+## Shipyard controls
+
+At a port, switch tabs with the shoulders. Navigate the catalogue with up/down and select a model or kit with A/Cross. Activate the order separately. Confirmations open on Cancel. Release buttons, centre navigation axes, select the affirmative control and confirm once. After replacing a device, release held controls again. A configured stick or mixed rig uses the same menu bindings. Tab, Shift+Tab and Enter or a pointer can also operate each order. Dragging the preview only turns the model.
+
+Cycle primary with D-pad left/right and secondary with down/up. Assign direct selections through slot 13 in Settings. On the keyboard use the brackets or the mouse wheel, with X held for secondary. Number keys 1–7 retain their direct assignments. Logbook backup and local restore stay in the game. Operating-system file selection may still require a click or key.
+
+[Packaged controller flight](../evidence/fv-005d/shipyard/shipyard.json) covers standard synthetic input. [Mixed-device calibration](../evidence/fv-005d/rig/rig.json) has a separate scope. Physical qualification remains NOT RUN for this build.
 
 Choose **Settings → Controllers**. Press a button on each controller you want to use, release the buttons and centre the sticks. Leave an independent lever where you want the throttle. The editor lists the devices this browser exposes. A standard pad works without setup. Start with the D-pad and the bottom face button.
 
@@ -69,4 +77,4 @@ The [device reader](../src/pilot-devices.js) accepts up to eight device slots pe
 - A frame samples the current controller state. A held trigger or boost continues after its queued press reaches a tick. It cannot jump ahead of an earlier queued selection. The [flight adapter](../src/controls.js) queues up to 32 press samples in order and consumes one per tick, including taps observed between ticks. At capacity new edges are dropped. Keyboard selection takes precedence over a simultaneous pad selection. Mouse movement and keyboard events keep their original paths.
 - Screen, slot, device, profile and focus transitions disarm commands. After a neutral sample a fresh press can activate an action. For flight arming, a signed axis within 0.0005 raw units of its stored centre counts as neutral to allow for three-decimal capture. Live values still use the chosen dead zone. Absolute axes need no centring. A menu direction plus confirm cannot place an order. Only vertical navigation repeats, initially after 400 ms and then every 150 ms. The chart uses continuous cursor motion. A gate crossing alone can submit the flight settlement.
 
-See [input equivalence](INPUT-EQUIVALENCE.md) for the executable scope and negative cases, [controller donor research](CONTROLLER-SOURCES.md) for provenance and the [owner flight card](../evidence/fv-005c/README.md) for physical checks.
+See [input equivalence](INPUT-EQUIVALENCE.md) for the executable scope and negative cases, [controller donor research](CONTROLLER-SOURCES.md) for provenance and the [original device flight card](../evidence/fv-005c/README.md) and [Shipyard trials](../evidence/fv-005d/README.md) for physical checks.

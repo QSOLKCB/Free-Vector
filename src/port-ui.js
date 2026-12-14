@@ -7,12 +7,14 @@ import { REGIONS } from './atlas.js';
 import { createWorld } from './terrain.js';
 import { confirmOrder } from './confirm.js';
 import { portControls } from './port-controls.js';
-import { DISCOVERIES } from './discoveries.js';
+import { ALL_SITES } from './discoveries.js';
+import { FLEET, KITS, fitStats } from './fleet.js';
+import { dealerPanel } from './dealers.js';
+import { mountPreview } from './ship-preview.js';
 import { EVENT_PAY, MAX_EVENTS } from './career-data.js';
 import {
-  GOODS, HULLS, GEAR, FACTIONS, LANES, cargoUsed, cargoFree, netWorth, levelOf,
-  nextLevelAt, standing, priceAt, offers, repairCost, resupplyCost, hullQuote,
-  equipmentPrice, transact,
+  GOODS, FACTIONS, LANES, cargoUsed, cargoFree, netWorth, levelOf,
+  nextLevelAt, standing, priceAt, offers, transact,
 } from './career.js';
 
 const TABS = {
@@ -25,7 +27,7 @@ const TABS = {
   log: ['Logbook', 'M4 3h16v18H4zM8 3v18M11 8h6M11 12h4'],
 };
 const ports = Object.values(PORTS);
-const sites = Object.values(DISCOVERIES);
+const sites = Object.values(ALL_SITES);
 const activity = {survey:'Survey',cache:'Gear cache',salvage:'Salvage',bounty:'Bounty'};
 function eventSummary(events) {
   if(!events?.length)return '';
@@ -33,9 +35,6 @@ function eventSummary(events) {
     const n=events.filter(e=>e.kind===kind).length;
     return n?name+' × '+n:'';
   }).filter(Boolean).join(' · ');
-}
-function dealers(product) {
-  return product.ports.length===ports.length?'Every port':product.ports.map(id=>PORTS[id].name).join(' · ');
 }
 const preferences = new WeakMap();
 const fmt = n => n.toLocaleString('en-AU');
@@ -206,38 +205,11 @@ function chart(p,to) {
     </svg>`;
 }
 
-// All three refits use the same flight envelope and colour key as the HUD.
-function profile(id) {
-  const accent={kestrel:'#ff4815',swift:'#13dfed',atlas:'#ffb629'}[id];
-  // Schematic markings distinguish the equipment racks and freight holds.
-  const detail={
-    kestrel:'',
-    swift:'<path fill="#223644" d="M38 67 40 39 46 70 46 86 38 82Z M54 77 56 56 61 80 60 90 54 88Z"/><path stroke="#13dfed" d="M41 56 42 80M57 67 58 87"/>',
-    atlas:'<path fill="#1c303f" d="M27 59 36 55 47 66 49 100 29 104Z"/><path fill="#ffb629" d="M30 63 43 67 45 73 31 71Z M31 74 45 76 45 85 31 83Z M31 86 45 88 45 96 31 99Z"/>',
-  }[id];
-  const wing = `<path fill="#6c8798" d="M12 35 28 51 32 45 37 46 42 59 86 91 87 100 30 93 22 110 9 109Z"/>
-    <path fill="#d0e6ec" d="M30 58 81 90 48 88 27 73Z"/>
-    <path fill="${accent}" d="M30 71 69 93 39 89 24 79Z"/>
-    <path fill="#142936" d="M16 43 25 54 27 101 11 111Z"/>
-    <path fill="#607a85" d="M19 32 29 51 25 102 13 100Z"/>
-    <path fill="${accent}" d="M19 32 24 42 22 95 16 89Z"/>
-    <path fill="#baecf9" d="M13 100 25 102 22 110H13Z"/>
-    <path fill="#fff" d="M5 48 16 59 13 85 6 88Z"/>${detail}`;
-  return `<svg viewBox="-100 0 200 124" class="pd-ship" aria-hidden="true">
-    <g fill="none" stroke="#b8e8ff40"><circle cy="62" r="52"/><circle cy="62" r="47" stroke-dasharray="1 6"/><path d="M-100 62H100M0 0V124"/></g>
-    <g stroke="#051321" stroke-width="1">${wing}<g transform="scale(-1 1)">${wing}</g>
-    <path fill="#c1d3dd" d="M0 4 14 51 9 97 0 104-9 97-14 51Z"/>
-    <path fill="#152532" d="M0 20 9 55 3 73-3 73-9 55Z"/>
-    <path fill="${accent}" d="M0 66 4 79 0 96-4 79Z"/>
-    <path fill="#55d9eb" d="M0 32 6 54 0 62-6 54Z"/></g>
-  </svg>`;
-}
-
 export function showPort(root,{
   player:p, tab='overview', to='outpost', message='', busy=false, volatile=false,
-  perform, depart, leave, selectTab, download, restore, reset, backup, recover, receipts=[], portKey='N',
+  perform, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N',
 }) {
-  const here=PORTS[p.station], hull=HULLS[p.hull], job=p.mission, board=job?[]:offers(p);
+  const here=PORTS[p.station], hull=fitStats(p), job=p.mission, board=job?[]:offers(p);
   const destinations=ports.filter(stop=>stop!==here);
   to=job?.to??(destinations.some(s=>s.id===to)?to:destinations[0].id);
   const prefs=preferences.get(root)??{density:'frontier',handling:'fv004',qty:'1'};
@@ -304,6 +276,8 @@ export function showPort(root,{
     const reports=sites.filter(site=>site.port===source.id);
     const found=site=>p.discoveries.includes(site.id);
     const count=reports.filter(found).length;
+    const stock=Object.values(FLEET).filter(h=>h.ports.length<ports.length&&h.ports.includes(source.id))
+      .map(h=>h.name+' · '+h.role);
     return `<div class="pd-row pd-title">
       <div><strong>${source.name} · ${count} / ${reports.length} found</strong>
         <p>${REGIONS[source.region]} · Fly through a signal to claim it in open flight.</p></div>
@@ -313,14 +287,16 @@ export function showPort(root,{
     </div>
     <div class="pd-grid pd-rumours">${reports.map(site=>{
       const done=found(site);
-      const prize=site.gear?(done?GEAR[site.gear].name:'Equipment'):credits(EVENT_PAY[site.kind]);
+      const kit=KITS[site.gear];
+      const prize=kit?(done?kit.name:kit.maker+' · '+kit.slot):credits(EVENT_PAY[site.kind]);
       return `<div class="pd-card ${done?'pd-fitted':''}">
         <div class="pd-row"><b class="pd-label">${done?'Found · '+text(site.name):activity[site.kind]}</b>
           <b class="${done?'pd-ice':'pd-sun'}">${prize}</b></div>
         <p>${text(site.hint)}</p>
       </div>`;
     }).join('')}</div>
-    <p>Fly without a contract for bounties and salvage. Dock to bank up to ${MAX_EVENTS} finds per flight, subject to port funds. Fit recovered gear free at any compatible dealer. Each named site pays once.</p>`;
+    <p><b class="pd-ice">${source.name} shipyard</b> · Kestrel 07${stock.length?' / '+stock.join(' / '):''}</p>
+      <p>Fly without a contract for bounties and salvage. Dock to bank up to ${MAX_EVENTS} finds per flight, subject to port funds. Fit recovered gear free on a compatible ship at any port. Each named site pays once.</p>`;
   }
 
   function contracts() {
@@ -367,49 +343,7 @@ export function showPort(root,{
       <p>Routes run from producer to buyer. Orders settle immediately. Gain uses today’s sale quote at ${PORTS[to].name}. Prices change after each flight.</p>`;
   }
 
-  function shipyard() {
-    const role={kestrel:'Starter · general purpose',swift:'Interceptor · full weapon access',atlas:'Hauler · reinforced cargo hold'};
-    return `<div class="pd-row pd-title"><strong>Airframe exchange</strong><span>Trade-in includes the current ship and incompatible gear.</span></div>
-      <div class="pd-grid pd-three">${Object.entries(HULLS).map(([id,h])=>{
-        const active=id===p.hull, net=hullQuote(p,id), action={type:'hull',id};
-        const trial=!active&&transact(p,action);
-        const shed=p.equipment.filter(k=>GEAR[k].tier>h.tier).map(k=>GEAR[k].name);
-        return `<div class="pd-card pd-airframe ${active?'pd-fitted':''}">
-          <div class="pd-row"><strong>${h.name}</strong><b class="pd-label">Level ${h.level}</b></div>
-          ${profile(id)}
-          <b class="pd-ice">${role[id]}</b>
-          <div class="pd-row">${metric('Hull',h.hp+' HP')}${metric('Hold',h.cargo)}${metric('Fit', 'Tier '+h.tier)}</div>
-          <p>List ${credits(h.price)}${active?'':' · Trade-in '+credits(h.price-net)}</p>
-          <p><b>Dealers</b> · ${dealers(h)}</p>
-          ${shed.length?'<p class="pd-sun">Sells '+shed.join(', ')+'</p>':''}
-          ${trial&&!trial.ok&&h.ports.includes(here.id)?'<p>'+text(trial.text)+'</p>':''}
-          ${button('hull-'+id,active?'Flying now':net<0?'Receive '+credits(-net):'Trade · '+credits(net),()=>{
-            confirmOrder(root,'Trade airframes?',hull.name+' → '+h.name+'. '+(shed.length?'Also sell '+shed.join(', ')+'. ':'')+
-              (net<0?'Receive '+credits(-net):'Pay '+credits(net))+'.','Trade in',()=>perform(action,tab,to));
-          },active?'Already owned':trial.ok?'':trial.text,'pd-last')}
-        </div>`;
-      }).join('')}</div>`;
-  }
-
-  function outfit() {
-    const repair=repairCost(p), limit=p.hp<25&&repair===0;
-    return `<div class="pd-row pd-title"><div><strong>${hull.name} · Tier ${hull.tier}</strong>
-      <p>Pulse Cannon fitted · unlimited energy</p></div><div class="pd-row">
-      ${order('repair',limit?'Emergency patch · 25 HP':'Repair · '+credits(repair),{type:'repair'})}
-      ${order('resupply','Resupply · '+credits(resupplyCost(p)),{type:'resupply'})}</div></div>
-      <div class="pd-table"><table><thead><tr><th>Equipment · Stockists</th><th>Slot</th><th>Tier</th><th>Magazine</th><th>Refill / unit</th><th>Installation</th></tr></thead>
-      <tbody>${Object.entries(GEAR).map(([id,g])=>{
-        const owned=p.equipment.includes(id), recovered=p.recovered.includes(id);
-        const reason=g.tier>hull.tier?'Needs tier '+g.tier:
-          !recovered&&!g.ports.includes(here.id)?'Sold elsewhere':
-          equipmentPrice(p,id)>p.credits?'Insufficient credits':'';
-        return `<tr><td>${g.name}${recovered?' <span class="pd-sun">Recovered</span>':''}<em>${dealers(g)}</em></td><td>${g.slot}</td><td>${g.tier}</td>
-          <td>${owned?p.ammo[g.weapon]+' / ':''}${g.capacity}</td><td>${credits(g.unit)}</td>
-          <td>${owned?'<b class="pd-ice">Installed</b>':order('equip-'+id,(reason||'Fit')+' · '+credits(equipmentPrice(p,id)),{type:'equip',id})}</td>
-        </tr>`;
-      }).join('')}</tbody></table></div>
-      <p>New gear comes fully supplied. Your ship accepts up to tier ${hull.tier}. A recovered item includes installation at any port.</p>`;
-  }
+  const dealer=()=>dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text});
 
   function log() {
     const next=nextLevelAt(p), s=p.stats;
@@ -419,14 +353,14 @@ export function showPort(root,{
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
       ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
-      ${button('export','Export save',download)}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('export','Export save',download)}${original?button('original','Export v1',original):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
-          <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Next level',next?credits(next):'Maximum')}${metric('Ports',p.visited.length+' / '+ports.length)}</div>
+          <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Ports',p.visited.length+' / '+ports.length)}</div>
           <div class="pd-row">${metric('Flights',fmt(s.flights))}${metric('Contracts',fmt(s.missions))}${metric('Kills',fmt(s.kills))}${metric('Units sold',fmt(s.trades))}</div>
           <div class="pd-row">${metric('Bounties',fmt(s.bounties))}${metric('Salvage',fmt(s.salvage))}${metric('Surveys',fmt(s.surveys))}${metric('Caches',fmt(s.caches))}</div>
           <div class="pd-row">${metric('Sites found',p.discoveries.length+' / '+sites.length)}${metric('Free-roam income',credits(s.freelance))}</div>
-          ${p.recovered.length?'<span class="pd-sun">Ready to fit · '+p.recovered.map(id=>GEAR[id].name).join(', ')+'</span>':''}
+          ${p.recovered.length?'<span class="pd-sun">Ready to fit · '+p.recovered.map(id=>KITS[id].name).join(', ')+'</span>':''}
           <b class="pd-label">Reputation</b>
           ${Object.entries(FACTIONS).map(([id,f])=>`<div class="pd-row"><span>${f.name}</span><b class="pd-ice">${standing(p.rep[id])} · ${signed(p.rep[id])}</b></div>`).join('')}
         </div>
@@ -439,19 +373,25 @@ export function showPort(root,{
       <p>Local backup keeps one copy ${volatile?'until this page closes':'in this browser'}. You cannot roll back a pilot’s transactions. Export a file before moving the game.</p>`;
   }
 
-  const sections={overview,intel,contracts,market,shipyard,outfit,log};
+  const sections={overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log};
+  if(tab!=='shipyard')delete prefs.inspect;
+  if(tab!=='outfit')delete prefs.item;
   if(tab!=='intel')delete prefs.source;
   const byId=id=>root.querySelector('#port-'+id);
   const go=id=>!busy&&selectTab(tab,id);
-  const scroll=root.scrollTop;
+  const scroll=root.scrollTop, rosterTop=byId('tab-'+tab)?.hasAttribute('aria-current')?byId('roster')?.scrollTop:0;
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
+    overview:job?'Check the contract and follow your assigned bearing.':'Choose a first bearing, then fly anywhere. Dock to save your earnings.',
+    intel:'Check rumours from any port for survey leads and equipment caches.',
+    contracts:'Choose an optional job or launch from Concourse for freelance work.',
     market:'Buy and sell here. Compare resale prices by changing destination.',
-    outfit:'Resupply refills every fitted magazine. Repairs restore hull integrity.',
-    shipyard:'Your level tracks net worth, which can fall when you trade in a ship.',
+    outfit:'Select equipment to inspect. Store fittings and magazines in a local locker.',
+    shipyard:'Inspect any ship. Trade in your hull or keep it here with its fittings.',
+    log:'Your highest net worth sets your level. Export your pilot before changing browser or device.',
   };
-  root.innerHTML=`<div class="pd-deck">
+  root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
     <div class="pd-mast">
       <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[here.faction].name}</b><h2>${here.name} <span>/ ${PLANETS[here.id].name}</span></h2></div>
       <div class="pd-row pd-stats">
@@ -481,6 +421,12 @@ export function showPort(root,{
       prefs[key]=e.target.value;
       if(key==='qty'||key==='source')go(to);
     };
+    if(byId('roster')){
+      const selected=root.querySelector('.yd-selected');
+      selected.setAttribute('aria-current','true');
+      byId('roster').scrollTop=rosterTop??0;
+      selected.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
     const last=prev&&document.getElementById(prev);
     const focus=last&&!last.disabled&&(!last.dataset.tab||tab===last.dataset.tab)?last:byId('tab-'+tab);
     focus.focus({preventScroll:true});
@@ -488,5 +434,16 @@ export function showPort(root,{
   } else {
     for(const el of root.querySelectorAll('select'))el.disabled=true;
   }
-  return busy?()=>{}:portControls(root,leave);
+  const canvas=byId('preview');
+  let dispose;
+  if(canvas){
+    try{dispose=mountPreview(canvas,canvas.dataset.hull);}
+    catch{
+      const notice=document.createElement('p');
+      notice.textContent='3D inspection unavailable. Dealer services remain active.';
+      canvas.replaceWith(notice);
+    }
+  }
+  const unbind=busy?null:portControls(root,leave);
+  return ()=>{dispose?.();unbind?.();};
 }

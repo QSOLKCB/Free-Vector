@@ -102,8 +102,7 @@ def fly_universal(page, args, report, observe):
     def confirm(selector, cancel=False, screenshot=False):
         focus(selector)
         send(buttons=[0], frames=8)
-        require(page.evaluate("document.querySelector('#pilot-confirm')?.open && "
-                              "document.activeElement.id==='pilot-cancel'"),
+        require(page.evaluate("document.querySelector('dialog#pilot-confirm[open] #pilot-cancel') === document.activeElement"),
                 "Held press did not stop at safe default for " + selector)
         if screenshot:
             shot("confirm")
@@ -115,7 +114,7 @@ def fly_universal(page, args, report, observe):
         wait(page, "!document.querySelector('dialog[open]')")
 
     def log():
-        return page.evaluate("localStorage.getItem('fv.independent.v1')")
+        return page.evaluate("localStorage.getItem('fv.independent.v2')")
 
     wait(page, "!!window.flightReport && flightReport().screen==='home' && document.hasFocus()")
     page.evaluate(DRIVER)
@@ -227,7 +226,7 @@ def fly_universal(page, args, report, observe):
     traded = captain("traded", 5)
     require(traded["hull"] == "swift" and sold["credits"] - traded["credits"] == 4150, "Trade-in")
     tab("outfit")
-    use("#port-equip-ion")
+    confirm("#port-equip-ion")
     equipped = captain("equipped", 6)
     require(equipped["equipment"] == ["fusion", "ion"] and equipped["credits"] == 264,
             "Outfitter transaction")
@@ -238,7 +237,7 @@ def fly_universal(page, args, report, observe):
             [entry["action"]["type"] for entry in entries] == ["buy", "accept", "flight", "sell", "hull", "equip"],
             "Unexpected transaction identities")
     confirm("#port-backup")
-    wait(page, "!!localStorage.getItem('fv.independent.v1.backup')")
+    wait(page, "!!localStorage.getItem('fv.independent.v2.backup')")
     require(log() == original, "Backup mutated active slot")
     confirm("#port-reset")
     fresh = captain("reset", 0)

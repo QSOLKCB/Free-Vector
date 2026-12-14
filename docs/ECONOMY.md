@@ -4,7 +4,7 @@
 
 For a first trading run from Courier Deck, buy five Machine Parts, book **Priority freight** and launch for Meridian. Both loads fit in the starting Kestrel. The four sealed crates occupy space but belong to the dispatcher. Flying through Meridian's ring pays 1,880 credits and releases those crates. Sell the five personal units at the new day's price. The sale is a separate decision. The opening route also works without any speculative purchase.
 
-The player starts with 2,500 credits, 14 cargo spaces, full hull and one fitted Fusion magazine. Pulse energy is unlimited. A direct first courier job alone takes net worth from 7,120 to 9,000, just enough for rank 2 and the Swift exchange. Rank follows current net worth, so it can fall again after a purchase.
+The player starts with 2,500 credits, 14 cargo spaces, full hull and one fitted Fusion magazine. Pulse energy is unlimited. A direct first courier job alone takes net worth from 7,120 to 9,000, just enough for rank 2 and the Swift exchange. Historic v1 follows current net worth. V2 retains a rank earned since migration.
 
 ## Four ways to finance another ship
 
@@ -27,7 +27,7 @@ Each independent leg admits up to 64 distinct events. The [flight observer](../s
 
 [Named sites](../src/discoveries.js) persist by subject across flights. A survey, abandoned lot or cache can pay once per captain. The ledger checks the site's actual kind and refuses a second claim even with a fresh revision. A recovered kit can wait for a compatible airframe. Install it once, free of charge at any port. A cache containing a kit already fitted or waiting for installation pays its 70% resale value instead. Aborting before docking discards the flight's pending discoveries and credits.
 
-Bounties and salvage each add one standing point with the receiving port's faction. Surveys and caches each add four. Freelance earnings count actual paid credits after any treasury limit. A 25-site catalogue gives exploration a finite endpoint. New aircraft and their recoverable wrecks can continue to appear after the last named discovery.
+Bounties and salvage each add one standing point with the receiving port's faction. Surveys and caches each add four. Freelance earnings count actual paid credits after any treasury limit. A 35-site catalogue (25 in v1) gives exploration a finite endpoint. New aircraft and their recoverable wrecks can continue to appear after the last named discovery.
 
 ## Where the goods go
 
@@ -79,6 +79,16 @@ The recorded assignment ID contains the seed, origin, issuing revision, kind and
 
 Standing runs from −100 to 100 for each of the three contracting factions. Each point changes that faction's next offer by six credits. Distance adds 120 credits per full 5 km. The remaining fee is 960 plus 200 per courier unit, 1,550 for survey, 1,870 for salvage or 2,550 for patrol. The trade statistic counts personal units sold. Earnings count gross sales, contract fees and paid freelance rewards. Neither is a profit figure.
 
+### Current fleet accounts
+
+Each active or parked hull, installed fitting and locker item contributes its individual 70% resale value rounded to the nearest credit, ties up. Add cash and ordinary cargo at base prices. Vouchers, escrow, sealed freight and loose ammunition contribute zero. The maximum recorded after migration determines rank. A price or trade-in quote cannot spend that valuation as cash.
+
+An exchange credits only the active hull against the list price. All existing fittings and ammunition must transfer intact. The dealer refuses incompatible combinations. Paying full price parks the old craft at this station. Switching swaps active and locally parked records for free. A locker movement carries the exact magazine and a sale forfeits it. The station takes the opposite credit entry for every purchase, refund or service. The same commercial stock and escrow checks still apply. See the [dealer examples](DEALERS.md) and [fitting rules](SHIPYARD.md).
+
+### Preserved v1 exchange and catalogue
+
+These historical rules apply while replaying the original journal prefix. The v2 dealer above takes over at the migration boundary.
+
 Net worth counts cash, ordinary goods at base value and 70% of the listed ship and installed equipment. Escrow and sealed cargo never raise the pilot's rank. The shipyard trades the previous airframe and any incompatible higher-tier equipment at 70% each, using integer tenths with ties up. The buyer must meet the rank requirement and fit **all** cargo, including sealed freight. Retained equipment keeps its remaining ammunition. Displaced equipment loses its magazine. A new fit arrives full. Each existing weapon has one dedicated slot.
 
 | Airframe | Required rank | List price | Hull | Hold | Highest equipment tier |
@@ -107,17 +117,18 @@ For each commodity independently, the disjoint accounts are the seven port stock
 
 [INV-012](https://github.com/QSOLKCB/INVARIANT/blob/47bec78c46485f98d6b247fa60fce4bb32fc8555/invariants/INV-012.md) establishes the additive identity for a properly guarded transfer. A second well-balanced payment would still conserve those totals. The separate safeguards are significant.
 
-- [Career rules](../src/career.js) build a private draft from a generated captain. A rejected transaction returns the exact starting captain. A success increments the revision once. State counters and closing balances must be non-negative safe integers. Market generation uses fixed-width integer hashing. At the largest catalogue price and price factors the quote numerator including rounding is at most 1,001,500,000. Even 6,000 successful arrivals add at most 24,000 units to any single commodity.
-- [Pilot log](../src/pilot-log.js) binds an order to the captain and expected revision. Matching retries return the prior receipt. Conflicting payloads are rejected. The station board cannot submit a flight action. An already paid or abandoned job cannot settle even under a new transaction ID.
+- [Career rules](../src/career.js) build a private draft from a generated captain. A rejected transaction returns the exact starting captain. A success increments the revision once. State counters and closing balances must be non-negative safe integers. Market generation uses fixed-width integer hashing. At the largest catalogue price and price factors the quote numerator including rounding is at most 1,001,500,000. Even 7,200 successful arrivals add at most 28,800 units to any single commodity.
+- [Fleet log](../src/fleet-log.js) binds an order to the captain and expected revision. Matching retries return the prior receipt. Conflicting payloads are rejected. The station board cannot submit a flight action. An already paid or abandoned job cannot settle even under a new transaction ID.
 - Recovery rebuilds the complete ordered journal from its seed and compares the receipts and checkpoint. Imports are local backups. Replay validates their internal consistency and cannot prove that a human flew a claimed trajectory. The log is an offline single-player record with no external authority.
-- The journal has limits of 6,000 entries and 2,000,000 UTF-8 bytes. Export a copy before starting another captain. Economic replay depends on the exact v1 catalogue, command and settlement rules. Preserving prior flight rulesets alone would be insufficient to migrate this log.
+- The [current journal](CAREER-COMPATIBILITY.md) permits 7,200 entries and 2,400,000 bytes. The v1 journal has limits of 6,000 entries and 2,000,000 UTF-8 bytes. Export a copy before starting another captain. Economic replay depends on the exact v1 catalogue, command and settlement rules. Preserving prior flight rulesets alone would be insufficient to migrate this log.
 
 ## Reproducing the checks
 
 Run from the repository root.
 
 ```sh
-bun test tests/career.test.js
+bun test tests/career.test.js tests/fleet-log.test.js tests/shipyard-corpus.test.js
+bun scripts/fleet-progression.js
 bun scripts/economy-corpus.js
 bun test
 ```

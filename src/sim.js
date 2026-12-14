@@ -8,7 +8,7 @@ export { sphereEntry } from './contact.js';
 import { deploy, OPERATIONS } from './sorties.js';
 import { activate, DENSITY } from './hostile.js';
 import { launch, adjudicate, direct } from './living.js';
-import { combatTick } from './armoury.js';
+import { combatTick, grantLab } from './armoury.js';
 import { prepareCavern } from './cavern.js';
 import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosphere.js';
 import { createTerrain } from './terrain.js';
@@ -79,7 +79,7 @@ export function createGame(seed = 1, mode = 'training', options={}) {
     if(!p||p.seed!==g.seed||!Object.hasOwn(PORTS,p.station)||g.atmosphere.departure!=='surface'||
         extent!==64000||profile!==REFERENCE)throw RangeError('Invalid career launch');
     startDepths(g,extent,{scenario:'free',start:PORTS[p.station].region,density,approach:false,player:p});
-    g.ruleset=7;
+    g.ruleset=p.version===2?8:7;
     beginCareerFlight(g,p,options.to);
     return g;
   }
@@ -89,7 +89,10 @@ export function createGame(seed = 1, mode = 'training', options={}) {
   }
   if(living)launch(g,extent,options);
   else{
-    if(combat)deploy(g,extent,start,rangeHP);
+    if(combat){
+      deploy(g,extent,start,rangeHP);
+      if(mode==='lab'&&options.labWeapon!=null)grantLab(g,options.labWeapon);
+    }
     else prepare(g,extent,course?'rift':start);
     if(bore)prepareCavern(g);
     else if(course)cloudbreak(g);
@@ -129,10 +132,11 @@ function steer(g, input) {
     g.axes[i] = approach(g.axes[i], command, (command ? ramps[i] : 2*ramps[i]) / HZ);
   }
   const [pitch, yaw, roll] = g.axes;
+  const agility=g.fit?.agility??1;
   // Postmultiplication rotates around the pilot's current axes, even inverted.
-  q.multiply(rotation.setFromAxisAngle(Y, -yaw * p.yawRate / HZ - bounded(input.dx, Math.PI)));
-  q.multiply(rotation.setFromAxisAngle(X, pitch * p.pitchRate / HZ + bounded(input.dy, Math.PI)));
-  q.multiply(rotation.setFromAxisAngle(Z, -roll * p.rollRate / HZ));
+  q.multiply(rotation.setFromAxisAngle(Y, -yaw * p.yawRate * agility / HZ - bounded(input.dx, Math.PI)*agility));
+  q.multiply(rotation.setFromAxisAngle(X, pitch * p.pitchRate * agility / HZ + bounded(input.dy, Math.PI)*agility));
+  q.multiply(rotation.setFromAxisAngle(Z, -roll * p.rollRate * agility / HZ));
   const nose = new Vector3(0, 0, -1).applyQuaternion(q);
   if ((input.level||p.level) && !roll && Math.abs(nose.y) < 0.98) {
     const bank = Math.atan2(X.clone().applyQuaternion(q).y, Y.clone().applyQuaternion(q).y);
@@ -148,7 +152,7 @@ function engines(g, input) {
   g.throttle = Math.max(0, bounded(g.throttle + bounded(input.throttle) * 0.8 / HZ));
   g.boosting = !!input.boost && !g.overheat && g.fuel > 0;
   if (g.boosting) {
-    g.fuel = Math.max(0, g.fuel - 20 / HZ);
+    g.fuel = Math.max(0, g.fuel - 20 / (g.fit?.endurance??1) / HZ);
     if (g.fuel < 1e-9) {
       g.overheat = true;
       g.fuel = 0;
@@ -158,7 +162,9 @@ function engines(g, input) {
     if (g.fuel >= 25) g.overheat = false;
   }
   const desired = g.boosting ? boost : min + g.throttle * (max - min);
-  g.speed = approach(g.speed, desired, (g.boosting ? ignition : desired > g.speed ? acceleration : braking) / HZ);
+  const drive = g.boosting ? ignition : desired > g.speed ? acceleration : braking;
+  const response = g.boosting||desired>g.speed ? g.fit?.accel : g.fit?.brake;
+  g.speed = approach(g.speed, desired, drive * (response??1) / HZ);
 }
 
 function move(g, nose, oldQ) {
@@ -166,7 +172,7 @@ function move(g, nose, oldQ) {
   const extent = g.terrain.extent ?? LIMITS.extent;
   const start = g.pos;
   const end = advance(start, nose.clone().multiplyScalar(g.speed).toArray());
-  const contact = oldQ ? hullSweep(g.terrain,g.boxes,start,end,oldQ,g.q) : null;
+  const contact = oldQ ? hullSweep(g.terrain,g.boxes,start,end,oldQ,g.q,g.career?.hull) : null;
   const ground = oldQ ? (contact?.t ?? null) : g.terrain.sweep(start,end,clearance);
   function stop(t) {
     g.pos=point(start,end,t);
@@ -197,7 +203,8 @@ function move(g, nose, oldQ) {
     return finish(g,'lost','Structure impact');
   }
   const hard = g.speed > max || closure >= 0.25;
-  g.shield = Math.max(0, g.shield - (hard ? 100 : 34));
+  // A larger shield cannot turn a high-speed terrain strike into a bounce.
+  g.shield = hard ? 0 : Math.max(0, g.shield - 34);
   if (!g.shield) return finish(g, 'lost', 'Terrain impact');
 
   // A glancing contact spends shield, stops at the surface and deflects the nose.
@@ -207,7 +214,7 @@ function move(g, nose, oldQ) {
   const rebound = nose.clone().setY(Math.max(0.45, nose.y)).normalize();
   const q = new Quaternion().setFromUnitVectors(nose, rebound);
   const next=q.multiply(new Quaternion().fromArray(g.q)).normalize().toArray();
-  if(oldQ && hullSweep(g.terrain,g.boxes,impact,g.pos,g.q,next)) {
+  if(oldQ && hullSweep(g.terrain,g.boxes,impact,g.pos,g.q,next,g.career?.hull)) {
     g.pos=impact;
     g.shield=0;
     return finish(g,'lost','Terrain impact');

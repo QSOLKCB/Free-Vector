@@ -1,0 +1,996 @@
+{
+  "cache": {
+    "events": [
+      {
+        "id": "v1/27/bounty/wing:v1:49619/glass/1/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/glass/1/D1",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/cache/prism-case",
+        "kind": "cache"
+      }
+    ],
+    "pos": [
+      15428.290472372548,
+      2270,
+      9528.39689561542
+    ],
+    "tick": 529
+  },
+  "checkpoints": {
+    "arrived": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 14050,
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 28,
+      "station": "pad",
+      "vessel": "airframe:v2/22"
+    },
+    "boarded": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 14180,
+      "equipment": [
+        "fusion"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [],
+          "hp": 112,
+          "hull": "peregrine",
+          "station": "ruin",
+          "vessel": "airframe:v2/22"
+        }
+      ],
+      "hp": 100,
+      "hull": "kestrel",
+      "locker": [],
+      "recovered": [],
+      "rev": 23,
+      "station": "ruin",
+      "vessel": "airframe:v2/21"
+    },
+    "claimed": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 14050,
+      "equipment": [
+        "flare",
+        "prism"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 29,
+      "station": "pad",
+      "vessel": "airframe:v2/22"
+    },
+    "fitted": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 10580,
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 25,
+      "station": "ruin",
+      "vessel": "airframe:v2/22"
+    },
+    "migrated": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 37180,
+      "equipment": [
+        "fusion"
+      ],
+      "hangar": [],
+      "hp": 100,
+      "hull": "kestrel",
+      "locker": [],
+      "recovered": [],
+      "rev": 21,
+      "station": "ruin",
+      "vessel": "airframe:v2/21"
+    },
+    "purchased": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 14180,
+      "equipment": [],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 22,
+      "station": "ruin",
+      "vessel": "airframe:v2/22"
+    },
+    "ready": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 10580,
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 27,
+      "station": "ruin",
+      "vessel": "airframe:v2/22"
+    },
+    "reloaded": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 13200,
+      "equipment": [
+        "flare",
+        "prism",
+        "screen"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 30,
+      "station": "pad",
+      "vessel": "airframe:v2/22"
+    },
+    "reset": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 2500,
+      "equipment": [
+        "fusion"
+      ],
+      "hangar": [],
+      "hp": 100,
+      "hull": "kestrel",
+      "locker": [],
+      "recovered": [],
+      "rev": 0,
+      "station": "pad",
+      "vessel": "airframe:v2/0"
+    },
+    "restored": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 13200,
+      "equipment": [
+        "flare",
+        "prism",
+        "screen"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 30,
+      "station": "pad",
+      "vessel": "airframe:v2/22"
+    },
+    "returned": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 14180,
+      "equipment": [],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 24,
+      "station": "ruin",
+      "vessel": "airframe:v2/22"
+    },
+    "stored": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 10580,
+      "equipment": [],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 48,
+          "id": "flare",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [],
+      "rev": 26,
+      "station": "ruin",
+      "vessel": "airframe:v2/22"
+    },
+    "upgraded": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "credits": 13200,
+      "equipment": [
+        "flare",
+        "prism",
+        "screen"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [],
+      "recovered": [],
+      "rev": 30,
+      "station": "pad",
+      "vessel": "airframe:v2/22"
+    }
+  },
+  "chromium": "151.0.7922.34",
+  "continued": {
+    "fitted": [
+      9,
+      8
+    ],
+    "shield": 125,
+    "tick": 37
+  },
+  "dockAction": {
+    "ammo": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      48,
+      0,
+      0,
+      0,
+      0
+    ],
+    "events": [
+      {
+        "id": "v1/27/bounty/wing:v1:49619/glass/1/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/glass/1/D1",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/cache/prism-case",
+        "kind": "cache"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/glass/2/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/glass/3/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/salvage/wreck:wing:v1:49619/glass/3/D0",
+        "kind": "salvage"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/iron/4/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/iron/5/D0",
+        "kind": "bounty"
+      },
+      {
+        "id": "v1/27/bounty/wing:v1:49619/iron/5/D1",
+        "kind": "bounty"
+      }
+    ],
+    "hp": 112,
+    "kills": 7,
+    "lost": false,
+    "proof": null,
+    "ticks": 5340,
+    "to": "pad",
+    "type": "flight"
+  },
+  "engagement": {
+    "ammo": 46,
+    "density": "frontier",
+    "energy": 77.75000000000014,
+    "secondary": 9,
+    "tick": 61
+  },
+  "errors": [],
+  "inputs": "Gamepad API samples, normal frame clock and one synthetic v1 log before opening port",
+  "logbook": {
+    "identicalRestore": true,
+    "preservedSource": true,
+    "sha256": "f62665c7752e3cb259374b5b3547106d7fe66e08941d87c985a020e7289cd873"
+  },
+  "migration": {
+    "operation": "fleet:v1-to-v2",
+    "source": "fv.independent.v1",
+    "sourceSha256": "dc6468547114d7bf62010dc14f0c35bd2b3dbba5468b7be070dad0cf9212e965",
+    "stateSha256": "0f626719e7b429095a32ec92291618322ef7056fedf9e413bda5a6bc5df0d0b9",
+    "through": 21
+  },
+  "offline": true,
+  "orders": [
+    {
+      "action": "buyShip",
+      "delta": -23000,
+      "id": "005d005d005d005d005d005d005d005d/22"
+    },
+    {
+      "action": "switch",
+      "delta": 0,
+      "id": "005d005d005d005d005d005d005d005d/23"
+    },
+    {
+      "action": "switch",
+      "delta": 0,
+      "id": "005d005d005d005d005d005d005d005d/24"
+    },
+    {
+      "action": "equip",
+      "delta": -3600,
+      "id": "005d005d005d005d005d005d005d005d/25"
+    },
+    {
+      "action": "store",
+      "delta": 0,
+      "id": "005d005d005d005d005d005d005d005d/26"
+    },
+    {
+      "action": "retrieve",
+      "delta": 0,
+      "id": "005d005d005d005d005d005d005d005d/27"
+    },
+    {
+      "action": "flight",
+      "delta": 3470,
+      "id": "005d005d005d005d005d005d005d005d/28"
+    },
+    {
+      "action": "equip",
+      "delta": 0,
+      "id": "005d005d005d005d005d005d005d005d/29"
+    },
+    {
+      "action": "equip",
+      "delta": -850,
+      "id": "005d005d005d005d005d005d005d005d/30"
+    }
+  ],
+  "physical": "NOT RUN",
+  "previews": {
+    "atlas": {
+      "height": 192,
+      "hull": "atlas",
+      "opaque": 9677,
+      "width": 484
+    },
+    "kestrel": {
+      "height": 199,
+      "hull": "kestrel",
+      "opaque": 9629,
+      "width": 484
+    },
+    "leviathan": {
+      "height": 192,
+      "hull": "leviathan",
+      "opaque": 19824,
+      "width": 484
+    },
+    "nomad": {
+      "height": 192,
+      "hull": "nomad",
+      "opaque": 19388,
+      "width": 484
+    },
+    "peregrine": {
+      "height": 192,
+      "hull": "peregrine",
+      "opaque": 8768,
+      "width": 484
+    },
+    "sovereign": {
+      "height": 192,
+      "hull": "sovereign",
+      "opaque": 16904,
+      "width": 484
+    },
+    "spectre": {
+      "height": 192,
+      "hull": "spectre",
+      "opaque": 7610,
+      "width": 484
+    },
+    "swift": {
+      "height": 192,
+      "hull": "swift",
+      "opaque": 10723,
+      "width": 484
+    },
+    "vindicator": {
+      "height": 192,
+      "hull": "vindicator",
+      "opaque": 20229,
+      "width": 484
+    },
+    "wraith": {
+      "height": 192,
+      "hull": "wraith",
+      "opaque": 13785,
+      "width": 484
+    }
+  },
+  "quality": "retro",
+  "rejection": {
+    "reason": "Echo Prism needs tier 3 weapon support.",
+    "unchanged": true
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "arrival.jpg": "eaeb129de159745f44d5eb5a436dddd026d1b3fc41b33e9d037d4c194b719f7a",
+    "atlas.jpg": "ea13a9f39999dc714099854976907373cdf9bde1cf53610a72411f2064da0fcd",
+    "continued.jpg": "ddd0f9decb37776a041826ef90a8ca5b6e6dd9d4e44817d94bd17fa83ed8d9df",
+    "flight.jpg": "2645175da8646ad6148c877f3bb2a155a9f48a9524d54d11ad9b315789887ef4",
+    "hangar.jpg": "b263f98245d613a835c55046a335489280f0d0e6131398de365902dc96b8ef4c",
+    "incompatible.jpg": "50a6447ddde770e6c4edd24692d57d98bd7246279d947850bb986019db32cbde",
+    "kestrel.jpg": "ffa31355656b6372f8a8768a58aad6761f56e41d3b2f337e2df8be4f566915ba",
+    "leviathan.jpg": "11e701223e43f7dec8c318490ba0f51dc5bb68a8ee66018521c8f21cc9d30e1f",
+    "logbook.jpg": "dee25e57aa9dfacb5f31064ccf635ad22836dcc8cc3b7de160b38480fd9d1018",
+    "lumen.jpg": "42df78a9c6b3eaea0284eb1307a522f8555e6ca1c4ba2583013448a0b235e257",
+    "nomad.jpg": "c0a2ede27152c8aad4c19b61176cc042da3f5ba61e6108187b5e583d4a14ff49",
+    "peregrine.jpg": "7c3b748c7f5633defaedb940c0d928d1e783d71f1b5ef5b4f279093d52418624",
+    "recovery.jpg": "1962e5a4be54020035ec480ec8f303c8d7285509d13936be69b6e5ee2f80abb9",
+    "shield.jpg": "46c6b5ddced3e56793b04d2efeabeefe7e60d6a9bdafbc92be8812028ae2e2d3",
+    "sovereign.jpg": "f9887f57db4f0e9eafdf620b4463a108cd42a042a84bf5ee53c14a5654b133b5",
+    "spectre.jpg": "b867e8b5711233e66616c153b82fb7f6ba294ed156f46bf84244c9385d947b6c",
+    "swift.jpg": "e99be46612738c6fd08743c845dd8abaed3f3f0ba9471b28d20dd186f352db7d",
+    "vindicator.jpg": "5e6f139a747f4a34a7678b16d04c2aee1da780e6ebcadfb498d6ccbdd3be0966",
+    "wraith.jpg": "f36e239fedc0df13a5de6141c7ef5439229d353567ec6178120074cb7ded036b"
+  },
+  "source": {
+    "kind": "Synthetic v1 log earned over seven Bun flights",
+    "revisions": 21,
+    "sha256": "dc6468547114d7bf62010dc14f0c35bd2b3dbba5468b7be070dad0cf9212e965",
+    "stats": {
+      "bounties": 31,
+      "caches": 0,
+      "earned": 38828,
+      "flights": 7,
+      "freelance": 20350,
+      "kills": 31,
+      "losses": 0,
+      "missions": 0,
+      "salvage": 20,
+      "surveys": 0,
+      "trades": 92
+    }
+  },
+  "status": "PASS",
+  "trace": {
+    "discontinuities": 0,
+    "end": {
+      "pos": [
+        14539.962529812936,
+        2270,
+        -10700.853281493219
+      ],
+      "speed": 725.4,
+      "status": "won",
+      "tick": 5340
+    },
+    "maxStep": 181.35000000000258,
+    "maxTicks": 30,
+    "samples": 255,
+    "start": {
+      "pos": [
+        15550,
+        2270,
+        12300
+      ],
+      "speed": 155,
+      "status": "flying",
+      "tick": 0
+    }
+  },
+  "turntable": [
+    "62bb429c69316bb5f15b39cdccb0d20d55f525d0debfdc269ad473fe0a5c3dbd",
+    "34326bd1a5d08bffeb90d6d54568f295699438c4031282060f8ff347f5459897"
+  ],
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51"
+}

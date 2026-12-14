@@ -1,4 +1,4 @@
-// Cinder Reach, rulesets 4–6. Coordinates are metres, velocity is m/s.
+// Cinder Reach, rulesets 4–8. Coordinates are metres, velocity is m/s.
 // Decisions run every twelve ticks. Moving bodies and bolts sweep every tick.
 import { CEILING, CLOUD_BASE, CLOUD_TOP, UPPER } from './atmosphere.js';
 import { blocked, DENSITY } from './hostile.js';
@@ -6,6 +6,7 @@ import { obstacle } from './expedition.js';
 import { interiorFly, interiorOrders, reserved } from './interior-pilot.js';
 import { inside } from './depths.js';
 import { boxContact } from './hull.js';
+import { ENVELOPES } from './fleet-geometry.js';
 import { sphereEntry } from './contact.js';
 
 const HZ=120;
@@ -319,8 +320,15 @@ function strike(g,t,b,pos,damage){
   const c=g.combat, guided=b.kind==='seeker';
   if(t.id==='player'){
     if(g.tick<c.guardUntil)return;
+    // A real hostile seeker contact spends the automatic countermeasure.
+    // The three-second cycle persists across chambers and interrupted fire.
+    if(guided&&g.fit?.counter&&g.tick>=(c.chaffReady??0)){
+      c.chaffReady=g.tick+360;
+      g.events.push({type:'counter',name:'Chaff · seeker intercepted',pos,source:b.source});
+      return;
+    }
     const loss=guided?15:8;
-    c.hull=Math.max(0,c.hull-Math.max(0,loss-g.shield));
+    c.hull=Math.max(0,c.hull-Math.max(0,loss-g.shield)*(g.fit?.armor??1));
     g.shield=Math.max(0,g.shield-loss);
     g.events.push({type:'impact',pos:g.pos.slice(),weapon:1,source:b.source});
     return;
@@ -381,8 +389,11 @@ function volleys(g,traffic,player,damage){
 
 export function squadTick(g,previous,damage){
   const c=g.combat;
+  // Hostile rounds strike the shield sphere. Two large airframes
+  // extend beyond the legacy 12 m envelope, including at full bank.
+  const radius=Math.max(12,ENVELOPES[g.career?.hull]?.radius??0);
   const player={id:'player',pos:g.pos,vel:sub(g.pos,previous).map(v=>v*HZ),
-    previous,ally:true,radius:12,hp:c.hull};
+    previous,ally:true,radius,hp:c.hull};
   const traffic=c.objects.filter(t=>t.hp&&t.air)
     .concat(c.allies.filter(t=>t.hp&&!(t.kind==='cargo'&&t.arrived)));
   if(g.tick%12===1){

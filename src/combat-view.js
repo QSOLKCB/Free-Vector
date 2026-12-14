@@ -1,7 +1,7 @@
 // Presentation only. Each frame is reconstructed from the tick and two short
 // event histories. No visual callback can hit a target or finish a mission.
 import * as T from '../vendor/three/three.module.min.js';
-import { WEAPONS } from './armoury.js';
+import { ARSENAL } from './armoury.js';
 import { CELL } from './terrain.js';
 import { createTrafficView } from './traffic-view.js';
 import { onStation } from './combat-instruments.js';
@@ -10,7 +10,7 @@ import { obstacle } from './expedition.js';
 const TAU=Math.PI*2, HZ=120, clamp=x=>Math.min(1,Math.max(0,x));
 const white=0xfffdec, iron=0x273141, gold=0xff9a32;
 const pickupColors={ammo:0xffd252,weapon:0xadff50,fuel:0xff842d,shield:0x4effef,guard:0x57acff,power:0xd985ff};
-const streak=[0,44,32,62,95,85,78,88], size=[0,1.3,1.15,4.3,2.8,2.1,4,6];
+const streak=[0,44,32,62,95,85,78,88,44,280,58,82,114,96], size=[0,1.3,1.15,4.3,2.8,2.1,4,6,1.45,1.8,3.8,1.85,5.3,3.4];
 const transparent={transparent:true,depthWrite:false};
 const additive={...transparent,blending:T.AdditiveBlending};
 const forward=new T.Vector3(0,0,1), identity=new T.Quaternion();
@@ -165,7 +165,7 @@ export function createCombatView(scene,glow){
     attitude=q;
   }
   function projectile(s,camera,player){
-    const w=s.weapon, c=WEAPONS[w].color;
+    const w=s.weapon, c=ARSENAL[w].color;
     direction.fromArray(s.vel).normalize();
     origin(s.pos,rotation.setFromUnitVectors(forward,direction));
     // Clip the luminous volumes to avoid a near-camera whiteout on launch.
@@ -207,11 +207,36 @@ export function createCombatView(scene,glow){
         const u=(time*3+i/4)%1, r0=r*(1+u*2.5);
         part(loop,c,0,0,-len*u,r0,r0,r);
       }
-    }else{
+    }else if(w===7){
       part(shard,0x09021a,0,0,0,r,r,r,time,time*4);
       ring(c,1.3*r,time*4,.8);
       ring(white,1.9*r,-time*4,-.8);
       facingRing(c,r*2.1);
+    }else if(w===8){
+      part(shard,c,0,0,-2*r,4*r,.5*r,5*r,0,0,time*6);
+    }else if(w===9){
+      part(beam,white,0,0,-len/2,.62*r,.62*r,len);
+      for(let i=1;i<=3;i++)part(loop,c,0,0,-i*len/4,r*2,r*2,r);
+    }else if(w===10){
+      for(const side of [-1,1])ring(c,r*2.2,side*.8,time*16);
+      facingRing(white,r*(1.6+.48*Math.sin(time*32)));
+    }else if(w===11){
+      for(let i=0;i<3;i++){
+        const a=TAU*i/3+time*10;
+        part(strip,c,2*r*Math.cos(a),2*r*Math.sin(a),-2*r,3*r,.4*r,5*r,0,0,a);
+      }
+    }else if(w===12){
+      // A tightening spiral marks the remaining lifetime of each bloom.
+      for(let i=0;i<5;i++){
+        const a=TAU*i/5+time*6,d=r*(.8+2*s.life/ARSENAL[w].life);
+        part(shard,c,d*Math.cos(a),d*Math.sin(a),-r,r,r*.46,r*2,0,0,a);
+      }
+      facingRing(c,3*r);
+    }else if(w===13){
+      for(const side of [-1,1]){
+        part(shard,c,side*r*2,0,-len*.41,1.5*r,.65*r,4*r,0,0,time*8);
+        part(beam,c,side*r*2,0,-len*.7,.6*r,.6*r,.6*len);
+      }
     }
   }
 
@@ -368,9 +393,9 @@ export function createCombatView(scene,glow){
     const age=(tick-e.tick)/HZ;
     const dead=e.type==='destroy', big=dead||e.type==='blast';
     const energy=e.kind==='power'||e.kind==='relay', fuel=e.kind==='fuel';
-    const color=e.type==='pickup'?pickupColors[e.kind]:(WEAPONS[e.weapon]?.color??gold);
+    const color=e.type==='pickup'?pickupColors[e.kind]:(ARSENAL[e.weapon]?.color??gold);
     const scale=dead?Math.max(55,e.radius*1.9):e.type==='blast'?109:e.type==='pickup'?20:
-      [22,22,13,42,66,50,105,125][e.weapon??0];
+      [22,22,13,42,66,50,105,125,20,36,52,42,112,64][e.weapon??0];
     const c=big?(energy?0x64dfff:e.kind==='crystal'?0xfb60ff:0xff791c):color;
     const t=age/(big?1.6:.48);
     origin(e.pos);
@@ -392,7 +417,7 @@ export function createCombatView(scene,glow){
       if(t<.8){
         const outer=(e.weapon===7&&!big?1-expansion:expansion)*scale;
         facingRing(c,outer*1.42+1);
-        if(e.weapon===6||energy)facingRing(white,outer+1);
+        if(e.weapon===6||e.weapon===12||energy)facingRing(white,outer+1);
         if(big)part(wave,c,0,0,0,radius*1.8+1,radius*1.8+1,1,1.3);
       }
       if(!fx||e.type==='pickup')return;

@@ -1,6 +1,14 @@
 # Changelog
 
-## v0.5.3 candidate · FV-005C — The Universal Pilot
+## v0.5.4 candidate · FV-005D — The Shipyard
+
+- Inspect ten original spacecraft in a rotating 3D view. Compare dealer locations, ranks, fitting budgets and handling. Trade in or park a ship and retain its equipment.
+- Combine six additional systems and fourteen passive fittings with the original inventory. Test the six new presets in Training Academy. Search for ten more caches, including high-altitude and underground recoveries.
+- Fly with new profile-specific acceleration, protection, cooling and cargo behaviour in Independent Pilot. Keep the three original stock responses, Free Flight and the encounter director.
+- Migrate old logbooks by replaying the original commands and preserving the receipt prefix. Export the current fleet or recover the exact v1 checkpoint. Review the [compatibility notes](docs/CAREER-COMPATIBILITY.md).
+- Retain keyboard, pointer, gamepad and mapped devices with cancellation-first dealer confirmations. Physical qualification remains open.
+
+## v0.5.3 · FV-005C — The Universal Pilot
 
 - Use standard pads or combine selected browser devices across flight, combat, the tactical map and station services. Remap controls, calibrate a stick or lever and export the rig as a separate profile.
 - Dock with controls held safely. Context changes and reconnects now require a fresh neutral sample. Observed taps survive frames with no simulation tick.

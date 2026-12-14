@@ -196,12 +196,17 @@ PROBE = """async () => {
     for (let id=1; id<=7; id++) profile.push((await render(name,id,'drone')).left);
     if (new Set(profile).size !== 7) throw Error('Indistinct ' + name + ' signals');
     combat.profiles[name] = profile;
+    // Retain the seven-slot comparison above and check the expanded bank together.
+    const extra = [];
+    for (let id=8; id<=13; id++) extra.push((await render(name,id,'drone')).left);
+    if (new Set([...profile,...extra]).size !== 13) throw Error('Indistinct Shipyard ' + name);
+    combat.profiles[name+'Shipyard'] = extra;
   }
   for (const kind of ['ammo','fuel','power','guard','shield','weapon'])
     combat.profiles[kind] = (await render('pickup',0,kind)).left;
   for (const kind of ['drone','mine','crystal','power'])
     combat.profiles[kind+'Destruction'] = (await render('destroy',4,kind)).left;
-  for (const name of ['lock','miss','blast']) combat.profiles[name] = (await render(name,5)).left;
+  for (const name of ['lock','miss','blast','counter']) combat.profiles[name] = (await render(name,5)).left;
   combat.incoming = {};
   for (const kind of ['bolt','seeker']) {
     const right = await render('incoming', 1, kind, 330);

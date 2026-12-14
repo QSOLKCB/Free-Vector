@@ -1,0 +1,201 @@
+{
+  "approach": {
+    "pos": [
+      11494.037267692902,
+      2270,
+      -9703.807214904798
+    ],
+    "quality": "classic",
+    "ruleset": 8,
+    "tick": 1251
+  },
+  "arrival": {
+    "pos": [
+      1269.0025237275397,
+      2270,
+      -6359.673771890626
+    ],
+    "status": "won",
+    "tick": 5163
+  },
+  "arrived": {
+    "credits": 3600,
+    "day": 1,
+    "discoveries": [
+      "western-shelf"
+    ],
+    "mission": null,
+    "playerSha256": "be6d35213e2b788872e4dc272251b72317da4d441c2fca17c75cf8a48bd24038",
+    "rep": {
+      "foundry": 0,
+      "reach": 4,
+      "union": 0
+    },
+    "rev": 1,
+    "station": "reach",
+    "stats": {
+      "bounties": 0,
+      "caches": 0,
+      "earned": 1100,
+      "flights": 1,
+      "freelance": 1100,
+      "kills": 0,
+      "losses": 0,
+      "missions": 0,
+      "salvage": 0,
+      "surveys": 1,
+      "trades": 0
+    }
+  },
+  "checkpoints": {},
+  "chromium": "151.0.7922.34",
+  "defaultDensity": "frontier",
+  "dockAction": {
+    "ammo": [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "events": [
+      {
+        "id": "v1/0/survey/western-shelf",
+        "kind": "survey"
+      }
+    ],
+    "hp": 100,
+    "kills": 0,
+    "lost": false,
+    "proof": null,
+    "ticks": 5163,
+    "to": "reach",
+    "type": "flight"
+  },
+  "errors": [],
+  "inputs": "Playwright mouse and keys, no state edits or clock control",
+  "offline": true,
+  "pending": {
+    "credits": 1100,
+    "events": [
+      {
+        "id": "v1/0/survey/western-shelf",
+        "kind": "survey"
+      }
+    ],
+    "pos": [
+      10788.32167953592,
+      2270,
+      -9473.000458868544
+    ],
+    "tick": 1521
+  },
+  "quality": "classic",
+  "reloaded": {
+    "credits": 3600,
+    "day": 1,
+    "discoveries": [
+      "western-shelf"
+    ],
+    "mission": null,
+    "playerSha256": "be6d35213e2b788872e4dc272251b72317da4d441c2fca17c75cf8a48bd24038",
+    "rep": {
+      "foundry": 0,
+      "reach": 4,
+      "union": 0
+    },
+    "rev": 1,
+    "station": "reach",
+    "stats": {
+      "bounties": 0,
+      "caches": 0,
+      "earned": 1100,
+      "flights": 1,
+      "freelance": 1100,
+      "kills": 0,
+      "losses": 0,
+      "missions": 0,
+      "salvage": 0,
+      "surveys": 1,
+      "trades": 0
+    }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "screenshots": {
+    "discovered.jpg": "f265fc7e10d688db3a5df9b65d6c816ea0edb8da7d7b055cc5a946b772bb1ecf",
+    "freelance-paid.jpg": "0785688e300959b7ea09e9db9f037f006300487cf73948a4fbf2d702b800c06b",
+    "rumours.jpg": "61e0a8167608c668f4af4817556908d2e4c2b1a0629e09fcbeeb192b7f9d23a2",
+    "survey.jpg": "83e9165e13a2a9169089f3528609d1a2227269ed7596b40da69fed49274b7975"
+  },
+  "start": {
+    "credits": 2500,
+    "day": 0,
+    "discoveries": [],
+    "mission": null,
+    "playerSha256": "2b5b3155647138ae5a8896b7cdf62442d378b4de2d6e5c0a331255d52e221147",
+    "rep": {
+      "foundry": 0,
+      "reach": 0,
+      "union": 0
+    },
+    "rev": 0,
+    "station": "pad",
+    "stats": {
+      "bounties": 0,
+      "caches": 0,
+      "earned": 0,
+      "flights": 0,
+      "freelance": 0,
+      "kills": 0,
+      "losses": 0,
+      "missions": 0,
+      "salvage": 0,
+      "surveys": 0,
+      "trades": 0
+    }
+  },
+  "status": "PASS",
+  "survey": "western-shelf",
+  "trace": {
+    "discontinuities": 0,
+    "end": {
+      "pos": [
+        1269.0025237275397,
+        2270,
+        -6359.673771890626
+      ],
+      "speed": 330,
+      "status": "won",
+      "tick": 5163
+    },
+    "maxStep": 82.50000000000598,
+    "maxTicks": 30,
+    "samples": 210,
+    "start": {
+      "pos": [
+        14540,
+        2270,
+        -10700
+      ],
+      "speed": 155,
+      "status": "flying",
+      "tick": 0
+    }
+  },
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51"
+}

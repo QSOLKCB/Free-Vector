@@ -4,7 +4,9 @@
 // VAGRANT_STARS/js/sim/player.js. Changes include finite double-entry markets,
 // sealed freight, integer standings, the Kestrel family and atomic draft updates.
 // No browser state, rendering, randomness or wall clock enters these rules.
-import { DISCOVERIES } from './discoveries.js';
+import { FLEET, KITS, fitStats } from './fleet.js';
+import { checkFleet, fleetOrder, fleetOrders, fleetWorth, upgradePilot } from './fleet-ledger.js';
+import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, hash, tradeIn, priceAt } from './career-data.js';
 export { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, priceAt, marketEvent } from './career-data.js';
@@ -39,18 +41,23 @@ export function newPlayer(seed = 1) {
   };
 }
 
+export const newV2=seed=>upgradePilot(newPlayer(seed));
+const frame=p=>p.version===2?FLEET[p.hull]:HULLS[p.hull];
+const stock=p=>p.version===2?KITS:GEAR;
+
 // Contract freight occupies space but is never personal property.
 export const cargoUsed = p => Object.values(p.cargo).reduce((s, n) => s + n, 0) +
   (p.mission?.kind === 'courier' ? p.mission.qty : 0);
-export const cargoFree = p => HULLS[p.hull].cargo - cargoUsed(p);
-export const equipmentValue = p => p.equipment.reduce((s, id) => s + GEAR[id].price, 0);
+export const cargoFree = p => (p.version===2?fitStats(p):frame(p)).cargo - cargoUsed(p);
+export const equipmentValue = p => p.equipment.reduce((s, id) => s + stock(p)[id].price, 0);
 export function netWorth(p) {
+  if(p.version===2)return fleetWorth(p);
   const cargo = Object.entries(p.cargo).reduce((s, [id, n]) => s + GOODS[id].price * n, 0);
   return p.credits + tradeIn(HULLS[p.hull].price + equipmentValue(p)) + cargo;
 }
 const LEVELS = [0, 9000, 16000, 28000, 46000, 72000, 110000, 160000, 230000, 330000, 470000, 680000];
 export function levelOf(p) {
-  const worth = netWorth(p);
+  const worth = p.version===2?Math.max(p.peakWorth,netWorth(p)):netWorth(p);
   let level = 1;
   while (level < LEVELS.length && worth >= LEVELS[level]) level++;
   return level;
@@ -148,6 +155,7 @@ function trade(p, {type, good, qty}) {
 }
 
 export function hullQuote(p, hullId) {
+  if(p.version===2)return FLEET[hullId].price-tradeIn(frame(p).price);
   const next = HULLS[hullId];
   let refund = tradeIn(HULLS[p.hull].price);
   for (const id of p.equipment) if (GEAR[id].tier > next.tier) refund += tradeIn(GEAR[id].price);
@@ -171,7 +179,7 @@ function buyHull(p, hullId) {
   return 'The ' + next.name + ' is yours. Fly her well.';
 }
 const dealers = item => item.ports.map(id => PORTS[id].name).join(', ');
-export const equipmentPrice = (p, id) => p.recovered.includes(id) ? 0 : GEAR[id].price;
+export const equipmentPrice = (p, id) => p.recovered.includes(id) ? 0 : stock(p)[id].price;
 function install(p, id) {
   check(validId(GEAR, id), 'Unknown equipment.');
   const item = GEAR[id];
@@ -186,10 +194,10 @@ function install(p, id) {
   return item.name + ' installed and supplied.';
 }
 
-const fullRepair = p => (HULLS[p.hull].hp - Math.max(25, p.hp)) * 4;
+const fullRepair = p => (frame(p).hp - Math.max(25, p.hp)) * 4;
 export const repairCost = p => p.hp < 25 && fullRepair(p) > p.credits ? 0 : fullRepair(p);
 export const resupplyCost = p => p.equipment.reduce((total, id) => {
-  const {weapon, unit, capacity} = GEAR[id];
+  const {weapon, unit, capacity} = stock(p)[id];
   return total + unit * (capacity - p.ammo[weapon]);
 }, 0);
 
@@ -226,22 +234,23 @@ function readEvent(p, event) {
   const prefix = 'v1/' + p.rev + '/' + kind + '/';
   if (!id.startsWith(prefix)) return null;
   const subject = id.slice(prefix.length);
-  if (validId(DISCOVERIES, subject)) {
-    const site = DISCOVERIES[subject];
+  const sites=p.version===2?ALL_SITES:DISCOVERIES;
+  if (validId(sites, subject)) {
+    const site = sites[subject];
     return site.kind === kind && !p.discoveries.includes(subject) ? site : null;
   }
   const wreck = kind === 'salvage' && subject.startsWith('wreck:');
   if (!wreck && kind !== 'bounty') return null;
   const actor = wreck ? subject.slice(6) : subject;
   if (!/^[a-zA-Z0-9][a-zA-Z0-9:_/.+,@-]*$/.test(actor) || actor.startsWith('wreck:') ||
-      actor.startsWith('v1/') || validId(DISCOVERIES, actor)) return null;
+      actor.startsWith('v1/') || validId(sites, actor)) return null;
   return {kind};
 }
 
 function value(p, source) {
   if (source.kind !== 'cache') return EVENT_PAY[source.kind];
   const {gear} = source;
-  return p.equipment.includes(gear) || p.recovered.includes(gear) ? tradeIn(GEAR[gear].price) : 0;
+  return p.equipment.includes(gear) || p.recovered.includes(gear) ? tradeIn(stock(p)[gear].price) : 0;
 }
 
 export function award(p, event) {
@@ -252,7 +261,7 @@ export function award(p, event) {
 function tally(p, events, to) {
   check(Array.isArray(events) && events.length <= MAX_EVENTS && !p.mission, 'Invalid flight manifest.');
   const seen = new Set(), totals = {bounties: 0, salvage: 0, surveys: 0, caches: 0};
-  const manifest = {equipment: p.equipment, recovered: p.recovered.slice(), discoveries: p.discoveries.slice()};
+  const manifest = {version:p.version,equipment: p.equipment, recovered: p.recovered.slice(), discoveries: p.discoveries.slice()};
   let gross = 0, points = 0;
   for (const event of events) {
     const source = readEvent(p, event);
@@ -339,6 +348,8 @@ function charge(p, cost) {
 }
 
 function apply(p, action) {
+  if(p.version===2 && fleetOrders.includes(action.type))
+    return fleetOrder(p,action,levelOf(p),charge,check);
   switch (action.type) {
     case 'buy':
     case 'sell': return trade(p, action);
@@ -348,23 +359,27 @@ function apply(p, action) {
     case 'abandon': return abandon(p);
     case 'flight': return dock(p, action);
     case 'repair': {
-      check(p.hp < HULLS[p.hull].hp, 'Hull intact.');
+      check(p.hp < frame(p).hp, 'Hull intact.');
       const price = repairCost(p);
       charge(p, price);
-      p.hp = price ? HULLS[p.hull].hp : 25;
+      p.hp = price ? frame(p).hp : 25;
       return price ? 'Hull restored.' : 'Emergency patch to 25 HP.';
     }
     case 'resupply': {
       const price = resupplyCost(p);
       check(price > 0, 'Magazines full.');
       charge(p, price);
-      for (const id of p.equipment) p.ammo[GEAR[id].weapon] = GEAR[id].capacity;
+      for (const id of p.equipment) {
+        const k=stock(p)[id];
+        if(k.weapon)p.ammo[k.weapon]=k.capacity;
+      }
       return 'Magazines replenished.';
     }
   }
 }
 
 function validAmmo(p, ammo) {
+  if(p.version===2)return Array.isArray(ammo)&&ammo.length===14; // checked in full before admission
   if (!Array.isArray(ammo) || ammo.length !== 8) return false;
   const capacity = Array(8).fill(0);
   for (const id of p.equipment) capacity[GEAR[id].weapon] = GEAR[id].capacity;
@@ -382,8 +397,10 @@ function check(ok, message) { if (!ok) throw new Refusal(message); }
 // from an imported snapshot. Failed commands expose no draft mutations.
 export function transact(player, action) {
   try {
-    check(action && validId(fields, action.type), 'Unknown command.');
-    const keys = fields[action.type].slice();
+    const fleet=player.version===2;
+    const order=fleet&&fleetOrders.includes(action?.type);
+    check(action && (order||validId(fields, action.type)), 'Unknown command.');
+    const keys = order?['id']:fields[action.type].slice();
     if (action.type === 'flight') {
       for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
     }
@@ -392,6 +409,12 @@ export function transact(player, action) {
     const draft = structuredClone(player);
     const text = apply(draft, action);
     draft.rev++;
+    if(fleet){
+      checkFleet(draft,check);
+      check(cargoFree(draft)>=0,'Not enough hold space for cargo and sealed freight.');
+      draft.peakWorth=Math.max(player.peakWorth,netWorth(draft));
+      check(count(draft.peakWorth),'Invalid career high-water mark.');
+    }
     check(draft.rev <= 0x7fffffff && count(draft.rev) && count(draft.credits) &&
       count(netWorth(draft)) && Object.values(draft.stats).every(count) &&
       goods.every(g => count(draft.produced[g]) && count(draft.consumed[g])) &&

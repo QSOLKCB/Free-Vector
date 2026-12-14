@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Reopen an unmodified v0.5.1 or v0.5.2 booking after replacing the game in place."""
+"""Reopen an unmodified v0.5.1, v0.5.2 or v0.5.3 booking after replacing the game in place."""
 import argparse
 from hashlib import sha256
 import json
@@ -17,9 +17,10 @@ from smoke_underworld import FLAGS
 def check(page, path, args, report):
     previous = args.previous.read_bytes()
     report["previous"] = sha256(previous).hexdigest()
-    require(report["previous"] in ("8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e",
+    require(report["previous"] in ("a21c2ac0761e35620e70b053055db7873905c4c940aa4edcec3ada497d0000f3",
+                                   "8ccfc3cc5f0577daabd2e3b2a43c262b771c5a2a1343d7caa1e2336625053c0e",
                                    "4b54df304c6760a50256689e054882784a2c7d468c86f4f0329846493dbddac0"),
-            "Use the merged v0.5.1 or v0.5.2 portable build")
+            "Use the merged v0.5.1, v0.5.2 or v0.5.3 portable build")
     path.write_bytes(read_game(previous))
     page.goto(path.as_uri())
     enter(page, "#career")
@@ -39,10 +40,31 @@ def check(page, path, args, report):
     report["zipSha256"] = sha256(current).hexdigest()
     path.write_bytes(read_game(current))
     page.reload()
+    enter(page, "#settings")
+    page.click('[data-tab="display"]')
+    page.select_option("#opt-quality", "retro")
+    enter(page, "#done")
+    report["quality"] = "retro"
     enter(page, "#career")
     page.locator(".pd-world[data-world=outpost]").wait_for(state="visible")
-    require(page.evaluate(slot) == before and page.evaluate("flightReport().player") == captain,
+    next_slot = "localStorage.getItem('fv.independent.v2')"
+    after = page.evaluate(next_slot)
+    prior, current = json.loads(before), json.loads(after)
+    ship = page.evaluate("flightReport().player")
+    require(page.evaluate(slot) == before and current["entries"] == prior["entries"] and
+            current["id"] == prior["id"] and ship == current["player"] and ship["version"] == 2 and
+            ship["ammo"] == captain["ammo"] + [0]*6 and not ship["hangar"] and not ship["locker"] and
+            all(ship[k] == v for k, v in captain.items() if k not in ("version", "ammo")),
             "Updated build changed an existing log or booking")
+    report["migration"] = current["migration"]
+    require(report["migration"]["sourceSha256"] == report["priorLogSha256"] and
+            report["migration"]["through"] == 2, "Wrong migration prefix")
+    enter(page, "#port-tab-log")
+    with page.expect_download() as download:
+        enter(page, "#port-original")
+    require(download.value.path().read_bytes() == before.encode(), "Export altered the v1 journal")
+    report["originalDownload"] = True
+    enter(page, "#port-tab-overview")
     enter(page, "#port-depart")
     wait(page, LOCKED + " && flightReport().planet==='outpost'")
     page.keyboard.press("v")
@@ -51,7 +73,7 @@ def check(page, path, args, report):
     page.keyboard.press("m")
     wait(page, "flightReport().screen==='map'")
     capture(page, args.out, report, "chart.jpg")
-    require(page.evaluate(slot) == before, "Launching changed the checkpoint")
+    require(page.evaluate(slot) == before and page.evaluate(next_slot) == after, "Launching changed the checkpoint")
     report["unchangedBooking"] = True
 
 
@@ -70,6 +92,7 @@ def main():
             browser = pw.chromium.launch(executable_path=str(args.chromium.resolve()), args=FLAGS)
             report["chromium"] = browser.version
             page = browser.new_page(offline=True, viewport={"width": 1280, "height": 720})
+            page.set_default_timeout(90000)
             page.on("pageerror", lambda exc: report["errors"].append(str(exc)))
             page.on("console", lambda msg: report["errors"].append(msg.text) if msg.type == "error" else None)
 

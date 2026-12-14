@@ -31,7 +31,11 @@ export function classicLimits(agl){
 
 export function limitsAt(g){
   const [x,y,z]=g.pos;
-  return g.atmosphere?.handling==='classic-v1'?classicLimits(y-g.terrain.height(x,z)):g.profile;
+  const limits=g.atmosphere?.handling==='classic-v1'?classicLimits(y-g.terrain.height(x,z)):g.profile;
+  // The laboratory reference and historical flight profiles are immutable.
+  // Rated ship speeds scale the selected airspace limit, never its altitude.
+  if(!g.fit)return limits;
+  return {max:limits.max*g.fit.cruise,boost:Math.min(MAX_SPEED,limits.boost*g.fit.boost)};
 }
 
 // Hiss in the deck, quieter slipstream in thin air. Presentation only.

@@ -1,5 +1,9 @@
 # Shipped assets and dependencies
 
+## FV-005D · The Shipyard
+
+The new airframes, dealers, emissive markings, range effects and synthetic sounds are original project work. The preview shares the flight meshes. No outside models, textures, audio, runtime library or new donor code were bundled. The existing OFFLINE-GAMES notice and Three.js licence remain in the ZIP. [Source identities and reuse boundaries](SHIPYARD-SOURCES.md) · [Mesh qualification](COLLISION.md).
+
 ## FV-005C · Controls
 
 The controller panel and map cursor use native HTML, CSS and canvas rendering. No vendor logos, fonts or button artwork were added. [The source assessment](CONTROLLER-SOURCES.md) records the existing menu adaptation and new confirmation pattern. Both carry Apache-2.0 headers. The offline guide retains the donor notice. Evidence screenshots are captures of this game with simulated devices.

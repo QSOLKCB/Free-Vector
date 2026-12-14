@@ -11,6 +11,7 @@ import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createDepthView } from './depth-view.js';
 import { createPortView } from './port-view.js';
+import { ENVELOPES, chaseDistance } from './fleet-geometry.js';
 import { createShip } from './ship.js';
 
 const V = T.Vector3;
@@ -223,7 +224,7 @@ export function createView(canvas) {
     if(g.combat){
       arm().event(e,tick);
       if(e.type==='fire'||e.type==='destroy'||e.type==='blast'){
-        const kick=e.type==='fire'?[0,.1,.08,.38,.5,.32,.66,.92][e.weapon]:
+        const kick=e.type==='fire'?[0,.1,.08,.38,.5,.32,.66,.92,.14,.47,.21,.5,.27,.77][e.weapon]:
           Math.max(0,1-base.fromArray(e.pos).distanceTo(direction.fromArray(g.pos))/950);
         if(kick>recoil*(1-(tick-recoilAt)/30)) {recoil=kick;recoilAt=tick;}
       }
@@ -288,6 +289,7 @@ export function createView(canvas) {
       }
     }
     const model=ship.group;
+    const size=ENVELOPES[hull]?.radius??9.1;
     model.visible=menu||!!photo||!cockpit;
     const activeView=menu?'title':photo?'photo':cockpit?'cockpit':cinematic?'cinematic':'chase';
     if(activeView!==previousView) previousTime=undefined;
@@ -319,7 +321,7 @@ export function createView(canvas) {
         offset.set(0,0,photo.distance).applyQuaternion(camera.quaternion);
         const t=obstacle(g,g.pos,base.copy(camera.position).add(offset).toArray(),clearance());
         const distance=t===null?photo.distance:Math.max(0,t*photo.distance-.25);
-        if(distance<11){
+        if(distance<Math.max(11,size+1.5)){
           model.visible=false;
         }else{
           camera.position.addScaledVector(offset,distance/photo.distance);
@@ -338,7 +340,7 @@ export function createView(canvas) {
         }
         if(!cockpit){
           const shoulder=cinematic&&motion ? -g.axes[1]*4+g.axes[2]*2 : 0;
-          const distance=cinematic?p.chase*1.44:p.chase;
+          const distance=chaseDistance(hull,cinematic?p.chase*1.44:p.chase);
           offset.set(shoulder,distance*(cinematic?.255:9.2/30),distance)
             .multiplyScalar(1/Math.tan(camera.fov*Math.PI/360)*.61).applyQuaternion(model.quaternion);
           // Ease the offset, keeping steering and the sight on the pilot's heading.
@@ -353,7 +355,8 @@ export function createView(canvas) {
         }
       }
     }
-    ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom&&p.glow);
+    ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom&&p.glow,
+      activeLeg ? g.combat.hull/g.combat.maxHull : 1);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     port?.update(camera,flow);

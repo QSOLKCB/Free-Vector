@@ -14,6 +14,7 @@ import { opts, preferences } from './settings.js';
 import { ACTIVITIES } from './expedition.js';
 import { STAGES, STORY, SCENARIOS, nextStage } from './living.js';
 import { arcadeRecords } from './records.js';
+import { ARSENAL } from './armoury.js';
 import { OPERATIONS } from './sorties.js';
 import { photoControls } from './photo.js';
 import { REGIONS } from './atlas.js';
@@ -380,7 +381,9 @@ function briefing(mode,from){
      [free?'Legacy takeoff':'Take off',()=>{
        const density=$('density')?.value;
        const active=free&&density!=='peaceful'&&$('patrols').value==='living';
-       launch(active?'living':mode,{atmosphere:selectedAir(),start:$('start-region')?.value,rangeHP:Number($('range-hp')?.value??12),density});
+       const labWeapon=Number($('lab-weapon')?.value)||undefined;
+       launch(active?'living':mode,{atmosphere:selectedAir(),start:$('start-region')?.value,
+         rangeHP:Number($('range-hp')?.value??12),density,labWeapon});
      },'launch'],
      ...(training?[['Weapons lab',()=>briefing('lab',()=>briefing('training')),'academy-lab'],
        ['FV-001 original range',()=>launch('legacy'),'legacy']]:[]),
@@ -400,7 +403,19 @@ function briefing(mode,from){
       airOptions();
     }
   }
-  if(mode==='lab')dropDown('Target durability','range-hp',[4,12,40,200].map(n=>[n,n+' HP']),12);
+  if(mode==='lab'){
+    dropDown('Target durability','range-hp',[4,12,40,200].map(n=>[n,n+' HP']),12);
+    const bank=dropDown('Range loadout','lab-weapon',[[0,'Classic · 7 slots'],
+      ...ARSENAL.slice(8).map(w=>[w.id,'Shipyard · '+w.name])],0);
+    const tips=['Five shards in a horizontal fan.','Fast, long-range streaks.',
+      'Drains extra shield energy.','Hold aim to lock three seekers.',
+      'Bursts on contact or at 1.4 km.','Jumps to a nearby visible target.'];
+    bank.onchange=()=>{
+      const id=Number(bank.value);
+      $('brief').textContent=id?tips[id-8]+' All 13 slots available. Cycle with the wheel, D-pad or '+
+        key('prev')+' / '+key('next')+'. Hold '+key('alternate')+' to cycle secondary on keyboard.':brief;
+    };
+  }
 }
 function configure(){
   modalFrom=screen;
