@@ -2,6 +2,7 @@
 
 | Item | Origin and method | Terms |
 | --- | --- | --- |
+| Atmospheric Frontier | Original [cloud shader and procedural volume](../src/clouds.js), [bore geometry](../src/cavern.js), wind envelope, two gate courses and [in-game captures](../evidence/fv-004b/) | Project Apache-2.0 |
 | Patrols and cargo | Six [original lofted hulls and three defence profiles](../src/traffic-view.js), exhaust lights and in-flight effects | Project Apache-2.0 |
 | Hostile Skies | Original Skua mesh, title flybys, settlement animations, [synthesised calls and music layers](SOUND.md), dialogue and [offline gameplay captures](../evidence/fv-004/) | Project Apache-2.0 |
 | The Armoury | Procedural [projectiles, pickups, impacts, scorch decals, fragments and smoke](../src/combat-view.js), [instruments](../src/combat-instruments.js) and [synthesised voices](COMBAT-AUDIO.md) | Project Apache-2.0 |

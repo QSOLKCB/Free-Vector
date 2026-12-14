@@ -125,3 +125,12 @@ observe_flight 3 repeat-003
 ```
 
 The repeat reverses the order of the two Peaceful flights. The Living World activity uses Frontier and all seven weapon slots. The Warzone switch selects the historical patrols. The combat switch holds Pulse on a practice target. In the software renderer a long frame can exceed the 250 ms debt cap. Both frame intervals and ticks per elapsed second matter. Use the hardware commands for local observations.
+
+## FV-004B · Atmospheric flight
+
+The [atmospheric measurements](../evidence/fv-004b/README.md) use the same serial 15-second 1080p High procedure. The ordinary trial explicitly selects legacy Peaceful to keep ruleset 2. The Living World trial launches the ruleset 5 default Frontier on the surface with fixed FV-004 handling. These are separate workloads. The latter includes the offscreen volume pass and traffic. See the [pacing measurements](VERTICAL-PACING.md) for the high-altitude trials in simulation time. Hardware results require the [local benchmark](../GETTING_STARTED.md#owner-benchmark-and-flight-review).
+
+```bash
+"${pilot[@]}" scripts/benchmark.py "$ZIP" --software --seconds 15 --chromium "$CHROME" --output dist/checks/benchmark.json
+"${pilot[@]}" scripts/benchmark.py "$ZIP" --software --seconds 15 --chromium "$CHROME" --living --output dist/checks/frontier-benchmark.json
+```

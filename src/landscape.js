@@ -91,6 +91,7 @@ const fragmentShader = `
   uniform float density;
   uniform float clock;
   uniform float detail;
+  uniform float overhead;
   uniform vec2 veil;
   varying vec3 pos;
   varying vec3 smoothN;
@@ -245,7 +246,9 @@ const fragmentShader = `
       col *= .78 + .22*smoothstep(.1,5.,pos.y);
       col += fissure*vec3(1.4,.312,.028);
     #endif
-    float d = density*dist;
+    // Seen from above the deck, haze follows the horizontal distance to
+    // the tile boundary. Keep nadir detail without exposing the tile edges.
+    float d = density*mix(dist,length(vec3(cameraPosition.xz-pos.xz,(cameraPosition.y-pos.y)*.105)),overhead);
     float fog = 1. - exp(-d*d);
     vec3 air = mix(vec3(.43,.552,.716),haze,smoothstep(.09,.94,fog));
     // Tint only the intermediate haze so the horizon still meets the sky.
@@ -368,7 +371,8 @@ export function createLandscape(scene, terrain) {
     density: { value: 0 },
     clock: { value: 0 },
     veil: { value: new T.Vector2(...HUBS.verdant).add(new T.Vector2(0,68)) },
-    detail: { value: 1 }
+    detail: { value: 1 },
+    overhead: {value:0}
   }
   const defines = expanded ? { REACH: 1 } : {}
   const land = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines })
@@ -392,11 +396,12 @@ export function createLandscape(scene, terrain) {
     cache.delete(key)
   }
 
-  function update(camera, quality, time, velocity) {
+  function update(camera, quality, time, velocity, air=false) {
     const r = radii[quality] ?? radii.high
     uniforms.haze.value.copy(scene.fog.color).convertLinearToSRGB()
     uniforms.density.value = Math.max(scene.fog.density, 2.2 / (CHUNK * r))
     uniforms.clock.value = time
+    uniforms.overhead.value = air ? T.MathUtils.smoothstep(camera.position.y,800,3400) : 0
     uniforms.detail.value = (r-4)/3
     const { x:px, z:pz } = camera.position
     const x = Math.floor(px/CHUNK), z = Math.floor(pz/CHUNK)

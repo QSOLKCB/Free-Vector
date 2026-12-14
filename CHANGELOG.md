@@ -1,13 +1,20 @@
 # Changelog
 
-## v0.4.0 candidate · FV-004 — Hostile Skies
+## v0.4.1 candidate · FV-004B — The Atmospheric Frontier
+
+- Expanded Free Flight and Custom Battle to a 12 km ceiling, with a moving cloud deck, upper-air patrols, changing wind and vertical contact cues.
+- Added optional Classic Atmospheric v1 with clearance-dependent targets up to 800 m/s. Default handling and archived flight rules remain available.
+- Added Cloudbreak and the enclosed Glasswing Bore experiment alongside all existing activities.
+- Shortened quiet stretches after fast passes. Adjusted pickup collection for the longer boost step. Added ruleset 5 replay, collision, pacing and offline flight checks.
+
+## v0.4.0 · FV-004 — Hostile Skies
 
 - Reorganised the title around Story, Arcade, Instant Combat, Free Flight, Expeditions, Training Academy and Settings.
 - Added five linked stages, eight instant scenarios and *A Signal in the Rift*. Petrel can be saved or lost. Mission progress and salvage stay local to a flight.
 - Added a deterministic encounter director, Union Skua wings, civilian distress calls, convoy combat, regional raids and interceptions. Preserved the original patrol and exploration choices.
 - Added short synthesised radio calls with full subtitles, adaptive tracker arrangements, visible machinery and airframe damage.
 - Verified ruleset 4 replays and the protected control trajectory. Added a Living World benchmark and an offline packaged mission pilot.
-- Recorded Trent's approval of FV-003. FV-004 still requires owner playtesting.
+- Recorded Trent's approval of FV-003. See the [subsequent baseline authorisation](evidence/fv-004b/baseline.json).
 
 ## v0.3.0 candidate · FV-003 — The Armoury
 

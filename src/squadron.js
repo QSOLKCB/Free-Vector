@@ -1,5 +1,6 @@
-// Cinder Reach, ruleset 4. Coordinates are metres, velocity is m/s.
+// Cinder Reach, rulesets 4 and 5. Coordinates are metres, velocity is m/s.
 // Decisions run every twelve ticks. Moving bodies and bolts sweep every tick.
+import { CEILING, CLOUD_BASE, CLOUD_TOP, UPPER } from './atmosphere.js';
 import { blocked, DENSITY } from './hostile.js';
 import { obstacle } from './expedition.js';
 import { sphereEntry } from './contact.js';
@@ -32,10 +33,11 @@ export function spawn(g,{id,kind,pos,ally=kind==='cargo',squad=id,slot=0,require
     c.allies.some(t=>t.id===id)||active.filter(t=>t.ally===ally).length>=(ally?8:12))return null;
   const {radius}=frame, p=pos.slice(), bound=g.terrain.extent-radius;
   if(Math.max(Math.abs(p[0]),Math.abs(p[2]))>=bound)return null;
-  p[1]=Math.min(3800,Math.max(p[1],radius+20));
-  while(p[1]<=3850&&(blocked(g,p,p,radius)||distance(p,g.pos)<radius+25||
+  const top=g.atmosphere?CEILING-radius:3850;
+  p[1]=Math.min(top-50,Math.max(p[1],radius+20));
+  while(p[1]<=top&&(blocked(g,p,p,radius)||distance(p,g.pos)<radius+25||
       active.some(t=>distance(t.pos,p)<t.radius+radius+15)))p[1]+=70;
-  if(p[1]>3850)return null;
+  if(p[1]>top)return null;
 
   const maxHp=hp??frame.hull+frame.shield;
   const maxShield=Math.min(maxHp,frame.shield);
@@ -67,6 +69,15 @@ function observe(g,t,targets,range){
   for(const other of targets){
     const d=distance(t.pos,other.pos);
     if(d>range)continue;
+    // Optical acquisition suffers inside the deck. Interpolate by the
+    // fraction of the sight line in cloud, including through-layer shots.
+    // Existing tracks, radar locks and projectile collisions stay physical.
+    if(g.atmosphere){
+      const low=Math.min(t.pos[1],other.pos[1]),high=Math.max(t.pos[1],other.pos[1]);
+      const overlap=Math.min(CLOUD_TOP,high)-Math.max(CLOUD_BASE,low);
+      const fraction=high===low?Number(low>=CLOUD_BASE&&low<CLOUD_TOP):Math.max(0,overlap)/(high-low);
+      if(d>range-(range-1400)*fraction)continue;
+    }
     const cargo=other.kind==='cargo';
     const priority=cargo?(t.order==='raid' ? .19 : 2.4):
       t.order==='intercept'&&other.id==='player' ? .72 : 1;
@@ -165,7 +176,11 @@ function decide(g,t,group,sight,cargo,period){
   }
   const h=airframes[t.kind];
   const offset=unit(sub(p,t.seen));
-  const lateral=[offset[2]*hand,.16,-offset[0]*hand];
+  // High patrols split above and below their target. Break across the
+  // flight path on a vertical pass instead of steering along the same line.
+  const high=g.atmosphere&&p[1]>=UPPER;
+  const lateral=high&&Math.abs(offset[1])>.92?[hand,0,.25]:
+    [offset[2]*hand,high ? .58*hand:.16,-offset[0]*hand];
   if(seen&&d<2150)fire(g,t,seen,period);
   // Heavies stay on a broad orbit. The Warden closes in once damaged.
   if((t.kind==='heavy'||boss)&&d<1440){
@@ -251,9 +266,9 @@ function fly(g,t,traffic){
   }
   const drive=unit(desired,Math.min(speed,Math.hypot(...desired)));
   const v=t.vel.map((x,i)=>x+.048*(drive[i]-x));
-  const bound=g.terrain.extent-t.radius;
+  const bound=g.terrain.extent-t.radius, top=g.atmosphere?CEILING-t.radius:3850;
   let end=add(p,v,1/HZ);
-  if(Math.abs(end[0])>=bound||Math.abs(end[2])>=bound||end[1]>3850){
+  if(Math.abs(end[0])>=bound||Math.abs(end[2])>=bound||end[1]>top){
     t.state='return';
     t.vel=unit(sub(t.home,p),speed);
     return;
@@ -263,7 +278,7 @@ function fly(g,t,traffic){
     v[0]=v[2]=0;
     v[1]=speed;
     end=add(p,v,1/HZ);
-    if(end[1]>3850||blocked(g,p,end,t.radius)){
+    if(end[1]>top||blocked(g,p,end,t.radius)){
       t.vel=[0,0,0];
       return;
     }

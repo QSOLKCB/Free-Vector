@@ -1,0 +1,61 @@
+{
+  "chromium": "151.0.7922.34",
+  "diagnostics": "1.1 FPS  933.30 ms/frame\n32 Hz  13.33 \u00b5s/tick\n108 calls  108355 triangles\n12 maps  ~6.84 MiB\n169 tiles  120 coarse  6 ahead\n6.13 MiB terrain  27 freed\nStream 37.00 ms  peak 37.00\nCache 466/1024  82.5% hits",
+  "errors": [],
+  "externalRequests": [],
+  "final": {
+    "mode": "free",
+    "screen": "flying",
+    "speed": 220,
+    "stats": {
+      "calls": 108,
+      "clouds": {
+        "bufferBytes": 3544320,
+        "height": 355,
+        "noiseBytes": 524288,
+        "steps": 34,
+        "width": 624
+      },
+      "combat": null,
+      "geometries": 62,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 412.69999999552965,
+        "builds": 202,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8253251250887826,
+          "hits": 936574,
+          "misses": 198220
+        },
+        "chunks": 169,
+        "disposed": 27,
+        "geometryBytes": 6430800,
+        "lodChunks": 120,
+        "maxTransitionMs": 37,
+        "predictChunks": 6,
+        "transitionMs": 37
+      },
+      "textureBytes": 7176112,
+      "textures": 12,
+      "triangles": 108355
+    },
+    "throttle": 1,
+    "tick": 241
+  },
+  "fullThrottleTick": 120,
+  "initialSpeed": 155,
+  "path": "/Free-Vector/?lab=1",
+  "renderer": "SwiftShader",
+  "requests": 40,
+  "scope": "Loopback HTTP source",
+  "sourceSha256": "03be3060a23987d639832fee64d8a25a8f7b891b0aa5c9ecb1108661b41447b8",
+  "status": "PASS"
+}

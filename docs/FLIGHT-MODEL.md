@@ -1,6 +1,6 @@
 # Kestrel 07 flight mechanics
 
-FV-002 and FV-003 retain the original handling defaults. **Launch training → FV-001 original range** selects the original 18 km square and centre-only collision rules. The [flight lab](FLIGHT-LAB.md) uses the same response values as a reference while keeping ruleset 2 geography and hull protection. The [baseline record](../evidence/fv-002/baseline.json) identifies the original build.
+FV-002 through FV-004B retain the original handling defaults. [Classic Atmospheric](ATMOSPHERE.md) is separately selectable for the 12 km sky and the two new courses. The reference limits below describe fixed handling. **Launch training → FV-001 original range** selects the original 18 km square and centre-only collision rules. The [flight lab](FLIGHT-LAB.md) uses the same response values as a reference while keeping ruleset 2 geography and hull protection. The [baseline record](../evidence/fv-002/baseline.json) identifies the original build.
 
 ## The first pass
 

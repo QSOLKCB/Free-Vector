@@ -1,6 +1,12 @@
-# Architecture · v0.4.0
+# Architecture · v0.4.1
 
 Free-Vector is a static browser application. The source uses ES modules. The [portable build](../scripts/package_offline.py) puts the same entry point, style sheet and local dependencies into one HTML file with a SHA-256 inline script policy. Both paths run without an account or remote service.
+
+## Atmospheric flights
+
+[Ruleset 5](ATMOSPHERE.md) adds immutable flight layer and handling choices to the existing simulation. Free Flight and Custom Battle extend [the director and squadron](UPPER-COMBAT.md). The two new expeditions use the existing swept gate test. [Glasswing Bore](CAVERN.md) appends closed solids to a private copy of the flight geometry. The renderer uses the same bounds. Archived rulesets continue to omit the atmospheric block.
+
+[Clouds](../src/clouds.js) are drawn into four bounded colour attachments. The sky owns their lifetime and releases them on return to historical flight. The simulation and NPC vision use world coordinates, independent of graphics quality. No runtime dependency changed.
 
 ## One flight
 

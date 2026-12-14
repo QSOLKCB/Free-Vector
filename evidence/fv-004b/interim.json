@@ -1,0 +1,47 @@
+{
+  "status": "FAIL",
+  "scope": "Exploratory Classic surface trial before forward pressure tuning. Intermediate working tree, no candidate identity. Superseded by vertical.json.",
+  "hz": 120,
+  "report": {
+    "routes": 15,
+    "attacked": 15,
+    "latestFirstAttack": 829,
+    "forwardRoutes": 15,
+    "nearRoutes": 15,
+    "nearByTen": 15,
+    "samples": 6750,
+    "forwardSamples": 1542,
+    "airKills": 30,
+    "duels": 121,
+    "playerWins": 7,
+    "unionWins": 18,
+    "losses": 0,
+    "handling": "classic-v1",
+    "departure": "surface",
+    "floor": 215,
+    "ceiling": 2770,
+    "forward": {
+      "onsets": 15,
+      "latestFirst": 1,
+      "gaps": 41,
+      "median": 948,
+      "longest": 4764,
+      "longestTail": 1907
+    },
+    "directed": {
+      "onsets": 15,
+      "latestFirst": 829,
+      "gaps": 21,
+      "median": 1044,
+      "longest": 2160,
+      "longestTail": 2939
+    },
+    "hostileShots": 685,
+    "airShots": 556,
+    "sameBandShots": 427,
+    "unionShots": 448,
+    "crossfire": 882,
+    "playerAirHits": 316,
+    "routeSha256": "7aa49ca847de1d507544d671a7f485142cc2beaf6becc35e25f215707b281b6a"
+  }
+}

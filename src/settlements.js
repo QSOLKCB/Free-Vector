@@ -5,12 +5,13 @@ import * as T from '../vendor/three/three.module.min.js'
 const finish = {
   metal:0, windows:1, light:2, hazard:3, pad:4, solar:5, facets:6, glyph:7,
   glass:8, stone:9, leaf:10, wood:11, steam:12, fumarole:13, cascade:14,
-  sealed:15, engine:16, channel:17
+  sealed:15, engine:16, channel:17, ore:18, conduit:19
 }
 
 // [normalised height, horizontal scale]. A second deck at the same height
 // creates a ledge. A dish's inner rings fold back towards its bowl.
 const profiles = {
+  solid:[[0,1],[1,1]],
   block:[[0,1],[1,1]],
   // Depth narrows where the sheet folds over the cliff edge.
   cascade:[[0,1],[.39,.94],[.75,.90],[.90,.83],[.978,.74],[1,.55]],
@@ -24,6 +25,7 @@ const profiles = {
   rock:[[0,.94],[.54,1],[.86,.83],[1,.72]],
   crown:[[0,.24],[.62,1],[.85,.81],[1,.33]]
 }
+const square = [[-1,-1],[1,-1],[1,1],[-1,1]]
 const corners = [[-.84,-1],[.84,-1],[1,-.84],[1,.84],[.84,1],[-.84,1],[-1,.84],[-1,-.84]]
 
 function buildMesh(parts, material) {
@@ -31,7 +33,7 @@ function buildMesh(parts, material) {
   for (const {min, max, form, paint, finish:coat} of parts) {
     const size = max.map((n,i) => n-min[i])
     const color = [(paint>>16)/255, ((paint>>8)&255)/255, (paint&255)/255, finish[coat]]
-    const count = form === 'block' || form === 'rock' || coat === 'glass' ? 8 : 16
+    const count = form === 'solid' ? 4 : form === 'block' || form === 'rock' || coat === 'glass' ? 8 : 16
     const first = xyz.length/3
     // Only a dish moves. Its complete sweep fits inside the smaller half
     // extent of the original solid. Keep the pivot in the static site mesh.
@@ -41,6 +43,7 @@ function buildMesh(parts, material) {
       for (let i=0; i<count; ++i) {
         const a = (i/count)*2*Math.PI
         let x = Math.cos(a), z = Math.sin(a), y = height
+        if (form === 'solid') [x,z] = square[i]
         if (form === 'block') [x,z] = corners[i]
         if (form === 'rock') {
           const d = .905 + .09*Math.sin(i*18 + height*29 + min[0])
@@ -155,7 +158,24 @@ const fragmentShader = `
     float rim=1.-abs(dot(n,eye));
     vec3 emit=vec3(0.);
     int k=int(ink.a+.5);
-    if(k<=7 || k>=15 || k==12) {
+    if(k==18) {
+      // Wet blue mineral seams under the vault. Strata run uninterrupted
+      // across adjacent slabs, using position rather than per-part UV.
+      float grain=noise(plane*.052);
+      float fault=plane.y*.07+grain*1.9+noise(plane*.009)*6.;
+      float vein=pow(max(0.,cos(fault)),32.);
+      color*=.22+.59*grain+.28*randomVar;
+      emit=vec3(.05,.54,.72)*vein*(.27+.6*grain);
+    } else if(k==19) {
+      float rib=abs(fract((p.z+560.)/130.)-.5);
+      vec3 spill=p.z>0.?vec3(.13,.63,.93):vec3(.06,.93,.62);
+      color*=.48+.5*randomVar+.23*seed-.30*seam;
+      emit=spill*(.53*exp(-rib*21.)+.09)*(1.-.8*seam);
+      if(!roof && abs(n.x)>.72){
+        float chevron=fract((p.z-abs(p.y-300.)*.92)*.025);
+        emit+=vec3(1.,.39,.06)*step(chevron,.19)*stripe((p.y-300.)*.043,.68);
+      }
+    } else if(k<=7 || k>=15 || k==12) {
       color*=1.+((seed-.5)*.13+(randomVar-.5)*.14-.44*seam)*fade;
       color*=1.-.19*smoothstep(.88,.96,edge);
       if(k==1 && !roof) {

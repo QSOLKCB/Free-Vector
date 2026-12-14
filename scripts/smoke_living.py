@@ -208,6 +208,8 @@ def run(page, args, report):
             require(page.locator("#next").count() == 0, "Unexpected sixth stage")
         elif mode in ("story", "living"):
             enter(page, "#story" if mode == "story" else "#free")
+            if mode == "living" and page.locator("#airspace").count():
+                page.select_option("#airspace", "archive")
             fly(page, args, report, mode, "#launch")
         else:
             enter(page, "#instant")
@@ -215,6 +217,8 @@ def run(page, args, report):
             button = "#quick-" + mode
             if mode == "custom":
                 enter(page, button)
+                if page.locator("#airspace").count():
+                    page.select_option("#airspace", "archive")
                 for name, value in [("start-region", "glass"), ("friends", "0"), ("foes", "2"),
                                     ("family", "scout"), ("loadout", "full"), ("ammo", "50"),
                                     ("seconds", "60"), ("victory", "clear")]:

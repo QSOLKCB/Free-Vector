@@ -1,3 +1,4 @@
+import { airReport, CEILING } from './atmosphere.js';
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
 import { OPERATIONS } from './sorties.js';
 import {
@@ -425,6 +426,23 @@ export function instruments(canvas) {
     for(let n=1;n<=4;n++){
       for(const s of [-1,1])path([x+s*(55+n*10),42,x+s*(55+n*10),n%2?49:53],ice,1.5);
     }
+    if(g.atmosphere){
+      const air=airReport(g), classic=air.handling==='classic-v1';
+      const label={surface:'LOW AIR',cloud:'IN CLOUD',above:'ABOVE DECK',upper:'UPPER AIR'}[air.band];
+      const climb=Math.round(forward.y*g.speed);
+      const speed=classic?Math.round(g.boosting?air.boost:air.max)+' M/S':'FV-004';
+      const top=h-174-(combat?.maxHull?42:0);
+      box(27,top,206,35);
+      text(label,42,top+18,13,air.band==='cloud'?amber:ice);
+      text(speed,218,top+18,13,white,'right');
+      // Show vertical separation on a moving combat contact, or climb rate
+      // when navigating. Keep the gunsight and the centre warning strip free.
+      const delta=target?Math.round(target.pos[1]-py):climb;
+      const rel=target?'Δ ALT ':'V/S ';
+      box(27,top-33,206,28);
+      text(rel+(delta>0?'+':'')+delta+(target?' M':' M/S'),42,top-19,13,white);
+      if(classic)text(g.boosting?'BOOST':'CLASSIC',218,top-19,12,amber,'right');
+    }
     const cx=w-100,cy=98;
     circle(cx,cy,67,dark,1,true);
     circle(cx,cy,67,'#aae6efaa',1.5);
@@ -497,7 +515,7 @@ export function instruments(canvas) {
       text('PULSE CANNON    ∞',w-222,h-46,15,ice);
     }
     if(opts.fps)text(Math.round(fps)+' FPS',29,fpsY);
-    const margin=Math.min((g.terrain.extent||LIMITS.extent)-Math.max(Math.abs(px),Math.abs(pz)),LIMITS.ceiling-py);
+    const margin=Math.min((g.terrain.extent||LIMITS.extent)-Math.max(Math.abs(px),Math.abs(pz)),(g.atmosphere?CEILING:LIMITS.ceiling)-py);
     const ahead=g.pos.map((n,i)=>n+forward.getComponent(i)*g.speed*1.4);
     const hazard=margin<Math.max(750,g.speed*3)?'BOUNDARY  /  TURN BACK':
       g.boxes&&boxSweep(g.boxes,g.pos,ahead,10)!==null?'STRUCTURE  /  EVADE':

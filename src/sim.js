@@ -9,6 +9,8 @@ import { deploy, OPERATIONS } from './sorties.js';
 import { activate, DENSITY } from './hostile.js';
 import { launch, adjudicate, direct } from './living.js';
 import { combatTick } from './armoury.js';
+import { prepareCavern } from './cavern.js';
+import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosphere.js';
 import { createTerrain } from './terrain.js';
 
 export const HZ = 120;
@@ -49,20 +51,34 @@ export function createClassic(seed = 1, mode = 'training') {
 
 export function createGame(seed = 1, mode = 'training', options={}) {
   const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}=options;
+  const bore=mode==='cavern',course=bore||mode==='cloudbreak';
+  const atmospheric=options.atmosphere!==undefined||course;
+  if(atmospheric&&!(course||mode==='free'&&density==='peaceful'||mode==='living'||
+      mode==='instant'&&options.scenario==='custom'))throw RangeError('Unsupported atmospheric flight');
   if (mode==='legacy') return createClassic(seed);
   if(!Object.hasOwn(DENSITY,density))throw new RangeError('Unknown encounter density');
   const live=density!=='peaceful'&&(mode==='free'||mode!=='lab'&&Object.hasOwn(OPERATIONS,mode));
   const combat=live||Object.hasOwn(OPERATIONS,mode);
   const living=['arcade','instant','story','living'].includes(mode);
-  if (!living && !combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
+  if (!course && !living && !combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
     throw new RangeError('Unknown flight mode');
   const g=initial(seed,mode,null);
   g.profile=profile===REFERENCE ? REFERENCE : validateProfile(profile);
   g.throttle=(g.speed-profile.min)/(profile.max-profile.min);
-  if(living){launch(g,extent,options);return g;}
-  if(combat)deploy(g,extent,start,rangeHP);
-  else prepare(g,extent,start);
-  if(live)activate(g,density);
+  if(atmospheric){
+    g.atmosphere=airspace(options.atmosphere===undefined?{}:options.atmosphere);
+    if(course&&g.atmosphere.departure!=='surface')throw RangeError('The course requires a surface start');
+  }
+  if(living)launch(g,extent,options);
+  else{
+    if(combat)deploy(g,extent,start,rangeHP);
+    else prepare(g,extent,course?'rift':start);
+    if(bore)prepareCavern(g);
+    else if(course)cloudbreak(g);
+    else if(atmospheric)setDeparture(g);
+    if(live)activate(g,density);
+  }
+  if(atmospheric)g.ruleset=5;
   return g;
 }
 
@@ -109,7 +125,8 @@ function steer(g, input) {
 }
 
 function engines(g, input) {
-  const { min, max, boost, ignition, acceleration, braking } = g.profile??LIMITS;
+  const { min, acceleration, braking, ignition } = g.profile??LIMITS;
+  const { max, boost } = g.atmosphere?limitsAt(g):g.profile??LIMITS;
   g.throttle = Math.max(0, bounded(g.throttle + bounded(input.throttle) * 0.8 / HZ));
   g.boosting = !!input.boost && !g.overheat && g.fuel > 0;
   if (g.boosting) {
@@ -139,7 +156,7 @@ function move(g, nose, oldQ) {
   }
   let edge = Infinity;
   for (let i = 0; i < 3; ++i) {
-    const hi = i === 1 ? ceiling : extent;
+    const hi = i === 1 ? (g.atmosphere ? CEILING : ceiling) : extent;
     if (end[i] > hi || end[i] < -extent) {
       edge = Math.min(edge, ((end[i] > hi ? hi : -extent) - start[i]) / (end[i] - start[i]));
     }
@@ -254,7 +271,7 @@ export function step(g, input = {}) {
   if (g.cooldown > 0) g.cooldown--;
   if (input.fire && !g.cooldown) fire(g, nose, input.assist !== false);
   pulses(g);
-  if(g.ruleset===2 && explore(g,previous)){
+  if((g.ruleset===2||g.ruleset===5) && explore(g,previous)){
     return finish(g,'won',g.route[0].normal?'All gates crossed in order':'Survey complete');
   }
   if (g.mode === 'training') {

@@ -11,6 +11,8 @@ from package_offline import ROOT, build, verify_archive
 PREVIOUS = ROOT / "evidence" / "fv-002"
 ARMOURY = ROOT / "evidence" / "fv-003"
 EVIDENCE = ROOT / "evidence" / "fv-004"
+FRONTIER = ROOT / "evidence" / "fv-004b"
+HISTORICAL_BENCHMARKS = {"warzone-benchmark", "combat-benchmark"}
 # Keep historical capture verification separate from the candidate reports.
 # All four of these workloads also fly the current ZIP in the CI browser jobs.
 ARCHIVED = {"armoury", "sorties", "cascade", "expedition"}
@@ -25,9 +27,53 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def verify_atmosphere(historic, extended):
+    baseline = json.loads((FRONTIER / "baseline.json").read_bytes())
+    require(baseline["decision"] == "ACCEPTED BASELINE" and
+            baseline["merge"] == "22f44d5f0c05e579b1d35471a111dd627fc08370" and
+            baseline["candidate"] == "7ec5a5eedd639ead623382733ac6b34a839824f9" and
+            baseline["tree"] == "ad68dbb1a54594ac18542e778c0ce4d5e3d7a584" and
+            baseline["zipSha256"] == historic == "07f2ccd21ed29418e1682e0b87ad9d36498daf8e6ecb90efb890a795678963d6",
+            "FV-004 authorised baseline")
+    v = json.loads((FRONTIER / "vertical.json").read_bytes())
+    require(v["status"] == "PASS" and v["baseline"] == baseline["merge"] and
+            v["endurance"]["ticks"] == 72000 and v["endurance"]["roundTrips"] > 0 and
+            v["endurance"]["bands"]["upper"]["fireAtPilot"] > 0, "Vertical endurance")
+    for name in ("reference", "referenceCloud", "referenceUpper", "surface", "cloud", "upper"):
+        r = v[name]
+        require(r["routes"] == r["nearByTen"] == r["attacked"] == 15 and r["playerAirHits"] and
+                r["forward"]["latestFirst"] <= 1200 and
+                r["forward"]["longest"] <= v["accepted"]["forward"]["longest"], name)
+    if extended:
+        require(subprocess.check_output(["bun", "scripts/vertical-observatory.js"], cwd=ROOT) ==
+                (FRONTIER / "vertical.json").read_bytes(), "Vertical encounters differ")
+    velocity = json.loads((FRONTIER / "velocity.json").read_bytes())
+    require(velocity["status"] == "PASS" and velocity["speeds"] == 1471 and velocity["max"] == 800 and
+            velocity["hullSweeps"] and velocity["playerShots"] and velocity["hostileShots"], "Speed corpus")
+
+
+def verify_crossings(report):
+    flights = report["flights"]
+    climb = flights["crossing"]
+    require(climb["peakSpeed"] > 620 and climb["peakAltitude"] >= 5900 and
+            [p["air"]["band"] for p in climb["bands"]] ==
+            ["surface", "cloud", "above", "upper", "above", "cloud", "surface"], "Cloud crossing")
+    for key, n in (("cloudbreak", 9), ("cavern", 7)):
+        r = flights[key]
+        require(r["end"]["status"] == "won" and
+                [g["progress"] for g in r["gates"]] == list(range(1, n+1)), key)
+    for key in ("cloud", "upper", "custom"):
+        r = flights[key]
+        require(r["shots"] and r["hostiles"] and 0 < r["firstAttack"]["tick"] <= 1200 and
+                r["start"]["air"]["band"] == ("cloud" if key == "cloud" else "upper"), key)
+    for r in flights.values():
+        require(r["start"]["ruleset"] == 5 and r["maxTicks"] <= 30 and r["maxStep"] <= 200.00001
+                and not r.get("error"), "Atmospheric continuity")
+
+
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (EVIDENCE / (path.name + ".sha256")).read_text()
+    sidecar = (FRONTIER / (path.name + ".sha256")).read_text()
     require(sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
@@ -38,17 +84,24 @@ def verify(path, extended=False):
             baseline["tree"] == "1edbd9bbf67d26b03d237f83a9cce0734aa20d17" and
             baseline["zipSha256"] == (ARMOURY / "Free-Vector-v0.3.0-Offline.zip.sha256").read_text().split()[0],
             "FV-003 reviewed baseline")
+    historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
+    verify_atmosphere(historic, extended)
     reports = {}
     for name in ("browser", "mission", "regions", "expedition", "benchmark", "combat-benchmark", "warzone-benchmark", "cascade",
-                 "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living"):
-        folder = ARMOURY if name in ARCHIVED else EVIDENCE
+                 "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
+        folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
         r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
             require(r["sourceSha256"] == sha(ROOT / "src/audio.js"), "Audio source changed")
         else:
-            require(r["zipSha256"] == (baseline["zipSha256"] if name in ARCHIVED else digest), f"{name} used a different package")
+            expected_zip = {ARMOURY: baseline["zipSha256"], EVIDENCE: historic, FRONTIER: digest}[folder]
+            require(r["zipSha256"] == expected_zip, f"{name} used a different package")
     for name, expected, requests in (
+        ("atmosphere", {key + ".jpg" for key in (
+            "ascent", "cloud", "upper", "return", "cloud-patrol", "upper-battle", "upper-custom",
+            "cloudbreak", "cloudbreak-won", "bore-approach", "bore", "cavern", "bore-won")},
+            "unexpectedRequests"),
         ("living", {"living-" + key + ".jpg" for key in (
             "title", "dogfight", "fleet", "convoy", "custom", "custom-settings", "living",
             "stage1", "stage2", "stage3", "stage4", "stage5", "stage5-won", "story", "story-won")},
@@ -70,9 +123,10 @@ def verify(path, extended=False):
     ):
         r = reports[name]
         require(r["offline"] and not r[requests] and set(r["screenshots"]) == expected, name)
-        folder = ARMOURY if name in ARCHIVED else EVIDENCE
+        folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
         for filename in expected:
             require(sha(folder / filename) == r["screenshots"][filename], filename)
+    verify_crossings(reports["atmosphere"])
     flights = reports["living"]["flights"]
     score = 0
     for stage in range(1, 6):
@@ -164,6 +218,8 @@ def verify(path, extended=False):
         require(subprocess.check_output(["bun", "scripts/patrol-corpus.js"], cwd=ROOT) ==
                 (ARMOURY / "patrols.json").read_bytes(), "Live patrol corpus differs")
     for script, expected in (("src/replay.js", EVIDENCE.parent / "replay.json"),
+                             ("scripts/atmosphere-replay.js", FRONTIER / "replay.json"),
+                             ("scripts/velocity-corpus.js", FRONTIER / "velocity.json"),
                              ("scripts/expedition-replay.js", PREVIOUS / "replay.json"),
                              ("scripts/living-replay.js", EVIDENCE / "replay.json"),
                              ("scripts/combat-replay.js", ARMOURY / "replay.json"),
@@ -175,13 +231,13 @@ def verify(path, extended=False):
     previous = json.loads((EVIDENCE / "baseline-benchmark.json").read_bytes())
     require(previous["status"] == "PASS" and previous["zipSha256"] == baseline["zipSha256"],
             "Wrong performance baseline")
-    for name, expected in (("repeat-003", baseline["zipSha256"]), ("repeat-004", digest)):
+    for name, expected in (("repeat-003", baseline["zipSha256"]), ("repeat-004", historic)):
         run = json.loads((EVIDENCE / f"{name}.json").read_bytes())
         require(run["status"] == "PASS" and run["zipSha256"] == expected and
                 run["first"]["ruleset"] == 2 and run["gpu"] == previous["gpu"] and
                 run["requestedSeconds"] == previous["requestedSeconds"], name)
     frontier = reports["frontier-benchmark"]
-    require(frontier["living"] and frontier["first"]["ruleset"] == 4 and
+    require(frontier["living"] and frontier["atmospheric"] and frontier["first"]["ruleset"] == 5 and
             frontier["gpu"] == previous["gpu"] and frontier["first"]["traffic"]["active"], "New workload")
     for key in ("viewport", "drawingBuffer", "gpu", "chromium", "requestedSeconds", "softwareRequested"):
         require(previous[key] == reports["benchmark"][key] == reports["combat-benchmark"][key], key)
@@ -190,7 +246,7 @@ def verify(path, extended=False):
     zone = reports["warzone-benchmark"]
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
-    obs = json.loads((EVIDENCE / "observatory.json").read_bytes())
+    obs = json.loads((FRONTIER / "observatory.json").read_bytes())
     require(obs["status"] == "PASS" and obs["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
             [r["widthKm"] for r in obs["commonRoute"]] == [18, 64, 128] and
             [r["widthKm"] for r in obs["endurance"]] == [64, 128], "World comparison")
@@ -200,7 +256,7 @@ def verify(path, extended=False):
                 counts["created"] == counts["released"] > 0, "Endurance or disposal")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((EVIDENCE / "http.json").read_bytes())
+    http = json.loads((FRONTIER / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -217,7 +273,7 @@ def git(*args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("zip", type=Path)
-    p.add_argument("--extended", action="store_true", help="also regenerate both encounter corpora and endurance tests")
+    p.add_argument("--extended", action="store_true", help="also regenerate all encounter corpora and endurance tests")
     p.add_argument("--receipt", type=Path, help="write a detached receipt from a clean Git checkout")
     args = p.parse_args()
     if args.receipt:
@@ -227,9 +283,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v4", commit=commit, tree=tree,
+        result = dict(format="free-vector.review.v5", commit=commit, tree=tree,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence={f.name: sha(f) for f in sorted(EVIDENCE.iterdir()) if f.is_file()})
+                      evidence={f.name: sha(f) for f in sorted(FRONTIER.iterdir()) if f.is_file()})
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

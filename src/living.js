@@ -1,5 +1,6 @@
 // Ruleset 4. A sortie owns all counters, orders and dialogue. Browser storage
 // never enters the simulation. Only an arcade win can offer a continuation.
+import { setDeparture } from './atmosphere.js';
 import { RIFT, REGIONS } from './atlas.js';
 import { deploy, cache } from './sorties.js';
 import { WEAPONS } from './armoury.js';
@@ -229,6 +230,7 @@ export function launch(g,extent,o){
     cache(c,'lead','weapon',ahead(g,north,295),stage<3?6:7);
     cache(c,'recovery','shield',ahead(g,north,850));
   }
+  if(g.atmosphere)setDeparture(g);
   setup(g,s);
   weigh(g);
 }
