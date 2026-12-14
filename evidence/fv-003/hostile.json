@@ -1,0 +1,1345 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "flights": {
+    "cargo": {
+      "camera": {
+        "distance": 60,
+        "fov": 36,
+        "hidden": true,
+        "pitch": 12,
+        "yaw": 0
+      },
+      "end": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "arm:v1:arm:v1:site/refinery-cell-1",
+        "gap": 325,
+        "hp": null,
+        "hull": 100,
+        "incoming": 1,
+        "kills": 0,
+        "location": [
+          13320.585858585859,
+          1166,
+          -11653.38383838384
+        ],
+        "pos": [
+          13269.673777521137,
+          1143.961907820979,
+          -11332.783405319666
+        ],
+        "shield": 100,
+        "shots": 0,
+        "state": null,
+        "tick": 266
+      },
+      "exposure": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "arm:v1:arm:v1:site/refinery-cell-1",
+        "gap": 330,
+        "hp": null,
+        "hull": 100,
+        "incoming": 1,
+        "kills": 0,
+        "location": [
+          13320.757575757576,
+          1166,
+          -11652.651515151516
+        ],
+        "pos": [
+          13268.725258292898,
+          1143.5832910689453,
+          -11327.735332703489
+        ],
+        "shield": 100,
+        "shots": 0,
+        "state": null,
+        "tick": 265
+      },
+      "incoming": [
+        {
+          "kind": "bolt",
+          "life": 358,
+          "pos": [
+            13058.795268944194,
+            1069.5697807217146,
+            -11788.600365712093
+          ],
+          "source": "arm:v1:site/refinery",
+          "tick": 137,
+          "vel": [
+            203.26072195906696,
+            67.55139332974107,
+            786.3503596793795
+          ]
+        }
+      ],
+      "launch": {
+        "density": "frontier",
+        "hull": 100,
+        "mode": "hammer",
+        "pos": [
+          13030,
+          1060,
+          -10321.958333333323
+        ],
+        "region": "iron",
+        "ruleset": 3,
+        "seed": 49619,
+        "shield": 100,
+        "ships": 4,
+        "tick": 17
+      },
+      "peakFire": 1,
+      "peakShips": 5,
+      "peakShots": 0,
+      "samples": [
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 1205,
+          "hp": null,
+          "hull": 100,
+          "incoming": 0,
+          "kills": 0,
+          "location": [
+            13367.866515151516,
+            1163.1192856298633,
+            -11474.32135241302
+          ],
+          "pos": [
+            13030,
+            1060,
+            -10321.958333333323
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 17
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:arm:v1:site/refinery-cell-1",
+          "gap": 1170,
+          "hp": null,
+          "hull": 100,
+          "incoming": 0,
+          "kills": 0,
+          "location": [
+            13360.036212121211,
+            1164.8253844294218,
+            -11494.344921436588
+          ],
+          "pos": [
+            13044.8852289328,
+            1064.548804664776,
+            -10372.5777308523
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 47
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:arm:v1:site/refinery-cell-1",
+          "gap": 904,
+          "hp": null,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            13342.737373737375,
+            1166,
+            -11558.914141414141
+          ],
+          "pos": [
+            13128.271368464497,
+            1092.088329109469,
+            -10684.30676491257
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 137
+        }
+      ],
+      "steering": 10,
+      "target": {
+        "air": true,
+        "destinationId": "site:v1:outpost",
+        "faction": "faction:v1:union",
+        "from": "Courier Deck",
+        "id": "ship:v1:union/Meridian/1",
+        "kind": "cargo",
+        "name": "Meridian 01",
+        "originId": "site:v1:pad",
+        "pos": [
+          13367.866515151516,
+          1163.1192856298633,
+          -11474.32135241302
+        ],
+        "radius": 50,
+        "to": "Meridian",
+        "vel": [
+          -33.68484848484852,
+          8.329776491961576,
+          -78.37710437710446
+        ]
+      }
+    },
+    "dogfight": {
+      "camera": {
+        "distance": 60,
+        "fov": 36,
+        "hidden": true,
+        "pitch": 12,
+        "yaw": 0
+      },
+      "end": {
+        "airKills": 1,
+        "destroyed": 0,
+        "focus": null,
+        "gap": 239,
+        "hp": 0,
+        "hull": 100,
+        "incoming": 1,
+        "kills": 1,
+        "location": [
+          47.82354240785624,
+          256.40863511832157,
+          2386.5772990748783
+        ],
+        "pos": [
+          24.815143524573678,
+          238.9017103392282,
+          2623.5862405142443
+        ],
+        "shield": 91,
+        "shots": 1,
+        "state": "dead",
+        "tick": 370
+      },
+      "exposure": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "patrol:v1:frontier/0/0/0",
+        "gap": 322,
+        "hp": 4,
+        "hull": 100,
+        "incoming": 1,
+        "kills": 0,
+        "location": [
+          41.5557525912397,
+          255.33678822684027,
+          2350.22250965799
+        ],
+        "pos": [
+          21.560704695305198,
+          235.91240605445353,
+          2671.170884057637
+        ],
+        "shield": 91,
+        "shots": 3,
+        "state": "attack",
+        "tick": 333
+      },
+      "hurt": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "patrol:v1:frontier/0/0/0",
+        "gap": 495,
+        "hp": 4,
+        "hull": 100,
+        "incoming": 1,
+        "kills": 0,
+        "location": [
+          47.47947819389381,
+          261.08952957110773,
+          2255.080251313602
+        ],
+        "pos": [
+          16.76714496000998,
+          231.26520484671448,
+          2748.3827698395357
+        ],
+        "shield": 91,
+        "shots": 0,
+        "state": "attack",
+        "tick": 273
+      },
+      "incoming": [
+        {
+          "kind": "bolt",
+          "life": 372,
+          "pos": [
+            -1468.042261498003,
+            408.9059894205568,
+            4833.567428215837
+          ],
+          "source": "arm:v1:site/delta",
+          "tick": 123,
+          "vel": [
+            478.3095400798816,
+            -58.29167317773097,
+            -657.302871366551
+          ]
+        },
+        {
+          "kind": "bolt",
+          "life": 366,
+          "pos": [
+            56.38552582785765,
+            269.763176440538,
+            2111.456178727578
+          ],
+          "source": "patrol:v1:frontier/0/0/0",
+          "tick": 153,
+          "vel": [
+            -50.502739175334746,
+            -49.0713967441299,
+            811.9522592846013
+          ]
+        }
+      ],
+      "launch": {
+        "density": "frontier",
+        "hull": 100,
+        "mode": "free",
+        "pos": [
+          0,
+          215,
+          3022.500000000009
+        ],
+        "region": "rift",
+        "ruleset": 3,
+        "seed": 49619,
+        "shield": 100,
+        "ships": 5,
+        "tick": 60
+      },
+      "peakFire": 2,
+      "peakShips": 5,
+      "peakShots": 3,
+      "samples": [
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 1107,
+          "hp": 4,
+          "hull": 100,
+          "incoming": 0,
+          "kills": 0,
+          "location": [
+            66.87998211855044,
+            281.311412381293,
+            1919.255458023617
+          ],
+          "pos": [
+            0,
+            215,
+            3022.500000000009
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": "attack",
+          "tick": 60
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 928,
+          "hp": 4,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            62.18842609710498,
+            275.4484136128734,
+            2017.3218779644446
+          ],
+          "pos": [
+            4.783245621771933,
+            219.64720182736687,
+            2941.4124842942824
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": "attack",
+          "tick": 123
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 841,
+          "hp": 4,
+          "hull": 100,
+          "incoming": 2,
+          "kills": 0,
+          "location": [
+            59.29723126988741,
+            272.5829176921918,
+            2064.818511484976
+          ],
+          "pos": [
+            7.180025489419542,
+            221.9708024312364,
+            2902.806541403333
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": "attack",
+          "tick": 153
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 495,
+          "hp": 4,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            47.47947819389381,
+            261.08952957110773,
+            2255.080251313602
+          ],
+          "pos": [
+            16.76714496000998,
+            231.26520484671448,
+            2748.3827698395357
+          ],
+          "shield": 91,
+          "shots": 0,
+          "state": "attack",
+          "tick": 273
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 308,
+          "hp": 3,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            41.06194904036259,
+            254.85715645338388,
+            2358.151012862941
+          ],
+          "pos": [
+            21.9601680065798,
+            236.2996728217651,
+            2664.736560242479
+          ],
+          "shield": 91,
+          "shots": 2,
+          "state": "attack",
+          "tick": 338
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 285,
+          "hp": 2,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            40.271793977024736,
+            254.08963919801113,
+            2370.8366076979246
+          ],
+          "pos": [
+            22.59930930461916,
+            236.91929964946365,
+            2654.4416421382257
+          ],
+          "shield": 91,
+          "shots": 2,
+          "state": "attack",
+          "tick": 346
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 274,
+          "hp": 2,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            40.04486981484571,
+            253.78322532714222,
+            2376.8272239466187
+          ],
+          "pos": [
+            22.918879953638843,
+            237.22911306331292,
+            2649.294183086099
+          ],
+          "shield": 91,
+          "shots": 2,
+          "state": "evade",
+          "tick": 350
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:frontier/0/0/0",
+          "gap": 256,
+          "hp": 1,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            41.81693713669776,
+            254.1953214163977,
+            2384.1269021744984
+          ],
+          "pos": [
+            23.57860776688056,
+            237.85904904642297,
+            2639.0012154013175
+          ],
+          "shield": 91,
+          "shots": 1,
+          "state": "evade",
+          "tick": 358
+        },
+        {
+          "airKills": 1,
+          "destroyed": 0,
+          "focus": null,
+          "gap": 239,
+          "hp": 0,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 1,
+          "location": [
+            47.82354240785624,
+            256.40863511832157,
+            2386.5772990748783
+          ],
+          "pos": [
+            24.815143524573678,
+            238.9017103392282,
+            2623.5862405142443
+          ],
+          "shield": 91,
+          "shots": 1,
+          "state": "dead",
+          "tick": 370
+        }
+      ],
+      "steering": 8,
+      "target": {
+        "air": true,
+        "avoid": 0,
+        "deadTick": null,
+        "faction": "faction:v1:dominion",
+        "home": [
+          50,
+          285,
+          1400
+        ],
+        "hp": 4,
+        "id": "patrol:v1:frontier/0/0/0",
+        "kind": "scout",
+        "maxHp": 4,
+        "maxShield": 1,
+        "name": "Wisp",
+        "phase": 0,
+        "pos": [
+          66.87998211855044,
+          281.311412381293,
+          1919.255458023617
+        ],
+        "previous": [
+          66.90335703448451,
+          281.39877894500125,
+          1917.7631088998085
+        ],
+        "radius": 24,
+        "ready": 140,
+        "region": "rift",
+        "required": false,
+        "seen": [
+          0,
+          215,
+          3036.7083333333408
+        ],
+        "shield": 1,
+        "site": null,
+        "slot": 0,
+        "speed": 191,
+        "state": "attack",
+        "until": 247,
+        "vel": [
+          -2.8049899120885624,
+          -10.483987644989234,
+          179.081894857022
+        ]
+      }
+    },
+    "ground": {
+      "camera": {
+        "distance": 100,
+        "fov": 54,
+        "hidden": true,
+        "pitch": 28,
+        "yaw": 12
+      },
+      "end": {
+        "airKills": 0,
+        "destroyed": 1,
+        "focus": "arm:v1:arm:v1:site/refinery-cell--1",
+        "gap": 506,
+        "hp": 0,
+        "hull": 100,
+        "incoming": 3,
+        "kills": 1,
+        "location": [
+          13030,
+          1060,
+          -11900
+        ],
+        "pos": [
+          13030,
+          1060,
+          -11394.041666666153
+        ],
+        "shield": 73,
+        "shots": 3,
+        "state": "dead",
+        "tick": 847
+      },
+      "exposure": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "arm:v1:site/refinery",
+        "gap": 560,
+        "hp": 4,
+        "hull": 100,
+        "incoming": 3,
+        "kills": 0,
+        "location": [
+          13030,
+          1060,
+          -11900
+        ],
+        "pos": [
+          13030,
+          1060,
+          -11339.791666666179
+        ],
+        "shield": 73,
+        "shots": 4,
+        "state": "attack",
+        "tick": 805
+      },
+      "hurt": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "arm:v1:site/refinery",
+        "gap": 1188,
+        "hp": 9,
+        "hull": 100,
+        "incoming": 0,
+        "kills": 0,
+        "location": [
+          13030,
+          1060,
+          -11900
+        ],
+        "pos": [
+          13030,
+          1060,
+          -10712.041666666473
+        ],
+        "shield": 91,
+        "shots": 0,
+        "state": "attack",
+        "tick": 319
+      },
+      "incoming": [
+        {
+          "kind": "bolt",
+          "life": 356,
+          "pos": [
+            13030,
+            1060,
+            -11770.958333333345
+          ],
+          "source": "arm:v1:site/refinery",
+          "tick": 139,
+          "vel": [
+            0,
+            0,
+            815
+          ]
+        },
+        {
+          "kind": "seeker",
+          "life": 555,
+          "pos": [
+            13251.182606269364,
+            1025.1945615320808,
+            -10791.133630336493
+          ],
+          "source": "patrol:v1:frontier/3/-3/0",
+          "tick": 385,
+          "vel": [
+            -516.8705096557346,
+            81.33507884338692,
+            43.06368769347543
+          ]
+        }
+      ],
+      "launch": {
+        "density": "frontier",
+        "hull": 100,
+        "mode": "hammer",
+        "pos": [
+          13030,
+          1060,
+          -10324.541666666655
+        ],
+        "region": "iron",
+        "ruleset": 3,
+        "seed": 49619,
+        "shield": 100,
+        "ships": 4,
+        "tick": 19
+      },
+      "peakFire": 3,
+      "peakShips": 5,
+      "peakShots": 5,
+      "samples": [
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 1575,
+          "hp": 9,
+          "hull": 100,
+          "incoming": 0,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -10324.541666666655
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": "attack",
+          "tick": 19
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 1420,
+          "hp": 9,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -10479.541666666582
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": "attack",
+          "tick": 139
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 1188,
+          "hp": 9,
+          "hull": 100,
+          "incoming": 0,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -10712.041666666473
+          ],
+          "shield": 91,
+          "shots": 0,
+          "state": "attack",
+          "tick": 319
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 1103,
+          "hp": 9,
+          "hull": 100,
+          "incoming": 2,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -10797.291666666433
+          ],
+          "shield": 91,
+          "shots": 0,
+          "state": "attack",
+          "tick": 385
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 948,
+          "hp": 9,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -10952.29166666636
+          ],
+          "shield": 82,
+          "shots": 0,
+          "state": "attack",
+          "tick": 505
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 715,
+          "hp": 9,
+          "hull": 100,
+          "incoming": 2,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11184.791666666251
+          ],
+          "shield": 73,
+          "shots": 0,
+          "state": "attack",
+          "tick": 685
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 599,
+          "hp": 6,
+          "hull": 100,
+          "incoming": 2,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11301.041666666197
+          ],
+          "shield": 73,
+          "shots": 4,
+          "state": "attack",
+          "tick": 775
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 560,
+          "hp": 4,
+          "hull": 100,
+          "incoming": 3,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11339.791666666179
+          ],
+          "shield": 73,
+          "shots": 4,
+          "state": "attack",
+          "tick": 805
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 552,
+          "hp": 3,
+          "hull": 100,
+          "incoming": 3,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11347.541666666175
+          ],
+          "shield": 73,
+          "shots": 3,
+          "state": "attack",
+          "tick": 811
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 540,
+          "hp": 2,
+          "hull": 100,
+          "incoming": 3,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11360.458333332836
+          ],
+          "shield": 73,
+          "shots": 3,
+          "state": "attack",
+          "tick": 821
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "arm:v1:site/refinery",
+          "gap": 519,
+          "hp": 1,
+          "hull": 100,
+          "incoming": 3,
+          "kills": 0,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11381.124999999493
+          ],
+          "shield": 73,
+          "shots": 3,
+          "state": "attack",
+          "tick": 837
+        },
+        {
+          "airKills": 0,
+          "destroyed": 1,
+          "focus": "arm:v1:arm:v1:site/refinery-cell--1",
+          "gap": 506,
+          "hp": 0,
+          "hull": 100,
+          "incoming": 3,
+          "kills": 1,
+          "location": [
+            13030,
+            1060,
+            -11900
+          ],
+          "pos": [
+            13030,
+            1060,
+            -11394.041666666153
+          ],
+          "shield": 73,
+          "shots": 3,
+          "state": "dead",
+          "tick": 847
+        }
+      ],
+      "steering": 0,
+      "target": {
+        "deadTick": null,
+        "faction": "faction:v1:dominion",
+        "hp": 9,
+        "id": "arm:v1:site/refinery",
+        "kind": "fuel",
+        "maxHp": 9,
+        "name": "Twelve Stacks",
+        "pos": [
+          13030,
+          1060,
+          -11900
+        ],
+        "radius": 65,
+        "ready": 112,
+        "required": true,
+        "role": "sentry",
+        "site": "refinery",
+        "state": "attack"
+      }
+    },
+    "warzone": {
+      "afterCapture": {
+        "hull": 100,
+        "incoming": 5,
+        "screen": "flying",
+        "shield": 11,
+        "tick": 755
+      },
+      "end": {
+        "airKills": 0,
+        "destroyed": 0,
+        "focus": "patrol:v1:warzone/0/0/0",
+        "gap": null,
+        "hp": null,
+        "hull": 100,
+        "incoming": 8,
+        "kills": 0,
+        "location": null,
+        "pos": [
+          0,
+          215,
+          2788.70833333337
+        ],
+        "shield": 100,
+        "shots": 0,
+        "state": null,
+        "tick": 241
+      },
+      "incoming": [
+        {
+          "kind": "bolt",
+          "life": 374,
+          "pos": [
+            -1476.0408095209757,
+            409.84065932900273,
+            4844.506511746658
+          ],
+          "source": "arm:v1:site/delta",
+          "tick": 121,
+          "vel": [
+            475.1028574829191,
+            -62.71463051967175,
+            -659.218590401049
+          ]
+        },
+        {
+          "kind": "bolt",
+          "life": 368,
+          "pos": [
+            45.17729501371598,
+            272.79269035600305,
+            4122.910558610315
+          ],
+          "source": "patrol:v1:warzone/0/1/0",
+          "tick": 151,
+          "vel": [
+            -27.084454298438125,
+            -34.64756976387651,
+            -813.812618632086
+          ]
+        },
+        {
+          "kind": "bolt",
+          "life": 368,
+          "pos": [
+            55.989616953279885,
+            269.37979583051947,
+            2097.7520466483256
+          ],
+          "source": "patrol:v1:warzone/0/0/0",
+          "tick": 151,
+          "vel": [
+            -67.87854956874091,
+            -65.92689622970701,
+            809.4882005699412
+          ]
+        },
+        {
+          "kind": "bolt",
+          "life": 374,
+          "pos": [
+            -90.25550574616132,
+            311.98613637517127,
+            3725.5448334630805
+          ],
+          "source": "patrol:v1:warzone/0/1/1",
+          "tick": 181,
+          "vel": [
+            72.45205218882812,
+            -77.85502453456223,
+            -808.0311227226028
+          ]
+        },
+        {
+          "kind": "bolt",
+          "life": 356,
+          "pos": [
+            -40.6365249018503,
+            286.5346861752493,
+            2345.0859036346174
+          ],
+          "source": "patrol:v1:warzone/0/0/1",
+          "tick": 211,
+          "vel": [
+            84.40038293710072,
+            -148.57458705090937,
+            796.885918712787
+          ]
+        },
+        {
+          "kind": "seeker",
+          "life": 567,
+          "pos": [
+            151.81778004582677,
+            375.66665970547353,
+            3660.7608140635652
+          ],
+          "source": "patrol:v1:warzone/0/1/2",
+          "tick": 241,
+          "vel": [
+            -89.92635092174102,
+            -95.16781511188694,
+            -508.41060018131964
+          ]
+        },
+        {
+          "kind": "seeker",
+          "life": 579,
+          "pos": [
+            187.76627437081473,
+            400.9938204202022,
+            1933.9352512795103
+          ],
+          "source": "patrol:v1:warzone/0/0/2",
+          "tick": 241,
+          "vel": [
+            -110.17924165881185,
+            -109.13918463681445,
+            501.5717028345005
+          ]
+        }
+      ],
+      "launch": {
+        "density": "warzone",
+        "hull": 100,
+        "mode": "free",
+        "pos": [
+          0,
+          215,
+          3022.500000000009
+        ],
+        "region": "rift",
+        "ruleset": 3,
+        "seed": 49619,
+        "shield": 100,
+        "ships": 12,
+        "tick": 60
+      },
+      "peakFire": 8,
+      "peakShips": 12,
+      "peakShots": 0,
+      "samples": [
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:warzone/0/0/0",
+          "gap": null,
+          "hp": null,
+          "hull": 100,
+          "incoming": 0,
+          "kills": 0,
+          "location": null,
+          "pos": [
+            0,
+            215,
+            3022.500000000009
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 60
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:warzone/0/0/0",
+          "gap": null,
+          "hp": null,
+          "hull": 100,
+          "incoming": 1,
+          "kills": 0,
+          "location": null,
+          "pos": [
+            0,
+            215,
+            2943.7083333333517
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 121
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:warzone/0/0/0",
+          "gap": null,
+          "hp": null,
+          "hull": 100,
+          "incoming": 3,
+          "kills": 0,
+          "location": null,
+          "pos": [
+            0,
+            215,
+            2904.958333333356
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 151
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:warzone/0/0/0",
+          "gap": null,
+          "hp": null,
+          "hull": 100,
+          "incoming": 4,
+          "kills": 0,
+          "location": null,
+          "pos": [
+            0,
+            215,
+            2866.2083333333608
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 181
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:warzone/0/0/0",
+          "gap": null,
+          "hp": null,
+          "hull": 100,
+          "incoming": 5,
+          "kills": 0,
+          "location": null,
+          "pos": [
+            0,
+            215,
+            2827.4583333333653
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 211
+        },
+        {
+          "airKills": 0,
+          "destroyed": 0,
+          "focus": "patrol:v1:warzone/0/0/0",
+          "gap": null,
+          "hp": null,
+          "hull": 100,
+          "incoming": 8,
+          "kills": 0,
+          "location": null,
+          "pos": [
+            0,
+            215,
+            2788.70833333337
+          ],
+          "shield": 100,
+          "shots": 0,
+          "state": null,
+          "tick": 241
+        }
+      ],
+      "steering": 0
+    }
+  },
+  "inputs": "Playwright launch and photo controls, synthetic steering and fire under pointer lock",
+  "offline": true,
+  "quality": "classic",
+  "renderer": "SwiftShader",
+  "screenshots": {
+    "cargo.jpg": "c532e35fb2e9dafd9fd125482a2a01c692c8951a0cedd5a873e3d48a6411d49e",
+    "dogfight.jpg": "7a49ebf3a3187de9d330037bc7b3f3f75631ed046d80f832a944e94eccd30861",
+    "ground.jpg": "b0248ac59f9e0e24b5160c1dda1effa1aadb5484337490bcbe719b1445078e82",
+    "warzone.jpg": "14ce3fa27fefde9d541f53df314ae1f6704b9078818fd3c51d725965fabfa01a"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 576,
+    "width": 1024
+  },
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

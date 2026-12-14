@@ -2,6 +2,22 @@
 
 Free-Vector owns its flight physics, mission state, terrain and controls. The following review covers the exact QSOLKCB snapshots linked below, their root licences, documentation and selected source. The maturity descriptions refer to those snapshots. None of the donor test results count as Free-Vector evidence.
 
+## FV-003 · Destruction and presentation
+
+On 14 December 2026 the three default branch heads still matched the earlier study. For each source cited below and all three root licences, the Git blob ID calculated from the downloaded UTF-8 bytes and Git header matched the pinned tree. The root Apache-2.0 licences share blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`. This review covers design ideas. No additional donor code or assets are required. Any later import must preserve applicable licence and attribution notices, identify modified files and check third-party terms separately. Donor tests were **NOT RUN**. See the [Free-Vector checks](../evidence/fv-003/) for this build.
+
+### [BlackSector](https://github.com/QSOLKCB/BlackSector/tree/4914276742188da1e317b0b99a84ef904a3e0461) · `4914276742188da1e317b0b99a84ef904a3e0461`
+
+[`src/render/sector-fx.js`](https://github.com/QSOLKCB/BlackSector/blob/4914276742188da1e317b0b99a84ef904a3e0461/src/render/sector-fx.js#L92-L141) tracks each shutdown by object and death tick. Six retained bursts feed instanced fragments, sparks and textured plumes. [`tests/sector-fx.test.js`](https://github.com/QSOLKCB/BlackSector/blob/4914276742188da1e317b0b99a84ef904a3e0461/tests/sector-fx.test.js#L25-L84) exercises repeated and skipped draws, replay isolation and capacity. Tick-based ageing suits a paused photo view. The room floor, short effect distances and 60 Hz timing would give incorrect results over Cinder Reach. Use local terrain and 120 Hz flight time.
+
+### [Vehicular-Warfare](https://github.com/QSOLKCB/Vehicular-Warfare/tree/1c1085ba2edae2e78cb77f67794c1e110da3e08c) · `1c1085ba2edae2e78cb77f67794c1e110da3e08c`
+
+RIDGEFIRE separates the digest of all events from a 96-event history in [`sim/world.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/sim/world.js#L51-L70). Its [`game/view.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/game/view.js#L107-L122) draws recent impacts within a fixed vertex budget. [`game/tracers.js`](https://github.com/QSOLKCB/Vehicular-Warfare/blob/1c1085ba2edae2e78cb77f67794c1e110da3e08c/game/tracers.js) preallocates its dynamic buffer. This is a useful capacity model. The renderer and helicopter controls are specific to that game. Authoritative secondary damage must survive any visual event eviction. The donor damage function also relies on its callers to exclude dead targets, so it cannot establish single settlement by itself.
+
+### [FOUNDRY](https://github.com/QSOLKCB/FOUNDRY/tree/366eeb755ec2dfcaad4fa8af287f48352a447064) · `366eeb755ec2dfcaad4fa8af287f48352a447064`
+
+[`foundry/preview-resources.js`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/foundry/preview-resources.js#L4-L27) uses identity sets and idempotent cleanup for shared meshes, materials and textures. [`sdk/three.js`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/sdk/three.js) ties cleanup to the lifetime of an imported asset. The same ownership principle applies to reusable debris batches. The SDK handles imported models and provides no runtime fracture simulation. An authored wreck would need its own geometry and rights checks under [`docs/QUALIFICATION.md`](https://github.com/QSOLKCB/FOUNDRY/blob/366eeb755ec2dfcaad4fa8af287f48352a447064/docs/QUALIFICATION.md). Procedural parts can keep their existing physical identity without a new GLB loader or build dependency.
+
 ## FV-002 · The Terraformer
 
 On 14 December 2026 the default heads of all five projects below still matched the FV-001 revisions. The checks focused on the new world, solid landmarks and distance-based detail. All twelve files linked here and the five root licences matched their Git tree entries after independently hashing the downloaded UTF-8 bytes with the Git blob header. The root licences share Free-Vector’s Apache-2.0 blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`.

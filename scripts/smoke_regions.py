@@ -26,6 +26,7 @@ def measure(page, out, report):
     wait('window.flightReport?.().screen==="home"')
     for region in ['iron','ash','verdant','glass','rift']:
         page.locator('#free').press('Enter')
+        page.select_option("#density", "peaceful")
         page.select_option('#start-region', region)
         page.locator('#launch').press('Enter')
         wait('flightReport().tick>40')

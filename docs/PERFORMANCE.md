@@ -1,4 +1,6 @@
-# FV-002 performance observatory
+# Free-Vector performance observatory
+
+See [the portable benchmark](#measure-the-portable-game) for FV-002 and FV-003 flight comparisons and the FV-003 combat trial.
 
 ## Read the flight counters
 
@@ -10,7 +12,7 @@ Append `?stats=1` to the extracted page address or visit [the local instrumented
 - Tile counts separate active, coarse and staged chunks. Coarse tiles are a subset of active tiles. Terrain memory counts position, normal, exposure, biome and index buffers for active and staged geometry. Water reuses those buffers.
 - Stream time is the most recent window change. The peak excludes first construction. The cache line shows occupied slots and the cumulative knot hit fraction. The 4 MiB limit applies to stored knot values. Table objects and metadata have additional overhead.
 
-## Reproduce the CPU trial
+## Reproduce the FV-002 CPU trial
 
 Use a clean detached checkout of the original merge alongside this repository. Bun 1.4.5 on Linux x64 is the reference runtime. The output is JSON. Timing and memory figures vary with scheduling, garbage collection and machine load.
 
@@ -43,18 +45,59 @@ Every trial creates a new seed-scoped world. The pilot holds boost and full thro
 
 ## Measure the portable game
 
-Build the package first. Provide a local Chromium executable and Python Playwright 1.62.0. Keep the window visible for a hardware run. Do not interact with the game during capture. Run the two packages sequentially on the same computer, browser, backend and power settings.
+Use a trusted build, Bun 1.4.5, Python Playwright 1.62.0 and a locally installed Chromium. Run the following commands from the FV-003 repository in one shell. The first use of uv may need to fetch the test dependency. The game itself runs from an isolated local file with browser networking disabled. The script checks the portable member list, size and hashes before opening the HTML. The inner manifest alone cannot authenticate a downloaded game.
+
+### Prepare the packages
+
+If you already have the reviewed FV-002 archive, place it in `dist` and skip the two worktree commands. Otherwise recreate it from the merge. The checksum check must print OK.
 
 ```sh
+mkdir -p dist
+git worktree add --detach ../baseline002 f104b57f3f3e0be3e9145b2e8605d76c63700bc0
+uv run --no-project python ../baseline002/scripts/package_offline.py --output dist
+(cd dist && sha256sum -c ../evidence/fv-002/Free-Vector-v0.2.0-Offline.zip.sha256)
 uv run --no-project python scripts/package_offline.py
-CHROME="$(command -v chromium || command -v google-chrome)"
-ZIP=dist/Free-Vector-v0.2.0-Offline.zip
-uv run --no-project --with playwright==1.62.0 python scripts/benchmark.py "$ZIP" --chromium "$CHROME" --seconds 15 --output dist/gpu.json
-uv run --no-project --with playwright==1.62.0 python scripts/benchmark.py "$ZIP" --chromium "$CHROME" --seconds 15 --software --output dist/software.json
+BASE=dist/Free-Vector-v0.2.0-Offline.zip
+ZIP=dist/Free-Vector-v0.3.0-Offline.zip
+uv run --no-project python scripts/package_offline.py --verify "$ZIP"
+CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+run_fv_benchmark() {
+  uv run --no-project --with playwright==1.62.0 python scripts/benchmark.py \
+    --chromium "$CHROME" --seconds 15 "$@"
+}
 ```
 
-Use the same command with the verified v0.1.0 ZIP and different output filenames for the comparison. The [baseline capture](../evidence/fv-002/baseline-benchmark.json) used Chrome for Testing 151.0.7922.34 on SwiftShader. The original [historical result](../evidence/benchmark.json) is preserved separately.
+### Owner hardware run
 
-The [browser benchmark](../scripts/benchmark.py) reads and verifies the ZIP members, opens the extracted HTML offline, selects Free Flight and warms up for two seconds. It checks a 1920 × 1080 drawing buffer at High, 155 m/s and the chase camera. The FV-002 departure must be the Great Rift on seed 49619. Renderer snapshots are taken on the first and last callbacks. Raw frame intervals, nearest-rank percentiles and simulation tick throughput describe what happened between them. Wall-clock trials can cover different tick ranges, especially when software rendering triggers the catch-up cap.
+Use the same browser, driver and power settings for each trial. Close other intensive applications. Keep the window visible and leave the controls untouched. On Linux, record the driver and selected GPU alongside the JSON results.
 
-A measurement **PASS** confirms a completed capture. `mean60Fps` separately reports whether the observed mean reached 60 FPS. Review the p95, p99 and worst interval as well. Animation callbacks cannot establish GPU execution time, monitor scanout or control feel. Check the GPU string before attributing a result to a particular device. The owner's RTX 5060 Ti remains **NOT RUN** until measured. Responsiveness and handling are **OWNER VALIDATION REQUIRED**.
+```sh
+nvidia-smi --query-gpu=name,driver_version --format=csv > dist/gpu-driver.csv
+run_fv_benchmark "$BASE" --expect-gpu 'RTX 5060 Ti' --output dist/fv002-gpu.json
+run_fv_benchmark "$ZIP" --expect-gpu 'RTX 5060 Ti' --output dist/fv003-gpu.json
+run_fv_benchmark "$ZIP" --expect-gpu 'RTX 5060 Ti' --combat --output dist/fv003-lab-gpu.json
+run_fv_benchmark "$ZIP" --expect-gpu 'RTX 5060 Ti' --warzone --seconds 10 --output dist/fv003-warzone-gpu.json
+```
+
+The renderer check fails if Chromium reports a different GPU, redacts its name or falls back to a recognised software renderer. For a different machine use its renderer name. The owner's RTX 5060 Ti remains **NOT RUN** until measured.
+
+### Matched software run
+
+For the same software setup, point `CHROME` to Chrome for Testing 151.0.7922.34 headless shell. Run one capture at a time. SwiftShader executes on the CPU. Its results cannot predict physical GPU performance.
+
+```sh
+run_fv_benchmark "$BASE" --software --output dist/fv002-swiftshader.json
+run_fv_benchmark "$ZIP" --software --output dist/fv003-swiftshader.json
+run_fv_benchmark "$ZIP" --software --combat --output dist/fv003-lab-swiftshader.json
+run_fv_benchmark "$ZIP" --software --warzone --seconds 10 --output dist/fv003-warzone-swiftshader.json
+```
+
+### Interpret the results
+
+The [benchmark](../scripts/benchmark.py) checks a 1920 × 1080 drawing buffer at High, the chase camera, 155 m/s and the Great Rift on seed 49619. After two seconds of warm-up it measures 15 seconds of animation callbacks. Each run records the ZIP SHA-256, OS, CPU, browser version and WebGL renderer. Compare the two **Free Flight** reports directly. Free Flight explicitly selects **Peaceful** on builds that expose an encounter selector. This reproduces the FV-002 no-input flight without civilian or hostile traffic. The matched trial rejects a Free flight capture with ruleset 3. It samples renderer statistics only at the first and last callbacks. The [historical FV-002 result](../evidence/fv-002/benchmark.json) and [FV-001 rerun](../evidence/fv-002/baseline-benchmark.json) remain separate.
+
+The optional **Weapons Laboratory** trial records a different workload. The range always uses Peaceful, so this trial also excludes live traffic and hostile AI. It selects 200 HP, holds Space from take-off through warm-up and capture, and follows the straight level approach at 425 m altitude. Each frame reads a copied flight report. Unexpected course changes, shield loss or departure from the flight screen fail the trial. `pulse.peakShots` counts the peak simultaneous projectiles visible in sampled simulation states. The newest surviving pulse per frame gives a launch tick from its remaining lifetime. The observed ticks are a lower bound. Nearby shots can land before the next frame. `damageSamples` pairs observation ticks with the first projector's remaining HP. A valid run requires at least two observed launches inside the sample, a decrease in HP and no gap above 60 simulation ticks between launch or damage observations, including both ends. This check can reject very short or severely stalled captures.
+
+The **Warzone** trial flies Free flight on ruleset 3 without firing. It samples ten seconds to keep the measurement inside the opening encounter. Both snapshots must contain live patrols. The counters include aircraft, incoming projectiles, shield and hull. This workload has no FV-002 counterpart.
+
+A **PASS** records a valid measurement. `mean60Fps` separately reports whether the observed mean reached 60 FPS. Review raw intervals, the nearest-rank p95 and p99, worst frame, tick throughput and streaming deltas. The 250 ms catch-up limit means two wall-clock trials can cover different tick ranges. Browser callback timing cannot establish GPU execution time, monitor scanout or handling quality. Control feel remains **OWNER VALIDATION REQUIRED**.

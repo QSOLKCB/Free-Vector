@@ -12,6 +12,8 @@ const finish = {
 // creates a ledge. A dish's inner rings fold back towards its bowl.
 const profiles = {
   block:[[0,1],[1,1]],
+  // Depth narrows where the sheet folds over the cliff edge.
+  cascade:[[0,1],[.39,.94],[.75,.90],[.90,.83],[.978,.74],[1,.55]],
   drum:[[0,1],[1,1]],
   cap:[[0,1],[1,.48]],
   dome:[[0,1],[.38,.93],[.70,.71],[.92,.38],[1,.08]],
@@ -31,7 +33,7 @@ function buildMesh(parts, material) {
     const color = [(paint>>16)/255, ((paint>>8)&255)/255, (paint&255)/255, finish[coat]]
     const count = form === 'block' || form === 'rock' || coat === 'glass' ? 8 : 16
     const first = xyz.length/3
-    const rings = profiles[form]
+    const rings = coat === 'cascade' ? profiles.cascade : profiles[form]
     for (const [height, r] of rings) {
       for (let i=0; i<count; ++i) {
         const a = (i/count)*2*Math.PI
@@ -43,8 +45,15 @@ function buildMesh(parts, material) {
           z *= d
           if (height === 1) y -= .063*(1+Math.cos(i*7+min[2]))
         }
-        x *= r
-        z *= r
+        if (coat === 'cascade') {
+          // At the crest, pull the sheet back against the rock. The spray
+          // is separate. The flowing material stays inside its solid box.
+          z = (z+1)*r-1
+          x *= .96+.04*Math.sin(height*8+min[0])
+        } else {
+          x *= r
+          z *= r
+        }
         if (form === 'crown' && i%2) {
           x *= .68
           z *= .68
@@ -193,11 +202,16 @@ const fragmentShader = `
     } else if(k==13) {
       emit=ink.rgb*(.73+.7*noise(plane*.075+clock*.42));
     } else if(k==14) {
-      float stream=noise(vec2(p.x*.22,p.y*.018+clock*1.36));
-      float spray=noise(vec2(p.x*.34,p.y*.14+clock*5.));
-      float foam=.48+.24*spray+.33*stream+.37*pow(abs(uv3.y),5.);
-      emit=vec3(.65,.93,1.)*foam;
-      color*=.38*foam;
+      float drop=clamp(.5-.5*uv3.y,0.,1.);
+      // Texture phase moves down faster near the foot of the fall.
+      float phase=clock-sqrt(drop+.025)*3.6;
+      float rib=noise(vec2(p.x*.096,phase*.55));
+      float stream=noise(vec2(p.x*.32+rib*.7,phase*2.4));
+      float foam=smoothstep(.60,.96,drop) + .46*(1.-smoothstep(0.,.13,drop));
+      float veil=smoothstep(.29,.81,.68*rib+.32*stream);
+      color*=.22+.36*veil;
+      emit=mix(vec3(.035,.23,.31),vec3(.70,.88,.93),veil)
+          + vec3(.30,.34,.32)*(foam+stream*.29);
     }
     vec3 col=color*(vec3(.47,.52,.63)*(.89+.19*n.y)+facing*vec3(.69,.53,.36))+emit;
     float d=distanceM*density;
@@ -217,10 +231,11 @@ function vapour(parts, material) {
     for (let i=0; i<18; i++) {
       const angle = i*2.4
       const x = (min[0]+max[0])/2 + (max[0]-min[0])*.28*Math.sin(angle)
-      const y = falls ? min[1]+9 : max[1]
+      const y = falls ? min[1]+4 : max[1]
       const z = falls ? max[2] : (min[2]+max[2])/2 + (max[2]-min[2])*.28*Math.cos(angle)
       positions.push(x,y,z)
-      params.push(i/18, falls ? 38 : finish === 'steam' ? 211 : 129)
+      // Signed height separates a short spray arc from a rising plume.
+      params.push(i/18, falls ? -38 : finish === 'steam' ? 211 : 129)
     }
   }
   if (!positions.length) return null
@@ -237,13 +252,22 @@ const vapourVertex = `
   varying float opacity;
   uniform float clock,density;
   void main() {
-    float t=fract(clock*.15+cycle.x);
+    bool splash=cycle.y<0.;
+    float t=fract(clock*(splash?.44:.15)+cycle.x);
     float d=length(position-cameraPosition)*density;
-    vec3 p=position+vec3(t*(22.+43.*sin(cycle.x*51.)),cycle.y*t,t*35.*cos(cycle.x*30.));
+    float phase=cycle.x*51.+position.x*.48;
+    vec3 p=position;
+    if (splash) {
+      p+=vec3(t*38.*sin(phase),-cycle.y*4.*t*(1.-t)*(.68+.32*cos(phase)),
+              t*(71.+37.*cos(phase)));
+    } else {
+      p+=vec3(t*(22.+43.*sin(cycle.x*51.)),cycle.y*t,t*35.*cos(cycle.x*30.));
+    }
     vec4 view=modelViewMatrix*vec4(p,1.);
     gl_Position=projectionMatrix*view;
-    gl_PointSize=clamp(780.*(44.+92.*t)/max(1.,-view.z),1.,240.);
-    opacity=.16*sin(3.14159*t)*exp(-d*d);
+    float size=splash?25.+38.*t:44.+92.*t;
+    gl_PointSize=clamp(780.*size/max(1.,-view.z),1.,240.);
+    opacity=(splash?.26:.16)*sin(3.14159*t)*exp(-d*d);
   }
 `
 const vapourFragment = `

@@ -1,0 +1,577 @@
+{
+  "chromium": "151.0.7922.34",
+  "departures": {
+    "ash": {
+      "boosting": false,
+      "cinematic": false,
+      "clearance": 145,
+      "cockpit": false,
+      "combat": null,
+      "discovered": [],
+      "fuel": 100,
+      "hudHidden": false,
+      "mode": "free",
+      "photo": null,
+      "pos": [
+        -13920,
+        520,
+        -12866.249999999945
+      ],
+      "progress": 0,
+      "projectiles": [],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "quality": "high",
+      "reason": "",
+      "region": "ash",
+      "route": [],
+      "ruleset": 2,
+      "screen": "flying",
+      "seed": 49619,
+      "shield": 100,
+      "shots": 0,
+      "speed": 155,
+      "stats": {
+        "calls": 143,
+        "combat": null,
+        "geometries": 79,
+        "structures": {
+          "siteTriangles": 5168,
+          "sites": 5,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 660.7000000029802,
+          "builds": 694,
+          "cache": {
+            "cacheBytes": 2953216,
+            "cacheChunks": 721,
+            "capacity": 1024,
+            "evicted": 309,
+            "hitRate": 0.8548437615200355,
+            "hits": 3269656,
+            "misses": 555202
+          },
+          "chunks": 169,
+          "disposed": 525,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 167.39999999850988,
+          "predictChunks": 0,
+          "transitionMs": 19.800000000745058
+        },
+        "textureBytes": 3107504,
+        "textures": 6,
+        "triangles": 148257
+      },
+      "status": "flying",
+      "targets": [],
+      "throttle": 0.33962264150943394,
+      "tick": 90,
+      "visited": [
+        "ash"
+      ],
+      "waypoint": null
+    },
+    "glass": {
+      "boosting": false,
+      "cinematic": false,
+      "clearance": 145,
+      "cockpit": false,
+      "combat": null,
+      "discovered": [],
+      "fuel": 100,
+      "hudHidden": false,
+      "mode": "free",
+      "photo": null,
+      "pos": [
+        14080,
+        447,
+        16433.74999999989
+      ],
+      "progress": 0,
+      "projectiles": [],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "quality": "high",
+      "reason": "",
+      "region": "glass",
+      "route": [],
+      "ruleset": 2,
+      "screen": "flying",
+      "seed": 49619,
+      "shield": 100,
+      "shots": 0,
+      "speed": 155,
+      "stats": {
+        "calls": 88,
+        "combat": null,
+        "geometries": 78,
+        "structures": {
+          "siteTriangles": 4484,
+          "sites": 6,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 1008.9000000022352,
+          "builds": 1034,
+          "cache": {
+            "cacheBytes": 3592192,
+            "cacheChunks": 877,
+            "capacity": 1024,
+            "evicted": 547,
+            "hitRate": 0.8424532681794633,
+            "hits": 4823141,
+            "misses": 901973
+          },
+          "chunks": 169,
+          "disposed": 865,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 199.30000000074506,
+          "predictChunks": 0,
+          "transitionMs": 199.30000000074506
+        },
+        "textureBytes": 3107504,
+        "textures": 6,
+        "triangles": 79597
+      },
+      "status": "flying",
+      "targets": [],
+      "throttle": 0.33962264150943394,
+      "tick": 90,
+      "visited": [
+        "glass"
+      ],
+      "waypoint": null
+    },
+    "iron": {
+      "boosting": false,
+      "cinematic": false,
+      "clearance": 155.75555419921875,
+      "cockpit": false,
+      "combat": null,
+      "discovered": [],
+      "fuel": 100,
+      "hudHidden": false,
+      "mode": "free",
+      "photo": null,
+      "pos": [
+        14620,
+        825,
+        -9566.249999999945
+      ],
+      "progress": 0,
+      "projectiles": [],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "quality": "high",
+      "reason": "",
+      "region": "iron",
+      "route": [],
+      "ruleset": 2,
+      "screen": "flying",
+      "seed": 49619,
+      "shield": 100,
+      "shots": 0,
+      "speed": 155,
+      "stats": {
+        "calls": 87,
+        "combat": null,
+        "geometries": 77,
+        "structures": {
+          "siteTriangles": 9920,
+          "sites": 8,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 453.30000000074506,
+          "builds": 335,
+          "cache": {
+            "cacheBytes": 2478080,
+            "cacheChunks": 605,
+            "capacity": 1024,
+            "evicted": 205,
+            "hitRate": 0.8032379424185093,
+            "hits": 1481725,
+            "misses": 362965
+          },
+          "chunks": 169,
+          "disposed": 166,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 167.39999999850988,
+          "predictChunks": 0,
+          "transitionMs": 167.39999999850988
+        },
+        "textureBytes": 3107504,
+        "textures": 6,
+        "triangles": 80249
+      },
+      "status": "flying",
+      "targets": [],
+      "throttle": 0.33962264150943394,
+      "tick": 90,
+      "visited": [
+        "iron"
+      ],
+      "waypoint": null
+    },
+    "rift": {
+      "boosting": false,
+      "cinematic": false,
+      "clearance": 138.7717654705064,
+      "cockpit": false,
+      "combat": null,
+      "discovered": [],
+      "fuel": 100,
+      "hudHidden": false,
+      "mode": "free",
+      "photo": null,
+      "pos": [
+        0,
+        215,
+        2983.7500000000136
+      ],
+      "progress": 0,
+      "projectiles": [],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "quality": "high",
+      "reason": "",
+      "region": "rift",
+      "route": [],
+      "ruleset": 2,
+      "screen": "flying",
+      "seed": 49619,
+      "shield": 100,
+      "shots": 0,
+      "speed": 155,
+      "stats": {
+        "calls": 106,
+        "combat": null,
+        "geometries": 65,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 1079.4000000022352,
+          "builds": 1229,
+          "cache": {
+            "cacheBytes": 3612672,
+            "cacheChunks": 882,
+            "capacity": 1024,
+            "evicted": 547,
+            "hitRate": 0.866722302196259,
+            "hits": 5909473,
+            "misses": 908712
+          },
+          "chunks": 169,
+          "disposed": 1060,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 199.30000000074506,
+          "predictChunks": 0,
+          "transitionMs": 37.30000000074506
+        },
+        "textureBytes": 3107504,
+        "textures": 6,
+        "triangles": 108353
+      },
+      "status": "flying",
+      "targets": [],
+      "throttle": 0.33962264150943394,
+      "tick": 90,
+      "visited": [
+        "rift"
+      ],
+      "waypoint": null
+    },
+    "verdant": {
+      "boosting": false,
+      "cinematic": false,
+      "clearance": 303,
+      "cockpit": false,
+      "combat": null,
+      "discovered": [],
+      "fuel": 100,
+      "hudHidden": false,
+      "mode": "free",
+      "photo": null,
+      "pos": [
+        -13920,
+        303,
+        15128.58333333339
+      ],
+      "progress": 0,
+      "projectiles": [],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "quality": "high",
+      "reason": "",
+      "region": "verdant",
+      "route": [],
+      "ruleset": 2,
+      "screen": "flying",
+      "seed": 49619,
+      "shield": 100,
+      "shots": 0,
+      "speed": 155,
+      "stats": {
+        "calls": 134,
+        "combat": null,
+        "geometries": 76,
+        "structures": {
+          "siteTriangles": 21988,
+          "sites": 7,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 810.0000000037253,
+          "builds": 863,
+          "cache": {
+            "cacheBytes": 3284992,
+            "cacheChunks": 802,
+            "capacity": 1024,
+            "evicted": 417,
+            "hitRate": 0.848199936909484,
+            "hits": 4041319,
+            "misses": 723264
+          },
+          "chunks": 169,
+          "disposed": 694,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 167.39999999850988,
+          "predictChunks": 0,
+          "transitionMs": 150.10000000149012
+        },
+        "textureBytes": 3107504,
+        "textures": 6,
+        "triangles": 137337
+      },
+      "status": "flying",
+      "targets": [],
+      "throttle": 0.33962264150943394,
+      "tick": 94,
+      "visited": [
+        "verdant"
+      ],
+      "waypoint": null
+    }
+  },
+  "errors": [],
+  "history": {
+    "boosting": false,
+    "cinematic": false,
+    "clearance": 140.3343779246027,
+    "cockpit": false,
+    "combat": null,
+    "discovered": [],
+    "fuel": 100,
+    "hudHidden": false,
+    "mode": "training",
+    "photo": null,
+    "pos": [
+      0,
+      215,
+      2996.666666666679
+    ],
+    "progress": null,
+    "projectiles": [],
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "quality": "high",
+    "reason": "",
+    "region": null,
+    "route": [],
+    "ruleset": 1,
+    "screen": "flying",
+    "seed": 49619,
+    "shield": 100,
+    "shots": 0,
+    "speed": 155,
+    "stats": {
+      "calls": 165,
+      "combat": null,
+      "geometries": 72,
+      "structures": null,
+      "terrain": {
+        "buildMs": 227.39999999850988,
+        "builds": 169,
+        "cache": null,
+        "chunks": 169,
+        "disposed": 0,
+        "geometryBytes": 10910640,
+        "lodChunks": 0,
+        "maxTransitionMs": 0,
+        "predictChunks": 0,
+        "transitionMs": 227.80000000074506
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 204071
+    },
+    "status": "flying",
+    "targets": [
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 0.33962264150943394,
+    "tick": 80,
+    "visited": [],
+    "waypoint": null
+  },
+  "impact": {
+    "boosting": true,
+    "cinematic": false,
+    "clearance": 9.14708760659898,
+    "cockpit": false,
+    "combat": null,
+    "discovered": [],
+    "fuel": 62.833333333332334,
+    "hudHidden": false,
+    "mode": "free",
+    "photo": null,
+    "pos": [
+      0,
+      36.318021117801244,
+      1337.5435417022554
+    ],
+    "progress": 0,
+    "projectiles": [],
+    "q": [
+      -0.5325569873769556,
+      0,
+      0,
+      0.846394148843186
+    ],
+    "quality": "high",
+    "reason": "Terrain impact",
+    "region": "rift",
+    "route": [],
+    "ruleset": 2,
+    "screen": "result",
+    "seed": 49619,
+    "shield": 0,
+    "shots": 0,
+    "speed": 620,
+    "stats": {
+      "calls": 30,
+      "combat": null,
+      "geometries": 77,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 1101.600000012666,
+        "builds": 1262,
+        "cache": {
+          "cacheBytes": 3637248,
+          "cacheChunks": 888,
+          "capacity": 1024,
+          "evicted": 548,
+          "hitRate": 0.8696054713101824,
+          "hits": 6119285,
+          "misses": 917567
+        },
+        "chunks": 169,
+        "disposed": 1087,
+        "geometryBytes": 6430800,
+        "lodChunks": 120,
+        "maxTransitionMs": 199.30000000074506,
+        "predictChunks": 6,
+        "transitionMs": 9.199999999254942
+      },
+      "textureBytes": 3107504,
+      "textures": 6,
+      "triangles": 24361
+    },
+    "status": "lost",
+    "targets": [],
+    "throttle": 0.33962264150943394,
+    "tick": 939,
+    "visited": [
+      "rift"
+    ],
+    "waypoint": null
+  },
+  "offline": true,
+  "screenshots": {
+    "ash.jpg": "e3fdfeb589d414a438c558a3b571a31d2955f7aee550c485d4b64d2e19ad5c88",
+    "glass.jpg": "b5a927d921beda7adf6df7c1a03aa13b4aff631b0d2c446865b83b1a8db4506d",
+    "impact-loss.jpg": "a116dc5a35bb06fff68fb81194d74df1835a52935c54ad198bb0a61419e7ca9b",
+    "iron.jpg": "d9f2b2a0516ad426d3129ba857cdcae6386c3dc392cd9d46265c4e1993ad827e",
+    "rift.jpg": "8e55fc445bdba5bc05b15dcd7e58b83408beb8d4bf352a97231da9b52fd1e795",
+    "verdant.jpg": "e347b40d7dfa96b5a95bf2d1c72b4dcc421476082343d96e55fa15a43565c575"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

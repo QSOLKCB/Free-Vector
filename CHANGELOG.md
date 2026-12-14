@@ -1,6 +1,15 @@
 # Changelog
 
-## v0.2.0 candidate · FV-002 — The Terraformer
+## v0.3.0 candidate · FV-003 — The Armoury
+
+- Added seven weapons with two selectable slots, collision-checked impacts, delayed destruction, overdrive, shield fields, resupply and bounded salvage.
+- Populated ordinary Free flight with four Dominion ship families, defended installations and Union cargo. Choose Peaceful, Frontier, Hostile or Warzone separately from rendering quality.
+- Added Iron Hammer, Ashlands Strike, Great Rift Assault, a configurable Weapons Laboratory and a fully stocked free-flight option.
+- Added cinematic chase, paused orbit photography, PNG export, moving waypoints, hull and incoming-fire indicators, positional sounds, spray and new surface materials.
+- Kept historical flight and exploration rules. Added ruleset 3, seeded approach and patrol checks, a matched hardware benchmark and offline browser evidence. Owner validation remains open.
+- Recorded the proposed Living Frontier programme. The current game has no persistent economy.
+
+## v0.2.0 · FV-002 — The Terraformer
 
 - Expanded Cinder Reach to 128 × 128 km at the original 40 m terrain spacing. Added five blended regions, deterministic sites, stitched distant tiles and predictive terrain preparation.
 - Added four expeditions, regional departures, a relief chart with selectable waypoints and a per-flight discovery log.
@@ -8,7 +17,7 @@
 - Kept the default handling, aircraft, ringed sky, tracker score and four presets. Added regional ambience, a flight laboratory and a diagnostics overlay.
 - Preserved the original range under Training and retained its replay. Added ruleset 2 receipts, packaged browser flights and endurance measurements.
 
-[Owner review remains open](evidence/fv-002/README.md).
+[Trent approved the exact FV-002 candidate and archive](evidence/fv-003/baseline.json).
 
 ## v0.1.0 · FV-001 — First Flight
 

@@ -1,0 +1,23 @@
+{
+  "format": "free-vector.geography.v1",
+  "seedFirst": 0,
+  "seedLast": 999,
+  "widthsKm": [
+    64,
+    128
+  ],
+  "seeds": 1000,
+  "chunks": 5000,
+  "reversedOrderPairs": 1000,
+  "evictionsTested": 1000,
+  "seamVertices": 33000,
+  "traversals": 1000,
+  "crossedHits": 20,
+  "hits": 623,
+  "clear": 377,
+  "courseQueries": 1020000,
+  "sites": 206768,
+  "independentRayTolerance": 1e-8,
+  "chunkAndSiteSha256": "1c4d319b40c4ebbc27959ef2961de81ca5e341f2ad6ee1faa56da5c34a5a7466",
+  "status": "PASS"
+}

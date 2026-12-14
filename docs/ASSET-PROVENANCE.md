@@ -2,6 +2,10 @@
 
 | Item | Origin and method | Terms |
 | --- | --- | --- |
+| Patrols and cargo | Five [original lofted hulls and three defence profiles](../src/traffic-view.js), exhaust lights and in-flight effects | Project Apache-2.0 |
+| The Armoury | Procedural [projectiles, pickups, impacts, scorch decals, fragments and smoke](../src/combat-view.js), [instruments](../src/combat-instruments.js) and [synthesised voices](COMBAT-AUDIO.md) | Project Apache-2.0 |
+| Water and stone | Original [animated material and spray work](MATERIALS.md) | Project Apache-2.0 |
+| FV-003 captures | [Game screenshots](../evidence/fv-003/) from offline Chromium, including the simulated flight HUD and paused orbit photographs | Project Apache-2.0 |
 | Kestrel 07 | Original [procedural mesh](../src/ship.js), section profiles, fins, exhaust ribbons and generated markings | Project Apache-2.0 |
 | Cinder Reach | Original [seeded field](../src/terrain.js) and [material shaders](../src/landscape.js) for water, rock and surface light | Project Apache-2.0 |
 | Regions and field sites | Original [atlas](../src/atlas.js), [regional elevation functions](../src/geography.js), [physical recipes](../src/structures.js) and [generated meshes](../src/settlements.js). No external model files | Project Apache-2.0 |

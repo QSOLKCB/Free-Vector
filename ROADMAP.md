@@ -1,13 +1,15 @@
 # Free-Vector roadmap
 
-**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json). The [FV-002 v0.2.0 candidate](evidence/fv-002/README.md) awaits its own flight review and hardware measurements.
+**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). [FV-003](evidence/fv-003/README.md) brings active opponents and civilian traffic forward. Owner playtesting and physical GPU measurements remain open.
+
+## Generation I · The Free Vector
 
 | Version | Milestone | Playable outcome | Exit check |
 | --- | --- | --- | --- |
 | v0.1.0 | FV-001 — FIRST FLIGHT | Fly Cinder Reach, destroy five drones or explore freely | Offline ZIP, recorded route, high-speed impacts, restart and owner handling review |
 | v0.2.0 | FV-002 — THE TERRAFORMER | Fly the 128 km Cinder Reach sector, chart five regions and complete four expeditions | Validate all approach corridors, geometry transitions, seams and boost traversal |
-| v0.3.0 | FV-003 — THE ARMOURY | Switch between seven fictional weapons, restore shields and break installations | Verify shot paths, ammunition, pickup ownership and damage |
-| v0.4.0 | FV-004 — HOSTILE SKIES | Escape pursuing formations and face ground defences | Bound perception, line of sight, avoidance, firing and destruction |
+| v0.3.0 | FV-003 — THE ARMOURY | Fly four combat operations, hunt patrols, raid defended installations and track civilian cargo | Verify seven weapons, shield and hull damage, patrols, destruction, salvage and the paused camera |
+| v0.4.0 | FV-004 — HOSTILE SKIES | Face coordinated squadrons, intercept convoy raids and evade responding reinforcements | Prove shared perception limits, coordinated decisions and pressure after disengagement |
 | v0.5.0 | FV-005 — THE UNDERWORLD | Fly continuously into a mountain, through hazards and chambers, then back outside | Prove clearance and exit reachability. Compare assisted and manual traversal |
 | v0.6.0 | FV-006 — ALIEN HORIZONS | Choose between distinct planetary environments | Check landmark and navigation readability in each environment |
 | v0.7.0 | FV-007 — THE CAMPAIGN | Carry progress between sorties with verified objectives and extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |
@@ -21,7 +23,24 @@
 - **The Machine Dominion** crosses a volcanic planet, toxic factories and an ocean installation.
 - **Beyond the Horizon** moves through an asteroid field, an orbital megastructure and the machine homeworld.
 
-The training range is independent of campaign progress. Proposed weapons beyond the pulse cannon include the Ion Blaster, Plasma Accelerator, Fusion Rocket, Hunter Missile, Shockwave Torpedo and Singularity Cannon. Other future work includes secondary fire, inventory, enemy commanders, more biomes and seamless tunnels. There are no hidden placeholder missions.
+Training and exploration remain independent of campaign progress. FV-003 groups ships on patrol. Their attack decisions are individual. Coordinated squad tactics remain in FV-004. Underground facilities require continuous physical flight through a verified entrance and exit before FV-005 can be accepted.
+
+## Generation II · The Living Frontier (proposed)
+
+Let the pilot choose a livelihood while keeping arcade flight central. A complete short trip should work offline, from launch to landing, without mandatory management screens.
+
+1. **Ports and ownership.** Turn selected settlements and orbital stations into landable destinations. Give ports, ship types, owned craft, installed upgrades, factions and commodities stable versioned identifiers. Keep the pilot's local career separate from the live flight.
+2. **Freight and markets.** Introduce deterministic production, consumption and trade. A Union freighter should depart with stock deducted at its origin and unload that same consignment at the destination. Prices respond to local availability. Verify stock and credit conservation including explicit sources and sinks. Remote simulation should reproduce the same deliveries as nearby traffic.
+3. **Contracts and reputation.** Generate offers from actual shortages, discoveries, local hazards and available capacity. Allow trading, exploration, combat and salvage careers. Track which faction offered the job, what event fulfilled it, departure and expiry, and the unique settlement receipt. Test abandonment, conflicts and duplicate recovery.
+4. **Local career ledger.** Commit balances, ship ownership, inventory, reputation and contract state atomically against the originating career revision. Use integer accounting, a stable transaction ID and an auditable before/after record. Replaying an identical request returns the first result. A conflicting payload or stale revision cannot mutate balances. Test interrupted writes, migrations and replay after restoration.
+
+## Generation III · Beyond the Frontier (proposed)
+
+- Extend atmospheric flight through orbit into continuous interplanetary travel. Verify scale changes, rendezvous and re-entry without replacing flight with a destination switch.
+- Connect planetary economies with orbital ports, trade lanes, civilian logistics and independent factions. Unloaded systems advance on the same deterministic clock as local markets. Test congestion, shortages, deliveries, lost shipments and reconciliation after long absences.
+- Make exploration, trade, combat and salvage viable across systems. Contracts must refer to the same entities after travel and save migration. Preserve replayable outcomes, offline saves and the option to fly without a career.
+
+Both programmes are offline single-player designs. No mandatory servers, accounts, real-money transactions, microtransactions or monetisation. FV-003 introduces only [the identifiers and separation](docs/ARCHITECTURE.md) used by current flight, freight and combat. It awards no permanent credits, reputation, commodities or owned ships.
 
 ## Owner review
 

@@ -1,6 +1,6 @@
 {
   "name": "free-vector",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "license": "Apache-2.0",
@@ -9,6 +9,7 @@
     "test": "bun test",
     "package": "uv run --no-project python scripts/package_offline.py",
     "replay": "bun src/replay.js",
-    "expeditions": "bun scripts/expedition-replay.js"
+    "expeditions": "bun scripts/expedition-replay.js",
+    "combat": "bun scripts/combat-replay.js"
   }
 }

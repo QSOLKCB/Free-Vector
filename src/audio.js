@@ -146,7 +146,116 @@ function effects(context) {
   chime('warning', [81, 81], .14, .27);
   chime('won', [66, 69, 73, 78, 81, 85], .15, .39);
   chime('lost', [54, 50, 49, 42], .26, .45);
+  combatEffects(put, chime);
   return clips;
+}
+
+// All combat clips are rendered once at startup. Keep a separate noise stream
+// so the historical range and tracker still play their original samples.
+function combatEffects(put, chime) {
+  const noise = noiseSource();
+  const sine = phase => Math.sin(TAU * phase);
+  const decay = (time, speed) => Math.exp(-time * speed);
+  // Integrate an exponential pitch slide in cycles to avoid phase jumps.
+  const glide = (time, base, delta, speed) => base*time + delta*(1 - decay(time, speed))/speed;
+  const filtered = rate => {
+    let last = 0;
+    return () => (last += rate * (noise() - last));
+  };
+  const low = filtered(.047), air = filtered(.22);
+
+  // Slot 1 keeps the original Pulse Cannon. The Ion Blaster is a short,
+  // bright FM chirp. Leave room between successive burst pulses.
+  put('fire2', .105, t => (.36 * sine(glide(t, 460, 1420, 61) +
+    .22 * sine(700*t) * decay(t, 50)) + .13 * noise()) * decay(t, 31));
+  // Plasma has two detuned, descending carriers against a swelling bass note.
+  put('fire3', .55, t => {
+    const p = glide(t, 115, 700, 19);
+    return (.29*sine(p) + .26*sine(p*1.027) + .28*sine(65*t) + .19*air()) * decay(t, 6.8);
+  });
+  // Fusion accelerates from a bass transient into a noisy plume.
+  put('fire4', .65, t => .46*sine(glide(t, 53, 191, 49))*decay(t, 12) +
+    (.78*air() + .19*sine(glide(t, 460, -355, 7))) * (1 - decay(t, 48))*decay(t, 6));
+  // Hunter replies to the lock cue with a pair of whistles above its wake.
+  put('fire5', .52, t => (.29*sine(glide(t, 1130, -730, 12)) +
+    .21*sine(glide(t, 1710, -1350, 7)) + .48*air()) * decay(t, 8.4));
+  // A second pressure beat marks the Shockwave Torpedo.
+  put('fire6', .85, t => {
+    const beat = s => (.4*sine(glide(s, 51, 265, 48)) + .28*sine(106*s) + .5*low()) * decay(s, 7);
+    return beat(t) + (t < .142 ? 0 : .77*beat(t - .142));
+  });
+  // Singularity slides a stack of detuned octaves into a beating chord.
+  put('fire7', 1.08, t => {
+    const p = glide(t, 46, 450, 10);
+    return (.24*sine(p) + .2*sine(2.06*p) + .18*sine(4.1*p) + .15*sine(8*p)
+      + .4*low()) * (.82 + .18*sine(14*t)) * decay(t, 3);
+  });
+
+  // A short metallic note means registered damage. An obstruction gives
+  // only a soft hiss, never a confirmation note.
+  const rings = [1374, 2140, 817, 466, 1232, 318, 672];
+  for (let i = 0; i < rings.length; ++i) {
+    const f = rings[i];
+    put('hit'+(i+1), i < 2 ? .15 : .34, t =>
+      (.46*sine(f*t) + .27*sine(1.48*f*t) + .19*noise())*decay(t, i < 2 ? 26 : 13));
+  }
+  put('miss', .23, t => (.24*air() + .22*low())*decay(t, 17));
+  put('blast', .72, t => (.48*sine(glide(t, 56, 194, 36)) + 1.24*low() +
+    .33*noise()*decay(t, 16)) * decay(t, 6));
+  put('rupture', 1.56, t => .45*sine(glide(t, 40, 247, 31))*decay(t, 8)
+    + (1.48*low() + .58*air()*decay(t, 5)) * decay(t, 2.6) * (.82+.18*sine(8*t)));
+  put('collapse', 1.28, t => (1.42*low() + .31*sine(glide(t, 55, 425, 35))
+    + .24*sine(174*t + .38*sine(213*t))*decay(t, 4)) * decay(t, 3.9));
+  put('shatter', 1.06, t => (.39*sine(641*t) + .21*sine(1682*t) +
+    .17*sine(2356*t) + .88*air()) * decay(t, 6) + low()*decay(t, 4));
+
+  // Pickup motifs use the soundtrack's F# minor palette.
+  chime('lock', [90, 90], .048, .22);
+  chime('pickup-weapon', [61, 66, 73, 78], .084, .34);
+  chime('pickup-ammo', [73, 73, 78], .05, .30);
+  chime('pickup-shield', [66, 69, 73], .115, .33);
+  chime('pickup-fuel', [54, 61, 66], .064, .37);
+  chime('pickup-guard', [73, 78, 85, 90], .11, .32);
+  chime('pickup-power', [66, 78, 69, 81, 73, 85], .057, .32);
+
+  // A short falling rasp for a hostile bolt. Seekers announce themselves
+  // with two rising sweeps over a longer, filtered exhaust sound.
+  put('incoming-bolt', .29, t => {
+    const p = glide(t, 242, 1430, 21);
+    return (.36*sine(p + .31*sine(185*t)) + .19*sine(1.47*p) + .18*air()) * decay(t, 14);
+  });
+  put('incoming-seeker', .70, t => {
+    const rise = u => sine(glide(u, 1280, -935, 7)) * decay(u, 8);
+    return .33*rise(t) + (t < .16 ? 0 : .29*rise(t-.16)) + .62*air()*decay(t, 4.8);
+  });
+}
+
+export function combatClip(name, event) {
+  const id = event?.weapon;
+  if (name === 'incoming') return event.kind === 'seeker' ? 'incoming-seeker' : 'incoming-bolt';
+  if (name === 'pickup') return 'pickup-' + event.kind;
+  if (name === 'destroy') {
+    switch (event?.kind) {
+      case 'fuel': case 'power': return 'rupture';
+      case 'crystal': return 'shatter';
+      case 'drone': return 'destroy';
+      default: return 'collapse';
+    }
+  }
+  if (name === 'hit') return id ? 'hit' + id : 'hit';
+  if (name === 'fire' && id !== 1) return name + id;
+  return name;
+}
+
+// Sample the listener pose at event time. Project onto the Kestrel's
+// starboard axis, including roll, with a soft centre near the cockpit.
+export function combatPosition(game, point) {
+  const [x,y,z] = game.pos;
+  const [qx,qy,qz,qw] = game.q;
+  const dx = point[0]-x, dy = point[1]-y, dz = point[2]-z;
+  const distance = Math.hypot(dx,dy,dz);
+  const right = (1-2*(qy*qy+qz*qz))*dx + 2*(qx*qy+qz*qw)*dy + 2*(qx*qz-qy*qw)*dz;
+  return {pan: .92 * right / Math.max(45, distance), level: 1 / (1 + (distance / 1640)**2)};
 }
 
 // Continuous beds change level as the pilot flies. Spatial layers also pan
@@ -307,14 +416,34 @@ export class FlightAudio {
     }
   }
 
-  cue(name) {
-    if (!this.active || !this.clips[name] || this.voices.size >= 24) return;
-    const voice = this.context.createBufferSource();
-    voice.buffer = this.clips[name];
-    voice.connect(this.fx);
+  cue(name, event, game) {
+    if (!this.active) return;
+    const combat = game?.combat && event;
+    const clip = this.clips[combat ? combatClip(name, event) : name];
+    if (!clip) return;
+    // Incoming cues can use two reserved slots during a crowded cascade.
+    // Preserve room for an impact or pickup and the result.
+    const cap = !combat || name==='won' || name==='lost' ? 24 :
+      name==='destroy' || name==='pickup' || name==='impact' ? 23 :
+      name==='incoming' ? 22 : 20;
+    if (this.voices.size >= cap) return;
+    const c = this.context;
+    const voice = c.createBufferSource();
+    voice.buffer = clip;
+    let gain, panner;
+    if (combat && ['hit','miss','destroy','blast','incoming'].includes(name)) {
+      const {pan, level} = combatPosition(game, event.pos);
+      gain = c.createGain();
+      gain.gain.value = level;
+      panner = c.createStereoPanner();
+      panner.pan.value = pan;
+      voice.connect(gain).connect(panner).connect(this.fx);
+    } else voice.connect(this.fx);
     this.voices.add(voice);
     voice.onended = () => {
       voice.disconnect();
+      gain?.disconnect();
+      panner?.disconnect();
       this.voices.delete(voice);
     };
     voice.start();

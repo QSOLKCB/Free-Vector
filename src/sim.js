@@ -3,6 +3,11 @@ import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
 import { ACTIVITIES, prepare, explore, obstacle } from './expedition.js';
 import { REFERENCE, validateProfile } from './lab.js';
 import { hullSweep } from './hull.js';
+import { sphereEntry } from './contact.js';
+export { sphereEntry } from './contact.js';
+import { deploy, OPERATIONS } from './sorties.js';
+import { activate, DENSITY } from './hostile.js';
+import { combatTick } from './armoury.js';
 import { createTerrain } from './terrain.js';
 
 export const HZ = 120;
@@ -41,14 +46,19 @@ export function createClassic(seed = 1, mode = 'training') {
   return initial(seed, mode, createTerrain(seed >>> 0));
 }
 
-export function createGame(seed = 1, mode = 'training', {extent=64000,start='rift',profile=REFERENCE}={}) {
+export function createGame(seed = 1, mode = 'training', {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}={}) {
   if (mode==='legacy') return createClassic(seed);
-  if (mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
+  if(!Object.hasOwn(DENSITY,density))throw new RangeError('Unknown encounter density');
+  const live=density!=='peaceful'&&(mode==='free'||mode!=='lab'&&Object.hasOwn(OPERATIONS,mode));
+  const combat=live||Object.hasOwn(OPERATIONS,mode);
+  if (!combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
     throw new RangeError('Unknown flight mode');
   const g=initial(seed,mode,null);
   g.profile=profile===REFERENCE ? REFERENCE : validateProfile(profile);
   g.throttle=(g.speed-profile.min)/(profile.max-profile.min);
-  prepare(g,extent,start);
+  if(combat)deploy(g,extent,start,rangeHP);
+  else prepare(g,extent,start);
+  if(live)activate(g,density);
   return g;
 }
 
@@ -187,20 +197,6 @@ function fire(g, nose, assist) {
   event(g, 'fire', g.pos);
 }
 
-// First root of |a + t(b-a) - centre|² = r². A launch inside the shield hits at t=0.
-export function sphereEntry(a, b, centre, radius) {
-  const offset = new Vector3().fromArray(a).sub(new Vector3().fromArray(centre));
-  const delta = new Vector3().fromArray(b).sub(new Vector3().fromArray(a));
-  const c = offset.lengthSq() - radius * radius;
-  if (c <= 0) return 0;
-  const p = offset.dot(delta);
-  if (p >= 0) return null;
-  const disc = p * p - delta.lengthSq() * c;
-  if (disc < 0) return null;
-  const t = c / (-p + Math.sqrt(disc));
-  return t <= 1 ? t : null;
-}
-
 function pulses(g) {
   let keep = 0;
   for (const shot of g.shots) {
@@ -232,11 +228,23 @@ export function step(g, input = {}) {
   if (g.status !== 'flying') return;
   g.tick++;
   if (g.mode === 'training') g.remaining = (LIMITS.seconds * HZ - g.tick) / HZ;
-  const previous=g.pos, oldQ=g.ruleset===2?g.q.slice():null;
+  const previous=g.pos, oldQ=g.ruleset>=2?g.q.slice():null;
   const nose = steer(g, input);
   engines(g, input);
   move(g, nose, oldQ);
   if (g.status !== 'flying') return;
+  if(g.combat){
+    explore(g,previous);
+    combatTick(g,previous,nose,input);
+    const c=g.combat;
+    if(c.hull===0)return finish(g,'lost','Hull breached');
+    if(!g.shield&&c.hull===undefined)return finish(g,'lost','Shield depleted');
+    if(c.total && c.destroyed===c.total && g.progress===g.route.length){
+      c.settleAt??=g.tick+100;
+      if(g.tick>=c.settleAt && !c.queue.length)finish(g,'won','All objectives cleared');
+    }
+    return;
+  }
   if (g.cooldown > 0) g.cooldown--;
   if (input.fire && !g.cooldown) fire(g, nose, input.assist !== false);
   pulses(g);

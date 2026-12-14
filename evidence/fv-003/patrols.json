@@ -1,0 +1,351 @@
+{
+  "format": "free-vector.patrols.v1",
+  "seeds": 1000,
+  "ships": 9982,
+  "seen": {
+    "scout": 797,
+    "interceptor": 3902,
+    "cargo": 1614,
+    "guardian": 1044,
+    "heavy": 2625
+  },
+  "departures": {
+    "rift": 200,
+    "ash": 200,
+    "iron": 200,
+    "verdant": 200,
+    "glass": 200
+  },
+  "cases": [
+    {
+      "start": "rift",
+      "density": "frontier",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 6,
+      "states": [
+        "attack",
+        "dead",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 7,
+      "peak": 2,
+      "impacts": 3,
+      "airKills": 1,
+      "hull": 100,
+      "shield": 73
+    },
+    {
+      "start": "rift",
+      "density": "hostile",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 10,
+      "states": [
+        "attack",
+        "dead",
+        "evade",
+        "patrol",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 39,
+      "peak": 6,
+      "impacts": 8,
+      "airKills": 1,
+      "hull": 100,
+      "shield": 28
+    },
+    {
+      "start": "rift",
+      "density": "warzone",
+      "ticks": 2381,
+      "status": "lost",
+      "reason": "Hull breached",
+      "contacts": 13,
+      "states": [
+        "attack",
+        "dead",
+        "evade",
+        "patrol",
+        "return"
+      ],
+      "outgoing": 161,
+      "incoming": 73,
+      "peak": 11,
+      "impacts": 18,
+      "airKills": 1,
+      "hull": 0,
+      "shield": 0
+    },
+    {
+      "start": "ash",
+      "density": "frontier",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 5,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit"
+      ],
+      "outgoing": 162,
+      "incoming": 25,
+      "peak": 8,
+      "impacts": 4,
+      "airKills": 0,
+      "hull": 100,
+      "shield": 32
+    },
+    {
+      "start": "ash",
+      "density": "hostile",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 9,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 48,
+      "peak": 10,
+      "impacts": 2,
+      "airKills": 0,
+      "hull": 100,
+      "shield": 82
+    },
+    {
+      "start": "ash",
+      "density": "warzone",
+      "ticks": 2278,
+      "status": "lost",
+      "reason": "Hull breached",
+      "contacts": 12,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 153,
+      "incoming": 156,
+      "peak": 32,
+      "impacts": 16,
+      "airKills": 0,
+      "hull": 0,
+      "shield": 0
+    },
+    {
+      "start": "iron",
+      "density": "frontier",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 5,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit"
+      ],
+      "outgoing": 162,
+      "incoming": 28,
+      "peak": 7,
+      "impacts": 2,
+      "airKills": 0,
+      "hull": 100,
+      "shield": 66
+    },
+    {
+      "start": "iron",
+      "density": "hostile",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 10,
+      "states": [
+        "attack",
+        "dead",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 54,
+      "peak": 14,
+      "impacts": 4,
+      "airKills": 1,
+      "hull": 100,
+      "shield": 40
+    },
+    {
+      "start": "iron",
+      "density": "warzone",
+      "ticks": 2258,
+      "status": "lost",
+      "reason": "Hull breached",
+      "contacts": 12,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 152,
+      "incoming": 147,
+      "peak": 32,
+      "impacts": 15,
+      "airKills": 0,
+      "hull": 0,
+      "shield": 0
+    },
+    {
+      "start": "verdant",
+      "density": "frontier",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 6,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit"
+      ],
+      "outgoing": 162,
+      "incoming": 19,
+      "peak": 5,
+      "impacts": 1,
+      "airKills": 0,
+      "hull": 100,
+      "shield": 83
+    },
+    {
+      "start": "verdant",
+      "density": "hostile",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 10,
+      "states": [
+        "attack",
+        "dead",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 57,
+      "peak": 16,
+      "impacts": 5,
+      "airKills": 1,
+      "hull": 100,
+      "shield": 39
+    },
+    {
+      "start": "verdant",
+      "density": "warzone",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 12,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 108,
+      "peak": 19,
+      "impacts": 16,
+      "airKills": 0,
+      "hull": 8,
+      "shield": 0
+    },
+    {
+      "start": "glass",
+      "density": "frontier",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 5,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit"
+      ],
+      "outgoing": 162,
+      "incoming": 11,
+      "peak": 4,
+      "impacts": 0,
+      "airKills": 0,
+      "hull": 100,
+      "shield": 100
+    },
+    {
+      "start": "glass",
+      "density": "hostile",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 9,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 38,
+      "peak": 12,
+      "impacts": 5,
+      "airKills": 0,
+      "hull": 100,
+      "shield": 55
+    },
+    {
+      "start": "glass",
+      "density": "warzone",
+      "ticks": 2400,
+      "status": "flying",
+      "reason": "",
+      "contacts": 12,
+      "states": [
+        "attack",
+        "evade",
+        "patrol",
+        "pursuit",
+        "return"
+      ],
+      "outgoing": 162,
+      "incoming": 124,
+      "peak": 24,
+      "impacts": 15,
+      "airKills": 0,
+      "hull": 9,
+      "shield": 0
+    }
+  ],
+  "status": "PASS",
+  "layoutSha256": "43dfd6ccb8db4943f25a20d6cae2041a6389e84bc5eb7dc1330857c454915938"
+}

@@ -54,15 +54,22 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE TERRAFORMER   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE ARMOURY   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
 
-Select Expeditions, Free Flight or Training and allow mouse capture. Steer with the mouse, adjust
-throttle with W/S, roll with A/D and boost with Shift. Left click fires
-the pulse cannon. V changes the camera. M opens the chart. Escape pauses and frees the mouse.
+Free flight starts on Frontier. Watch the radar for red patrols and blue cargo.
+Select Peaceful on the launch screen for the original exploration flight.
+Hostile and Warzone add more patrols. Watch your hull if your shields fail.
+Choose Combat and try The Weapons Laboratory to practise all seven systems.
+Steer with the mouse or arrows. W/S change throttle, A/D roll and Shift boosts.
+Select primary with 1-7 or the wheel. Hold X and press 1-7 to set secondary.
+Fire with left click or Space and right click or F. Hold a target in sight
+for the Hunter lock. Fly through the coloured rings to collect supplies.
+V changes camera. M opens the chart. Escape pauses and frees the mouse.
+P freezes flight for a photo. Drag to orbit, +/- to zoom and H for a clean shot.
 
 Keep both licences with the game. To check the extracted files on Linux,
 run sha256sum -c SHA256SUMS in this folder.

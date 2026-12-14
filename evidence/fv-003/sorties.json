@@ -1,0 +1,2359 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "flights": {
+    "assault": {
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 205,
+        "cockpit": false,
+        "combat": {
+          "airframe": "ship:v1:kestrel-07",
+          "ammo": [
+            0,
+            0,
+            40,
+            0,
+            8,
+            8,
+            0,
+            0
+          ],
+          "burst": 0,
+          "density": "peaceful",
+          "destroyed": 3,
+          "focus": null,
+          "guardUntil": 3148,
+          "kills": 3,
+          "lock": 0,
+          "mission": "sortie:v1:assault",
+          "nextIon": 0,
+          "objects": [
+            {
+              "deadTick": 666,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:relay-0",
+              "kind": "relay",
+              "maxHp": 7,
+              "name": "Relay 01",
+              "pos": [
+                -155,
+                205,
+                -6595
+              ],
+              "radius": 55,
+              "required": true,
+              "site": null
+            },
+            {
+              "deadTick": 1617,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:relay-1",
+              "kind": "relay",
+              "maxHp": 7,
+              "name": "Relay 02",
+              "pos": [
+                -40,
+                205,
+                -9130
+              ],
+              "radius": 55,
+              "required": true,
+              "site": null
+            },
+            {
+              "deadTick": 2547,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:relay-2",
+              "kind": "relay",
+              "maxHp": 7,
+              "name": "Relay 03",
+              "pos": [
+                347.5,
+                205,
+                -11610
+              ],
+              "radius": 55,
+              "required": true,
+              "site": null
+            }
+          ],
+          "pickups": [
+            {
+              "id": "cache:v1:inbound-0",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                0,
+                205,
+                -4950
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 5
+            },
+            {
+              "id": "cache:v1:inbound-1",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                0,
+                205,
+                -5195
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 2
+            },
+            {
+              "id": "cache:v1:inbound-2",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                0,
+                205,
+                -5440
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:relay-0",
+              "kind": "guard",
+              "name": "Shield field",
+              "pos": [
+                -155,
+                205,
+                -6595
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:relay-1",
+              "kind": "guard",
+              "name": "Shield field",
+              "pos": [
+                -40,
+                205,
+                -9130
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:relay-2",
+              "kind": "guard",
+              "name": "Shield field",
+              "pos": [
+                347.5,
+                205,
+                -11610
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            }
+          ],
+          "powerUntil": 0,
+          "primary": 1,
+          "queue": [],
+          "rangeHP": 12,
+          "secondary": 4,
+          "settleAt": 2647,
+          "total": 3,
+          "unlocked": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "discovered": [
+          "span"
+        ],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "assault",
+        "photo": null,
+        "pos": [
+          363.9461823028124,
+          205,
+          -11551.86793592577
+        ],
+        "progress": 5,
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 21,
+            "pos": [
+              110.44404060602676,
+              205,
+              -12463.010161788501
+            ],
+            "power": 1,
+            "vel": [
+              -334.69729607524204,
+              0,
+              -1204.357803976842
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 35,
+            "pos": [
+              139.2588733774465,
+              205,
+              -12359.616927762865
+            ],
+            "power": 1,
+            "vel": [
+              -334.5760135287506,
+              0,
+              -1204.3915024489374
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 49,
+            "pos": [
+              168.94327446355288,
+              205,
+              -12256.464775410683
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 63,
+            "pos": [
+              197.57244866815392,
+              205,
+              -12153.020032534065
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 77,
+            "pos": [
+              226.20162287275494,
+              205,
+              -12049.575289657447
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 91,
+            "pos": [
+              254.83079707735598,
+              205,
+              -11946.130546780829
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 105,
+            "pos": [
+              283.4599712819573,
+              205,
+              -11842.68580390421
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 119,
+            "pos": [
+              312.0891454865586,
+              205,
+              -11739.241061027593
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 133,
+            "pos": [
+              340.71831969115993,
+              205,
+              -11635.796318150975
+            ],
+            "power": 1,
+            "vel": [
+              -333.4142958610392,
+              0,
+              -1204.7136204573633
+            ],
+            "weapon": 1
+          }
+        ],
+        "q": [
+          0,
+          0.1345903110073484,
+          0,
+          0.990901331204548
+        ],
+        "quality": "classic",
+        "reason": "All objectives cleared",
+        "region": "rift",
+        "route": [
+          {
+            "id": "rift:v1:0",
+            "name": "Gate 1",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              0,
+              205,
+              -5900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift:v1:1",
+            "name": "Gate 2",
+            "normal": [
+              -0.2176738730268767,
+              0,
+              -0.9760215597011569
+            ],
+            "pos": [
+              -310,
+              205,
+              -7290
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift:v1:2",
+            "name": "Gate 3",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              -310,
+              205,
+              -8480
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift:v1:3",
+            "name": "Gate 4",
+            "normal": [
+              0.38360632828318925,
+              0,
+              -0.9234967162373076
+            ],
+            "pos": [
+              230,
+              205,
+              -9780
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift:v1:4",
+            "name": "Gate 5",
+            "normal": [
+              0.2506621786980638,
+              0,
+              -0.9680746211787291
+            ],
+            "pos": [
+              520,
+              205,
+              -10900
+            ],
+            "radius": 120
+          }
+        ],
+        "ruleset": 3,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 9,
+        "speed": 330,
+        "stats": {
+          "calls": 93,
+          "combat": {
+            "impacts": 16,
+            "instances": {
+              "Bands": 0,
+              "Fire": 12,
+              "Glow": 27,
+              "Neon": 10,
+              "Panels": 34,
+              "Prisms": 39,
+              "Shields": 0,
+              "Smoke": 16,
+              "Trails": 18,
+              "Waves": 4
+            },
+            "marks": 0,
+            "wrecks": 3
+          },
+          "geometries": 115,
+          "structures": {
+            "siteTriangles": 2604,
+            "sites": 5,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1486.3999999985099,
+            "builds": 1190,
+            "cache": {
+              "cacheBytes": 3280896,
+              "cacheChunks": 801,
+              "capacity": 1024,
+              "evicted": 342,
+              "hitRate": 0.9235372131891885,
+              "hits": 8333297,
+              "misses": 689942
+            },
+            "chunks": 121,
+            "disposed": 1069,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 203.89999999850988,
+            "predictChunks": 0,
+            "transitionMs": 27.400000002235174
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 79523
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 2647,
+        "visited": [
+          "rift"
+        ],
+        "waypoint": null
+      },
+      "peakKills": 3,
+      "peakShots": 11,
+      "steering": 37,
+      "transitions": [
+        [
+          88,
+          "0/0/0/0",
+          [
+            0,
+            205,
+            -4813.666666666693
+          ],
+          100
+        ],
+        [
+          148,
+          "0/0/0/1",
+          [
+            0,
+            205,
+            -4913.406250000026
+          ],
+          100
+        ],
+        [
+          268,
+          "0/0/0/2",
+          [
+            0,
+            205,
+            -5221.89583333336
+          ],
+          100
+        ],
+        [
+          358,
+          "0/0/0/3",
+          [
+            0,
+            205,
+            -5469.39583333336
+          ],
+          100
+        ],
+        [
+          538,
+          "1/0/0/3",
+          [
+            0,
+            205,
+            -5964.39583333336
+          ],
+          100
+        ],
+        [
+          688,
+          "1/1/1/3",
+          [
+            -94.04072845826543,
+            205,
+            -6366.033221273124
+          ],
+          100
+        ],
+        [
+          778,
+          "1/1/1/4",
+          [
+            -150.46516553322422,
+            205,
+            -6607.015654036982
+          ],
+          100
+        ],
+        [
+          1045,
+          "2/1/1/4",
+          [
+            -317.4345053661439,
+            205,
+            -7322.028837679757
+          ],
+          100
+        ],
+        [
+          1493,
+          "3/1/1/4",
+          [
+            -309.5475619280025,
+            205,
+            -8554.003196775218
+          ],
+          100
+        ],
+        [
+          1617,
+          "3/2/2/4",
+          [
+            -172.37191902366015,
+            205,
+            -8866.195193779884
+          ],
+          100
+        ],
+        [
+          1727,
+          "3/2/2/5",
+          [
+            -50.532854537576135,
+            205,
+            -9143.073180924373
+          ],
+          100
+        ],
+        [
+          2009,
+          "4/2/2/5",
+          [
+            260.82240270458607,
+            205,
+            -9853.31341321881
+          ],
+          100
+        ],
+        [
+          2419,
+          "5/2/2/5",
+          [
+            531.8227054315644,
+            205,
+            -10947.76026262384
+          ],
+          100
+        ],
+        [
+          2569,
+          "5/3/3/5",
+          [
+            421.16007547256766,
+            205,
+            -11345.139078655327
+          ],
+          100
+        ]
+      ]
+    },
+    "hammer": {
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 452.07345127525457,
+        "cockpit": false,
+        "combat": {
+          "airframe": "ship:v1:kestrel-07",
+          "ammo": [
+            0,
+            0,
+            100,
+            42,
+            23,
+            0,
+            15,
+            0
+          ],
+          "burst": 0,
+          "density": "peaceful",
+          "destroyed": 3,
+          "focus": null,
+          "guardUntil": 1924,
+          "kills": 5,
+          "lock": 0,
+          "mission": "sortie:v1:hammer",
+          "nextIon": 0,
+          "objects": [
+            {
+              "deadTick": 719,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:site/refinery",
+              "kind": "fuel",
+              "maxHp": 9,
+              "name": "Twelve Stacks",
+              "pos": [
+                13030,
+                1060,
+                -11900
+              ],
+              "radius": 65,
+              "required": true,
+              "site": "refinery"
+            },
+            {
+              "deadTick": 746,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:arm:v1:site/refinery-cell--1",
+              "kind": "fuel",
+              "maxHp": 4,
+              "name": "Flux cell",
+              "pos": [
+                12848,
+                1060,
+                -11925
+              ],
+              "radius": 34,
+              "required": false,
+              "site": null
+            },
+            {
+              "deadTick": 746,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:arm:v1:site/refinery-cell-1",
+              "kind": "fuel",
+              "maxHp": 4,
+              "name": "Flux cell",
+              "pos": [
+                13212,
+                1060,
+                -11925
+              ],
+              "radius": 34,
+              "required": false,
+              "site": null
+            },
+            {
+              "deadTick": 1504,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:site/foundry",
+              "kind": "power",
+              "maxHp": 16,
+              "name": "Helix Refinery",
+              "pos": [
+                14820,
+                1050,
+                -14140
+              ],
+              "radius": 65,
+              "required": true,
+              "site": "foundry"
+            },
+            {
+              "deadTick": 2568,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:site/mine",
+              "kind": "mine",
+              "maxHp": 20,
+              "name": "North Cut",
+              "pos": [
+                14700,
+                1000,
+                -17100
+              ],
+              "radius": 65,
+              "required": true,
+              "site": "mine"
+            }
+          ],
+          "pickups": [
+            {
+              "id": "cache:v1:inbound-0",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                13030,
+                1060,
+                -10550
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 2
+            },
+            {
+              "id": "cache:v1:inbound-1",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                13030,
+                1060,
+                -10795
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 3
+            },
+            {
+              "id": "cache:v1:inbound-2",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                13030,
+                1060,
+                -11040
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 6
+            },
+            {
+              "id": "cache:v1:inbound-3",
+              "kind": "guard",
+              "name": "Shield field",
+              "pos": [
+                13030,
+                1060,
+                -11285
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:hammer",
+              "kind": "ammo",
+              "name": "Ammunition",
+              "pos": [
+                13925,
+                1055,
+                -13020
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:site/refinery",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                13030,
+                1060,
+                -11900
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:arm:v1:site/refinery-cell--1",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                12848,
+                1060,
+                -11925
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:arm:v1:site/refinery-cell-1",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                13212,
+                1060,
+                -11925
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:site/foundry",
+              "kind": "power",
+              "name": "Overdrive",
+              "pos": [
+                14820,
+                1050,
+                -14140
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:site/mine",
+              "kind": "ammo",
+              "name": "Ammunition",
+              "pos": [
+                14700,
+                1000,
+                -17100
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            }
+          ],
+          "powerUntil": 0,
+          "primary": 1,
+          "queue": [],
+          "rangeHP": 12,
+          "secondary": 4,
+          "settleAt": 2668,
+          "total": 3,
+          "unlocked": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "discovered": [
+          "refinery",
+          "viaduct",
+          "foundry",
+          "dish",
+          "mine"
+        ],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "hammer",
+        "photo": null,
+        "pos": [
+          14667.957367412122,
+          1004.6721665778681,
+          -16759.00438870941
+        ],
+        "progress": 0,
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 14,
+            "pos": [
+              14760.948473665805,
+              990.540993553908,
+              -17753.98551069472
+            ],
+            "power": 1,
+            "vel": [
+              115.97965814080791,
+              -17.99966870352449,
+              -1244.4776939841488
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 28,
+            "pos": [
+              14750.956141414346,
+              992.052985612888,
+              -17647.12895309007
+            ],
+            "power": 1,
+            "vel": [
+              115.90336569579183,
+              -18.076049110740463,
+              -1244.4836946577218
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 42,
+            "pos": [
+              14741.02841123877,
+              993.6295132417863,
+              -17540.267324534478
+            ],
+            "power": 1,
+            "vel": [
+              115.97264248887552,
+              -18.007087308083044,
+              -1244.4782404690034
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 56,
+            "pos": [
+              14730.164344281759,
+              994.2740442108309,
+              -17433.478636815213
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 70,
+            "pos": [
+              14720.307955278426,
+              995.9215754703639,
+              -17326.611515206125
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 84,
+            "pos": [
+              14710.451566275093,
+              997.5691067298969,
+              -17219.744393597037
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 98,
+            "pos": [
+              14700.59517727176,
+              999.21663798943,
+              -17112.87727198795
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 112,
+            "pos": [
+              14690.738788268427,
+              1000.864169248963,
+              -17006.01015037886
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 126,
+            "pos": [
+              14680.882399265094,
+              1002.511700508496,
+              -16899.143028769773
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 140,
+            "pos": [
+              14671.026010261761,
+              1004.159231768029,
+              -16792.275907160685
+            ],
+            "power": 1,
+            "vel": [
+              114.78713901391872,
+              -19.187087649844493,
+              -1244.5705156336128
+            ],
+            "weapon": 1
+          }
+        ],
+        "q": [
+          -0.007617535495882665,
+          -0.04597572076133124,
+          -0.0014264850178116301,
+          0.998912494362714
+        ],
+        "quality": "classic",
+        "reason": "All objectives cleared",
+        "region": "iron",
+        "route": [],
+        "ruleset": 3,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 10,
+        "speed": 330,
+        "stats": {
+          "calls": 78,
+          "combat": {
+            "impacts": 16,
+            "instances": {
+              "Bands": 0,
+              "Fire": 39,
+              "Glow": 51,
+              "Neon": 30,
+              "Panels": 76,
+              "Prisms": 70,
+              "Shields": 0,
+              "Smoke": 55,
+              "Trails": 20,
+              "Waves": 8
+            },
+            "marks": 1,
+            "wrecks": 5
+          },
+          "geometries": 114,
+          "structures": {
+            "siteTriangles": 6912,
+            "sites": 8,
+            "structureBoxes": 7626
+          },
+          "terrain": {
+            "buildMs": 551.3999999985099,
+            "builds": 442,
+            "cache": {
+              "cacheBytes": 2539520,
+              "cacheChunks": 620,
+              "capacity": 1024,
+              "evicted": 214,
+              "hitRate": 0.8749724080020208,
+              "hits": 2691479,
+              "misses": 384594
+            },
+            "chunks": 121,
+            "disposed": 321,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 137.59999999776483,
+            "predictChunks": 0,
+            "transitionMs": 16.800000000745058
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 59487
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 2668,
+        "visited": [
+          "iron"
+        ],
+        "waypoint": null
+      },
+      "peakKills": 5,
+      "peakShots": 11,
+      "steering": 59,
+      "transitions": [
+        [
+          150,
+          "0/0/0/0",
+          [
+            13030,
+            1060,
+            -10493.749999999909
+          ],
+          100
+        ],
+        [
+          180,
+          "0/0/0/1",
+          [
+            13030,
+            1060,
+            -10532.49999999989
+          ],
+          100
+        ],
+        [
+          330,
+          "0/0/0/2",
+          [
+            13030,
+            1060,
+            -10814.47916666654
+          ],
+          100
+        ],
+        [
+          411,
+          "0/0/0/3",
+          [
+            13030,
+            1060,
+            -11037.22916666654
+          ],
+          100
+        ],
+        [
+          501,
+          "0/0/0/4",
+          [
+            13030,
+            1060,
+            -11284.72916666654
+          ],
+          100
+        ],
+        [
+          726,
+          "0/1/1/5",
+          [
+            13030,
+            1060,
+            -11903.47916666654
+          ],
+          100
+        ],
+        [
+          756,
+          "0/1/3/5",
+          [
+            13081.4891826241,
+            1059.6700008799985,
+            -11967.938496272793
+          ],
+          100
+        ],
+        [
+          1237,
+          "0/1/3/6",
+          [
+            13908.062943707515,
+            1054.3790202693065,
+            -13000.611549980436
+          ],
+          100
+        ],
+        [
+          1507,
+          "0/2/4/6",
+          [
+            14371.94773847465,
+            1052.0690261653106,
+            -13580.362126787804
+          ],
+          100
+        ],
+        [
+          2583,
+          "0/3/5/6",
+          [
+            14646.492172416587,
+            1008.2601519683867,
+            -16526.269702286074
+          ],
+          100
+        ]
+      ]
+    },
+    "lab": {
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 301.52318170104803,
+        "cockpit": false,
+        "combat": {
+          "airframe": "ship:v1:kestrel-07",
+          "ammo": [
+            0,
+            0,
+            120,
+            50,
+            30,
+            24,
+            18,
+            9
+          ],
+          "burst": 0,
+          "density": "peaceful",
+          "destroyed": 3,
+          "focus": null,
+          "guardUntil": 0,
+          "kills": 3,
+          "lock": 0,
+          "mission": "sortie:v1:lab",
+          "nextIon": 0,
+          "objects": [
+            {
+              "deadTick": 271,
+              "faction": "faction:v1:range",
+              "hp": 0,
+              "id": "arm:v1:lab-1",
+              "kind": "drone",
+              "maxHp": 12,
+              "name": "Projector 01",
+              "pos": [
+                0,
+                425,
+                1850
+              ],
+              "radius": 64,
+              "required": true,
+              "site": null
+            },
+            {
+              "deadTick": 697,
+              "faction": "faction:v1:range",
+              "hp": 0,
+              "id": "arm:v1:lab-2",
+              "kind": "drone",
+              "maxHp": 12,
+              "name": "Projector 02",
+              "pos": [
+                -380,
+                530,
+                350
+              ],
+              "radius": 64,
+              "required": true,
+              "site": null
+            },
+            {
+              "deadTick": 1272,
+              "faction": "faction:v1:range",
+              "hp": 0,
+              "id": "arm:v1:lab-3",
+              "kind": "drone",
+              "maxHp": 12,
+              "name": "Projector 03",
+              "pos": [
+                320,
+                360,
+                -1200
+              ],
+              "radius": 64,
+              "required": true,
+              "site": null
+            }
+          ],
+          "pickups": [
+            {
+              "id": "cache:v1:lab",
+              "kind": "power",
+              "name": "Overdrive",
+              "pos": [
+                0,
+                425,
+                2600
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:restock",
+              "kind": "ammo",
+              "name": "Ammunition",
+              "pos": [
+                -225,
+                485,
+                950
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            }
+          ],
+          "powerUntil": 1657,
+          "primary": 1,
+          "queue": [],
+          "rangeHP": 12,
+          "secondary": 4,
+          "settleAt": 1372,
+          "total": 3,
+          "unlocked": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        "discovered": [],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "lab",
+        "photo": null,
+        "pos": [
+          164.48946037261703,
+          396.02699185257563,
+          -467.7641338593487
+        ],
+        "progress": 0,
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 3,
+            "pos": [
+              389.509659306151,
+              343.7841252865899,
+              -1526.6086573853177
+            ],
+            "power": 2,
+            "vel": [
+              259.8943837771527,
+              -60.630634765254925,
+              -1221.1792806173285
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 17,
+            "pos": [
+              367.19966276715945,
+              348.98343615382254,
+              -1421.7483504218828
+            ],
+            "power": 2,
+            "vel": [
+              259.9289446836573,
+              -60.66831088820958,
+              -1221.170053583698
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 31,
+            "pos": [
+              344.87628582273254,
+              354.1971800330785,
+              -1316.8916069670604
+            ],
+            "power": 2,
+            "vel": [
+              259.8857276164808,
+              -60.62279956408521,
+              -1221.1815117967785
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 45,
+            "pos": [
+              323.61335041440304,
+              358.29400790352366,
+              -1211.7526230446792
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 59,
+            "pos": [
+              301.19221811226726,
+              363.6107219748921,
+              -1106.921950900416
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 73,
+            "pos": [
+              278.77108581013147,
+              368.92743604626054,
+              -1002.0912787561526
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 87,
+            "pos": [
+              256.34995350799585,
+              374.244150117629,
+              -897.2606066118902
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 101,
+            "pos": [
+              233.92882120586054,
+              379.5608641889974,
+              -792.4299344676277
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 115,
+            "pos": [
+              211.50768890372527,
+              384.87757826036585,
+              -687.5992623233652
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 129,
+            "pos": [
+              189.08655660159,
+              390.1942923317343,
+              -582.7685901791027
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 143,
+            "pos": [
+              166.6654242994547,
+              395.5110064031027,
+              -477.93791803484004
+            ],
+            "power": 2,
+            "vel": [
+              261.11567122052185,
+              -61.91825393674993,
+              -1220.8541010589597
+            ],
+            "weapon": 1
+          }
+        ],
+        "q": [
+          -0.023690408583469352,
+          -0.10534288831033836,
+          -0.011552595126688044,
+          0.9940866048636925
+        ],
+        "quality": "classic",
+        "reason": "All objectives cleared",
+        "region": "rift",
+        "route": [],
+        "ruleset": 3,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 11,
+        "speed": 330,
+        "stats": {
+          "calls": 92,
+          "combat": {
+            "impacts": 16,
+            "instances": {
+              "Bands": 0,
+              "Fire": 12,
+              "Glow": 29,
+              "Neon": 7,
+              "Panels": 34,
+              "Prisms": 41,
+              "Shields": 0,
+              "Smoke": 29,
+              "Trails": 22,
+              "Waves": 3
+            },
+            "marks": 0,
+            "wrecks": 3
+          },
+          "geometries": 93,
+          "structures": {
+            "siteTriangles": 1092,
+            "sites": 1,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1583.0000000111759,
+            "builds": 1438,
+            "cache": {
+              "cacheBytes": 3280896,
+              "cacheChunks": 801,
+              "capacity": 1024,
+              "evicted": 342,
+              "hitRate": 0.9355463290828948,
+              "hits": 10014522,
+              "misses": 689942
+            },
+            "chunks": 121,
+            "disposed": 1317,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 203.89999999850988,
+            "predictChunks": 0,
+            "transitionMs": 2.099999997764826
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 78465
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 1372,
+        "visited": [
+          "rift"
+        ],
+        "waypoint": null
+      },
+      "peakKills": 3,
+      "peakShots": 11,
+      "steering": 21,
+      "transitions": [
+        [
+          37,
+          "0/0/0/0",
+          [
+            0,
+            425,
+            3052.208333333339
+          ],
+          100
+        ],
+        [
+          227,
+          "0/0/0/1",
+          [
+            0,
+            425,
+            2619.3958333333394
+          ],
+          100
+        ],
+        [
+          271,
+          "0/1/1/1",
+          [
+            0,
+            425,
+            2498.3958333333394
+          ],
+          100
+        ],
+        [
+          713,
+          "0/2/2/1",
+          [
+            -211.60526378646773,
+            483.3215509830661,
+            1302.878944101206
+          ],
+          100
+        ],
+        [
+          1275,
+          "0/3/3/1",
+          [
+            108.7673761341568,
+            409.2403472426806,
+            -207.23386869336858
+          ],
+          100
+        ]
+      ]
+    },
+    "strike": {
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 640.6252294281849,
+        "cockpit": false,
+        "combat": {
+          "airframe": "ship:v1:kestrel-07",
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            8,
+            8,
+            0,
+            3
+          ],
+          "burst": 0,
+          "density": "peaceful",
+          "destroyed": 3,
+          "focus": null,
+          "guardUntil": 0,
+          "kills": 5,
+          "lock": 0,
+          "mission": "sortie:v1:strike",
+          "nextIon": 0,
+          "objects": [
+            {
+              "deadTick": 356,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:site/magma",
+              "kind": "station",
+              "maxHp": 12,
+              "name": "Cinder Watch",
+              "pos": [
+                -13900,
+                730,
+                -11200
+              ],
+              "radius": 65,
+              "required": true,
+              "site": "magma"
+            },
+            {
+              "deadTick": 1303,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:ash",
+              "kind": "power",
+              "maxHp": 18,
+              "name": "Geothermal spindle",
+              "pos": [
+                -14000,
+                810,
+                -13900
+              ],
+              "radius": 87,
+              "required": true,
+              "site": null
+            },
+            {
+              "deadTick": 1346,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:arm:v1:ash-cell--1",
+              "kind": "fuel",
+              "maxHp": 4,
+              "name": "Flux cell",
+              "pos": [
+                -14182,
+                810,
+                -13925
+              ],
+              "radius": 34,
+              "required": false,
+              "site": null
+            },
+            {
+              "deadTick": 1346,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:arm:v1:ash-cell-1",
+              "kind": "fuel",
+              "maxHp": 4,
+              "name": "Flux cell",
+              "pos": [
+                -13818,
+                810,
+                -13925
+              ],
+              "radius": 34,
+              "required": false,
+              "site": null
+            },
+            {
+              "deadTick": 2186,
+              "faction": "faction:v1:dominion",
+              "hp": 0,
+              "id": "arm:v1:site/forge",
+              "kind": "power",
+              "maxHp": 16,
+              "name": "Forge Nine",
+              "pos": [
+                -15150,
+                810,
+                -15860
+              ],
+              "radius": 65,
+              "required": true,
+              "site": "forge"
+            }
+          ],
+          "pickups": [
+            {
+              "id": "cache:v1:inbound-0",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                -13900,
+                730,
+                -9800
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 5
+            },
+            {
+              "id": "cache:v1:inbound-1",
+              "kind": "weapon",
+              "name": "Weapon online",
+              "pos": [
+                -13900,
+                730,
+                -10045
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 7
+            },
+            {
+              "id": "cache:v1:inbound-2",
+              "kind": "power",
+              "name": "Overdrive",
+              "pos": [
+                -13900,
+                730,
+                -10290
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:inbound-3",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                -13900,
+                730,
+                -10535
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:strike",
+              "kind": "shield",
+              "name": "Shield repair",
+              "pos": [
+                -13950,
+                770,
+                -12550
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:site/magma",
+              "kind": "shield",
+              "name": "Shield repair",
+              "pos": [
+                -13900,
+                730,
+                -11200
+              ],
+              "radius": 48,
+              "taken": true,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:ash",
+              "kind": "power",
+              "name": "Overdrive",
+              "pos": [
+                -14000,
+                810,
+                -13900
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:arm:v1:ash-cell--1",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                -14182,
+                810,
+                -13925
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:arm:v1:ash-cell-1",
+              "kind": "fuel",
+              "name": "Burner fuel",
+              "pos": [
+                -13818,
+                810,
+                -13925
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            },
+            {
+              "id": "cache:v1:arm:v1:site/forge",
+              "kind": "power",
+              "name": "Overdrive",
+              "pos": [
+                -15150,
+                810,
+                -15860
+              ],
+              "radius": 48,
+              "taken": false,
+              "weapon": 0
+            }
+          ],
+          "powerUntil": 1760,
+          "primary": 1,
+          "queue": [],
+          "rangeHP": 12,
+          "secondary": 4,
+          "settleAt": 2286,
+          "total": 3,
+          "unlocked": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "discovered": [
+          "magma",
+          "caldera",
+          "forge"
+        ],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "strike",
+        "photo": null,
+        "pos": [
+          -14982.397129555138,
+          806.9982075910625,
+          -15450.563318587654
+        ],
+        "progress": 0,
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 14,
+            "pos": [
+              -15360.875090433266,
+              814.1748515380577,
+              -16375.515792872307
+            ],
+            "power": 1,
+            "vel": [
+              -473.24366934101386,
+              9.369158096230205,
+              -1156.9151430875218
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 28,
+            "pos": [
+              -15320.245975602907,
+              813.3646646817754,
+              -16276.172611517624
+            ],
+            "power": 1,
+            "vel": [
+              -473.2624321713295,
+              9.353345270566077,
+              -1156.907595803367
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 42,
+            "pos": [
+              -15279.614122164587,
+              812.5436593660147,
+              -16176.830636666862
+            ],
+            "power": 1,
+            "vel": [
+              -473.2829615712205,
+              9.288113192228808,
+              -1156.8997230701125
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 56,
+            "pos": [
+              -15238.66556114823,
+              812.7283707594172,
+              -16077.609566066025
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 70,
+            "pos": [
+              -15198.061090746962,
+              811.8204546367895,
+              -15978.25717748783
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 84,
+            "pos": [
+              -15157.456620345694,
+              810.9125385141617,
+              -15878.904788909636
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 98,
+            "pos": [
+              -15116.852149944427,
+              810.004622391534,
+              -15779.552400331442
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 112,
+            "pos": [
+              -15076.24767954316,
+              809.0967062689062,
+              -15680.200011753248
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 126,
+            "pos": [
+              -15035.643209141892,
+              808.1887901462785,
+              -15580.847623175054
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          },
+          {
+            "follow": null,
+            "life": 140,
+            "pos": [
+              -14995.038738740624,
+              807.2808740236508,
+              -15481.49523459686
+            ],
+            "power": 1,
+            "vel": [
+              -472.87814908278966,
+              10.573557328732688,
+              -1157.0542148082134
+            ],
+            "weapon": 1
+          }
+        ],
+        "q": [
+          0.00496567632709681,
+          0.19275283690604708,
+          0.0033361024231490823,
+          0.9812291049209189
+        ],
+        "quality": "classic",
+        "reason": "All objectives cleared",
+        "region": "ash",
+        "route": [],
+        "ruleset": 3,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 10,
+        "speed": 330,
+        "stats": {
+          "calls": 112,
+          "combat": {
+            "impacts": 16,
+            "instances": {
+              "Bands": 0,
+              "Fire": 34,
+              "Glow": 50,
+              "Neon": 30,
+              "Panels": 76,
+              "Prisms": 70,
+              "Shields": 0,
+              "Smoke": 55,
+              "Trails": 20,
+              "Waves": 10
+            },
+            "marks": 1,
+            "wrecks": 5
+          },
+          "geometries": 96,
+          "structures": {
+            "siteTriangles": 3244,
+            "sites": 3,
+            "structureBoxes": 7643
+          },
+          "terrain": {
+            "buildMs": 1034.9999999925494,
+            "builds": 809,
+            "cache": {
+              "cacheBytes": 3043328,
+              "cacheChunks": 743,
+              "capacity": 1024,
+              "evicted": 317,
+              "hitRate": 0.9044114841851709,
+              "hits": 5499842,
+              "misses": 581286
+            },
+            "chunks": 121,
+            "disposed": 688,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 203.89999999850988,
+            "predictChunks": 0,
+            "transitionMs": 17.599999997764826
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 92071
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 2286,
+        "visited": [
+          "ash"
+        ],
+        "waypoint": null
+      },
+      "peakKills": 5,
+      "peakShots": 11,
+      "steering": 22,
+      "transitions": [
+        [
+          68,
+          "0/0/0/0",
+          [
+            -13900,
+            730,
+            -9637.833333333292
+          ],
+          100
+        ],
+        [
+          158,
+          "0/0/0/1",
+          [
+            -13900,
+            730,
+            -9803.848958333292
+          ],
+          100
+        ],
+        [
+          248,
+          "0/0/0/2",
+          [
+            -13900,
+            730,
+            -10046.06249999996
+          ],
+          100
+        ],
+        [
+          338,
+          "0/0/0/3",
+          [
+            -13900,
+            730,
+            -10293.56249999996
+          ],
+          100
+        ],
+        [
+          368,
+          "0/1/1/3",
+          [
+            -13900,
+            730,
+            -10376.06249999996
+          ],
+          100
+        ],
+        [
+          428,
+          "0/1/1/4",
+          [
+            -13904.61827849489,
+            733.6297071870831,
+            -10540.957911487047
+          ],
+          100
+        ],
+        [
+          668,
+          "0/1/1/5",
+          [
+            -13923.091392474453,
+            748.1485359354156,
+            -11200.539557435393
+          ],
+          100
+        ],
+        [
+          1166,
+          "0/1/1/6",
+          [
+            -13961.422409901956,
+            779.3528202901566,
+            -12569.146690685851
+          ],
+          100
+        ],
+        [
+          1316,
+          "0/2/2/6",
+          [
+            -13973.297648620868,
+            788.9219499942501,
+            -12981.364271294082
+          ],
+          100
+        ],
+        [
+          1346,
+          "0/2/4/6",
+          [
+            -14004.506779651205,
+            789.4548153021119,
+            -13057.731516857188
+          ],
+          100
+        ],
+        [
+          2192,
+          "0/3/5/6",
+          [
+            -14884.605928324901,
+            804.8115959354827,
+            -15211.284506965272
+          ],
+          100
+        ]
+      ]
+    }
+  },
+  "inputs": "W and Space with synthetic relative steering under pointer lock",
+  "offline": true,
+  "renderer": "SwiftShader",
+  "screenshots": {
+    "assault-won.jpg": "0383e24d176fbe749ea89e21cd511a11ca3794c7f3dc482bf2121b9dcebad287",
+    "assault.jpg": "a3e13210f0d95b3c744d140794c5655c128ec3d985ac518b8b5a24cb2c2bfe1b",
+    "cascade.jpg": "a09ced751747ac41eecc260f727b59248441fe90961ea5b05b00a32a9aa641ef",
+    "hammer-won.jpg": "5d928f8596fc1f953db3d178c349450b0be63ce12864741ef6386b20ad01d5a6",
+    "hammer.jpg": "062b8efda25ab45930a61525b3c8a8fc211d31a23f651e57951e741db85b6e3d",
+    "lab-won.jpg": "8b95699ec8725aa0c6decdcea26e1ea8642fd218c201b24a0bedcf48db4734c8",
+    "lab.jpg": "60b8d09f3c6e40f568a26cb55949c2727dcb0fac0c6a595836919cae0838a376",
+    "strike-won.jpg": "f8f53ca0ed667794208a7cfa98ae0c2e6ae54f88dd37140624424a68c76062a0",
+    "strike.jpg": "636560121230f29dad0757647145ba2b21211b12beef35a4496f7fa7af62be19"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 576,
+    "width": 1024
+  },
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

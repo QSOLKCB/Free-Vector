@@ -1,0 +1,13 @@
+{
+  "milestone":"FV-002",
+  "owner":"Trent",
+  "dateAdelaide":"2026-12-14",
+  "decision":"PASS",
+  "scope":"Owner selected PASS FV-002 and proceed with FV-003 in the project conversation after confirmation of the candidate, tree and ZIP digest. This does not authorise merging, tagging or approving FV-003.",
+  "merge":"f104b57f3f3e0be3e9145b2e8605d76c63700bc0",
+  "candidate":"a10e9758c630ce00649b1caca5a9337961f107d4",
+  "tree":"75feccbd6dd0b8b011121c749f11f7306cae6db3",
+  "archive":"Free-Vector-v0.2.0-Offline.zip",
+  "zipSha256":"507d3acc5eb26c2a7c9f5c8f186a3dc3bc595ad36b25ba5a5f665cfc3eb91839",
+  "ownerHardwareMeasurement":"NOT RUN"
+}

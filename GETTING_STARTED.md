@@ -1,93 +1,144 @@
-# Free-Vector v0.2.0 · The Terraformer
+# Free-Vector v0.3.0 · The Armoury
 
 ## Take off offline
 
-Extract **Free-Vector-v0.2.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The extracted game contains its own renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.3.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
 
-For a first trip choose **Expeditions → The Great Rift Run → Take off**. Follow the river through the first amber gate. Slow down before the bend and line up for the arch. The Kestrel always moves forward. The default throttle range is 65–330 m/s. A full burner gives up to five seconds of boost and reaches 620 m/s. After depletion it must recharge to 25%.
+1. Choose **Combat → The Weapons Laboratory → Take off**. Keep the default 12 HP for a quick run, or choose 200 HP to spend longer on each projector.
+2. Fly straight through the violet ring for 12 seconds of double damage. Hold **Space** to fire the Pulse Cannon. Four amber strokes around the reticle confirm damage. Watch the target's HP fall.
+3. Press **5** to try Hunter. Keep the projector in view until **LOCKED** appears. Follow the amber arrow to the next projector. **1** always returns to unlimited Pulse.
+4. Press **P** to freeze the scene. Drag to orbit, scroll to adjust the lens and choose **Save PNG**. Press **P** to resume.
 
-| Flight | What counts |
+The Kestrel always moves forward. Normal speeds range from 65 to 330 m/s. A full burner gives five seconds of boost up to 620 m/s. After depletion it must recharge to 25%. Keep clear of the ground, structures, the flight boundary and nearby blasts. Stay airborne until the result screen appears.
+
+## Choose a flight
+
+Try **Free flight → The Great Rift → Frontier** to meet a patrol. The **Encounters** selector also appears on combat briefings outside the laboratory. Frontier is the default. Choose Hostile or Warzone for more opposition. Peaceful removes patrols and active defences. In Free flight it restores the original FV-002 exploration rules. The laboratory, training ranges and four exploration expeditions stay clear of patrols.
+
+Watch the radar for red Dominion triangles and blue Union freighters. The panel below it lists the nearest hostile contact. **INCOMING** shows an approaching projectile. Keep an eye on the hull gauge when the shield runs low. Press **M** to mark a moving ship and follow its course. Civilian traffic cannot be locked as a target.
+
+| Combat | What counts |
 | --- | --- |
-| The Great Rift Run | Cross nine gates in order and in the indicated direction |
-| The Industrial Circuit | Thread eleven directional gates through the plateau works |
-| The Surveyor | Scan five sites from the Verdant Basin to the Ashlands. Climb above the intervening ridges |
-| The Impact Basin | Enter four cyan scan volumes in sequence around the crater |
-| Free flight | Choose a departure and explore the continuous 128 × 128 km world without a timer. Approach a site within 950 m with a clear line of sight to discover it |
-| Launch training | Destroy five drones in 150 seconds. Each takes three hits. Choose **FV-001 original range** for the historical 18 × 18 km terrain and flight rules |
+| The Weapons Laboratory | Destroy three practice projectors. All seven slots start unlocked. Choose 4, 12, 40 or 200 HP per target. |
+| Operation Iron Hammer | Destroy three industrial cores on the Iron Plateau. Watch for fuel cells detonating nearby. |
+| Ashlands Strike | Follow the volcanic valley to Cinder Watch, the geothermal spindle and Forge Nine. |
+| The Great Rift Assault | Cross five directional gates in order and destroy three relays. Circle back for any surviving relays. |
+| Armed free flight | Start with all seven slots, find installations and recover supplies. No timer or persistent rewards. |
 
-Structure impacts, severe ground strikes and leaving the flight zone end the sortie. Sealed portals are landmarks. Underground flight is planned for FV-005. **Restart** keeps the seed and clears the route progress, discoveries and waypoint.
+Fly through lime rings to unlock weapons. Gold bars restore ammunition, aqua crosses repair shields and orange chevrons refill the burner. The blue shield protects against blasts for 12 seconds. See the [Armoury guide](docs/ARMOURY.md), [combat HUD](docs/COMBAT-HUD.md), [projectiles and destruction](docs/SPECTACLE.md) and [audio cues](docs/COMBAT-AUDIO.md).
 
-## Controls
+| Expeditions and original flights | What counts |
+| --- | --- |
+| The Great Rift Run | Cross nine gates in order. Slow down before the bend and line up for the arch. |
+| The Industrial Circuit | Thread eleven directional gates through the plateau works. |
+| The Surveyor | Scan five sites from the Verdant Basin to the Ashlands. Climb above the intervening ridges. |
+| The Impact Basin | Enter four cyan scan volumes in sequence around the crater. |
+| Free flight | Patrol the continuous 128 × 128 km world without a timer or choose Peaceful for a quiet survey. Approach a site within 950 m with a clear line of sight to discover it. |
+| Launch training | Destroy five drones in 150 seconds. Each takes three hits. Choose **FV-001 original range** for the historical 18 × 18 km terrain and flight rules. |
+
+Sealed portals are landmarks. Underground flight is planned for FV-005. **Restart** keeps the seed, departure, encounter setting and selected durability. It restores the initial loadout and world, then clears route progress, discoveries and waypoints.
+
+## Default controls
 
 | Action | Mouse and keyboard | Standard gamepad in flight |
 | --- | --- | --- |
 | Pitch and yaw | Mouse or arrows. Q / E also yaw | Left stick |
 | Roll | A / D | Right stick horizontal or shoulders |
 | Throttle | W / S | Right stick vertical |
-| Fire | Left button or Space | Right trigger or bottom face button |
 | Boost | Left Shift | Left trigger or right face button |
-| Camera | V | Top face button |
+| Fire primary | Left click or Space | Right trigger or bottom face button |
+| Fire secondary | Right click or F | Left face button |
+| Select primary | 1–7 or wheel | D-pad left / right |
+| Select secondary | Hold X with 1–7 or wheel | D-pad down / up |
+| Chase, cockpit, cinematic | V | Top face button |
 | Tactical map | M | View / Back |
 | Pause | Escape | Start |
+| Toggle instruments | H | — |
+| Photo mode | P | — |
 
-A click to capture the pointer leaves the trigger idle. If the browser declines capture, use the arrows and Space or click the flight scene again. Escape releases the pointer. Use mouse or keyboard for menus.
+A click to capture the pointer leaves both triggers idle. If capture fails, use the arrows and keyboard triggers or click the flight scene again. Escape releases the pointer. On a gamepad, release fire and boost after connecting or resuming. Use mouse or keyboard for menus.
 
-Open the [tactical map](docs/NAVIGATION.md) with **M**. Choose a region, scroll to zoom, drag to pan and click a diamond or terrain to set a waypoint. **Clear waypoint** restores course guidance. Press **M** or **Escape**, then **Resume**. The chart freezes the clock.
+**M** pauses flight on the [tactical map](docs/NAVIGATION.md). Pick a region, scroll to zoom, drag to pan and click a symbol or terrain to set a waypoint. In combat, look for amber objectives, coral contacts and mint supply crosses. **Clear waypoint** restores course guidance. Press **M** or **Escape**, then **Resume**.
 
-**Settings** includes remapping, sensitivity, inversion, roll assistance, seed, camera, objective markers and separate volume controls. The seed and starting camera apply to new flights. Preferences stay local. Try High at 1080p with hardware acceleration. Retro, Classic, High and Ultra cap the scene height at 320, 720, 1080 and 1800 pixels respectively. The HUD stays at display resolution.
+**Settings** includes key bindings, sensitivity, inversion, roll and aim assistance, [camera options](docs/CAMERA.md), markers, the secondary indicator and separate volume controls. The seed and starting camera apply to new flights. Preferences stay local. Try High at 1080p. Retro, Classic, High and Ultra cap scene height at 320, 720, 1080 and 1800 pixels respectively. The HUD stays at display resolution.
 
 ## Serve the source
 
-At the repository root run the following command and open [localhost:8000](http://localhost:8000/). Stop with Ctrl+C. Add `--bind 127.0.0.1` for loopback only.
+From the repository root, run the server and open [localhost:8000](http://localhost:8000/). Stop with Ctrl+C. Add `--bind 127.0.0.1` for loopback only.
 
 ```sh
 uv run --no-project python -m http.server 8000
 ```
 
-Open [diagnostics](http://localhost:8000/?stats=1) for live measurements or the [flight lab](http://localhost:8000/?lab=1) to tune and export a trial profile. See [flight comparisons](docs/FLIGHT-LAB.md). No package installation is needed to serve the source.
+Open [diagnostics](http://localhost:8000/?stats=1) for live measurements or the [flight lab](http://localhost:8000/?lab=1) to tune and export a trial profile. See [flight comparisons](docs/FLIGHT-LAB.md). Serving the source requires only Python's standard library.
 
 ## Verify and build
 
-Use Bun 1.4.5 on Linux x64 for the recorded replay and build. Python 3.11+ can run the utilities directly. Keep the original FV-001 replay comparison alongside FV-002 checks.
+Use Bun 1.4.5 on Linux x64 for the reference replay and build. Python 3.11+ can also run the utilities directly. Run the commands from the repository root.
 
 ```sh
 bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.2.0-Offline.zip
+ZIP=dist/Free-Vector-v0.3.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.2.0-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.3.0-Offline.zip.sha256)
 bun src/replay.js > dist/range.json
 cmp dist/range.json evidence/replay.json
 bun scripts/expedition-replay.js > dist/expeditions.json
+cmp dist/expeditions.json evidence/fv-002/replay.json
+bun scripts/combat-replay.js > dist/combat.json
 bun scripts/world-corpus.js > dist/corpus.json
+bun scripts/sortie-corpus.js > dist/sorties.json
+bun scripts/patrol-corpus.js > dist/patrols.json
+bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
-uv run --no-project python scripts/verify_evidence.py "$ZIP"
 ```
 
-The evidence check requires the exact reviewed build. For a downloaded copy, place the checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.2.0-Offline.zip.sha256` there. After extraction run `sha256sum -c SHA256SUMS` inside Free-Vector.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.3.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+
+```sh
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended
+```
 
 ## Exercise the packaged game
 
-These Bash commands use Python Playwright 1.62.0 and a Chromium executable. The first run may require internet to cache the test tool. The browser smoke tests use software rendering. The expedition check with `--full` exercises the map and flies all four courses with keyboard controls and synthetic relative steering under pointer lock.
+Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
-```sh
-ZIP=dist/Free-Vector-v0.2.0-Offline.zip
-CHROME="$(command -v chromium || command -v google-chrome)"
+```bash
+ZIP=dist/Free-Vector-v0.3.0-Offline.zip
+CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_http.py --chromium "$CHROME" --output dist/checks/http.json
-"${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME"
+"${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
 for check in browser mission regions; do
   "${pilot[@]}" "scripts/smoke_$check.py" "$ZIP" --chromium "$CHROME" --out "dist/checks/$check" || break
 done
 "${pilot[@]}" scripts/smoke_explore.py "$ZIP" --chromium "$CHROME" --out dist/checks/explore --full
-"${pilot[@]}" scripts/benchmark.py "$ZIP" --chromium "$CHROME" --seconds 30 --output dist/checks/performance.json
+"${pilot[@]}" scripts/smoke_armoury.py "$ZIP" --chromium "$CHROME" --out dist/checks/armoury
+"${pilot[@]}" scripts/smoke_sorties.py "$ZIP" --chromium "$CHROME" --out dist/checks/sorties
+"${pilot[@]}" scripts/smoke_sorties.py "$ZIP" --chromium "$CHROME" --out dist/checks/sorties --cascade
+"${pilot[@]}" scripts/smoke_hostile.py "$ZIP" --chromium "$CHROME" --out dist/checks/hostile
 ```
 
-The benchmark opens a visible 1920 × 1080 High flight. Keep it in front and check the reported GPU, frame intervals and simulation ticks per second. Use `--software --seconds 15` for the separate SwiftShader comparison. A capture PASS confirms measurement only.
+The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
 
-## Owner flight review
+## Owner benchmark and flight review
 
-Record the exact commit, tree, ZIP SHA-256, GPU, driver, browser and preset. Check launch orientation, inverted turns, both cameras, full-speed low passes, map use, audio balance and restart. Headless Chromium sometimes introduced an initial mouse delta. Physical mouse feel, controller operation and RTX 5060 Ti performance need owner validation. Report the FV-002 decision against that exact build.
+In the same Bash session, run three trials in a visible Chromium window. Leave the controls untouched. The second trial holds Pulse in the 200 HP laboratory. The third samples live Warzone traffic for ten seconds.
+
+```bash
+nvidia-smi --query-gpu=name,driver_version --format=csv > dist/checks/gpu-driver.csv
+"${pilot[@]}" scripts/benchmark.py "$ZIP" --chromium "$CHROME" --seconds 15 \
+  --expect-gpu 'RTX 5060 Ti' --output dist/checks/free-gpu.json
+"${pilot[@]}" scripts/benchmark.py "$ZIP" --chromium "$CHROME" --seconds 15 \
+  --expect-gpu 'RTX 5060 Ti' --combat --output dist/checks/lab-gpu.json
+"${pilot[@]}" scripts/benchmark.py "$ZIP" --chromium "$CHROME" --seconds 10 \
+  --expect-gpu 'RTX 5060 Ti' --warzone --output dist/checks/warzone-gpu.json
+```
+
+All trials use 1920 × 1080 High. A capture **PASS** confirms measurement. Check `mean60Fps`, frame intervals, renderer and simulation ticks per second separately. See [performance](docs/PERFORMANCE.md) for a matched FV-002 comparison and the separate `--software` trials. Physical RTX 5060 Ti performance remains **NOT RUN** until measured.
+
+Record the FV-003 decision against the exact commit, tree and ZIP SHA-256. Include the GPU, driver, browser and preset. Check launch orientation, inverted turns, low passes at full boost, all three cameras, weapon feel, lock feedback, blast readability, map use, audio balance, photo resume and restart. Headless Chromium has sometimes produced an initial mouse delta. Physical mouse feel, controller operation and gameplay quality remain **OWNER VALIDATION REQUIRED**.

@@ -147,6 +147,7 @@ def exercise(page, report, out):
     screen("pause")
     page.get_by_role("button", name="Main menu", exact=True).click()
     page.click("#free")
+    page.select_option("#density", "peaceful")
     # Simulate browsers that decline the initial lock. Restore native acquisition
     # before the next physical click and ensure that click cannot fire.
     page.evaluate("() => {document.getElementById('world').requestPointerLock=undefined;}")
