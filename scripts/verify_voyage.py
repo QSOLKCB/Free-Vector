@@ -133,3 +133,40 @@ def verify_voyage(folder, digest):
         before = after
     require(report["checkpoints"]["ascent"]["sha256"] == report["reopened"],
             "Exported orbital berth changed after restoration")
+
+
+def verify_practice_layers(leg, up):
+    """Require every fixed-step transition, even before the first sampled animation frame."""
+    layers = LAYERS if up else LAYERS[::-1]
+    levels = [2300, 3500, 5200, 12000, 16000]
+    start, goal = (PAD, RING) if up else (RING, PAD)
+    log, samples = leg["log"], leg["phases"]
+    require(log[0]["type"] == "launch" and log[0]["tick"] == 0 and log[0]["pos"] == start and
+            log[0]["domain"] == layers[0] and log[-1]["type"] == "won" and
+            log[-1]["tick"] == leg["action"]["ticks"] == leg["last"]["tick"] and
+            log[-1]["pos"] == leg["last"]["pos"] and math.dist(log[-1]["pos"], goal) <= (240 if up else 180),
+            "Practice launch or gate mismatch")
+    crossings = [e for e in log if e["type"] == "domain"]
+    require([(e["from"], e["to"]) for e in crossings] == list(zip(layers, layers[1:])),
+            "Missing or duplicate practice transition")
+    for a, b in zip(log, log[1:]):
+        require(math.dist(a["pos"], b["pos"]) <= 800 * (b["tick"] - a["tick"]) / 120 + .0001,
+                "Practice event exceeds flight envelope")
+    for event, level in zip(crossings, levels if up else levels[::-1]):
+        require(event["domain"] == event["to"] and
+                0 <= (1 if up else -1) * (event["pos"][1] - level) <= 800 / 120 + .0001,
+                "Practice transition outside one-tick altitude window")
+    # Courier Deck is just 30 metres below cloud. A 30-tick render can
+    # legitimately first observe cloud. Only the log can prove the launch.
+    first = leg["first"]["tick"]
+    require(0 <= first <= 30 and samples[0] == leg["first"], "Late practice observer")
+    events = [log[0], *crossings]
+    visible = events[sum(e["tick"] <= first for e in crossings):]
+    require([p["domain"] for p in samples] == [e["domain"] for e in visible],
+            "Practice frames disagree with logged transitions")
+    for sample, event in zip(samples, visible):
+        dt = sample["tick"] - event["tick"]
+        band = LAYERS[sum(sample["pos"][1] >= level for level in levels)]
+        require(band == sample["domain"] and 0 <= dt <= 30 and
+                math.dist(sample["pos"], event["pos"]) <= 800 * dt / 120 + .0001,
+                "Practice sample inconsistent with physics")

@@ -27,7 +27,7 @@ Chromium 151.0.7922.34 flew the extracted ZIP offline using automated keyboard a
 
 | Status | Evidence | Scope |
 | --- | --- | --- |
-| PASS | [Regression](qualification.json) | 418 Bun tests, 276,048 assertions in 67 files including all 388 baseline tests. Two Python tests. Vendor, deterministic ZIP and archive checks. 16 protected routes, 57,600 ticks and 48 synthetic input comparisons reproduced unchanged. |
+| PASS | [Regression](qualification.json) | 418 Bun tests, 276,048 assertions in 67 files including all 388 baseline tests. Two packaging and two practice observer tests. Vendor, deterministic ZIP and archive checks. 16 protected routes, 57,600 ticks and 48 synthetic input comparisons reproduced unchanged. |
 | PASS | [Reference](frames-donor.json) and [binary64](frames.json) | Independent rational controls against the pinned PR #20 reference. 1,024 floating-point cases including forward points, real steps, rebasing, swept contacts and 65,536 repeated conversions. [Limits and assumptions](../../docs/COORDINATE-FRAMES.md). |
 | PASS | [Commands](flights.json) | Seven worlds, 25 surface ports, ten hulls. 500 surveyed dockings over 3,044,234 ticks, 21 extra site visits, 1,064 bidirectional boundary fixtures, 3,192 crossings and 96 additional synthetic input comparisons. [Test scope](../../docs/ASCENSION-TRIALS.md). |
 | PASS | [Activity](patrol.json) | 16 populated service runs with orbital fire, bounty, wreck and docking. One had no observed shuttle raid. This is a seeded sample. |
@@ -46,6 +46,7 @@ The browser ascent began with 121 visible-window terrain chunks. At orbital entr
 
 ### Counterexamples retained
 
+- [First-frame counterexample](first-frame.json) · The initial CI career trip passed and practice reached Beacon Nine at tick 4,695. The frame-only layer check then failed. A reproduction sampling every 30 ticks misses the 22-tick surface interval. The browser log did not include its first sampled frame, so this establishes a concrete failure mechanism without assuming that exact schedule. The corrected observer requires the launch record, all five ordered crossing events, one-tick altitude bounds and matching observed frames from the first sample. An absent interior frame, a false altitude or a missing event fails the tests.
 - The [old ceiling](baseline-climb.json) terminated the climb. Historical commands keep it. Only the new flight option extends the patch to 30 km.
 - Vesper reconstructed 12,000 m as 11,999.99999999997 m on a round trip. Classification uses the authoritative patch position. [The frame study](../../docs/COORDINATE-FRAMES.md) also checks a deliberately incorrect transform.
 - [Test fixture corrections](../../docs/ASCENSION-TRIALS.md) cover quaternion sign, governor blend and an ineffective climbing command. [Rendering notes](../../docs/ORBITAL-VIEW.md) cover the double horizon.

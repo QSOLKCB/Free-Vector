@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright
 
 from smoke_ascension import extract
+from verify_voyage import verify_practice_layers
 from smoke_explore import capture, require, wait
 from smoke_living import enter
 from smoke_underworld import FLAGS
@@ -113,9 +114,7 @@ def flight(page, args, report, ascent):
     require(leg["last"]["dock"] == ("orbit" if ascent else "pad")
             and bool(leg["action"].get("outpost")) == ascent and leg["action"]["ticks"] == leg["last"]["tick"],
             "Wrong approach or missing arrival receipt")
-    expected = ["surface", "cloud", "above", "upper", "near", "orbit"]
-    require([p["domain"] for p in leg["phases"]] == (expected if ascent else expected[::-1]),
-            "Missed a flight layer")
+    verify_practice_layers(leg, ascent)
     require(leg["boosted"] and not leg["interruptions"] and leg["maxTickDelta"] <= 30,
             "Continuity or boost check failed")
     leg["careerKeys"] = career_keys(page)

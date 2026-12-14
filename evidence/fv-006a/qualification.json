@@ -11,7 +11,7 @@
     "files": 67,
     "seconds": 65.78
   },
-  "pythonPassed": 2,
+  "pythonPassed": 4,
   "reference": {
     "source": "b544a6d6b2c5185b31b6b35fd7a4d416741cd772",
     "sha256": "9c695480521b5960f926480408ff1ca505ce389548604090414cccfac77cc85b",
@@ -34,5 +34,14 @@
     ],
     "pilotMenu": "Parallel rerun stopped after commodity sale to free capacity.",
     "practiceStallMs": 177009.6
+  },
+  "pythonCases": {
+    "packaging": 2,
+    "practiceObserver": 2
+  },
+  "additionalBrowserChecks": {
+    "horizons": "PASS",
+    "planets": "PASS",
+    "controller": "PASS"
   }
 }

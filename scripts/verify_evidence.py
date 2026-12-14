@@ -536,7 +536,7 @@ def verify_horizons(digest, previous, extended):
 
 
 def verify_ascension(digest, extended):
-    from verify_voyage import verify_voyage
+    from verify_voyage import verify_voyage, verify_practice_layers
 
     def data(name):
         return json.loads((ASCENSION / (name + ".json")).read_bytes())
@@ -584,7 +584,7 @@ def verify_ascension(digest, extended):
                 r["loggedWrecks"] for r in routes), "Populated service approaches")
     summary = data("qualification")
     require(summary["zipSha256"] == digest and summary["bun"]["passed"] > 388 and
-            summary["bun"]["failed"] == 0 and summary["pythonPassed"] == 2 and
+            summary["bun"]["failed"] == 0 and summary["pythonPassed"] == 4 and
             summary["reference"] == base["regression"]["reference"] and
             summary["owner"] == "OWNER VALIDATION REQUIRED", "Ascension qualification")
     controls = pilot_capture(digest, "universal", {"devices", "market", "flight", "chart", "confirm", "logbook"},
@@ -605,6 +605,7 @@ def verify_ascension(digest, extended):
             set(practice["screenshots"]) == {"orbital-map.jpg"}, "Practice")
     for leg, destination in (("ascent", "Beacon Nine"), ("descent", "Courier Deck")):
         run = practice[leg]
+        verify_practice_layers(run, leg == "ascent")
         require(run["status"] == "won" and run["reason"] == "Docked at " + destination and
                 run["practice"] and not run["careerWritesObserved"] and not run["careerKeys"], "Training " + leg)
     for name, expected in practice["screenshots"].items():
