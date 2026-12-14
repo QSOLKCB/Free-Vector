@@ -6,11 +6,11 @@
 
 # Free-Vector
 
-**FV-004 · Hostile Skies — The Living World · v0.4.0 candidate**
+**FV-004B · The Atmospheric Frontier · v0.4.1 candidate**
 
-A Union transport calls for help. A pair of fighters cuts across the canyon ahead. You can break off to protect the freighter, follow the mail run to a hidden transmitter or head straight into a squadron battle.
+Climb out of the Great Rift, lose sight of the canyon in thick cloud and break into sunlight above the weather. At 6,100 metres, turn down through the next gate. The same river is still below you.
 
-![Union fighters meet two Dominion flights over the plateau](evidence/fv-004/living-fleet.jpg)
+![Kestrel 07 in the upper atmosphere over Cinder Reach](evidence/fv-004b/upper.jpg)
 
 Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven weapons, four combat operations and an independent exploration programme share one continuous world. The game runs locally in a WebGL 2 browser. It uses native JavaScript, three.js and Web Audio.
 
@@ -24,6 +24,10 @@ Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven
 uv run --no-project python -m http.server 8000
 ```
 
+**Try the new sky** · Choose **Expeditions → Cloudbreak** for the nine-gate ascent and dive. For immediate high combat, choose **Free Flight → Upper air**. Keep the default FV-004 handling or pick **Classic Atmospheric** to trade high-altitude speed for faster valley runs. The expanded flight boundary is 12 km above sea level.
+
+[Flight profiles](docs/ATMOSPHERE.md) · [Cloud and upper combat](docs/UPPER-COMBAT.md) · [Measured pacing](docs/VERTICAL-PACING.md) · [Enclosed trial](docs/CAVERN.md)
+
 **Fastest start** · Choose **Instant Combat → Dogfight**. Two Razors are already turning in. Use the mouse or arrows to steer. Hold **Space** to fire and press **F** when the Hunter locks. Press **Escape** to pause, then choose **Restart** for another pass.
 
 | Mode | Where to start |
@@ -32,11 +36,13 @@ uv run --no-project python -m http.server 8000
 | Arcade | Five linked stages from First Contact to the Guardian. Clear a stage to bank your local best and choose Next. |
 | Instant Combat | Dogfight, Survival, Convoy Defence, Ground Assault, Fleet Battle, Canyon Pursuit, Guardian Encounter or Custom Battle |
 | Free Flight | Pick any region. Patrol with Union escorts, find raids already in progress or choose Peaceful. |
-| Expeditions | Explore the four courses or open Combat operations for the original FV-003 sorties. |
+| Expeditions | Try two new flight trials, explore the four original courses or open Combat operations for the original FV-003 sorties. |
 | Training Academy | Try the practice drones, Weapons lab or original FV-001 range. |
 | Settings | Tune controls, assistance, camera, graphics and audio. |
 
 [Mission guide](docs/LIVING-WORLD.md) · [Squadrons](docs/SQUADRON.md) · [What the pilot sees](docs/PACING.md) · [Radio and score](docs/SOUND.md)
+
+**Clearing a sector** · In Iron Hammer, Firestorm, the Guardian stages and the Story finale, follow the marker until all assigned defenders are down. Ground Assault includes the armed mine. The counter updates when guards arrive. Convoy Defence, timed survival and team score retain their own objectives.
 
 **Try all seven weapons** · Choose **Training Academy → Weapons lab**. Set 200 HP for long practice passes or 4 HP to see a quick breakup. Try charging a Hunter lock, then press **P** just after firing to photograph its arc. **Armed free flight** also starts fully equipped.
 
@@ -66,12 +72,14 @@ Select **Traffic → FV-003 patrols** to fly the [previous rules](docs/HOSTILE.m
 | M | Pause on tactical map |
 | Escape | Release pointer and open pause menu |
 
-Throttle holds when released. The minimum speed is 65 m/s. Full throttle reaches 330 m/s and boost reaches 620 m/s. The first click to capture a free mouse never fires. See [Getting started](GETTING_STARTED.md) for bindings, controller mapping, settings, verification and packaging.
+Throttle holds when released. The minimum speed is 65 m/s. With default handling full throttle reaches 330 m/s and boost reaches 620 m/s. The first click to capture a free mouse never fires. See [Getting started](GETTING_STARTED.md) for bindings, controller mapping, settings, verification and packaging.
 
 ## Choose a flight
 
 | Activity | Objective |
 | --- | --- |
+| Cloudbreak | Cross nine gates through the cloud deck and return from upper air |
+| Glasswing Bore | Cross seven gates through an experimental 3.2 km enclosure and crystal chamber |
 | Operation Iron Hammer | Break three industrial cores and escape the fuel-cell cascade |
 | Ashlands Strike | Hunt the geothermal spindle and two defended installations |
 | The Great Rift Assault | Cross five gates in order and knock out three relays |
@@ -87,9 +95,9 @@ Throttle holds when released. The minimum speed is 65 m/s. Full throttle reaches
 
 [The seven weapons](docs/ARMOURY.md) · [Combat instruments](docs/COMBAT-HUD.md) · [Photo mode](docs/CAMERA.md) · [Cargo routes](docs/FREIGHT.md) · [Effects](docs/SPECTACLE.md) · [Sound](docs/COMBAT-AUDIO.md) · [Water and rock](docs/MATERIALS.md)
 
-**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. The closed bore gates are solid. Underground routes, campaign progression and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
+**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. Underground routes, campaign progression and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). **FV-004 awaits owner review.** See the [validation results and gallery](evidence/fv-004/README.md) for offline captures, replay receipts, timings and unmeasured hardware.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. **FV-004B awaits owner review.** See the [validation results and gallery](evidence/fv-004b/README.md) for offline captures, replay receipts, timings and unmeasured hardware.
 
 ## Development
 

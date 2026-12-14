@@ -1,5 +1,6 @@
-// Ruleset 4. A sortie owns all counters, orders and dialogue. Browser storage
+// Rulesets 4 and 5. A sortie owns all counters, orders and dialogue. Browser storage
 // never enters the simulation. Only an arcade win can offer a continuation.
+import { setDeparture } from './atmosphere.js';
 import { RIFT, REGIONS } from './atlas.js';
 import { deploy, cache } from './sorties.js';
 import { WEAPONS } from './armoury.js';
@@ -9,23 +10,24 @@ import { ahead, call, distance, freeSky } from './director.js';
 
 export const STAGES=[
   ['First Contact','Intercept two Wisps over the Rift. Hold fire to lead a crossing target. Fly through supplies and finish quickly for a bonus.'],
-  ['Iron Hammer','Break Twelve Stacks and Helix Refinery. Watch for a scramble from the plateau.'],
-  ['Firestorm','Intercept the Anvils above Ember Wells before they close the valley.'],
+  ['Iron Hammer','Clear all three batteries and both scramble fighters on the plateau.'],
+  ['Firestorm','Intercept both Anvils and their Wisp escort above Ember Wells.'],
   ['The Siege','Keep the Union relief wing flying. Break the Dominion squadron over Meridian.'],
-  ['The Guardian','Hunt the Warden in the Glass Desert. Expect a second guard at half strength.']
+  ['The Guardian','Destroy the Warden and its entire guard. Watch for reinforcements at half strength.']
 ];
 export const SCENARIOS={
   dogfight:['Dogfight','Turn into a pair of fast Razors over the Rift.'],
   survival:['Survival','Hold out for three waves on a single hull.'],
   convoy:['Convoy Defence','Guard a freighter on its run to Meridian.'],
-  ground:['Ground Assault','Silence two defended industrial cores.'],
+  ground:['Ground Assault','Silence all three industrial batteries and clear the defending fighters.'],
   fleet:['Fleet Battle','Join a Union squadron in a pitched air battle.'],
   pursuit:['Canyon Pursuit','Chase two runners before they escape the Rift.'],
-  guardian:['Guardian Encounter','Take down the Warden and survive its reinforcements.'],
+  guardian:['Guardian Encounter','Take down the Warden and all its guards, including reinforcements.'],
   custom:['Custom Battle','Choose the region, forces, supplies and victory rule.']
 };
 export const STORY=['A Signal in the Rift','You are an independent pilot flying a routine mail run through the Great Rift. Northbound traffic has gone quiet. Keep your receiver open.'];
 const north={x:0,y:0,z:-1};
+const clearsSector=(stage,s)=>stage>0||s==='ground'||s==='guardian'||s==='story';
 const arcade=['contact','ground','firestorm','fleet','guardian'];
 const bonus=['Finish within 20 s','Keep hull intact','Both Anvils in 35 s','Save all three allies','Use no Singularity'];
 const price={scout:150,interceptor:250,heavy:450,guardian:1500};
@@ -58,8 +60,11 @@ function arm(c,loadout='full',fraction=1){
   c.secondary=through===1?1:5;
 }
 
-function flight(g,kinds,{friend=false,required=!friend,nose=north,order='intercept',range=1030,offset=0,wave=false}={}){
+function flight(g,kinds,{friend=false,guard=false,nose=north,order='intercept',range=1030,offset=0,wave=false}={}){
   const l=g.living,c=g.combat;
+  // A blocked guard slot can be skipped. Every guard actually deployed
+  // in a current clearance mission counts from its first tick in play.
+  const required=!friend&&(!guard||g.ruleset===5);
   const squad='flight:v1:'+g.seed+'/'+l.scenario+'/'+(l.serial+1);
   const approaches=[nose];
   if(wave){
@@ -78,7 +83,7 @@ function flight(g,kinds,{friend=false,required=!friend,nose=north,order='interce
       const pos=ahead(g,heading,range+slot*215,side,45*slot+(friend?95:0));
       return spawn(trial,{id:squad+'/'+slot,squad,slot,kind,order,required,ally:friend,pos});
     });
-    if(required&&ships.includes(null))continue;
+    if(required&&!guard&&ships.includes(null))continue;
     l.serial++;
     c.objects=combat.objects;
     c.allies=combat.allies;
@@ -131,15 +136,15 @@ function setup(g,s){
       l.objective='Intercept both Razors';
       break;
     case 'ground':
-      for(const t of c.objects)if(t.site==='mine'){t.required=false;c.total--;}
+      if(g.ruleset===4)for(const t of c.objects)if(t.site==='mine'){t.required=false;c.total--;}
       authorities(g);
-      flight(g,['scout','interceptor'],{required:false,range:1350,offset:360});
-      l.objective='Destroy both marked installations';
+      flight(g,['scout','interceptor'],{guard:true,range:1350,offset:360});
+      l.objective=g.ruleset===5?'Clear batteries and fighters':'Destroy both marked installations';
       break;
     case 'firestorm':
       flight(g,['heavy','heavy'],{range:1320});
-      flight(g,['scout'],{required:false,offset:-520});
-      l.objective='Eliminate both Anvils';
+      flight(g,['scout'],{guard:true,offset:-520});
+      l.objective=g.ruleset===5?'Clear Anvils and escort':'Eliminate both Anvils';
       break;
     case 'fleet':
       flight(g,['interceptor','interceptor','heavy','scout'],{order:'patrol',range:1420});
@@ -151,8 +156,8 @@ function setup(g,s){
       const [boss]=flight(g,['guardian'],{range:1560});
       boss.hp=boss.maxHp=88;boss.name='Warden IX';
       l.boss=boss.id;
-      flight(g,['interceptor','scout'],{required:false,offset:-440,range:1800});
-      l.objective='Defeat Warden IX';
+      flight(g,['interceptor','scout'],{guard:true,offset:-440,range:1800});
+      l.objective=g.ruleset===5?'Clear Warden IX and guards':'Defeat Warden IX';
       break;
     }
     case 'convoy':
@@ -203,7 +208,9 @@ export function launch(g,extent,o){
   const density=s==='living'||s==='custom'?choice(o.density??'frontier',densities,'density'):
     (stage>=4||['fleet','survival','guardian'].includes(s))?'hostile':'frontier';
   deploy(g,extent,region,12,s==='ground'?'hammer':'roam');
-  g.ruleset=4;
+  // Archived traces opt into the original objective roster explicitly.
+  // Escort, timed and score scenarios retain their own victory conditions.
+  g.ruleset=clearsSector(stage,s)&&o.ruleset!==4?5:4;
   g.encounters={};
   const c=g.combat;
   Object.assign(c,{mission:'sortie:v2:'+s,density,hull:100,maxHull:100,airKills:0,allies:[],freighters:[],incoming:[]});
@@ -225,10 +232,12 @@ export function launch(g,extent,o){
   }
   arm(c);
   if(stage){
+    if(stage===3&&g.ruleset===5)g.living.bonus='Clear the wing in 35 s';
     arm(c,stage<3?'standard':'full',.55);
     cache(c,'lead','weapon',ahead(g,north,295),stage<3?6:7);
     cache(c,'recovery','shield',ahead(g,north,850));
   }
+  if(g.atmosphere)setDeparture(g);
   setup(g,s);
   weigh(g);
 }
@@ -270,7 +279,7 @@ export function direct(g,nose){
     const boss=g.combat.objects.find(t=>t.id===l.boss);
     if(boss.hp&&boss.hp<=boss.maxHp/2){
       l.reinforced=true;
-      flight(g,['scout','interceptor'],{required:false,nose,range:1650,offset:370});
+      flight(g,['scout','interceptor'],{guard:true,nose,range:1650,offset:370});
       call(g,'Kite','break','Warden is closing. More guards inbound!');
     }
   }
@@ -333,9 +342,9 @@ function chapter(g,ship){
     c.objects.push({id,name:site.name,kind:site.kind,site:site.id,faction:'faction:v1:dominion',
       hp:18,maxHp:18,required:true,deadTick:null,pos:[site.x,y,site.z],radius:72,role:'silo',state:'watch',ready:g.tick+180});
     c.total++;
-    spawn(g,{id:'wing:v1:reach-guard',kind:'interceptor',pos:[920,y+65,-6430]});
+    spawn(g,{id:'wing:v1:reach-guard',kind:'interceptor',required:g.ruleset===5,pos:[920,y+65,-6430]});
     l.phase='assault';
-    l.objective='Destroy the Reach transmitter';
+    l.objective=g.ruleset===5?'Clear transmitter and guard':'Destroy the Reach transmitter';
     call(g,'Vale','signal','Dominion has our flight plans. Silence that array!');
   }
 }
@@ -399,7 +408,14 @@ export function adjudicate(g,finish){
     }
     return;
   }
-  if(!done)return;
+  // Independently check the live roster before starting and completing
+  // the grace period. Passive flux cells and Union ships are not defenders.
+  if(g.ruleset===5&&clearsSector(l.stage,s)&&
+      c.objects.some(t=>t.hp>0&&(t.air||t.role||t.required)))done=false;
+  if(!done){
+    c.settleAt=null;
+    return;
+  }
   c.settleAt??=g.tick+85;
   if(g.tick>=c.settleAt&&!c.queue.length)complete(g,finish);
 }

@@ -77,3 +77,9 @@ I replayed the opening of the [DOS shareware game in Cloud Browser](https://www.
 In the opening pass on Normal, the distance readout fell from 205 through 105 to 45 in the game's own units. The radar grew from a sparse display to several nearby contacts. It could show a threat even with little in the central view. This is a short observation of the approach. It does not measure an original encounter rate, a complete level or a power-up collection.
 
 The [shareware catalogue][demo] describes nine levels in the first episode and replenishment through ammunition and shield pickups. The [community route notes][tas] describe an optional detour for boost reserves in the second stage. These sources informed the choice to place useful supplies on an approach and make extra challenges optional. The title menu separates a short briefing for linked stages from a direct launch for quick play. Free-Vector has its own sequence, scoring, terrain, characters and radio score. No reference assets ship with the game.
+
+## FV-004B · Altitude and velocity
+
+The [DOS routing notes from TASVideos][tas] explicitly describe faster movement nearer the ground. Their throttle and boost comparisons concern different control settings. They do not give a table of velocity against height or identify whether the engine uses terrain clearance or a global elevation. The earlier shareware pass showed strong near-ground parallax, but it did not time identical routes at controlled heights. Parallax alone cannot measure a speed multiplier.
+
+Free-Vector uses the qualitative relationship in a separately selected [Classic Atmospheric v1](ATMOSPHERE.md) profile. Terrain clearance rewards flying close to a canyon floor or a high ridge. A smooth curve, unchanged minimum and unchanged steering preserve room for manoeuvres. Our numerical limits are original and testable. The accepted fixed-speed profile remains the default. No original executable, game data or media enters the package.

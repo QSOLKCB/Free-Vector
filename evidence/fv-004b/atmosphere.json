@@ -1,0 +1,1658 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "flights": {
+    "cavern": {
+      "bands": [
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            2660
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 155,
+          "tick": 0
+        }
+      ],
+      "end": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          -2151.808333333324
+        ],
+        "progress": 7,
+        "reason": "All gates crossed in order",
+        "screen": "result",
+        "shield": 100,
+        "speed": 620,
+        "status": "won",
+        "tick": 2816
+      },
+      "firstAttack": null,
+      "frames": 112,
+      "gates": [
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            1484.583333333372
+          ],
+          "progress": 1,
+          "shield": 100,
+          "speed": 155,
+          "tick": 910
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            898.166666666682
+          ],
+          "progress": 2,
+          "shield": 100,
+          "speed": 155,
+          "tick": 1364
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            420.25000000002524
+          ],
+          "progress": 3,
+          "shield": 100,
+          "speed": 155,
+          "tick": 1734
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            -5.999999999976415
+          ],
+          "progress": 4,
+          "shield": 100,
+          "speed": 155,
+          "tick": 2064
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            -881.4166666666463
+          ],
+          "progress": 5,
+          "shield": 100,
+          "speed": 595.0000000000002,
+          "tick": 2570
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            -1573.1416666666535
+          ],
+          "progress": 6,
+          "shield": 100,
+          "speed": 620,
+          "tick": 2704
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            300,
+            -2151.808333333324
+          ],
+          "progress": 7,
+          "shield": 100,
+          "speed": 620,
+          "tick": 2816
+        }
+      ],
+      "hostiles": 0,
+      "maxStep": 155.00000000000227,
+      "maxTicks": 30,
+      "peakAltitude": 300,
+      "peakSpeed": 620,
+      "shots": 0,
+      "start": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "mode": "cavern",
+        "pos": [
+          0,
+          300,
+          2660
+        ],
+        "progress": 0,
+        "quality": "classic",
+        "ruleset": 5,
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "tick": 0
+      },
+      "visible": 0
+    },
+    "cloud": {
+      "bands": [
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "cloud",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            2900,
+            3061.2500000000045
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 155,
+          "tick": 30
+        }
+      ],
+      "end": {
+        "air": {
+          "band": "cloud",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "cloud",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          2900,
+          2160.9583333334435
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 76,
+        "speed": 155,
+        "status": "flying",
+        "tick": 727
+      },
+      "firstAttack": {
+        "pos": [
+          176.00424951655202,
+          2831.778597177694,
+          2524.578752954104
+        ],
+        "source": "wing:v1:49619/rift/1/D1",
+        "tick": 153
+      },
+      "frames": 32,
+      "gates": [],
+      "hostiles": 3,
+      "maxStep": 38.74999999999545,
+      "maxTicks": 30,
+      "peakAltitude": 2900,
+      "peakSpeed": 155,
+      "shots": 11,
+      "start": {
+        "air": {
+          "band": "cloud",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "cloud",
+          "handling": "fv004",
+          "max": 330
+        },
+        "mode": "living",
+        "pos": [
+          0,
+          2900,
+          3061.2500000000045
+        ],
+        "progress": 0,
+        "quality": "classic",
+        "ruleset": 5,
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "tick": 30
+      },
+      "visible": 3
+    },
+    "cloudbreak": {
+      "bands": [
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            430,
+            3100
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 155,
+          "tick": 0
+        },
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            57.115936778296295,
+            2305.7570490745807,
+            -144.3532060726704
+          ],
+          "progress": 2,
+          "shield": 100,
+          "speed": 330,
+          "tick": 909
+        },
+        {
+          "air": {
+            "band": "above",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            321.0555480955778,
+            3513.2904318064507,
+            -1855.0119570095767
+          ],
+          "progress": 3,
+          "shield": 100,
+          "speed": 330,
+          "tick": 1515
+        },
+        {
+          "air": {
+            "band": "upper",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            799.6914438992817,
+            5247.8122328684785,
+            -4105.709721266072
+          ],
+          "progress": 4,
+          "shield": 100,
+          "speed": 600.4166666666663,
+          "tick": 2293
+        },
+        {
+          "air": {
+            "band": "above",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            582.2368555634687,
+            5173.399449320116,
+            -7668.367334148376
+          ],
+          "progress": 6,
+          "shield": 100,
+          "speed": 498.5833333333314,
+          "tick": 3399
+        },
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            -37.74909853446406,
+            3494.8855082853324,
+            -10012.107533982105
+          ],
+          "progress": 7,
+          "shield": 100,
+          "speed": 473.00000000000074,
+          "tick": 4279
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            -570.787106164774,
+            2283.460135830109,
+            -11831.611580427447
+          ],
+          "progress": 8,
+          "shield": 100,
+          "speed": 620,
+          "tick": 4879
+        }
+      ],
+      "end": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          -650.1997608351583,
+          2109.5508081562366,
+          -12100.71815792978
+        ],
+        "progress": 9,
+        "reason": "All gates crossed in order",
+        "screen": "result",
+        "shield": 100,
+        "speed": 569.0833333333323,
+        "status": "won",
+        "tick": 4944
+      },
+      "firstAttack": null,
+      "frames": 235,
+      "gates": [
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            916.1520143742877,
+            1965.913767203177
+          ],
+          "progress": 1,
+          "shield": 100,
+          "speed": 620,
+          "tick": 357
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            1948.6748292466023,
+            433.05088980249997
+          ],
+          "progress": 2,
+          "shield": 100,
+          "speed": 594.5416666666662,
+          "tick": 715
+        },
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            132.90023668941998,
+            2778.188510678184,
+            -909.6445221018744
+          ],
+          "progress": 3,
+          "shield": 100,
+          "speed": 620,
+          "tick": 1181
+        },
+        {
+          "air": {
+            "band": "above",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            425.2710168969823,
+            3920.051527749018,
+            -2376.857866050102
+          ],
+          "progress": 4,
+          "shield": 100,
+          "speed": 620,
+          "tick": 1705
+        },
+        {
+          "air": {
+            "band": "upper",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            820.669323985189,
+            5322.287495683927,
+            -4203.071463337558
+          ],
+          "progress": 5,
+          "shield": 100,
+          "speed": 549.4999999999986,
+          "tick": 2319
+        },
+        {
+          "air": {
+            "band": "upper",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            880.8279165366981,
+            6110.574367255997,
+            -6125.887331224996
+          ],
+          "progress": 6,
+          "shield": 100,
+          "speed": 465.29166666666504,
+          "tick": 2889
+        },
+        {
+          "air": {
+            "band": "above",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            478.84849134981243,
+            4846.5632746109895,
+            -8205.579977006817
+          ],
+          "progress": 7,
+          "shield": 100,
+          "speed": 330,
+          "tick": 3609
+        },
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            -136.26200385294086,
+            3237.737647845445,
+            -10356.635958384782
+          ],
+          "progress": 8,
+          "shield": 100,
+          "speed": 620,
+          "tick": 4369
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            -650.1997608351583,
+            2109.5508081562366,
+            -12100.71815792978
+          ],
+          "progress": 9,
+          "shield": 100,
+          "speed": 569.0833333333323,
+          "tick": 4944
+        }
+      ],
+      "hostiles": 0,
+      "maxStep": 155.00000000000577,
+      "maxTicks": 30,
+      "peakAltitude": 6110.574367255997,
+      "peakSpeed": 620,
+      "shots": 0,
+      "start": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "mode": "cloudbreak",
+        "pos": [
+          0,
+          430,
+          3100
+        ],
+        "progress": 0,
+        "quality": "classic",
+        "ruleset": 5,
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "tick": 0
+      },
+      "visible": 0
+    },
+    "crossing": {
+      "bands": [
+        {
+          "air": {
+            "band": "surface",
+            "boost": 799.37854929657,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 399.7428479847876
+          },
+          "pos": [
+            0,
+            215,
+            3100
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 155,
+          "tick": 0
+        },
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 685.9941005026086,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 352.8251450355622
+          },
+          "pos": [
+            0,
+            2393.473248383899,
+            181.7861944637243
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 581.903267359346,
+          "tick": 692
+        },
+        {
+          "air": {
+            "band": "above",
+            "boost": 595.3242552855554,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 315.3065883940229
+          },
+          "pos": [
+            0,
+            3546.5864201416257,
+            -2291.0487626574377
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 476.8814601408695,
+          "tick": 1573
+        },
+        {
+          "air": {
+            "band": "upper",
+            "boost": 512.4113234494087,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 280.9977890135484
+          },
+          "pos": [
+            0,
+            5208.344340136635,
+            -3244.2658373190743
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 512.4718022341362,
+          "tick": 2151
+        },
+        {
+          "air": {
+            "band": "above",
+            "boost": 512.8534659911362,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 281.18074454805634
+          },
+          "pos": [
+            0,
+            5182.201603335906,
+            -5129.024445791445
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 281.16625219323316,
+          "tick": 3007
+        },
+        {
+          "air": {
+            "band": "cloud",
+            "boost": 605.2295651255339,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 319.40533729332435
+          },
+          "pos": [
+            0,
+            3413.8923941751755,
+            -6215.122460972971
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 487.5150071785551,
+          "tick": 3685
+        },
+        {
+          "air": {
+            "band": "surface",
+            "boost": 698.8342583135526,
+            "ceiling": 12000,
+            "departure": "surface",
+            "handling": "classic-v1",
+            "max": 358.1383137849183
+          },
+          "pos": [
+            0,
+            2253.536885553369,
+            -6927.8144541438005
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 358.0493755377015,
+          "tick": 4015
+        }
+      ],
+      "end": {
+        "air": {
+          "band": "surface",
+          "boost": 788.7518109905784,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 395.34557696161863
+        },
+        "pos": [
+          0,
+          1067.257273848712,
+          -11157.64496449034
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 395.3662338807864,
+        "status": "flying",
+        "tick": 5111
+      },
+      "firstAttack": null,
+      "frames": 257,
+      "gates": [],
+      "hostiles": 0,
+      "maxStep": 198.40992799026824,
+      "maxTicks": 30,
+      "peakAltitude": 5942.97790686229,
+      "peakSpeed": 794.5924337412498,
+      "shots": 0,
+      "start": {
+        "air": {
+          "band": "surface",
+          "boost": 799.37854929657,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 399.7428479847876
+        },
+        "mode": "free",
+        "pos": [
+          0,
+          215,
+          3100
+        ],
+        "progress": 0,
+        "quality": "classic",
+        "ruleset": 5,
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "tick": 0
+      },
+      "visible": 0
+    },
+    "custom": {
+      "bands": [
+        {
+          "air": {
+            "band": "upper",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "upper",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            7600,
+            3094.833333333334
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 155,
+          "tick": 4
+        }
+      ],
+      "end": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          7600,
+          2306.9166666667597
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 53,
+        "speed": 155,
+        "status": "flying",
+        "tick": 614
+      },
+      "firstAttack": {
+        "pos": [
+          0,
+          7600,
+          2411.523427695067
+        ],
+        "source": "flight:v1:49619/custom/1/0",
+        "tick": 106
+      },
+      "frames": 33,
+      "gates": [],
+      "hostiles": 4,
+      "maxStep": 38.74999999999545,
+      "maxTicks": 30,
+      "peakAltitude": 7600,
+      "peakSpeed": 155,
+      "shots": 11,
+      "start": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "mode": "instant",
+        "pos": [
+          0,
+          7600,
+          3094.833333333334
+        ],
+        "progress": 0,
+        "quality": "classic",
+        "ruleset": 5,
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "tick": 4
+      },
+      "visible": 4
+    },
+    "upper": {
+      "bands": [
+        {
+          "air": {
+            "band": "upper",
+            "boost": 620,
+            "ceiling": 12000,
+            "departure": "upper",
+            "handling": "fv004",
+            "max": 330
+          },
+          "pos": [
+            0,
+            7600,
+            3097.416666666667
+          ],
+          "progress": 0,
+          "shield": 100,
+          "speed": 155,
+          "tick": 2
+        }
+      ],
+      "end": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          7600,
+          2167.416666666776
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 92,
+        "speed": 155,
+        "status": "flying",
+        "tick": 722
+      },
+      "firstAttack": {
+        "pos": [
+          0,
+          7600.603228958278,
+          2275.5232386600424
+        ],
+        "source": "wing:v1:49619/rift/1/D0",
+        "tick": 118
+      },
+      "frames": 32,
+      "gates": [],
+      "hostiles": 3,
+      "maxStep": 38.74999999999545,
+      "maxTicks": 30,
+      "peakAltitude": 7600,
+      "peakSpeed": 155,
+      "shots": 11,
+      "start": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "mode": "living",
+        "pos": [
+          0,
+          7600,
+          3097.416666666667
+        ],
+        "progress": 0,
+        "quality": "classic",
+        "ruleset": 5,
+        "seed": 49619,
+        "shield": 100,
+        "speed": 155,
+        "tick": 2
+      },
+      "visible": 3
+    }
+  },
+  "inputs": "Playwright keys and synthetic relative mouse movement with pointer lock",
+  "offline": true,
+  "quality": "classic",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "screenshots": {
+    "ascent.jpg": "a8a7fe64e8b4314c72f62f5d9be21762a98cc09feb85c74e2b93dbca08617ed3",
+    "bore-approach.jpg": "de47dd4d0c84fbedea71cc6b6c690cc7a0c59247de2ecfa305d80de56734dc92",
+    "bore-won.jpg": "2e7df1bb6f3107f19ac9fd638a9fba7306e5a533a847fb1af31972b102554c25",
+    "bore.jpg": "66d1d7a09e2065f467291419e4988b65e44c238789cdfffd6daee6559248fad6",
+    "cavern.jpg": "8c3661501dd9a9f2797fcc6b403fa90ef579a24d4c2aae5293b7cfa3e1b442f2",
+    "cloud-patrol.jpg": "aa3e36217ead9fad13ab020a4a944a3bfdc95c89b6484435db567ec3847596e9",
+    "cloud.jpg": "1a846d5026c6c4fd175ef7c0d6065d3f9694406325c79105f821ec21d03ae810",
+    "cloudbreak-won.jpg": "5b8a04312ed6e01689bf24efd980e5305bbc6552fba1bc2af8af517e77faf0ec",
+    "cloudbreak.jpg": "35dc1767909edc523d07fd0532f0f408f413a39dff4b222a5f0fec689d69a9e0",
+    "return.jpg": "9907973901f0aeda6b6a5b0b86d5546473d794870e5747f944f5951f2a92d266",
+    "upper-battle.jpg": "74fb6f9090a17e9688d85ae6b803de32230832ea97287ed4d1e907ecef1cf01b",
+    "upper-custom.jpg": "1caaa069acb785e34fbce4f33de11b89314f81bde090d90e9889027f07874a12",
+    "upper.jpg": "c0b669371bb3e0ce067efc04bfae4853307d42e8374dcf2c225eaf351327a7b7"
+  },
+  "snapshots": {
+    "ascent.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 774.7478914899634,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 389.55085165101934
+        },
+        "pos": [
+          0,
+          1050.0012229008871,
+          970.387099747965
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 774.8534414398613,
+        "status": "flying",
+        "tick": 432
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 799.6728201570018,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 399.86461523738006
+        },
+        "pos": [
+          0,
+          237.78763574571298,
+          3003.906673686447
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 298.90814091613686,
+        "status": "flying",
+        "tick": 57
+      }
+    },
+    "bore-approach.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          1872.0833333333946
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 610
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          2574.75000000001
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 66
+      }
+    },
+    "bore-won.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          -2151.808333333324
+        ],
+        "progress": 7,
+        "reason": "All gates crossed in order",
+        "screen": "result",
+        "shield": 100,
+        "speed": 620,
+        "status": "won",
+        "tick": 2816
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          -2151.808333333324
+        ],
+        "progress": 7,
+        "reason": "All gates crossed in order",
+        "screen": "result",
+        "shield": 100,
+        "speed": 620,
+        "status": "won",
+        "tick": 2816
+      }
+    },
+    "bore.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          304.00000000002353
+        ],
+        "progress": 3,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 1824
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          1053.16666666668
+        ],
+        "progress": 1,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 1244
+      }
+    },
+    "cavern.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          -504.5833333333126
+        ],
+        "progress": 4,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 2450
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          300,
+          304.00000000002353
+        ],
+        "progress": 3,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 1824
+      }
+    },
+    "cloud-patrol.jpg": {
+      "after": {
+        "air": {
+          "band": "cloud",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "cloud",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          2900,
+          2199.708333333439
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 76,
+        "speed": 155,
+        "status": "flying",
+        "tick": 697
+      },
+      "before": {
+        "air": {
+          "band": "cloud",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "cloud",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          2900,
+          2863.6250000000277
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 183
+      }
+    },
+    "cloud.jpg": {
+      "after": {
+        "air": {
+          "band": "cloud",
+          "boost": 664.0298595932945,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 343.73649362481154
+        },
+        "pos": [
+          0,
+          2667.0098669505974,
+          -1786.5063266711932
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 505.4048595932917,
+        "status": "flying",
+        "tick": 1235
+      },
+      "before": {
+        "air": {
+          "band": "cloud",
+          "boost": 664.0298595932945,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 343.73649362481154
+        },
+        "pos": [
+          0,
+          2667.0098669505974,
+          -79.94482917496795
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 376.27826735934605,
+        "status": "flying",
+        "tick": 797
+      }
+    },
+    "cloudbreak-won.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          -650.1997608351583,
+          2109.5508081562366,
+          -12100.71815792978
+        ],
+        "progress": 9,
+        "reason": "All gates crossed in order",
+        "screen": "result",
+        "shield": 100,
+        "speed": 569.0833333333323,
+        "status": "won",
+        "tick": 4944
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          -650.1997608351583,
+          2109.5508081562366,
+          -12100.71815792978
+        ],
+        "progress": 9,
+        "reason": "All gates crossed in order",
+        "screen": "result",
+        "shield": 100,
+        "speed": 569.0833333333323,
+        "status": "won",
+        "tick": 4944
+      }
+    },
+    "cloudbreak.jpg": {
+      "after": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          850.4042097185886,
+          5707.097556907172,
+          -5141.391246758355
+        ],
+        "progress": 5,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 330,
+        "status": "flying",
+        "tick": 2651
+      },
+      "before": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          823.2815875715539,
+          5355.722647699417,
+          -4284.599318103392
+        ],
+        "progress": 5,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 510.33333333333127,
+        "status": "flying",
+        "tick": 2339
+      }
+    },
+    "return.jpg": {
+      "after": {
+        "air": {
+          "band": "surface",
+          "boost": 793.0508605226356,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 397.12449400936646
+        },
+        "pos": [
+          0,
+          1093.4233329766573,
+          -10831.267284860962
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 439.37571565021324,
+        "status": "flying",
+        "tick": 5013
+      },
+      "before": {
+        "air": {
+          "band": "surface",
+          "boost": 764.6638888158524,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 385.3781608893182
+        },
+        "pos": [
+          0,
+          1319.0589484056864,
+          -8016.841610540556
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 647.7334699923998,
+        "status": "flying",
+        "tick": 4375
+      }
+    },
+    "upper-battle.jpg": {
+      "after": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          7600,
+          2190.6666666667734
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 92,
+        "speed": 155,
+        "status": "flying",
+        "tick": 704
+      },
+      "before": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          7600,
+          2870.0833333333603
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 178
+      }
+    },
+    "upper-custom.jpg": {
+      "after": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          7600,
+          2363.7500000000864
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 53,
+        "speed": 155,
+        "status": "flying",
+        "tick": 570
+      },
+      "before": {
+        "air": {
+          "band": "upper",
+          "boost": 620,
+          "ceiling": 12000,
+          "departure": "upper",
+          "handling": "fv004",
+          "max": 330
+        },
+        "pos": [
+          0,
+          7600,
+          2945.000000000018
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 155,
+        "status": "flying",
+        "tick": 120
+      }
+    },
+    "upper.jpg": {
+      "after": {
+        "air": {
+          "band": "upper",
+          "boost": 510.0015137739423,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 280.0006263892175
+        },
+        "pos": [
+          0,
+          5492.821050300718,
+          -4938.241542508725
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 282.83333333333553,
+        "status": "flying",
+        "tick": 2851
+      },
+      "before": {
+        "air": {
+          "band": "upper",
+          "boost": 510,
+          "ceiling": 12000,
+          "departure": "surface",
+          "handling": "classic-v1",
+          "max": 280
+        },
+        "pos": [
+          0,
+          5933.640268282345,
+          -3692.0632519522796
+        ],
+        "progress": 0,
+        "reason": "",
+        "screen": "flying",
+        "shield": 100,
+        "speed": 280,
+        "status": "flying",
+        "tick": 2431
+      }
+    }
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 648,
+    "width": 1152
+  },
+  "zipSha256": "604fc7268dbd562b01f7a8faf6bef8f32a8d04c316fa47e90f8d9ace41d16dee"
+}

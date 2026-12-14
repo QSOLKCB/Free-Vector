@@ -27,8 +27,9 @@ export function pilot(g){
   return cmd;
 }
 
-export function record(mode,options={},seed=49619){
-  const g=createGame(seed,mode,options);
+export function record(mode,options={},seed=49619,ruleset=4){
+  const g=createGame(seed,mode,{...options,ruleset});
+  if(g.ruleset!==ruleset)throw Error('Mismatched mission rules');
   const runs=[],events=[];
   let key;
   while(g.status==='flying'&&g.tick<18000){
@@ -40,7 +41,7 @@ export function record(mode,options={},seed=49619){
     for(const e of g.events)events.push([g.tick,e]);
   }
   if(g.status!=='won')throw Error(JSON.stringify([mode,options,g.tick,g.reason,g.living.phase,g.pos]));
-  const trace={ruleset:4,mode,seed,hz:HZ,profile:REFERENCE,options,runs};
+  const trace={ruleset,mode,seed,hz:HZ,profile:REFERENCE,options,runs};
   return {trace,traceSha256:digest(trace),ticks:g.tick,eventSha256:digest(events),
     finalSha256:snapshot(g),score:g.living.score,arrivals:g.living.arrivals,
     continuation:nextStage(g),phases:[...new Set(events.filter(([,e])=>e.type==='radio').map(([,e])=>e.code))]};
@@ -48,11 +49,12 @@ export function record(mode,options={},seed=49619){
 
 export function play(r,fps=60){
   const t=r.trace;
-  if(t.ruleset!==4||t.hz!==HZ||!['story','arcade','instant'].includes(t.mode)||
+  if(![4,5].includes(t.ruleset)||t.hz!==HZ||!['story','arcade','instant'].includes(t.mode)||
       !Number.isInteger(t.seed)||t.seed!==(t.seed>>>0)||digest(t.profile)!==digest(REFERENCE)||
       !Number.isInteger(fps)||fps<4||fps>500||!Number.isInteger(r.ticks)||r.ticks<1||r.ticks>18000||
       digest(t)!==r.traceSha256)throw Error('Invalid Living World replay');
-  const g=createGame(t.seed,t.mode,t.options),clock=createClock(),events=[];
+  const g=createGame(t.seed,t.mode,{...t.options,ruleset:t.ruleset}),clock=createClock(),events=[];
+  if(g.ruleset!==t.ruleset)throw Error('Mismatched mission rules');
   let index=0,remaining=0,cmd;
   while(g.tick<r.ticks)clock.advance(1/fps,()=>{
     if(g.tick===r.ticks)return;

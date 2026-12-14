@@ -1,6 +1,6 @@
 # Free-Vector roadmap
 
-**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. [FV-004](evidence/fv-004/README.md) is the current owner-review candidate. Flight handling is protected. Changes to the reference profile require a separate owner decision.
+**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. The owner authorised [FV-004](evidence/fv-004b/baseline.json) as the baseline for [FV-004B](docs/ATMOSPHERE.md), the current review candidate. Flight handling is protected. Changes to the reference profile require a separate owner decision.
 
 ## Generation I · The Free Vector
 
@@ -10,6 +10,7 @@
 | v0.2.0 | FV-002 — THE TERRAFORMER | Fly the 128 km Cinder Reach sector, chart five regions and complete four expeditions | Validate all approach corridors, geometry transitions, seams and boost traversal |
 | v0.3.0 | FV-003 — THE ARMOURY | Fly four combat operations, hunt patrols, raid defended installations and track civilian cargo | Verify seven weapons, shield and hull damage, patrols, destruction, salvage and the paused camera |
 | v0.4.0 | FV-004 — HOSTILE SKIES — THE LIVING WORLD | Fly five Arcade stages, an original rescue chapter and eight quick battles. Join regional patrols and convoy raids | Verify flight equivalence, encounter pacing, squadron limits, civilian outcomes, progression, offline flights and owner review |
+| v0.4.1 | FV-004B — THE ATMOSPHERIC FRONTIER | Fly through the cloud deck, fight in upper air, race Cloudbreak and traverse the experimental Glasswing Bore. Classic Atmospheric is optional | Compare protected handling and patrol timing, replay both profiles, qualify 800 m/s collision, check sealed geometry and collect owner feedback |
 | v0.5.0 | FV-005 — THE UNDERWORLD | Fly continuously into a mountain, through hazards and chambers, then back outside | Prove clearance and exit reachability. Compare assisted and manual traversal |
 | v0.6.0 | FV-006 — ALIEN HORIZONS | Choose between distinct planetary environments | Check landmark and navigation readability in each environment |
 | v0.7.0 | FV-007 — THE CAMPAIGN | Carry progress between sorties with verified objectives and extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |

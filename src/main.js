@@ -1,3 +1,4 @@
+import { airReport, windLevel } from './atmosphere.js';
 import { createView } from './view.js';
 import { createGame, createClock, step, HZ } from './sim.js';
 import { inputs, shortKey } from './controls.js';
@@ -135,12 +136,22 @@ function launch(mode,options={},seed=opts.seed){
   cockpit=opts.camera==='cockpit';
   fly();
 }
+const trials={
+  cloudbreak:['Cloudbreak','Follow nine gates out of the Rift. Climb through the cloud deck to 6,100 m, turn down at Zenith and dive back through the weather.'],
+  cavern:['Glasswing Bore','Experimental course · Fly through the south portal at 300 m. Keep to the lit centreline through the crystal chamber and exit through the north portal. The roof, rails and walls are solid.']
+};
 function expeditions(){
   panel('catalogue','Cinder Reach   /   Field operations','Expeditions',
     'Fly through gates in order or scan survey points on approach. For armed sorties, choose Combat operations.',
     [...Object.entries(ACTIVITIES).map(([id,[name]])=>[name,()=>briefing(id),'course-'+id]),
+      ...Object.entries(trials).map(([id,[title]])=>[title,()=>briefing(id),id]),
       ['Combat operations',operations,'combat'],['Main menu',home]]);
   $('actions').classList.add('courses','expeditions');
+  for(const [id,label] of [['cloudbreak','09 GATES   /   UPPER AIR'],['cavern','07 GATES   /   EXPERIMENT']]){
+    const tag=document.createElement('small');
+    tag.textContent=label;
+    $(id).prepend(tag);
+  }
   const meta=['09 GATES   /   RIFT','11 GATES   /   IRON','05 SCANS   /   CROSS-COUNTRY','04 SCANS   /   GLASS'];
   for(const [i,id] of Object.keys(ACTIVITIES).entries()){
     const label=document.createElement('small');
@@ -180,13 +191,35 @@ function weaponsGuide(){
     ['Tactical map / pause',key('map')+'  /  Esc']
   ];
 }
+function airOptions(course=false){
+  const layer=course?null:dropDown('Airspace','airspace',[
+    ['surface','Surface · 12 km sky'],['cloud','Cloud deck · 2,900 m'],
+    ['upper','Upper air · 7,600 m'],['archive','FV-004 original · 4 km sky']]);
+  const handling=dropDown('Flight profile','handling',[
+    ['fv004','FV-004 · fixed speeds'],['classic-v1','Classic Atmospheric']]);
+  const density=$('density'),patrols=$('patrols');
+  function sync(){
+    const peaceful=density?.value==='peaceful';
+    const oldTraffic=patrols&&!peaceful&&patrols.value==='classic';
+    if(patrols)patrols.parentElement.hidden=peaceful;
+    if(layer)layer.parentElement.hidden=!!oldTraffic;
+    handling.parentElement.hidden=!!oldTraffic||layer?.value==='archive';
+  }
+  for(const control of [layer,density,patrols])if(control)control.onchange=sync;
+  sync();
+}
+function selectedAir(){
+  const handling=$('handling');
+  if(!handling||handling.parentElement.hidden)return undefined;
+  return {handling:handling.value,departure:$('airspace')?.value??'surface'};
+}
 function customBattle(){
   const [title]=SCENARIOS.custom;
   panel('briefing','Instant combat   /   Simulation',title,
     'Choose a formation and a win condition. Pulse is always available and never runs out.',
     [['Take off',()=>{
       const val=id=>$(id).value;
-      launch('instant',{scenario:'custom',start:val('start-region'),density:val('density'),
+      launch('instant',{scenario:'custom',atmosphere:selectedAir(),start:val('start-region'),density:val('density'),
         friends:+val('friends'),foes:+val('foes'),family:val('family'),loadout:val('loadout'),
         ammo:+val('ammo'),victory:val('victory'),seconds:+val('seconds')});
     },'launch'],['Back',instant]]);
@@ -194,6 +227,7 @@ function customBattle(){
   const count=(start,n)=>Array.from({length:n},(_,i)=>[start+i,start+i]);
   dropDown('Region','start-region',Object.entries(REGIONS));
   dropDown('Difficulty','density',densities);
+  airOptions();
   dropDown('Friendly fighters','friends',count(0,6),2);
   dropDown('Hostile fighters','foes',count(1,8),4);
   dropDown('Hostile family','family',[['mixed','Mixed wing'],['scout','Wisp'],['interceptor','Razor'],['heavy','Anvil'],['guardian','Warden']]);
@@ -226,14 +260,14 @@ function narrative(mode){
 function briefing(mode,from){
   const free=mode==='free', training=mode==='training';
   const combat=OPERATIONS[mode];
-  const [title,brief]=combat??ACTIVITIES[mode]??(training?
+  const [title,brief]=combat??trials[mode]??ACTIVITIES[mode]??(training?
     ['First flight','Destroy five orange drones in 2 min 30 sec. Hold fire for three hits per drone. Follow the amber arrow if a target slips behind you.']:
-    ['Free flight','Fly alongside patrols or answer a distress call. Select Peaceful to explore without combat.']);
+    ['Free flight','Cross the clouds at 2,300–3,500 m. Classic Atmospheric rewards low passes with extra speed. Choose Peaceful for a quiet flight.']);
   panel('briefing','Cinder Reach  /  Kestrel 07',title,brief,
     [['Take off',()=>{
        const density=$('density')?.value;
        const active=free&&density!=='peaceful'&&$('patrols').value==='living';
-       launch(active?'living':mode,{start:$('start-region')?.value,rangeHP:Number($('range-hp')?.value??12),density});
+       launch(active?'living':mode,{atmosphere:selectedAir(),start:$('start-region')?.value,rangeHP:Number($('range-hp')?.value??12),density});
      },'launch'],
      ...(training?[['Weapons lab',()=>briefing('lab',()=>briefing('training')),'academy-lab'],
        ['FV-001 original range',()=>launch('legacy'),'legacy']]:[]),
@@ -242,12 +276,14 @@ function briefing(mode,from){
       [training?'Pulse cannon':'Chart waypoint',training?'LMB or '+key('fire'):'Click map'],['Afterburner',key('boost')],
       ['View / map / pause',key('camera')+'  /  '+key('map')+'  /  Esc']
     ]);
+  if(trials[mode])airOptions(true);
+  if(free)$('options').className='custom';
   if(free||mode==='roam')dropDown('Departure','start-region',Object.entries(REGIONS));
   if(free||combat&&mode!=='lab'){
-    const density=dropDown('Encounters','density',[['peaceful','Peaceful'],...densities],'frontier');
+    dropDown('Encounters','density',[['peaceful','Peaceful'],...densities],'frontier');
     if(free){
-      const patrols=dropDown('Traffic','patrols',[['living','Living world'],['classic','FV-003 patrols']]);
-      density.onchange=()=>{patrols.parentElement.hidden=density.value==='peaceful';};
+      dropDown('Traffic','patrols',[['living','Living world'],['classic','FV-003 patrols']]);
+      airOptions();
     }
   }
   if(mode==='lab')dropDown('Target durability','range-hp',[4,12,40,200].map(n=>[n,n+' HP']),12);
@@ -308,7 +344,7 @@ function pause(){
 function result(){
   const won=game.status==='won',c=game.combat;
   const live=game.living,arcade=game.mode==='arcade',next=arcade?nextStage(game):null;
-  const title=live?.title??OPERATIONS[game.mode]?.[0]??ACTIVITIES[game.mode]?.[0]??
+  const title=live?.title??OPERATIONS[game.mode]?.[0]??trials[game.mode]?.[0]??ACTIVITIES[game.mode]?.[0]??
     (game.mode==='training'?'First flight  /  Training':'Cinder Reach  /  Free flight');
   const score=[['Flight time',(game.tick/HZ).toFixed(2)+' s']];
   if(game.targets.length)score.push(['Drones destroyed',game.targets.filter(t=>!t.hp).length+' / 5']);
@@ -411,7 +447,7 @@ window.addEventListener('pagehide',()=>audio.dispose());
 window.flightReport=()=>({
   screen,tick:game.tick,pos:[...game.pos],q:[...game.q],speed:game.speed,boosting:game.boosting,
   mode:game.mode,shield:game.shield,shots:game.shots.length,reason:game.reason,throttle:game.throttle,fuel:game.fuel,status:game.status,
-  ruleset:game.ruleset??1,seed:game.seed,region:game.terrain.region?.(game.pos[0],game.pos[2]),
+  atmosphere:airReport(game),ruleset:game.ruleset??1,seed:game.seed,region:game.terrain.region?.(game.pos[0],game.pos[2]),
   clearance:game.pos[1]-game.terrain.height(game.pos[0],game.pos[2]),
   progress:game.progress,route:structuredClone(game.route??[]),waypoint:structuredClone(game.waypoint??null),
   visited:[...(game.visited??[])],discovered:[...(game.discovered??[])],
@@ -438,7 +474,7 @@ function frame(now) {
     clock.advance(dt,tick);
     const simMs=performance.now()-start;
     const [x,y,z]=game.pos;
-    audio.update(game.speed,game.boosting,y-game.terrain.height(x,z),game,game.profile);
+    audio.update(game.speed,game.boosting,y-game.terrain.height(x,z),game,game.profile,game.atmosphere?windLevel(y):1);
     view.draw(game,opts,false,game.tick/HZ,cockpit,cinematic);
     if(hud.draw(game,view.camera,cockpit,opts,fps)) audio.cue('warning');
     diagnostics.frame(now,game.tick-before,simMs,view.stats);

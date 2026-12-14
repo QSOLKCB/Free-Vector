@@ -5,6 +5,7 @@ import { obstacle } from './expedition.js';
 import { labEnabled, REFERENCE } from './lab.js';
 import { textureBytes } from './diagnostics.js';
 import { createSky } from './sky.js';
+import { CLOUD_BASE, UPPER, CEILING } from './atmosphere.js';
 import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createShip } from './ship.js';
@@ -166,6 +167,7 @@ export function createView(canvas) {
   scene.add(light);
   let terrain,world,settlements,flashAt=-100,impactAt=-100,layout;
   const palette=[0xe9916f,0xc1c0ce,0x9cddd2,0xffdaa3].map(c=>new T.Color(c));
+  const rim=new T.Color(0x9dcaed);
   const peach=new T.Color(0xf1bda0), tint=new T.Color(), trail=new V();
   const directionRotation=new T.Quaternion();
   const orbitAngles=new T.Euler(0,0,0,'YXZ');
@@ -353,13 +355,26 @@ export function createView(canvas) {
     scene.fog.color.copy(peach).multiplyScalar(1-w.reduce((a,b)=>a+b,0));
     w.forEach((v,i)=>scene.fog.color.add(tint.copy(palette[i]).multiplyScalar(v)));
     const velocity=direction.set(0,0,menu?0:-g.speed).applyQuaternion(model.quaternion);
-    terrain.update(camera,quality,flow,velocity.toArray());
+    const air=!menu&&!!g.atmosphere;
+    const y=camera.position.y;
+    const strato=air ? .75*T.MathUtils.smoothstep(y,CLOUD_BASE,UPPER+1300)
+      +.25*T.MathUtils.smoothstep(y,UPPER,CEILING) : 0;
+    scene.fog.color.lerp(rim,strato);
+    scene.fog.density=.00024-.00014*strato;
+    terrain.update(camera,quality,flow,velocity.toArray(),air);
     settlements?.update(camera,quality,flow);
-    sky.update(camera,quality,flow);
+    sky.update(camera,quality,flow,renderer,air,strato);
     renderer.render(scene,camera);
   }
-  return { draw, camera, reset, event, stats:()=>({
-    ...renderer.info.memory, calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
-    textureBytes:textureBytes(scene),terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats(),
-  }) };
+  function stats(){
+    const clouds=sky.stats(), extra=clouds?1:0;
+    // renderer.info.render resets on each pass. Include the offscreen triangle.
+    return {
+      ...renderer.info.memory, calls:renderer.info.render.calls+extra,
+      triangles:renderer.info.render.triangles+extra,clouds,
+      textureBytes:textureBytes(scene)+(clouds?.noiseBytes??0),
+      terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
+    };
+  }
+  return { draw, camera, reset, event, stats };
 }

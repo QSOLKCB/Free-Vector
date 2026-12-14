@@ -30,8 +30,10 @@ function clearMark(g,id) {
 
 function collect(g,previous){
   const c=g.combat;
+  // A full Classic Atmospheric step can cross more than six metres.
+  const reach=g.atmosphere?Math.abs(g.pos[0]-previous[0]):6;
   for(const p of c.pickups){
-    if(p.taken||Math.abs(p.pos[0]-g.pos[0])>p.radius+6||
+    if(p.taken||Math.abs(p.pos[0]-g.pos[0])>p.radius+reach||
         sphereEntry(previous,g.pos,p.pos,p.radius)===null||obstacle(g,g.pos,p.pos)!==null)continue;
     const id=p.weapon;
     let name=p.name;

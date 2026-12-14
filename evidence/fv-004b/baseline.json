@@ -1,0 +1,14 @@
+{
+  "milestone": "FV-004",
+  "pr": 5,
+  "merge": "22f44d5f0c05e579b1d35471a111dd627fc08370",
+  "candidate": "7ec5a5eedd639ead623382733ac6b34a839824f9",
+  "tree": "ad68dbb1a54594ac18542e778c0ce4d5e3d7a584",
+  "zipSha256": "07f2ccd21ed29418e1682e0b87ad9d36498daf8e6ecb90efb890a795678963d6",
+  "owner": "Trent Slade",
+  "date": "2026-12-14",
+  "decision": "ACCEPTED BASELINE",
+  "scope": "Preserve the accepted FV-004 profile and all historical replays.",
+  "source": "Owner's FV-004B baseline authorisation and implementation directive supplied these exact identities. Authorises building FV-004B on this baseline. No separate hardware result, complete playthrough report, FV-004B acceptance, merge or tag is inferred.",
+  "reproduction": "Merge and reviewed candidate have the same tree. 172 Bun tests (165072 assertions), 2 Python tests, byte-identical package and extended evidence verification passed on the merged checkout."
+}

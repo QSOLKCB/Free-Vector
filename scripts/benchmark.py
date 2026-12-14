@@ -150,6 +150,10 @@ def observe(args, uri, report):
             page.select_option("#range-hp", "200")
         else:
             page.locator("#free").click()
+            if page.locator("#airspace").count():
+                report["atmospheric"] = args.living
+                if not args.living:
+                    page.select_option("#airspace", "archive")
             # Keep the original FV-002 workload when traffic is available.
             if args.warzone:
                 if page.locator("#patrols").count():
@@ -226,7 +230,7 @@ def summarize(report, data):
     warzone = report.get("warzone", False)
     living = report.get("living", False)
     expected_mode = "living" if living else "lab" if combat else "free"
-    expected_rules = 4 if living else 3 if combat or warzone else 2
+    expected_rules = 5 if report.get("atmospheric") else 4 if living else 3 if combat or warzone else 2
     report.update(data)
     renderer = report["gpu"].lower()
     if report["softwareRequested"]:
@@ -289,7 +293,7 @@ def main():
     parser.add_argument("--software", action="store_true", help="opt in to headless SwiftShader")
     parser.add_argument("--expect-gpu", help="require this case-insensitive WebGL renderer substring")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--living", action="store_true", help="fly the FV-004 default Frontier route")
+    mode.add_argument("--living", action="store_true", help="fly the current default Frontier route")
     mode.add_argument("--warzone", action="store_true", help="track FV-003 Warzone patrols")
     mode.add_argument("--combat", action="store_true", help="hold Pulse in the FV-003 lab at 200 HP")
     parser.add_argument("--seconds", type=float, default=15)

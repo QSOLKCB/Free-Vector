@@ -13,7 +13,7 @@ import unittest
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Free-Vector-v0.4.0-Offline.zip"
+NAME = "Free-Vector-v0.4.1-Offline.zip"
 
 
 class PackageTests(unittest.TestCase):

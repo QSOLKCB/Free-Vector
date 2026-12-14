@@ -182,7 +182,7 @@ export function corpus(n=1000){
     const key=options.scenario??mode;
     counts[key]=(counts[key]??0)+1;
     const fly=()=>{
-      const g=current.createGame(i,mode,options);
+      const g=current.createGame(i,mode,{...options,ruleset:4});
       check(g.ruleset===4&&g.tick===0&&!g.combat.incoming.length&&!g.shots.length&&
         !g.living.score&&!g.combat.kills&&!g.combat.queue.length,'Stale restart '+i);
       const start=state(g),events=hash();

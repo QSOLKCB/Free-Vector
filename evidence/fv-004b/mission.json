@@ -1,0 +1,510 @@
+{
+  "chromium": "151.0.7922.34",
+  "damage": [
+    [
+      296,
+      [
+        1,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      326,
+      [
+        0,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      571,
+      [
+        0,
+        1,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      601,
+      [
+        0,
+        0,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      1119,
+      [
+        0,
+        0,
+        1,
+        3,
+        3
+      ]
+    ],
+    [
+      1146,
+      [
+        0,
+        0,
+        0,
+        3,
+        3
+      ]
+    ],
+    [
+      1671,
+      [
+        0,
+        0,
+        0,
+        2,
+        3
+      ]
+    ],
+    [
+      1701,
+      [
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    [
+      2199,
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    [
+      2204,
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "errors": [],
+  "final": {
+    "atmosphere": null,
+    "boosting": false,
+    "cinematic": false,
+    "clearance": 220.19855985357748,
+    "cockpit": false,
+    "combat": null,
+    "discovered": [],
+    "fuel": 100,
+    "hudHidden": false,
+    "living": null,
+    "mode": "training",
+    "photo": null,
+    "pos": [
+      37.39000694111506,
+      222.38715391940048,
+      -2781.5568622162527
+    ],
+    "progress": 0,
+    "projectiles": [
+      {
+        "life": 24,
+        "pos": [
+          4.833704098320622,
+          215.9965045651309,
+          -3703.710519098692
+        ],
+        "vel": [
+          -44.30402377787372,
+          -9.133608729505378,
+          -1249.1812241098833
+        ]
+      },
+      {
+        "life": 38,
+        "pos": [
+          8.634775744216498,
+          216.77329420104834,
+          -3596.4472974058126
+        ],
+        "vel": [
+          -44.287774320097355,
+          -9.095227913907957,
+          -1249.1820803529668
+        ]
+      },
+      {
+        "life": 52,
+        "pos": [
+          12.432788497241162,
+          217.5428587192246,
+          -3489.183913365515
+        ],
+        "vel": [
+          -44.27056923543896,
+          -9.054590047140207,
+          -1249.1829854343391
+        ]
+      },
+      {
+        "life": 66,
+        "pos": [
+          16.22746434319206,
+          218.30454148365575,
+          -3381.92035267735
+        ],
+        "vel": [
+          -44.25232166973407,
+          -9.011490003187664,
+          -1249.1839436507184
+        ]
+      },
+      {
+        "life": 80,
+        "pos": [
+          20.018490524753197,
+          219.05760380377458,
+          -3274.656599312232
+        ],
+        "vel": [
+          -44.232933914764295,
+          -8.965697023096904,
+          -1249.1849598174733
+        ]
+      },
+      {
+        "life": 94,
+        "pos": [
+          23.805513939212155,
+          219.80121170398505,
+          -3167.3926352435974
+        ],
+        "vel": [
+          -44.21229565805719,
+          -8.91695058193472,
+          -1249.1860393492088
+        ]
+      },
+      {
+        "life": 108,
+        "pos": [
+          27.58813441602208,
+          220.5344200479997,
+          -3060.1284401266976
+        ],
+        "vel": [
+          -44.19028188274037,
+          -8.864955429409406,
+          -1249.1871883558358
+        ]
+      },
+      {
+        "life": 122,
+        "pos": [
+          31.36589660390198,
+          221.2561533796472,
+          -2952.863990914051
+        ],
+        "vel": [
+          -44.166750333003435,
+          -8.809375604760882,
+          -1249.1884137576992
+        ]
+      },
+      {
+        "life": 136,
+        "pos": [
+          35.138280119954125,
+          221.96518265957982,
+          -2845.599261391949
+        ],
+        "vel": [
+          -44.141538436601344,
+          -8.749827169577152,
+          -1249.1897234243293
+        ]
+      }
+    ],
+    "q": [
+      -0.00411843950307542,
+      0.017969137536962533,
+      0.004074652720144339,
+      0.999821756993439
+    ],
+    "quality": "high",
+    "reason": "All five drones destroyed",
+    "region": "rift",
+    "route": [],
+    "ruleset": 2,
+    "screen": "result",
+    "seed": 49619,
+    "shield": 100,
+    "shots": 9,
+    "speed": 330,
+    "stats": {
+      "calls": 146,
+      "clouds": null,
+      "combat": null,
+      "geometries": 142,
+      "structures": {
+        "siteTriangles": 2140,
+        "sites": 3,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 324.69999995827675,
+        "builds": 385,
+        "cache": {
+          "cacheBytes": 2134016,
+          "cacheChunks": 521,
+          "capacity": 1024,
+          "evicted": 177,
+          "hitRate": 0.8812840518515354,
+          "hits": 2000736,
+          "misses": 269515
+        },
+        "chunks": 169,
+        "disposed": 216,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 18.799999997019768,
+        "predictChunks": 0,
+        "transitionMs": 11.100000001490116
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 106363
+    },
+    "status": "won",
+    "targets": [
+      {
+        "hp": 0,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 1,
+    "tick": 2204,
+    "visited": [
+      "rift"
+    ],
+    "waypoint": null
+  },
+  "initial": {
+    "atmosphere": null,
+    "boosting": false,
+    "cinematic": false,
+    "clearance": 164.88032126427214,
+    "cockpit": false,
+    "combat": null,
+    "discovered": [],
+    "fuel": 100,
+    "hudHidden": false,
+    "living": null,
+    "mode": "training",
+    "photo": null,
+    "pos": [
+      0,
+      215,
+      3035.4166666666742
+    ],
+    "progress": 0,
+    "projectiles": [],
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "quality": "high",
+    "reason": "",
+    "region": "rift",
+    "route": [],
+    "ruleset": 2,
+    "screen": "flying",
+    "seed": 49619,
+    "shield": 100,
+    "shots": 0,
+    "speed": 155,
+    "stats": {
+      "calls": 161,
+      "clouds": null,
+      "combat": null,
+      "geometries": 72,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 215.69999999552965,
+        "builds": 196,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8151451877784316,
+          "hits": 874081,
+          "misses": 198220
+        },
+        "chunks": 169,
+        "disposed": 27,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 15.099999994039536,
+        "predictChunks": 0,
+        "transitionMs": 15.099999994039536
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 124223
+    },
+    "status": "flying",
+    "targets": [
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 0.33962264150943394,
+    "tick": 50,
+    "visited": [
+      "rift"
+    ],
+    "waypoint": null
+  },
+  "inputs": "Playwright W and Space, pointer lock, synthetic relative MouseEvent deltas",
+  "locked": true,
+  "mouse": [
+    [
+      326,
+      [
+        48,
+        -8
+      ]
+    ],
+    [
+      601,
+      [
+        -93,
+        15
+      ]
+    ],
+    [
+      1146,
+      [
+        94,
+        -16
+      ]
+    ],
+    [
+      1701,
+      [
+        -67,
+        13
+      ]
+    ]
+  ],
+  "offline": true,
+  "peakShots": 11,
+  "screenshots": {
+    "combat.jpg": "0241e5e0b99d50a1387e4b75e61a70d3fdde4e94e45b7ceded0d83fe6a08ea2b",
+    "complete.jpg": "e74bb8583e99b5be51e488b06ef10bbfdf971d88754e9e305a9dbd1191b7d026"
+  },
+  "software": "SwiftShader",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "604fc7268dbd562b01f7a8faf6bef8f32a8d04c316fa47e90f8d9ace41d16dee"
+}

@@ -54,18 +54,24 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   HOSTILE SKIES   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE ATMOSPHERIC FRONTIER   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+Fly Expeditions > Cloudbreak for a guided ascent and dive. Choose Glasswing
+Bore for the experimental enclosed route. Free Flight and Instant Combat >
+Custom Battle can launch in the cloud deck or at 7,600 m. Fixed speeds are
+the default. Choose Classic Atmospheric for faster valley runs. Turn back
+before 12,000 m. FV-004 original keeps the previous 4 km airspace.
 
 Try Instant Combat > Dogfight for a quick start, or Arcade for five scored
 stages. Your best cleared stage score stays local when storage is available.
 Story follows Petrel from distress call to safe arrival and the Reach assault.
 Listen for short radio calls and read the full transmission at the bottom.
 Free Flight starts on Frontier. Watch the radar for red patrols and blue cargo.
-Select Peaceful on the launch screen for the original exploration flight.
+Select Peaceful on the launch screen for a quiet exploration flight.
 Hostile and Warzone add more patrols. Watch your hull if your shields fail.
 Choose Training Academy to practise all seven systems in the Weapons Laboratory.
 Expeditions includes all original combat operations and exploration courses.

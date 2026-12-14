@@ -1,6 +1,8 @@
 // Cinder Reach at dawn. An analytic sky uses one full-screen triangle, a small
 // repeatable cloud field and the current camera rotation. No sky-box seams.
 import * as T from '../vendor/three/three.module.min.js';
+import { CLOUD_TOP } from './atmosphere.js';
+import { createClouds } from './clouds.js';
 
 function weatherMap() {
   const n=256, data=new Uint8Array(n*n*4);
@@ -46,6 +48,8 @@ const fragmentShader=`
   uniform sampler2D weather;
   uniform float time;
   uniform float quality;
+  uniform bool activeAir;
+  uniform float strato;
   varying vec3 ray;
   const vec3 sun=vec3(.55,.42,-.72);
   uniform vec3 peach;
@@ -108,8 +112,39 @@ const fragmentShader=`
     float dist=length(d-s);
     sky+=vec3(.32,.098,.027)*exp(-dist*2.7)*smoothstep(0.,.16,y);
     if(y>.23) sky+=texture2D(weather,d.xz/(y+.34)*1.65).b*smoothstep(.23,.73,y)*.84;
+    if(activeAir){
+      // A bright limb against the fading atmosphere. Keep a fixed celestial
+      // frame so climbing, rolling and photo orbit never move the planet.
+      vec3 space=mix(vec3(.15,.54,.82),vec3(.026,.099,.243),smoothstep(.01,.26,y));
+      space=mix(space,vec3(.008,.012,.067),smoothstep(.12,.65,y));
+      // Beyond the ray-marched volume, perspective-compress a remote sheet
+      // of cirrus into the daylight limb. Project into the same world space
+      // as the deck to keep this fringe aligned through rolls and dives.
+      float altitude=max(0.,cameraPosition.y-${CLOUD_TOP.toFixed(1)});
+      float slope=max(.0001,-d.y);
+      float range=altitude/slope;
+      vec2 farXZ=cameraPosition.xz+d.xz*min(range,125000.)+vec2(14.,-5.)*time;
+      vec2 front=farXZ*vec2(.000016,.000020)+vec2(.314,.613);
+      vec2 plume=textureLod(weather,front,0.).rg;
+      float light=textureLod(weather,front+vec2(.012,-.016),0.).r;
+      vec3 distant=mix(vec3(.225,.427,.678),vec3(.965,.939,.929),
+        smoothstep(.31,.85,plume.x+.75*(plume.x-light)+.18*(plume.y-.5)));
+      float edge=d.y+.000007*altitude;
+      float limb=exp(-abs(edge)*22.);
+      float silver=pow(max(0.,dot(d,s)),4.);
+      vec3 accent=mix(vec3(.822,.991,1.),vec3(1.21,.946,.732),silver);
+      space=mix(space,distant,(1.-smoothstep(-.048,0.,edge))*smoothstep(12400.,22100.,range));
+      space=mix(space,peach,(1.-smoothstep(-.055,.0,edge))*(1.-smoothstep(12400.,22100.,range)));
+      space=mix(space,accent,limb);
+      space+=vec3(.13,.061,.04)*exp(-abs(edge)*65.);
+      vec2 uv=d.xz/(y+.96);
+      float stars=texture2D(weather,uv*1.75).b+.62*texture2D(weather,uv*2.89+.23).b;
+      space+=vec3(.77,.94,1.)*stars*smoothstep(.04,.24,y);
+      space+=vec3(.32,.18,.078)*exp(-dist*4.)*smoothstep(0.,.07,y);
+      sky=mix(sky,space,strato);
+    }
     sky=satellite(d,sky);
-    if(y>.01) {
+    if(y>.01&&!activeAir) {
       // Two thin layers with different perspective and drift. Offset taps
       // separate sunlit edges from the shaded bases of the lower clouds.
       vec2 uv=d.xz/(y+.067)*vec2(.11,.168)+vec2(time*.0014,.321);
@@ -138,7 +173,8 @@ const fragmentShader=`
 
 export function createSky(scene) {
   const map=weatherMap();
-  const uniforms={peach:{value:new T.Color()},weather:{value:map},time:{value:0},quality:{value:2}};
+  let clouds;
+  const uniforms={activeAir:{value:false},strato:{value:0},peach:{value:new T.Color()},weather:{value:map},time:{value:0},quality:{value:2}};
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,3,-1,0,-1,3,0],3));
   const material=new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,depthWrite:false});
@@ -147,12 +183,23 @@ export function createSky(scene) {
   sky.renderOrder=1000;
   scene.add(sky);
   return {
-    update(camera,quality,time) {
+    stats:()=>clouds?.stats(),
+    update(camera,quality,time,renderer,activeAir,strato) {
       uniforms.peach.value.copy(scene.fog.color).convertLinearToSRGB();
       uniforms.time.value=time;
+      uniforms.activeAir.value=activeAir;
+      uniforms.strato.value=strato;
+      if(activeAir){
+        clouds??=createClouds(scene,map,geo);
+        clouds.draw(renderer,camera,quality,time,uniforms.peach.value);
+      }else if(clouds){
+        clouds.dispose();
+        clouds=undefined;
+      }
       uniforms.quality.value=quality==='high'||quality==='ultra'?2:1;
     },
     dispose() {
+      clouds?.dispose();
       sky.removeFromParent();
       geo.dispose();
       material.dispose();

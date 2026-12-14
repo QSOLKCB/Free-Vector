@@ -1,8 +1,12 @@
-# Free-Vector v0.4.0 · Hostile Skies
+# Free-Vector v0.4.1 · The Atmospheric Frontier
 
 ## Take off offline
 
-Extract **Free-Vector-v0.4.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.4.1-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+**First ascent** · Choose **Expeditions → Cloudbreak → Take off**. Follow the amber gates through cloud at 2,300–3,500 m. Pitch down after Zenith. **Glasswing Bore** starts lined up for a level flight through a solid tunnel and cavern. Cross the final gate outdoors.
+
+**High patrol** · Open **Free Flight**. Choose **Upper air** to start at 7,600 m or **Cloud deck** for an ambush. Pick **Classic Atmospheric** to try faster low passes. For a direct comparison leave FV-004 fixed speeds selected. Both can climb to the 12,000 m flight boundary. Turn back at the boundary warning. See [altitude and handling](docs/ATMOSPHERE.md).
 
 **Launch now** · Select **Instant Combat → Dogfight**. It launches directly into the Great Rift. Turn towards the red fighters. Hold Space or use the left mouse button. A locked target lets you fire a Hunter with F or the right button. The moving contacts also appear on the chart.
 
@@ -13,13 +17,13 @@ For a shorter practice session, try this route.
 3. Press **5** to try Hunter. Keep the projector in view until **LOCKED** appears. Follow the amber arrow to the next projector. **1** always returns to unlimited Pulse.
 4. Press **P** to freeze the scene. Drag to orbit, scroll to adjust the lens and choose **Save PNG**. Press **P** to resume.
 
-The Kestrel always moves forward. Normal speeds range from 65 to 330 m/s. A full burner gives five seconds of boost up to 620 m/s. After depletion it must recharge to 25%. Keep clear of the ground, structures, the flight boundary and nearby blasts. Stay airborne until the result screen appears.
+The Kestrel always moves forward. With default handling normal speeds range from 65 to 330 m/s. A full burner gives five seconds of boost up to 620 m/s. After depletion it must recharge to 25%. Keep clear of the ground, structures, the flight boundary and nearby blasts. Stay airborne until the result screen appears.
 
 ## Choose a flight
 
 Open **Arcade** for five scored stages. Press Next after a victory. Restart repeats the stage from its original score. Leaving ends the run. The best cleared score stays in this browser when local storage is available. Story follows an independent mail pilot through a distress call, rescue, escort and assault. The subtitle strip carries the full dialogue. See the [mode guide](docs/LIVING-WORLD.md) for objectives, scoring and Custom Battle limits.
 
-Try **Free flight → The Great Rift → Frontier** to meet a patrol. The **Encounters** selector also appears on combat briefings outside the laboratory. Frontier is the default. Choose Hostile or Warzone for more opposition. Peaceful removes patrols and active defences. In Free flight it restores the original FV-002 exploration rules. The laboratory, training ranges and four exploration expeditions stay clear of patrols.
+Try **Free flight → The Great Rift → Frontier** to meet a patrol. The **Encounters** selector also appears on combat briefings outside the laboratory. Frontier is the default. Choose Hostile or Warzone for more opposition. Peaceful removes patrols and active defences. For the original FV-002 exploration flight, also select FV-004 original under Airspace. The laboratory, training ranges and four exploration expeditions stay clear of patrols.
 
 The default **Living world** setting enables squadrons, escorts, raiders and rescues. Select **FV-003 patrols** to restore the original encounters. Open **Expeditions → Combat operations** for the earlier combat menu. Watch the radar for red Dominion triangles and blue Union freighters. The panel below it lists the nearest hostile contact. **INCOMING** shows an approaching projectile. Keep an eye on the hull gauge when the shield runs low. Press **M** to mark a moving ship and follow its course. Civilian traffic cannot be locked as a target.
 
@@ -87,9 +91,9 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.4.0-Offline.zip
+ZIP=dist/Free-Vector-v0.4.1-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.4.0-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.4.1-Offline.zip.sha256)
 bun src/replay.js > dist/range.json
 cmp dist/range.json evidence/replay.json
 bun scripts/expedition-replay.js > dist/expeditions.json
@@ -100,6 +104,14 @@ bun scripts/living-replay.js > dist/living.json
 cmp dist/living.json evidence/fv-004/replay.json
 bun scripts/living-observatory.js > dist/pacing.json
 cmp dist/pacing.json evidence/fv-004/pacing.json
+bun scripts/clearance-replay.js > dist/clearance.json
+cmp dist/clearance.json evidence/fv-004b/clearance.json
+bun scripts/atmosphere-replay.js > dist/atmosphere.json
+cmp dist/atmosphere.json evidence/fv-004b/replay.json
+bun scripts/vertical-observatory.js > dist/vertical.json
+cmp dist/vertical.json evidence/fv-004b/vertical.json
+bun scripts/velocity-corpus.js > dist/velocity.json
+cmp dist/velocity.json evidence/fv-004b/velocity.json
 bun scripts/world-corpus.js > dist/corpus.json
 bun scripts/sortie-corpus.js > dist/sorties.json
 bun scripts/patrol-corpus.js > dist/patrols.json
@@ -107,7 +119,7 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.4.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.4.1-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
 uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended
@@ -118,13 +130,13 @@ uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.4.0-Offline.zip
+ZIP=dist/Free-Vector-v0.4.1-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_http.py --chromium "$CHROME" --output dist/checks/http.json
 "${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
-for check in living browser mission regions; do
+for check in atmosphere living browser mission regions; do
   "${pilot[@]}" "scripts/smoke_$check.py" "$ZIP" --chromium "$CHROME" --out "dist/checks/$check" || break
 done
 "${pilot[@]}" scripts/smoke_explore.py "$ZIP" --chromium "$CHROME" --out dist/checks/explore --full
@@ -134,7 +146,7 @@ done
 "${pilot[@]}" scripts/smoke_hostile.py "$ZIP" --chromium "$CHROME" --out dist/checks/hostile
 ```
 
-The Living World check completes five linked stages, the rescue chapter and three quick battles. It also observes a fleet battle and live patrol. The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
+The atmosphere check crosses the cloud deck twice, observes live engagements and finishes both trial routes. The Living World check uses archived airspace for Free Flight and Custom Battle and completes five linked stages, the rescue chapter and five quick battles. It checks the final roster for surviving defenders in all six corrected missions. It also observes a fleet battle and live patrol. The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
 
 ## Owner benchmark and flight review
 
@@ -154,4 +166,4 @@ nvidia-smi --query-gpu=name,driver_version --format=csv > dist/checks/gpu-driver
 
 All trials use 1920 × 1080 High. A capture **PASS** confirms measurement. Check `mean60Fps`, frame intervals, renderer and simulation ticks per second separately. See [performance](docs/PERFORMANCE.md) for historical comparisons and the separate `--software` trials. Physical RTX 5060 Ti performance remains **NOT RUN** until measured.
 
-Record the FV-004 decision against the exact commit, tree and ZIP SHA-256. Check stage difficulty, radio readability, the next-stage button, rescue pressure and regional patrol frequency. Include the GPU, driver, browser and preset. Check launch orientation, inverted turns, low passes at full boost, all three cameras, weapon feel, lock feedback, blast readability, map use, audio balance, photo resume and restart. Headless Chromium has sometimes produced an initial mouse delta. Physical mouse feel, controller operation and gameplay quality remain **OWNER VALIDATION REQUIRED**.
+Record the FV-004B decision against the exact commit, tree and ZIP SHA-256. Compare both profiles, the cloud transition, patrol frequency above the deck and bore clearance. Check stage difficulty, radio readability, the next-stage button, rescue pressure and regional patrol frequency. Include the GPU, driver, browser and preset. Check launch orientation, inverted turns, low passes at full boost, all three cameras, weapon feel, lock feedback, blast readability, map use, audio balance, photo resume and restart. Headless Chromium has sometimes produced an initial mouse delta. Physical mouse feel, controller operation and gameplay quality remain **OWNER VALIDATION REQUIRED**.

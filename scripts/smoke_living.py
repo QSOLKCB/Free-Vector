@@ -15,7 +15,11 @@ from benchmark import LIMIT, read_game
 from smoke_explore import capture, require, wait
 
 VIEW = {"width": 1152, "height": 648}
-MODES = ("dogfight", "fleet", "convoy", "custom", "living", "story", "arcade")
+MODES = ("dogfight", "fleet", "convoy", "custom", "living", "ground", "guardian", "story", "arcade")
+# Minimum hostile aircraft and armed posts by sortie. The Guardian may call
+# extra guards. Verify every observed identity, including reinforcements.
+CLEARANCE = {"stage2": (2, 3), "ground": (2, 3), "stage3": (3, 0),
+             "stage5": (3, 0), "guardian": (3, 0), "story": (3, 1)}
 
 # Playwright selects each mission. Install this observer BEFORE takeoff to pick
 # up the opening seconds. No clock override, imports, save edits or world writes.
@@ -27,7 +31,8 @@ PILOT = """scene => {
   };
   const distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
   const peak=(name,value)=>r.peak[name]=Math.max(value,r.peak[name]??0);
-  const held=new Set();
+  const held=new Set(),seen=new Set();
+  const clearance=scene.startsWith('stage')||['story','ground','guardian'].includes(scene);
   function press(code,down){
     if(held.has(code)===down)return;
     if(down)held.add(code);else held.delete(code);
@@ -78,7 +83,7 @@ PILOT = """scene => {
   function observe(now){
     const s=window.flightReport(),c=s.combat,l=s.living;
     if(!r.launch&&s.screen!=='flying')return requestAnimationFrame(observe);
-    if(!l||!c||s.ruleset!==4){r.error='Missing Living World rules';return}
+    if(!l||!c||s.ruleset!==(clearance?5:4)){r.error='Missing Living World rules';return}
     if(lastFrame!==undefined)r.rafMs.push(Math.round((now-lastFrame)*100)/100);
     lastFrame=now;
     if(!r.launch){
@@ -87,6 +92,10 @@ PILOT = """scene => {
                 deadline:l.deadline,ammo:c.ammo,air:c.objects.filter(t=>t.air).map(t=>t.kind)};
     }
     if(s.tick>14400||r.rafMs.length>30000){r.error='Pilot timeout';return}
+    // Inspect armed defenders regardless of their objective flags. Otherwise
+    // a missing flag would make both the game and this check miss the same foe.
+    const defenders=c.objects.filter(t=>t.air||t.role||t.required);
+    for(const t of defenders)seen.add(t.id);
     const hostiles=c.objects.filter(t=>t.hp>0),air=hostiles.filter(t=>t.air);
     const allies=c.allies.filter(t=>t.hp>0&&!t.arrived);
     const cargo=c.allies.find(t=>t.kind==='cargo');
@@ -118,6 +127,12 @@ PILOT = """scene => {
     if(s.screen!=='flying'||pass){
       r.end={...sample,screen:s.screen,status:s.status,reason:s.reason,debrief:l.debrief,
              bonusWon:l.bonusWon,stats:s.stats};
+      if(clearance){
+        r.end.observed=[...seen];
+        r.end.pending=c.queue.length;
+        r.end.defenders=defenders.map(t=>({id:t.id,kind:t.kind,air:!!t.air,role:t.role,
+          required:t.required,hp:t.hp,state:t.state,deadTick:t.deadTick}));
+      }
       return;
     }
     if(document.pointerLockElement!==canvas){
@@ -181,7 +196,19 @@ def fly(page, args, report, scene, button):
         require(end["debrief"] and any(s.get("radio") for s in log["samples"]), "Missing Story radio or reveal")
     if scene in ("convoy", "story"):
         require(end["arrivals"] and peak["visibleCargo"] and log.get("firstAtCargo"), "Missing rescue")
-    if scene in ("story", "stage5"):
+    if scene in CLEARANCE:
+        aircraft, posts = CLEARANCE[scene]
+        defenders = end["defenders"]
+        ids = {t["id"] for t in defenders}
+        require(len(ids) == len(defenders) and ids == set(end["observed"]),
+                f"Missing or duplicate defender · {scene}")
+        require(sum(t["air"] for t in defenders) >= aircraft
+                and sum(bool(t.get("role")) for t in defenders) >= posts, f"Incomplete roster · {scene}")
+        remaining = [t["id"] for t in defenders if t["hp"] != 0 or t.get("state") != "dead"
+                     or t.get("deadTick") is None or not 0 < t["deadTick"] <= end["tick"]]
+        require(not remaining, f"Surviving defenders at victory · {scene} · {remaining}")
+        require(all(t.get("required") for t in defenders) and not end["pending"]
+                and end["destroyed"] == end["total"] == len(ids), f"Unsettled objectives · {scene}")
         capture(page, args.out, report, "living-" + scene + "-won.jpg")
     return log
 
@@ -208,6 +235,8 @@ def run(page, args, report):
             require(page.locator("#next").count() == 0, "Unexpected sixth stage")
         elif mode in ("story", "living"):
             enter(page, "#story" if mode == "story" else "#free")
+            if mode == "living" and page.locator("#airspace").count():
+                page.select_option("#airspace", "archive")
             fly(page, args, report, mode, "#launch")
         else:
             enter(page, "#instant")
@@ -215,6 +244,8 @@ def run(page, args, report):
             button = "#quick-" + mode
             if mode == "custom":
                 enter(page, button)
+                if page.locator("#airspace").count():
+                    page.select_option("#airspace", "archive")
                 for name, value in [("start-region", "glass"), ("friends", "0"), ("foes", "2"),
                                     ("family", "scout"), ("loadout", "full"), ("ammo", "50"),
                                     ("seconds", "60"), ("victory", "clear")]:

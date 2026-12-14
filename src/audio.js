@@ -592,7 +592,7 @@ export class FlightAudio {
     smooth(this.music.gain, this.levels[2], now);
   }
 
-  update(speed, boosting, altitude, game, profile) {
+  update(speed, boosting, altitude, game, profile, windLevel = 1) {
     if (!this.active) return;
     const now = this.context.currentTime;
     this.arrange(game?.living?.music ?? 'original');
@@ -609,8 +609,8 @@ export class FlightAudio {
     smooth(this.turbine.playbackRate, .74 + 1.37 * thrust + (boosting ? .23 : 0), now, lag);
     smooth(this.engine.gain, .105 + .125 * thrust, now, .05);
     smooth(this.filter.frequency, 320 + 970 * thrust + near * 670 + (boosting ? 1340 : 0), now, lag);
-    smooth(this.wind.gain, .095 + .22 * thrust + near * (.08 + .15 * thrust) +
-      (boosting ? .23 : 0), now, lag);
+    smooth(this.wind.gain, windLevel * (.095 + .22 * thrust + near * (.08 + .15 * thrust) +
+      (boosting ? .23 : 0)), now, lag);
     const {mix, pan} = soundField(game, altitude);
     for (const name in this.layers) {
       const layer = this.layers[name];

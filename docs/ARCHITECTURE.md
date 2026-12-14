@@ -1,6 +1,12 @@
-# Architecture · v0.4.0
+# Architecture · v0.4.1
 
 Free-Vector is a static browser application. The source uses ES modules. The [portable build](../scripts/package_offline.py) puts the same entry point, style sheet and local dependencies into one HTML file with a SHA-256 inline script policy. Both paths run without an account or remote service.
+
+## Atmospheric flights
+
+[Ruleset 5](ATMOSPHERE.md) adds immutable flight layer and handling choices to the existing simulation. Free Flight and Custom Battle extend [the director and squadron](UPPER-COMBAT.md). The two new expeditions use the existing swept gate test. [Glasswing Bore](CAVERN.md) appends closed solids to a private copy of the flight geometry. The renderer uses the same bounds. Archived rulesets continue to omit the atmospheric block.
+
+[Clouds](../src/clouds.js) are drawn into four bounded colour attachments. The sky owns their lifetime and releases them on return to historical flight. The simulation and NPC vision use world coordinates, independent of graphics quality. No runtime dependency changed.
 
 ## One flight
 
@@ -13,13 +19,15 @@ Free-Vector is a static browser application. The source uses ES modules. The [po
 | Ruleset | Entry | Flight state |
 | --- | --- | --- |
 | 1 · First Flight | FV-001 original range | Historical 18 km square, five practice drones, centre clearance |
-| 2 · The Terraformer | First Flight training, Peaceful Free flight and Expeditions | Expanded world, rotating hull, original pulse and exploration rules |
+| 2 · The Terraformer | First Flight training, original Peaceful Free Flight and the four original exploration courses | Expanded world, rotating hull, original pulse and exploration rules |
 | 3 · The Armoury | Combat operations and FV-003 patrols | Same 128 × 128 km world and handling as ruleset 2, with a fresh combat record per sortie |
-| 4 · Hostile Skies | Story, Arcade, Instant Combat and Living World Free Flight | A local mission record, optional cargo, active wings and collision-checked crossfire |
+| 4 · Hostile Skies | Archived Living World missions, original Free Flight, and Instant Combat presets with unchanged objectives | A local mission record, optional cargo, active wings and collision-checked crossfire |
+| 5 · Atmospheric Frontier | Extended Free Flight and Custom Battle, Cloudbreak and Glasswing Bore | Atmospheric flight profile and 12 km ceiling |
+| 5 · Defender clearance | Current Arcade, Story, Ground Assault and Guardian Encounter | Original 4 km airspace. Count every deployed fighter and armed site through confirmed destruction. Keep separate win rules for escort, timers and score. |
 
 Free flight and combat briefings default to Frontier in the browser. The Weapons Laboratory always uses Peaceful. Omitting density on the historical free flight API selects Peaceful, preserving earlier callers and historical playback. [Encounter rules](HOSTILE.md) describe traffic, hostile contacts and the hull gauge.
 
-## Ruleset 4
+## Living World mission processing
 
 [Living World](../src/living.js) translates bounded menu choices into a sortie. The [director](../src/director.js) schedules new free flights. The [squadron](../src/squadron.js) steers and resolves incoming fire inside the existing combat tick. Its callback uses the same destructive transition as player fire, with separate attribution. The mission then consumes confirmed kills and arrivals. Player loss takes priority. Dialogue and score never steer the craft.
 
