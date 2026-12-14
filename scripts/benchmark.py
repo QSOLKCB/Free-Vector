@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Measure free flight, Warzone or Weapons Laboratory RAF intervals in a trusted portable ZIP.
+"""Measure peaceful flight, Warzone, Frontier or lab RAF intervals in a trusted portable ZIP.
 
 PASS covers completion of the measurement, independent of the observed speed.
 RAF measures frame delivery to JavaScript, not GPU time or monitor scanout.
@@ -62,6 +62,11 @@ OBSERVE = """({duration, combat}) => {
     const c=state.combat;
     const traffic=c?.incoming ? {density:c.density,active:c.objects.filter(t=>t.air&&t.hp).length,
       incoming:c.incoming.length, shield:state.shield,hull:c.hull} : undefined;
+    if (c?.allies) {
+      traffic.friends=c.allies.filter(t=>t.kind!=='cargo'&&t.hp).length;
+      traffic.convoys=c.allies.filter(t=>t.kind==='cargo'&&t.hp&&!t.arrived).length;
+      traffic.freight=c.freighters?.length ?? 0;
+    }
     return {screen, tick, speed, stats, quality, pos, mode, cockpit, seed, ruleset, region,traffic};
   };
   const gl = document.querySelector('#world').getContext('webgl2');
@@ -136,6 +141,8 @@ def observe(args, uri, report):
         page.route("**/*", restrict)
         page.goto(uri)
         if args.combat:
+            if page.locator("#instant").count():
+                page.locator("#expeditions").click()
             if not page.locator("#combat").count():
                 raise ValueError("Combat requires an FV-003 package")
             page.locator("#combat").click()
@@ -145,7 +152,13 @@ def observe(args, uri, report):
             page.locator("#free").click()
             # Keep the original FV-002 workload when traffic is available.
             if args.warzone:
+                if page.locator("#patrols").count():
+                    page.select_option("#patrols", "classic")  # Matched FV-003 workload.
                 page.select_option("#density", "warzone")
+            elif args.living:
+                if not page.locator("#patrols").count():
+                    raise ValueError("Living world requires an FV-004 package")
+                # Use the same unmodified Frontier launch as a new pilot.
             elif page.locator("#density").count():
                 page.select_option("#density", "peaceful")
         page.locator("#launch").click()
@@ -211,6 +224,9 @@ def summarize(report, data):
     samples = data.pop("samples", None)
     combat = report.get("combat", False)
     warzone = report.get("warzone", False)
+    living = report.get("living", False)
+    expected_mode = "living" if living else "lab" if combat else "free"
+    expected_rules = 4 if living else 3 if combat or warzone else 2
     report.update(data)
     renderer = report["gpu"].lower()
     if report["softwareRequested"]:
@@ -223,16 +239,19 @@ def summarize(report, data):
     if data["drawingBuffer"] != [VIEW["width"], VIEW["height"]]:
         raise ValueError("Benchmark resolution changed")
     for state in (data["first"], data["last"]):
-        if (state["screen"] != "flying" or state["mode"] != ("lab" if combat else "free") or state["speed"] != 155
+        if (state["screen"] != "flying" or state["mode"] != expected_mode or state["speed"] != 155
                 or state["quality"] != "high" or state["cockpit"]):
             raise ValueError("High quality chase-camera flight at 155 m/s was not sustained")
         if any(state["stats"][key] < 0 for key in ("calls", "textures", "geometries")):
             raise ValueError("Invalid renderer statistics")
-        if combat or state.get("ruleset") is not None:
+        if living or combat or state.get("ruleset") is not None:
+            if living and (state["traffic"]["density"] != "frontier"
+                           or "inFrame" not in state["stats"]["combat"]):
+                raise ValueError("Missing Frontier traffic measurements")
             if warzone and (state["traffic"]["density"] != "warzone" or
                             not 0 < state["traffic"]["active"] <= 12):
                 raise ValueError("Missing Warzone patrols")
-            if state["ruleset"] != (3 if combat or warzone else 2) or state["seed"] != 49619 or state["region"] != "rift":
+            if state["ruleset"] != expected_rules or state["seed"] != 49619 or state["region"] != "rift":
                 raise ValueError("Expected the Great Rift departure on seed 49619")
             stats = state["stats"]
             if (stats["triangles"] <= 0 or stats["textureBytes"] <= 0
@@ -270,7 +289,8 @@ def main():
     parser.add_argument("--software", action="store_true", help="opt in to headless SwiftShader")
     parser.add_argument("--expect-gpu", help="require this case-insensitive WebGL renderer substring")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--warzone", action="store_true", help="track hostile patrols in free flight")
+    mode.add_argument("--living", action="store_true", help="fly the FV-004 default Frontier route")
+    mode.add_argument("--warzone", action="store_true", help="track FV-003 Warzone patrols")
     mode.add_argument("--combat", action="store_true", help="hold Pulse in the FV-003 lab at 200 HP")
     parser.add_argument("--seconds", type=float, default=15)
     parser.add_argument("--output", type=Path, help="also save JSON to this path")
@@ -283,7 +303,7 @@ def main():
     report = dict(scope="RAF capture only", status="FAIL", owner="OWNER VALIDATION REQUIRED",
                   cpu=cpu_name(), os=platform.platform(), viewport=VIEW, errors=[],
                   requestedSeconds=args.seconds, softwareRequested=args.software,
-                  combat=args.combat, warzone=args.warzone, expectGpu=args.expect_gpu,
+                  combat=args.combat, warzone=args.warzone, living=args.living, expectGpu=args.expect_gpu,
                   warmupMs=2000, offline=True, mean60Fps="NOT RUN")
     try:
         with args.zip.open("rb") as f:

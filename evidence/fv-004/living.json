@@ -1,0 +1,4034 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "flights": {
+    "convoy": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 1,
+        "bonusWon": false,
+        "cargo": {
+          "arrived": true,
+          "hp": 37,
+          "id": "ship:v1:union/Orchid",
+          "pos": [
+            12519,
+            1350,
+            -16852
+          ]
+        },
+        "debrief": "",
+        "destroyed": 3,
+        "hull": 100,
+        "kills": 3,
+        "objective": "Defend Orchid to Meridian",
+        "phase": "complete",
+        "radio": null,
+        "reason": "Sector secured",
+        "score": 0,
+        "screen": "result",
+        "shield": 100,
+        "stats": {
+          "calls": 78,
+          "combat": {
+            "impacts": 10,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 1,
+              "Fire": 15,
+              "Glow": 12,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 0,
+              "Hull/scout": 0,
+              "Neon": 21,
+              "Panels": 21,
+              "Prisms": 0,
+              "Shields": 0,
+              "Smoke": 39,
+              "Trails": 0,
+              "Waves": 3
+            },
+            "marks": 3,
+            "wrecks": 3
+          },
+          "geometries": 106,
+          "structures": {
+            "siteTriangles": 10144,
+            "sites": 11,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 455.30000000819564,
+            "builds": 462,
+            "cache": {
+              "cacheBytes": 2437120,
+              "cacheChunks": 595,
+              "capacity": 1024,
+              "evicted": 207,
+              "hitRate": 0.9127857644823487,
+              "hits": 3682301,
+              "misses": 351834
+            },
+            "chunks": 121,
+            "disposed": 341,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 173.89999999850988,
+            "predictChunks": 0,
+            "transitionMs": 80.70000000298023
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 54717
+        },
+        "status": "won",
+        "tick": 2464,
+        "total": 3,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtCargo": {
+        "source": "flight:v1:49619/convoy/1/2",
+        "target": "ship:v1:union/Orchid",
+        "tick": 172
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/convoy/1/2",
+        "target": "ship:v1:union/Orchid",
+        "tick": 172
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 399.9,
+        "p95": 1816.7,
+        "p99": 2699.9
+      },
+      "frames": 97,
+      "launch": {
+        "air": [
+          "interceptor",
+          "scout",
+          "heavy"
+        ],
+        "ammo": [
+          0,
+          0,
+          120,
+          50,
+          30,
+          24,
+          18,
+          9
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "instant",
+        "quality": "classic",
+        "region": "iron",
+        "ruleset": 4,
+        "scenario": "convoy",
+        "score": 0,
+        "seed": 49619,
+        "stage": 0,
+        "tick": 28,
+        "title": "Convoy Defence"
+      },
+      "peak": {
+        "activeAllies": 1,
+        "activeHostiles": 3,
+        "crossfire": 2,
+        "shots": 7,
+        "visibleCargo": 1,
+        "visibleDominion": 3,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            3,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 48,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12827,
+              1350,
+              -14424
+            ]
+          },
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 28,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 45,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12793,
+              1350,
+              -14695
+            ]
+          },
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 292,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 43,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12789,
+              1350,
+              -14726
+            ]
+          },
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 322,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 43,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12783,
+              1350,
+              -14769
+            ]
+          },
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 364,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 43,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12767,
+              1350,
+              -14893
+            ]
+          },
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 484,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 40,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12758,
+              1350,
+              -14964
+            ]
+          },
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 552,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 40,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12755,
+              1350,
+              -14995
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 582,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 37,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12724,
+              1350,
+              -15236
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 816,
+          "total": 3,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 37,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12613,
+              1350,
+              -16113
+            ]
+          },
+          "destroyed": 3,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 1664,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 37,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12519,
+              1350,
+              -16852
+            ]
+          },
+          "destroyed": 3,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 2404,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 37,
+            "id": "ship:v1:union/Orchid",
+            "pos": [
+              12519,
+              1350,
+              -16852
+            ]
+          },
+          "destroyed": 3,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Defend Orchid to Meridian",
+          "phase": "complete",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 2464,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 91
+    },
+    "custom": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": false,
+        "cargo": null,
+        "debrief": "",
+        "destroyed": 2,
+        "hull": 100,
+        "kills": 2,
+        "objective": "Clear all hostiles",
+        "phase": "complete",
+        "radio": "hunt",
+        "reason": "Sector secured",
+        "score": 0,
+        "screen": "result",
+        "shield": 84,
+        "stats": {
+          "calls": 80,
+          "combat": {
+            "impacts": 2,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 9,
+              "Fire": 22,
+              "Glow": 28,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 0,
+              "Hull/scout": 0,
+              "Neon": 12,
+              "Panels": 44,
+              "Prisms": 54,
+              "Shields": 0,
+              "Smoke": 7,
+              "Trails": 3,
+              "Waves": 4
+            },
+            "marks": 0,
+            "wrecks": 2
+          },
+          "geometries": 81,
+          "structures": {
+            "siteTriangles": 4484,
+            "sites": 6,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 788.600000012666,
+            "builds": 746,
+            "cache": {
+              "cacheBytes": 2699264,
+              "cacheChunks": 659,
+              "capacity": 1024,
+              "evicted": 307,
+              "hitRate": 0.9104535612663976,
+              "hits": 5011415,
+              "misses": 492891
+            },
+            "chunks": 121,
+            "disposed": 625,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 3
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 59435
+        },
+        "status": "won",
+        "tick": 334,
+        "total": 2,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "flight:v1:49619/custom/1/0",
+        "target": "player",
+        "tick": 120
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/custom/1/0",
+        "target": "player",
+        "tick": 120
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 683.3,
+        "p95": 2549.9,
+        "p99": 2549.9
+      },
+      "frames": 14,
+      "launch": {
+        "air": [
+          "scout",
+          "scout"
+        ],
+        "ammo": [
+          0,
+          0,
+          60,
+          25,
+          15,
+          12,
+          9,
+          5
+        ],
+        "deadline": 7200,
+        "density": "frontier",
+        "mode": "instant",
+        "quality": "classic",
+        "region": "glass",
+        "ruleset": 4,
+        "scenario": "custom",
+        "score": 0,
+        "seed": 49619,
+        "stage": 0,
+        "tick": 30,
+        "title": "Custom Battle"
+      },
+      "peak": {
+        "activeAllies": 0,
+        "activeHostiles": 2,
+        "crossfire": 2,
+        "shots": 4,
+        "visibleCargo": 0,
+        "visibleDominion": 2,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Clear all hostiles",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 100,
+          "tick": 30,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Clear all hostiles",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 100,
+          "tick": 120,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Clear all hostiles",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 92,
+          "tick": 219,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Clear all hostiles",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 92,
+          "tick": 249,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Clear all hostiles",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 84,
+          "tick": 279,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Clear all hostiles",
+          "phase": "complete",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 84,
+          "tick": 334,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 3
+    },
+    "dogfight": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": false,
+        "cargo": null,
+        "debrief": "",
+        "destroyed": 2,
+        "hull": 100,
+        "kills": 2,
+        "objective": "Intercept both Razors",
+        "phase": "complete",
+        "radio": "hunt",
+        "reason": "Sector secured",
+        "score": 0,
+        "screen": "result",
+        "shield": 84,
+        "stats": {
+          "calls": 96,
+          "combat": {
+            "impacts": 4,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 0,
+              "Fire": 34,
+              "Glow": 42,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/interceptor": 0,
+              "Neon": 14,
+              "Panels": 74,
+              "Prisms": 60,
+              "Shields": 0,
+              "Smoke": 6,
+              "Trails": 0,
+              "Waves": 4
+            },
+            "marks": 0,
+            "wrecks": 2
+          },
+          "geometries": 61,
+          "structures": {
+            "siteTriangles": 2016,
+            "sites": 2,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 133.19999999180436,
+            "builds": 256,
+            "cache": {
+              "cacheBytes": 1847296,
+              "cacheChunks": 451,
+              "capacity": 1024,
+              "evicted": 158,
+              "hitRate": 0.8667138218689355,
+              "hits": 1199603,
+              "misses": 184479
+            },
+            "chunks": 121,
+            "disposed": 135,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 11.399999998509884,
+            "predictChunks": 0,
+            "transitionMs": 4.400000002235174
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 79621
+        },
+        "status": "won",
+        "tick": 377,
+        "total": 2,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "flight:v1:49619/dogfight/1/0",
+        "target": "player",
+        "tick": 120
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/dogfight/1/0",
+        "target": "player",
+        "tick": 120
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 883.3,
+        "p95": 2300,
+        "p99": 2300
+      },
+      "frames": 12,
+      "launch": {
+        "air": [
+          "interceptor",
+          "interceptor"
+        ],
+        "ammo": [
+          0,
+          0,
+          120,
+          50,
+          30,
+          24,
+          18,
+          9
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "instant",
+        "quality": "classic",
+        "region": "rift",
+        "ruleset": 4,
+        "scenario": "dogfight",
+        "score": 0,
+        "seed": 49619,
+        "stage": 0,
+        "tick": 30,
+        "title": "Dogfight"
+      },
+      "peak": {
+        "activeAllies": 0,
+        "activeHostiles": 2,
+        "crossfire": 2,
+        "shots": 1,
+        "visibleCargo": 0,
+        "visibleDominion": 2,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Intercept both Razors",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 100,
+          "tick": 30,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Intercept both Razors",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 92,
+          "tick": 210,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Intercept both Razors",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 84,
+          "tick": 240,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Intercept both Razors",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 84,
+          "tick": 300,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Intercept both Razors",
+          "phase": "complete",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 84,
+          "tick": 377,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 4
+    },
+    "fleet": {
+      "end": {
+        "active": [
+          6,
+          2
+        ],
+        "arrivals": 0,
+        "bonusWon": false,
+        "cargo": null,
+        "debrief": "",
+        "destroyed": 0,
+        "hull": 100,
+        "kills": 0,
+        "objective": "Break the siege \u00b7 clear both wings",
+        "phase": "engage",
+        "radio": null,
+        "reason": "",
+        "score": 0,
+        "screen": "flying",
+        "shield": 100,
+        "stats": {
+          "calls": 77,
+          "combat": {
+            "impacts": 9,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 6,
+              "union": 1
+            },
+            "instances": {
+              "Bands": 0,
+              "Fire": 17,
+              "Glow": 86,
+              "Hull/cargo": 0,
+              "Hull/escort": 2,
+              "Hull/heavy": 2,
+              "Hull/interceptor": 3,
+              "Hull/scout": 1,
+              "Neon": 38,
+              "Panels": 33,
+              "Prisms": 58,
+              "Shields": 0,
+              "Smoke": 18,
+              "Trails": 36,
+              "Waves": 2
+            },
+            "marks": 0,
+            "wrecks": 1
+          },
+          "geometries": 75,
+          "structures": {
+            "siteTriangles": 10144,
+            "sites": 11,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 304.6000000014901,
+            "builds": 378,
+            "cache": {
+              "cacheBytes": 2326528,
+              "cacheChunks": 568,
+              "capacity": 1024,
+              "evicted": 199,
+              "hitRate": 0.8877657704417491,
+              "hits": 2507474,
+              "misses": 317003
+            },
+            "chunks": 121,
+            "disposed": 256,
+            "geometryBytes": 3982560,
+            "lodChunks": 96,
+            "maxTransitionMs": 173.89999999850988,
+            "predictChunks": 1,
+            "transitionMs": 173.89999999850988
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 56815
+        },
+        "status": "flying",
+        "tick": 728,
+        "total": 6,
+        "visible": {
+          "cargo": 0,
+          "dominion": 6,
+          "union": 1
+        }
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/fleet/2/0",
+        "target": "flight:v1:49619/fleet/3/2",
+        "tick": 114
+      },
+      "firstUnion": {
+        "source": "flight:v1:49619/fleet/3/0",
+        "target": "flight:v1:49619/fleet/1/0",
+        "tick": 114
+      },
+      "frameMs": {
+        "p50": 916.7,
+        "p95": 1783.3,
+        "p99": 2316.5
+      },
+      "frames": 27,
+      "launch": {
+        "air": [
+          "interceptor",
+          "interceptor",
+          "heavy",
+          "scout",
+          "heavy",
+          "interceptor"
+        ],
+        "ammo": [
+          0,
+          0,
+          120,
+          50,
+          30,
+          24,
+          18,
+          9
+        ],
+        "deadline": null,
+        "density": "hostile",
+        "mode": "instant",
+        "quality": "classic",
+        "region": "iron",
+        "ruleset": 4,
+        "scenario": "fleet",
+        "score": 0,
+        "seed": 49619,
+        "stage": 0,
+        "tick": 0,
+        "title": "Fleet Battle"
+      },
+      "peak": {
+        "activeAllies": 3,
+        "activeHostiles": 6,
+        "crossfire": 11,
+        "shots": 0,
+        "visibleCargo": 0,
+        "visibleDominion": 6,
+        "visibleUnion": 3
+      },
+      "samples": [
+        {
+          "active": [
+            6,
+            3
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 0,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 6,
+            "union": 3
+          }
+        },
+        {
+          "active": [
+            6,
+            3
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": "station",
+          "score": 0,
+          "shield": 100,
+          "tick": 30,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 6,
+            "union": 3
+          }
+        },
+        {
+          "active": [
+            6,
+            3
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 488,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 6,
+            "union": 2
+          }
+        }
+      ],
+      "steering": 0
+    },
+    "living": {
+      "end": {
+        "active": [
+          3,
+          2
+        ],
+        "arrivals": 0,
+        "bonusWon": false,
+        "cargo": null,
+        "debrief": "",
+        "destroyed": 0,
+        "hull": 100,
+        "kills": 0,
+        "objective": "Open patrol \u00b7 follow local signals",
+        "phase": "engage",
+        "radio": null,
+        "reason": "",
+        "score": 0,
+        "screen": "flying",
+        "shield": 84,
+        "stats": {
+          "calls": 100,
+          "combat": {
+            "impacts": 4,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 4,
+              "Fire": 0,
+              "Glow": 43,
+              "Hull/cargo": 1,
+              "Hull/escort": 2,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 1,
+              "Hull/scout": 2,
+              "Neon": 45,
+              "Panels": 20,
+              "Prisms": 16,
+              "Shields": 1,
+              "Smoke": 7,
+              "Trails": 14,
+              "Waves": 1
+            },
+            "marks": 0,
+            "wrecks": 0
+          },
+          "geometries": 77,
+          "structures": {
+            "siteTriangles": 2016,
+            "sites": 2,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 871.0000000111759,
+            "builds": 909,
+            "cache": {
+              "cacheBytes": 2699264,
+              "cacheChunks": 659,
+              "capacity": 1024,
+              "evicted": 513,
+              "hitRate": 0.9215202924389023,
+              "hits": 6013412,
+              "misses": 512122
+            },
+            "chunks": 121,
+            "disposed": 788,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 12.600000001490116
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 82313
+        },
+        "status": "flying",
+        "tick": 720,
+        "total": 0,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "wing:v1:49619/rift/1/D0",
+        "target": "player",
+        "tick": 327
+      },
+      "firstHostile": {
+        "source": "wing:v1:49619/rift/1/D0",
+        "target": "player",
+        "tick": 327
+      },
+      "firstUnion": {
+        "source": "border:v1:49619/true",
+        "target": "border:v1:49619/false",
+        "tick": 297
+      },
+      "frameMs": {
+        "p50": 916.7,
+        "p95": 1749.9,
+        "p99": 2616.6
+      },
+      "frames": 29,
+      "launch": {
+        "air": [
+          "scout",
+          "interceptor",
+          "scout"
+        ],
+        "ammo": [
+          0,
+          0,
+          120,
+          50,
+          30,
+          24,
+          18,
+          9
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "living",
+        "quality": "classic",
+        "region": "rift",
+        "ruleset": 4,
+        "scenario": "living",
+        "score": 0,
+        "seed": 49619,
+        "stage": 0,
+        "tick": 0,
+        "title": "The Great Rift"
+      },
+      "peak": {
+        "activeAllies": 2,
+        "activeHostiles": 3,
+        "crossfire": 5,
+        "shots": 0,
+        "visibleCargo": 1,
+        "visibleDominion": 2,
+        "visibleUnion": 1
+      },
+      "samples": [
+        {
+          "active": [
+            3,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Open patrol \u00b7 follow local signals",
+          "phase": "engage",
+          "radio": "contact",
+          "score": 0,
+          "shield": 100,
+          "tick": 0,
+          "total": 0,
+          "visible": {
+            "cargo": 1,
+            "dominion": 2,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            3,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Open patrol \u00b7 follow local signals",
+          "phase": "engage",
+          "radio": "contact",
+          "score": 0,
+          "shield": 92,
+          "tick": 387,
+          "total": 0,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            3,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Open patrol \u00b7 follow local signals",
+          "phase": "engage",
+          "radio": null,
+          "score": 0,
+          "shield": 92,
+          "tick": 480,
+          "total": 0,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Open patrol \u00b7 follow local signals",
+          "phase": "engage",
+          "radio": null,
+          "score": 0,
+          "shield": 84,
+          "tick": 600,
+          "total": 0,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 0
+    },
+    "stage1": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": true,
+        "cargo": null,
+        "debrief": "Next up \u00b7 Iron Hammer",
+        "destroyed": 2,
+        "hull": 100,
+        "kills": 2,
+        "objective": "Destroy both Wisps",
+        "phase": "complete",
+        "radio": "hunt",
+        "reason": "Sector secured",
+        "score": 1550,
+        "screen": "result",
+        "shield": 84,
+        "stats": {
+          "calls": 95,
+          "combat": {
+            "impacts": 2,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 13,
+              "Fire": 22,
+              "Glow": 31,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 0,
+              "Hull/scout": 0,
+              "Neon": 26,
+              "Panels": 52,
+              "Prisms": 62,
+              "Shields": 0,
+              "Smoke": 7,
+              "Trails": 4,
+              "Waves": 6
+            },
+            "marks": 0,
+            "wrecks": 2
+          },
+          "geometries": 68,
+          "structures": {
+            "siteTriangles": 2016,
+            "sites": 2,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1110.400000024587,
+            "builds": 1273,
+            "cache": {
+              "cacheBytes": 2834432,
+              "cacheChunks": 692,
+              "capacity": 1024,
+              "evicted": 555,
+              "hitRate": 0.9354621545261576,
+              "hits": 8579115,
+              "misses": 591876
+            },
+            "chunks": 121,
+            "disposed": 1152,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 3.300000000745058
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 81649
+        },
+        "status": "won",
+        "tick": 319,
+        "total": 2,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "flight:v1:49619/contact/1/0",
+        "target": "player",
+        "tick": 120
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/contact/1/0",
+        "target": "player",
+        "tick": 120
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 33.3,
+        "p95": 3116.6,
+        "p99": 3333.2
+      },
+      "frames": 24,
+      "launch": {
+        "air": [
+          "scout",
+          "scout"
+        ],
+        "ammo": [
+          0,
+          0,
+          66,
+          28,
+          17,
+          14,
+          0,
+          0
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "arcade",
+        "quality": "classic",
+        "region": "rift",
+        "ruleset": 4,
+        "scenario": "contact",
+        "score": 0,
+        "seed": 49619,
+        "stage": 1,
+        "tick": 0,
+        "title": "First Contact"
+      },
+      "peak": {
+        "activeAllies": 0,
+        "activeHostiles": 2,
+        "crossfire": 2,
+        "shots": 4,
+        "visibleCargo": 0,
+        "visibleDominion": 2,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Destroy both Wisps",
+          "phase": "engage",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 0,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Destroy both Wisps",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 100,
+          "tick": 6,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Destroy both Wisps",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 150,
+          "shield": 100,
+          "tick": 120,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Destroy both Wisps",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 150,
+          "shield": 92,
+          "tick": 206,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Destroy both Wisps",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 300,
+          "shield": 92,
+          "tick": 240,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Destroy both Wisps",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 300,
+          "shield": 84,
+          "tick": 270,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Destroy both Wisps",
+          "phase": "complete",
+          "radio": "hunt",
+          "score": 1550,
+          "shield": 84,
+          "tick": 319,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 2
+    },
+    "stage2": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": true,
+        "cargo": null,
+        "debrief": "Next up \u00b7 Firestorm",
+        "destroyed": 2,
+        "hull": 100,
+        "kills": 6,
+        "objective": "Destroy both marked installations",
+        "phase": "complete",
+        "radio": null,
+        "reason": "Sector secured",
+        "score": 4900,
+        "screen": "result",
+        "shield": 76,
+        "stats": {
+          "calls": 77,
+          "combat": {
+            "impacts": 14,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 19,
+              "Fire": 56,
+              "Glow": 79,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 0,
+              "Hull/scout": 0,
+              "Neon": 103,
+              "Panels": 160,
+              "Prisms": 134,
+              "Shields": 1,
+              "Smoke": 55,
+              "Trails": 5,
+              "Waves": 21
+            },
+            "marks": 2,
+            "wrecks": 6
+          },
+          "geometries": 133,
+          "structures": {
+            "siteTriangles": 5684,
+            "sites": 7,
+            "structureBoxes": 7641
+          },
+          "terrain": {
+            "buildMs": 1273.2000000290573,
+            "builds": 1420,
+            "cache": {
+              "cacheBytes": 2895872,
+              "cacheChunks": 707,
+              "capacity": 1024,
+              "evicted": 621,
+              "hitRate": 0.9367549135880071,
+              "hits": 9806105,
+              "misses": 662060
+            },
+            "chunks": 121,
+            "disposed": 1299,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 8.199999999254942
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 65897
+        },
+        "status": "won",
+        "tick": 1359,
+        "total": 2,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "flight:v1:49619/ground/1/0",
+        "target": "player",
+        "tick": 116
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/ground/1/0",
+        "target": "player",
+        "tick": 116
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 466.7,
+        "p95": 1566.6,
+        "p99": 4116.5
+      },
+      "frames": 64,
+      "launch": {
+        "air": [
+          "scout",
+          "interceptor"
+        ],
+        "ammo": [
+          0,
+          0,
+          66,
+          28,
+          17,
+          14,
+          0,
+          0
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "arcade",
+        "quality": "classic",
+        "region": "iron",
+        "ruleset": 4,
+        "scenario": "ground",
+        "score": 1550,
+        "seed": 49619,
+        "stage": 2,
+        "tick": 0,
+        "title": "Iron Hammer"
+      },
+      "peak": {
+        "activeAllies": 0,
+        "activeHostiles": 2,
+        "crossfire": 4,
+        "shots": 7,
+        "visibleCargo": 0,
+        "visibleDominion": 2,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": null,
+          "score": 1550,
+          "shield": 100,
+          "tick": 0,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 1550,
+          "shield": 100,
+          "tick": 30,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 1850,
+          "shield": 100,
+          "tick": 222,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 2450,
+          "shield": 92,
+          "tick": 252,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 2450,
+          "shield": 84,
+          "tick": 430,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 4,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": null,
+          "score": 2600,
+          "shield": 84,
+          "tick": 490,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 4,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": null,
+          "score": 2600,
+          "shield": 100,
+          "tick": 550,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 4,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": null,
+          "score": 2600,
+          "shield": 92,
+          "tick": 1220,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 5,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": null,
+          "score": 2900,
+          "shield": 84,
+          "tick": 1280,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 6,
+          "objective": "Destroy both marked installations",
+          "phase": "engage",
+          "radio": null,
+          "score": 3150,
+          "shield": 76,
+          "tick": 1340,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 6,
+          "objective": "Destroy both marked installations",
+          "phase": "complete",
+          "radio": null,
+          "score": 4900,
+          "shield": 76,
+          "tick": 1359,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 5
+    },
+    "stage3": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": true,
+        "cargo": null,
+        "debrief": "Next up \u00b7 The Siege",
+        "destroyed": 2,
+        "hull": 100,
+        "kills": 3,
+        "objective": "Eliminate both Anvils",
+        "phase": "complete",
+        "radio": null,
+        "reason": "Sector secured",
+        "score": 8200,
+        "screen": "result",
+        "shield": 31,
+        "stats": {
+          "calls": 112,
+          "combat": {
+            "impacts": 8,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 17,
+              "Fire": 39,
+              "Glow": 54,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 0,
+              "Hull/scout": 0,
+              "Neon": 28,
+              "Panels": 85,
+              "Prisms": 109,
+              "Shields": 0,
+              "Smoke": 13,
+              "Trails": 5,
+              "Waves": 9
+            },
+            "marks": 0,
+            "wrecks": 3
+          },
+          "geometries": 89,
+          "structures": {
+            "siteTriangles": 5168,
+            "sites": 5,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1352.8000000342727,
+            "builds": 1562,
+            "cache": {
+              "cacheBytes": 3293184,
+              "cacheChunks": 804,
+              "capacity": 1024,
+              "evicted": 680,
+              "hitRate": 0.9301367253921179,
+              "hits": 10655877,
+              "misses": 800371
+            },
+            "chunks": 121,
+            "disposed": 1441,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 6.100000001490116
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 97585
+        },
+        "status": "won",
+        "tick": 787,
+        "total": 2,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "flight:v1:49619/firestorm/1/0",
+        "target": "player",
+        "tick": 119
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/firestorm/1/0",
+        "target": "player",
+        "tick": 119
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 583.3,
+        "p95": 1500,
+        "p99": 1583.2
+      },
+      "frames": 33,
+      "launch": {
+        "air": [
+          "heavy",
+          "heavy",
+          "scout"
+        ],
+        "ammo": [
+          0,
+          0,
+          66,
+          28,
+          17,
+          14,
+          10,
+          5
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "arcade",
+        "quality": "classic",
+        "region": "ash",
+        "ruleset": 4,
+        "scenario": "firestorm",
+        "score": 4900,
+        "seed": 49619,
+        "stage": 3,
+        "tick": 1,
+        "title": "Firestorm"
+      },
+      "peak": {
+        "activeAllies": 0,
+        "activeHostiles": 3,
+        "crossfire": 3,
+        "shots": 5,
+        "visibleCargo": 0,
+        "visibleDominion": 3,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 4900,
+          "shield": 100,
+          "tick": 1,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 4900,
+          "shield": 92,
+          "tick": 243,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 4900,
+          "shield": 77,
+          "tick": 333,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 5350,
+          "shield": 62,
+          "tick": 385,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 5350,
+          "shield": 54,
+          "tick": 415,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": null,
+          "score": 5350,
+          "shield": 54,
+          "tick": 505,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": null,
+          "score": 5350,
+          "shield": 39,
+          "tick": 565,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Eliminate both Anvils",
+          "phase": "engage",
+          "radio": null,
+          "score": 5800,
+          "shield": 31,
+          "tick": 715,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Eliminate both Anvils",
+          "phase": "complete",
+          "radio": null,
+          "score": 8200,
+          "shield": 31,
+          "tick": 787,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 31
+    },
+    "stage4": {
+      "end": {
+        "active": [
+          0,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": false,
+        "cargo": null,
+        "debrief": "Next up \u00b7 The Guardian",
+        "destroyed": 6,
+        "hull": 100,
+        "kills": 5,
+        "objective": "Break the siege \u00b7 clear both wings",
+        "phase": "complete",
+        "radio": null,
+        "reason": "Sector secured",
+        "score": 11850,
+        "screen": "result",
+        "shield": 100,
+        "stats": {
+          "calls": 71,
+          "combat": {
+            "impacts": 16,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 3,
+              "Fire": 69,
+              "Glow": 75,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 0,
+              "Hull/scout": 0,
+              "Neon": 69,
+              "Panels": 131,
+              "Prisms": 66,
+              "Shields": 0,
+              "Smoke": 90,
+              "Trails": 22,
+              "Waves": 10
+            },
+            "marks": 5,
+            "wrecks": 9
+          },
+          "geometries": 96,
+          "structures": {
+            "siteTriangles": 10144,
+            "sites": 11,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1414.2000000327826,
+            "builds": 1685,
+            "cache": {
+              "cacheBytes": 3293184,
+              "cacheChunks": 804,
+              "capacity": 1024,
+              "evicted": 726,
+              "hitRate": 0.9388459233308696,
+              "hits": 12840330,
+              "misses": 836387
+            },
+            "chunks": 121,
+            "disposed": 1562,
+            "geometryBytes": 4047120,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 2,
+            "transitionMs": 67.59999999776483
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 47857
+        },
+        "status": "won",
+        "tick": 1999,
+        "total": 6,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/fleet/2/0",
+        "target": "flight:v1:49619/fleet/3/2",
+        "tick": 126
+      },
+      "firstUnion": {
+        "source": "flight:v1:49619/fleet/3/0",
+        "target": "flight:v1:49619/fleet/1/0",
+        "tick": 126
+      },
+      "frameMs": {
+        "p50": 450,
+        "p95": 1216.6,
+        "p99": 2349.9
+      },
+      "frames": 74,
+      "launch": {
+        "air": [
+          "interceptor",
+          "interceptor",
+          "heavy",
+          "scout",
+          "heavy",
+          "interceptor"
+        ],
+        "ammo": [
+          0,
+          0,
+          66,
+          28,
+          17,
+          14,
+          10,
+          5
+        ],
+        "deadline": null,
+        "density": "hostile",
+        "mode": "arcade",
+        "quality": "classic",
+        "region": "iron",
+        "ruleset": 4,
+        "scenario": "fleet",
+        "score": 8200,
+        "seed": 49619,
+        "stage": 4,
+        "tick": 6,
+        "title": "The Siege"
+      },
+      "peak": {
+        "activeAllies": 3,
+        "activeHostiles": 6,
+        "crossfire": 11,
+        "shots": 7,
+        "visibleCargo": 0,
+        "visibleDominion": 6,
+        "visibleUnion": 3
+      },
+      "samples": [
+        {
+          "active": [
+            6,
+            3
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": "station",
+          "score": 8200,
+          "shield": 100,
+          "tick": 6,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 6,
+            "union": 3
+          }
+        },
+        {
+          "active": [
+            6,
+            3
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 8200,
+          "shield": 100,
+          "tick": 486,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 6,
+            "union": 3
+          }
+        },
+        {
+          "active": [
+            5,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 8450,
+          "shield": 100,
+          "tick": 696,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 5,
+            "union": 2
+          }
+        },
+        {
+          "active": [
+            4,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 8450,
+          "shield": 100,
+          "tick": 816,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 4,
+            "union": 2
+          }
+        },
+        {
+          "active": [
+            3,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 3,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 8700,
+          "shield": 100,
+          "tick": 1116,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            2,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 4,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 9150,
+          "shield": 100,
+          "tick": 1548,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 5,
+          "hull": 100,
+          "kills": 4,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 9400,
+          "shield": 100,
+          "tick": 1668,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 6,
+          "hull": 100,
+          "kills": 5,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "engage",
+          "radio": null,
+          "score": 9850,
+          "shield": 100,
+          "tick": 1938,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 6,
+          "hull": 100,
+          "kills": 5,
+          "objective": "Break the siege \u00b7 clear both wings",
+          "phase": "complete",
+          "radio": null,
+          "score": 11850,
+          "shield": 100,
+          "tick": 1999,
+          "total": 6,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 69
+    },
+    "stage5": {
+      "end": {
+        "active": [
+          2,
+          0
+        ],
+        "arrivals": 0,
+        "bonusWon": true,
+        "cargo": null,
+        "debrief": "All five sectors clear. The relief ships are home.",
+        "destroyed": 1,
+        "hull": 60,
+        "kills": 3,
+        "objective": "Defeat Warden IX",
+        "phase": "complete",
+        "radio": "break",
+        "reason": "Sector secured",
+        "score": 17000,
+        "screen": "result",
+        "shield": 0,
+        "stats": {
+          "calls": 74,
+          "combat": {
+            "impacts": 16,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 0,
+              "union": 0
+            },
+            "instances": {
+              "Bands": 5,
+              "Fire": 39,
+              "Glow": 68,
+              "Hull/cargo": 0,
+              "Hull/escort": 0,
+              "Hull/guardian": 0,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 1,
+              "Hull/scout": 1,
+              "Neon": 43,
+              "Panels": 89,
+              "Prisms": 86,
+              "Shields": 0,
+              "Smoke": 10,
+              "Trails": 10,
+              "Waves": 10
+            },
+            "marks": 0,
+            "wrecks": 3
+          },
+          "geometries": 129,
+          "structures": {
+            "siteTriangles": 4484,
+            "sites": 6,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1470.400000024587,
+            "builds": 1848,
+            "cache": {
+              "cacheBytes": 3293184,
+              "cacheChunks": 804,
+              "capacity": 1024,
+              "evicted": 819,
+              "hitRate": 0.9387836755119532,
+              "hits": 13923372,
+              "misses": 907917
+            },
+            "chunks": 121,
+            "disposed": 1727,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 1.8999999985098839
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 51347
+        },
+        "status": "won",
+        "tick": 937,
+        "total": 1,
+        "visible": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        }
+      },
+      "firstAtPlayer": {
+        "source": "flight:v1:49619/guardian/1/0",
+        "target": "player",
+        "tick": 118
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/guardian/1/0",
+        "target": "player",
+        "tick": 118
+      },
+      "firstUnion": null,
+      "frameMs": {
+        "p50": 383.2,
+        "p95": 1166.6,
+        "p99": 1466.6
+      },
+      "frames": 35,
+      "launch": {
+        "air": [
+          "guardian",
+          "interceptor",
+          "scout"
+        ],
+        "ammo": [
+          0,
+          0,
+          66,
+          28,
+          17,
+          14,
+          10,
+          5
+        ],
+        "deadline": null,
+        "density": "hostile",
+        "mode": "arcade",
+        "quality": "classic",
+        "region": "glass",
+        "ruleset": 4,
+        "scenario": "guardian",
+        "score": 11850,
+        "seed": 49619,
+        "stage": 5,
+        "tick": 30,
+        "title": "The Guardian"
+      },
+      "peak": {
+        "activeAllies": 0,
+        "activeHostiles": 5,
+        "crossfire": 6,
+        "shots": 4,
+        "visibleCargo": 0,
+        "visibleDominion": 4,
+        "visibleUnion": 0
+      },
+      "samples": [
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 11850,
+          "shield": 100,
+          "tick": 30,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 11850,
+          "shield": 77,
+          "tick": 341,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 11850,
+          "shield": 69,
+          "tick": 401,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "hunt",
+          "score": 11850,
+          "shield": 61,
+          "tick": 431,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            5,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 11850,
+          "shield": 53,
+          "tick": 491,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 4,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            5,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 11850,
+          "shield": 38,
+          "tick": 551,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 4,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            5,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 11850,
+          "shield": 30,
+          "tick": 581,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 4,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            5,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 11850,
+          "shield": 22,
+          "tick": 639,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 4,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            4,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 12100,
+          "shield": 14,
+          "tick": 699,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            4,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 99,
+          "kills": 1,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 12100,
+          "shield": 0,
+          "tick": 729,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 3,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            4,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 91,
+          "kills": 1,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 12100,
+          "shield": 0,
+          "tick": 779,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            4,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 75,
+          "kills": 1,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 12100,
+          "shield": 0,
+          "tick": 839,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            3,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 75,
+          "kills": 2,
+          "objective": "Defeat Warden IX",
+          "phase": "engage",
+          "radio": "break",
+          "score": 13600,
+          "shield": 0,
+          "tick": 853,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 1,
+          "hull": 60,
+          "kills": 3,
+          "objective": "Defeat Warden IX",
+          "phase": "complete",
+          "radio": "break",
+          "score": 17000,
+          "shield": 0,
+          "tick": 937,
+          "total": 1,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        }
+      ],
+      "steering": 33
+    },
+    "story": {
+      "end": {
+        "active": [
+          1,
+          1
+        ],
+        "arrivals": 1,
+        "bonusWon": false,
+        "cargo": {
+          "arrived": true,
+          "hp": 36,
+          "id": "ship:v1:union/Petrel",
+          "pos": [
+            161,
+            616,
+            -5200
+          ]
+        },
+        "debrief": "Mara recovered tomorrow\u2019s raid list. Every Union settlement is marked. The authorisation carries your own Kestrel transponder.",
+        "destroyed": 3,
+        "hull": 100,
+        "kills": 3,
+        "objective": "Destroy the Reach transmitter",
+        "phase": "complete",
+        "radio": "signal",
+        "reason": "Petrel safe \u00b7 signal recovered",
+        "score": 0,
+        "screen": "result",
+        "shield": 92,
+        "stats": {
+          "calls": 99,
+          "combat": {
+            "impacts": 10,
+            "inFrame": {
+              "cargo": 0,
+              "dominion": 1,
+              "union": 1
+            },
+            "instances": {
+              "Bands": 12,
+              "Fire": 17,
+              "Glow": 45,
+              "Hull/cargo": 0,
+              "Hull/escort": 1,
+              "Hull/heavy": 0,
+              "Hull/interceptor": 1,
+              "Hull/scout": 0,
+              "Neon": 22,
+              "Panels": 38,
+              "Prisms": 87,
+              "Shields": 2,
+              "Smoke": 9,
+              "Trails": 13,
+              "Waves": 6
+            },
+            "marks": 3,
+            "wrecks": 3
+          },
+          "geometries": 112,
+          "structures": {
+            "siteTriangles": 828,
+            "sites": 2,
+            "structureBoxes": 7675
+          },
+          "terrain": {
+            "buildMs": 1033.2000000216067,
+            "builds": 1119,
+            "cache": {
+              "cacheBytes": 2834432,
+              "cacheChunks": 692,
+              "capacity": 1024,
+              "evicted": 545,
+              "hitRate": 0.9298146062793952,
+              "hits": 7719478,
+              "misses": 582691
+            },
+            "chunks": 121,
+            "disposed": 998,
+            "geometryBytes": 3918000,
+            "lodChunks": 96,
+            "maxTransitionMs": 271.70000000298023,
+            "predictChunks": 0,
+            "transitionMs": 8.300000000745058
+          },
+          "textureBytes": 3194884,
+          "textures": 8,
+          "triangles": 83455
+        },
+        "status": "won",
+        "tick": 3404,
+        "total": 3,
+        "visible": {
+          "cargo": 0,
+          "dominion": 1,
+          "union": 1
+        }
+      },
+      "firstAtCargo": {
+        "source": "flight:v1:49619/story/1/1",
+        "target": "ship:v1:union/Petrel",
+        "tick": 565
+      },
+      "firstAtPlayer": {
+        "source": "wing:v1:reach-guard",
+        "target": "player",
+        "tick": 3149
+      },
+      "firstHostile": {
+        "source": "flight:v1:49619/story/1/1",
+        "target": "ship:v1:union/Petrel",
+        "tick": 565
+      },
+      "firstUnion": {
+        "source": "wing:v1:petrel-escort",
+        "target": "wing:v1:reach-guard",
+        "tick": 3059
+      },
+      "frameMs": {
+        "p50": 683.3,
+        "p95": 1499.9,
+        "p99": 2049.9
+      },
+      "frames": 122,
+      "launch": {
+        "air": [],
+        "ammo": [
+          0,
+          0,
+          120,
+          50,
+          30,
+          24,
+          18,
+          9
+        ],
+        "deadline": null,
+        "density": "frontier",
+        "mode": "story",
+        "quality": "classic",
+        "region": "rift",
+        "ruleset": 4,
+        "scenario": "story",
+        "score": 0,
+        "seed": 49619,
+        "stage": 0,
+        "tick": 30,
+        "title": "A Signal in the Rift"
+      },
+      "peak": {
+        "activeAllies": 2,
+        "activeHostiles": 2,
+        "crossfire": 3,
+        "shots": 7,
+        "visibleCargo": 1,
+        "visibleDominion": 2,
+        "visibleUnion": 1
+      },
+      "samples": [
+        {
+          "active": [
+            0,
+            0
+          ],
+          "arrivals": 0,
+          "cargo": null,
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Fly north through the Rift",
+          "phase": "mail",
+          "radio": "hunt",
+          "score": 0,
+          "shield": 100,
+          "tick": 30,
+          "total": 0,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            2,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 38,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              180,
+              560,
+              -3350
+            ]
+          },
+          "destroyed": 0,
+          "hull": 100,
+          "kills": 0,
+          "objective": "Rescue Petrel \u00b7 down both raiders",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 389,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 2,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 38,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              180,
+              560,
+              -3350
+            ]
+          },
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Rescue Petrel \u00b7 down both raiders",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 595,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              180,
+              560,
+              -3350
+            ]
+          },
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Rescue Petrel \u00b7 down both raiders",
+          "phase": "rescue",
+          "radio": "mayday",
+          "score": 0,
+          "shield": 100,
+          "tick": 625,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              180,
+              560,
+              -3350
+            ]
+          },
+          "destroyed": 1,
+          "hull": 100,
+          "kills": 1,
+          "objective": "Rescue Petrel \u00b7 down both raiders",
+          "phase": "rescue",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 867,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              180,
+              560,
+              -3362
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Escort Petrel \u00b7 stay within 1.7 km",
+          "phase": "escort",
+          "radio": "thanks",
+          "score": 0,
+          "shield": 100,
+          "tick": 901,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            1
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              175,
+              575,
+              -3858
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Escort Petrel \u00b7 stay within 1.7 km",
+          "phase": "escort",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 1383,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 0,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            0,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              174,
+              579,
+              -3974
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Escort Petrel \u00b7 stay within 1.7 km",
+          "phase": "escort",
+          "radio": "station",
+          "score": 0,
+          "shield": 100,
+          "tick": 1494,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 0,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            0,
+            2
+          ],
+          "arrivals": 0,
+          "cargo": {
+            "arrived": false,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              169,
+              594,
+              -4488
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Escort Petrel \u00b7 stay within 1.7 km",
+          "phase": "escort",
+          "radio": null,
+          "score": 0,
+          "shield": 100,
+          "tick": 1988,
+          "total": 2,
+          "visible": {
+            "cargo": 1,
+            "dominion": 0,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            0,
+            1
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              161,
+              616,
+              -5200
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Decode the intercepted transmission",
+          "phase": "signal",
+          "radio": "clear",
+          "score": 0,
+          "shield": 100,
+          "tick": 2685,
+          "total": 2,
+          "visible": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 1
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              161,
+              616,
+              -5200
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Destroy the Reach transmitter",
+          "phase": "assault",
+          "radio": "signal",
+          "score": 0,
+          "shield": 100,
+          "tick": 3059,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              161,
+              616,
+              -5200
+            ]
+          },
+          "destroyed": 2,
+          "hull": 100,
+          "kills": 2,
+          "objective": "Destroy the Reach transmitter",
+          "phase": "assault",
+          "radio": "signal",
+          "score": 0,
+          "shield": 92,
+          "tick": 3299,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              161,
+              616,
+              -5200
+            ]
+          },
+          "destroyed": 3,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Destroy the Reach transmitter",
+          "phase": "assault",
+          "radio": "signal",
+          "score": 0,
+          "shield": 92,
+          "tick": 3329,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 0
+          }
+        },
+        {
+          "active": [
+            1,
+            1
+          ],
+          "arrivals": 1,
+          "cargo": {
+            "arrived": true,
+            "hp": 36,
+            "id": "ship:v1:union/Petrel",
+            "pos": [
+              161,
+              616,
+              -5200
+            ]
+          },
+          "destroyed": 3,
+          "hull": 100,
+          "kills": 3,
+          "objective": "Destroy the Reach transmitter",
+          "phase": "complete",
+          "radio": "signal",
+          "score": 0,
+          "shield": 92,
+          "tick": 3404,
+          "total": 3,
+          "visible": {
+            "cargo": 0,
+            "dominion": 1,
+            "union": 1
+          }
+        }
+      ],
+      "steering": 77
+    }
+  },
+  "inputs": "Playwright menu selection and pointer lock with synthetic relative steering and keys",
+  "localBest": 17000,
+  "offline": true,
+  "quality": "classic",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "screenshots": {
+    "living-convoy.jpg": "54b261923bc871d85801b5672c133545cdbafd3432532e7447c2c54e0293d6f9",
+    "living-custom-settings.jpg": "a6c8b04aa457213445bc394b39ef789d8050d25bafe6b6b1705e585d8006844c",
+    "living-custom.jpg": "4e637a61a15686584e0006f19dc9a4c3572cdd1c98d8f23f4312984ec94c10f0",
+    "living-dogfight.jpg": "05573d31982800ac32221565da44e4a6749725300fe6f6b0a477c95a5f231679",
+    "living-fleet.jpg": "36cd4bbff75dd30e131c87472ff5d1683c631949aee97c4b7e253e42af17a124",
+    "living-living.jpg": "5dc900948456e2017bf88f4de7a2b9538488e5e3bc71a180c2b72bedbc5b06af",
+    "living-stage1.jpg": "b7b3685ffcf2e28026958e92c848dbface2d7690acda0ced5ac4d83d14bcbb67",
+    "living-stage2.jpg": "bd52c8691aea9a8f05dd5dd4d99e99a03a1c574b03ed8168bf3205e9ac3588a5",
+    "living-stage3.jpg": "23473ae59d163473f1239d1f6ac785357704571473fc055d3d7070c82b79b069",
+    "living-stage4.jpg": "b5e01ab6600de4f2989a04ff3dd82f6216abe775e568d06e547c762fadde86f2",
+    "living-stage5-won.jpg": "0dced8d7d1858c877eff94b50c5d6ed7de74cef17cf8af8753c70d869a99c944",
+    "living-stage5.jpg": "1fcefc9c1d499724a468dff8139611c080e02bcc9cd5bfbc6eb8c9c51828ae0a",
+    "living-story-won.jpg": "4b6c91e0514ef9430ae54e483195a809739a59aedae08d7c241047211f5b14f0",
+    "living-story.jpg": "9b9fb1ad02b798d8e0dc9486d23f87060533d896743067a51df584cb9a124f8d",
+    "living-title.jpg": "f8532e4f11fa7aeb16ff141c43c640570f0589b54ad51c03cd072750c71de70d"
+  },
+  "status": "PASS",
+  "timing": "First observed live projectile per side, rounded up to the next sampled game frame. RAF intervals include screenshot work and shader warmup.",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 648,
+    "width": 1152
+  },
+  "zipSha256": "8639727b98ac515362ee82d2949fa4252bddba8c7b186e1080d2850c03b02d05"
+}

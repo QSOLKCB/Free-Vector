@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.4.0 candidate · FV-004 — Hostile Skies
+
+- Reorganised the title around Story, Arcade, Instant Combat, Free Flight, Expeditions, Training Academy and Settings.
+- Added five linked stages, eight instant scenarios and *A Signal in the Rift*. Petrel can be saved or lost. Mission progress and salvage stay local to a flight.
+- Added a deterministic encounter director, Union Skua wings, civilian distress calls, convoy combat, regional raids and interceptions. Preserved the original patrol and exploration choices.
+- Added short synthesised radio calls with full subtitles, adaptive tracker arrangements, visible machinery and airframe damage.
+- Verified ruleset 4 replays and the protected control trajectory. Added a Living World benchmark and an offline packaged mission pilot.
+- Recorded Trent's approval of FV-003. FV-004 still requires owner playtesting.
+
 ## v0.3.0 candidate · FV-003 — The Armoury
 
 - Added seven weapons with two selectable slots, collision-checked impacts, delayed destruction, overdrive, shield fields, resupply and bounded salvage.

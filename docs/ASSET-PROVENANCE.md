@@ -2,7 +2,8 @@
 
 | Item | Origin and method | Terms |
 | --- | --- | --- |
-| Patrols and cargo | Five [original lofted hulls and three defence profiles](../src/traffic-view.js), exhaust lights and in-flight effects | Project Apache-2.0 |
+| Patrols and cargo | Six [original lofted hulls and three defence profiles](../src/traffic-view.js), exhaust lights and in-flight effects | Project Apache-2.0 |
+| Hostile Skies | Original Skua mesh, title flybys, settlement animations, [synthesised calls and music layers](SOUND.md), dialogue and [offline gameplay captures](../evidence/fv-004/) | Project Apache-2.0 |
 | The Armoury | Procedural [projectiles, pickups, impacts, scorch decals, fragments and smoke](../src/combat-view.js), [instruments](../src/combat-instruments.js) and [synthesised voices](COMBAT-AUDIO.md) | Project Apache-2.0 |
 | Water and stone | Original [animated material and spray work](MATERIALS.md) | Project Apache-2.0 |
 | FV-003 captures | [Game screenshots](../evidence/fv-003/) from offline Chromium, including the simulated flight HUD and paused orbit photographs | Project Apache-2.0 |

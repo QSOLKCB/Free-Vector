@@ -18,8 +18,7 @@ export function cache(c,id,kind,pos,weapon=0) {
   c.pickups.push({id:'cache:v1:'+id,kind,name:titles[kind],pos,radius:48,weapon,taken:false});
 }
 
-export function deploy(g,extent,start,rangeHP){
-  const mode=g.mode;
+export function deploy(g,extent,start,rangeHP,mode=g.mode){
   if(![4,12,40,200].includes(rangeHP)) throw new RangeError('Unknown range durability');
   const lab=mode==='lab',roam=mode==='roam'||mode==='free';
   const region=({strike:'ash',hammer:'iron',lab:'rift',assault:'rift'})[mode]??start;

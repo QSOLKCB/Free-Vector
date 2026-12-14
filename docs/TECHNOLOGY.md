@@ -2,6 +2,10 @@
 
 Free-Vector owns its flight physics, mission state, terrain and controls. The following review covers the exact QSOLKCB snapshots linked below, their root licences, documentation and selected source. The maturity descriptions refer to those snapshots. None of the donor test results count as Free-Vector evidence.
 
+## FV-004 · Reuse within Free-Vector
+
+No external import or new runtime dependency. The new rules use the existing atlas, continuous contact queries, airframe meshes, combat state, CSS menus, generated sound and offline builder. The browser and input replay pilots are test utilities. Three.js stays at r180 with its existing notices and lockfile. The [matched flight study](PACING.md) tests preservation on this project’s own code.
+
 ## FV-003 · Destruction and presentation
 
 On 14 December 2026 the three default branch heads still matched the earlier study. For each source cited below and all three root licences, the Git blob ID calculated from the downloaded UTF-8 bytes and Git header matched the pinned tree. The root Apache-2.0 licences share blob `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64`. This review covers design ideas. No additional donor code or assets are required. Any later import must preserve applicable licence and attribution notices, identify modified files and check third-party terms separately. Donor tests were **NOT RUN**. See the [Free-Vector checks](../evidence/fv-003/) for this build.

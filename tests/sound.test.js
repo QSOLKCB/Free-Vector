@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { combatClip, combatPosition, FlightAudio } from '../src/audio.js';
+import { combatClip, combatPosition, FlightAudio, passingEngine } from '../src/audio.js';
 
 test('combat dispatch separates launch, registered damage, obstruction and pickup sounds', () => {
   const cues = new Set();
@@ -110,4 +110,62 @@ test('incoming launches have distinct sounds, positional mixing and a bounded pr
   audio.pause();
   expect(nodes.size).toBe(0);
   expect(audio.voices.size).toBe(0);
+});
+
+test('flyby engines select the nearest live airframe on each side without touching game state', () => {
+  const ship = (kind,x,hp=3) => ({pos:[x,0,0], vel:[200,0,0], air:true, kind, hp});
+  const game = {pos:[0,0,0], q:[0,0,0,1], living:{}, combat:{
+    objects:[ship('heavy',-10,0),ship('interceptor',500),ship('scout',-150)],
+    allies:[ship('heavy',220),{...ship('cargo',-5),arrived:true}],
+    freighters:[ship('cargo',-170)],
+  }};
+  const snapshot=JSON.stringify(game);
+  const traffic=passingEngine(game,'union');
+  const wisp=passingEngine(game,'dominion');
+  expect(traffic.pan).toBeCloseTo(-.92);
+  expect(traffic.level).toBeGreaterThan(0);
+  expect(traffic.rate).toBeLessThan(wisp.rate);
+  expect(wisp.pan).toBeCloseTo(-.92);
+  expect(JSON.stringify(game)).toBe(snapshot);
+  game.combat.objects[2].hp=0;
+  expect(passingEngine(game,'dominion').pan).toBeCloseTo(.92);
+  game.q=[0,0,1,0];
+  expect(passingEngine(game,'dominion').pan).toBeCloseTo(-.92);
+  game.combat.objects[1].pos[0]=1800;
+  expect(passingEngine(game,'dominion').level).toBe(0);
+  delete game.living;
+  expect(passingEngine(game,'union').level).toBe(0);
+});
+
+test('squadron fire and radio use dedicated signals and preserve result headroom', () => {
+  const pilot = {combat:{}, pos:[0,0,0], q:[0,0,0,1]};
+  const audio = new FlightAudio();
+  const rates=[];
+  audio.score={gain:{setTargetAtTime(v){rates.push(v);}}};
+  const node = () => ({
+    pan:{},gain:{},connect(t){return t;},disconnect(){},start(){},stop(){this.onended();},
+  });
+  audio.context={createBufferSource:node,createGain:node,createStereoPanner:node,currentTime:2};
+  audio.clips={'union-bolt':{},'incoming-bolt':{},'radio-mayday':{},'radio-station':{},hit1:{},impact:{},won:{}};
+  audio.active=true;
+  const target={target:'player',kind:'bolt',pos:[62,0,0]};
+  const union={...target,ally:true,target:'raid/01'};
+  expect(combatClip('incoming',union)).not.toBe(combatClip('incoming',target));
+  expect(combatClip('hit',union)).not.toBe(combatClip('hit',target));
+  for (let i=0;i<1000;i++) audio.cue('incoming',union,pilot);
+  expect(audio.voices.size).toBe(16);
+  for (let i=0;i<1000;i++) audio.cue('incoming',target,pilot);
+  expect(audio.voices.size).toBe(22);
+  audio.cue('radio',{code:'mayday'},pilot);
+  expect(audio.voices.size).toBe(23);
+  expect(audio.transmission.buffer).toBe(audio.clips['radio-mayday']);
+  expect(rates.at(-1)).toBeLessThan(1);
+  audio.cue('won',{},pilot);
+  expect(audio.voices.size).toBe(24);
+  for (const voice of audio.voices) voice.stop();
+  expect(rates.at(-1)).toBe(1);
+  audio.cue('radio',{code:'station'},pilot);
+  audio.cue('radio',{code:'mayday'},pilot);
+  expect(audio.voices.size).toBe(1);
+  expect(audio.transmission.buffer).toBe(audio.clips['radio-mayday']);
 });

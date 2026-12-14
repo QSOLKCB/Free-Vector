@@ -5,7 +5,7 @@ import * as T from '../vendor/three/three.module.min.js';
 const graphite=0x273145, edge=0x455268, joint=0x121628, glass=0x15617c;
 const ice=0xcbdbe1, rust=0xc42831, gold=0xffb13d, violet=0x6040a3;
 const rose=0xff364f, blue=0x30ecff, white=0xfff8ec;
-const nose={scout:-66,interceptor:-94,heavy:-77,guardian:-55};
+const nose={scout:-66,interceptor:-94,heavy:-77,guardian:-55,escort:-84};
 
 function airframe(kind){
   const positions=[], colors=[], indices=[], jets=[], lamps=[];
@@ -59,6 +59,25 @@ function airframe(kind){
     jets.push([x,y,z,r]);
   }
   switch(kind){
+    case 'escort': {
+      // Union Skua. Forward-swept wingtips, blue spinal stripe and split
+      // tail make the silhouette legible even when seen head-on.
+      const cobalt=0x1676bb;
+      hull(0,[[-84,2,2],[-62,8,6],[-32,15,11],[12,19,13],[44,15,10],[62,7,6]],
+        [ice,cobalt,ice,graphite,cobalt]);
+      wings([[9,0,-33,51,8],[29,1,-8,51,6],[43,2,-11,47,5],
+        [69,7,-29,18,3],[73,8,-32,14,3],[85,12,-44,-7,1]],
+        [cobalt,graphite,ice,cobalt,ice]);
+      canopy(10,-51,11,10,51);
+      fins(23,6,17,32,24,cobalt);
+      for(const s of [-1,1]){
+        hull(27*s,[[-32,5,5],[-18,9,9],[-14,11,10],[22,12,11],[45,9,9]],
+          [joint,blue,ice,cobalt]);
+        jet(s*27,0,56,9);
+        lamps.push([s*83,12,-40,blue],[s*26,0,-33,blue]);
+      }
+      break;
+    }
     case 'scout':
       // A short, upturned gull wing with a split rudder and one large engine.
       hull(0,[[-66,3,3],[-41,16,12],[-30,18,14],[-4,22,17],[40,14,12]],
@@ -143,7 +162,7 @@ function airframe(kind){
   return {geometry,jets,lamps};
 }
 
-// The next five batches are created lazily, registered with the combat view
+// The six batches are created lazily, registered with the combat view
 // and released by its normal disposer. Lights, trails and crowns share pools.
 export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shard,loop}){
   const models=new Map();
@@ -158,21 +177,22 @@ export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shar
   }
   function ship(t,time,fx){
     const cargo=t.kind==='cargo';
-    if(!models.has(t.kind)){
-      const model=airframe(t.kind);
+    const kind=cargo?'cargo':t.faction==='faction:v1:union'?'escort':t.kind;
+    if(!models.has(kind)){
+      const model=airframe(kind);
       const material=new T.MeshPhongMaterial({
         vertexColors:true,side:T.DoubleSide,shininess:38,specular:0x394454
       });
-      model.mesh=batch('Hull/'+t.kind,model.geometry,material,cargo?6:12);
-      models.set(t.kind,model);
+      model.mesh=batch('Hull/'+kind,model.geometry,material,cargo?14:12);
+      models.set(kind,model);
     }
-    const {mesh,jets,lamps}=models.get(t.kind);
+    const {mesh,jets,lamps}=models.get(kind);
     const beat=time*1.5+t.radius;
     const bank=t.state==='evade'?.76:t.state==='pursuit'?.34:t.state==='attack'?.17:.07;
     align(t,cargo?0:bank*Math.sin(beat));
     const k=t.radius/100;
     part(mesh,t.hp<=t.maxHp/2?0xffac8f:0xffffff,0,0,0,k);
-    const hot=cargo?blue:t.kind==='guardian'?0xff6cf5:rose;
+    const hot=cargo||kind==='escort'?blue:kind==='guardian'?0xff6cf5:rose;
     const pulse=1+.09*Math.sin(beat*18);
     for(const [x,y,z,r] of jets){
       const d=r*k, tail=k*z;
@@ -188,7 +208,7 @@ export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shar
     }
     if(!cargo){
       const d=k*(t.state==='attack'?2.4:1.4);
-      const z=k*nose[t.kind];
+      const z=k*nose[kind];
       part(strip,hot,0,0,z,5*k,k,k);
       if(fx)part(flare,hot,0,0,z-k,d*37,d*8,1);
     }
@@ -197,7 +217,7 @@ export function createTrafficView({batch,origin,part,strip,panel,flare,beam,shar
   function incoming(s){
     align(s);
     const seeker=s.kind==='seeker', r=seeker?3.4:2.2;
-    const c=seeker?0xff315e:0xff3522, len=seeker?69:44;
+    const c=s.ally?blue:seeker?0xff315e:0xff3522, len=seeker?69:44;
     part(beam,c,0,0,len/2,r*1.2,r*1.2,len,Math.PI);
     part(shard,white,0,0,0,r*.8,r*.8,3.9*r);
     part(flare,c,0,0,0,r*14,r*14,1);

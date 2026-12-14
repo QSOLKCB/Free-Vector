@@ -27,12 +27,15 @@ const profiles = {
 const corners = [[-.84,-1],[.84,-1],[1,-.84],[1,.84],[.84,1],[-.84,1],[-1,.84],[-1,-.84]]
 
 function buildMesh(parts, material) {
-  const xyz = [], ink = [], local = [], index = []
+  const xyz = [], ink = [], local = [], index = [], rotor = []
   for (const {min, max, form, paint, finish:coat} of parts) {
     const size = max.map((n,i) => n-min[i])
     const color = [(paint>>16)/255, ((paint>>8)&255)/255, (paint&255)/255, finish[coat]]
     const count = form === 'block' || form === 'rock' || coat === 'glass' ? 8 : 16
     const first = xyz.length/3
+    // Only a dish moves. Its complete sweep fits inside the smaller half
+    // extent of the original solid. Keep the pivot in the static site mesh.
+    const radius = form === 'dish' ? Math.min(size[0],size[2])*.5 : 0
     const rings = coat === 'cascade' ? profiles.cascade : profiles[form]
     for (const [height, r] of rings) {
       for (let i=0; i<count; ++i) {
@@ -61,7 +64,9 @@ function buildMesh(parts, material) {
         }
         if (form === 'dish') y = .26 + .58*height - z*.26
         const u = .5 + x*.5, v = .5 + z*.5
-        xyz.push(min[0]+u*size[0], min[1]+y*size[1], min[2]+v*size[2])
+        xyz.push(min[0]+(radius ? size[0]*.5+radius*x : u*size[0]), min[1]+y*size[1],
+          min[2]+(radius ? size[2]*.5+radius*z : v*size[2]))
+        rotor.push(radius)
         ink.push(...color)
         local.push(x, 2*y-1, z)
       }
@@ -82,21 +87,31 @@ function buildMesh(parts, material) {
   mesh.setAttribute('position', new T.Float32BufferAttribute(xyz,3))
   mesh.setAttribute('finishColor',new T.Float32BufferAttribute(ink,4))
   mesh.setAttribute('localPoint',new T.Float32BufferAttribute(local,3))
+  mesh.setAttribute('rotorRadius',new T.Float32BufferAttribute(rotor,1))
   mesh.setIndex(index)
   mesh.computeBoundingSphere()
+  // A vertex on the rim can travel one diameter from its rest position.
+  mesh.boundingSphere.radius += 2*rotor.reduce((a,b)=>Math.max(a,b),0)
   return new T.Mesh(mesh,material)
 }
 
 const vertexShader = `
   attribute vec4 finishColor;
   attribute vec3 localPoint;
+  attribute float rotorRadius;
+  uniform float clock;
   varying vec3 p,uv3;
   varying vec4 ink;
   void main() {
     p=position;
     uv3=localPoint;
+    if(rotorRadius>0.){
+      float a=clock*.62+.09*rotorRadius;
+      uv3.xz=mat2(cos(a),sin(a),-sin(a),cos(a))*localPoint.xz;
+      p.xz+=(uv3.xz-localPoint.xz)*rotorRadius;
+    }
     ink=finishColor;
-    gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
   }
 `
 const fragmentShader = `
@@ -146,7 +161,8 @@ const fragmentShader = `
       if(k==1 && !roof) {
         float window=(1.-smoothstep(.22,.32,cell.y))*(1.-smoothstep(.38,.45,cell.x));
         color=mix(color,vec3(.062,.094,.15),window);
-        emit=mix(vec3(.25,.78,1.),vec3(1.,.71,.23),step(.6,seed))*window*(.42+.68*seed);
+        float shift=smoothstep(.45,.78,sin(clock*.51+floor(plane.y/12.)*.9+seed));
+        emit=mix(vec3(.25,.78,1.),vec3(1.,.71,.23),step(.6,seed))*window*(.44+.7*seed+.31*shift);
       }
       if(k==2) emit=ink.rgb*(1.+.2*sin(clock*4.));
       if(k==3 && !roof) {
@@ -184,7 +200,13 @@ const fragmentShader = `
         if(roof) emit=vec3(.14,.71,.86)*(.65+.3*sin(p.x*.12+clock*2.));
         else color+=vec3(.46,.25,.12)*stripe(abs(face.y)+abs(fract(p.x*.017)-.5)*2.-1.,.12);
       }
-      if(k==12 && roof) color*=smoothstep(.64,.83,length(face));
+      if(k==12 && roof) {
+        float r=length(face);
+        float vane=smoothstep(.04,.21,sin(9.*(atan(face.y,face.x+.00001)-clock*2.+r*.36)));
+        color*=smoothstep(.64,.83,r);
+        emit=vec3(.42,.67,.78)*(.5*stripe(r-.7,.025)
+          +.45*vane*smoothstep(.14,.2,r)*(1.-smoothstep(.56,.66,r)));
+      }
       emit+=vec3(.55,.39,.28)*glint;
     } else if(k==8) {
       // Mineral refraction bands and a hard, bright silhouette.

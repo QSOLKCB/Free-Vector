@@ -4,6 +4,8 @@ import * as T from '../vendor/three/three.module.min.js';
 import { WEAPONS } from './armoury.js';
 import { CELL } from './terrain.js';
 import { createTrafficView } from './traffic-view.js';
+import { onStation } from './combat-instruments.js';
+import { obstacle } from './expedition.js';
 
 const TAU=Math.PI*2, HZ=120, clamp=x=>Math.min(1,Math.max(0,x));
 const white=0xfffdec, iron=0x273141, gold=0xff9a32;
@@ -225,7 +227,7 @@ export function createCombatView(scene,glow){
     if(obj.air){
       // HP includes shield. The last point of shield still gives a ripple,
       // while a follow-up hit on bare hull only sparks and vents smoke.
-      if(kick&&obj.hp+recent.amount>obj.maxHp-obj.maxShield)part(veil,0xff486a,0,0,0,r);
+      if(kick&&obj.hp+recent.amount>obj.maxHp-obj.maxShield)part(veil,obj.ally?0x48eaff:0xff486a,0,0,0,r);
       traffic.ship(obj,time,fx);
       if(fx&&red)for(let i=0;i<7;i++){
         const t=(time+i/7)%1, d=r*.8*Math.sin(t*Math.PI);
@@ -295,7 +297,19 @@ export function createCombatView(scene,glow){
   }
 
   const cameraPos=new T.Vector3();
-  function detonate(e){
+  const inFrame={union:0,dominion:0,cargo:0};
+  // Count unobstructed centre projections, not blips on the radar. The
+  // reticle layer reuses this small list so it can't tag craft behind rock.
+  function sighting(g,camera,t){
+    const {x,y,z}=direction.fromArray(t.pos).project(camera);
+    if(!(Math.abs(x)<=1&&Math.abs(y)<=1&&Math.abs(z)<=1))return;
+    const eye=cameraPos.toArray();
+    if(obstacle(g,eye,t.pos)!==null)return;
+    const team=t.kind==='cargo'?'cargo':t.ally?'union':'dominion';
+    inFrame[team]++;
+    camera.userData.contacts.push({id:t.id,team,x,y,size:t.radius/Math.sqrt(distance(t))});
+  }
+  function detonate(e,drop=0){
     const age=(tick-e.tick)/HZ;
     const dead=e.type==='destroy', big=dead||e.type==='blast';
     const energy=e.kind==='power'||e.kind==='relay', fuel=e.kind==='fuel';
@@ -359,7 +373,23 @@ export function createCombatView(scene,glow){
     const lifetime=(fuel?27:energy?16:20);
     if(age>=lifetime)return;
     const alpha=clamp((lifetime-age)/4);
-    const floor=e.site&&e.ground>0?e.ground-e.pos[1]:0;
+    const floor=drop||e.site&&e.ground>0?e.ground-e.pos[1]:0;
+    // A broken wing and two nacelles fall beneath the original contact.
+    // Only the renderer owns these fragments. Each event keeps a single
+    // centre sample of terrain height and expires with the smoke pool.
+    let base=floor;
+    if(drop){
+      const t=Math.min(age,drop), r=e.radius*alpha;
+      base=floor*(t/drop)**2;
+      const roll=e.phase+2.2*t;
+      part(panel,iron,0,base,0,r*.8,r*.16,r*.4,roll,roll*.8,.23);
+      for(const s of [-1,1]){
+        const a=e.phase+s*.5;
+        const x=s*r*.58*Math.cos(a),z=s*r*.58*Math.sin(a);
+        part(panel,0x7a6161,x,base,z,r*.21,r*.22,r*.5,roll,t*s,roll*.4);
+        part(flare,0xf26615,x,base+r*.13,z,r*.6,r*.7,1);
+      }
+    }
     for(let i=0;i<13;i++){
       const phase=(age*.21+i/13)%1;
       if(phase>age*.21)continue;
@@ -367,16 +397,16 @@ export function createCombatView(scene,glow){
       const r=scale*(.63+phase)*alpha*Math.sin(Math.PI*phase)**.5;
       const y=phase*scale*(fuel?3.8:2.7);
       part(plume,energy?0x5c586e:fuel?0x393337:0x625e5f,
-        y*.35+scale*.25*Math.cos(a),floor+y,scale*.4*Math.sin(a),r*1.15,r,1,0,0,a+phase);
+        y*.35+scale*.25*Math.cos(a),base+y,scale*.4*Math.sin(a),r*1.15,r,1,0,0,a+phase);
     }
     if(floor){
       const r=scale*alpha;
-      part(flare,c,0,floor+27,0,r*2,r,1);
+      part(flare,c,0,base+27,0,r*2,r,1);
       for(let i=0;i<5;i++){
         const a=i*2.4+e.phase;
         const rise=(age*1.34+i*.2)%1;
         const d=r*(1-rise)*.58;
-        part(flame,energy?0x448bff:0xfe530e,Math.cos(a)*r*.46,floor+rise*r*.72,
+        part(flame,energy?0x448bff:0xfe530e,Math.cos(a)*r*.46,base+rise*r*.72,
           Math.sin(a)*r*.46,d,d*1.3,1,0,0,a-rise);
       }
     }
@@ -401,9 +431,10 @@ export function createCombatView(scene,glow){
     return items.filter(x=>present(x)&&distance(x)<6000**2)
       .sort((a,b)=>distance(a)-distance(b)).slice(0,32);
   }
-  function draw(g,camera,opts){
-    if(disposed)return;
-    tick=g.tick;
+  function begin(camera,opts,frameTick){
+    camera.userData.contacts=[];
+    inFrame.union=inFrame.dominion=inFrame.cargo=0;
+    tick=frameTick;
     time=tick/HZ;
     lens=camera.quaternion;
     cameraPos.copy(camera.position);
@@ -411,28 +442,62 @@ export function createCombatView(scene,glow){
     root.visible=true;
     light.intensity=0;
     for(const mesh of batches)mesh.count=0;
-    for(const s of g.combat.incoming??[])traffic.incoming(s);
-    for(const s of g.shots)projectile(s,camera,g.pos);
-    for(const obj of nearby(g.combat.objects,o=>o.hp>0))target(obj);
-    for(const freighter of g.combat.freighters??[])traffic.ship(freighter,time,fx);
-    for(const p of nearby(g.combat.pickups,o=>!o.taken))pickup(p,camera);
-    for(const e of wrecks){
-      const age=(tick-e.tick)/HZ;
-      e.mark.visible=!!(fx&&e.site&&e.ground>0&&age<48&&distance(e)<1900**2);
-      if(e.mark.visible){
-        if(!e.projected){projectMark(e.mark,g.terrain,e);e.projected=true;}
-        e.mark.material.opacity=.87*clamp((48-age)/4);
-      }
-      detonate(e);
-    }
-    for(const e of impacts)detonate(e);
+  }
+  function flush(){
     impulse.needsUpdate=true;
     for(const mesh of batches){
       mesh.visible=mesh.count>0;
       if(mesh.visible)mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true;
     }
   }
+  // Presentation clock only. No simulation, encounters, or mission events
+  // are produced while the Kestrel poses for the title.
+  function flyby(camera,opts,seconds){
+    if(disposed)return;
+    begin(camera,opts,seconds*HZ);
+    const x=1940-(seconds*183+1380)%3880;
+    for(let i=0;i<3;i++){
+      const dx=i?124:0;
+      const z=850+(i-1)*86;
+      traffic.ship({kind:'escort',radius:33,vel:[-183,8,39],
+        pos:[x+dx,746+i*39+11*Math.sin(seconds*.6),camera.position.z-z-x*.12]},time,fx);
+    }
+    const u=(seconds*116+2770)%5400-2700;
+    traffic.ship({kind:'cargo',radius:72,vel:[116,-2,21],
+      pos:[u,667,camera.position.z-1590+u*.18]},time,fx);
+    flush();
+  }
+  function draw(g,camera,opts){
+    if(disposed)return;
+    begin(camera,opts,g.tick);
+    for(const s of g.combat.incoming??[])traffic.incoming(s);
+    for(const s of g.shots)projectile(s,camera,g.pos);
+    for(const obj of nearby(g.combat.objects,o=>o.hp>0&&!o.air))target(obj);
+    for(const group of [g.combat.objects,g.combat.allies??[],g.combat.freighters??[]]){
+      for(const t of group){
+        if(!t.air||t.hp!==undefined&&!onStation(g,t)||distance(t)>7200**2)continue;
+        if(t.hp===undefined)traffic.ship(t,time,fx);
+        else target(t);
+        sighting(g,camera,t);
+      }
+    }
+    for(const p of nearby(g.combat.pickups,o=>!o.taken))pickup(p,camera);
+    for(const e of wrecks){
+      const age=(tick-e.tick)/HZ;
+      const aircraft=g.living&&['cargo','scout','interceptor','guardian','heavy'].includes(e.kind);
+      const drop=aircraft&&e.pos[1]>e.ground?Math.sqrt((e.pos[1]-e.ground)/42):0;
+      e.mark.visible=!!(fx&&(e.site||drop&&age>=drop)&&e.ground>0&&age<48&&distance(e)<1900**2);
+      if(e.mark.visible){
+        if(!e.projected){projectMark(e.mark,g.terrain,e);e.projected=true;}
+        e.mark.material.opacity=.87*clamp((48-age)/4);
+      }
+      detonate(e,drop);
+    }
+    for(const e of impacts)detonate(e);
+    flush();
+  }
   function reset(){
+    inFrame.union=inFrame.dominion=inFrame.cargo=0;
     root.visible=false;
     impacts.length=wrecks.length=light.intensity=0;
     for(const mesh of batches)mesh.count=0;
@@ -440,8 +505,8 @@ export function createCombatView(scene,glow){
   }
   reset();
   return {
-    event,draw,reset,
-    stats:()=>({impacts:impacts.length,wrecks:wrecks.length,
+    event,draw,reset,flyby,
+    stats:()=>({impacts:impacts.length,wrecks:wrecks.length,inFrame:{...inFrame},
       marks:marks.filter(m=>m.visible).length,
       instances:Object.fromEntries(batches.map(m=>[m.name,m.count]))}),
     dispose(){

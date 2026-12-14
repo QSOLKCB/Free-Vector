@@ -1,0 +1,374 @@
+{
+  "chromium": "151.0.7922.34",
+  "combat": true,
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "errors": [],
+  "expectGpu": null,
+  "first": {
+    "cockpit": false,
+    "mode": "lab",
+    "pos": [
+      0,
+      425,
+      2934.666666666686
+    ],
+    "quality": "high",
+    "region": "rift",
+    "ruleset": 3,
+    "screen": "flying",
+    "seed": 49619,
+    "speed": 155,
+    "stats": {
+      "calls": 116,
+      "combat": {
+        "impacts": 1,
+        "inFrame": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        },
+        "instances": {
+          "Bands": 9,
+          "Fire": 0,
+          "Glow": 15,
+          "Hull/cargo": 0,
+          "Hull/escort": 0,
+          "Neon": 26,
+          "Panels": 32,
+          "Prisms": 23,
+          "Shields": 3,
+          "Smoke": 3,
+          "Trails": 16,
+          "Waves": 3
+        },
+        "marks": 0,
+        "wrecks": 0
+      },
+      "geometries": 73,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 124.5,
+        "builds": 196,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.818053645811342,
+          "hits": 891222,
+          "misses": 198220
+        },
+        "chunks": 169,
+        "disposed": 27,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 12.5,
+        "predictChunks": 0,
+        "transitionMs": 12.5
+      },
+      "textureBytes": 3194884,
+      "textures": 8,
+      "triangles": 115165
+    },
+    "tick": 128,
+    "traffic": null
+  },
+  "fps": 2.2443133061375367,
+  "frameMs": {
+    "p50": 466.59999999999854,
+    "p95": 1066.5999999999985,
+    "p99": 1766.5
+  },
+  "frames": 34,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "intervalsMs": [
+    1766.5,
+    416.7000000000007,
+    16.69999999999891,
+    16.600000000000364,
+    16.700000000000728,
+    333.2999999999993,
+    116.70000000000073,
+    1066.5999999999985,
+    783.3000000000011,
+    733.2999999999993,
+    516.7000000000007,
+    149.89999999999964,
+    16.700000000000728,
+    483.39999999999964,
+    533.1999999999989,
+    750.1000000000004,
+    349.89999999999964,
+    466.7000000000007,
+    583.2000000000007,
+    483.3999999999978,
+    483.3000000000029,
+    583.2999999999993,
+    233.29999999999927,
+    33.29999999999927,
+    250,
+    433.40000000000146,
+    516.5999999999985,
+    500,
+    516.7000000000007,
+    466.59999999999854,
+    66.70000000000073,
+    433.2999999999993,
+    450,
+    583.3000000000029
+  ],
+  "last": {
+    "cockpit": false,
+    "mode": "lab",
+    "pos": [
+      0,
+      425,
+      1862.5833333334458
+    ],
+    "quality": "high",
+    "region": "rift",
+    "ruleset": 3,
+    "screen": "flying",
+    "seed": 49619,
+    "speed": 155,
+    "stats": {
+      "calls": 111,
+      "combat": {
+        "impacts": 16,
+        "inFrame": {
+          "cargo": 0,
+          "dominion": 0,
+          "union": 0
+        },
+        "instances": {
+          "Bands": 9,
+          "Fire": 0,
+          "Glow": 12,
+          "Hull/cargo": 0,
+          "Hull/escort": 0,
+          "Neon": 19,
+          "Panels": 28,
+          "Prisms": 42,
+          "Shields": 3,
+          "Smoke": 8,
+          "Trails": 0,
+          "Waves": 4
+        },
+        "marks": 0,
+        "wrecks": 0
+      },
+      "geometries": 86,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 146.89999999850988,
+        "builds": 223,
+        "cache": {
+          "cacheBytes": 1957888,
+          "cacheChunks": 478,
+          "capacity": 1024,
+          "evicted": 160,
+          "hitRate": 0.8382645724396899,
+          "hits": 1097658,
+          "misses": 211783
+        },
+        "chunks": 169,
+        "disposed": 54,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 12.5,
+        "predictChunks": 0,
+        "transitionMs": 9.300000000745058
+      },
+      "textureBytes": 3194884,
+      "textures": 8,
+      "triangles": 109509
+    },
+    "tick": 958,
+    "traffic": null
+  },
+  "living": false,
+  "maxFrameMs": 1766.5,
+  "mean60Fps": "FAIL",
+  "offline": true,
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "owner": "OWNER VALIDATION REQUIRED",
+  "pulse": {
+    "damageSamples": [
+      [
+        158,
+        197
+      ],
+      [
+        188,
+        194
+      ],
+      [
+        224,
+        191
+      ],
+      [
+        238,
+        190
+      ],
+      [
+        268,
+        188
+      ],
+      [
+        298,
+        185
+      ],
+      [
+        328,
+        183
+      ],
+      [
+        358,
+        180
+      ],
+      [
+        376,
+        179
+      ],
+      [
+        408,
+        176
+      ],
+      [
+        438,
+        173
+      ],
+      [
+        468,
+        167
+      ],
+      [
+        498,
+        163
+      ],
+      [
+        528,
+        157
+      ],
+      [
+        558,
+        153
+      ],
+      [
+        588,
+        149
+      ],
+      [
+        618,
+        143
+      ],
+      [
+        648,
+        139
+      ],
+      [
+        676,
+        133
+      ],
+      [
+        710,
+        129
+      ],
+      [
+        740,
+        123
+      ],
+      [
+        770,
+        119
+      ],
+      [
+        800,
+        113
+      ],
+      [
+        830,
+        109
+      ],
+      [
+        860,
+        103
+      ],
+      [
+        898,
+        97
+      ],
+      [
+        928,
+        93
+      ],
+      [
+        958,
+        89
+      ]
+    ],
+    "firstHP": 199,
+    "maxGapTicks": 33,
+    "observedLaunchTicks": [
+      151,
+      179,
+      193,
+      221,
+      235,
+      263,
+      291,
+      319,
+      347,
+      375,
+      403,
+      431,
+      459,
+      487,
+      515,
+      557,
+      585,
+      613,
+      641,
+      669,
+      697,
+      739,
+      767,
+      795,
+      823,
+      865
+    ],
+    "peakShots": 8,
+    "rangeHP": 200
+  },
+  "requestedSeconds": 15.0,
+  "scope": "RAF capture only",
+  "seconds": 15.149400000000002,
+  "softwareRequested": true,
+  "status": "PASS",
+  "streamingDelta": {
+    "buildMs": 22.399999998509884,
+    "builds": 27,
+    "disposed": 27
+  },
+  "ticks": 830,
+  "ticksPerSecond": 54.78764835571045,
+  "viewport": {
+    "height": 1080,
+    "width": 1920
+  },
+  "warmupMs": 2000,
+  "warzone": false,
+  "zipSha256": "8639727b98ac515362ee82d2949fa4252bddba8c7b186e1080d2850c03b02d05"
+}

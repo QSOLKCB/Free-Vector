@@ -1,6 +1,6 @@
 # Sound design · The Armoury
 
-All effects and the original Redshift Relay tracker score are synthesised in [audio.js](../src/audio.js). Starting a flight creates a 24 kHz sample bank on the first user gesture. Firing starts short samples through the effects bus. No network requests, imported samples or continuous oscillators are needed.
+All effects and the original Redshift Relay tracker score are synthesised in [audio.js](../src/audio.js). The first menu or flight interaction creates a 24 kHz sample bank on the first user gesture. Firing starts short samples through the effects bus. No network requests, imported samples or continuous oscillators are needed.
 
 ## Listen for the differences
 
@@ -24,7 +24,7 @@ In an [active encounter](HOSTILE.md), listen for a short descending rasp when a 
 
 The Kestrel is the listener. For impacts and incoming launches, project the source direction onto the craft's local right axis, taking account of yaw, roll and pitch. The pan narrows inside 45 m to prevent a near-centre source jumping between ears. The level halves at 1,640 m. The position is fixed for the life of each transient. This model does not simulate reflection, occlusion or propagation delay. Camera motion alone cannot change a cue.
 
-The existing nine loops and three environmental panners stay resident. Combat cues share the original limit of 24 transient voices. Routine combat events stop allocating at 20 occupied voices. Incoming launches can start while fewer than 22 voices are active. Destruction, pickups and shield impacts can start below 23. A result cue can use the last slot. Saturation may drop sounds without dropping simulation events. Each positional voice owns at most one gain and one stereo panner in addition to its source. The end callback disconnects them. Pause fades the output and stops transients. Resume reuses the context. Master, music and effects levels remain independent.
+The original nine loops and three environmental panners stay resident alongside [the five additional loops and two panners in FV-004](SOUND.md). Combat cues share the original limit of 24 transient voices. Routine combat events stop allocating at 20 occupied voices. Incoming launches can start while fewer than 22 voices are active. Destruction, pickups and shield impacts can start below 23. A result cue can use the last slot. Saturation may drop sounds without dropping simulation events. Each positional voice owns at most one gain and one stereo panner in addition to its source. The end callback disconnects them. Pause fades the output and stops transients. Resume reuses the context. Master, music and effects levels remain independent.
 
 ## Checks
 

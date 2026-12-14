@@ -54,16 +54,21 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE ARMOURY   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   HOSTILE SKIES   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
 
-Free flight starts on Frontier. Watch the radar for red patrols and blue cargo.
+Try Instant Combat > Dogfight for a quick start, or Arcade for five scored
+stages. Your best cleared stage score stays local when storage is available.
+Story follows Petrel from distress call to safe arrival and the Reach assault.
+Listen for short radio calls and read the full transmission at the bottom.
+Free Flight starts on Frontier. Watch the radar for red patrols and blue cargo.
 Select Peaceful on the launch screen for the original exploration flight.
 Hostile and Warzone add more patrols. Watch your hull if your shields fail.
-Choose Combat and try The Weapons Laboratory to practise all seven systems.
+Choose Training Academy to practise all seven systems in the Weapons Laboratory.
+Expeditions includes all original combat operations and exploration courses.
 Steer with the mouse or arrows. W/S change throttle, A/D roll and Shift boosts.
 Select primary with 1-7 or the wheel. Hold X and press 1-7 to set secondary.
 Fire with left click or Space and right click or F. Hold a target in sight

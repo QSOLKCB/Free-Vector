@@ -1,4 +1,4 @@
-"""Offline Chromium check of the FV-003 Web Audio graph. Requires Playwright."""
+"""Offline Chromium check of the FV-004 Web Audio graph. Requires Playwright."""
 
 import argparse
 import base64
@@ -104,11 +104,51 @@ PROBE = """async () => {
     game.sites[0].x = i % 3 === 0 ? 4000 : i % 2 === 0 ? -200 : 200;
     a.update(300, false, 80, game);
   }
-  if (JSON.stringify(graph) !== JSON.stringify(window.factories) ||
-      graph.createBufferSource !== 9 || graph.createStereoPanner !== 3)
-    throw Error('Unexpected regional audio allocation');
   a.ambient.disconnect(analyser);
   a.master.connect(analyser);
+  const living = {stems:{},calls:{}};
+  const craft = (x,kind) => ({pos:[x,80,0],vel:[0,0,200],air:true,hp:2,kind});
+  game.living={};
+  game.combat={objects:[craft(-120,'interceptor')],allies:[craft(160,'heavy')]};
+  const modes=['exploration','tension','combat','recovery'];
+  for (let i=0; i<transitions; i++) {
+    game.living.music=modes[i%4];
+    a.update(300,false,80,game);
+  }
+  a.volume(.72, 0, .38);
+  for (const mode of ['title', ...modes]) {
+    if (mode==='title') a.title();
+    else {
+      game.living.music=mode;
+      a.update(300,false,80,game);
+    }
+    if (a.scene!==mode) throw Error('Incorrect soundtrack state '+mode);
+    levels[mode]=await meter();
+    living.stems[mode]=a.stems.map(node=>node.gain.value);
+  }
+  if (!(living.stems.combat[3]>.8 && living.stems.recovery[1]>.68 &&
+        living.stems.tension[2]>.5 && living.stems.exploration[0]<.5))
+    throw Error('Adaptive arrangement did not change');
+  living.flyby=Object.fromEntries(Object.entries(a.motors).map(([id,node])=>
+    [id,{pan:node.pan.pan.value, rate:node.source.playbackRate.value, level:node.level.gain.value}]));
+  if (!(living.flyby.union.pan>.8 && living.flyby.dominion.pan<-.8 &&
+      living.flyby.dominion.rate>living.flyby.union.rate &&
+      living.flyby.dominion.level>.09 && living.flyby.union.level>.09))
+    throw Error('Missing engine or pan');
+  a.update(300,false,80);
+  if (JSON.stringify(graph) !== JSON.stringify(window.factories) ||
+      graph.createBufferSource !== 14 || graph.createStereoPanner !== 5)
+    throw Error('Unexpected regional or combat audio allocation');
+  a.volume(.72, .8, .38);
+  a.cue('radio',{code:'mayday'},game);
+  await meter();
+  if (a.score.gain.value>.62) throw Error('Radio music duck missing');
+  a.cue('radio',{code:'station'},game);
+  a.title();
+  levels.returnToMenu=await meter();
+  if (a.transmission || a.voices.size || a.engine.gain.value>.001 ||
+      a.motors.union.level.gain.value>.001 || a.score.gain.value<.9)
+    throw Error('Obsolete flight sound at title');
   a.volume(0, .8, .38);
   levels.mute = await meter();
 
@@ -138,11 +178,11 @@ PROBE = """async () => {
   // panner on an offline stereo graph. Reuse the generated buffers only.
   const combat = {profiles:{}, stereo:{}, burstRequests:1000};
   const pilot = {pos:[0,0,0], q:[0,0,0,1], combat:{}};
-  async function render(name, weapon, kind, x=0) {
+  async function render(name, weapon, kind, x=0, extra={}) {
     const voice = new a.constructor();
     const graph = new OfflineAudioContext(2, 48000, 24000);
     Object.assign(voice, {active:true, context:graph, clips:a.clips, fx:graph.destination});
-    voice.cue(name, {pos:[x,0,0], weapon, kind}, pilot);
+    voice.cue(name, {pos:[x,0,0], weapon, kind,...extra}, pilot);
     if (voice.voices.size !== 1) throw Error('Missing event ' + name);
     const output = await graph.startRendering();
     const rms = channel => Math.sqrt(output.getChannelData(channel).reduce((s,v)=>s+v*v,0) / output.length);
@@ -171,6 +211,14 @@ PROBE = """async () => {
       throw Error('Incorrect incoming spatial mix for ' + kind);
     combat.incoming[kind] = {left, right, far};
   }
+  for (const code of ['mayday','thanks','clear','station','break','contact','hunt','signal','warning']) {
+    living.calls[code]=(await render('radio',0,'',0,{code})).left;
+  }
+  if (new Set(Object.values(living.calls)).size!==9) throw Error('Indistinct radio calls');
+  living.union=(await render('incoming',1,'bolt',0,{ally:true})).left;
+  living.shield=(await render('hit',1,'scout',0,{ally:true})).left;
+  if (living.union===(await render('incoming',1,'bolt')).left ||
+      living.shield===combat.profiles.hit[0]) throw Error('Incorrect alliance cue');
   const launchLevels = [...combat.profiles.fire, (await render('incoming',1,'bolt')).left,
     (await render('incoming',1,'seeker')).left];
   if (new Set(launchLevels).size !== 9) throw Error('Indistinct launch signals');
@@ -206,8 +254,8 @@ PROBE = """async () => {
   a.dispose();
   for (let i = 0; i < 100 && c.state !== 'closed'; i++)
     await new Promise(resolve => setTimeout(resolve, 10));
-  return {initMs: window.initTime, levels, cap, afterPause, graph, transitions, combat,
-          closed: c.state === 'closed' && !a.layers && !a.ambient};
+  return {initMs: window.initTime, levels, cap, afterPause, graph, transitions, combat, living,
+          closed: c.state === 'closed' && !a.layers && !a.ambient && !a.transmission && !a.motors && !a.stems && !a.score};
 }"""
 
 

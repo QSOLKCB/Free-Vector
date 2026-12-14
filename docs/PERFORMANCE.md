@@ -101,3 +101,27 @@ The optional **Weapons Laboratory** trial records a different workload. The rang
 The **Warzone** trial flies Free flight on ruleset 3 without firing. It samples ten seconds to keep the measurement inside the opening encounter. Both snapshots must contain live patrols. The counters include aircraft, incoming projectiles, shield and hull. This workload has no FV-002 counterpart.
 
 A **PASS** records a valid measurement. `mean60Fps` separately reports whether the observed mean reached 60 FPS. Review raw intervals, the nearest-rank p95 and p99, worst frame, tick throughput and streaming deltas. The 250 ms catch-up limit means two wall-clock trials can cover different tick ranges. Browser callback timing cannot establish GPU execution time, monitor scanout or handling quality. Control feel remains **OWNER VALIDATION REQUIRED**.
+
+## FV-004 · flight pacing and frame delivery
+
+See [pacing](PACING.md) for sightlines, first fire, encounters and completion. See the [review table](../evidence/fv-004/README.md) for serial frame measurements. The previous sections describe historical builds.
+
+From the repository root, with the approved v0.3.0 archive under dist alongside v0.4.0, reproduce the flight sequence using the Python Playwright environment from [Getting Started](../GETTING_STARTED.md). Supply the local path to a Chromium executable in CHROME. Allow each process to finish before the next run.
+
+```bash
+observe_flight() {
+  local edition=$1 trial=$2
+  shift 2
+  "${pilot[@]}" scripts/benchmark.py "dist/Free-Vector-v0.$edition.0-Offline.zip" \
+    --software --seconds 15 --chromium "$CHROME" --output "dist/checks/$trial.json" "$@"
+}
+observe_flight 3 baseline-benchmark
+observe_flight 4 benchmark
+observe_flight 4 frontier-benchmark --living
+observe_flight 4 warzone-benchmark --warzone
+observe_flight 4 combat-benchmark --combat
+observe_flight 4 repeat-004
+observe_flight 3 repeat-003
+```
+
+The repeat reverses the order of the two Peaceful flights. The Living World activity uses Frontier and all seven weapon slots. The Warzone switch selects the historical patrols. The combat switch holds Pulse on a practice target. In the software renderer a long frame can exceed the 250 ms debt cap. Both frame intervals and ticks per elapsed second matter. Use the hardware commands for local observations.

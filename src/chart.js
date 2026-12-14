@@ -1,7 +1,6 @@
 // North-up chart. Bounds use metres and the canvas uses logical HUD pixels.
-import { nextObjective } from './sorties.js';
 import {
-  contactColor, pickupColor, pickupLabel, hostile, trafficGlyph, hostileColor, civilianColor, affiliation,
+  contactColor, pickupColor, pickupLabel, hostile, trafficGlyph, hostileColor, civilianColor, affiliation, objectivePriority, onStation,
 } from './combat-instruments.js';
 import { HUBS, REGIONS } from './atlas.js';
 
@@ -52,6 +51,12 @@ function* combatSymbols(g,view,metresPerPixel) {
     const [x,,z]=t.pos;
     yield {x,z,pos:t.pos,name:t.name,object:t.id,traffic:true,civilian:true,
       label:affiliation(t)+'   '+t.name+'   '+t.from+' → '+t.to};
+  }
+  for(const t of g.combat.allies||[]){
+    if(!onStation(g,t))continue;
+    const [x,,z]=t.pos;
+    yield {x,z,pos:t.pos,name:t.name,object:t.id,traffic:true,civilian:true,
+      required:t.id===g.living?.mark,label:affiliation(t)+'   '+t.name+'  '+t.hp+'/'+t.maxHp+' HP'};
   }
   if(view.span>48000)return;
   for(const p of g.combat.pickups)if(!p.taken){
@@ -172,7 +177,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     const route=g.route||[],active=route[g.progress];
     const projectTarget=t=>at(t.pos[0],t.pos[2]);
     const targets=g.targets.filter(t=>t.hp);
-    const objective=g.combat?nextObjective(g):active||targets[0];
+    const objective=g.combat?objectivePriority(g):active||targets[0];
     const target=g.waypoint||objective;
     // The remaining route and personal bearing have different colours.
     const points=[px,py];

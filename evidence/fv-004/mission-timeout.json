@@ -1,0 +1,19 @@
+{
+  "chromium": "151.0.7922.34",
+  "damage": [],
+  "errors": [
+    "Page.screenshot: Timeout 30000ms exceeded.\nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n"
+  ],
+  "inputs": "Playwright W and Space, pointer lock, synthetic relative MouseEvent deltas",
+  "mouse": [],
+  "offline": true,
+  "screenshots": {},
+  "software": "SwiftShader",
+  "status": "FAIL",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "8639727b98ac515362ee82d2949fa4252bddba8c7b186e1080d2850c03b02d05"
+}

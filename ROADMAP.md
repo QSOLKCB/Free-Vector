@@ -1,6 +1,6 @@
 # Free-Vector roadmap
 
-**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). [FV-003](evidence/fv-003/README.md) brings active opponents and civilian traffic forward. Owner playtesting and physical GPU measurements remain open.
+**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. [FV-004](evidence/fv-004/README.md) is the current owner-review candidate. Flight handling is protected. Changes to the reference profile require a separate owner decision.
 
 ## Generation I · The Free Vector
 
@@ -9,7 +9,7 @@
 | v0.1.0 | FV-001 — FIRST FLIGHT | Fly Cinder Reach, destroy five drones or explore freely | Offline ZIP, recorded route, high-speed impacts, restart and owner handling review |
 | v0.2.0 | FV-002 — THE TERRAFORMER | Fly the 128 km Cinder Reach sector, chart five regions and complete four expeditions | Validate all approach corridors, geometry transitions, seams and boost traversal |
 | v0.3.0 | FV-003 — THE ARMOURY | Fly four combat operations, hunt patrols, raid defended installations and track civilian cargo | Verify seven weapons, shield and hull damage, patrols, destruction, salvage and the paused camera |
-| v0.4.0 | FV-004 — HOSTILE SKIES | Face coordinated squadrons, intercept convoy raids and evade responding reinforcements | Prove shared perception limits, coordinated decisions and pressure after disengagement |
+| v0.4.0 | FV-004 — HOSTILE SKIES — THE LIVING WORLD | Fly five Arcade stages, an original rescue chapter and eight quick battles. Join regional patrols and convoy raids | Verify flight equivalence, encounter pacing, squadron limits, civilian outcomes, progression, offline flights and owner review |
 | v0.5.0 | FV-005 — THE UNDERWORLD | Fly continuously into a mountain, through hazards and chambers, then back outside | Prove clearance and exit reachability. Compare assisted and manual traversal |
 | v0.6.0 | FV-006 — ALIEN HORIZONS | Choose between distinct planetary environments | Check landmark and navigation readability in each environment |
 | v0.7.0 | FV-007 — THE CAMPAIGN | Carry progress between sorties with verified objectives and extraction | Replay checkpoints, rewards, failed sorties and duplicate completion attempts |
@@ -23,7 +23,7 @@
 - **The Machine Dominion** crosses a volcanic planet, toxic factories and an ocean installation.
 - **Beyond the Horizon** moves through an asteroid field, an orbital megastructure and the machine homeworld.
 
-Training and exploration remain independent of campaign progress. FV-003 groups ships on patrol. Their attack decisions are individual. Coordinated squad tactics remain in FV-004. Underground facilities require continuous physical flight through a verified entrance and exit before FV-005 can be accepted.
+Training and exploration remain independent of campaign progress. FV-003 groups ships on patrol. Their attack decisions are individual. FV-004 introduces coordinated squad tactics and one self-contained story. The multi-planet campaign belongs to FV-007. Underground facilities require continuous physical flight through a verified entrance and exit before FV-005 can be accepted.
 
 ## Generation II · The Living Frontier (proposed)
 
@@ -40,7 +40,7 @@ Let the pilot choose a livelihood while keeping arcade flight central. A complet
 - Connect planetary economies with orbital ports, trade lanes, civilian logistics and independent factions. Unloaded systems advance on the same deterministic clock as local markets. Test congestion, shortages, deliveries, lost shipments and reconciliation after long absences.
 - Make exploration, trade, combat and salvage viable across systems. Contracts must refer to the same entities after travel and save migration. Preserve replayable outcomes, offline saves and the option to fly without a career.
 
-Both programmes are offline single-player designs. No mandatory servers, accounts, real-money transactions, microtransactions or monetisation. FV-003 introduces only [the identifiers and separation](docs/ARCHITECTURE.md) used by current flight, freight and combat. It awards no permanent credits, reputation, commodities or owned ships.
+Both programmes are offline single-player designs. No mandatory servers, accounts, real-money transactions, microtransactions or monetisation. FV-003 and FV-004 introduce only [the identifiers and separation](docs/ARCHITECTURE.md) used by current flight, freight and combat. An Arcade best score awards no permanent credits, reputation, commodities or owned ships.
 
 ## Owner review
 

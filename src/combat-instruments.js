@@ -1,9 +1,28 @@
 // Display data is derived on demand. No weapon state or counters live in the HUD.
 import { WEAPONS } from './armoury.js';
+import { nextObjective } from './sorties.js';
 
 export const contactColor = '#ff876a', pickupColor = '#86ffc1';
 export const hostileColor = '#ff577f', civilianColor = '#90baff';
-export const hostile=t=>!!(t?.role||t?.air&&t.kind!=='cargo');
+export const hostile=t=>!!(t&&!t.ally&&(t.role||t.air&&t.kind!=='cargo'));
+
+// Story and escort legs can designate a friendly contact. A marker is not
+// a weapons lock. On departure fall back to the remaining mission targets.
+export function onStation(g,t){
+  if(!t.hp)return false;
+  // The freighter waits at the buoy if the pilot still owes escort time.
+  return t.kind!=='cargo'||!t.arrived||g.living?.phase==='escort'&&t.id===g.living.cargo;
+}
+
+export function objectivePriority(g){
+  const id=g.living?.mark;
+  if(id){
+    const matches=t=>t.id===id&&onStation(g,t);
+    const t=g.combat.allies.find(matches)??g.combat.objects.find(matches);
+    if(t)return t;
+  }
+  return nextObjective(g);
+}
 
 export function affiliation(t){
   const faction=t.faction?.split(':').at(-1)||'unknown';
@@ -15,7 +34,7 @@ export function affiliation(t){
 export function incomingContact(g,forward){
   let nearest=null,min=Infinity;
   for(const shot of g.combat.incoming||[]){
-    if(!(shot.life>0))continue;
+    if(!(shot.life>0)||shot.ally||shot.target&&shot.target!=='player')continue;
     const dx=g.pos[0]-shot.pos[0],dy=g.pos[1]-shot.pos[1],dz=g.pos[2]-shot.pos[2];
     const d=dx*dx+dy*dy+dz*dz;
     if(d>=min)continue;
@@ -64,6 +83,8 @@ export function combatNotice(e,tick) {
     case 'pickup':
       return {tick,message:'+  '+(e.name||pickupLabel(e)).toUpperCase(),color:pickupTints[e.kind]||pickupColor};
     case 'destroy':
+      if(e.victim)return {tick,message:'LOST   '+e.name.toUpperCase(),color:hostileColor};
+      if(e.ally)return {tick,message:'UNION DOWNED   '+e.name.toUpperCase(),color:civilianColor};
       return {tick,message:'DOWN   '+e.name.toUpperCase(),color:contactColor};
     default:
       return null;
