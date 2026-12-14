@@ -1,6 +1,6 @@
-# Invariants and evidence · FV-002
+# Invariants and evidence · FV-003
 
-The deterministic contract covers identical code, ruleset, world configuration, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate.
+The deterministic contract covers identical code, ruleset, world configuration, departure, activity, encounter density, range durability, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate. The [FV-002 owner decision](../evidence/fv-003/baseline.json) approves The Terraformer and authorises this milestone to proceed. FV-003 has its own review.
 
 | Contract | Check and scope |
 | --- | --- |
@@ -10,14 +10,34 @@ The deterministic contract covers identical code, ruleset, world configuration, 
 | Terrain | Compare 1,000 boost-speed boundary sweeps with independent triangle and sea-plane intersections. Near meshes use authoritative knots. [Distant detail](WORLD.md) and predictive preparation affect rendering alone |
 | Landmarks | Verify stable IDs, bounds, placement, open spans and solid gates. [Structure tests](../tests/structures.test.js) check mesh containment and lifecycle. Sorted visit order is unnecessary |
 | Hull | [Coverage tests](../tests/hull.test.js) clip all rigid ship triangles into enclosing solids and exercise inverted dives, grazing, mid-roll contact, steep faces, a seam ridge and the [FV-001 miss](../evidence/fv-002/fv001-wing-miss.json). See [conservative limits](COLLISION.md) |
-| Damage | An obstacle wins ties against a target. Blocked shots cannot damage a drone. Five drones require 15 accepted hits. Firing alone awards nothing |
+| Training damage | An obstacle wins ties against a target. Blocked shots cannot damage a drone. Five drones require 15 accepted hits. Firing alone awards nothing |
 | Exploration | Only the next gate or scan can advance a route. A waypoint grants no progress. [Activity tests](../tests/expedition.test.js) cover order, visibility, mission completion and 1,000 resets. After settlement, ticks stop and subsequent steps emit no events |
 | Resources | [Endurance checks](../tests/endurance.test.js) exercise both widths and teardown. The [audio probe](../scripts/smoke_audio.py) checks bounded voices and regional transitions. [Performance notes](PERFORMANCE.md) distinguish buffer estimates from total memory |
 | Input and distribution | Exercise capture without firing, rapid clicks, focus changes, restart and actual missions from the extracted offline package. Verify licence inventory, script integrity, member digests and a byte-identical rebuild. Gamepad fixtures cannot establish physical controller feel |
 
-## Reproduce both replay generations
+## Ruleset 3 · Combat
 
-Run from the repository root. The first comparison retains the approved historical training trace. The second verifies ruleset 2, including checkpoint or destruction ticks and final-state digests.
+[Armoury tests](../tests/armoury.test.js) cover all seven slots, short magazines, duplicate collection, timed effects, structure removal, a 65-object cascade and 1,000 combat restarts. See the [pilot guide](ARMOURY.md) for controls and objectives.
+
+[Encounter rules](HOSTILE.md) cover live traffic, hostile fire, hull damage and their separate resource limits. The projectile and supply bounds below describe the Kestrel and the base sortie.
+
+**Resource accounting.** Both slots read the same magazine for a given weapon. Pulse uses a zero sentinel for unlimited supply. The [combat tick](../src/armoury.js) accepts each other launch only with a positive balance, including each bolt in a burst. Lock failure and a full 48-shot pool spend nothing. Refills clamp to the declared capacities. A 48 m pickup checks the ship centre segment and visibility, then sets its taken flag once. The 6 m early-out allowance exceeds the maximum centre travel of 620/120 m per tick. Timed effects end at their expiry tick. Overdrive is captured on launch and Guard is evaluated on blast or incoming contact.
+
+**First contact.** Each player projectile is a point moving along one straight segment per tick, including the final lifetime tick. Guidance changes velocity before the sweep. An obscured or dead target permanently ends guidance on that projectile. The fastest segment is 1,720/120 m, and the fastest approaching aircraft travels at most 364/120 m. Their sum fits inside the 19 m early-out allowance beyond the target radius. Compare the [terrain sweep](WORLD.md), [closed structure slabs](../src/hull.js) and [live shield spheres](../src/contact.js). Within a segment fraction of 1e−10, prefer terrain, then a structure, then a sphere. A hit on any solid part of a destructible installation damages that site. An unrelated wall blocks direct damage. Stationary shield volumes intercept projectiles but do not obstruct the spacecraft.
+
+The [independent comparison](../tests/occlusion.test.js) constructs triangle faces and separate ray and sphere tests for 1,000 final-tick cases. It checks sea, terrain, buildings, shields and clear paths, plus targeted cases for coincident surfaces, a guided arc under a thin beam, lost sight, blast cover and lifetime expiry. These checks cover the declared piecewise-linear path. Glowing trails and the apparent radius of a rendered effect have no physical extent.
+
+**Blast cover and destruction.** Splash originates just before contact. It tests centre distance and line of sight against current terrain and structures. It excludes the direct victim. The simulation selects all recipients before applying that wave, so removing a damaged wall cannot expose another core to the same wave. A terrain impact may still cause splash on the near side. Later shots and later waves use the remaining solids. Only positive damage to a live target emits a hit. Reaching zero HP clears focus on that object, removes any associated site boxes and model from the sortie and increments the appropriate counts once. [Visual debris](SPECTACLE.md) cannot collide or cause damage.
+
+Fuel schedules a secondary event 27 ticks later. Mine and power targets schedule one 43 ticks later. The simulation drains a detached queue, so a new blast cannot recurse in that pass. Each object can generate at most one delayed event and one drop. The [atlas](../src/atlas.js) contains 18 destructible anchors and at most 264 outlying sectors. With N eligible sites, Peaceful Armed free flight has N targets and at most 2N + 3 supply records, including spent ones. That gives upper bounds of 282 objects, 282 queued events and 567 supplies. Each scored sortie in Peaceful has at most five objects and ten supplies. Active encounters can add contacts outside those counts.
+
+**Completion.** Only required destruction increments the mission count. All directional gates must also be complete. A scored sortie can settle once, after at least 100 further ticks, with an empty blast queue and a surviving pilot. A fatal outcome takes precedence. Armed free flight has no required count and never auto-completes. Restart rebuilds all [sortie records](../src/sorties.js), including fresh magazines, pickups, target health, route, sites, cooldowns, effects timers and pending events. [Stable definitions](ARCHITECTURE.md) do not carry rewards or destruction across restarts.
+
+**Presentation.** Camera choice, HUD, sound and visual quality do not feed the simulation. [Photo mode](CAMERA.md) runs no flight ticks. A direct resume preserves the clock remainder and excludes elapsed photo time. It clears held controls, so recorded inputs after resume must still match for replay equivalence. [Input tests](../tests/camera.test.js) check secondary capture, slot commands and controller safety. [Combat view tests](../tests/combat-view.test.js) check frozen matrices, simulation isolation, capacity and disposal. [Audio tests](../tests/sound.test.js) check bounded voice use. The packaged [armoury](../scripts/smoke_armoury.py) and [sortie](../scripts/smoke_sorties.py) probes exercise the game in a browser.
+
+## Reproduce all three replay generations
+
+Run from the repository root. The first comparison retains the approved historical training trace. The second verifies ruleset 2, including checkpoint or destruction ticks and final-state digests. The third recreates the [seven combat traces](../evidence/fv-003/replay.json) at seed 49619, including four Peaceful flights and the three field operations on Frontier. Each [v3 receipt](../scripts/combat-replay.js) records the configuration and run-length encoded tick inputs, plus SHA-256 hashes of the trace, tick-stamped event sequence and final state. The last digest includes the remaining site IDs and box count. It omits terrain buffers, individual boxes, the guidance waypoint and presentation state. Geometry has separate tests. The hashes support comparison and do not authenticate the author.
 
 ```sh
 bun test
@@ -25,6 +45,11 @@ bun src/replay.js > /tmp/fv-001-replay.json
 cmp /tmp/fv-001-replay.json evidence/replay.json
 bun scripts/expedition-replay.js > /tmp/fv-002-replay.json
 cmp /tmp/fv-002-replay.json evidence/fv-002/replay.json
+bun scripts/combat-replay.js > /tmp/fv-003-replay.json
+cmp /tmp/fv-003-replay.json evidence/fv-003/replay.json
+bun -e "import {play} from './scripts/combat-replay.js'
+import receipts from './evidence/fv-003/replay.json'
+for (const flight of receipts.flights) for (const hz of [30,60,144,165]) play(flight,hz)"
 ```
 
-The [review commands](../GETTING_STARTED.md) cover packaging and browser verification. Keep the [FV-002 observations](../evidence/fv-002/) distinct from the earlier receipts. A detached review record binds the commit, tree, ZIP SHA-256 and evidence without embedding a commit's own identity inside its tree. Record PASS, FAIL or NOT RUN against each check. Handling, visual readability and the milestone decision remain **OWNER VALIDATION REQUIRED** for this candidate.
+The [review commands](../GETTING_STARTED.md) cover packaging and browser verification. Keep [FV-003 observations](../evidence/fv-003/) separate from the [FV-002 receipts](../evidence/fv-002/). A detached review record binds the commit, tree, ZIP SHA-256 and evidence without embedding a commit's own identity inside its tree. Record PASS, FAIL or NOT RUN against each check. Handling, visual readability and the milestone decision remain **OWNER VALIDATION REQUIRED** for this candidate.

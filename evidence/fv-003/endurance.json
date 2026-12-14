@@ -1,0 +1,32 @@
+{
+  "ruleset": 3,
+  "density": "warzone",
+  "ticks": 72000,
+  "seed": 49619,
+  "starts": 87,
+  "losses": {
+    "Terrain impact": 86
+  },
+  "events": {
+    "fire": 6761,
+    "lock": 86,
+    "incoming": 3060,
+    "hit": 72,
+    "destroy": 18,
+    "miss": 4829,
+    "impact": 273,
+    "lost": 86,
+    "discover": 86
+  },
+  "peak": {
+    "ships": 12,
+    "freight": 4,
+    "incoming": 29,
+    "projectiles": 21,
+    "salvage": 1,
+    "blasts": 0
+  },
+  "actors": 863730,
+  "status": "PASS",
+  "eventSha256": "4b0fafb4a404815cc2fbed33a5cac91fe6f2147bb81195c594ef70f83e5fd7f2"
+}

@@ -1,4 +1,9 @@
-import { Vector3 } from '../vendor/three/three.core.min.js';
+import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
+import { OPERATIONS, nextObjective } from './sorties.js';
+import {
+  contactColor, pickupColor, weaponSlot, lockReadout, focusTarget, combatNotice,
+  trafficGlyph, hostile, hostileColor, civilianColor, affiliation, incomingContact,
+} from './combat-instruments.js';
 import { boxSweep } from './hull.js';
 import { REGIONS } from './atlas.js';
 import { tacticalChart, course, degrees, range } from './chart.js';
@@ -9,8 +14,8 @@ const pad=n=>String(Math.floor(n)).padStart(2,'0');
 export function instruments(canvas) {
   const c=canvas.getContext('2d');
   const {map,closeMap}=tacticalChart(canvas,c,setup,text,path,circle);
-  let w,h,x,y,hit,damage,warn,kill,notice;
-  function reset(){closeMap();hit=damage=warn=kill=-500;notice=null;}
+  let w,h,x,y,hit,damage,warn,kill,notice,down,pickup,hitId,reject;
+  function reset(){closeMap();hit=damage=warn=kill=-500;notice=down=pickup=hitId=reject=null;}
   reset();
   function setup(chart=false) {
     const density=Math.min(devicePixelRatio,2);
@@ -24,12 +29,13 @@ export function instruments(canvas) {
     c.lineJoin='round';c.textBaseline='middle';
     return {w,h};
   }
-  function text(t,a,b,size=14,color=white,align='left'){
+  function text(t,a,b,size=14,color=white,align='left',width){
     c.font='bold '+size+'px monospace';
     c.textAlign=align;
     c.fillStyle=color;
     c.shadowColor='#03101c';c.shadowBlur=4;
-    c.fillText(t,a,b);c.shadowBlur=0;
+    if(width)c.fillText(t,a,b,width);else c.fillText(t,a,b);
+    c.shadowBlur=0;
   }
   function path(points,color,width=1,fill=false){
     c.beginPath();
@@ -53,7 +59,7 @@ export function instruments(canvas) {
       c.fillStyle=color;c.fillRect(a+i*11,b+12,9*Math.max(0,Math.min(1,v*.16-i)),5);
     }
   }
-  function canopy(){
+  function canopy(combat){
     for(const sign of [-1,1]){
       c.save();
       if(sign===1){c.translate(w,0);c.scale(-1,1);}
@@ -69,28 +75,187 @@ export function instruments(canvas) {
     }
     path([x-224,h,x-149,h-53,x+149,h-53,x+224,h],'#0a1724',1,true);
     path([x-224,h,x-149,h-53,x+149,h-53,x+224,h],'#667a84',4);
-    text('K  /  07     •     PULSE   ∞',x,h-25,15,ice,'center');
+    if(combat){
+      const primary=weaponSlot(combat,combat.primary);
+      text('K  /  07   •   '+primary.name+'   '+primary.ammo,x,h-25,15,ice,'center',314);
+    }else text('K  /  07     •     PULSE   ∞',x,h-25,15,ice,'center');
   }
   function event(e,tick){
-    if(e.type==='hit') hit=tick;
+    if(e.type==='hit'){hit=tick;hitId=e.id;}
+    if(e.type==='unavailable') reject={tick,message:e.name.toUpperCase()};
+    if(e.type==='pickup') pickup=combatNotice(e,tick);
+    if(e.type==='destroy'&&e.name) down=combatNotice(e,tick);
     if(e.type==='destroy') kill=tick;
     if(e.type==='impact') damage=tick;
     if(e.type==='discover'||e.type==='checkpoint')
       notice={tick,message:(e.type==='discover'?'FOUND   ':'PASSED   ')+e.name.toUpperCase()};
   }
+  function operation(g,objective,focus,region) {
+    const a=g.combat;
+    const guidance=g.waypoint||objective;
+    const card=guidance?121:76;
+    box(27,26,264,card);
+    text((OPERATIONS[g.mode]?.[0]||'Free flight').toUpperCase(),42,47,16,white,'left',232);
+    if(a.total)text('TARGETS  '+a.destroyed+'/'+a.total,42,74,14,ice);
+    else text('SITES   '+g.discovered.length,42,74,14,ice);
+    text(g.route.length?'GATES  '+g.progress+' / '+g.route.length:region.toUpperCase(),275,74,13,ice,'right',122);
+    if(guidance){
+      const {bearing,distance}=course(g.pos,guidance.pos);
+      const color=g.waypoint?ice:amber;
+      path([42,90,275,90],'#bdedff45');
+      text((g.waypoint?'MARK   ':'')+guidance.name.toUpperCase(),42,108,14,color,'left',230);
+      text('BRG  '+bearing,42,131,13);
+      text(distance,275,131,13,white,'right');
+    }
+    let top=card+35;
+    if(focus){
+      const locked=a.lock>=1;
+      const lockColor=locked?pickupColor:ice;
+      const armed=hostile(focus);
+      const tint=g.tick-hit<16&&hitId===focus.id?white:armed?hostileColor:contactColor;
+      const extra=armed?(focus.maxShield?46:23):0;
+      box(27,top,264,82+extra);
+      text(focus.name.toUpperCase(),42,top+20,14,tint,'left',155);
+      text(range(Math.hypot(...g.pos.map((v,i)=>focus.pos[i]-v))),275,top+20,13,white,'right');
+      if(armed){
+        text(affiliation(focus),42,top+42,13,hostileColor,'left',162);
+        text(focus.state.toUpperCase(),275,top+42,13,white,'right',65);
+        if(focus.maxShield){
+          text('SHIELD '+focus.shield+' / '+focus.maxShield,42,top+65,13,ice);
+          c.fillStyle='#385063';c.fillRect(166,top+62,109,5);
+          c.fillStyle=ice;c.fillRect(166,top+62,109*focus.shield/focus.maxShield,5);
+        }
+        top+=extra;
+      }
+      text('HP '+focus.hp+' / '+focus.maxHp,42,top+46,14,white);
+      text(lockReadout(a),275,top+46,14,lockColor,'right');
+      for(const [start,fraction,color] of [[42,focus.hp/focus.maxHp,tint],[166,a.lock,lockColor]]){
+        c.fillStyle='#385063';c.fillRect(start,top+60,109,5);
+        c.fillStyle=color;c.fillRect(start,top+60,109*fraction,5);
+      }
+      top+=90;
+    }
+    for(const item of [pickup,down,notice]){
+      if(!item||g.tick-item.tick>=2*HZ)continue;
+      box(27,top,264,30);
+      text(item.message,42,top+16,14,item.color||amber,'left',231);
+      top+=36;
+    }
+    return top;
+  }
+
+  function loadout(g,opts,altitude) {
+    const a=g.combat;
+    const show=opts.secondaryHUD!==false;
+    const weapon=weaponSlot(a,a.primary);
+    const right=w-42,left=w-286,top=h-(show?193:166);
+    box(left,top,259,h-26-top);
+    text(Math.round(g.speed),left+15,top+26,25);
+    text('M/S',left+78,top+30,13,ice);
+    text('THR '+Math.round(g.throttle*100)+'%',right,top+29,14,white,'right');
+    text('ALT '+Math.round(g.pos[1])+' M',left+15,top+52,14);
+    text('AGL '+Math.round(altitude)+' M',right,top+52,14,altitude<36?amber:white,'right');
+    path([left+15,top+68,right,top+68],'#bdedff55');
+    function row(slot,y,label){
+      const color=slot.empty?contactColor:slot.tint;
+      text(label,left+15,y,12,ice);
+      text(slot.name,left+48,y,label==='PRI'?15:13,slot.empty?contactColor:white,'left',150);
+      text(slot.ammo,right,y,slot.id===1?23:17,color,'right');
+    }
+    row(weapon,top+87,'PRI');
+    if(show)row(weaponSlot(a,a.secondary),top+114,'SEC');
+    // Dim keys are unavailable. Red indicates an empty magazine.
+    for(let i=1;i<=7;i++){
+      const px=left+15+(i-1)*33;
+      const selected=i===a.primary;
+      const available=a.unlocked[i];
+      const empty=i!==1&&available&&!a.ammo[i];
+      c.fillStyle=selected?weapon.tint:available?'#305562':'#162e3a';
+      c.fillRect(px,h-58,30,21);
+      text(String(i),px+15,h-47,14,selected?'#071525':empty?contactColor:available?white:'#9aadb1','center');
+      if(show&&i===a.secondary)path([px,h-35,px+30,h-35],ice,2.5);
+    }
+    if(reject&&g.tick-reject.tick<1.5*HZ){
+      box(left,top-34,259,27);
+      text(reject.message,left+15,top-20,13,amber,'left',228);
+    }else if((a.primary===5||show&&a.secondary===5)&&!focusTarget(a)){
+      box(right-138,top-34,153,27);
+      text('HUNTER  /  NO LOCK',right,top-20,12,amber,'right');
+    }
+    const boosts=[['GUARD',a.guardUntil,'#98c9ff'],['POWER',a.powerUntil,'#e0afff']];
+    for(const [i,[name,until,color]] of boosts.entries())if(until>g.tick){
+      const start=27+i*106;
+      const y=h-(a.maxHull?213:171);
+      box(start,y,100,31);
+      text(name+' '+Math.ceil((until-g.tick)/HZ)+'s',start+10,y+17,13,color);
+    }
+  }
+
+  // Two short ripples trace the shield at the edge of the canopy. They are
+  // driven by the impact tick, so hiding the panel never queues an animation.
+  function shieldRipple(age){
+    c.save();
+    c.globalAlpha=.72*(1-age/48);
+    for(const sign of [-1,1]){
+      for(const band of [0,1]){
+        const points=[];
+        for(let i=-12;i<=12;i++){
+          const phase=i*.97-age*.21;
+          const dent=(age*1.55+band*12+7*Math.sin(phase))*(1-i*i/144);
+          points.push(x+sign*(x-dent),y+i*h*.030);
+        }
+        path(points,band?'#80eeff':'#ff9974',band?2:5);
+      }
+    }
+    c.restore();
+  }
+
+  function trafficPanel(g,counts,nearest,forward) {
+    const left=w-239,right=w-42;
+    box(left,177,212,nearest?83:60);
+    text(g.combat.density.toUpperCase(),left+14,195,14,white);
+    text('6 KM',right,195,13,ice,'right');
+    trafficGlyph(path,left+19,219,5,true);
+    text('DOMINION '+pad(counts.hostile),left+30,219,13,hostileColor);
+    trafficGlyph(path,left+122,219,4,false);
+    text('UNION '+pad(counts.cargo),right,219,13,civilianColor,'right');
+    if(nearest){
+      const {bearing,distance}=course(g.pos,nearest.pos);
+      text((nearest.role||nearest.kind).toUpperCase(),left+14,243,13,white,'left',87);
+      text(bearing+'  '+distance,right,243,13,white,'right');
+    }
+    const alert=incomingContact(g,forward);
+    if(alert){
+      const {bearing,distance}=course(g.pos,alert.pos);
+      const top=nearest?269:246;
+      box(left,top,212,54);
+      path([left,top,left+212,top],hostileColor,3);
+      text('INCOMING  /  '+alert.kind.toUpperCase(),left+14,top+17,15,hostileColor);
+      text('BRG  '+bearing,left+14,top+39,13);
+      text(distance,right,top+39,13,white,'right');
+    }
+  }
+
   function draw(g,camera,cockpit,opts,fps) {
     setup();
     const [px,py,pz]=g.pos;
-    const forward=new Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+    const combat=g.combat;
+    const traffic=combat?.density&&combat.density!=='peaceful';
+    // Camera recoil must not affect closure calculations or the radar heading.
+    const orientation=traffic?new Quaternion().fromArray(g.q):camera.quaternion;
+    const forward=new Vector3(0,0,-1).applyQuaternion(orientation);
     const heading=Math.atan2(forward.x,-forward.z);
     const altitude=py-g.terrain.height(px,pz);
     const pending=g.targets.filter(t=>t.hp);
     const route=g.route||[],next=route[g.progress];
     const region=REGIONS[g.terrain.region?.(px,pz)]||'Cinder Reach';
-    const target=g.waypoint||next||pending[0];
-    const nav=target&&!target.hp, color=g.waypoint?ice:amber;
+    const focus=focusTarget(combat);
+    const objective=combat?nextObjective(g):next||pending[0];
+    const target=g.waypoint||objective||focus;
+    const nav=target&&!target.hp;
+    const color=g.waypoint?ice:!objective&&hostile(focus)?hostileColor:amber;
     const active=target&&(opts.markers!==false||g.waypoint);
-    if(cockpit) canopy();
+    if(cockpit) canopy(combat);
     if(g.boosting&&opts.motion&&opts.effects){
       for(let i=0;i<48;i++){
         const a=i*2.4,r=.72+.52*((i*17+g.tick)%64)/64;
@@ -101,11 +266,12 @@ export function instruments(canvas) {
     const hot=g.tick-damage;
     if(hot<48&&opts.effects){
       c.strokeStyle='rgba(255,65,20,'+(.68-hot/75)+')';c.lineWidth=42;c.strokeRect(0,0,w,h);
+      if(combat&&opts.motion)shieldRipple(hot);
     }
     // Show the next live objective. Direction remains well defined on a return pass.
     if(active){
       const point=new Vector3().fromArray(target.pos);
-      const title=nav?target.name.toUpperCase():'D'+pad(target.id);
+      const title=nav||combat?target.name.toUpperCase():'D'+pad(target.id);
       const distance=point.distanceTo(new Vector3(px,py,pz));
       const body=point.clone().sub(camera.position).applyQuaternion(camera.quaternion.clone().invert());
       point.project(camera);
@@ -114,14 +280,17 @@ export function instruments(canvas) {
         const radius=target.radius||12;
         const r=Math.min(114,Math.max(32,10+radius*y/(-body.z*Math.tan(camera.fov*Math.PI/360))));
         for(const a of [-1,1])for(const b of [-1,1]){
+          if(combat&&Math.hypot(u+a*r-x,v+b*r-y)<36)continue;
           const corner=[u+a*(r-12),v+b*r,u+a*r,v+b*r,u+a*r,v+b*(r-12)];
           path(corner,'#251e1f9c',4);path(corner,color,2);
         }
         // The nav panel already lists the destination and bearing. Keep
         // long landmark names away from the gunsight.
-        const label=nav?range(distance):title+'   '+range(distance);
-        text(label,u,Math.max(78,v-r-16),14,white,'center');
-        if(!nav)for(let i=0;i<3;i++){
+        const label=nav||combat?range(distance):title+'   '+range(distance);
+        const baseline=Math.max(78,v-r-16);
+        if(!combat||Math.abs(u-x)>65||Math.abs(baseline-y)>35)
+          text(label,u,baseline,14,white,'center');
+        if(!nav&&!combat)for(let i=0;i<3;i++){
           c.fillStyle=i<target.hp?amber:dark;
           c.fillRect(u-20+14*i,v+r+7,12,4);
         }
@@ -130,7 +299,19 @@ export function instruments(canvas) {
         c.save();c.translate(x,y);c.rotate(angle);c.translate(126,0);
         path([15,0,-10,-11,-5,0,-10,11],color,1,true);
         c.restore();
-        if(!nav)text(title+'  '+range(distance),x,y+164,15,color,'center');
+        if(!nav&&!combat)text(title+'  '+range(distance),x,y+164,15,color,'center');
+      }
+    }
+    if(focus&&opts.markers!==false){
+      const p=new Vector3().fromArray(focus.pos).project(camera);
+      if(p.z>=-1&&p.z<=1){
+        const u=x*(1+p.x),v=y*(1-p.y);
+        const tint=combat.lock>=1?pickupColor:hostile(focus)?hostileColor:contactColor;
+        for(const sign of [-1,1]){
+          if(Math.hypot(u+sign*30-x,v-y)<29)continue;
+          const chevron=[u+sign*34,v-7,u+sign*26,v,u+sign*34,v+7];
+          path(chevron,'#081a27',4);path(chevron,tint,2);
+        }
       }
     }
     c.save();
@@ -143,27 +324,33 @@ export function instruments(canvas) {
     }
     circle(0,0,3,'#03202e',2);circle(0,0,2,white,1,true);
     c.restore();
-    if(g.tick-kill<88) text('DRONE DOWN',x,y+97,17,amber,'center');
-    const training=g.mode==='training',scanning=g.mode==='survey'||g.mode==='impact';
-    const card=nav?145:g.visited?94:68;
-    box(27,26,250,card);
-    const count=training?'DRONES   '+(5-pending.length)+' / 5':next?
-      (scanning?'SCANS':'GATES')+'   '+g.progress+' / '+route.length:'FREE FLIGHT';
-    text(count,42,46,15,ice);
-    if(g.remaining>0){
-      const secs=Math.ceil(g.remaining);
-      text(pad(secs/60)+':'+pad(secs%60),261,46,16,white,'right');
-    }
-    text(region.toUpperCase(),42,73,17);
-    if(g.visited)text('REGIONS  '+g.visited.length+'/5     SITES  '+g.discovered.length,42,99,13,ice);
-    if(nav){
-      const {distance,bearing}=course(g.pos,target.pos);
-      text((g.waypoint?'MARK   ':'')+target.name.toUpperCase(),42,126,14,color);
-      text('BRG '+bearing+'    '+distance,42,150,14);
-    }
-    if(notice&&g.tick-notice.tick<2*HZ){
-      box(27,card+35,250,34);
-      text(notice.message,42,card+53,13,amber);
+    const training=g.mode==='training';
+    let fpsY;
+    if(combat)fpsY=operation(g,objective,focus,region)+15;
+    else{
+      if(g.tick-kill<88) text('DRONE DOWN',x,y+97,17,amber,'center');
+      const scanning=g.mode==='survey'||g.mode==='impact';
+      const card=nav?145:g.visited?94:68;
+      box(27,26,250,card);
+      const count=training?'DRONES   '+(5-pending.length)+' / 5':next?
+        (scanning?'SCANS':'GATES')+'   '+g.progress+' / '+route.length:'FREE FLIGHT';
+      text(count,42,46,15,ice);
+      if(g.remaining>0){
+        const secs=Math.ceil(g.remaining);
+        text(pad(secs/60)+':'+pad(secs%60),261,46,16,white,'right');
+      }
+      text(region.toUpperCase(),42,73,17);
+      if(g.visited)text('REGIONS  '+g.visited.length+'/5     SITES  '+g.discovered.length,42,99,13,ice);
+      if(nav){
+        const {distance,bearing}=course(g.pos,target.pos);
+        text((g.waypoint?'MARK   ':'')+target.name.toUpperCase(),42,126,14,color);
+        text('BRG '+bearing+'    '+distance,42,150,14);
+      }
+      if(notice&&g.tick-notice.tick<2*HZ){
+        box(27,card+35,250,34);
+        text(notice.message,42,card+53,13,amber);
+      }
+      fpsY=card+86;
     }
     box(x-109,26,218,39);
     text('HDG   '+degrees(heading),x,46,16,white,'center');
@@ -176,31 +363,66 @@ export function instruments(canvas) {
     circle(cx,cy,37,'#85e3ed4b');
     path([cx-55,cy,cx+55,cy],'#85e3ed42');
     path([cx-36,cy-54,cx,cy,cx+36,cy-54],'#85e3ed6a');
-    function radar(pos,size,tint,limit=false){
+    function radar(pos,size,tint,limit=false,shape='dot'){
       const dx=pos[0]-px,dz=pos[2]-pz,theta=Math.atan2(dx,-dz)-heading;
-      const d=Math.hypot(dx,dz)/(training?48:100);
+      let d=Math.hypot(dx,dz)/(training?48:100);
       if(limit&&d>60)return;
-      circle(cx+Math.min(60,d)*Math.sin(theta),cy-Math.min(60,d)*Math.cos(theta),size,tint,1,true);
+      // Give close passes more space on the traffic scope. The reference
+      // circle represents 2 km and the outer contacts still stop at 6 km.
+      if(traffic)d=d<=20?d*1.85:37+(d-20)*23/40;
+      const x=cx+Math.min(60,d)*Math.sin(theta),y=cy-Math.min(60,d)*Math.cos(theta);
+      if(shape==='plus'){
+        path([x-size,y,x+size,y],tint,2);
+        path([x,y-size,x,y+size],tint,2);
+      }else if(shape==='dot')circle(x,y,size,tint,1,true);
+      else if(shape==='ring')circle(x,y,size,tint,2);
+      else trafficGlyph(path,x,y,size,shape==='hostile');
+      return true;
     }
     if(!training)for(const site of g.sites||[]){
       if(Math.abs(site.x-px)<=6000&&Math.abs(site.z-pz)<=6000)
         radar(site.pos,2.5,g.discovered.includes(site.id)?'#7bf0a9':'#c9d6d9',true);
     }
     for(const t of pending)radar(t.pos,t===target?5:3,t===target?amber:'#ff7747');
-    if(next)radar(next.pos,5,amber);
-    if(g.waypoint)radar(g.waypoint.pos,5,ice);
+    if(combat){
+      for(const obj of combat.objects)if(obj.hp>0&&!hostile(obj))radar(obj.pos,3,contactColor,true);
+      for(const p of combat.pickups)if(!p.taken)radar(p.pos,4,pickupColor,true,'plus');
+      if(traffic){
+        let nearest,closest=Infinity;
+        const counts={hostile:0,cargo:0};
+        for(const f of combat.freighters)if(radar(f.pos,4,civilianColor,true,'cargo'))counts.cargo++;
+        for(const t of combat.objects){
+          if(!t.hp||!hostile(t)||!radar(t.pos,5,hostileColor,true,'hostile'))continue;
+          counts.hostile++;
+          const d=(t.pos[0]-px)**2+(t.pos[1]-py)**2+(t.pos[2]-pz)**2;
+          if(d<closest){closest=d;nearest=t;}
+        }
+        trafficPanel(g,counts,nearest,forward);
+      }
+      if(focus)radar(focus.pos,hostile(focus)?8:4,combat.lock>=1?pickupColor:contactColor,false,hostile(focus)?'ring':'dot');
+      if(objective)radar(objective.pos,hostile(objective)?10:5,amber,false,hostile(objective)?'ring':'dot');
+    }else if(next)radar(next.pos,5,amber);
+    if(g.waypoint)radar(g.waypoint.pos,traffic?9:5,ice,false,traffic?'ring':'dot');
     path([cx,cy-9,cx-6,cy+7,cx,cy+4,cx+6,cy+7],ice,1,true);
-    box(27,h-132,206,106);
-    bar('SHIELD',g.shield,43,h-111,ice);
+    const hullRow=combat?.maxHull?42:0;
+    box(27,h-132-hullRow,206,106+hullRow);
+    bar('SHIELD',g.shield,43,h-111-hullRow,ice);
+    if(hullRow){
+      const hull=100*combat.hull/combat.maxHull;
+      bar('HULL',hull,43,h-111,hull<35?hostileColor:white);
+    }
     bar(g.overheat?'COOLING':'BURNER',g.fuel,43,h-69,amber);
-    box(w-240,h-132,213,106);
-    text(Math.round(g.speed),w-222,h-105,26,white);
-    text('M/S',w-157,h-102,14,ice);
-    text('THR '+Math.round(g.throttle*100)+'%',w-42,h-103,14,white,'right');
-    text('ALT '+Math.round(py)+' M',w-222,h-73,14);
-    text('AGL '+Math.round(altitude)+' M',w-42,h-73,14,altitude<36?amber:white,'right');
-    text('PULSE CANNON    ∞',w-222,h-46,15,ice);
-    if(opts.fps)text(Math.round(fps)+' FPS',29,card+86);
+    if(combat)loadout(g,opts,altitude);
+    else{
+      box(w-240,h-132,213,106);
+      text(Math.round(g.speed),w-222,h-105,26,white);
+      text('M/S',w-157,h-102,14,ice);
+      text('THR '+Math.round(g.throttle*100)+'%',w-42,h-103,14,white,'right');
+      text('ALT '+Math.round(py)+' M',w-222,h-73,14);
+      text('AGL '+Math.round(altitude)+' M',w-42,h-73,14,altitude<36?amber:white,'right');
+      text('PULSE CANNON    ∞',w-222,h-46,15,ice);
+    }
+    if(opts.fps)text(Math.round(fps)+' FPS',29,fpsY);
     const margin=Math.min((g.terrain.extent||LIMITS.extent)-Math.max(Math.abs(px),Math.abs(pz)),LIMITS.ceiling-py);
     const ahead=g.pos.map((n,i)=>n+forward.getComponent(i)*g.speed*1.4);
     const hazard=margin<Math.max(750,g.speed*3)?'BOUNDARY  /  TURN BACK':

@@ -1,0 +1,32 @@
+{
+  "chromium": "151.0.7922.34",
+  "deaths": [
+    612,
+    639,
+    639
+  ],
+  "errors": [],
+  "flights": {},
+  "inputs": "Pulse and paused photo controls on a straight Hammer pass",
+  "kills": 3,
+  "offline": true,
+  "renderer": "SwiftShader",
+  "screenshots": {
+    "detonation.jpg": "ba6535d41eb0ed7b038e3af139aff5208b48973a09348568462a93179f93ac77"
+  },
+  "status": "PASS",
+  "tick": 691,
+  "unexpectedRequests": [],
+  "view": {
+    "distance": 102,
+    "fov": 36,
+    "hidden": true,
+    "pitch": 4,
+    "yaw": 0
+  },
+  "viewport": {
+    "height": 576,
+    "width": 1024
+  },
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

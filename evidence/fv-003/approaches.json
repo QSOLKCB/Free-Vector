@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "seeds": 1000,
+  "departures": 9000,
+  "segments": 22000,
+  "required": 12000,
+  "layoutSha256": "0bd084d786858e651462474c4d713b2f29fe25c4b24024169b884f4f69b27f1e"
+}

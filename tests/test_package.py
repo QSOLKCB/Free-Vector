@@ -13,7 +13,7 @@ import unittest
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Free-Vector-v0.2.0-Offline.zip"
+NAME = "Free-Vector-v0.3.0-Offline.zip"
 
 
 class PackageTests(unittest.TestCase):
@@ -69,7 +69,7 @@ class PackageTests(unittest.TestCase):
         for name in ("LICENSE", "scripts/package_offline.py", "scripts/verify_vendor.py"):
             shutil.copyfile(ROOT / name, repo / name)
         shutil.copytree(ROOT / "vendor/three", repo / "vendor/three")
-        (repo / "package.json").write_text('{"version":"0.2.0"}')
+        shutil.copyfile(ROOT / "package.json", repo / "package.json")
         (repo / "index.html").write_text(
             '<head><link rel="stylesheet" href="./style.css"></head>'
             '<script type="module" src="./src/main.js"></script>')

@@ -59,6 +59,7 @@ def fly(browser, base, report):
     page.get_by_role("button", name="Apply", exact=True).click()
     page.click("#done")
     page.click("#free")
+    page.select_option("#density", "peaceful")
     page.click("#launch")
     report["initialSpeed"] = page.evaluate("flightReport().speed")
     page.keyboard.down("w")

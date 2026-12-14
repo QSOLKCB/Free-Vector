@@ -6,6 +6,7 @@ import { labEnabled, REFERENCE } from './lab.js';
 import { textureBytes } from './diagnostics.js';
 import { createSky } from './sky.js';
 import { PULSE, HZ } from './sim.js';
+import { createCombatView } from './combat-view.js';
 import { createShip } from './ship.js';
 
 const V = T.Vector3;
@@ -150,6 +151,8 @@ export function createView(canvas) {
   const glow=glowMap();
   scene.add(ship.group);
   const bursts=burstPool(scene,glow);
+  let arsenal;
+  const arm=()=>arsenal??=createCombatView(scene,glow);
   function pool(template,n) {
     return Array.from({length:n},()=>{
       const m=template.clone();
@@ -164,7 +167,10 @@ export function createView(canvas) {
   let terrain,world,settlements,flashAt=-100,impactAt=-100,layout;
   const palette=[0xe9916f,0xc1c0ce,0x9cddd2,0xffdaa3].map(c=>new T.Color(c));
   const peach=new T.Color(0xf1bda0), tint=new T.Color(), trail=new V();
-  let previousTime;
+  const directionRotation=new T.Quaternion();
+  const orbitAngles=new T.Euler(0,0,0,'YXZ');
+  let previousTime,previousView,boxes,sites;
+  let recoilAt=-100,recoil=0;
   const gates=Array.from({length:3},(_,i)=>{
     const group=new T.Group();
     const rim=new T.MeshBasicMaterial({transparent:true,depthWrite:false});
@@ -191,31 +197,55 @@ export function createView(canvas) {
   }
   function reset(){
     bursts.clear();
+    arsenal?.reset();
+    recoilAt=-100;
+    recoil=0;
     previousTime=undefined;
     flashAt=impactAt=-100;
     light.intensity=0;
   }
-  function event(e,tick){
+  function event(e,tick,g){
     if(e.type==='impact') impactAt=tick;
+    if(g.combat){
+      arm().event(e,tick);
+      if(e.type==='fire'||e.type==='destroy'||e.type==='blast'){
+        const kick=e.type==='fire'?[0,.1,.08,.38,.5,.32,.66,.92][e.weapon]:
+          Math.max(0,1-base.fromArray(e.pos).distanceTo(direction.fromArray(g.pos))/950);
+        if(kick>recoil*(1-(tick-recoilAt)/30)) {recoil=kick;recoilAt=tick;}
+      }
+      return;
+    }
     if(e.type==='hit'||e.type==='destroy'){
       bursts.add(e.pos,tick,e.type==='destroy');
       light.position.fromArray(e.pos);
       flashAt=tick;
     }
   }
-  function draw(g,opts,menu,time,cockpit) {
+  function draw(g,opts,menu,time,cockpit,cinematic=false,photo=null) {
     const {quality,motion,bloom,effects}=opts;
     resize(quality);
     if(world!==g.terrain){
       terrain?.dispose();
       terrain=createLandscape(scene,g.terrain);
       world=g.terrain;
+    }
+    // A site can vanish while the underlying terrain stays resident.
+    if(boxes!==g.boxes||sites!==g.sites){
+      boxes=g.boxes;
+      sites=g.sites;
       settlements?.dispose();
-      settlements=g.sites?createSettlements(scene,g.terrain,g.sites,g.boxes):null;
+      settlements=sites?createSettlements(scene,g.terrain,sites,boxes):null;
+    }
+    if(!g.combat&&arsenal){
+      arsenal.dispose();
+      arsenal=undefined;
     }
     const p=g.profile??REFERENCE;
     const model=ship.group;
-    model.visible=menu||!cockpit;
+    model.visible=menu||!!photo||!cockpit;
+    const activeView=menu?'title':photo?'photo':cockpit?'cockpit':cinematic?'cinematic':'chase';
+    if(activeView!==previousView) previousTime=undefined;
+    previousView=activeView;
     const flow=motion?time:0;
     if(menu){
       camera.fov=60;
@@ -234,23 +264,47 @@ export function createView(canvas) {
       camera.fov=(labEnabled&&g.profile?p.fov:opts.fov) + (motion ? p.speedFx*Math.max(0,(g.speed-p.max)/32) : 0);
       camera.quaternion.copy(model.quaternion);
       camera.position.copy(model.position);
-      if(opts.shake&&motion&&g.tick-impactAt<36) {
-        camera.rotateZ(.026*Math.sin(g.tick*1.11)*(1-(g.tick-impactAt)/36));
-      }
-      if(!cockpit){
-        offset.set(0,p.chase*9.2/30,p.chase).multiplyScalar(1/Math.tan(camera.fov*Math.PI/360)*.61)
-          .applyQuaternion(model.quaternion);
-        // Damp only the camera offset. The position and weapons stay authoritative.
-        if(previousTime===undefined || !motion || !p.damping)trail.copy(offset);
-        else trail.lerp(offset,1-Math.exp(-Math.max(0,time-previousTime)/p.damping));
-        previousTime=time;
-        if(trail.dot(offset)<.5*offset.lengthSq())trail.copy(offset);
-        const back=base.copy(camera.position).add(trail);
-        const t=obstacle(g,g.pos,back.toArray(),1);
-        if(t!==null) {
-          // Never allow a ridge to lie between the pilot and the camera.
+      if(photo){
+        // The pilot's local frame makes orbit usable during inverted flight.
+        const rad=Math.PI/180;
+        camera.fov=photo.fov;
+        camera.quaternion.multiply(directionRotation.setFromEuler(
+          orbitAngles.set(-photo.pitch*rad,photo.yaw*rad,0,'YXZ')));
+        offset.set(0,0,photo.distance).applyQuaternion(camera.quaternion);
+        const t=obstacle(g,g.pos,base.copy(camera.position).add(offset).toArray(),1);
+        const distance=t===null?photo.distance:Math.max(0,t*photo.distance-.25);
+        if(distance<11){
           model.visible=false;
-        } else camera.position.add(trail);
+        }else{
+          camera.position.addScaledVector(offset,distance/photo.distance);
+          // Frame the ship below centre with room for effects and sky.
+          camera.rotateX(photo.fov*rad*.14);
+        }
+      }else{
+        if(opts.shake&&motion){
+          if(g.tick-impactAt<36) camera.rotateZ(.026*Math.sin(g.tick*1.11)*(1-(g.tick-impactAt)/36));
+          if(g.tick-recoilAt<30){
+            const age=g.tick-recoilAt;
+            const amount=recoil*(1-age/30)**2;
+            camera.rotateZ(.021*amount*Math.sin(age*1.7));
+            camera.rotateX(.011*amount*Math.cos(age*.56));
+          }
+        }
+        if(!cockpit){
+          const shoulder=cinematic&&motion ? -g.axes[1]*4+g.axes[2]*2 : 0;
+          const distance=cinematic?p.chase*1.44:p.chase;
+          offset.set(shoulder,distance*(cinematic?.255:9.2/30),distance)
+            .multiplyScalar(1/Math.tan(camera.fov*Math.PI/360)*.61).applyQuaternion(model.quaternion);
+          // Ease the offset, keeping steering and the sight on the pilot's heading.
+          const damping=cinematic?Math.max(p.damping,.095):p.damping;
+          if(previousTime===undefined||!motion||!damping) trail.copy(offset);
+          else trail.lerp(offset,1-Math.exp(-Math.max(0,time-previousTime)/damping));
+          previousTime=time;
+          if(trail.dot(offset)<.5*offset.lengthSq())trail.copy(offset);
+          const back=base.copy(camera.position).add(trail);
+          if(obstacle(g,g.pos,back.toArray(),1)!==null) model.visible=false;
+          else camera.position.add(trail);
+        }
       }
     }
     ship.update(flow, !menu&&g.boosting, menu?190:g.speed,bloom&&p.glow);
@@ -265,7 +319,7 @@ export function createView(canvas) {
     });
     bolts.forEach((m,i)=>{
       const shot=g.shots[i];
-      m.visible=!menu&&!!shot;
+      m.visible=!menu&&!g.combat&&!!shot;
       if(!m.visible) return;
       m.position.fromArray(shot.pos);
       m.quaternion.setFromUnitVectors(zAxis,direction.fromArray(shot.vel).normalize());
@@ -279,7 +333,8 @@ export function createView(canvas) {
       if(!model.visible&&dist<70) m.visible=false;
     });
     light.intensity=effects?Math.max(0,950-(g.tick-flashAt)*33):0;
-    bursts.update(g.tick,camera,effects);
+    if(g.combat)arm().draw(g,camera,opts);
+    else bursts.update(g.tick,camera,effects);
     gates.forEach(({group,rim,field,beacon},i)=>{
       const gate=g.route?.[g.progress+i];
       group.visible=!!gate&&!menu&&opts.markers!==false;
@@ -304,6 +359,6 @@ export function createView(canvas) {
   }
   return { draw, camera, reset, event, stats:()=>({
     ...renderer.info.memory, calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,
-    textureBytes:textureBytes(scene),terrain:terrain?.stats(),structures:settlements?.stats(),
+    textureBytes:textureBytes(scene),terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats(),
   }) };
 }

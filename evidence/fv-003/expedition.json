@@ -1,0 +1,3492 @@
+{
+  "chromium": "151.0.7922.34",
+  "courses": {
+    "circuit": {
+      "boosted": true,
+      "crossings": [
+        {
+          "clearance": 110,
+          "pos": [
+            14000,
+            690,
+            -10613.671874999894
+          ],
+          "progress": 1,
+          "region": "iron",
+          "speed": 620,
+          "tick": 316
+        },
+        {
+          "clearance": 110,
+          "pos": [
+            13567.53225887542,
+            690,
+            -12005.008932569759
+          ],
+          "progress": 2,
+          "region": "iron",
+          "speed": 620,
+          "tick": 598
+        },
+        {
+          "clearance": 144.8820306444926,
+          "pos": [
+            13601.925267543942,
+            690,
+            -13174.230855835394
+          ],
+          "progress": 3,
+          "region": "iron",
+          "speed": 330,
+          "tick": 906
+        },
+        {
+          "clearance": 202.94045780936847,
+          "pos": [
+            14218.400963004886,
+            690,
+            -14334.36219339349
+          ],
+          "progress": 4,
+          "region": "iron",
+          "speed": 504.4583333333313,
+          "tick": 1244
+        },
+        {
+          "clearance": 110,
+          "pos": [
+            14566.474056711948,
+            690,
+            -15663.114710710806
+          ],
+          "progress": 5,
+          "region": "iron",
+          "speed": 620,
+          "tick": 1664
+        },
+        {
+          "clearance": 110,
+          "pos": [
+            14124.844862120879,
+            690,
+            -16868.48637958085
+          ],
+          "progress": 6,
+          "region": "iron",
+          "speed": 330,
+          "tick": 2024
+        },
+        {
+          "clearance": 110,
+          "pos": [
+            12943.78088717199,
+            690,
+            -17689.214385945666
+          ],
+          "progress": 7,
+          "region": "iron",
+          "speed": 336.0416666666663,
+          "tick": 2384
+        },
+        {
+          "clearance": 110,
+          "pos": [
+            11503.617556237486,
+            690,
+            -17701.031506089923
+          ],
+          "progress": 8,
+          "region": "iron",
+          "speed": 572.9999999999991,
+          "tick": 2790
+        },
+        {
+          "clearance": 110,
+          "pos": [
+            10460.223944002744,
+            690,
+            -16660.44783499543
+          ],
+          "progress": 9,
+          "region": "iron",
+          "speed": 620,
+          "tick": 3234
+        },
+        {
+          "clearance": 211.7841079452155,
+          "pos": [
+            10146.839304857298,
+            690,
+            -15286.421601070115
+          ],
+          "progress": 10,
+          "region": "iron",
+          "speed": 330,
+          "tick": 3630
+        },
+        {
+          "clearance": 214.31516866096,
+          "pos": [
+            10700.515876234676,
+            690,
+            -14199.04605347912
+          ],
+          "progress": 11,
+          "region": "iron",
+          "speed": 428.08333333333206,
+          "tick": 3918
+        }
+      ],
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 214.31516866096,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [
+          "pad",
+          "refinery",
+          "viaduct",
+          "foundry",
+          "dish",
+          "mine",
+          "outpost",
+          "defence",
+          "relay",
+          "yard"
+        ],
+        "fuel": 6.53333333333333,
+        "hudHidden": false,
+        "mode": "circuit",
+        "photo": null,
+        "pos": [
+          10700.515876234676,
+          690,
+          -14199.04605347912
+        ],
+        "progress": 11,
+        "projectiles": [],
+        "q": [
+          0,
+          0.9719988705505153,
+          0,
+          -0.23498552221046007
+        ],
+        "quality": "retro",
+        "reason": "All gates crossed in order",
+        "region": "iron",
+        "route": [
+          {
+            "id": "circuit-0",
+            "name": "Gate 1",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              14000,
+              690,
+              -10600
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-1",
+            "name": "Gate 2",
+            "normal": [
+              -0.2940858488375231,
+              0,
+              -0.95577900872195
+            ],
+            "pos": [
+              13600,
+              690,
+              -11900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-2",
+            "name": "Gate 3",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              13600,
+              690,
+              -13100
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-3",
+            "name": "Gate 4",
+            "normal": [
+              0.4472135954999579,
+              0,
+              -0.8944271909999159
+            ],
+            "pos": [
+              14200,
+              690,
+              -14300
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-4",
+            "name": "Gate 5",
+            "normal": [
+              0.2599734734478726,
+              0,
+              -0.9656157585206696
+            ],
+            "pos": [
+              14550,
+              690,
+              -15600
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-5",
+            "name": "Gate 6",
+            "normal": [
+              -0.3162277660168379,
+              0,
+              -0.9486832980505138
+            ],
+            "pos": [
+              14150,
+              690,
+              -16800
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-6",
+            "name": "Gate 7",
+            "normal": [
+              -0.8041761414663254,
+              0,
+              -0.5943910610838058
+            ],
+            "pos": [
+              13000,
+              690,
+              -17650
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-7",
+            "name": "Gate 8",
+            "normal": [
+              -0.9993628543475496,
+              0,
+              -0.03569153051241249
+            ],
+            "pos": [
+              11600,
+              690,
+              -17700
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-8",
+            "name": "Gate 9",
+            "normal": [
+              -0.7399400733959438,
+              0,
+              0.6726727939963125
+            ],
+            "pos": [
+              10500,
+              690,
+              -16700
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-9",
+            "name": "Gate 10",
+            "normal": [
+              -0.24253562503633294,
+              0,
+              0.9701425001453318
+            ],
+            "pos": [
+              10150,
+              690,
+              -15300
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-10",
+            "name": "Gate 11",
+            "normal": [
+              0.447213595499958,
+              0,
+              0.894427190999916
+            ],
+            "pos": [
+              10700,
+              690,
+              -14200
+            ],
+            "radius": 120
+          }
+        ],
+        "ruleset": 2,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 428.08333333333206,
+        "stats": {
+          "calls": 49,
+          "combat": null,
+          "geometries": 78,
+          "structures": {
+            "siteTriangles": 9332,
+            "sites": 9,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 2135.7999999709427,
+            "builds": 1242,
+            "cache": {
+              "cacheBytes": 3416064,
+              "cacheChunks": 834,
+              "capacity": 1024,
+              "evicted": 344,
+              "hitRate": 0.9011427377251401,
+              "hits": 6334445,
+              "misses": 694902
+            },
+            "chunks": 81,
+            "disposed": 1151,
+            "geometryBytes": 3400800,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 10,
+            "transitionMs": 13.399999998509884
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 37949
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 3918,
+        "visited": [
+          "iron"
+        ],
+        "waypoint": null
+      },
+      "initial": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 110,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "circuit",
+        "photo": null,
+        "pos": [
+          14000,
+          690,
+          -9436.16666666665
+        ],
+        "progress": 0,
+        "projectiles": [],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "quality": "retro",
+        "reason": "",
+        "region": "iron",
+        "route": [
+          {
+            "id": "circuit-0",
+            "name": "Gate 1",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              14000,
+              690,
+              -10600
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-1",
+            "name": "Gate 2",
+            "normal": [
+              -0.2940858488375231,
+              0,
+              -0.95577900872195
+            ],
+            "pos": [
+              13600,
+              690,
+              -11900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-2",
+            "name": "Gate 3",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              13600,
+              690,
+              -13100
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-3",
+            "name": "Gate 4",
+            "normal": [
+              0.4472135954999579,
+              0,
+              -0.8944271909999159
+            ],
+            "pos": [
+              14200,
+              690,
+              -14300
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-4",
+            "name": "Gate 5",
+            "normal": [
+              0.2599734734478726,
+              0,
+              -0.9656157585206696
+            ],
+            "pos": [
+              14550,
+              690,
+              -15600
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-5",
+            "name": "Gate 6",
+            "normal": [
+              -0.3162277660168379,
+              0,
+              -0.9486832980505138
+            ],
+            "pos": [
+              14150,
+              690,
+              -16800
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-6",
+            "name": "Gate 7",
+            "normal": [
+              -0.8041761414663254,
+              0,
+              -0.5943910610838058
+            ],
+            "pos": [
+              13000,
+              690,
+              -17650
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-7",
+            "name": "Gate 8",
+            "normal": [
+              -0.9993628543475496,
+              0,
+              -0.03569153051241249
+            ],
+            "pos": [
+              11600,
+              690,
+              -17700
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-8",
+            "name": "Gate 9",
+            "normal": [
+              -0.7399400733959438,
+              0,
+              0.6726727939963125
+            ],
+            "pos": [
+              10500,
+              690,
+              -16700
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-9",
+            "name": "Gate 10",
+            "normal": [
+              -0.24253562503633294,
+              0,
+              0.9701425001453318
+            ],
+            "pos": [
+              10150,
+              690,
+              -15300
+            ],
+            "radius": 120
+          },
+          {
+            "id": "circuit-10",
+            "name": "Gate 11",
+            "normal": [
+              0.447213595499958,
+              0,
+              0.894427190999916
+            ],
+            "pos": [
+              10700,
+              690,
+              -14200
+            ],
+            "radius": 120
+          }
+        ],
+        "ruleset": 2,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 155,
+        "stats": {
+          "calls": 57,
+          "combat": null,
+          "geometries": 47,
+          "structures": {
+            "siteTriangles": 3200,
+            "sites": 3,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1841.3999999798834,
+            "builds": 964,
+            "cache": {
+              "cacheBytes": 3108864,
+              "cacheChunks": 759,
+              "capacity": 1024,
+              "evicted": 305,
+              "hitRate": 0.8914149349034481,
+              "hits": 4842584,
+              "misses": 589885
+            },
+            "chunks": 81,
+            "disposed": 883,
+            "geometryBytes": 2958000,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 0,
+            "transitionMs": 108.5
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 43641
+        },
+        "status": "flying",
+        "targets": [],
+        "throttle": 0.33962264150943394,
+        "tick": 28,
+        "visited": [
+          "iron"
+        ],
+        "waypoint": null
+      },
+      "mouse": [
+        [
+          316,
+          -151,
+          -0.0
+        ],
+        [
+          448,
+          1,
+          -0.0
+        ],
+        [
+          478,
+          -1,
+          -0.0
+        ],
+        [
+          508,
+          1,
+          -0.0
+        ],
+        [
+          538,
+          -1,
+          -0.0
+        ],
+        [
+          568,
+          1,
+          -0.0
+        ],
+        [
+          598,
+          165,
+          -0.0
+        ],
+        [
+          756,
+          -1,
+          -0.0
+        ],
+        [
+          786,
+          1,
+          -0.0
+        ],
+        [
+          816,
+          -1,
+          -0.0
+        ],
+        [
+          846,
+          1,
+          -0.0
+        ],
+        [
+          876,
+          -2,
+          -0.0
+        ],
+        [
+          906,
+          231,
+          -0.0
+        ],
+        [
+          1154,
+          1,
+          -0.0
+        ],
+        [
+          1184,
+          -1,
+          -0.0
+        ],
+        [
+          1214,
+          1,
+          -0.0
+        ],
+        [
+          1244,
+          -117,
+          -0.0
+        ],
+        [
+          1604,
+          1,
+          -0.0
+        ],
+        [
+          1634,
+          -1,
+          -0.0
+        ],
+        [
+          1664,
+          -304,
+          -0.0
+        ],
+        [
+          1724,
+          1,
+          -0.0
+        ],
+        [
+          1754,
+          -1,
+          -0.0
+        ],
+        [
+          1784,
+          1,
+          -0.0
+        ],
+        [
+          1844,
+          -1,
+          -0.0
+        ],
+        [
+          1904,
+          1,
+          -0.0
+        ],
+        [
+          1934,
+          -1,
+          -0.0
+        ],
+        [
+          1964,
+          1,
+          -0.0
+        ],
+        [
+          1994,
+          -1,
+          -0.0
+        ],
+        [
+          2024,
+          -306,
+          -0.0
+        ],
+        [
+          2234,
+          1,
+          -0.0
+        ],
+        [
+          2264,
+          -1,
+          -0.0
+        ],
+        [
+          2294,
+          1,
+          -0.0
+        ],
+        [
+          2324,
+          -1,
+          -0.0
+        ],
+        [
+          2354,
+          1,
+          -0.0
+        ],
+        [
+          2384,
+          -300,
+          -0.0
+        ],
+        [
+          2504,
+          -1,
+          -0.0
+        ],
+        [
+          2534,
+          1,
+          -0.0
+        ],
+        [
+          2564,
+          -1,
+          -0.0
+        ],
+        [
+          2594,
+          1,
+          -0.0
+        ],
+        [
+          2624,
+          -1,
+          -0.0
+        ],
+        [
+          2632,
+          1,
+          -0.0
+        ],
+        [
+          2634,
+          -1,
+          -0.0
+        ],
+        [
+          2636,
+          1,
+          -0.0
+        ],
+        [
+          2638,
+          -1,
+          -0.0
+        ],
+        [
+          2640,
+          1,
+          -0.0
+        ],
+        [
+          2642,
+          -1,
+          -0.0
+        ],
+        [
+          2644,
+          1,
+          -0.0
+        ],
+        [
+          2646,
+          -1,
+          -0.0
+        ],
+        [
+          2648,
+          1,
+          -0.0
+        ],
+        [
+          2650,
+          -1,
+          -0.0
+        ],
+        [
+          2652,
+          1,
+          -0.0
+        ],
+        [
+          2654,
+          -1,
+          -0.0
+        ],
+        [
+          2656,
+          1,
+          -0.0
+        ],
+        [
+          2668,
+          -1,
+          -0.0
+        ],
+        [
+          2698,
+          1,
+          -0.0
+        ],
+        [
+          2728,
+          -1,
+          -0.0
+        ],
+        [
+          2758,
+          1,
+          -0.0
+        ],
+        [
+          2768,
+          1,
+          -0.0
+        ],
+        [
+          2790,
+          -397,
+          -0.0
+        ],
+        [
+          2834,
+          -1,
+          -0.0
+        ],
+        [
+          2864,
+          1,
+          -0.0
+        ],
+        [
+          2894,
+          -1,
+          -0.0
+        ],
+        [
+          2924,
+          1,
+          -0.0
+        ],
+        [
+          2940,
+          -1,
+          -0.0
+        ],
+        [
+          2970,
+          1,
+          -0.0
+        ],
+        [
+          3000,
+          -1,
+          -0.0
+        ],
+        [
+          3030,
+          1,
+          -0.0
+        ],
+        [
+          3074,
+          -1,
+          -0.0
+        ],
+        [
+          3114,
+          1,
+          -0.0
+        ],
+        [
+          3140,
+          -1,
+          -0.0
+        ],
+        [
+          3148,
+          1,
+          -0.0
+        ],
+        [
+          3174,
+          -1,
+          -0.0
+        ],
+        [
+          3204,
+          1,
+          -0.0
+        ],
+        [
+          3234,
+          -282,
+          -0.0
+        ],
+        [
+          3362,
+          1,
+          -0.0
+        ],
+        [
+          3392,
+          -1,
+          -0.0
+        ],
+        [
+          3422,
+          1,
+          -0.0
+        ],
+        [
+          3462,
+          -1,
+          -0.0
+        ],
+        [
+          3492,
+          1,
+          -0.0
+        ],
+        [
+          3522,
+          -1,
+          -0.0
+        ],
+        [
+          3552,
+          1,
+          -0.0
+        ],
+        [
+          3582,
+          -1,
+          -0.0
+        ],
+        [
+          3606,
+          1,
+          -0.0
+        ],
+        [
+          3630,
+          -348,
+          -0.0
+        ],
+        [
+          3798,
+          -1,
+          -0.0
+        ],
+        [
+          3822,
+          1,
+          -0.0
+        ],
+        [
+          3834,
+          -1,
+          -0.0
+        ],
+        [
+          3850,
+          1,
+          -0.0
+        ],
+        [
+          3868,
+          -1,
+          -0.0
+        ],
+        [
+          3888,
+          1,
+          -0.0
+        ],
+        [
+          3910,
+          -2,
+          -0.0
+        ]
+      ],
+      "peakSpeed": 620
+    },
+    "impact": {
+      "boosted": true,
+      "crossings": [
+        {
+          "clearance": 432.27164587854634,
+          "pos": [
+            14000,
+            622,
+            15824.92604166668
+          ],
+          "progress": 1,
+          "region": "glass",
+          "speed": 620,
+          "tick": 258
+        },
+        {
+          "clearance": 475.0962449505697,
+          "pos": [
+            13385.405132133343,
+            622,
+            14212.413158490286
+          ],
+          "progress": 2,
+          "region": "glass",
+          "speed": 620,
+          "tick": 592
+        },
+        {
+          "clearance": 501.3288719755875,
+          "pos": [
+            14421.15899671995,
+            622,
+            12779.117750396525
+          ],
+          "progress": 3,
+          "region": "glass",
+          "speed": 620,
+          "tick": 1094
+        },
+        {
+          "clearance": 347.87831086655376,
+          "pos": [
+            15108.385774003262,
+            622,
+            11447.14366338717
+          ],
+          "progress": 4,
+          "region": "glass",
+          "speed": 330,
+          "tick": 1512
+        }
+      ],
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 347.87831086655376,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [
+          "quartz",
+          "hulk",
+          "ruin",
+          "prism"
+        ],
+        "fuel": 23.133333333333272,
+        "hudHidden": false,
+        "mode": "impact",
+        "photo": null,
+        "pos": [
+          15108.385774003262,
+          622,
+          11447.14366338717
+        ],
+        "progress": 4,
+        "projectiles": [],
+        "q": [
+          0,
+          -0.2357594763674532,
+          0,
+          0.9718114371126451
+        ],
+        "quality": "retro",
+        "reason": "Survey complete",
+        "region": "glass",
+        "route": [
+          {
+            "id": "quartz",
+            "name": "Opal Teeth",
+            "pos": [
+              14000,
+              622,
+              15670
+            ],
+            "radius": 200
+          },
+          {
+            "id": "hulk",
+            "name": "Lost Surveyor",
+            "pos": [
+              13350,
+              622,
+              14120
+            ],
+            "radius": 200
+          },
+          {
+            "id": "ruin",
+            "name": "Vacant Works",
+            "pos": [
+              14500,
+              622,
+              12670
+            ],
+            "radius": 200
+          },
+          {
+            "id": "prism",
+            "name": "Prism Needle",
+            "pos": [
+              15200,
+              622,
+              11270
+            ],
+            "radius": 200
+          }
+        ],
+        "ruleset": 2,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 330,
+        "stats": {
+          "calls": 51,
+          "combat": null,
+          "geometries": 75,
+          "structures": {
+            "siteTriangles": 3476,
+            "sites": 5,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 2686.899999946356,
+            "builds": 1902,
+            "cache": {
+              "cacheBytes": 3952640,
+              "cacheChunks": 965,
+              "capacity": 1024,
+              "evicted": 472,
+              "hitRate": 0.9115931149377134,
+              "hits": 9820331,
+              "misses": 952382
+            },
+            "chunks": 81,
+            "disposed": 1821,
+            "geometryBytes": 2958000,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 0,
+            "transitionMs": 3.5
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 40641
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 1512,
+        "visited": [
+          "glass"
+        ],
+        "waypoint": null
+      },
+      "initial": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 320,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "impact",
+        "photo": null,
+        "pos": [
+          14000,
+          622,
+          16733.8333333333
+        ],
+        "progress": 0,
+        "projectiles": [],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "quality": "retro",
+        "reason": "",
+        "region": "glass",
+        "route": [
+          {
+            "id": "quartz",
+            "name": "Opal Teeth",
+            "pos": [
+              14000,
+              622,
+              15670
+            ],
+            "radius": 200
+          },
+          {
+            "id": "hulk",
+            "name": "Lost Surveyor",
+            "pos": [
+              13350,
+              622,
+              14120
+            ],
+            "radius": 200
+          },
+          {
+            "id": "ruin",
+            "name": "Vacant Works",
+            "pos": [
+              14500,
+              622,
+              12670
+            ],
+            "radius": 200
+          },
+          {
+            "id": "prism",
+            "name": "Prism Needle",
+            "pos": [
+              15200,
+              622,
+              11270
+            ],
+            "radius": 200
+          }
+        ],
+        "ruleset": 2,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 155,
+        "stats": {
+          "calls": 58,
+          "combat": null,
+          "geometries": 46,
+          "structures": {
+            "siteTriangles": 3012,
+            "sites": 4,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 2604.099999960512,
+            "builds": 1798,
+            "cache": {
+              "cacheBytes": 3833856,
+              "cacheChunks": 936,
+              "capacity": 1024,
+              "evicted": 448,
+              "hitRate": 0.911734078140646,
+              "hits": 9299074,
+              "misses": 900253
+            },
+            "chunks": 81,
+            "disposed": 1707,
+            "geometryBytes": 3400800,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 10,
+            "transitionMs": 75.59999999776483
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 43397
+        },
+        "status": "flying",
+        "targets": [],
+        "throttle": 0.33962264150943394,
+        "tick": 28,
+        "visited": [
+          "glass"
+        ],
+        "waypoint": null
+      },
+      "mouse": [
+        [
+          258,
+          -182,
+          -0.0
+        ],
+        [
+          544,
+          -1,
+          -0.0
+        ],
+        [
+          568,
+          1,
+          -0.0
+        ],
+        [
+          592,
+          495,
+          -0.0
+        ],
+        [
+          1030,
+          -1,
+          -0.0
+        ],
+        [
+          1050,
+          1,
+          -0.0
+        ],
+        [
+          1064,
+          -1,
+          -0.0
+        ],
+        [
+          1094,
+          -74,
+          -0.0
+        ],
+        [
+          1316,
+          1,
+          -0.0
+        ],
+        [
+          1336,
+          -1,
+          -0.0
+        ],
+        [
+          1366,
+          1,
+          -0.0
+        ],
+        [
+          1386,
+          -1,
+          -0.0
+        ],
+        [
+          1416,
+          1,
+          -0.0
+        ],
+        [
+          1446,
+          -1,
+          -0.0
+        ],
+        [
+          1468,
+          1,
+          -0.0
+        ],
+        [
+          1486,
+          -1,
+          -0.0
+        ]
+      ],
+      "peakSpeed": 620
+    },
+    "rift": {
+      "boosted": true,
+      "crossings": [
+        {
+          "clearance": 205,
+          "pos": [
+            0,
+            205,
+            -5995.046875000058
+          ],
+          "progress": 1,
+          "region": "rift",
+          "speed": 620,
+          "tick": 343
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            -310.28910067954416,
+            205,
+            -7291.429498209742
+          ],
+          "progress": 2,
+          "region": "rift",
+          "speed": 620,
+          "tick": 601
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            -309.9136044020961,
+            205,
+            -8490.157594935577
+          ],
+          "progress": 3,
+          "region": "rift",
+          "speed": 330,
+          "tick": 909
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            244.19111127843604,
+            205,
+            -9813.979166550425
+          ],
+          "progress": 4,
+          "region": "rift",
+          "speed": 461.3749999999984,
+          "tick": 1281
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            530.1161684633452,
+            205,
+            -10939.458080376884
+          ],
+          "progress": 5,
+          "region": "rift",
+          "speed": 619.6666666666665,
+          "tick": 1655
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            169.83135770235853,
+            205,
+            -12340.090367378325
+          ],
+          "progress": 6,
+          "region": "rift",
+          "speed": 330,
+          "tick": 2053
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            -305.16496834834186,
+            205,
+            -13500.67397469325
+          ],
+          "progress": 7,
+          "region": "rift",
+          "speed": 426.12499999999875,
+          "tick": 2353
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            -304.8549685550091,
+            205,
+            -14771.155609137786
+          ],
+          "progress": 8,
+          "region": "rift",
+          "speed": 620,
+          "tick": 2743
+        },
+        {
+          "clearance": 205,
+          "pos": [
+            0.1508454017870855,
+            205,
+            -16100.679840506788
+          ],
+          "progress": 9,
+          "region": "rift",
+          "speed": 330,
+          "tick": 3141
+        }
+      ],
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 205,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [
+          "span",
+          "siphon"
+        ],
+        "fuel": 23.999999999999936,
+        "hudHidden": false,
+        "mode": "rift",
+        "photo": null,
+        "pos": [
+          0.1508454017870855,
+          205,
+          -16100.679840506788
+        ],
+        "progress": 9,
+        "projectiles": [],
+        "q": [
+          0,
+          -0.11275967065626141,
+          0,
+          0.9936222907491012
+        ],
+        "quality": "retro",
+        "reason": "All gates crossed in order",
+        "region": "rift",
+        "route": [
+          {
+            "id": "rift-0",
+            "name": "Gate 1",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              0,
+              205,
+              -5900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-1",
+            "name": "Gate 2",
+            "normal": [
+              -0.2176738730268767,
+              0,
+              -0.9760215597011569
+            ],
+            "pos": [
+              -310,
+              205,
+              -7290
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-2",
+            "name": "Gate 3",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              -310,
+              205,
+              -8480
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-3",
+            "name": "Gate 4",
+            "normal": [
+              0.38360632828318925,
+              0,
+              -0.9234967162373076
+            ],
+            "pos": [
+              230,
+              205,
+              -9780
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-4",
+            "name": "Gate 5",
+            "normal": [
+              0.2506621786980638,
+              0,
+              -0.9680746211787291
+            ],
+            "pos": [
+              520,
+              205,
+              -10900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-5",
+            "name": "Gate 6",
+            "normal": [
+              -0.23608964202178448,
+              0,
+              -0.9717312802056057
+            ],
+            "pos": [
+              175,
+              205,
+              -12320
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-6",
+            "name": "Gate 7",
+            "normal": [
+              -0.3767981292019328,
+              0,
+              -0.9262954009547514
+            ],
+            "pos": [
+              -305,
+              205,
+              -13500
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-7",
+            "name": "Gate 8",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              -305,
+              205,
+              -14750
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-8",
+            "name": "Gate 9",
+            "normal": [
+              0.22037175338038348,
+              0,
+              -0.975415957585304
+            ],
+            "pos": [
+              0,
+              205,
+              -16100
+            ],
+            "radius": 120
+          }
+        ],
+        "ruleset": 2,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 330,
+        "stats": {
+          "calls": 58,
+          "combat": null,
+          "geometries": 79,
+          "structures": {
+            "siteTriangles": 1388,
+            "sites": 2,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 2500.099999960512,
+            "builds": 1626,
+            "cache": {
+              "cacheBytes": 3682304,
+              "cacheChunks": 899,
+              "capacity": 1024,
+              "evicted": 367,
+              "hitRate": 0.9126099112254444,
+              "hits": 8418361,
+              "misses": 806129
+            },
+            "chunks": 81,
+            "disposed": 1536,
+            "geometryBytes": 3376800,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 9,
+            "transitionMs": 4.399999998509884
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 50609
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 3141,
+        "visited": [
+          "rift"
+        ],
+        "waypoint": null
+      },
+      "initial": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 205,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "rift",
+        "photo": null,
+        "pos": [
+          0,
+          205,
+          -4719.375000000005
+        ],
+        "progress": 0,
+        "projectiles": [],
+        "q": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "quality": "retro",
+        "reason": "",
+        "region": "rift",
+        "route": [
+          {
+            "id": "rift-0",
+            "name": "Gate 1",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              0,
+              205,
+              -5900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-1",
+            "name": "Gate 2",
+            "normal": [
+              -0.2176738730268767,
+              0,
+              -0.9760215597011569
+            ],
+            "pos": [
+              -310,
+              205,
+              -7290
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-2",
+            "name": "Gate 3",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              -310,
+              205,
+              -8480
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-3",
+            "name": "Gate 4",
+            "normal": [
+              0.38360632828318925,
+              0,
+              -0.9234967162373076
+            ],
+            "pos": [
+              230,
+              205,
+              -9780
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-4",
+            "name": "Gate 5",
+            "normal": [
+              0.2506621786980638,
+              0,
+              -0.9680746211787291
+            ],
+            "pos": [
+              520,
+              205,
+              -10900
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-5",
+            "name": "Gate 6",
+            "normal": [
+              -0.23608964202178448,
+              0,
+              -0.9717312802056057
+            ],
+            "pos": [
+              175,
+              205,
+              -12320
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-6",
+            "name": "Gate 7",
+            "normal": [
+              -0.3767981292019328,
+              0,
+              -0.9262954009547514
+            ],
+            "pos": [
+              -305,
+              205,
+              -13500
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-7",
+            "name": "Gate 8",
+            "normal": [
+              0,
+              0,
+              -1
+            ],
+            "pos": [
+              -305,
+              205,
+              -14750
+            ],
+            "radius": 120
+          },
+          {
+            "id": "rift-8",
+            "name": "Gate 9",
+            "normal": [
+              0.22037175338038348,
+              0,
+              -0.975415957585304
+            ],
+            "pos": [
+              0,
+              205,
+              -16100
+            ],
+            "radius": 120
+          }
+        ],
+        "ruleset": 2,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 155,
+        "stats": {
+          "calls": 70,
+          "combat": null,
+          "geometries": 57,
+          "structures": {
+            "siteTriangles": 1048,
+            "sites": 2,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 2243.2999999709427,
+            "builds": 1390,
+            "cache": {
+              "cacheBytes": 3493888,
+              "cacheChunks": 853,
+              "capacity": 1024,
+              "evicted": 351,
+              "hitRate": 0.9076316493763961,
+              "hits": 7155777,
+              "misses": 728233
+            },
+            "chunks": 81,
+            "disposed": 1309,
+            "geometryBytes": 2958000,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 0,
+            "transitionMs": 88.10000000149012
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 62049
+        },
+        "status": "flying",
+        "targets": [],
+        "throttle": 0.33962264150943394,
+        "tick": 15,
+        "visited": [
+          "rift"
+        ],
+        "waypoint": null
+      },
+      "mouse": [
+        [
+          343,
+          -117,
+          -0.0
+        ],
+        [
+          361,
+          -1,
+          -0.0
+        ],
+        [
+          391,
+          1,
+          -0.0
+        ],
+        [
+          421,
+          -1,
+          -0.0
+        ],
+        [
+          451,
+          1,
+          -0.0
+        ],
+        [
+          481,
+          -1,
+          -0.0
+        ],
+        [
+          511,
+          1,
+          -0.0
+        ],
+        [
+          541,
+          -1,
+          -0.0
+        ],
+        [
+          571,
+          1,
+          -0.0
+        ],
+        [
+          601,
+          117,
+          -0.0
+        ],
+        [
+          811,
+          1,
+          -0.0
+        ],
+        [
+          841,
+          -1,
+          -0.0
+        ],
+        [
+          871,
+          1,
+          -0.0
+        ],
+        [
+          909,
+          197,
+          -0.0
+        ],
+        [
+          1161,
+          1,
+          -0.0
+        ],
+        [
+          1191,
+          -1,
+          -0.0
+        ],
+        [
+          1221,
+          1,
+          -0.0
+        ],
+        [
+          1251,
+          -1,
+          -0.0
+        ],
+        [
+          1281,
+          -74,
+          -0.0
+        ],
+        [
+          1409,
+          1,
+          -0.0
+        ],
+        [
+          1439,
+          -1,
+          -0.0
+        ],
+        [
+          1469,
+          1,
+          -0.0
+        ],
+        [
+          1491,
+          -1,
+          -0.0
+        ],
+        [
+          1505,
+          1,
+          -0.0
+        ],
+        [
+          1535,
+          -1,
+          -0.0
+        ],
+        [
+          1565,
+          1,
+          -0.0
+        ],
+        [
+          1595,
+          -1,
+          -0.0
+        ],
+        [
+          1625,
+          1,
+          -0.0
+        ],
+        [
+          1655,
+          -251,
+          -0.0
+        ],
+        [
+          1933,
+          1,
+          -0.0
+        ],
+        [
+          1963,
+          -1,
+          -0.0
+        ],
+        [
+          1993,
+          1,
+          -0.0
+        ],
+        [
+          2023,
+          -1,
+          -0.0
+        ],
+        [
+          2053,
+          -68,
+          -0.0
+        ],
+        [
+          2203,
+          -1,
+          -0.0
+        ],
+        [
+          2233,
+          1,
+          -0.0
+        ],
+        [
+          2263,
+          -1,
+          -0.0
+        ],
+        [
+          2293,
+          1,
+          -0.0
+        ],
+        [
+          2353,
+          194,
+          -0.0
+        ],
+        [
+          2713,
+          1,
+          -0.0
+        ],
+        [
+          2743,
+          112,
+          -0.0
+        ],
+        [
+          2923,
+          -1,
+          -0.0
+        ],
+        [
+          2953,
+          1,
+          -0.0
+        ],
+        [
+          2971,
+          -1,
+          -0.0
+        ],
+        [
+          3003,
+          1,
+          -0.0
+        ],
+        [
+          3033,
+          -1,
+          -0.0
+        ],
+        [
+          3063,
+          1,
+          -0.0
+        ],
+        [
+          3093,
+          -1,
+          -0.0
+        ],
+        [
+          3123,
+          1,
+          -0.0
+        ]
+      ],
+      "peakSpeed": 620
+    },
+    "survey": {
+      "boosted": true,
+      "crossings": [
+        {
+          "clearance": 485.5409722885328,
+          "pos": [
+            -14004.8590509832,
+            485.5409722885328,
+            14553.191351756828
+          ],
+          "progress": 1,
+          "region": "verdant",
+          "speed": 620,
+          "tick": 280
+        },
+        {
+          "clearance": 362.668169267367,
+          "pos": [
+            -12769.065681808386,
+            460.54073899482944,
+            11728.298519574058
+          ],
+          "progress": 2,
+          "region": "verdant",
+          "speed": 330,
+          "tick": 986
+        },
+        {
+          "clearance": 445.47440979698484,
+          "pos": [
+            -13892.754730958399,
+            754.9766947852115,
+            -10680.87276177278
+          ],
+          "progress": 3,
+          "region": "ash",
+          "speed": 330,
+          "tick": 7352
+        },
+        {
+          "clearance": 413.54742182569765,
+          "pos": [
+            -13997.127069153847,
+            696.5851875045792,
+            -13551.579758772858
+          ],
+          "progress": 4,
+          "region": "ash",
+          "speed": 531.8749999999983,
+          "tick": 8102
+        },
+        {
+          "clearance": 651.9740970069488,
+          "pos": [
+            -15048.815980188017,
+            695.0416530993514,
+            -15320.17355622172
+          ],
+          "progress": 5,
+          "region": "ash",
+          "speed": 455.49999999999847,
+          "tick": 8668
+        }
+      ],
+      "final": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 651.9740970069488,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [
+          "fern",
+          "falls",
+          "pool",
+          "magma",
+          "caldera",
+          "forge"
+        ],
+        "fuel": 5.6,
+        "hudHidden": false,
+        "mode": "survey",
+        "photo": null,
+        "pos": [
+          -15048.815980188017,
+          695.0416530993514,
+          -15320.17355622172
+        ],
+        "progress": 5,
+        "projectiles": [],
+        "q": [
+          -0.08404382730392986,
+          0.25159394781958894,
+          -0.3021790465766134,
+          0.9156008651823732
+        ],
+        "quality": "retro",
+        "reason": "Survey complete",
+        "region": "ash",
+        "route": [
+          {
+            "id": "falls",
+            "name": "Veil Falls",
+            "pos": [
+              -14000,
+              478,
+              14370
+            ],
+            "radius": 200
+          },
+          {
+            "id": "pool",
+            "name": "Water Lab",
+            "pos": [
+              -12700,
+              459,
+              11570
+            ],
+            "radius": 200
+          },
+          {
+            "id": "magma",
+            "name": "Cinder Watch",
+            "pos": [
+              -13900,
+              695,
+              -10830
+            ],
+            "radius": 200
+          },
+          {
+            "id": "caldera",
+            "name": "Ember Wells",
+            "pos": [
+              -14000,
+              695,
+              -13630
+            ],
+            "radius": 200
+          },
+          {
+            "id": "forge",
+            "name": "Forge Nine",
+            "pos": [
+              -15150,
+              695,
+              -15490
+            ],
+            "radius": 200
+          }
+        ],
+        "ruleset": 2,
+        "screen": "result",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 455.49999999999847,
+        "stats": {
+          "calls": 70,
+          "combat": null,
+          "geometries": 82,
+          "structures": {
+            "siteTriangles": 5168,
+            "sites": 5,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 1691.2999999783933,
+            "builds": 802,
+            "cache": {
+              "cacheBytes": 2801664,
+              "cacheChunks": 684,
+              "capacity": 1024,
+              "evicted": 270,
+              "hitRate": 0.8894205878421004,
+              "hits": 4025104,
+              "misses": 500431
+            },
+            "chunks": 81,
+            "disposed": 713,
+            "geometryBytes": 3474480,
+            "lodChunks": 56,
+            "maxTransitionMs": 550.7999999970198,
+            "predictChunks": 8,
+            "transitionMs": 8.799999997019768
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 59817
+        },
+        "status": "won",
+        "targets": [],
+        "throttle": 1,
+        "tick": 8668,
+        "visited": [
+          "verdant",
+          "ash"
+        ],
+        "waypoint": null
+      },
+      "initial": {
+        "boosting": false,
+        "cinematic": false,
+        "clearance": 484.89913304503983,
+        "cockpit": false,
+        "combat": null,
+        "discovered": [
+          "fern"
+        ],
+        "fuel": 100,
+        "hudHidden": false,
+        "mode": "survey",
+        "photo": null,
+        "pos": [
+          -14004.444136545337,
+          484.89913304503983,
+          15466.20482547115
+        ],
+        "progress": 0,
+        "projectiles": [],
+        "q": [
+          0.3818717608790066,
+          0.37987176221233965,
+          -0.17605965188544936,
+          0.8239383481152175
+        ],
+        "quality": "retro",
+        "reason": "",
+        "region": "verdant",
+        "route": [
+          {
+            "id": "falls",
+            "name": "Veil Falls",
+            "pos": [
+              -14000,
+              478,
+              14370
+            ],
+            "radius": 200
+          },
+          {
+            "id": "pool",
+            "name": "Water Lab",
+            "pos": [
+              -12700,
+              459,
+              11570
+            ],
+            "radius": 200
+          },
+          {
+            "id": "magma",
+            "name": "Cinder Watch",
+            "pos": [
+              -13900,
+              695,
+              -10830
+            ],
+            "radius": 200
+          },
+          {
+            "id": "caldera",
+            "name": "Ember Wells",
+            "pos": [
+              -14000,
+              695,
+              -13630
+            ],
+            "radius": 200
+          },
+          {
+            "id": "forge",
+            "name": "Forge Nine",
+            "pos": [
+              -15150,
+              695,
+              -15490
+            ],
+            "radius": 200
+          }
+        ],
+        "ruleset": 2,
+        "screen": "flying",
+        "seed": 49619,
+        "shield": 100,
+        "shots": 0,
+        "speed": 155,
+        "stats": {
+          "calls": 31,
+          "combat": null,
+          "geometries": 14,
+          "structures": {
+            "siteTriangles": 14912,
+            "sites": 5,
+            "structureBoxes": 7682
+          },
+          "terrain": {
+            "buildMs": 366.6000000014901,
+            "builds": 275,
+            "cache": {
+              "cacheBytes": 2174976,
+              "cacheChunks": 531,
+              "capacity": 1024,
+              "evicted": 182,
+              "hitRate": 0.8159801389624283,
+              "hits": 1208212,
+              "misses": 272476
+            },
+            "chunks": 81,
+            "disposed": 193,
+            "geometryBytes": 3022560,
+            "lodChunks": 56,
+            "maxTransitionMs": 87,
+            "predictChunks": 1,
+            "transitionMs": 87
+          },
+          "textureBytes": 3107504,
+          "textures": 6,
+          "triangles": 25057
+        },
+        "status": "flying",
+        "targets": [],
+        "throttle": 0.33962264150943394,
+        "tick": 7,
+        "visited": [
+          "verdant"
+        ],
+        "waypoint": null
+      },
+      "mouse": [
+        [
+          45,
+          561,
+          265
+        ],
+        [
+          175,
+          -0.0,
+          1
+        ],
+        [
+          184,
+          -1,
+          -0.0
+        ],
+        [
+          208,
+          1,
+          -1
+        ],
+        [
+          250,
+          -1,
+          1
+        ],
+        [
+          280,
+          134,
+          -143
+        ],
+        [
+          648,
+          -1,
+          0
+        ],
+        [
+          678,
+          1,
+          0
+        ],
+        [
+          708,
+          -1,
+          0
+        ],
+        [
+          738,
+          1,
+          0
+        ],
+        [
+          768,
+          -1,
+          1
+        ],
+        [
+          806,
+          1,
+          -1
+        ],
+        [
+          836,
+          -1,
+          0
+        ],
+        [
+          866,
+          1,
+          1
+        ],
+        [
+          896,
+          -1,
+          -1
+        ],
+        [
+          926,
+          1,
+          1
+        ],
+        [
+          956,
+          -1,
+          -1
+        ],
+        [
+          986,
+          -314,
+          -31
+        ],
+        [
+          1016,
+          3,
+          3
+        ],
+        [
+          1046,
+          2,
+          3
+        ],
+        [
+          1076,
+          3,
+          4
+        ],
+        [
+          1106,
+          3,
+          4
+        ],
+        [
+          1136,
+          4,
+          6
+        ],
+        [
+          1166,
+          4,
+          6
+        ],
+        [
+          1196,
+          4,
+          5
+        ],
+        [
+          1226,
+          4,
+          6
+        ],
+        [
+          1256,
+          4,
+          4
+        ],
+        [
+          1286,
+          3,
+          5
+        ],
+        [
+          1309,
+          2,
+          2
+        ],
+        [
+          1312,
+          0,
+          1
+        ],
+        [
+          1318,
+          1,
+          0
+        ],
+        [
+          1346,
+          2,
+          3
+        ],
+        [
+          1366,
+          1,
+          2
+        ],
+        [
+          1396,
+          2,
+          3
+        ],
+        [
+          1426,
+          2,
+          2
+        ],
+        [
+          1456,
+          1,
+          3
+        ],
+        [
+          1458,
+          1,
+          -0.0
+        ],
+        [
+          1488,
+          1,
+          2
+        ],
+        [
+          1518,
+          2,
+          3
+        ],
+        [
+          1548,
+          2,
+          2
+        ],
+        [
+          1578,
+          2,
+          2
+        ],
+        [
+          1596,
+          1,
+          2
+        ],
+        [
+          1626,
+          2,
+          3
+        ],
+        [
+          1656,
+          2,
+          4
+        ],
+        [
+          1686,
+          3,
+          4
+        ],
+        [
+          1716,
+          3,
+          4
+        ],
+        [
+          1746,
+          3,
+          3
+        ],
+        [
+          1776,
+          2,
+          3
+        ],
+        [
+          1790,
+          1,
+          2
+        ],
+        [
+          1820,
+          2,
+          2
+        ],
+        [
+          1850,
+          2,
+          3
+        ],
+        [
+          1880,
+          1,
+          2
+        ],
+        [
+          1910,
+          1,
+          1
+        ],
+        [
+          1940,
+          2,
+          2
+        ],
+        [
+          1970,
+          1,
+          2
+        ],
+        [
+          2000,
+          1,
+          1
+        ],
+        [
+          2030,
+          1,
+          2
+        ],
+        [
+          2060,
+          1,
+          1
+        ],
+        [
+          2088,
+          1,
+          2
+        ],
+        [
+          2118,
+          1,
+          1
+        ],
+        [
+          2148,
+          1,
+          2
+        ],
+        [
+          2178,
+          2,
+          2
+        ],
+        [
+          2208,
+          2,
+          3
+        ],
+        [
+          2248,
+          2,
+          3
+        ],
+        [
+          2278,
+          2,
+          2
+        ],
+        [
+          2308,
+          1,
+          2
+        ],
+        [
+          2338,
+          1,
+          1
+        ],
+        [
+          2368,
+          1,
+          2
+        ],
+        [
+          2398,
+          1,
+          1
+        ],
+        [
+          2428,
+          1,
+          1
+        ],
+        [
+          2458,
+          1,
+          1
+        ],
+        [
+          2488,
+          1,
+          1
+        ],
+        [
+          2518,
+          0,
+          1
+        ],
+        [
+          2548,
+          1,
+          1
+        ],
+        [
+          2578,
+          1,
+          1
+        ],
+        [
+          2608,
+          0,
+          1
+        ],
+        [
+          2638,
+          1,
+          1
+        ],
+        [
+          2668,
+          1,
+          1
+        ],
+        [
+          2698,
+          0,
+          1
+        ],
+        [
+          2728,
+          1,
+          1
+        ],
+        [
+          2758,
+          2,
+          2
+        ],
+        [
+          2788,
+          1,
+          1
+        ],
+        [
+          2818,
+          0,
+          1
+        ],
+        [
+          2822,
+          1,
+          0
+        ],
+        [
+          2824,
+          -0.0,
+          1
+        ],
+        [
+          2852,
+          0,
+          1
+        ],
+        [
+          2890,
+          1,
+          1
+        ],
+        [
+          2920,
+          1,
+          0
+        ],
+        [
+          2946,
+          -0.0,
+          1
+        ],
+        [
+          2984,
+          1,
+          1
+        ],
+        [
+          3036,
+          0,
+          1
+        ],
+        [
+          3066,
+          1,
+          0
+        ],
+        [
+          3096,
+          -0.0,
+          1
+        ],
+        [
+          3142,
+          1,
+          0
+        ],
+        [
+          3168,
+          -0.0,
+          1
+        ],
+        [
+          3228,
+          1,
+          1
+        ],
+        [
+          3250,
+          0,
+          1
+        ],
+        [
+          3280,
+          1,
+          1
+        ],
+        [
+          3312,
+          1,
+          0
+        ],
+        [
+          3342,
+          0,
+          1
+        ],
+        [
+          3372,
+          1,
+          1
+        ],
+        [
+          3432,
+          0,
+          1
+        ],
+        [
+          3492,
+          1,
+          1
+        ],
+        [
+          3582,
+          0,
+          1
+        ],
+        [
+          3592,
+          1,
+          -0.0
+        ],
+        [
+          3682,
+          0,
+          1
+        ],
+        [
+          3742,
+          1,
+          0
+        ],
+        [
+          3772,
+          0,
+          1
+        ],
+        [
+          3832,
+          1,
+          1
+        ],
+        [
+          3898,
+          0,
+          1
+        ],
+        [
+          3928,
+          1,
+          -0.0
+        ],
+        [
+          4018,
+          0,
+          1
+        ],
+        [
+          4118,
+          1,
+          0
+        ],
+        [
+          4190,
+          -0.0,
+          1
+        ],
+        [
+          4328,
+          1,
+          1
+        ],
+        [
+          4456,
+          0,
+          1
+        ],
+        [
+          4516,
+          1,
+          -0.0
+        ],
+        [
+          4702,
+          0,
+          1
+        ],
+        [
+          4864,
+          1,
+          0
+        ],
+        [
+          4938,
+          -0.0,
+          1
+        ],
+        [
+          5336,
+          0,
+          1
+        ],
+        [
+          5366,
+          1,
+          -0.0
+        ],
+        [
+          5862,
+          0,
+          1
+        ],
+        [
+          6244,
+          1,
+          -0.0
+        ],
+        [
+          6364,
+          116,
+          154
+        ],
+        [
+          6982,
+          0,
+          -1
+        ],
+        [
+          7012,
+          0,
+          1
+        ],
+        [
+          7042,
+          0,
+          -1
+        ],
+        [
+          7072,
+          0,
+          1
+        ],
+        [
+          7102,
+          0,
+          -1
+        ],
+        [
+          7130,
+          1,
+          1
+        ],
+        [
+          7160,
+          -0.0,
+          -1
+        ],
+        [
+          7190,
+          -1,
+          1
+        ],
+        [
+          7220,
+          1,
+          -1
+        ],
+        [
+          7250,
+          -1,
+          1
+        ],
+        [
+          7292,
+          1,
+          -1
+        ],
+        [
+          7322,
+          -1,
+          1
+        ],
+        [
+          7352,
+          -109,
+          -146
+        ],
+        [
+          7592,
+          -0.0,
+          1
+        ],
+        [
+          7622,
+          -0.0,
+          -1
+        ],
+        [
+          7652,
+          -0.0,
+          1
+        ],
+        [
+          7682,
+          -0.0,
+          -1
+        ],
+        [
+          7712,
+          -0.0,
+          1
+        ],
+        [
+          7742,
+          -0.0,
+          -1
+        ],
+        [
+          7772,
+          -0.0,
+          1
+        ],
+        [
+          7802,
+          -0.0,
+          -1
+        ],
+        [
+          7832,
+          -0.0,
+          1
+        ],
+        [
+          7862,
+          -0.0,
+          -1
+        ],
+        [
+          7892,
+          -0.0,
+          1
+        ],
+        [
+          7922,
+          -0.0,
+          -1
+        ],
+        [
+          7952,
+          -0.0,
+          1
+        ],
+        [
+          7982,
+          -0.0,
+          -1
+        ],
+        [
+          8012,
+          -1,
+          1
+        ],
+        [
+          8042,
+          1,
+          -1
+        ],
+        [
+          8072,
+          -1,
+          1
+        ],
+        [
+          8102,
+          -203,
+          148
+        ],
+        [
+          8222,
+          -0.0,
+          1
+        ],
+        [
+          8252,
+          -0.0,
+          -1
+        ],
+        [
+          8282,
+          -0.0,
+          1
+        ],
+        [
+          8314,
+          -0.0,
+          -1
+        ],
+        [
+          8344,
+          -0.0,
+          1
+        ],
+        [
+          8374,
+          -0.0,
+          -1
+        ],
+        [
+          8404,
+          -0.0,
+          1
+        ],
+        [
+          8434,
+          -0.0,
+          -1
+        ],
+        [
+          8464,
+          -0.0,
+          1
+        ],
+        [
+          8494,
+          -0.0,
+          -1
+        ],
+        [
+          8524,
+          -0.0,
+          1
+        ],
+        [
+          8560,
+          -1,
+          -1
+        ],
+        [
+          8590,
+          1,
+          1
+        ],
+        [
+          8620,
+          -1,
+          -1
+        ],
+        [
+          8650,
+          1,
+          1
+        ]
+      ],
+      "peakSpeed": 620
+    }
+  },
+  "errors": [],
+  "full": true,
+  "inputs": "Playwright chart, W and Shift, pointer lock, synthetic relative MouseEvent deltas",
+  "map": {
+    "cleared": true,
+    "pan": {
+      "name": "Pilot mark",
+      "pos": [
+        -12409.652883924486,
+        150,
+        13328.971977268273
+      ]
+    },
+    "pausedTick": 37,
+    "site": {
+      "name": "Veil Falls",
+      "pos": [
+        -14000,
+        378,
+        14000
+      ]
+    },
+    "zoom": {
+      "name": "Pilot mark",
+      "pos": [
+        -12206.311058854266,
+        150,
+        12230.926121889084
+      ]
+    }
+  },
+  "offline": true,
+  "screenshots": {
+    "impact-complete.jpg": "eb4b3d63a40bdf62d181f5af979f9657946aa115e85eef7ee4f0977538dc9ae4",
+    "impact-scan.jpg": "f79dfe6db221e532280ae2925024eaa6ff113c5bfe1168f99c8cf8d39736a894",
+    "rift-complete.jpg": "653d929c97232b0a889d1e847718f16f3d9dd8f988c9396fbf87eee2b3c48df1",
+    "rift-run.jpg": "e58fa91e88ccab07167685a75f50757b7b0c023e2501ba4ecc8c0b4f963af107",
+    "waypoint.jpg": "d3d5901b67e413f2bc231cbfd4ee2eff4a36c37ff67ef5d1d3e39934dda35829"
+  },
+  "software": "SwiftShader",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 486,
+    "width": 864
+  },
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

@@ -1,5 +1,6 @@
 import * as T from '../vendor/three/three.module.min.js'
 import { CELL, SIDE, CHUNK } from './terrain.js'
+import { HUBS } from './atlas.js'
 
 // Build a seamless four-channel detail atlas. Each octave wraps separately,
 // so mip filtering never reveals a periodic border.
@@ -90,6 +91,7 @@ const fragmentShader = `
   uniform float density;
   uniform float clock;
   uniform float detail;
+  uniform vec2 veil;
   varying vec3 pos;
   varying vec3 smoothN;
   varying vec2 light;
@@ -124,6 +126,29 @@ const fragmentShader = `
              * (1.-smoothstep(1.,6.,depth));
       col += (pow(spec,200.)*1.4 + pow(spec,8.)*.16) * vec3(1.,.93,.79);
       col += vec3(.28,.28,.21) * (1.-smoothstep(0.,1.8,depth + waves.z));
+      #ifdef REACH
+        // Breakers follow the interpolated shoreline, including the bends
+        // in the fault. Both patterns borrow the existing animated samples.
+        float nearWater = (1.-smoothstep(310.,1850.,dist)) * (.58+.42*detail);
+        float surf = 1.-smoothstep(.5,6.,depth + 4.*waves.r + 2.*(chop.g-.5));
+        float bubbles = 1.-smoothstep(.13,.51,chop.a + .32*waves.g);
+        float filaments = smoothstep(.40,.82,drift.g + .44*waves.b + .18*bubbles);
+        float lace = surf*(.36+.50*bubbles+.42*filaments);
+        float river = 1.-dot(biome,vec4(1.));
+        // Foam streaks break up parallel to the moving, stretched wave crests.
+        lace += river*.38*filaments*smoothstep(.42,.78,chop.r+.36*bubbles);
+        col = mix(col,vec3(.82,.98,.97),min(.87,lace*nearWater));
+        // At Veil Falls, fronts expand out from the foot of the three
+        // curtains. A capsule follows the width of the combined plunge pool.
+        vec2 pool = pos.xz - veil;
+        if (abs(pool.x)<250. && abs(pool.y)<180.) {
+          float r = length(vec2(max(abs(pool.x)-63.,0.),pool.y)) + 13.*waves.z;
+          float wake = 1.-smoothstep(18.,164.,r);
+          float ring = .5+.5*cos(r*.22-clock*2.2+2.*drift.r);
+          float spray = .78*(1.-smoothstep(5.,59.,r)) + wake*(.43*ring+.64*bubbles);
+          col = mix(col,vec3(.87,1.,1.),min(.94,spray));
+        }
+      #endif
       if (biome.x > 0.) {
         // In the northwest the same physical reference plane carries lava.
         // Advection of the crust is purely cosmetic.
@@ -207,6 +232,16 @@ const fragmentShader = `
       col += vec3(.031,.049,.106) * (1.-sunlit) * light.y;
       col += vec3(.16,.128,.085)*smoothstep(.78,.95,stoneDetail.b+grain*.33)
             * (.22+sunlit);
+      #ifdef REACH
+        // Split the existing cellular field into dark joints and pale lips.
+        // Filter the edge against its screen footprint before adding relief.
+        float joint = stoneDetail.a + .12*(warp.g-.5);
+        float width = .06 + min(.5,fwidth(joint));
+        float lip = 1.-smoothstep(.02,width,abs(joint-.26));
+        float split = 1.-smoothstep(.05,.07+width,joint);
+        float relief = steep*(1.-smoothstep(155.,750.,dist))*(.44+.56*detail);
+        col *= 1. + relief*(.20*lip-.28*split+.17*(rock.b-.5));
+      #endif
       col *= .78 + .22*smoothstep(.1,5.,pos.y);
       col += fissure*vec3(1.4,.312,.028);
     #endif
@@ -332,10 +367,12 @@ export function createLandscape(scene, terrain) {
     haze: { value: new T.Color() },
     density: { value: 0 },
     clock: { value: 0 },
+    veil: { value: new T.Vector2(...HUBS.verdant).add(new T.Vector2(0,68)) },
     detail: { value: 1 }
   }
-  const land = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader })
-  const sea = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines: { WATER: 1 } })
+  const defines = expanded ? { REACH: 1 } : {}
+  const land = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines })
+  const sea = new T.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines: { ...defines, WATER: 1 } })
   let previous = '', forecast = '', queue = []
   let builds=0, disposed=0, geometryBytes=0, lodChunks=0
   let buildMs=0, transitionMs=0, maxTransitionMs=0

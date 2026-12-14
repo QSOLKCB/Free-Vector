@@ -74,6 +74,17 @@ function slab({ min, max }, a, b, padding) {
   return enter;
 }
 
+// Return the struck site as well as time. Tie-break by stable site ID.
+export function boxContact(boxes,a,b) {
+  let first=null;
+  for (const box of candidates(boxes,a,b,0)) {
+    const t=slab(box,a,b,0);
+    if(t!==null&&(!first||t<first.t||(t===first.t&&box.site<first.site)))
+      first={t,site:box.site};
+  }
+  return first;
+}
+
 export function boxSweep(boxes, a, b, padding = 0) {
   let first = null;
   for (const box of candidates(boxes, a, b, padding)) {

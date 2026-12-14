@@ -1,0 +1,895 @@
+{
+  "format": "free-vector.replay.v3",
+  "runtime": "1.4.5",
+  "platform": "linux-x64",
+  "flights": [
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "lab",
+        "seed": 49619,
+        "density": "peaceful",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 4
+            }
+          ],
+          [
+            159,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.15741552536615738,
+              "dy": 0.043289917746041226
+            }
+          ],
+          [
+            256,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.2899196788354266,
+              "dy": -0.0706648613812821
+            }
+          ],
+          [
+            151,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 7
+            }
+          ],
+          [
+            388,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "8a7924840cc5fdc67883336065de09a7d971d2c9f96a0ad72896585b7eb11449",
+      "ticks": 1059,
+      "eventSha256": "8472452e8b647fc017105304a251cfcee4a3f2ec0ff3915db977ad5bc54e8edc",
+      "finalSha256": "9232a269c00f5777d5774a85b39cd5123726262dac5ccf139ad64f7f15350bd3",
+      "destroyed": 3,
+      "gateCount": 0,
+      "events": 29,
+      "shield": 100
+    },
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "hammer",
+        "seed": 49619,
+        "density": "peaceful",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 4
+            }
+          ],
+          [
+            143,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.46952352168661105,
+              "dy": -0.002527712052453905
+            }
+          ],
+          [
+            179,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 1
+            }
+          ],
+          [
+            994,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.4119027207476528,
+              "dy": -0.012030994545527153
+            }
+          ],
+          [
+            1091,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "3a40ef25f2a744c0b03c2a437fcd0ba5dd78345b2886ec8ec0bff82b17d43ef9",
+      "ticks": 2512,
+      "eventSha256": "9e778ff2f98dc4888ef86b793c802b9538d3b8fd9c4a0803606d1c437e491304",
+      "finalSha256": "69d83304a950f989a857426d80dd6a5c01068cfb829d64bc0e10f52cc8d4d84d",
+      "destroyed": 3,
+      "gateCount": 0,
+      "events": 211,
+      "shield": 100
+    },
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "strike",
+        "seed": 49619,
+        "density": "peaceful",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 4
+            }
+          ],
+          [
+            193,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.025631986945904996,
+              "dy": 0.020500471883163184
+            }
+          ],
+          [
+            124,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 5
+            }
+          ],
+          [
+            380,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.23963885142094007,
+              "dy": -0.008801586733554466
+            }
+          ],
+          [
+            772,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "01308c5b8958ee16161feb88445a0fba792948fb969524ed0c954abafcad0bd1",
+      "ticks": 1574,
+      "eventSha256": "7f1d7cee48f3a75de20db4d1f2ad58caea98433e681afa5f99b4f0a7aa6d3db9",
+      "finalSha256": "f74d5e33f9ab95360121cf230fa4e48c18c25baafb892325c7da81b5f3152659",
+      "destroyed": 3,
+      "gateCount": 0,
+      "events": 57,
+      "shield": 100
+    },
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "assault",
+        "seed": 49619,
+        "density": "peaceful",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            264,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 5
+            }
+          ],
+          [
+            202,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.21946559280502967,
+              "dy": 0
+            }
+          ],
+          [
+            517,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.21957080127437378,
+              "dy": 0
+            }
+          ],
+          [
+            432,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.3939504914743953,
+              "dy": 0
+            }
+          ],
+          [
+            511,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.14087566199224047,
+              "dy": 0
+            }
+          ],
+          [
+            420,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "01231dfb3d70aa7b4e64d1324f1356f3ec07aafe62d3924b7a12149f8adfe146",
+      "ticks": 2452,
+      "eventSha256": "f91b80cfbda8a2263ca5ab9e1d0608e2084380bda974482fc54cee0a2eee1a8b",
+      "finalSha256": "bb465da3be066009c0adc12e3665f68e57df5a03252cd43089836bfad26b9066",
+      "destroyed": 3,
+      "gateCount": 5,
+      "events": 124,
+      "shield": 100
+    },
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "hammer",
+        "seed": 49619,
+        "density": "frontier",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 4
+            }
+          ],
+          [
+            143,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.46952352168661105,
+              "dy": -0.002527712052453905
+            }
+          ],
+          [
+            179,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 1
+            }
+          ],
+          [
+            994,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.4119027207476528,
+              "dy": -0.012030994545527153
+            }
+          ],
+          [
+            1091,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "9649073301aecf80f9eaaf2a9e15ee989f24d1b1bd7da46689fddd5840ee32b1",
+      "ticks": 2512,
+      "eventSha256": "8d9340197473ef01e12ad431eb1c0dd9f739934980f1eae239a16c07e664aeae",
+      "finalSha256": "c5fa06b9b2852136df088559ac0a68415ecf7186d2ef9793fe1bc0dd2eff295f",
+      "destroyed": 3,
+      "gateCount": 0,
+      "events": 229,
+      "shield": 46
+    },
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "strike",
+        "seed": 49619,
+        "density": "frontier",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 4
+            }
+          ],
+          [
+            193,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.025631986945904996,
+              "dy": 0.020500471883163184
+            }
+          ],
+          [
+            124,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 5
+            }
+          ],
+          [
+            380,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.23963885142094007,
+              "dy": -0.008801586733554466
+            }
+          ],
+          [
+            772,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "64598530cf15af382b665303a06b24086b9f4b85d1fb0de65ffad94a83668133",
+      "ticks": 1574,
+      "eventSha256": "cc191f8bd5a3ba0614506b642dffa9cfd2f92d81a3ce68cb529d0835a8118c08",
+      "finalSha256": "10b7b840d073b3a23fbebcca7056d9d88cb358c50ff681c8e1c94bb142d2f6f0",
+      "destroyed": 3,
+      "gateCount": 0,
+      "events": 67,
+      "shield": 83
+    },
+    {
+      "trace": {
+        "ruleset": 3,
+        "mode": "assault",
+        "seed": 49619,
+        "density": "frontier",
+        "hz": 120,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "rangeHP": 12,
+        "runs": [
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            264,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "select": 5
+            }
+          ],
+          [
+            202,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.21946559280502967,
+              "dy": 0
+            }
+          ],
+          [
+            517,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.21957080127437378,
+              "dy": 0
+            }
+          ],
+          [
+            432,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": 0.3939504914743953,
+              "dy": 0
+            }
+          ],
+          [
+            511,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            1,
+            {
+              "fire": true,
+              "throttle": 1,
+              "dx": -0.14087566199224047,
+              "dy": 0
+            }
+          ],
+          [
+            420,
+            {
+              "fire": true,
+              "throttle": 1
+            }
+          ],
+          [
+            100,
+            {
+              "fire": false,
+              "throttle": 1
+            }
+          ]
+        ]
+      },
+      "traceSha256": "7428ff5e937afbee820b92701ea2198f8af93582f41a18ae67699026fed8fbda",
+      "ticks": 2452,
+      "eventSha256": "c74d78237fe9fe01dd6d6d4a9cb60512913e0c31eb26d7dc688f06a1d786f3ac",
+      "finalSha256": "217bfaf9f376b6b3941f770ccbdbf7f6704350e5d0cbe7b4e6f02113674dcfed",
+      "destroyed": 3,
+      "gateCount": 5,
+      "events": 131,
+      "shield": 100
+    }
+  ]
+}

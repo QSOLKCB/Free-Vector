@@ -1,12 +1,16 @@
 export const defaults = {
   up:'ArrowUp', down:'ArrowDown', left:'ArrowLeft', right:'ArrowRight',
   bankLeft:'KeyA', bankRight:'KeyD', faster:'KeyW', slower:'KeyS',
-  yawLeft:'KeyQ', yawRight:'KeyE', fire:'Space', boost:'ShiftLeft', camera:'KeyV', map:'KeyM'
+  yawLeft:'KeyQ', yawRight:'KeyE', fire:'Space', boost:'ShiftLeft', camera:'KeyV', map:'KeyM',
+  secondary:'KeyF', alternate:'KeyX', photo:'KeyP', hud:'KeyH',
+  ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Digit'+(i+1)]))
 };
 export const labels = {
   up:'Pitch up',down:'Pitch down',left:'Turn left',right:'Turn right',bankLeft:'Roll left',bankRight:'Roll right',
   faster:'Throttle up',slower:'Throttle down',yawLeft:'Yaw left',yawRight:'Yaw right',
-  fire:'Pulse cannon',boost:'Afterburner',camera:'Camera',map:'Map'
+  fire:'Primary fire',boost:'Afterburner',camera:'Camera',map:'Map',
+  secondary:'Secondary fire',alternate:'Assign secondary (hold)',photo:'Photo mode',hud:'Show / hide HUD',
+  ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Select slot '+(i+1)]))
 };
 export const shortKey = code => code.replace(/^Key|^Digit|^Arrow/,'').replace(/^ShiftLeft$/,'Shift');
 export function padInput(pad) {
@@ -22,11 +26,16 @@ export function padInput(pad) {
 export function inputs(canvas,opts,action) {
   const held=new Set();
   let dx=0,dy=0,trigger=false,tap=false,own=false,previous={},playing=false,padSafe=false;
-  let capture=null;
+  let capture=null, secondary=false, altTap=false, select=0, selectSecondary=0, cycle=0, cycleSecondary=0;
+  function clearTriggers() {
+    trigger=tap=secondary=altTap=false;
+  }
   function clear() {
     held.clear();
     dx=dy=0;
-    trigger=tap=padSafe=false;
+    clearTriggers();
+    padSafe=false;
+    select=selectSecondary=cycle=cycleSecondary=0;
     previous={};
   }
   function lock() {
@@ -50,7 +59,7 @@ export function inputs(canvas,opts,action) {
     if(document.pointerLockElement===canvas) {
       if(!playing) return document.exitPointerLock();
       own=true;
-      trigger=tap=false;
+      clearTriggers();
       dx=dy=0;
     } else if(own) {
       own=false;
@@ -59,12 +68,22 @@ export function inputs(canvas,opts,action) {
   });
   document.addEventListener('pointerlockerror',()=>{ if(playing&&!own) action('unlocked'); });
   canvas.addEventListener('mousedown',e=>{
-    if(!playing||e.button!==0) return;
+    if(!playing||(e.button!==0&&e.button!==2)) return;
     // Acquisition is a separate gesture. Neither a queued click nor mouseup fires.
     if(!own||document.pointerLockElement!==canvas) { lock(); return; }
-    trigger=tap=true;
+    if(e.button===2) secondary=altTap=true;
+    else trigger=tap=true;
   });
-  window.addEventListener('mouseup',e=>{if(!e.button) trigger=false;});
+  window.addEventListener('mouseup',e=>{
+    if(e.button===0) trigger=false;
+    if(e.button===2) secondary=false;
+  });
+  canvas.addEventListener('wheel',e=>{
+    if(!playing||!e.deltaY||e.ctrlKey) return;
+    e.preventDefault();
+    if(held.has(opts.keys.alternate)) cycleSecondary=Math.sign(e.deltaY);
+    else cycle=Math.sign(e.deltaY);
+  },{passive:false});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   document.addEventListener('mousemove',e=>{
     if(playing&&own&&document.pointerLockElement===canvas){
@@ -86,8 +105,14 @@ export function inputs(canvas,opts,action) {
       if(e.repeat) return;
       held.add(e.code);
       if(e.code===opts.keys.fire) tap=true;
-      if(e.code===opts.keys.camera) action('camera');
-      if(e.code===opts.keys.map) action('map');
+      if(e.code===opts.keys.secondary) altTap=true;
+      for(let n=1;n<=7;n++) if(e.code===opts.keys['slot'+n]){
+        if(held.has(opts.keys.alternate)) selectSecondary=n;
+        else select=n;
+      }
+      for(const name of ['camera','map','photo','hud']){
+        if(e.code===opts.keys[name]) action(name);
+      }
     }
   });
   window.addEventListener('keyup',e=>held.delete(e.code));
@@ -98,12 +123,21 @@ export function inputs(canvas,opts,action) {
   window.addEventListener('blur',blur);
   document.addEventListener('visibilitychange',()=>{ if(document.hidden) blur(); });
   function poll() {
-    const pad=padInput(Array.from(navigator.getGamepads?.() || []).find(p=>p?.mapping==='standard'));
-    if(!pad.fire&&!pad.boost) padSafe=true;
+    const device=Array.from(navigator.getGamepads?.() || []).find(p=>p?.mapping==='standard');
+    const pad=padInput(device);
+    const heldButton=i=>!!device?.buttons[i]?.pressed;
+    pad.secondary=heldButton(2);
+    pad.cycle=Number(heldButton(15))-Number(heldButton(14));
+    pad.cycleSecondary=Number(heldButton(12))-Number(heldButton(13));
+    if(previous.cycle===0) cycle=pad.cycle||cycle;
+    if(previous.cycleSecondary===0) cycleSecondary=pad.cycleSecondary||cycleSecondary;
+    if(device&&!previous.connected) padSafe=false;
+    pad.connected=!!device;
+    if(!pad.fire&&!pad.secondary&&!pad.boost) padSafe=true;
     for(const k of ['camera','map','pause']){
       if(pad[k]&&!previous[k]&&previous[k]!==undefined) action(k);
     }
-    previous=pad;
+    if(playing) previous=pad;
   }
   const key=name=>Number(held.has(opts.keys[name]));
   function read() {
@@ -116,11 +150,14 @@ export function inputs(canvas,opts,action) {
       throttle:key('faster')-key('slower')+(previous.throttle||0),
       dx:dx*factor, dy:dy*factor*pitch,
       fire:!!(tap||trigger||key('fire')||(padSafe&&previous.fire)),
+      secondary:!!(altTap||secondary||key('secondary')||(padSafe&&previous.secondary)),
+      select,selectSecondary,cycle,cycleSecondary,
       boost:!!(key('boost')||(padSafe&&previous.boost)),
       level:opts.level,assist:opts.assist
     };
     dx=dy=0;
-    tap=false;
+    tap=altTap=false;
+    select=selectSecondary=cycle=cycleSecondary=0;
     return input;
   }
   return {read,poll,setPlaying,bind:fn=>{capture=fn;}};

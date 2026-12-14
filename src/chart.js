@@ -1,4 +1,8 @@
 // North-up chart. Bounds use metres and the canvas uses logical HUD pixels.
+import { nextObjective } from './sorties.js';
+import {
+  contactColor, pickupColor, pickupLabel, hostile, trafficGlyph, hostileColor, civilianColor, affiliation,
+} from './combat-instruments.js';
 import { HUBS, REGIONS } from './atlas.js';
 
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(n,hi));
@@ -33,10 +37,38 @@ export function zoom(view,factor,u=.5,v=.5) {
   return viewport(view.extent,view.x+(u-.5)*(view.span-span),view.z+(v-.5)*(view.span-span),span);
 }
 
+// An installation may have a floating supply directly over its core. Offset
+// the glyph only, keeping the waypoint anchored to the actual pickup altitude.
+function* combatSymbols(g,view,metresPerPixel) {
+  if(!g.combat)return;
+  const stacked=new Set();
+  for(const t of g.combat.objects)if(t.hp>0){
+    const [x,,z]=t.pos;
+    stacked.add(x+','+z);
+    yield {x,z,pos:t.pos,name:t.name,object:t.id,required:t.required,
+      traffic:hostile(t),label:(hostile(t)?affiliation(t)+'   ':'')+t.name+'  '+t.hp+'/'+t.maxHp+' HP'};
+  }
+  for(const t of g.combat.freighters||[]){
+    const [x,,z]=t.pos;
+    yield {x,z,pos:t.pos,name:t.name,object:t.id,traffic:true,civilian:true,
+      label:affiliation(t)+'   '+t.name+'   '+t.from+' → '+t.to};
+  }
+  if(view.span>48000)return;
+  for(const p of g.combat.pickups)if(!p.taken){
+    const [x,,z]=p.pos;
+    if(Math.abs(x-view.x)>view.span/2)continue;
+    let offset=stacked.has(x+','+z)?16*metresPerPixel:0;
+    if(x+offset>view.x+view.span/2)offset=-offset;
+    const name=pickupLabel(p);
+    yield {x:x+offset,z,pos:p.pos,name,pickup:p.id,label:name};
+  }
+}
+
 export function selectPoint(g,view,u,v,threshold) {
   const [x,z]=unproject(view,clamp(u,0,1),clamp(v,0,1));
   let nearest=null;
-  for(const site of g.sites||[]){
+  const symbols=combatSymbols(g,view,threshold/13);
+  for(const site of [...(g.sites||[]),...symbols]){
     const d=Math.hypot(site.x-x,site.z-z);
     const [a,b]=project(view,site.x,site.z);
     if(a>=0&&a<=1&&b>=0&&b<=1&&d<=threshold){
@@ -44,7 +76,12 @@ export function selectPoint(g,view,u,v,threshold) {
       threshold=d;
     }
   }
-  if(nearest)return {name:nearest.name,pos:nearest.pos.slice()};
+  if(nearest){
+    const point={name:nearest.name,pos:nearest.pos.slice()};
+    if(nearest.object)point.object=nearest.object;
+    if(nearest.pickup)point.pickup=nearest.pickup;
+    return point;
+  }
   // A pilot mark is a bearing aid, never a guaranteed traffic corridor.
   return {name:'Pilot mark',pos:[x,g.terrain.height(x,z)+150,z]};
 }
@@ -111,7 +148,8 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     rect(0,0,w,h,'rgba(1,11,19,.94)');
     text('CINDER REACH',left,top-31,24,white);
     text('N ↑   /   '+range(view.span)+' ACROSS',left+side,top-30,14,ice,'right');
-    text('TACTICAL MAP',right,top-30,16,ice);
+    const traffic=g.combat?.density&&g.combat.density!=='peaceful';
+    text(traffic?'MAP  /  '+g.combat.density.toUpperCase():'TACTICAL MAP',right,top-30,16,ice);
     text('FLIGHT PAUSED',right+width,top-30,14,amber,'right');
 
     // Reuse the old sheet during an active drag. Redraw at the new
@@ -134,7 +172,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     const route=g.route||[],active=route[g.progress];
     const projectTarget=t=>at(t.pos[0],t.pos[2]);
     const targets=g.targets.filter(t=>t.hp);
-    const objective=active||targets[0];
+    const objective=g.combat?nextObjective(g):active||targets[0];
     const target=g.waypoint||objective;
     // The remaining route and personal bearing have different colours.
     const points=[px,py];
@@ -155,6 +193,31 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
         const d=Math.hypot(x-hover.x,y-hover.y);
         if(d<=nearest){
           tooltip={name:site.name,x,y};
+          nearest=d;
+        }
+      }
+    }
+    for(const marker of combatSymbols(g,view,view.span/side)){
+      const [x,y]=at(marker.x,marker.z);
+      if(!visible(x,y))continue;
+      if(marker.traffic){
+        const r=wide?4:marker.civilian?5:7;
+        if(marker.required)circle(x,y,r+3,amber,2);
+        trafficGlyph(path,x,y,r,!marker.civilian);
+      }else if(marker.pickup){
+        for(const [col,stroke] of [['#06212d',5],[pickupColor,2]]){
+          path([x-5,y,x+5,y],col,stroke);
+          path([x,y-5,x,y+5],col,stroke);
+        }
+      }else{
+        const r=marker.object===objective?.id?8:(wide?3:5);
+        circle(x,y,r,'#06121c',4);
+        circle(x,y,r,marker.required?amber:contactColor,2);
+      }
+      if(hover){
+        const d=Math.hypot(x-hover.x,y-hover.y);
+        if(d<=nearest){
+          tooltip={name:marker.label,x,y};
           nearest=d;
         }
       }
@@ -189,7 +252,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       const x=clamp(tooltip.x-size/2,left,left+side-size);
       const y=tooltip.y<top+35?tooltip.y+13:tooltip.y-39;
       rect(x,y,size,26,'#041723');
-      text(label,x+size/2,y+13,14,white,'center');
+      text(label,x+size/2,y+13,14,white,'center',size-12);
     }
     c.restore();
     c.strokeStyle='#74bcc7';c.lineWidth=1;c.strokeRect(left,top,side,side);
@@ -204,7 +267,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       text('BRG  '+bearing+'     '+distance,cx,top+78,16,color);
     }else{
       text('Choose a destination',cx,top+54,18,white);
-      text('Select a diamond or open ground',cx,top+80,14,faint);
+      text(traffic?'Select a ship, site or open ground':'Select a diamond or open ground',cx,top+80,14,faint);
     }
     if(g.waypoint){
       button('CLEAR WAYPOINT',cx,top+97,width-32,36,()=>{g.waypoint=null;});
@@ -215,7 +278,8 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     const gap=(side-356)/5;
     if(g.terrain.region){
       text('REGIONS     '+g.visited.length+' / 5',right,top+179,14,ice);
-      text(g.discovered.length+' / '+g.sites.length+' SITES',right+width,top+179,13,faint,'right');
+      const status=g.combat?'SITES FOUND  '+g.discovered.length:g.discovered.length+' / '+g.sites.length+' SITES';
+      text(status,right+width,top+179,13,faint,'right');
       // The regional focus buttons pan the chart without moving the pilot.
       for(const [i,[key,hub]] of Object.entries(HUBS).entries()){
         const y=top+198+i*gap;
@@ -242,11 +306,19 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     text('CLICK  Set waypoint',right,bottom-45,14,white);
     text('ESC  Return to pause menu',right,bottom-11,14,ice);
 
-    for(const [i,[label,color]] of [['SITE',white],['FOUND',mint],['OBJECTIVE',amber],['PILOT / MARK',ice]].entries()){
-      const x=left+i*side/4, y=bottom+29;
-      if(i===2)circle(x+6,y,5,amber,2);
-      else diamond(x+6,y,5,color,i===1);
-      text(label,x+22,y,13,color);
+    const legend=g.combat
+      ? [['CORE',contactColor],['SUPPLY',pickupColor],['OBJECTIVE',amber],[traffic?'MARK':'PILOT / MARK',ice]]
+      : [['SITE',white],['FOUND',mint],['OBJECTIVE',amber],['PILOT / MARK',ice]];
+    if(traffic)legend.push(['DOMINION',hostileColor],['UNION',civilianColor]);
+    for(const [i,[label,color]] of legend.entries()){
+      const x=left+i*side/legend.length, y=bottom+29;
+      if(i>=4)trafficGlyph(path,x+6,y,5,i===4);
+      else if(i===2||g.combat&&i===0)circle(x+6,y,5,color,2);
+      else if(g.combat&&i===1){
+        path([x+1,y,x+11,y],color,2);
+        path([x+6,y-5,x+6,y+5],color,2);
+      }else diamond(x+6,y,5,color,i===1);
+      text(label,x+22,y,13,color,'left',side/legend.length-25);
     }
     canvas.style.cursor=drag?'grabbing':buttons.some(b=>inside(hover,b))?'pointer':
       hover&&visible(hover.x,hover.y)?'crosshair':'default';
@@ -310,7 +382,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     if(g!==game){
       closeMap();
       game=g;
-      view=viewport(g.terrain.extent||9000);
+      view=g.combat?viewport(g.terrain.extent,g.pos[0],g.pos[2],8192):viewport(g.terrain.extent||9000);
       sheet=document.createElement('canvas');
       sheet.width=sheet.height=relief;
       canvas.style.pointerEvents='auto';

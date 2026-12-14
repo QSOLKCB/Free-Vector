@@ -1,0 +1,463 @@
+// Presentation only. Each frame is reconstructed from the tick and two short
+// event histories. No visual callback can hit a target or finish a mission.
+import * as T from '../vendor/three/three.module.min.js';
+import { WEAPONS } from './armoury.js';
+import { CELL } from './terrain.js';
+import { createTrafficView } from './traffic-view.js';
+
+const TAU=Math.PI*2, HZ=120, clamp=x=>Math.min(1,Math.max(0,x));
+const white=0xfffdec, iron=0x273141, gold=0xff9a32;
+const pickupColors={ammo:0xffd252,weapon:0xadff50,fuel:0xff842d,shield:0x4effef,guard:0x57acff,power:0xd985ff};
+const streak=[0,44,32,62,95,85,78,88], size=[0,1.3,1.15,4.3,2.8,2.1,4,6];
+const transparent={transparent:true,depthWrite:false};
+const additive={...transparent,blending:T.AdditiveBlending};
+const forward=new T.Vector3(0,0,1), identity=new T.Quaternion();
+
+// Seeded, billowing opacity with a broken edge. The same texture supplies
+// charcoal on the ground, glowing plasma in a blast and drifting ash.
+function clouds(){
+  const n=128, bytes=new Uint8Array(n*n*4);
+  function noise(x,y){
+    const i=Math.floor(x),j=Math.floor(y);
+    const hash=(a,b)=>((Math.imul(a,12345)^Math.imul(b,654321)) * 2654435761 >>> 0)/4294967296;
+    const mix=(a,b,u)=>a+(b-a)*u*u*(3-2*u);
+    return mix(mix(hash(i,j),hash(i+1,j),x-i),mix(hash(i,j+1),hash(i+1,j+1),x-i),y-j);
+  }
+  for(let k=0;k<n*n;k++){
+    const x=k%n/n-.5, y=Math.floor(k/n)/n-.5;
+    let f=0;
+    for(let j=0;j<6;j++){
+      const s=7*2**j;
+      f+=noise(x*s+21.3,y*s+56.7)*(.45*.56**j);
+    }
+    const r=Math.hypot(x,y);
+    const shade=255*clamp(.34+.69*f-y*.48);
+    bytes.set([shade,shade,shade,255*clamp((.38-r+.3*(f-.5))*6)*clamp((.5-r)*15)],4*k);
+  }
+  const tex=new T.DataTexture(bytes,n,n);
+  tex.magFilter=T.LinearFilter;
+  tex.minFilter=T.LinearMipmapLinearFilter;
+  tex.generateMipmaps=true;
+  tex.needsUpdate=true;
+  return tex;
+}
+
+function shields(){
+  // A brief radial ripple in the illuminated rim on a confirmed impact.
+  return new T.ShaderMaterial({...transparent,
+    vertexShader:`
+      attribute float impulse;
+      varying vec3 tint, normalV, eye, local;
+      varying float kick;
+      void main(){
+        kick=impulse;
+        local=position;
+        tint=instanceColor;
+        vec4 p=modelViewMatrix*instanceMatrix*vec4(position,1.);
+        eye=-p.xyz;
+        normalV=normalMatrix*mat3(instanceMatrix)*normal;
+        gl_Position=projectionMatrix*p;
+      }`,
+    fragmentShader:`
+      varying vec3 tint, normalV, eye, local;
+      varying float kick;
+      void main(){
+        float facing=clamp(dot(normalize(eye),normalize(normalV)),0.,1.);
+        float wave=kick*sin(facing*38.+kick*21.);
+        float rim=pow(1.-clamp(facing+.09*wave,0.,1.),2.);
+        float band=smoothstep(.93,1.,cos(28.*local.y));
+        float a=.055+.61*rim+.12*band+.34*kick+.16*wave;
+        gl_FragColor=vec4(mix(tint,vec3(1.),clamp(kick+.31*wave,0.,1.)),a);
+        #include <colorspace_fragment>
+      }`
+  });
+}
+
+// Decals follow the same vertex lattice and diagonals as the near surface.
+// The renderer owns this buffer. It never changes the terrain or depth tests.
+function burnMark(map){
+  const g=new T.PlaneGeometry(1,1,10,10);
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({
+    ...transparent,map,color:0x201c23,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-3
+  }));
+  m.frustumCulled=false;
+  m.visible=false;
+  m.renderOrder=1;
+  return m;
+}
+function projectMark(mesh,terrain,e){
+  const [x,,z]=e.pos, a=mesh.geometry.attributes;
+  const cx=Math.round(x/CELL),cz=Math.round(z/CELL);
+  for(let v=0;v<121;v++){
+    const i=cx+v%11-5, j=cz+Math.floor(v/11)-5;
+    a.position.setXYZ(v,i*CELL,terrain.knot(i,j)+.12,j*CELL);
+    a.uv.setXY(v,.5+(i*CELL-x)/340,.5+(j*CELL-z)/340);
+  }
+  a.position.needsUpdate=a.uv.needsUpdate=true;
+}
+
+export function createCombatView(scene,glow){
+  const root=new T.Group(), cloud=clouds(), batches=[], impacts=[], wrecks=[];
+  root.name='Combat';
+  scene.add(root);
+  const light=new T.PointLight(gold,0,570,1.35);
+  root.add(light);
+  function batch(name,geometry,material,capacity,order=0){
+    const mesh=new T.InstancedMesh(geometry,material,capacity);
+    mesh.name=name;
+    mesh.frustumCulled=false;
+    mesh.count=0;
+    mesh.renderOrder=order;
+    mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+    batches.push(mesh);
+    root.add(mesh);
+    return mesh;
+  }
+  const metal=new T.MeshPhongMaterial({shininess:28});
+  const lit=new T.MeshBasicMaterial();
+  const panel=batch('Panels',new T.BoxGeometry(),metal,1450);
+  const shard=batch('Prisms',new T.OctahedronGeometry(1),lit,768);
+  const strip=batch('Neon',new T.BoxGeometry(),lit,1152);
+  const loop=batch('Bands',new T.TorusGeometry(1,.055,5,28),lit,450);
+  const veil=batch('Shields',new T.SphereGeometry(1,24,16),shields(),32,3);
+  const impulse=new T.InstancedBufferAttribute(new Float32Array(32),1);
+  veil.geometry.setAttribute('impulse',impulse);
+  const beam=batch('Trails',new T.CylinderGeometry(1,.025,1,7).rotateX(Math.PI/2),
+    new T.MeshBasicMaterial({...additive,opacity:.55}),400,6);
+  const wave=batch('Waves',new T.RingGeometry(.978,1,64),
+    new T.MeshBasicMaterial({...transparent,opacity:.66,side:T.DoubleSide}),144,6);
+  const flare=batch('Glow',new T.PlaneGeometry(),
+    new T.MeshBasicMaterial({...additive,map:glow}),500,7);
+  const plume=batch('Smoke',new T.PlaneGeometry(),
+    new T.MeshBasicMaterial({...transparent,opacity:.71,map:cloud}),620,4);
+  const flame=batch('Fire',new T.PlaneGeometry(),
+    new T.MeshBasicMaterial({...additive,opacity:.75,map:cloud}),240,5);
+  const marks=Array.from({length:12},()=>burnMark(cloud));
+  const traffic=createTrafficView({batch,origin,part,strip,panel,flare,beam,shard,loop});
+  root.add(...marks);
+  let disposed=false;
+  const temp=new T.Object3D(), offset=new T.Vector3(), anchor=new T.Vector3();
+  const direction=new T.Vector3(), rotation=new T.Quaternion(), rgb=new T.Color();
+  let attitude=identity, lens, fx, tick, time;
+  function origin(pos,q=identity){
+    anchor.fromArray(pos);
+    attitude=q;
+  }
+  function part(mesh,color,x,y,z,sx,sy=sx,sz=sx,rx=0,ry=0,rz=0){
+    if(mesh.count>=mesh.instanceMatrix.count)return;
+    temp.position.set(x,y,z).applyQuaternion(attitude).add(anchor);
+    temp.rotation.set(rx,ry,rz);
+    temp.quaternion.premultiply(mesh===flare||mesh===plume||mesh===flame ? lens : attitude);
+    temp.scale.set(sx,sy,sz);
+    temp.updateMatrix();
+    mesh.setColorAt(mesh.count,rgb.setHex(color));
+    mesh.setMatrixAt(mesh.count++,temp.matrix);
+  }
+  function ring(color,r,roll,tilt=0){
+    part(loop,color,0,0,0,r,r,r,tilt,roll);
+  }
+  function facingRing(color,r){
+    const q=attitude;
+    attitude=lens;
+    part(wave,color,0,0,0,r,r,1);
+    attitude=q;
+  }
+  function projectile(s,camera,player){
+    const w=s.weapon, c=WEAPONS[w].color;
+    direction.fromArray(s.vel).normalize();
+    origin(s.pos,rotation.setFromUnitVectors(forward,direction));
+    // Clip the luminous volumes to avoid a near-camera whiteout on launch.
+    const range=anchor.distanceTo(camera.position), clearance=anchor.distanceTo(offset.fromArray(player));
+    if(clearance<10||range<20)return;
+    const r=size[w]*clamp(range/96), len=Math.min(streak[w],clearance-9);
+    part(beam,c,0,0,-len/2,r*1.15,r*1.15,len);
+    if(w!==7)part(shard,white,0,0,0,r,r,w<3?r*6:r*1.7);
+    // A dark core reads through the Singularity's displaced halo.
+    part(flare,c,0,0,w===7?-3*r:-r,8*r,8*r,1);
+    if(w===1){
+      part(beam,c,0,0,-len*.35,2*r,2*r,len*.7);
+    }else if(w===2){
+      for(const side of [-1,1]){
+        part(beam,c,side*2.2*r,0,-len/2,r,r,len);
+        part(shard,c,side*2.2*r,0,-3*r,r,r,5*r);
+      }
+    }else if(w===3){
+      for(let i=0;i<3;i++)ring(c,1.45*r,time*7+i,1.6*i);
+      for(let i=0;i<7;i++){
+        const a=i*1.2+time*24;
+        part(shard,c,Math.cos(a)*r,Math.sin(a)*r,-len*i/7,.5*r,.5*r,r);
+      }
+    }else if(w===4||w===5){
+      // Chunky orange exhaust or four golden fins with split light traces.
+      const n=w===4?3:4;
+      for(let i=0;i<n;i++){
+        const a=TAU*i/n+time*(w===4?3:9);
+        part(panel,iron,Math.cos(a)*r,Math.sin(a)*r,-r,1.3*r,.54*r,4*r,0,0,a);
+        part(strip,c,1.6*Math.cos(a)*r,1.6*Math.sin(a)*r,-r,.32*r,.6*r,3*r,0,0,a);
+        if(w===5)part(beam,c,1.6*r*Math.cos(a),1.6*r*Math.sin(a),-len/2,.52*r,.52*r,len);
+      }
+      if(w===4&&fx)for(let i=1;i<=6;i++){
+        const d=(i+time*14%1)/7;
+        part(plume,0xa49087,0,0,-len*d,r*(3+d*3),r*(3+d*3),1,0,0,i);
+      }
+    }else if(w===6){
+      for(let i=0;i<4;i++){
+        const u=(time*3+i/4)%1, r0=r*(1+u*2.5);
+        part(loop,c,0,0,-len*u,r0,r0,r);
+      }
+    }else{
+      part(shard,0x09021a,0,0,0,r,r,r,time,time*4);
+      ring(c,1.3*r,time*4,.8);
+      ring(white,1.9*r,-time*4,-.8);
+      facingRing(c,r*2.1);
+    }
+  }
+
+  function target(obj){
+    const red=obj.hp<=obj.maxHp/2;
+    const c=red?0xff3314:obj.required?0xff8326:0xffbb61;
+    const r=obj.radius, core=r*(obj.site?.47:.88);
+    const spin=time*(obj.kind==='relay'?1.3:.54);
+    origin(obj.pos,rotation.setFromAxisAngle(forward,spin));
+    const recent=impacts.findLast(e=>e.type==='hit'&&e.id===obj.id);
+    const kick=recent?clamp(1-(tick-recent.tick)/40):0;
+    impulse.setX(veil.count,kick);
+    if(obj.air){
+      // HP includes shield. The last point of shield still gives a ripple,
+      // while a follow-up hit on bare hull only sparks and vents smoke.
+      if(kick&&obj.hp+recent.amount>obj.maxHp-obj.maxShield)part(veil,0xff486a,0,0,0,r);
+      traffic.ship(obj,time,fx);
+      if(fx&&red)for(let i=0;i<7;i++){
+        const t=(time+i/7)%1, d=r*.8*Math.sin(t*Math.PI);
+        part(plume,0x51474e,0,0,r*(.56+3*t),d,d,1,0,0,i+t);
+      }
+      return;
+    }
+    part(veil,c,0,0,0,r);
+    part(shard,iron,0,0,0,.58*core,.58*core,.52*core,.35,time);
+    ring(c,.6*core,0);
+    ring(0x5c7181,.77*core,0,1.2);
+    ring(c,.8*core,.6*Math.sin(time),.44);
+    const n=obj.kind==='drone'?4:6;
+    for(let i=0;i<n;i++){
+      const a=TAU*i/n, x=core*Math.cos(a), y=core*Math.sin(a);
+      part(panel,iron,x*.61,y*.61,0,.66*core,.24*core,.31*core,0,0,a);
+      part(panel,red?0x803514:0xc8c6bb,x*.83,y*.83,0,.25*core,.46*core,.35*core,0,0,a);
+      part(strip,c,x*.96,y*.96,0,.055*core,.4*core,.33*core,0,0,a);
+    }
+    part(shard,white,0,0,0,.32*core,.32*core,.68*core);
+    part(flare,c,0,0,.55*core,2.8*core,2.8*core,1);
+    if(obj.hp<obj.maxHp&&fx){
+      for(let i=0;i<(red?8:3);i++){
+        const t=(time*.46+i/8)%1, d=core*Math.sin(Math.PI*t);
+        part(plume,red?0x423b41:0x8b8181,t*core+Math.sin(i)*d*.35,core*(.43+3*t),0,d,d,1,0,0,i+t);
+      }
+    }
+    if(obj.role)traffic.crown(obj,time);
+  }
+
+  // Pickup glyphs are real geometry. Their camera-facing strokes remain
+  // legible from either side while the small orbital plates move in 3D.
+  function pickup(p,camera){
+    const c=pickupColors[p.kind];
+    origin(p.pos,lens);
+    const range=anchor.distanceTo(cameraPos), r=Math.min(p.radius,range);
+    // Keep the mouth of the ring full size. Cap the raised glyph and
+    // orbital plates in screen space so close passes leave traffic visible.
+    const d=Math.min(r,.24*range*Math.tan(camera.fov*Math.PI/360));
+    const k=d*.55;
+    const line=(x,y,u,v,w=.085)=>part(strip,c,k*(x+u)/2,k*(y+v)/2,0,
+      k*(Math.hypot(x-u,y-v)+.04),k*w,.04*k,0,0,Math.atan2(v-y,u-x));
+    facingRing(c,.79*r);
+    for(let i=0;i<4;i++){
+      const a=i*Math.PI/2+time, x=r*Math.sin(a), y=r*Math.cos(a);
+      part(panel,0x536480,x*.79,y*.79,0,d*.29,d*.095,d*.08,0,0,-a);
+      part(strip,c,x*.79,y*.79,d*.046,d*.21,d*.04,d*.02,0,0,-a);
+    }
+    anchor.add(offset.set(0,.45*r,0).applyQuaternion(lens));
+    if(p.kind==='shield'){
+      line(-.36,0,.36,0,.17); line(0,-.36,0,.36,.17);
+    }else if(p.kind==='ammo'){
+      for(let i=-1;i<=1;i++)line(.23*i,-.32,.23*i,.34-Math.abs(i)*.14,.14);
+    }else if(p.kind==='guard'){
+      for(const side of [-.34,.34]){
+        line(0,.4,side,.26); line(side,.26,side,-.12); line(side,-.12,0,-.4);
+      }
+    }else if(p.kind==='fuel'){
+      for(const side of [-.34,.34])for(const y of [-.33,.04])line(side,y,0,y+.27,.11);
+    }else if(p.kind==='power'){
+      line(.18,.4,-.2,0,.12); line(-.2,0,.2,0,.12); line(.2,0,-.18,-.4,.12);
+    }else{
+      ring(c,k*.27,0);
+      for(const s of [-1,1]){line(.2*s,0,.45*s,0);line(0,.2*s,0,.45*s);}
+    }
+    part(flare,c,0,0,0,k*1.15,k*1.15,1);
+  }
+
+  const cameraPos=new T.Vector3();
+  function detonate(e){
+    const age=(tick-e.tick)/HZ;
+    const dead=e.type==='destroy', big=dead||e.type==='blast';
+    const energy=e.kind==='power'||e.kind==='relay', fuel=e.kind==='fuel';
+    const color=e.type==='pickup'?pickupColors[e.kind]:(WEAPONS[e.weapon]?.color??gold);
+    const scale=dead?Math.max(55,e.radius*1.9):e.type==='blast'?109:e.type==='pickup'?20:
+      [22,22,13,42,66,50,105,125][e.weapon??0];
+    const c=big?(energy?0x64dfff:e.kind==='crystal'?0xfb60ff:0xff791c):color;
+    const t=age/(big?1.6:.48);
+    origin(e.pos);
+    if(t<0||anchor.distanceToSquared(cameraPos)>6000**2)return;
+    if(t<1){
+      const expansion=1-(1-t)**3;
+      const s=scale*(1-t), radius=scale*expansion;
+      if(fx&&t<.46){
+        const power=(big?38000:2600)*(1-t/.46);
+        if(light.intensity<power){
+          light.intensity=power;
+          light.position.copy(anchor);
+          light.color.setHex(c);
+        }
+      }
+      const span=e.type==='pickup'?1.6*s:4.5*s;
+      part(flare,c,0,0,0,span,span,1);
+      if(e.type!=='pickup')part(flare,white,0,0,0,4*s,1.36*s,1);
+      if(t<.8){
+        const outer=(e.weapon===7&&!big?1-expansion:expansion)*scale;
+        facingRing(c,outer*1.42+1);
+        if(e.weapon===6||energy)facingRing(white,outer+1);
+        if(big)part(wave,c,0,0,0,radius*1.8+1,radius*1.8+1,1,1.3);
+      }
+      if(!fx||e.type==='pickup')return;
+      // The hot centre disperses into overlapping flame sheets, while
+      // individual panels separate, tumble and fall on ballistic arcs.
+      if(big){
+        for(let i=0;i<12;i++){
+          const a=i*2.4+e.phase;
+          const f=(.48+.47*Math.sin(i*31)**2);
+          const d=f*radius*.81;
+          const span=(.94-.25*f)*s;
+          part(flame,i%3===0?white:c,d*Math.cos(a),d*Math.sin(a)+radius*(fuel?.6:.23),
+            d*Math.sin(i*6),span,span,1,0,0,a-t*4);
+        }
+      }
+      for(let i=0;i<(big?30:9);i++){
+        const a=i*2.4+e.phase;
+        const f=.4+Math.sin(i*9+e.phase)**2;
+        const x=radius*f*Math.cos(a),z=radius*Math.sin(i*4);
+        const y=radius*(Math.sin(a)*f+.39)-t*t*scale*1.26;
+        const d=s*(big?.034:.023);
+        part(shard,i%3?c:white,x,y,z,d,d*3,d,.24,a*.3,i+t*7);
+        if(big){
+          part(panel,i%3?iron:0x916252,x*.76,y*.9,z*.76,d*3,d,d*4,
+            i+8*t,-7*t+i*.4,i-3*t);
+          if(i%2===0)part(flare,c,x,y,z,d*10,d*10,1);
+        }
+      }
+    }
+    if(!dead||!fx)return;
+    // Re-evaluate long-lived plumes directly from flight time. Fast forward,
+    // frame skipping and a stationary photo frame all give the same result.
+    const lifetime=(fuel?27:energy?16:20);
+    if(age>=lifetime)return;
+    const alpha=clamp((lifetime-age)/4);
+    const floor=e.site&&e.ground>0?e.ground-e.pos[1]:0;
+    for(let i=0;i<13;i++){
+      const phase=(age*.21+i/13)%1;
+      if(phase>age*.21)continue;
+      const a=e.phase+i*3.41;
+      const r=scale*(.63+phase)*alpha*Math.sin(Math.PI*phase)**.5;
+      const y=phase*scale*(fuel?3.8:2.7);
+      part(plume,energy?0x5c586e:fuel?0x393337:0x625e5f,
+        y*.35+scale*.25*Math.cos(a),floor+y,scale*.4*Math.sin(a),r*1.15,r,1,0,0,a+phase);
+    }
+    if(floor){
+      const r=scale*alpha;
+      part(flare,c,0,floor+27,0,r*2,r,1);
+      for(let i=0;i<5;i++){
+        const a=i*2.4+e.phase;
+        const rise=(age*1.34+i*.2)%1;
+        const d=r*(1-rise)*.58;
+        part(flame,energy?0x448bff:0xfe530e,Math.cos(a)*r*.46,floor+rise*r*.72,
+          Math.sin(a)*r*.46,d,d*1.3,1,0,0,a-rise);
+      }
+    }
+  }
+  function event(e,stamp){
+    if(disposed||!['hit','destroy','blast','miss','pickup'].includes(e.type))return;
+    if(e.type==='destroy'&&wrecks.some(w=>w.id===e.id))return;
+    const item={...e,tick:stamp,pos:e.pos.slice(),phase:stamp*.193};
+    if(e.type==='destroy'){
+      item.mark=wrecks.length<marks.length?marks[wrecks.length]:wrecks.shift().mark;
+      item.mark.visible=false;
+      item.projected=false;
+      wrecks.push(item);
+    }else{
+      if(impacts.length>=16)impacts.shift();
+      impacts.push(item);
+    }
+  }
+
+  function distance(p){return cameraPos.distanceToSquared(offset.fromArray(p.pos));}
+  function nearby(items,present){
+    return items.filter(x=>present(x)&&distance(x)<6000**2)
+      .sort((a,b)=>distance(a)-distance(b)).slice(0,32);
+  }
+  function draw(g,camera,opts){
+    if(disposed)return;
+    tick=g.tick;
+    time=tick/HZ;
+    lens=camera.quaternion;
+    cameraPos.copy(camera.position);
+    fx=opts.effects;
+    root.visible=true;
+    light.intensity=0;
+    for(const mesh of batches)mesh.count=0;
+    for(const s of g.combat.incoming??[])traffic.incoming(s);
+    for(const s of g.shots)projectile(s,camera,g.pos);
+    for(const obj of nearby(g.combat.objects,o=>o.hp>0))target(obj);
+    for(const freighter of g.combat.freighters??[])traffic.ship(freighter,time,fx);
+    for(const p of nearby(g.combat.pickups,o=>!o.taken))pickup(p,camera);
+    for(const e of wrecks){
+      const age=(tick-e.tick)/HZ;
+      e.mark.visible=!!(fx&&e.site&&e.ground>0&&age<48&&distance(e)<1900**2);
+      if(e.mark.visible){
+        if(!e.projected){projectMark(e.mark,g.terrain,e);e.projected=true;}
+        e.mark.material.opacity=.87*clamp((48-age)/4);
+      }
+      detonate(e);
+    }
+    for(const e of impacts)detonate(e);
+    impulse.needsUpdate=true;
+    for(const mesh of batches){
+      mesh.visible=mesh.count>0;
+      if(mesh.visible)mesh.instanceMatrix.needsUpdate=mesh.instanceColor.needsUpdate=true;
+    }
+  }
+  function reset(){
+    root.visible=false;
+    impacts.length=wrecks.length=light.intensity=0;
+    for(const mesh of batches)mesh.count=0;
+    for(const mark of marks)mark.visible=false;
+  }
+  reset();
+  return {
+    event,draw,reset,
+    stats:()=>({impacts:impacts.length,wrecks:wrecks.length,
+      marks:marks.filter(m=>m.visible).length,
+      instances:Object.fromEntries(batches.map(m=>[m.name,m.count]))}),
+    dispose(){
+      if(disposed)return;
+      disposed=true;
+      reset();
+      root.removeFromParent();
+      const materials=new Set();
+      for(const m of [...batches,...marks]){
+        m.dispose?.();
+        m.geometry.dispose();
+        materials.add(m.material);
+      }
+      for(const m of materials)m.dispose();
+      cloud.dispose();
+      root.clear();
+    },
+  };
+}

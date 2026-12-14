@@ -3,8 +3,8 @@ import {defaults,labels,shortKey} from './controls.js';
 const panels = {
   flight:[
     ['sensitivity','Mouse sensitivity',100,15,250],['inverted','Invert pitch',false],
-    ['level','Auto roll levelling',false],['assist','Pulse aim assist',true],
-    ['camera','Starting view','chase',['chase','cockpit']],
+    ['level','Auto roll levelling',false],['assist','Aim assist',true],
+    ['camera','Starting view','chase',['chase','cockpit','cinematic']],
     ['seed','World seed',49619,0,4294967295]
   ],
   display:[
@@ -12,7 +12,7 @@ const panels = {
     ['fov','Vertical field of view',62,48,95],
     ['motion','Camera motion',true],['shake','Impact shake',true],
     ['bloom','Engine glow',true],['effects','Particles and light',true],
-    ['markers','Objective markers',true],['fps','Frame counter',false]
+    ['markers','Objective markers',true],['secondaryHUD','Secondary indicator',true],['fps','Frame counter',false]
   ],
   sound:[
     ['master','Master',72,0,100],['effectsVol','Effects',80,0,100],['music','Music',36,0,100]
@@ -29,10 +29,19 @@ function initial() {
       ?typeof value==='boolean':Number.isInteger(value)&&value>=low&&value<=hi;
     opts[k]=valid?value:def;
   }
-  const codes=Object.keys(defaults).map(k=>data?.keys?.[k]);
-  if(codes.every(validBinding)&&new Set(codes).size===codes.length) {
-    for(const k of Object.keys(defaults)) opts.keys[k]=data.keys[k];
+  // Preserve earlier custom keys. New actions use spare keys when an old
+  // binding already owns their default, without stealing any old action.
+  const used=new Set(), missing=[];
+  for(const name of Object.keys(defaults)){
+    const code=data?.keys?.[name];
+    if(validBinding(code)&&!used.has(code)){
+      opts.keys[name]=code;
+      used.add(code);
+    } else missing.push(name);
   }
+  const spare=Object.values(defaults).filter(code=>!used.has(code)&&
+    !missing.some(k=>defaults[k]===code));
+  for(const name of missing)if(used.has(defaults[name]))opts.keys[name]=spare.shift();
   return opts;
 }
 function validBinding(code){

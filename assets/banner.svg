@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" role="img" aria-labelledby="title desc">
-<title id="title">Free-Vector · The Terraformer</title>
+<title id="title">Free-Vector · The Armoury</title>
 <desc id="desc">A Kestrel 07 crossing the canyon beneath the rings of a giant planet.</desc>
 <defs>
   <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08223d"/><stop offset=".46" stop-color="#4181a1"/><stop offset=".82" stop-color="#ffaf80"/></linearGradient>
@@ -40,5 +40,5 @@
   <path fill="#69efff" d="M26-4 42-7 48 6 26 3Z"/>
 </g>
 <text x="82" y="304" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="17" letter-spacing="5">FREEDOM HAS A VELOCITY.</text>
-<text x="82" y="357" fill="#87eeed" font-family="monospace" font-size="16" letter-spacing="3">QSOL-IMC  /  FV-002  /  THE TERRAFORMER</text>
+<text x="82" y="357" fill="#87eeed" font-family="monospace" font-size="16" letter-spacing="3">QSOL-IMC  /  FV-003  /  THE ARMOURY</text>
 </svg>

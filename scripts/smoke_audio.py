@@ -1,4 +1,4 @@
-"""Offline Chromium check of the FV-002 Web Audio graph. Requires Playwright."""
+"""Offline Chromium check of the FV-003 Web Audio graph. Requires Playwright."""
 
 import argparse
 import base64
@@ -134,11 +134,79 @@ PROBE = """async () => {
   a.start();
   a.update(155, false, 200);
   levels.resume = await meter();
+  // In isolation, render each event through the real cue selector, gain and
+  // panner on an offline stereo graph. Reuse the generated buffers only.
+  const combat = {profiles:{}, stereo:{}, burstRequests:1000};
+  const pilot = {pos:[0,0,0], q:[0,0,0,1], combat:{}};
+  async function render(name, weapon, kind, x=0) {
+    const voice = new a.constructor();
+    const graph = new OfflineAudioContext(2, 48000, 24000);
+    Object.assign(voice, {active:true, context:graph, clips:a.clips, fx:graph.destination});
+    voice.cue(name, {pos:[x,0,0], weapon, kind}, pilot);
+    if (voice.voices.size !== 1) throw Error('Missing event ' + name);
+    const output = await graph.startRendering();
+    const rms = channel => Math.sqrt(output.getChannelData(channel).reduce((s,v)=>s+v*v,0) / output.length);
+    const sample = {left:rms(0), right:rms(1)};
+    if (!(sample.left + sample.right > .001 && Number.isFinite(sample.left + sample.right)))
+      throw Error('Invalid mix for ' + name);
+    return sample;
+  }
+  for (const name of ['fire','hit']) {
+    const profile = [];
+    for (let id=1; id<=7; id++) profile.push((await render(name,id,'drone')).left);
+    if (new Set(profile).size !== 7) throw Error('Indistinct ' + name + ' signals');
+    combat.profiles[name] = profile;
+  }
+  for (const kind of ['ammo','fuel','power','guard','shield','weapon'])
+    combat.profiles[kind] = (await render('pickup',0,kind)).left;
+  for (const kind of ['drone','mine','crystal','power'])
+    combat.profiles[kind+'Destruction'] = (await render('destroy',4,kind)).left;
+  for (const name of ['lock','miss','blast']) combat.profiles[name] = (await render(name,5)).left;
+  combat.incoming = {};
+  for (const kind of ['bolt','seeker']) {
+    const right = await render('incoming', 1, kind, 330);
+    const left = await render('incoming', 1, kind, -330);
+    const far = await render('incoming', 1, kind, 2500);
+    if (!(right.right > 4*right.left && left.left > 4*left.right && far.right < right.right/2))
+      throw Error('Incorrect incoming spatial mix for ' + kind);
+    combat.incoming[kind] = {left, right, far};
+  }
+  const launchLevels = [...combat.profiles.fire, (await render('incoming',1,'bolt')).left,
+    (await render('incoming',1,'seeker')).left];
+  if (new Set(launchLevels).size !== 9) throw Error('Indistinct launch signals');
+  const stereo = combat.stereo;
+  stereo.near = await render('blast', 4, 'fuel', 250);
+  stereo.far = await render('blast', 4, 'fuel', 2250);
+  pilot.q = [0,0,1,0];
+  stereo.inverted = await render('blast', 4, 'fuel', 250);
+  if (!(stereo.near.right > 4*stereo.near.left && stereo.far.right < stereo.near.right/2 &&
+      stereo.inverted.left > 4*stereo.inverted.right)) throw Error('Incorrect combat spatial mix');
+
+  // Exercise an actual saturated live graph. Limit allocations before even
+  // creating one-shot sources. Trip the pause path with these voices active.
+  const startCounts = {...window.factories};
+  for (let i=0; i<combat.burstRequests; i++) a.cue('blast', {weapon:4,pos:[i,0,0]}, pilot);
+  combat.positionalVoices = a.voices.size;
+  for (let i=0; i<1000; i++) a.cue('incoming', {weapon:1,kind:i%2?'seeker':'bolt',pos:[i,0,0]}, pilot);
+  combat.withIncoming = a.voices.size;
+  for (let i=0; i<3; i++) a.cue('destroy', {weapon:4,kind:'fuel',pos:[0,0,i]}, pilot);
+  a.cue('won', {}, pilot);
+  combat.fullVoices = a.voices.size;
+  combat.newPanners = window.factories.createStereoPanner - startCounts.createStereoPanner;
+  if (combat.positionalVoices !== 20 || combat.withIncoming !== 22 ||
+      combat.fullVoices !== 24 || combat.newPanners !== 23 ||
+      window.factories.createBufferSource - startCounts.createBufferSource !== 24 ||
+      window.factories.createBuffer !== startCounts.createBuffer)
+    throw Error('Combat voice limit exceeded or result tone crowded out');
+  a.pause();
+  await meter();
+  combat.afterPause = a.voices.size;
+  if (combat.afterPause !== 0) throw Error('Combat voices survived pause');
   a.dispose();
   a.dispose();
   for (let i = 0; i < 100 && c.state !== 'closed'; i++)
     await new Promise(resolve => setTimeout(resolve, 10));
-  return {initMs: window.initTime, levels, cap, afterPause, graph, transitions,
+  return {initMs: window.initTime, levels, cap, afterPause, graph, transitions, combat,
           closed: c.state === 'closed' && !a.layers && !a.ambient};
 }"""
 

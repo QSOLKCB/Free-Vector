@@ -1,0 +1,845 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "hudToggle": "PASS",
+  "inputs": "Playwright keys, range sliders, pointer lock, synthetic taps/wheel and photo keys",
+  "offline": true,
+  "pickup": {
+    "items": [
+      {
+        "id": "cache:v1:lab",
+        "kind": "power",
+        "name": "Overdrive",
+        "pos": [
+          0,
+          425,
+          2600
+        ],
+        "radius": 48,
+        "taken": true,
+        "weapon": 0
+      }
+    ],
+    "powerUntil": 1790,
+    "tick": 685
+  },
+  "renderer": "SwiftShader",
+  "screenshots": {
+    "cinematic.jpg": "06acddc6f21abedca743dcd195ce044d159f54b550fe9a7c1c93cd7ad3910191",
+    "destruction.jpg": "0c006b2b9ada9b93c8a59cb87c78ceeb29409c274f8310150b5f260c78e57fe0",
+    "fusion.jpg": "a1f2c32ed48027c661cae07d109b4930069b822fcae78b993017ab672b06637d",
+    "hunter.jpg": "107ad43c40abc194773472df74686564de1276b302503ab8c44791a67d17b4c4",
+    "ion.jpg": "011ffd43597807fbcdf569442a702c561f075b0bd4a8796f1014f854a4582353",
+    "photo.jpg": "01686fc471af0cc87b6d7c56c0e1028cf00e44f317c508cda6b425bbcd15b940",
+    "pickup.jpg": "c2581dd1f71dfcdfdc2c6f32d595a51276dae4dac23cc7ae6c4584ff335e3aec",
+    "plasma.jpg": "ebf613e55b0bf74a4f93a47b533124b0b7eb0f8f35954e60545d459964c1fdfe",
+    "pulse.jpg": "1867351b0d070585c6006b35ae08add3291cf03de0c78f65c3ade2872a20f6e0",
+    "shockwave.jpg": "2b13c13f07f24a7f03f6cafdff0f9220ccc51ddd93cabfb06acea7e98e789002",
+    "singularity.jpg": "00a94c1be8325a266107a00964e97495517eac22cf3ee6b00b063c84489f96d1"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 630,
+    "width": 1120
+  },
+  "weapons": {
+    "fusion": {
+      "ammoAfter": 29,
+      "ammoBefore": 30,
+      "exposure": {
+        "frozenStateSha256": "2cdb1621fe6a4a0086404850be0f05676f05a6b2d8b8674a6220d40d21e3fc6e",
+        "photo": {
+          "distance": 217,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 0,
+          "yaw": 312
+        },
+        "pos": [
+          0,
+          425,
+          2594.9583333333926
+        ],
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 195,
+            "pos": [
+              0,
+              425,
+              2284.916666666717
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1390
+            ],
+            "weapon": 4
+          }
+        ],
+        "tick": 391
+      },
+      "id": 4,
+      "lock": 1,
+      "observedTick": 435,
+      "slot": "secondary",
+      "stats": {
+        "calls": 116,
+        "combat": {
+          "impacts": 2,
+          "instances": {
+            "Bands": 6,
+            "Fire": 12,
+            "Glow": 22,
+            "Neon": 15,
+            "Panels": 50,
+            "Prisms": 43,
+            "Shields": 2,
+            "Smoke": 1,
+            "Trails": 0,
+            "Waves": 4
+          },
+          "marks": 0,
+          "wrecks": 1
+        },
+        "geometries": 96,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 642.5000000074506,
+          "builds": 542,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.9386138722915327,
+            "hits": 3238231,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 357,
+          "geometryBytes": 6711360,
+          "lodChunks": 120,
+          "maxTransitionMs": 87.90000000223517,
+          "predictChunks": 16,
+          "transitionMs": 23
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 113691
+      },
+      "target": {
+        "deadTick": 424,
+        "faction": "faction:v1:range",
+        "hp": 0,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    },
+    "hunter": {
+      "ammoAfter": 23,
+      "ammoBefore": 24,
+      "exposure": {
+        "frozenStateSha256": "dde656a4928ef1aad133e7468ad56bf4b7f6fd4c3ba21e5a4d017195b79b3fc5",
+        "photo": {
+          "distance": 180,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 12,
+          "yaw": 48
+        },
+        "pos": [
+          0,
+          425,
+          2463.208333333408
+        ],
+        "projectiles": [
+          {
+            "follow": "arm:v1:lab-1",
+            "life": 390,
+            "pos": [
+              0,
+              438.8740149265108,
+              2206.841521340163
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              -33.07913898654286,
+              -1179.5362523313597
+            ],
+            "weapon": 5
+          }
+        ],
+        "tick": 493
+      },
+      "id": 5,
+      "lock": 1,
+      "observedTick": 549,
+      "slot": "secondary",
+      "stats": {
+        "calls": 128,
+        "combat": {
+          "impacts": 2,
+          "instances": {
+            "Bands": 6,
+            "Fire": 12,
+            "Glow": 22,
+            "Neon": 15,
+            "Panels": 50,
+            "Prisms": 43,
+            "Shields": 2,
+            "Smoke": 1,
+            "Trails": 0,
+            "Waves": 4
+          },
+          "marks": 0,
+          "wrecks": 1
+        },
+        "geometries": 112,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 747.9000000022352,
+          "builds": 661,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.9489015977615269,
+            "hits": 3932828,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 492,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 87.90000000223517,
+          "predictChunks": 0,
+          "transitionMs": 17.5
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 130155
+      },
+      "target": {
+        "deadTick": 523,
+        "faction": "faction:v1:range",
+        "hp": 0,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    },
+    "ion": {
+      "ammoAfter": 117,
+      "ammoBefore": 120,
+      "exposure": {
+        "frozenStateSha256": "c3c4e88bc16e2fa30e1b33adfbb9319b2bcabecbf710265aa9f68d1cba4fd906",
+        "photo": {
+          "distance": 275,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 12,
+          "yaw": 312
+        },
+        "pos": [
+          0,
+          425,
+          2536.8333333333994
+        ],
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 106,
+            "pos": [
+              0,
+              425,
+              2144.291666666724
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1720
+            ],
+            "weapon": 2
+          },
+          {
+            "follow": null,
+            "life": 110,
+            "pos": [
+              0,
+              425,
+              2196.4583333333917
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1720
+            ],
+            "weapon": 2
+          },
+          {
+            "follow": null,
+            "life": 114,
+            "pos": [
+              0,
+              425,
+              2248.6250000000596
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1720
+            ],
+            "weapon": 2
+          }
+        ],
+        "tick": 436
+      },
+      "id": 2,
+      "lock": 0.8518518518518519,
+      "observedTick": 466,
+      "slot": "primary",
+      "stats": {
+        "calls": 131,
+        "combat": {
+          "impacts": 3,
+          "instances": {
+            "Bands": 6,
+            "Fire": 12,
+            "Glow": 25,
+            "Neon": 15,
+            "Panels": 50,
+            "Prisms": 55,
+            "Shields": 2,
+            "Smoke": 1,
+            "Trails": 3,
+            "Waves": 5
+          },
+          "marks": 0,
+          "wrecks": 1
+        },
+        "geometries": 109,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 456.600000012666,
+          "builds": 390,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.9158119314961,
+            "hits": 2303811,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 221,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 67.90000000223517,
+          "predictChunks": 0,
+          "transitionMs": 9.799999997019768
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 134693
+      },
+      "target": {
+        "deadTick": 456,
+        "faction": "faction:v1:range",
+        "hp": 0,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    },
+    "plasma": {
+      "ammoAfter": 49,
+      "ammoBefore": 50,
+      "exposure": {
+        "frozenStateSha256": "8634b045ff79483c4257fa6524fd18e34d695d92066ad04e6d3e91afd3017b81",
+        "photo": {
+          "distance": 163,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 24,
+          "yaw": 48
+        },
+        "pos": [
+          0,
+          425,
+          2578.166666666728
+        ],
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 255,
+            "pos": [
+              0,
+              425,
+              2345.625000000057
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1080
+            ],
+            "weapon": 3
+          }
+        ],
+        "tick": 404
+      },
+      "id": 3,
+      "lock": 0.8148148148148148,
+      "observedTick": 458,
+      "slot": "primary",
+      "stats": {
+        "calls": 130,
+        "combat": {
+          "impacts": 2,
+          "instances": {
+            "Bands": 6,
+            "Fire": 12,
+            "Glow": 22,
+            "Neon": 15,
+            "Panels": 50,
+            "Prisms": 43,
+            "Shields": 2,
+            "Smoke": 1,
+            "Trails": 0,
+            "Waves": 4
+          },
+          "marks": 0,
+          "wrecks": 1
+        },
+        "geometries": 112,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 502.30000001192093,
+          "builds": 444,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.9258147026184819,
+            "hits": 2643001,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 275,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 67.90000000223517,
+          "predictChunks": 0,
+          "transitionMs": 0.4000000022351742
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 134251
+      },
+      "target": {
+        "deadTick": 452,
+        "faction": "faction:v1:range",
+        "hp": 0,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    },
+    "pulse": {
+      "ammoAfter": 0,
+      "ammoBefore": 0,
+      "exposure": {
+        "download": {
+          "filename": "Free-Vector-49619-390.png",
+          "sha256": "c2ff1936dae5182bdb2a4e108709f3fc6bd5fc79c6a0f38c43266c57f602a5a0",
+          "size": [
+            1120,
+            630
+          ]
+        },
+        "frozenStateSha256": "d78b4b3a74f37188f4f3bcd05f6058e9db5b7c1dd3f55a5b854424eccd8b6f36",
+        "photo": {
+          "distance": 193,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 12,
+          "yaw": 48
+        },
+        "pos": [
+          0,
+          425,
+          2596.250000000059
+        ],
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 114,
+            "pos": [
+              0,
+              425,
+              2321.2083333333926
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1249.9999999999998
+            ],
+            "weapon": 1
+          }
+        ],
+        "tick": 390
+      },
+      "id": 1,
+      "lock": 0.5555555555555556,
+      "observedTick": 448,
+      "slot": "primary",
+      "stats": {
+        "calls": 129,
+        "combat": {
+          "impacts": 2,
+          "instances": {
+            "Bands": 9,
+            "Fire": 0,
+            "Glow": 6,
+            "Neon": 19,
+            "Panels": 28,
+            "Prisms": 15,
+            "Shields": 3,
+            "Smoke": 8,
+            "Trails": 0,
+            "Waves": 2
+          },
+          "marks": 0,
+          "wrecks": 0
+        },
+        "geometries": 99,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 368.7000000104308,
+          "builds": 280,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.8870033256128748,
+            "hits": 1662458,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 111,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 45.20000000298023,
+          "predictChunks": 0,
+          "transitionMs": 0.29999999701976776
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 134817
+      },
+      "target": {
+        "deadTick": null,
+        "faction": "faction:v1:range",
+        "hp": 2,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    },
+    "shockwave": {
+      "ammoAfter": 17,
+      "ammoBefore": 18,
+      "exposure": {
+        "frozenStateSha256": "ddc256f6eae29b2ca31585750d090fca977674c9e2f089dcf2d9ea650e365135",
+        "photo": {
+          "distance": 152,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 24,
+          "yaw": 312
+        },
+        "pos": [
+          0,
+          425,
+          2565.2500000000628
+        ],
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 265,
+            "pos": [
+              0,
+              425,
+              2347.7083333333917
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -1020
+            ],
+            "weapon": 6
+          }
+        ],
+        "tick": 414
+      },
+      "id": 6,
+      "lock": 0.8888888888888888,
+      "observedTick": 467,
+      "slot": "primary",
+      "stats": {
+        "calls": 130,
+        "combat": {
+          "impacts": 2,
+          "instances": {
+            "Bands": 6,
+            "Fire": 12,
+            "Glow": 22,
+            "Neon": 15,
+            "Panels": 50,
+            "Prisms": 43,
+            "Shields": 2,
+            "Smoke": 1,
+            "Trails": 0,
+            "Waves": 6
+          },
+          "marks": 0,
+          "wrecks": 1
+        },
+        "geometries": 109,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 795.6000000089407,
+          "builds": 771,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.9557711023026769,
+            "hits": 4576557,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 602,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 87.90000000223517,
+          "predictChunks": 0,
+          "transitionMs": 7.099999997764826
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 134763
+      },
+      "target": {
+        "deadTick": 466,
+        "faction": "faction:v1:range",
+        "hp": 0,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    },
+    "singularity": {
+      "ammoAfter": 8,
+      "ammoBefore": 9,
+      "exposure": {
+        "frozenStateSha256": "49488133803a33ea17cd7e9f6dd7f5331f9a78fcef3e2079d4aa580debfb2502",
+        "photo": {
+          "distance": 135,
+          "fov": 52,
+          "hidden": true,
+          "pitch": 12,
+          "yaw": 48
+        },
+        "pos": [
+          0,
+          425,
+          2596.250000000059
+        ],
+        "projectiles": [
+          {
+            "follow": null,
+            "life": 405,
+            "pos": [
+              0,
+              425,
+              2403.7083333333926
+            ],
+            "power": 2,
+            "vel": [
+              0,
+              0,
+              -919.9999999999999
+            ],
+            "weapon": 7
+          }
+        ],
+        "tick": 390
+      },
+      "id": 7,
+      "lock": 1,
+      "observedTick": 488,
+      "slot": "primary",
+      "stats": {
+        "calls": 130,
+        "combat": {
+          "impacts": 2,
+          "instances": {
+            "Bands": 6,
+            "Fire": 12,
+            "Glow": 22,
+            "Neon": 15,
+            "Panels": 50,
+            "Prisms": 43,
+            "Shields": 2,
+            "Smoke": 1,
+            "Trails": 0,
+            "Waves": 4
+          },
+          "marks": 0,
+          "wrecks": 1
+        },
+        "geometries": 112,
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "terrain": {
+          "buildMs": 837.0000000037253,
+          "builds": 825,
+          "cache": {
+            "cacheBytes": 1957888,
+            "cacheChunks": 478,
+            "capacity": 1024,
+            "evicted": 160,
+            "hitRate": 0.958745843086043,
+            "hits": 4921833,
+            "misses": 211783
+          },
+          "chunks": 169,
+          "disposed": 656,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 87.90000000223517,
+          "predictChunks": 0,
+          "transitionMs": 0.5
+        },
+        "textureBytes": 3194884,
+        "textures": 8,
+        "triangles": 134251
+      },
+      "target": {
+        "deadTick": 454,
+        "faction": "faction:v1:range",
+        "hp": 0,
+        "id": "arm:v1:lab-1",
+        "kind": "drone",
+        "maxHp": 4,
+        "name": "Projector 01",
+        "pos": [
+          0,
+          425,
+          1850
+        ],
+        "radius": 64,
+        "required": true,
+        "site": null
+      }
+    }
+  },
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

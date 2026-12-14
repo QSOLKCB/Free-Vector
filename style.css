@@ -70,8 +70,8 @@ output{min-width:42px;text-align:right}
   footer{bottom:2%;font-size:10px}
   header{top:2%}
 }
-#departure{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-weight:bold;color:var(--ice)}
-#departure select{font-size:14px;padding:10px}
+.departure{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-weight:bold;color:var(--ice)}
+.departure select{font-size:14px;padding:10px}
 #actions.courses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #actions.courses button[id]{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:7px;min-height:96px;letter-spacing:.06em;line-height:1.2;background:linear-gradient(118deg,#0e394a,#081521);color:white;border-left:3px solid var(--ice)}
 #actions.courses button[id]:hover,#actions.courses button[id]:focus-visible{background:#225364;border-color:white}
@@ -80,3 +80,28 @@ output{min-width:42px;text-align:right}
 #actions.courses button.primary small{color:#ff9467}
 #actions.courses button:last-child{grid-column:span 2}
 @media(max-height:630px){nav button{height:38px;min-height:32px}nav{gap:5px}h1{width:min(39vw,53vh)}.tag{margin-bottom:3vh}}
+#actions.operations button:nth-last-child(2){grid-column:span 2;min-height:68px}
+#actions.operations button[id]:not(.primary) small{color:var(--ice)}
+#world.orbit{touch-action:none;cursor:grab}
+#world.orbit:active{cursor:grabbing}
+.clean-frame #world{cursor:none}
+#photo-tools{position:fixed;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:3vh 3vw;font:13px monospace}
+.photo-title,.photo-strip{background:#04111fe8;box-shadow:0 6px 20px #0004}
+.photo-title{align-self:start;padding:14px 20px;border-left:3px solid var(--hot)}
+.photo-strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:12px;border-top:1px solid #b8ebf268;pointer-events:auto}
+.photo-strip label{display:flex;align-items:center;gap:8px;font-weight:700}
+.photo-strip input{width:clamp(70px,9vw,160px)}
+.photo-strip button{padding:0 12px;min-height:36px;font-size:11px}
+@media(max-height:460px){
+  .brand,.tools{transform:scale(.85)}
+  .tag{margin:3px 0 8px}
+  h1{width:min(38vw,44vh)}
+  nav button{height:clamp(26px,7.8vh,34px);min-height:26px}
+  nav button svg{height:18px}
+  .photo-title{padding:8px 12px}
+}
+@media(max-height:365px){
+  header,footer{display:none}
+  main{bottom:auto;top:48%;transform:translateY(-48%)}
+  #home{overflow:auto}
+}

@@ -1,0 +1,82 @@
+// Display data is derived on demand. No weapon state or counters live in the HUD.
+import { WEAPONS } from './armoury.js';
+
+export const contactColor = '#ff876a', pickupColor = '#86ffc1';
+export const hostileColor = '#ff577f', civilianColor = '#90baff';
+export const hostile=t=>!!(t?.role||t?.air&&t.kind!=='cargo');
+
+export function affiliation(t){
+  const faction=t.faction?.split(':').at(-1)||'unknown';
+  return (faction+' / '+(t.role||t.kind)).toUpperCase();
+}
+
+// A proximity warning, not an impact prediction. Show the closest live
+// projectile closing relative to the Kestrel. Ignore a flyby once receding.
+export function incomingContact(g,forward){
+  let nearest=null,min=Infinity;
+  for(const shot of g.combat.incoming||[]){
+    if(!(shot.life>0))continue;
+    const dx=g.pos[0]-shot.pos[0],dy=g.pos[1]-shot.pos[1],dz=g.pos[2]-shot.pos[2];
+    const d=dx*dx+dy*dy+dz*dz;
+    if(d>=min)continue;
+    const [vx,vy,vz]=shot.vel;
+    const closing=dx*(vx-g.speed*forward.x)+dy*(vy-g.speed*forward.y)+dz*(vz-g.speed*forward.z);
+    if(closing>0){nearest=shot;min=d;}
+  }
+  return nearest;
+}
+
+// Both displays use shape as well as colour. The triangle indicates
+// affiliation, independent of an aircraft's direction or altitude.
+export function trafficGlyph(path,x,y,r,hostile) {
+  const outline=hostile
+    ?[x-r,y-r*.75,x+r,y-r*.75,x,y+r,x-r,y-r*.75]
+    :[x-r,y-r,x+r,y-r,x+r,y+r,x-r,y+r,x-r,y-r];
+  path(outline,'#041622',3);
+  path(outline,hostile?hostileColor:civilianColor,1,true);
+}
+const pickupTints = {
+  ammo:'#ffcc66', weapon:'#bcff64', shield:'#83f6ff',
+  fuel:'#ffa558', guard:'#98c9ff', power:'#e0afff',
+};
+
+export function pickupLabel(p) {
+  const name = WEAPONS[p.weapon]?.name;
+  if (p.kind === 'weapon' && name) return name;
+  if (p.kind === 'ammo' && name) return name + ' ammo';
+  return p.name || p.kind;
+}
+
+export function weaponSlot(combat,id) {
+  const spec=WEAPONS[id];
+  const ammo=id===1?'∞':String(combat.ammo[id]);
+  return {
+    name:spec.name.toUpperCase(), ammo, id,
+    tint:'#'+spec.color.toString(16).padStart(6,'0'),
+    empty:id!==1&&!combat.ammo[id],
+  };
+}
+
+// One bounded notification per category prevents discovery text and gate
+// confirmations from replacing the collection notice on the same tick.
+export function combatNotice(e,tick) {
+  switch(e.type) {
+    case 'pickup':
+      return {tick,message:'+  '+(e.name||pickupLabel(e)).toUpperCase(),color:pickupTints[e.kind]||pickupColor};
+    case 'destroy':
+      return {tick,message:'DOWN   '+e.name.toUpperCase(),color:contactColor};
+    default:
+      return null;
+  }
+}
+
+export function focusTarget(combat) {
+  if(combat?.focus==null) return null;
+  return combat.objects.find(t=>t.id===combat.focus&&t.hp>0)??null;
+}
+
+// The last percent belongs exclusively to a confirmed lock.
+export function lockReadout(combat) {
+  if(!focusTarget(combat)) return 'NO LOCK';
+  return combat.lock>=1?'LOCKED':'LOCK '+Math.floor(combat.lock*100)+'%';
+}
