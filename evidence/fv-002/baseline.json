@@ -1,0 +1,14 @@
+{
+  "milestone": "FV-001",
+  "bun": "1.4.5",
+  "owner": "Trent",
+  "dateAdelaide": "2026-12-14",
+  "decision": "PASS",
+  "scope": "Owner explicitly approved FV-001 and authorised FV-002 implementation in the project conversation. This decision does not approve FV-002, merging or tagging.",
+  "candidate": "06cbf401a4f57946725e0b355bc977ee91764b55",
+  "merge": "35c69cddd05e2dec0b7e6686991c66b824e6058f",
+  "tree": "d8cac97d9654988bc7113e4df4aa40aba8409f55",
+  "archive": "Free-Vector-v0.1.0-Offline.zip",
+  "zipSha256": "5c3593e6dd52a9a97ee0eacd85d9191791020c13172a688aa3853fc1f6da8460",
+  "ownerHardwareMeasurement": "NOT RUN"
+}

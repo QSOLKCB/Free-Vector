@@ -1,26 +1,30 @@
-# Invariants and evidence
+# Invariants and evidence · FV-002
 
-The reference replay scope is Bun 1.4.5 on Linux x64, identical code, seed, configuration and command per tick. Browser event schedules can differ. Browser completion is separate integration evidence. No cross-runtime bitwise identity is claimed.
+The deterministic contract covers identical code, ruleset, world configuration, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate.
 
-| Contract | Check or scope |
+| Contract | Check and scope |
 | --- | --- |
-| Time | Identical pilot runs under 30, 60, 144 and 165 Hz schedules compare equal. Timer and cooldown use integer ticks. Delays beyond 250 ms drop excess wall time |
-| Flight | Full loop, inversion, roll and levelling plus 24,000 mixed-axis steps check finite normalised orientation. Bounds are ±9 km horizontally, up to 4 km altitude, 65–620 m/s scalar speed. [Scalar acceleration limits](FLIGHT-MODEL.md) exclude instantaneous heading changes |
-| World | 1,000 seeds check every training corridor knot, target clearance and independently regenerated east and south edges. The route lies inside a band capped at 103 m. Lowest drone centre is 190 m with radius 31 m |
-| Contacts | Compare sweeps with ray intersections of actual indexed buffers and a separate sea-plane solution. Exercise vertical, boundary, tangent, crossed-ridge and fast dive cases |
-| Damage | First physical contact wins. Terrain wins ties. A real occluding ridge blocks shots with either assist setting. A launch alone never reports damage. Destroyed targets are skipped |
-| Mission | Five three-hit drones require 15 accepted hits. Failure or victory freezes authoritative play. A post-terminal step emits no repeat settlement. No inventory, rewards or hostile AI exist yet |
-| Input | Native pointer capture, acquisition while held, focus clearing and rapid tap tests. Standard controller mapping is tested with numeric fixtures. Keyboard-only success is checked without aim assist |
-| Isolation | No renderer imports in the flight rules beyond math types. A preset change leaves the tested sweep unchanged. Resource tests exercise chunk eviction, graphic tiers, audio saturation, browser restarts and 1,000 fresh simulated flights |
-| Replay | [Recorded runs](../evidence/replay.json) include tick counts and controls. Reapply them and compare the scenario and final-state SHA-256 values. Different input and stale configuration controls must be rejected or differ |
-| Distribution | Rebuild twice and compare bytes. Verify the sidecar, exact inventory, licences, member digests, inline script hash, tamper and extra-path rejection. Exercise the extracted entry in offline Chromium |
+| Time | Integer 120 Hz ticks. Replay the five [mission traces](../evidence/fv-002/replay.json) at 30, 60, 144 and 165 Hz. A callback supplies at most 250 ms of simulation time |
+| Flight | Full loops, inversion, roll, levelling and mixed-axis inputs retain finite unit quaternions. Horizontal limits are ±64 km, ±32 km for the comparison world and ±9 km for the legacy range. Ceiling 4 km. [Speed](FLIGHT-MODEL.md) stays within 65–620 m/s |
+| Geography | The [corpus](../scripts/world-corpus.js) exercises 1,000 seeds, opposite generation orders, shared boundaries, cache eviction and regeneration. Each cache belongs to a single seed and extent. A miss resolves synchronously |
+| Terrain | Compare 1,000 boost-speed boundary sweeps with independent triangle and sea-plane intersections. Near meshes use authoritative knots. [Distant detail](WORLD.md) and predictive preparation affect rendering alone |
+| Landmarks | Verify stable IDs, bounds, placement, open spans and solid gates. [Structure tests](../tests/structures.test.js) check mesh containment and lifecycle. Sorted visit order is unnecessary |
+| Hull | [Coverage tests](../tests/hull.test.js) clip all rigid ship triangles into enclosing solids and exercise inverted dives, grazing, mid-roll contact, steep faces, a seam ridge and the [FV-001 miss](../evidence/fv-002/fv001-wing-miss.json). See [conservative limits](COLLISION.md) |
+| Damage | An obstacle wins ties against a target. Blocked shots cannot damage a drone. Five drones require 15 accepted hits. Firing alone awards nothing |
+| Exploration | Only the next gate or scan can advance a route. A waypoint grants no progress. [Activity tests](../tests/expedition.test.js) cover order, visibility, mission completion and 1,000 resets. After settlement, ticks stop and subsequent steps emit no events |
+| Resources | [Endurance checks](../tests/endurance.test.js) exercise both widths and teardown. The [audio probe](../scripts/smoke_audio.py) checks bounded voices and regional transitions. [Performance notes](PERFORMANCE.md) distinguish buffer estimates from total memory |
+| Input and distribution | Exercise capture without firing, rapid clicks, focus changes, restart and actual missions from the extracted offline package. Verify licence inventory, script integrity, member digests and a byte-identical rebuild. Gamepad fixtures cannot establish physical controller feel |
 
-## Review procedure
+## Reproduce both replay generations
 
-Run the [commands](../GETTING_STARTED.md) against a clean checkout. The committed [flight evidence](../evidence/README.md) contains observed data and the ZIP digest. The PR and detached receipt bind those files to the final commit and tree, avoiding a self-referential commit hash.
+Run from the repository root. The first comparison retains the approved historical training trace. The second verifies ruleset 2, including checkpoint or destruction ticks and final-state digests.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py dist/Free-Vector-v0.1.0-Offline.zip --receipt dist/review.json
+bun test
+bun src/replay.js > /tmp/fv-001-replay.json
+cmp /tmp/fv-001-replay.json evidence/replay.json
+bun scripts/expedition-replay.js > /tmp/fv-002-replay.json
+cmp /tmp/fv-002-replay.json evidence/fv-002/replay.json
 ```
 
-This command requires the recorded runtime, a clean tree and an unused receipt name. A digest establishes byte identity. It cannot establish who flew the sortie or whether the handling was enjoyable. A change in the candidate, tree or package requires a fresh review record.
+The [review commands](../GETTING_STARTED.md) cover packaging and browser verification. Keep the [FV-002 observations](../evidence/fv-002/) distinct from the earlier receipts. A detached review record binds the commit, tree, ZIP SHA-256 and evidence without embedding a commit's own identity inside its tree. Record PASS, FAIL or NOT RUN against each check. Handling, visual readability and the milestone decision remain **OWNER VALIDATION REQUIRED** for this candidate.

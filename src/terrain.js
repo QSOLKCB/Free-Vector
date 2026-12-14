@@ -1,3 +1,6 @@
+import { region, weights } from './geography.js'
+import { RIFT, CIRCUIT, layout } from './atlas.js'
+
 // Cinder Reach. Positions are metres, with +Y up. Rendering and collision read
 // the same binary32 knots, split along x + z = 1 within each unit grid cell.
 export const CELL = 40
@@ -10,7 +13,7 @@ function smooth(a, b, x) {
 }
 const lerp = (a, b, t) => a + (b - a) * t
 
-function elevation(seed) {
+function noiseField(seed) {
   function hash(i, j) {
     let n = Math.imul(i, 0x41c64e6d) ^ Math.imul(j, 0x3c6ef35f) ^ seed
     n = Math.imul(n ^ n >>> 16, 0x7feb352d)
@@ -25,6 +28,11 @@ function elevation(seed) {
       lerp(hash(i, j + 1), hash(i + 1, j + 1), f), g)
   }
 
+  return { hash, noise }
+}
+
+function elevation(seed) {
+  const { hash, noise } = noiseField(seed)
   return function sample(i, j) {
     const x = i * CELL, z = j * CELL
     const drift = 161 * Math.sin(z * .0035 + 1) + 58 * Math.sin(z * .008 + .7)
@@ -72,6 +80,11 @@ export function createTerrain(seed) {
     const k = i + 512
     return row[k] || (row[k] = Math.fround(sample(i, j)))
   }
+  return surface(knot)
+}
+
+// Both rulesets use the same triangle split, barycentric height and sweep.
+function surface(knot) {
   function ground(x, z) {
     const u = x / CELL, v = z / CELL
     const i = Math.floor(u), j = Math.floor(v)
@@ -127,4 +140,198 @@ export function chunkPositions(terrain, cx, cz) {
     }
   }
   return data
+}
+
+// Raised impact rim with a shallow central rebound. The profile and its
+// derivative vanish before the boundary of its parent patch.
+function crater(d) {
+  if (d >= 1.42) return 0
+  const floor = .20 * smooth(.4, 0, d) - .7 * smooth(1, .44, d)
+  return floor + smooth(.55, .97, d) * smooth(1.42, .97, d)
+}
+
+function continent(seed) {
+  const legacy = elevation(seed)
+  const { hash, noise } = noiseField(seed)
+  function land(i, j) {
+    const x = i * CELL, z = j * CELL
+    const [ash, iron, green, glass] = weights(x, z)
+    const rift = 1 - ash - iron - green - glass
+    if (rift === 1 && Math.abs(z) <= 5000) return legacy(i, j)
+    const grit = noise(x, z, 110) - .5
+    const ribs = noise(x - 780, z, 470)
+    const mass = noise(x, z, 4300)
+    const fold = Math.abs(noise(x + ribs * 350, z, 1810) * 2 - 1)
+    let y = 0
+    if (rift > 0) {
+      // The main river runs on the fault. Cross valleys periodically meet it
+      // and split away. Their rock shoulders feed into both uplands.
+      const fault = x - 1120 * Math.sin(z * .00036) - 307 * Math.sin(z * .0014)
+      const branch = fault - 2440 * Math.sin(z * .00051 + 1) - 400 * (ribs - .5)
+      const river = Math.min(Math.abs(fault), Math.abs(branch) * 1.43)
+      const shoulders = smooth(180,610,river + (ribs - .5) * 300)
+      const floor = Math.min(94,(river - 112) * .35 + grit * 35)
+      const bluff = 175 + 680 * mass + 180 * ribs + 174 * grit + 455 * (1 - fold)
+      const relief = lerp(floor, bluff, shoulders)
+      y += rift * (Math.abs(z) >= 7200 ? relief :
+        lerp(legacy(i,j), relief, smooth(5000,7200,Math.abs(z))))
+    }
+    if (ash > 0 || glass > 0) {
+      // Isolated vents and impact bowls. The centre jitter and the largest
+      // outer rim are both bounded so adjacent patches never clip a crater.
+      const u = Math.floor(x / 5400), v = Math.floor(z / 5400)
+      const dx = x - (u + .38 + .24 * hash(u,v)) * 5400
+      const dz = z - (v + .38 + .24 * hash(u+15,v-4)) * 5400
+      const distance = Math.sqrt(dx*dx + dz*dz)
+      const radius = 658 + 740 * hash(u-32, v+12)
+      if (ash > 0) {
+        // Dark clinker flanks cut by meandering channels. At zero elevation
+        // the same plane used for seas in other regions becomes molten rock.
+        const flows = Math.abs(Math.sin(x*.0022 + 2.6*Math.sin(z*.0012) + ribs*1.2))
+        const channels = smooth(.19,.82,flows + (mass-.5)*.7)
+        const basalt = 54 + mass * 488 + (1 - fold) * 274 + ribs * 129
+        const cones = 570 * smooth(2060,350,distance) + 449 * crater(distance/(radius*.53))
+        y += ash * (channels*basalt + cones + grit*77 - 60)
+      }
+      if (glass > 0) {
+        const dune = Math.sin(x*.018 + z*.005 + ribs*4 + 2.5*Math.sin(z*.003))
+        const ridge = smooth(.45,.02,fold) * smooth(.36,.84,mass)
+        const secondary = 230 * crater(distance / radius)
+        const basin = Math.hypot(x-14000,z-14000)
+        const exterior = 195 + 196*mass + 750*ridge + secondary
+        const interior = 308 + 389*crater(basin/2800)
+        const waves = 48*(.5+.5*dune)**2 + grit*22 + 54*ribs
+        y += glass * (lerp(interior,exterior,smooth(3520,5240,basin)) + waves)
+      }
+    }
+    if (iron > 0) {
+      // Stair-step escarpments between broad, nearly level benches.
+      const strata = mass*.46 + ribs*.19 + (1-fold)*.35 + grit*.05
+      const mesa = 235 * smooth(.24,.34,strata) + 280 * smooth(.45,.54,strata)
+          + 373 * smooth(.67,.76,strata)
+      y += iron * (225 + 78*ribs + 44*grit + mesa)
+    }
+    if (green > 0) {
+      const flood = Math.abs(Math.sin(x*.00075 + z*.00038 + 3*mass))
+      const heights = smooth(.31,.81,flood + (ribs-.5)*.5)
+      const hills = 730 * (1-fold) * smooth(.25,.75,mass) + 160*ribs + 35*grit
+      y += green * (heights * hills + 126*(ribs-.5) + grit*22 - 15)
+    }
+    return y
+  }
+  return land
+}
+
+// A static spatial index keeps preparation of each launch lane and site local.
+// Masks are bounded in metres and affect the actual height field, so both
+// physics and image generation see the same benches, channels and shores.
+function earthworks(seed, extent) {
+  const cells = new Map()
+  const key = (i,j) => i + j * 1024
+  function index(ax,az,bx,bz,radius,modify) {
+    for (let i = Math.floor((Math.min(ax,bx)-radius)/CHUNK); i <= Math.floor((Math.max(ax,bx)+radius)/CHUNK); i++) {
+      for (let j = Math.floor((Math.min(az,bz)-radius)/CHUNK); j <= Math.floor((Math.max(az,bz)+radius)/CHUNK); j++) {
+        const k = key(i,j)
+        if (!cells.has(k)) cells.set(k,[])
+        cells.get(k).push(modify)
+      }
+    }
+  }
+
+  const decks = { ash:245, iron:550, glass:172, verdant:9, rift:42 }
+  const launch = new Set(['falls', 'quartz', 'pad', 'caldera'])
+  for (const {id,x:cx,z:cz,region,kind} of layout(seed,extent)) {
+    const deck = kind === 'falls' ? 28 : decks[region]
+    const lane = launch.has(id) ? 1380 : 0
+    const span = kind === 'bridge' || kind === 'arch'
+    index(cx,cz,cx,cz+lane,990,(x,z,h) => {
+      const dx = x-cx, dz = z-cz
+      const along = dz - Math.max(0,Math.min(dz,lane))
+      const d2 = dx*dx + dz*dz
+      const lateral = dx*dx + along*along
+      if (span) {
+        // Open water beneath stone arches, broad enough for a low pass.
+        if (region !== 'rift') return lerp(h,deck,smooth(550,378,Math.abs(dx))*smooth(366,127,Math.abs(dz)))
+        const gorge = Math.min(84, Math.abs(dx)*.32 - 39)
+        return lerp(h,gorge,smooth(525,220,Math.abs(dx))*smooth(800,200,Math.abs(dz)))
+      }
+      if (lateral >= 990**2) return h
+      const grade = smooth(990**2, 660**2, lateral)
+      h = lerp(h,Math.min(h,deck+130), grade)
+      if (kind === 'falls') {
+        // Pour over a rocky lip into the lagoon in front of the cascades.
+        const bank = lerp(deck,-28,smooth(18,78,dz))
+        return lerp(h,bank,smooth(680**2,320**2,lateral))
+      }
+      return lerp(h,deck,smooth(631**2,304**2,d2))
+    })
+  }
+
+  for (const route of [RIFT,CIRCUIT]) {
+    const rift = route === RIFT
+    // Each knot is modified once per route, based on the closest segment.
+    // Separate segment masks would leave scallops at the joins.
+    const edges = route.slice(1).map(([x,z],k) => {
+      const [a,b] = route[k], dx = x-a, dz = z-b
+      return { a,b,dx,dz,scale:1/(dx*dx+dz*dz) }
+    })
+    const xs = route.map(p=>p[0]), zs = route.map(p=>p[1])
+    index(Math.min(...xs),Math.min(...zs),Math.max(...xs),Math.max(...zs),710,(x,z,h) => {
+      if (rift && z >= -5000) return h
+      let near = Infinity
+      for (const {a,b,dx,dz,scale} of edges) {
+        const t = Math.min(1,Math.max(0,((x-a)*dx+(z-b)*dz)*scale))
+        near = Math.min(near, (x-a-t*dx)**2 + (z-b-t*dz)**2)
+      }
+      if (near >= 710**2) return h
+      const d = Math.sqrt(near)
+      if (!rift) return lerp(h,Math.min(h,580),smooth(710,260,d))
+      const river = Math.min(97, (d-116)*.36 + 11*Math.sin(z*.013+x*.005))
+      const cut = lerp(h,river,smooth(637,250,d))
+      return lerp(h,cut,smooth(-5000,-5110,z))
+    })
+  }
+  const base = continent(seed)
+  return function sample(i,j) {
+    let h = base(i,j)
+    const modifiers = cells.get(key(Math.floor(i/SIDE), Math.floor(j/SIDE)))
+    if (modifiers) for (const modify of modifiers) h = modify(i*CELL,j*CELL,h)
+    return h
+  }
+}
+
+// A direct-mapped cache of 32×32 independent 1,280 m patches. No lookup
+// depends on the renderer. A miss fills just the requested knot on demand.
+const SLOTS = 32
+export function createWorld(seed, extent = 64000) {
+  if (extent !== 32000 && extent !== 64000) throw new RangeError('Unsupported world radius')
+  seed >>>= 0
+  const sample = earthworks(seed,extent)
+  const slots = new Array(SLOTS * SLOTS)
+  let hits = 0, misses = 0, evicted = 0, cacheChunks = 0
+  function knot(i, j) {
+    const a = Math.floor(i / SIDE), b = Math.floor(j / SIDE)
+    const ix = (a & (SLOTS-1)) + SLOTS * (b & (SLOTS-1))
+    let entry = slots[ix]
+    if (!entry || entry.a !== a || entry.b !== b) {
+      if (entry) evicted++
+      else cacheChunks++
+      const data = entry ? entry.data : new Float32Array(SIDE * SIDE)
+      entry = slots[ix] = { a, b, data: data.fill(NaN) }
+    }
+    const k = (i & (SIDE-1)) + SIDE * (j & (SIDE-1))
+    const h = entry.data[k]
+    if (!Number.isNaN(h)) {
+      hits++
+      return h
+    }
+    misses++
+    return entry.data[k] = Math.fround(sample(i, j))
+  }
+  return {
+    ...surface(knot), seed, extent, region, weights,
+    mapHeight: (x,z) => Math.max(0,Math.fround(sample(Math.round(x/CELL),Math.round(z/CELL)))),
+    stats: () => ({ hits, misses, evicted, cacheChunks, capacity:slots.length,
+      cacheBytes:cacheChunks*SIDE*SIDE*4, hitRate:hits/Math.max(1,hits+misses) })
+  }
 }

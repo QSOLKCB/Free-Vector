@@ -1,0 +1,54 @@
+{
+  "chromium": "151.0.7922.34",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "errors": [],
+  "first": {
+    "quality": "high",
+    "screen": "flying",
+    "speed": 155,
+    "stats": {
+      "calls": 110,
+      "geometries": 62,
+      "textures": 6
+    },
+    "tick": 180
+  },
+  "fps": 2.640386024436773,
+  "frameMs": {
+    "p50": 16.700000000000728,
+    "p95": 1533.4000000000015,
+    "p99": 3983.0999999999985
+  },
+  "frames": 40,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "last": {
+    "quality": "high",
+    "screen": "flying",
+    "speed": 155,
+    "stats": {
+      "calls": 119,
+      "geometries": 75,
+      "textures": 6
+    },
+    "tick": 659
+  },
+  "maxFrameMs": 3983.0999999999985,
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "owner": "OWNER VALIDATION REQUIRED",
+  "requestedSeconds": 15.0,
+  "scope": "RAF capture only",
+  "seconds": 15.149299999999998,
+  "softwareRequested": true,
+  "status": "PASS",
+  "ticks": 479,
+  "ticksPerSecond": 31.618622642630356,
+  "viewport": {
+    "height": 1080,
+    "width": 1920
+  },
+  "zipSha256": "5c3593e6dd52a9a97ee0eacd85d9191791020c13172a688aa3853fc1f6da8460"
+}

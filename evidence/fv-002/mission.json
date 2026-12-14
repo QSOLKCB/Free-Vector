@@ -1,0 +1,354 @@
+{
+  "chromium": "151.0.7922.34",
+  "damage": [
+    [
+      280,
+      [
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      310,
+      [
+        0,
+        3,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      608,
+      [
+        0,
+        0,
+        3,
+        3,
+        3
+      ]
+    ],
+    [
+      1144,
+      [
+        0,
+        0,
+        1,
+        3,
+        3
+      ]
+    ],
+    [
+      1174,
+      [
+        0,
+        0,
+        0,
+        3,
+        3
+      ]
+    ],
+    [
+      1719,
+      [
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    ],
+    [
+      2216,
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    [
+      2230,
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ]
+  ],
+  "errors": [],
+  "final": {
+    "boosting": false,
+    "clearance": 221.36264672608354,
+    "cockpit": false,
+    "discovered": [],
+    "fuel": 100,
+    "mode": "training",
+    "pos": [
+      35.762843028599775,
+      223.28303083636445,
+      -2781.9806313005497
+    ],
+    "progress": 0,
+    "q": [
+      -0.0041149685666634125,
+      0.016970596078583387,
+      0.003929156615998205,
+      0.9998398009834976
+    ],
+    "quality": "high",
+    "reason": "All five drones destroyed",
+    "region": "rift",
+    "route": [],
+    "ruleset": 2,
+    "screen": "result",
+    "seed": 49619,
+    "shield": 100,
+    "shots": 9,
+    "speed": 330,
+    "stats": {
+      "calls": 146,
+      "geometries": 143,
+      "structures": {
+        "siteTriangles": 2140,
+        "sites": 3,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 351.49999999441206,
+        "builds": 385,
+        "cache": {
+          "cacheBytes": 2134016,
+          "cacheChunks": 521,
+          "capacity": 1024,
+          "evicted": 177,
+          "hitRate": 0.8815402514371511,
+          "hits": 2005646,
+          "misses": 269515
+        },
+        "chunks": 169,
+        "disposed": 216,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 27.90000000037253,
+        "predictChunks": 0,
+        "transitionMs": 12.300000000745058
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 106363
+    },
+    "status": "won",
+    "targets": [
+      {
+        "hp": 0,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 0,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 1,
+    "tick": 2230,
+    "visited": [
+      "rift"
+    ],
+    "waypoint": null
+  },
+  "initial": {
+    "boosting": false,
+    "clearance": 143.74836802483378,
+    "cockpit": false,
+    "discovered": [],
+    "fuel": 100,
+    "mode": "training",
+    "pos": [
+      0,
+      215,
+      3004.416666666678
+    ],
+    "progress": 0,
+    "q": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "quality": "high",
+    "reason": "",
+    "region": "rift",
+    "route": [],
+    "ruleset": 2,
+    "screen": "flying",
+    "seed": 49619,
+    "shield": 100,
+    "shots": 0,
+    "speed": 155,
+    "stats": {
+      "calls": 161,
+      "geometries": 72,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 233.2999999988824,
+        "builds": 196,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.815215151947363,
+          "hits": 874487,
+          "misses": 198220
+        },
+        "chunks": 169,
+        "disposed": 27,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 18.199999999254942,
+        "predictChunks": 0,
+        "transitionMs": 18.199999999254942
+      },
+      "textureBytes": 3107504,
+      "textures": 7,
+      "triangles": 124223
+    },
+    "status": "flying",
+    "targets": [
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          2150
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          170,
+          243,
+          600
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          -155,
+          190,
+          -900
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          185,
+          255,
+          -2410
+        ]
+      },
+      {
+        "hp": 3,
+        "pos": [
+          0,
+          215,
+          -3840
+        ]
+      }
+    ],
+    "throttle": 0.33962264150943394,
+    "tick": 74,
+    "visited": [
+      "rift"
+    ],
+    "waypoint": null
+  },
+  "inputs": "Playwright W and Space, pointer lock, synthetic relative MouseEvent deltas",
+  "locked": true,
+  "mouse": [
+    [
+      310,
+      [
+        45,
+        -7
+      ]
+    ],
+    [
+      608,
+      [
+        -89,
+        14
+      ]
+    ],
+    [
+      1174,
+      [
+        93,
+        -17
+      ]
+    ],
+    [
+      1719,
+      [
+        -66,
+        14
+      ]
+    ]
+  ],
+  "offline": true,
+  "peakShots": 11,
+  "screenshots": {
+    "combat.jpg": "c34d73d68752d2e08d22e923087367692f572326bcda49a9a042fe7ec740bac3",
+    "complete.jpg": "e6a9eb2da5665714228c42ce3362978388484607f1118942ef7180cd68e929db"
+  },
+  "software": "SwiftShader",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "507d3acc5eb26c2a7c9f5c8f186a3dc3bc595ad36b25ba5a5f665cfc3eb91839"
+}

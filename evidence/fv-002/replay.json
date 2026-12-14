@@ -1,0 +1,1031 @@
+{
+  "format": "free-vector.replay.v2",
+  "runtime": "1.4.5",
+  "platform": "linux-x64",
+  "flights": [
+    {
+      "trace": {
+        "ruleset": 2,
+        "hz": 120,
+        "seed": 49619,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "mode": "training",
+        "runs": [
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 0.07518687157529436,
+              "dy": 0.012371424461577534
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 3.9692292896184876e-16,
+              "dy": -8.030338886867033e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 6.647470145902411e-16,
+              "dy": 9.99336345267329e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 7.477412256648261e-16,
+              "dy": -1.1648580661009884e-15
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": -0.1789958103033811,
+              "dy": -0.029015458796538485
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": -2.6760604038441072e-17,
+              "dy": -4.0140906057661607e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": -1.9009634248084613e-16,
+              "dy": -4.970227287780456e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 3.105888896804184e-16,
+              "dy": -6.454425363671194e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": -1.2530009313579548e-16,
+              "dy": -1.0932433126098155e-15
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 0.21464582276682048,
+              "dy": 0.03812535614469573
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 1.56750408495711e-16,
+              "dy": 3.9543853052327095e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 1.3660172790971094e-16,
+              "dy": 5.76288539619093e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 2.1297635026338126e-16,
+              "dy": 8.652164229449864e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": -0.14140838163333652,
+              "dy": -0.028422049886771487
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 1.0830917175258307e-16,
+              "dy": -7.116251050306434e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": -3.212759299458497e-16,
+              "dy": -9.688477262429529e-16
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 1.0367105761586682e-16,
+              "dy": 1.0836093879372745e-15
+            }
+          ],
+          [
+            119,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "fire": true,
+              "dx": 1.4091688549886518e-16,
+              "dy": -1.345916389338593e-15
+            }
+          ],
+          [
+            17,
+            {
+              "throttle": 1,
+              "fire": true
+            }
+          ]
+        ]
+      },
+      "traceSha256": "10a88c4ee787b019bf411abeb1e845ab93477a95c1c962695f1d8aa4afa2f123",
+      "ticks": 2178,
+      "crossings": [
+        113,
+        555,
+        1102,
+        1660,
+        2178
+      ],
+      "finalSha256": "b7cf44afc12ec7acb60ab8f095daee871ca83b815d1b28cc6bfd9fe3efd955d8",
+      "status": "won"
+    },
+    {
+      "trace": {
+        "ruleset": 2,
+        "hz": 120,
+        "seed": 49619,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "mode": "rift",
+        "runs": [
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            279,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.21987341441886038,
+              "dy": 0
+            }
+          ],
+          [
+            275,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.22073324722734913,
+              "dy": 0
+            }
+          ],
+          [
+            327,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.3930076572709237,
+              "dy": 0
+            }
+          ],
+          [
+            352,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.14055053859596295,
+              "dy": 0
+            }
+          ],
+          [
+            364,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.49282713819202123,
+              "dy": 0
+            }
+          ],
+          [
+            419,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.14685823517854113,
+              "dy": 0
+            }
+          ],
+          [
+            300,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.38702001152742854,
+              "dy": 0
+            }
+          ],
+          [
+            369,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.22218999873511106,
+              "dy": 0
+            }
+          ],
+          [
+            419,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ]
+        ]
+      },
+      "traceSha256": "2ebc5b3c3e9f23ef320524054fb4328aa34a2c93d516fdfe582cdd23197644ba",
+      "ticks": 3113,
+      "crossings": [
+        280,
+        556,
+        884,
+        1237,
+        1602,
+        2022,
+        2323,
+        2693,
+        3113
+      ],
+      "finalSha256": "516b6e6f9d24983bffb207b6623caa8815f9d2bf878eba09dcab6b8e11903060",
+      "status": "won"
+    },
+    {
+      "trace": {
+        "ruleset": 2,
+        "hz": 120,
+        "seed": 49619,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "mode": "circuit",
+        "runs": [
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            279,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.29912542976259027,
+              "dy": 0
+            }
+          ],
+          [
+            262,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.2994818719093193,
+              "dy": 0
+            }
+          ],
+          [
+            321,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.46407979026679713,
+              "dy": 0
+            }
+          ],
+          [
+            338,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.20149427968202682,
+              "dy": 0
+            }
+          ],
+          [
+            410,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.5852447945106908,
+              "dy": 0
+            }
+          ],
+          [
+            360,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.6123356676876592,
+              "dy": 0
+            }
+          ],
+          [
+            356,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.6007462116750591,
+              "dy": 0
+            }
+          ],
+          [
+            394,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.7738881938715012,
+              "dy": 0
+            }
+          ],
+          [
+            446,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.5881205773861009,
+              "dy": 0
+            }
+          ],
+          [
+            406,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.7081529070486786,
+              "dy": 0
+            }
+          ],
+          [
+            288,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ]
+        ]
+      },
+      "traceSha256": "05c7ce53374074cf040cc4f3e5966842c6da6cf82966cf3e171c1892dae6e76d",
+      "ticks": 3871,
+      "crossings": [
+        280,
+        543,
+        865,
+        1204,
+        1615,
+        1976,
+        2333,
+        2728,
+        3175,
+        3582,
+        3871
+      ],
+      "finalSha256": "2bfc3b629af87a9d97e817824121eb0e2bd78ee92aad6f66cf821ac37d537a2d",
+      "status": "won"
+    },
+    {
+      "trace": {
+        "ruleset": 2,
+        "hz": 120,
+        "seed": 49619,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "mode": "impact",
+        "runs": [
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            221,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.3562383663680461,
+              "dy": 0
+            }
+          ],
+          [
+            322,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.9414918900871366,
+              "dy": 0
+            }
+          ],
+          [
+            499,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.10789632309414546,
+              "dy": 0
+            }
+          ],
+          [
+            432,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ]
+        ]
+      },
+      "traceSha256": "a7393185f7de66e4429cce3f23f0df772a724b57944bdf664f39ae2f46b59cb0",
+      "ticks": 1478,
+      "crossings": [
+        222,
+        545,
+        1045,
+        1478
+      ],
+      "finalSha256": "5a5ba0d4376cafe7837b2f09772588109f799f76a4e4db771eee2e92cc6be757",
+      "status": "won"
+    },
+    {
+      "trace": {
+        "ruleset": 2,
+        "hz": 120,
+        "seed": 49619,
+        "extent": 64000,
+        "profile": {
+          "pitchRamp": 10,
+          "yawRamp": 10,
+          "rollRamp": 10,
+          "pitchRate": 2,
+          "yawRate": 1.8,
+          "rollRate": 3.4,
+          "level": false,
+          "min": 65,
+          "max": 330,
+          "boost": 620,
+          "acceleration": 175,
+          "braking": 235,
+          "ignition": 440,
+          "fov": 62,
+          "chase": 30,
+          "damping": 0,
+          "glow": true,
+          "speedFx": 1,
+          "speedAudio": 1
+        },
+        "mode": "survey",
+        "runs": [
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0,
+              "dy": 0
+            }
+          ],
+          [
+            221,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 0.40930037316513074,
+              "dy": -0.00581638377423927
+            }
+          ],
+          [
+            718,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 3.141592653589793,
+              "dy": 1.5649799430206572
+            }
+          ],
+          [
+            542,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 1.5709647362295742,
+              "dy": 1.1118889893326591
+            }
+          ],
+          [
+            6263,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": 1.5682539672851783,
+              "dy": -0.00015098481056026675
+            }
+          ],
+          [
+            384,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -1.4977924323812548,
+              "dy": 0.013871230857940947
+            }
+          ],
+          [
+            779,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ],
+          [
+            1,
+            {
+              "throttle": 1,
+              "boost": true,
+              "dx": -0.06432519713317675,
+              "dy": -0.476175421402053
+            }
+          ],
+          [
+            584,
+            {
+              "throttle": 1,
+              "boost": true
+            }
+          ]
+        ]
+      },
+      "traceSha256": "ad1682c9cf7a3175c2c946f9fa4d0e5ea87401123cdde553588da839d3d43764",
+      "ticks": 9498,
+      "crossings": [
+        222,
+        941,
+        8133,
+        8913,
+        9498
+      ],
+      "finalSha256": "a59bc9aedaf203d62c3087894872114b0ce6f84864911c309860fe2a8cd5220d",
+      "status": "won"
+    }
+  ]
+}

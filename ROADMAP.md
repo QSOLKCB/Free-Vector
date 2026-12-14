@@ -1,11 +1,11 @@
 # Free-Vector roadmap
 
-**Current work** · FV-001 is a v0.1.0 candidate. Owner flight review is pending. No release tag has been assigned.
+**Current work** · Trent approved [FV-001](evidence/fv-002/baseline.json). The [FV-002 v0.2.0 candidate](evidence/fv-002/README.md) awaits its own flight review and hardware measurements.
 
 | Version | Milestone | Playable outcome | Exit check |
 | --- | --- | --- | --- |
 | v0.1.0 | FV-001 — FIRST FLIGHT | Fly Cinder Reach, destroy five drones or explore freely | Offline ZIP, recorded route, high-speed impacts, restart and owner handling review |
-| v0.2.0 | FV-002 — THE TERRAFORMER | Find craters, plateaus, industrial sites and navigable landmarks across broader worlds | Validate all approach corridors, geometry transitions, seams and boost traversal |
+| v0.2.0 | FV-002 — THE TERRAFORMER | Fly the 128 km Cinder Reach sector, chart five regions and complete four expeditions | Validate all approach corridors, geometry transitions, seams and boost traversal |
 | v0.3.0 | FV-003 — THE ARMOURY | Switch between seven fictional weapons, restore shields and break installations | Verify shot paths, ammunition, pickup ownership and damage |
 | v0.4.0 | FV-004 — HOSTILE SKIES | Escape pursuing formations and face ground defences | Bound perception, line of sight, avoidance, firing and destruction |
 | v0.5.0 | FV-005 — THE UNDERWORLD | Fly continuously into a mountain, through hazards and chambers, then back outside | Prove clearance and exit reachability. Compare assisted and manual traversal |

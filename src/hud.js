@@ -1,16 +1,20 @@
-import { Vector3, Quaternion } from '../vendor/three/three.core.min.js';
+import { Vector3 } from '../vendor/three/three.core.min.js';
+import { boxSweep } from './hull.js';
+import { REGIONS } from './atlas.js';
+import { tacticalChart, course, degrees, range } from './chart.js';
 import { HZ, LIMITS } from './sim.js';
 
 const ice='#8af9ff', white='#fcffff', amber='#ffbe56', dark='rgba(3,17,27,.78)';
 const pad=n=>String(Math.floor(n)).padStart(2,'0');
 export function instruments(canvas) {
   const c=canvas.getContext('2d');
-  let w,h,x,y,hit,damage,warn,kill;
-  function reset(){hit=damage=warn=kill=-500;}
+  const {map,closeMap}=tacticalChart(canvas,c,setup,text,path,circle);
+  let w,h,x,y,hit,damage,warn,kill,notice;
+  function reset(){closeMap();hit=damage=warn=kill=-500;notice=null;}
   reset();
-  function setup() {
+  function setup(chart=false) {
     const density=Math.min(devicePixelRatio,2);
-    const scale=Math.min(1.6,Math.max(.63,Math.min(innerHeight/760,innerWidth/1160)));
+    const scale=Math.min(1.6,Math.max(chart?0:.63,Math.min(innerHeight/760,innerWidth/1160)));
     if(canvas.width!==Math.round(innerWidth*density)||canvas.height!==Math.round(innerHeight*density)){
       canvas.width=Math.round(innerWidth*density);canvas.height=Math.round(innerHeight*density);
     }
@@ -18,6 +22,7 @@ export function instruments(canvas) {
     c.setTransform(density*scale,0,0,density*scale,0,0);
     c.clearRect(0,0,w,h);
     c.lineJoin='round';c.textBaseline='middle';
+    return {w,h};
   }
   function text(t,a,b,size=14,color=white,align='left'){
     c.font='bold '+size+'px monospace';
@@ -70,6 +75,8 @@ export function instruments(canvas) {
     if(e.type==='hit') hit=tick;
     if(e.type==='destroy') kill=tick;
     if(e.type==='impact') damage=tick;
+    if(e.type==='discover'||e.type==='checkpoint')
+      notice={tick,message:(e.type==='discover'?'FOUND   ':'PASSED   ')+e.name.toUpperCase()};
   }
   function draw(g,camera,cockpit,opts,fps) {
     setup();
@@ -78,7 +85,11 @@ export function instruments(canvas) {
     const heading=Math.atan2(forward.x,-forward.z);
     const altitude=py-g.terrain.height(px,pz);
     const pending=g.targets.filter(t=>t.hp);
-    const target=pending[0];
+    const route=g.route||[],next=route[g.progress];
+    const region=REGIONS[g.terrain.region?.(px,pz)]||'Cinder Reach';
+    const target=g.waypoint||next||pending[0];
+    const nav=target&&!target.hp, color=g.waypoint?ice:amber;
+    const active=target&&(opts.markers!==false||g.waypoint);
     if(cockpit) canopy();
     if(g.boosting&&opts.motion&&opts.effects){
       for(let i=0;i<48;i++){
@@ -92,30 +103,34 @@ export function instruments(canvas) {
       c.strokeStyle='rgba(255,65,20,'+(.68-hot/75)+')';c.lineWidth=42;c.strokeRect(0,0,w,h);
     }
     // Show the next live objective. Direction remains well defined on a return pass.
-    if(target){
+    if(active){
       const point=new Vector3().fromArray(target.pos);
+      const title=nav?target.name.toUpperCase():'D'+pad(target.id);
       const distance=point.distanceTo(new Vector3(px,py,pz));
       const body=point.clone().sub(camera.position).applyQuaternion(camera.quaternion.clone().invert());
       point.project(camera);
       const u=x*(1+point.x),v=y*(1-point.y);
       if(body.z<0&&u>70&&u<w-70&&v>95&&v<h-108){
-        const r=Math.min(114,Math.max(32,10+target.radius*y/(-body.z*Math.tan(camera.fov*Math.PI/360))));
+        const radius=target.radius||12;
+        const r=Math.min(114,Math.max(32,10+radius*y/(-body.z*Math.tan(camera.fov*Math.PI/360))));
         for(const a of [-1,1])for(const b of [-1,1]){
           const corner=[u+a*(r-12),v+b*r,u+a*r,v+b*r,u+a*r,v+b*(r-12)];
-          path(corner,'#251e1f9c',4);path(corner,amber,2);
+          path(corner,'#251e1f9c',4);path(corner,color,2);
         }
-        const dist=distance>1500?(distance/1000).toFixed(2)+' KM':Math.round(distance)+' M';
-        text('D'+pad(target.id)+'   '+dist,u,v-r-16,14,white,'center');
-        for(let i=0;i<3;i++){
+        // The nav panel already lists the destination and bearing. Keep
+        // long landmark names away from the gunsight.
+        const label=nav?range(distance):title+'   '+range(distance);
+        text(label,u,Math.max(78,v-r-16),14,white,'center');
+        if(!nav)for(let i=0;i<3;i++){
           c.fillStyle=i<target.hp?amber:dark;
           c.fillRect(u-20+14*i,v+r+7,12,4);
         }
       }else{
         const angle=Math.atan2(-body.y,body.x);
         c.save();c.translate(x,y);c.rotate(angle);c.translate(126,0);
-        path([15,0,-10,-11,-5,0,-10,11],amber,1,true);
+        path([15,0,-10,-11,-5,0,-10,11],color,1,true);
         c.restore();
-        text('D'+pad(target.id)+'  '+(distance/1000).toFixed(1)+' KM',x,y+164,15,amber,'center');
+        if(!nav)text(title+'  '+range(distance),x,y+164,15,color,'center');
       }
     }
     c.save();
@@ -129,12 +144,29 @@ export function instruments(canvas) {
     circle(0,0,3,'#03202e',2);circle(0,0,2,white,1,true);
     c.restore();
     if(g.tick-kill<88) text('DRONE DOWN',x,y+97,17,amber,'center');
-    box(27,26,226,68);
-    text(g.mode==='free'?'FREE FLIGHT':'DRONES    '+(5-pending.length)+' / 5',42,46,15,ice);
-    const secs=Math.ceil(g.remaining);
-    text(g.mode==='free'?'CINDER REACH':pad(secs/60)+':'+pad(secs%60)+'   REMAINING',42,75,18);
+    const training=g.mode==='training',scanning=g.mode==='survey'||g.mode==='impact';
+    const card=nav?145:g.visited?94:68;
+    box(27,26,250,card);
+    const count=training?'DRONES   '+(5-pending.length)+' / 5':next?
+      (scanning?'SCANS':'GATES')+'   '+g.progress+' / '+route.length:'FREE FLIGHT';
+    text(count,42,46,15,ice);
+    if(g.remaining>0){
+      const secs=Math.ceil(g.remaining);
+      text(pad(secs/60)+':'+pad(secs%60),261,46,16,white,'right');
+    }
+    text(region.toUpperCase(),42,73,17);
+    if(g.visited)text('REGIONS  '+g.visited.length+'/5     SITES  '+g.discovered.length,42,99,13,ice);
+    if(nav){
+      const {distance,bearing}=course(g.pos,target.pos);
+      text((g.waypoint?'MARK   ':'')+target.name.toUpperCase(),42,126,14,color);
+      text('BRG '+bearing+'    '+distance,42,150,14);
+    }
+    if(notice&&g.tick-notice.tick<2*HZ){
+      box(27,card+35,250,34);
+      text(notice.message,42,card+53,13,amber);
+    }
     box(x-109,26,218,39);
-    text('HDG   '+String(Math.round((heading*180/Math.PI+360)%360)%360).padStart(3,'0')+'°',x,46,16,white,'center');
+    text('HDG   '+degrees(heading),x,46,16,white,'center');
     for(let n=1;n<=4;n++){
       for(const s of [-1,1])path([x+s*(55+n*10),42,x+s*(55+n*10),n%2?49:53],ice,1.5);
     }
@@ -144,12 +176,20 @@ export function instruments(canvas) {
     circle(cx,cy,37,'#85e3ed4b');
     path([cx-55,cy,cx+55,cy],'#85e3ed42');
     path([cx-36,cy-54,cx,cy,cx+36,cy-54],'#85e3ed6a');
-    path([cx,cy-9,cx-6,cy+7,cx,cy+4,cx+6,cy+7],ice,1,true);
-    for(const t of pending){
-      const dx=t.pos[0]-px,dz=t.pos[2]-pz,theta=Math.atan2(dx,-dz)-heading;
-      const d=Math.min(60,Math.hypot(dx,dz)/48);
-      circle(cx+d*Math.sin(theta),cy-d*Math.cos(theta),t===target?5:3,t===target?amber:'#ff7747',1,true);
+    function radar(pos,size,tint,limit=false){
+      const dx=pos[0]-px,dz=pos[2]-pz,theta=Math.atan2(dx,-dz)-heading;
+      const d=Math.hypot(dx,dz)/(training?48:100);
+      if(limit&&d>60)return;
+      circle(cx+Math.min(60,d)*Math.sin(theta),cy-Math.min(60,d)*Math.cos(theta),size,tint,1,true);
     }
+    if(!training)for(const site of g.sites||[]){
+      if(Math.abs(site.x-px)<=6000&&Math.abs(site.z-pz)<=6000)
+        radar(site.pos,2.5,g.discovered.includes(site.id)?'#7bf0a9':'#c9d6d9',true);
+    }
+    for(const t of pending)radar(t.pos,t===target?5:3,t===target?amber:'#ff7747');
+    if(next)radar(next.pos,5,amber);
+    if(g.waypoint)radar(g.waypoint.pos,5,ice);
+    path([cx,cy-9,cx-6,cy+7,cx,cy+4,cx+6,cy+7],ice,1,true);
     box(27,h-132,206,106);
     bar('SHIELD',g.shield,43,h-111,ice);
     bar(g.overheat?'COOLING':'BURNER',g.fuel,43,h-69,amber);
@@ -157,12 +197,14 @@ export function instruments(canvas) {
     text(Math.round(g.speed),w-222,h-105,26,white);
     text('M/S',w-157,h-102,14,ice);
     text('THR '+Math.round(g.throttle*100)+'%',w-42,h-103,14,white,'right');
-    text('ALT   '+Math.round(altitude)+' M',w-222,h-73,15);
+    text('ALT '+Math.round(py)+' M',w-222,h-73,14);
+    text('AGL '+Math.round(altitude)+' M',w-42,h-73,14,altitude<36?amber:white,'right');
     text('PULSE CANNON    ∞',w-222,h-46,15,ice);
-    if(opts.fps)text(Math.round(fps)+' FPS',29,116);
-    const margin=Math.min(LIMITS.extent-Math.max(Math.abs(px),Math.abs(pz)),LIMITS.ceiling-py);
+    if(opts.fps)text(Math.round(fps)+' FPS',29,card+86);
+    const margin=Math.min((g.terrain.extent||LIMITS.extent)-Math.max(Math.abs(px),Math.abs(pz)),LIMITS.ceiling-py);
     const ahead=g.pos.map((n,i)=>n+forward.getComponent(i)*g.speed*1.4);
     const hazard=margin<Math.max(750,g.speed*3)?'BOUNDARY  /  TURN BACK':
+      g.boxes&&boxSweep(g.boxes,g.pos,ahead,10)!==null?'STRUCTURE  /  EVADE':
       (altitude<36||g.terrain.sweep(g.pos,ahead,LIMITS.clearance)!==null)?'TERRAIN  /  PULL UP':'';
     if(hazard){
       box(x-124,81,248,36);
@@ -171,26 +213,5 @@ export function instruments(canvas) {
     }
     return false;
   }
-  function map(g){
-    setup();
-    c.fillStyle='rgba(1,11,17,.88)';c.fillRect(0,0,w,h);
-    const side=Math.min(w*.85,h*.78),s=side/18000;
-    c.save();c.translate(x,y);
-    for(let j=-90;j<90;j++)for(let i=-90;i<90;i++){
-      const z=g.terrain.height(i*100,j*100);
-      c.fillStyle=z<=0?'#20819b':'hsl(197 24% '+(14+z/28)+'%)';
-      c.fillRect(i*100*s,j*100*s,100*s+1,100*s+1);
-    }
-    for(const t of g.targets){
-      if(!t.hp) continue;
-      const u=t.pos[0]*s,v=t.pos[2]*s;
-      circle(u,v,6,amber,1,true);text('D'+pad(t.id),u+14,v,14);
-    }
-    const dir=new Vector3(0,0,-1).applyQuaternion(new Quaternion().fromArray(g.q));
-    c.translate(g.pos[0]*s,g.pos[2]*s);c.rotate(Math.atan2(dir.x,-dir.z));
-    path([0,-14,-9,9,0,5,9,9],ice,1,true);c.restore();
-    text('CINDER REACH   /   NORTH UP   /   18 KM',x,y-side/2-33,18,white,'center');
-    text('FLIGHT PAUSED   •   ESC FOR MENU',x,y+side/2+34,15,ice,'center');
-  }
-  return {draw,map,event,reset};
+  return {draw,map,closeMap,event,reset};
 }

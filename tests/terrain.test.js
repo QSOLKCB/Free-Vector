@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test'
 import * as T from '../vendor/three/three.module.min.js'
 import { CHUNK, SIDE, CELL, createTerrain, chunkPositions } from '../src/terrain.js'
 import { createLandscape } from '../src/landscape.js'
-import { createGame, LIMITS } from '../src/sim.js'
+import { createClassic as createGame, LIMITS } from '../src/sim.js'
 
 function point(data, x, z) {
   return new T.Vector3().fromArray(data, 3 * (x + z * (SIDE + 1)))
