@@ -66,7 +66,7 @@ PILOT = """() => {
 
 def fly(page, out, report):
     def capture(filename):
-        data = page.screenshot(type="jpeg", quality=92)
+        data = page.screenshot(type="jpeg", quality=92, timeout=120000)
         (out / filename).write_bytes(data)
         report["screenshots"][filename] = hashlib.sha256(data).hexdigest()
 

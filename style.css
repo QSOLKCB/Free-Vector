@@ -6,7 +6,7 @@ canvas,.screen{position:fixed;inset:0;width:100%;height:100%}
 #hud{pointer-events:none}
 #home{background:linear-gradient(90deg,#04101deb 0%,#05111a98 25%,#06141c24 51%,transparent 74%),linear-gradient(0deg,#030a11c9,transparent 24%,transparent 80%,#0014283d)}
 header,footer{position:absolute;left:var(--gutter);right:var(--gutter);display:flex;align-items:center;justify-content:space-between}
-header{top:5.4%}
+header{top:4%}
 .brand,.tools{display:flex;align-items:center;gap:13px}
 .brand{font-size:14px;letter-spacing:.18em;font-weight:900}
 .brand svg{color:var(--hot);width:45px}
@@ -19,19 +19,26 @@ button svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8}
 .tools button:hover{background:#133241}
 #mute.off{color:#ff8057}
 #mute.off::after{position:absolute;content:'';width:24px;transform:rotate(-42deg);border-top:2px solid}
-main{position:absolute;top:49%;left:var(--gutter);transform:translateY(-48%)}
-h1{margin:0 0 0 -.24vw;width:clamp(295px,min(44vw,81vh),840px)}
+main{position:absolute;top:50%;left:var(--gutter);transform:translateY(-50%)}
+h1{margin:0 0 0 -.24vw;width:min(41vw,61vh,840px)}
 h1 svg{width:100%;filter:drop-shadow(1px 3px 12px #00142442)}
-.tag{margin:1.55vh 0 6.2vh;font:700 clamp(10px,1vw,18px) Arial;letter-spacing:.36em;text-transform:uppercase;text-shadow:0 2px 6px #00101a}
-nav{display:grid;gap:9px;width:clamp(263px,22vw,380px)}
-nav button{justify-content:start;height:clamp(44px,6.8vh,71px);background:linear-gradient(100deg,#0a1b29ed,#0c1e2cbf);font-size:clamp(12px,1vw,17px);border-left:3px solid #c9eafa70}
-nav button svg{width:23px}
-nav button:hover,nav button:focus-visible{transform:translateX(6px)}
+.tag{margin:1.1vh 0 3.5vh;font:700 clamp(10px,.95vw,18px) Arial;letter-spacing:.33em;text-transform:uppercase;text-shadow:0 2px 6px #00101a}
+nav{display:grid;gap:clamp(4px,.8vh,11px);width:clamp(315px,28vw,560px)}
+nav button{justify-content:start;min-height:42px;height:clamp(42px,6.85vh,93px);background:linear-gradient(100deg,#0a1b29f2,#0c1e2ccf);font-size:clamp(12px,min(1.12vw,1.95vh),20px);border-left:3px solid #c9eafa70}
+nav button svg{width:clamp(19px,1.8vw,31px);color:var(--ice);flex-shrink:0}
+nav button small{color:#c0d4e0;font:400 clamp(12px,.93vw,17px)/1.2 Arial;text-transform:none;letter-spacing:.015em;margin:.25em 0 0}
+nav button:hover,nav button:focus-visible,nav:not(:hover):not(:focus-within) #story{background:var(--hot);border-color:var(--hot);color:#100f14;font-weight:900}
+nav :is(button:hover,button:focus-visible) :is(svg,small,b),nav:not(:hover):not(:focus-within) #story :is(svg,small,b){color:inherit}
+@media(prefers-reduced-motion:no-preference){
+  nav button:hover,nav button:focus-visible{transform:translateX(6px)}
+  #home main{animation:entry .34s ease-out}
+  @keyframes entry{from{margin-left:-1.5vw}}
+}
 button b{margin-left:auto;color:#fff9;font:24px Arial}
 .primary{background:var(--hot);border-color:var(--hot);color:#100f14;font-weight:900}
 .primary b{color:inherit}
 .primary:hover,.primary:focus-visible{background:#ff8255;border-color:#ff9864;color:#0f131b}
-footer{bottom:5%;font:700 12px 'Courier New',monospace;letter-spacing:.11em;align-items:end;text-shadow:1px 2px 4px #001420}
+footer{bottom:4%;font:700 12px 'Courier New',monospace;letter-spacing:.11em;align-items:end;text-shadow:1px 2px 4px #001420}
 footer i{font-style:normal;color:#b9d0dc;letter-spacing:.04em}
 .sector{border-right:3px solid var(--hot);padding-right:16px;text-align:right;text-transform:uppercase;font:900 clamp(15px,1.45vw,26px) Arial;letter-spacing:.14em}
 small{color:var(--ice);font:700 12px monospace;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:7px}
@@ -55,31 +62,15 @@ input[type=checkbox]{width:19px;height:19px}
 input[type=range]{width:min(27vw,165px);margin-left:auto}
 output{min-width:42px;text-align:right}
 #notice{position:fixed;bottom:13%;left:50%;transform:translateX(-50%);background:#05121bec;color:#f5f7f3;padding:10px 20px;border-left:3px solid var(--hot);font:13px monospace;pointer-events:none}
-@media(max-aspect-ratio:1/1){
-  main{top:auto;bottom:13%;transform:none}
-  h1{width:75vw}
-  .tag{margin:7px 0 4vh}
-  .sector{display:none}
-  #home{background:linear-gradient(0deg,#040d19fa,transparent 82%)}
-}
-@media(max-height:540px){
-  .tag{margin:6px 0 12px}
-  h1{width:min(36vw,58vh)}
-  nav{gap:4px}
-  nav button{height:35px;min-height:32px}
-  footer{bottom:2%;font-size:10px}
-  header{top:2%}
-}
 .departure{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-weight:bold;color:var(--ice)}
 .departure select{font-size:14px;padding:10px}
 #actions.courses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #actions.courses button[id]{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:7px;min-height:96px;letter-spacing:.06em;line-height:1.2;background:linear-gradient(118deg,#0e394a,#081521);color:white;border-left:3px solid var(--ice)}
-#actions.courses button[id]:hover,#actions.courses button[id]:focus-visible{background:#225364;border-color:white}
 #actions.courses button[id] small{margin:0;font-size:10px;letter-spacing:.08em}
 #actions.courses button.primary{border-left-color:var(--hot)}
 #actions.courses button.primary small{color:#ff9467}
 #actions.courses button:last-child{grid-column:span 2}
-@media(max-height:630px){nav button{height:38px;min-height:32px}nav{gap:5px}h1{width:min(39vw,53vh)}.tag{margin-bottom:3vh}}
+
 #actions.operations button:nth-last-child(2){grid-column:span 2;min-height:68px}
 #actions.operations button[id]:not(.primary) small{color:var(--ice)}
 #world.orbit{touch-action:none;cursor:grab}
@@ -92,16 +83,65 @@ output{min-width:42px;text-align:right}
 .photo-strip label{display:flex;align-items:center;gap:8px;font-weight:700}
 .photo-strip input{width:clamp(70px,9vw,160px)}
 .photo-strip button{padding:0 12px;min-height:36px;font-size:11px}
-@media(max-height:460px){
+
+#actions.expeditions button#combat{grid-column:span 2;min-height:68px}
+#actions.courses button[id]:is(:hover,:focus-visible){background:#225364;border-color:white}
+.panel:has(.quick,.custom){width:min(612px,94vw)}
+#actions.quick button[id]{min-height:clamp(64px,11vh,98px)}
+#actions.quick button[id] small{color:#c5dce6;font:normal 13px/1.2 Arial;letter-spacing:0;text-transform:none}
+#actions.quick button.primary small{color:#ffd2bd}
+#options.custom{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px}
+#options.custom label{display:grid;gap:5px;justify-content:stretch;font-size:13px;margin-top:8px}
+#options.custom select{padding:7px;font-size:13px}
+@media(max-height:685px){
+  header{top:2.5%}
+  footer{bottom:2.5%;font-size:10px}
+  h1{width:min(38vw,53vh)}
+  .tag{margin:.6vh 0 2vh}
+  nav button{height:7.15vh;min-height:36px}
+  nav button small{margin-top:.1em;font-size:11px}
+  .panel{padding:18px}
+  #guide div{min-height:33px}
+  #brief{font-size:15px;margin:8px 0}
+  #actions{margin-top:14px}
+  #actions.courses button[id]{gap:4px;min-height:60px}
+  #actions.courses{gap:6px}
+  #actions button{min-height:36px}
+  #options.custom label{margin-top:4px;gap:2px}
+  #options.custom select{padding:5px}
+  #actions.quick button[id] small{font-size:12px}
+  .departure{margin-top:8px}
+  .departure select{padding:6px}
+}
+@media(max-aspect-ratio:1/1){
+  main{top:auto;bottom:10%;transform:none}
+  h1{width:min(75vw,52vh)}
+  .tag{margin:7px 0 2vh}
+  nav{width:min(88vw,440px)}
+  nav button{gap:10px;padding:0 12px}
+  .sector{display:none}
+  #home{background:linear-gradient(0deg,#040d19fa,transparent 82%)}
+}
+@media(max-aspect-ratio:1/1) and (min-height:491px){
+  main{bottom:8%}
+  h1{width:min(72vw,41vh)}
+  .tag{margin:.7vh 0 1.5vh}
+  nav button{height:5.75vh;min-height:34px}
+  #home{background:linear-gradient(0deg,#040d19fa,#040d1970 52%,transparent 86%)}
+}
+@media(max-width:490px){#options.custom{grid-template-columns:1fr}}
+@media(max-height:490px),(max-width:332px){
   .brand,.tools{transform:scale(.85)}
   .tag{margin:3px 0 8px}
   h1{width:min(38vw,44vh)}
-  nav button{height:clamp(26px,7.8vh,34px);min-height:26px}
+  nav button{height:clamp(26px,7vh,34px);min-height:26px}
+  nav button small{display:none}
   nav button svg{height:18px}
   .photo-title{padding:8px 12px}
 }
-@media(max-height:365px){
+@media(max-height:392px){
   header,footer{display:none}
-  main{bottom:auto;top:48%;transform:translateY(-48%)}
+  main{position:relative;bottom:auto;top:auto;transform:none;padding:10px 0;max-width:87vw}
+  nav{width:min(315px,87vw)}
   #home{overflow:auto}
 }

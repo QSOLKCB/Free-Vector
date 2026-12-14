@@ -35,11 +35,24 @@ In Frontier, Hostile and Warzone, the radar expands the inner 2 km to separate n
 | Symbol | Contact |
 | --- | --- |
 | Red inverted triangle | Dominion patrol or armed installation. An amber ring marks a required objective. |
-| Blue square | Union cargo flight. Hover on the map for its route. Civilian ships cannot receive a target lock. |
+| Blue square | Union ship. Hover on the map for scheduled freight routes or live squadron and escort durability. Friendly ships cannot receive a target lock. |
 | Cyan outline | Personal waypoint. Click either type of ship on the map to follow its position while it remains active. |
 
 When a hostile has focus, the left card shows faction, role and current behaviour. A patrol's HP includes its remaining shield, shown separately. The lower left **HULL** gauge belongs to your own Kestrel. Once shield protection is gone, incoming damage can end the flight by exhausting the hull.
 
-**INCOMING** shows the closest live bolt or seeker closing relative to your ship. The bearing points to the projectile. A passing shot can trigger the warning and miss. The warning clears as soon as no projectile is closing. Watch the separate terrain and structure warnings when turning.
+**INCOMING** shows the closest live Dominion bolt or seeker aimed at your ship and closing relative to it. The bearing points to the projectile. A passing shot can trigger the warning and miss. Crossing fire directed at another Union ship can still hit you without this warning. Watch the separate terrain and structure warnings when turning.
 
 The HUD reads current simulation state. Notices expire against the simulation clock and reset on restart. Disabling **Camera motion** suppresses the shield ripple. Disabling **Particles and light** also removes the impact border. Neither option changes damage.
+
+## Hostile Skies
+
+In Arcade, Instant Combat, Story and populated Free Flight, read the current order below the compass. A terrain or boundary warning temporarily takes its place. A timed challenge shows the remaining time on the left of the compass. Arcade shows the stage at upper left, the cumulative run score on the right of the compass and the optional bonus under the order.
+
+- **Pink downward chevron** identifies a Dominion aircraft. The amber brackets may already be tracking it.
+- **Cyan upward chevron** marks a Union fighter. Look for forward-swept wings and twin blue engines on the Skua. Union shots have cyan trails. The amber reticle flashes only on player damage.
+- **Blue square in flight** marks a freighter. During an escort, check the separate shield and hull panel below the traffic report. Blue brackets and an ALLY prefix guide you to a protected ship when it is the current objective. You can still lock a hostile ship.
+- **Radio** appears below the reticle with the speaker's name. Priority transmissions have a coral stripe. The subtitles use the flight clock, so pausing or freezing a photo also pauses the message.
+
+Objective markers in Display control the extra aircraft symbols too. The symbols use the actual camera, skip the centre of the sight and omit craft behind terrain or structures. Radar still shows contacts outside the field of view.
+
+The browser report's `stats.combat.inFrame` counts rendered aircraft whose centres project inside the viewport and have an unobstructed segment from the camera through the terrain and structure model. Its `union` and `dominion` fields count fighters, and `cargo` counts both live transports and scheduled civilian freight. These counts exclude installations and synthetic title traffic. They do not measure individual visible pixels, occlusion by other ships, legibility in haze or HUD coverage.

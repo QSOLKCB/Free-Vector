@@ -44,6 +44,23 @@ def exercise(page, report, out):
     locked = "document.pointerLockElement === document.getElementById('world')"
     screen("home")
     capture("menu.jpg")
+    labels = page.locator("#home nav button:enabled").evaluate_all(
+        "buttons => buttons.map(b => b.getAttribute('aria-label'))")
+    require(labels == ["Story", "Arcade", "Instant combat", "Free flight", "Expeditions",
+                       "Training academy", "Settings"], "Missing title menu entry")
+    page.keyboard.press("ArrowDown")
+    page.keyboard.press("Enter")
+    screen("briefing")
+    require(page.locator("#best-score").text_content() == "0", "Stale Arcade score")
+    page.keyboard.press("Escape")
+    screen("home")
+    page.locator("#instant").press("Enter")
+    screen("instant")
+    require(page.locator("#actions button[id^='quick-']:visible").count() == 8,
+            "Missing Instant Combat sortie")
+    page.keyboard.press("Escape")
+    screen("home")
+    check("title keyboard navigation, fresh Arcade record and eight Instant Combat choices")
     page.click("#training")
     page.click("#launch")
     wait(locked)

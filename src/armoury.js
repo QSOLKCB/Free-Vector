@@ -4,6 +4,7 @@ import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
 import { obstacle } from './expedition.js';
 import { boxContact } from './hull.js';
 import { sphereEntry } from './contact.js';
+import { squadTick, settleArrivals } from './squadron.js';
 import { encounters } from './hostile.js';
 import { cache } from './sorties.js';
 
@@ -130,23 +131,24 @@ function trigger(g,nose,input,focus){
 // Only one call can take an object across zero. Each dead volatile can
 // schedule one later event. Removing solids replaces this sortie's arrays,
 // leaving the shared atlas and every other flight's index untouched.
-function damage(g,t,amount,pos,weapon){
+function damage(g,t,amount,pos,weapon,ally=false){
   if(!t.hp||amount<=0)return;
   const c=g.combat;
   const dealt=Math.min(t.hp,amount);
   t.hp-=dealt;
   if(t.air)t.shield=Math.max(0,t.shield-dealt);
   const detail={id:t.id,weapon,kind:t.kind,name:t.name,site:t.site,radius:t.radius};
+  if(ally)detail.ally=true;
   g.events.push({...detail,type:'hit',pos:pos.slice(),amount:dealt});
   if(t.hp)return;
   t.deadTick=g.tick;
   if(t.role||t.air)t.state='dead';
   if(t.air){
     g.encounters[t.id]=0;
-    c.airKills++;
+    if(!ally)c.airKills++;
   }
   if(t.required)c.destroyed++;
-  c.kills++;
+  if(!ally)c.kills++;
   if(c.focus===t.id){c.focus=null;c.lock=0;}
   clearMark(g,t.id);
   if(t.site){
@@ -247,8 +249,11 @@ export function combatTick(g,previous,nose,input){
   collect(g,previous);
   select(g,input);
   detonate(g);
-  if(g.encounters)encounters(g,previous);
+  let traffic;
+  if(g.living)traffic=squadTick(g,previous,damage);
+  else if(g.encounters)encounters(g,previous);
   const focus=acquire(g,nose);
   if(g.combat.hull??g.shield)trigger(g,nose,input,focus);
   projectiles(g);
+  if(traffic)settleArrivals(g,traffic);
 }

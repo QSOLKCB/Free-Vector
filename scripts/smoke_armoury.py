@@ -162,6 +162,7 @@ def exercise(page, out, report):
         (out / name).write_bytes(data)
         report["screenshots"][name] = hashlib.sha256(data).hexdigest()
 
+    page.locator("#expeditions").press("Enter")
     page.locator("#combat").press("Enter")
     page.locator("#op-lab").press("Enter")
     page.select_option("#range-hp", "4")

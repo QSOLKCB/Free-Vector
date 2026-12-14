@@ -1,0 +1,14 @@
+{
+  "milestone": "FV-003",
+  "pr": 4,
+  "merge": "0b96c0a112db8f55fdaa215fb9d7328e5bf30981",
+  "candidate": "ec99ace31182b4263597c371c42d4b558334f8b3",
+  "tree": "1edbd9bbf67d26b03d237f83a9cce0734aa20d17",
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "scope": "PASS FV-003 and proceed with FV-004",
+  "date": "2026-12-14",
+  "source": "Explicit owner reply in the FV-004 implementation session, tied to the candidate, tree and package above. No merge, release or tag authority.",
+  "reproduction": "Same tree on main. Verified vendor, byte-identical rebuilt ZIP, 133 Bun tests, two Python tests and extended FV-003 evidence verification passed."
+}

@@ -106,10 +106,12 @@ PILOT = """scene => {
 def encounter(page, scene, args, report):
     ground = scene in ("ground", "cargo")
     if ground:
+        page.locator("#expeditions").press("Enter")
         page.locator("#combat").press("Enter")
         page.locator("#op-hammer").press("Enter")
     else:
         page.locator("#free").press("Enter")
+        page.select_option("#patrols", "classic")
     if scene == "warzone":
         page.select_option("#density", "warzone")
     page.evaluate(PILOT, scene)

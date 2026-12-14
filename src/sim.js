@@ -7,6 +7,7 @@ import { sphereEntry } from './contact.js';
 export { sphereEntry } from './contact.js';
 import { deploy, OPERATIONS } from './sorties.js';
 import { activate, DENSITY } from './hostile.js';
+import { launch, adjudicate, direct } from './living.js';
 import { combatTick } from './armoury.js';
 import { createTerrain } from './terrain.js';
 
@@ -46,16 +47,19 @@ export function createClassic(seed = 1, mode = 'training') {
   return initial(seed, mode, createTerrain(seed >>> 0));
 }
 
-export function createGame(seed = 1, mode = 'training', {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}={}) {
+export function createGame(seed = 1, mode = 'training', options={}) {
+  const {extent=64000,start='rift',profile=REFERENCE,rangeHP=12,density='peaceful'}=options;
   if (mode==='legacy') return createClassic(seed);
   if(!Object.hasOwn(DENSITY,density))throw new RangeError('Unknown encounter density');
   const live=density!=='peaceful'&&(mode==='free'||mode!=='lab'&&Object.hasOwn(OPERATIONS,mode));
   const combat=live||Object.hasOwn(OPERATIONS,mode);
-  if (!combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
+  const living=['arcade','instant','story','living'].includes(mode);
+  if (!living && !combat && mode!=='training' && mode!=='free' && !Object.hasOwn(ACTIVITIES,mode))
     throw new RangeError('Unknown flight mode');
   const g=initial(seed,mode,null);
   g.profile=profile===REFERENCE ? REFERENCE : validateProfile(profile);
   g.throttle=(g.speed-profile.min)/(profile.max-profile.min);
+  if(living){launch(g,extent,options);return g;}
   if(combat)deploy(g,extent,start,rangeHP);
   else prepare(g,extent,start);
   if(live)activate(g,density);
@@ -235,10 +239,12 @@ export function step(g, input = {}) {
   if (g.status !== 'flying') return;
   if(g.combat){
     explore(g,previous);
+    if(g.living)direct(g,nose);
     combatTick(g,previous,nose,input);
     const c=g.combat;
     if(c.hull===0)return finish(g,'lost','Hull breached');
     if(!g.shield&&c.hull===undefined)return finish(g,'lost','Shield depleted');
+    if(g.living)return adjudicate(g,finish);
     if(c.total && c.destroyed===c.total && g.progress===g.route.length){
       c.settleAt??=g.tick+100;
       if(g.tick>=c.settleAt && !c.queue.length)finish(g,'won','All objectives cleared');

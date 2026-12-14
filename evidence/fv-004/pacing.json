@@ -1,0 +1,1505 @@
+{
+  "format": "free-vector.pacing.v4",
+  "seed": 49619,
+  "hz": 120,
+  "baseline": {
+    "merge": "0b96c0a112db8f55fdaa215fb9d7328e5bf30981",
+    "flight": {
+      "starts": 5,
+      "ticksPerFlight": 1007,
+      "sha256": "84d442652a6ef2476ac2b673d00ebac71d0183360c0814317665dbb2b24b7f1d"
+    },
+    "routeSha256": "4f679bf4d540260c6c3c3015818fee8be8cb2955f56073c691d33ffde542e0c4",
+    "summary": {
+      "routes": 15,
+      "attacked": 15,
+      "latestFirstAttack": 301,
+      "forwardRoutes": 10,
+      "nearRoutes": 5,
+      "nearByTen": 5,
+      "samples": 6303,
+      "forwardSamples": 243,
+      "airKills": 3,
+      "duels": 172,
+      "playerWins": 3,
+      "unionWins": 0,
+      "losses": 7
+    },
+    "routes": [
+      {
+        "start": "rift",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2204,
+        "friendly": 0,
+        "freight": 491,
+        "friendlyForward": 0,
+        "forwardSamples": 32,
+        "peakForward": 1,
+        "aim": 1,
+        "fire": {
+          "first": 145,
+          "count": 2,
+          "gaps": [
+            948
+          ],
+          "tail": 227
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            2520,
+            1152
+          ],
+          "tail": 1379
+        },
+        "fires": 30,
+        "shooters": 5,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 6,
+        "airKills": 1,
+        "duels": 4,
+        "playerWins": 1,
+        "unionWins": 0
+      },
+      {
+        "start": "iron",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2060,
+        "friendly": 0,
+        "freight": 1434,
+        "friendlyForward": 0,
+        "forwardSamples": 0,
+        "peakForward": 0,
+        "aim": null,
+        "fire": {
+          "first": 133,
+          "count": 1,
+          "gaps": [],
+          "tail": 167
+        },
+        "forward": {
+          "first": null,
+          "count": 0,
+          "gaps": [],
+          "tail": 5400
+        },
+        "fires": 38,
+        "shooters": 8,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 2,
+        "airKills": 0,
+        "duels": 4,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "ash",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2140,
+        "friendly": 0,
+        "freight": 268,
+        "friendlyForward": 0,
+        "forwardSamples": 14,
+        "peakForward": 1,
+        "aim": null,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 95
+        },
+        "forward": {
+          "first": 313,
+          "count": 1,
+          "gaps": [],
+          "tail": 4931
+        },
+        "fires": 37,
+        "shooters": 8,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 2,
+        "airKills": 0,
+        "duels": 4,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "glass",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2115,
+        "friendly": 0,
+        "freight": 493,
+        "friendlyForward": 0,
+        "forwardSamples": 0,
+        "peakForward": 0,
+        "aim": null,
+        "fire": {
+          "first": 301,
+          "count": 1,
+          "gaps": [],
+          "tail": 215
+        },
+        "forward": {
+          "first": null,
+          "count": 0,
+          "gaps": [],
+          "tail": 5400
+        },
+        "fires": 35,
+        "shooters": 6,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 4,
+        "airKills": 0,
+        "duels": 5,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "verdant",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2120,
+        "friendly": 0,
+        "freight": 390,
+        "friendlyForward": 0,
+        "forwardSamples": 0,
+        "peakForward": 0,
+        "aim": null,
+        "fire": {
+          "first": 241,
+          "count": 1,
+          "gaps": [],
+          "tail": 131
+        },
+        "forward": {
+          "first": null,
+          "count": 0,
+          "gaps": [],
+          "tail": 5400
+        },
+        "fires": 36,
+        "shooters": 6,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 5,
+        "airKills": 0,
+        "duels": 4,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "rift",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 4049,
+        "friendly": 0,
+        "freight": 491,
+        "friendlyForward": 0,
+        "forwardSamples": 38,
+        "peakForward": 2,
+        "aim": 1,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 23
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            2004,
+            876
+          ],
+          "tail": 2051
+        },
+        "fires": 103,
+        "shooters": 14,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 17,
+        "airKills": 1,
+        "duels": 12,
+        "playerWins": 1,
+        "unionWins": 0
+      },
+      {
+        "start": "iron",
+        "density": "hostile",
+        "ticks": 4254,
+        "outcome": "Hull breached",
+        "samples": 355,
+        "active": 3195,
+        "friendly": 0,
+        "freight": 1340,
+        "friendlyForward": 0,
+        "forwardSamples": 22,
+        "peakForward": 2,
+        "aim": 469,
+        "fire": {
+          "first": 133,
+          "count": 1,
+          "gaps": [],
+          "tail": 77
+        },
+        "forward": {
+          "first": 313,
+          "count": 2,
+          "gaps": [
+            2196
+          ],
+          "tail": 1481
+        },
+        "fires": 103,
+        "shooters": 13,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 16,
+        "airKills": 0,
+        "duels": 8,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "ash",
+        "density": "hostile",
+        "ticks": 5235,
+        "outcome": "Hull breached",
+        "samples": 437,
+        "active": 3933,
+        "friendly": 0,
+        "freight": 268,
+        "friendlyForward": 0,
+        "forwardSamples": 10,
+        "peakForward": 1,
+        "aim": null,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 2
+        },
+        "forward": {
+          "first": 3145,
+          "count": 1,
+          "gaps": [],
+          "tail": 1982
+        },
+        "fires": 113,
+        "shooters": 15,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 16,
+        "airKills": 0,
+        "duels": 11,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "glass",
+        "density": "hostile",
+        "ticks": 5222,
+        "outcome": "Hull breached",
+        "samples": 436,
+        "active": 3924,
+        "friendly": 0,
+        "freight": 479,
+        "friendlyForward": 0,
+        "forwardSamples": 18,
+        "peakForward": 2,
+        "aim": null,
+        "fire": {
+          "first": 145,
+          "count": 1,
+          "gaps": [],
+          "tail": 13
+        },
+        "forward": {
+          "first": 1,
+          "count": 2,
+          "gaps": [
+            4248
+          ],
+          "tail": 781
+        },
+        "fires": 108,
+        "shooters": 12,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 21,
+        "airKills": 0,
+        "duels": 11,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "verdant",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 4050,
+        "friendly": 0,
+        "freight": 390,
+        "friendlyForward": 0,
+        "forwardSamples": 34,
+        "peakForward": 2,
+        "aim": 349,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 11
+        },
+        "forward": {
+          "first": 193,
+          "count": 2,
+          "gaps": [
+            4812
+          ],
+          "tail": 11
+        },
+        "fires": 122,
+        "shooters": 15,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 13,
+        "airKills": 0,
+        "duels": 13,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "rift",
+        "density": "warzone",
+        "ticks": 3756,
+        "outcome": "Hull breached",
+        "samples": 313,
+        "active": 3755,
+        "friendly": 0,
+        "freight": 399,
+        "friendlyForward": 0,
+        "forwardSamples": 24,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 11
+        },
+        "forward": {
+          "first": 1,
+          "count": 1,
+          "gaps": [],
+          "tail": 3479
+        },
+        "fires": 132,
+        "shooters": 18,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 17,
+        "airKills": 1,
+        "duels": 16,
+        "playerWins": 1,
+        "unionWins": 0
+      },
+      {
+        "start": "iron",
+        "density": "warzone",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 5400,
+        "friendly": 0,
+        "freight": 1434,
+        "friendlyForward": 0,
+        "forwardSamples": 0,
+        "peakForward": 0,
+        "aim": null,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 35
+        },
+        "forward": {
+          "first": null,
+          "count": 0,
+          "gaps": [],
+          "tail": 5400
+        },
+        "fires": 198,
+        "shooters": 26,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 6,
+        "airKills": 0,
+        "duels": 21,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "ash",
+        "density": "warzone",
+        "ticks": 5127,
+        "outcome": "Hull breached",
+        "samples": 428,
+        "active": 5136,
+        "friendly": 0,
+        "freight": 268,
+        "friendlyForward": 0,
+        "forwardSamples": 20,
+        "peakForward": 3,
+        "aim": null,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 2
+        },
+        "forward": {
+          "first": 1,
+          "count": 1,
+          "gaps": [],
+          "tail": 4898
+        },
+        "fires": 187,
+        "shooters": 24,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 15,
+        "airKills": 0,
+        "duels": 20,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "glass",
+        "density": "warzone",
+        "ticks": 3803,
+        "outcome": "Hull breached",
+        "samples": 317,
+        "active": 3804,
+        "friendly": 0,
+        "freight": 322,
+        "friendlyForward": 0,
+        "forwardSamples": 31,
+        "peakForward": 3,
+        "aim": null,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 10
+        },
+        "forward": {
+          "first": 109,
+          "count": 1,
+          "gaps": [],
+          "tail": 3334
+        },
+        "fires": 159,
+        "shooters": 20,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 19,
+        "airKills": 0,
+        "duels": 19,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "verdant",
+        "density": "warzone",
+        "ticks": 4998,
+        "outcome": "Hull breached",
+        "samples": 417,
+        "active": 5004,
+        "friendly": 0,
+        "freight": 390,
+        "friendlyForward": 0,
+        "forwardSamples": 0,
+        "peakForward": 0,
+        "aim": null,
+        "fire": {
+          "first": 121,
+          "count": 1,
+          "gaps": [],
+          "tail": 5
+        },
+        "forward": {
+          "first": null,
+          "count": 0,
+          "gaps": [],
+          "tail": 4998
+        },
+        "fires": 157,
+        "shooters": 22,
+        "allyShots": 0,
+        "crossfire": 0,
+        "hits": 16,
+        "airKills": 0,
+        "duels": 20,
+        "playerWins": 0,
+        "unionWins": 0
+      }
+    ]
+  },
+  "living": {
+    "flight": {
+      "starts": 5,
+      "ticksPerFlight": 1007,
+      "sha256": "84d442652a6ef2476ac2b673d00ebac71d0183360c0814317665dbb2b24b7f1d"
+    },
+    "summary": {
+      "routes": 15,
+      "attacked": 15,
+      "latestFirstAttack": 829,
+      "forwardRoutes": 15,
+      "nearRoutes": 15,
+      "nearByTen": 15,
+      "samples": 6750,
+      "forwardSamples": 2428,
+      "airKills": 52,
+      "duels": 129,
+      "playerWins": 40,
+      "unionWins": 16,
+      "losses": 0
+    },
+    "routes": [
+      {
+        "start": "rift",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 719,
+        "friendly": 480,
+        "freight": 491,
+        "friendlyForward": 27,
+        "forwardSamples": 108,
+        "peakForward": 2,
+        "aim": 1,
+        "fire": {
+          "first": 565,
+          "count": 2,
+          "gaps": [
+            1332
+          ],
+          "tail": 131
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            1560,
+            1344
+          ],
+          "tail": 1235
+        },
+        "fires": 30,
+        "shooters": 6,
+        "allyShots": 12,
+        "crossfire": 7,
+        "hits": 13,
+        "airKills": 3,
+        "duels": 5,
+        "playerWins": 2,
+        "unionWins": 1
+      },
+      {
+        "start": "iron",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 350,
+        "friendly": 586,
+        "freight": 1434,
+        "friendlyForward": 152,
+        "forwardSamples": 120,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 757,
+          "count": 1,
+          "gaps": [],
+          "tail": 2531
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            1512,
+            1392
+          ],
+          "tail": 1091
+        },
+        "fires": 21,
+        "shooters": 5,
+        "allyShots": 12,
+        "crossfire": 26,
+        "hits": 3,
+        "airKills": 4,
+        "duels": 2,
+        "playerWins": 2,
+        "unionWins": 0
+      },
+      {
+        "start": "ash",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 1390,
+        "friendly": 619,
+        "freight": 268,
+        "friendlyForward": 91,
+        "forwardSamples": 136,
+        "peakForward": 2,
+        "aim": 1,
+        "fire": {
+          "first": 193,
+          "count": 2,
+          "gaps": [
+            504
+          ],
+          "tail": 119
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            1584,
+            1404
+          ],
+          "tail": 815
+        },
+        "fires": 36,
+        "shooters": 8,
+        "allyShots": 23,
+        "crossfire": 45,
+        "hits": 4,
+        "airKills": 0,
+        "duels": 5,
+        "playerWins": 0,
+        "unionWins": 0
+      },
+      {
+        "start": "glass",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 845,
+        "friendly": 458,
+        "freight": 493,
+        "friendlyForward": 28,
+        "forwardSamples": 95,
+        "peakForward": 2,
+        "aim": 1,
+        "fire": {
+          "first": 265,
+          "count": 1,
+          "gaps": [],
+          "tail": 23
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            1560,
+            1368
+          ],
+          "tail": 1367
+        },
+        "fires": 33,
+        "shooters": 6,
+        "allyShots": 15,
+        "crossfire": 12,
+        "hits": 15,
+        "airKills": 2,
+        "duels": 5,
+        "playerWins": 2,
+        "unionWins": 1
+      },
+      {
+        "start": "verdant",
+        "density": "frontier",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 734,
+        "friendly": 1009,
+        "freight": 390,
+        "friendlyForward": 96,
+        "forwardSamples": 118,
+        "peakForward": 2,
+        "aim": 1,
+        "fire": {
+          "first": 829,
+          "count": 3,
+          "gaps": [
+            840,
+            384
+          ],
+          "tail": 1223
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            1644,
+            1344
+          ],
+          "tail": 1031
+        },
+        "fires": 13,
+        "shooters": 3,
+        "allyShots": 16,
+        "crossfire": 41,
+        "hits": 7,
+        "airKills": 1,
+        "duels": 2,
+        "playerWins": 1,
+        "unionWins": 1
+      },
+      {
+        "start": "rift",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 1626,
+        "friendly": 554,
+        "freight": 491,
+        "friendlyForward": 42,
+        "forwardSamples": 148,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 553,
+          "count": 2,
+          "gaps": [
+            564
+          ],
+          "tail": 1487
+        },
+        "forward": {
+          "first": 1,
+          "count": 4,
+          "gaps": [
+            672,
+            660,
+            2328
+          ],
+          "tail": 11
+        },
+        "fires": 51,
+        "shooters": 9,
+        "allyShots": 25,
+        "crossfire": 35,
+        "hits": 18,
+        "airKills": 3,
+        "duels": 8,
+        "playerWins": 2,
+        "unionWins": 2
+      },
+      {
+        "start": "iron",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 1351,
+        "friendly": 315,
+        "freight": 1434,
+        "friendlyForward": 40,
+        "forwardSamples": 257,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 685,
+          "count": 1,
+          "gaps": [],
+          "tail": 47
+        },
+        "forward": {
+          "first": 1,
+          "count": 5,
+          "gaps": [
+            672,
+            516,
+            576,
+            564
+          ],
+          "tail": 11
+        },
+        "fires": 74,
+        "shooters": 17,
+        "allyShots": 15,
+        "crossfire": 34,
+        "hits": 23,
+        "airKills": 10,
+        "duels": 12,
+        "playerWins": 8,
+        "unionWins": 0
+      },
+      {
+        "start": "ash",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 1771,
+        "friendly": 395,
+        "freight": 268,
+        "friendlyForward": 38,
+        "forwardSamples": 94,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 193,
+          "count": 2,
+          "gaps": [
+            780
+          ],
+          "tail": 1463
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            864,
+            2124
+          ],
+          "tail": 1319
+        },
+        "fires": 47,
+        "shooters": 10,
+        "allyShots": 18,
+        "crossfire": 48,
+        "hits": 9,
+        "airKills": 1,
+        "duels": 6,
+        "playerWins": 1,
+        "unionWins": 0
+      },
+      {
+        "start": "glass",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 1539,
+        "friendly": 553,
+        "freight": 493,
+        "friendlyForward": 41,
+        "forwardSamples": 134,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 265,
+          "count": 2,
+          "gaps": [
+            1620
+          ],
+          "tail": 23
+        },
+        "forward": {
+          "first": 1,
+          "count": 4,
+          "gaps": [
+            876,
+            684,
+            2268
+          ],
+          "tail": 11
+        },
+        "fires": 47,
+        "shooters": 10,
+        "allyShots": 27,
+        "crossfire": 36,
+        "hits": 14,
+        "airKills": 3,
+        "duels": 9,
+        "playerWins": 3,
+        "unionWins": 1
+      },
+      {
+        "start": "verdant",
+        "density": "hostile",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2195,
+        "friendly": 1387,
+        "freight": 390,
+        "friendlyForward": 99,
+        "forwardSamples": 229,
+        "peakForward": 3,
+        "aim": 1,
+        "fire": {
+          "first": 697,
+          "count": 1,
+          "gaps": [],
+          "tail": 95
+        },
+        "forward": {
+          "first": 1,
+          "count": 5,
+          "gaps": [
+            804,
+            660,
+            360,
+            684
+          ],
+          "tail": 203
+        },
+        "fires": 49,
+        "shooters": 9,
+        "allyShots": 40,
+        "crossfire": 97,
+        "hits": 18,
+        "airKills": 2,
+        "duels": 8,
+        "playerWins": 2,
+        "unionWins": 0
+      },
+      {
+        "start": "rift",
+        "density": "warzone",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 3099,
+        "friendly": 388,
+        "freight": 491,
+        "friendlyForward": 35,
+        "forwardSamples": 169,
+        "peakForward": 4,
+        "aim": 1,
+        "fire": {
+          "first": 205,
+          "count": 2,
+          "gaps": [
+            1176
+          ],
+          "tail": 23
+        },
+        "forward": {
+          "first": 1,
+          "count": 5,
+          "gaps": [
+            372,
+            600,
+            1368,
+            1080
+          ],
+          "tail": 11
+        },
+        "fires": 93,
+        "shooters": 17,
+        "allyShots": 21,
+        "crossfire": 57,
+        "hits": 21,
+        "airKills": 4,
+        "duels": 16,
+        "playerWins": 3,
+        "unionWins": 0
+      },
+      {
+        "start": "iron",
+        "density": "warzone",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2487,
+        "friendly": 699,
+        "freight": 1434,
+        "friendlyForward": 93,
+        "forwardSamples": 246,
+        "peakForward": 5,
+        "aim": 1,
+        "fire": {
+          "first": 541,
+          "count": 1,
+          "gaps": [],
+          "tail": 983
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            372,
+            600
+          ],
+          "tail": 1319
+        },
+        "fires": 99,
+        "shooters": 18,
+        "allyShots": 41,
+        "crossfire": 110,
+        "hits": 22,
+        "airKills": 10,
+        "duels": 14,
+        "playerWins": 5,
+        "unionWins": 3
+      },
+      {
+        "start": "ash",
+        "density": "warzone",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 2856,
+        "friendly": 289,
+        "freight": 268,
+        "friendlyForward": 30,
+        "forwardSamples": 156,
+        "peakForward": 4,
+        "aim": 1,
+        "fire": {
+          "first": 193,
+          "count": 2,
+          "gaps": [
+            636
+          ],
+          "tail": 23
+        },
+        "forward": {
+          "first": 1,
+          "count": 4,
+          "gaps": [
+            384,
+            1680,
+            1080
+          ],
+          "tail": 11
+        },
+        "fires": 112,
+        "shooters": 20,
+        "allyShots": 16,
+        "crossfire": 50,
+        "hits": 21,
+        "airKills": 2,
+        "duels": 16,
+        "playerWins": 2,
+        "unionWins": 1
+      },
+      {
+        "start": "glass",
+        "density": "warzone",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 1672,
+        "friendly": 677,
+        "freight": 493,
+        "friendlyForward": 53,
+        "forwardSamples": 175,
+        "peakForward": 4,
+        "aim": 1,
+        "fire": {
+          "first": 205,
+          "count": 2,
+          "gaps": [
+            1200
+          ],
+          "tail": 239
+        },
+        "forward": {
+          "first": 1,
+          "count": 3,
+          "gaps": [
+            1428,
+            1428
+          ],
+          "tail": 227
+        },
+        "fires": 60,
+        "shooters": 14,
+        "allyShots": 40,
+        "crossfire": 59,
+        "hits": 14,
+        "airKills": 5,
+        "duels": 13,
+        "playerWins": 5,
+        "unionWins": 5
+      },
+      {
+        "start": "verdant",
+        "density": "warzone",
+        "ticks": 5400,
+        "outcome": "flying",
+        "samples": 450,
+        "active": 3146,
+        "friendly": 1236,
+        "freight": 390,
+        "friendlyForward": 203,
+        "forwardSamples": 243,
+        "peakForward": 4,
+        "aim": 1,
+        "fire": {
+          "first": 673,
+          "count": 2,
+          "gaps": [
+            1944
+          ],
+          "tail": 47
+        },
+        "forward": {
+          "first": 1,
+          "count": 4,
+          "gaps": [
+            432,
+            600,
+            1308
+          ],
+          "tail": 191
+        },
+        "fires": 60,
+        "shooters": 9,
+        "allyShots": 49,
+        "crossfire": 150,
+        "hits": 15,
+        "airKills": 2,
+        "duels": 8,
+        "playerWins": 2,
+        "unionWins": 1
+      }
+    ]
+  },
+  "instant": {
+    "start": "rift",
+    "density": "frontier",
+    "ticks": 1200,
+    "outcome": "flying",
+    "samples": 100,
+    "active": 112,
+    "friendly": 0,
+    "freight": 0,
+    "friendlyForward": 0,
+    "forwardSamples": 19,
+    "peakForward": 2,
+    "aim": 1,
+    "fire": {
+      "first": 97,
+      "count": 1,
+      "gaps": [],
+      "tail": 119
+    },
+    "forward": {
+      "first": 1,
+      "count": 1,
+      "gaps": [],
+      "tail": 983
+    },
+    "fires": 6,
+    "shooters": 2,
+    "allyShots": 0,
+    "crossfire": 0,
+    "hits": 1,
+    "airKills": 1,
+    "duels": 2,
+    "playerWins": 1,
+    "unionWins": 0
+  },
+  "dogfight": {
+    "outcomes": {
+      "won": 20,
+      "lost": 0,
+      "unfinished": 0
+    },
+    "results": [
+      {
+        "seed": 49619,
+        "delay": 0,
+        "ticks": 353,
+        "first": 97,
+        "firstHit": 76,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49620,
+        "delay": 12,
+        "ticks": 362,
+        "first": 97,
+        "firstHit": 84,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49621,
+        "delay": 24,
+        "ticks": 360,
+        "first": 97,
+        "firstHit": 92,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49622,
+        "delay": 36,
+        "ticks": 371,
+        "first": 97,
+        "firstHit": 100,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49623,
+        "delay": 48,
+        "ticks": 369,
+        "first": 97,
+        "firstHit": 109,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49624,
+        "delay": 60,
+        "ticks": 367,
+        "first": 97,
+        "firstHit": 117,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49625,
+        "delay": 72,
+        "ticks": 376,
+        "first": 97,
+        "firstHit": 125,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49626,
+        "delay": 84,
+        "ticks": 435,
+        "first": 97,
+        "firstHit": 133,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49627,
+        "delay": 96,
+        "ticks": 556,
+        "first": 97,
+        "firstHit": 141,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49628,
+        "delay": 108,
+        "ticks": 591,
+        "first": 97,
+        "firstHit": 149,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49629,
+        "delay": 120,
+        "ticks": 580,
+        "first": 97,
+        "firstHit": 157,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49630,
+        "delay": 132,
+        "ticks": 647,
+        "first": 97,
+        "firstHit": 166,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49631,
+        "delay": 144,
+        "ticks": 665,
+        "first": 97,
+        "firstHit": 174,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49632,
+        "delay": 156,
+        "ticks": 741,
+        "first": 97,
+        "firstHit": 182,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49633,
+        "delay": 168,
+        "ticks": 728,
+        "first": 97,
+        "firstHit": 190,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49634,
+        "delay": 180,
+        "ticks": 753,
+        "first": 97,
+        "firstHit": 199,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49635,
+        "delay": 192,
+        "ticks": 870,
+        "first": 97,
+        "firstHit": 208,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49636,
+        "delay": 204,
+        "ticks": 907,
+        "first": 97,
+        "firstHit": 217,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49637,
+        "delay": 216,
+        "ticks": 895,
+        "first": 97,
+        "firstHit": 392,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      },
+      {
+        "seed": 49638,
+        "delay": 228,
+        "ticks": 926,
+        "first": 97,
+        "firstHit": 418,
+        "result": "won",
+        "reason": "Sector secured",
+        "kills": 2
+      }
+    ],
+    "sha256": "93f219f71e31939c4ec42596a1f9a9d23bbc184a2b82769cf1e589854c8ce41a"
+  },
+  "scenarios": {
+    "seeds": 1000,
+    "restarts": 1000,
+    "ticksPerRun": 120,
+    "counts": {
+      "living": 250,
+      "arcade": 250,
+      "dogfight": 250,
+      "convoy": 250
+    },
+    "armed": 1000,
+    "shooting": 725,
+    "peak": {
+      "dominion": 6,
+      "union": 3,
+      "scheduled": 4,
+      "terrainBytes": 1261568,
+      "npcShots": 4,
+      "playerShots": 6,
+      "salvage": 0,
+      "blasts": 0,
+      "retainedShips": 11,
+      "retiredIds": 0,
+      "supplies": 177
+    },
+    "sha256": "28eec51892b87be142622f0b4f0aa7524a4efd24465a009aa95896b116fe3368"
+  },
+  "battle": {
+    "ticks": 72000,
+    "starts": 5,
+    "longest": 24262,
+    "losses": {
+      "Terrain impact": 2,
+      "Outside flight zone": 2
+    },
+    "events": {
+      "radio": 78,
+      "fire": 5144,
+      "lock": 95,
+      "hit": 737,
+      "incoming": 1803,
+      "destroy": 145,
+      "alliedShots": 479,
+      "miss": 73,
+      "impact": 96,
+      "pickup": 20,
+      "lost": 4,
+      "discover": 6
+    },
+    "peak": {
+      "dominion": 11,
+      "union": 4,
+      "scheduled": 5,
+      "terrainBytes": 2682880,
+      "npcShots": 29,
+      "playerShots": 11,
+      "salvage": 16,
+      "blasts": 0,
+      "retainedShips": 15,
+      "retiredIds": 5,
+      "supplies": 189
+    },
+    "eventSha256": "27f095767fefd1af1d3ededfd34c9717bb5c15eeb66e25f13bae679fbacb720d"
+  },
+  "status": "PASS"
+}

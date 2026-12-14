@@ -236,7 +236,7 @@ export function createView(canvas) {
       settlements?.dispose();
       settlements=sites?createSettlements(scene,g.terrain,sites,boxes):null;
     }
-    if(!g.combat&&arsenal){
+    if(!menu&&!g.combat&&arsenal){
       arsenal.dispose();
       arsenal=undefined;
     }
@@ -333,7 +333,8 @@ export function createView(canvas) {
       if(!model.visible&&dist<70) m.visible=false;
     });
     light.intensity=effects?Math.max(0,950-(g.tick-flashAt)*33):0;
-    if(g.combat)arm().draw(g,camera,opts);
+    if(menu)arm().flyby(camera,opts,flow);
+    else if(g.combat)arm().draw(g,camera,opts);
     else bursts.update(g.tick,camera,effects);
     gates.forEach(({group,rim,field,beacon},i)=>{
       const gate=g.route?.[g.progress+i];

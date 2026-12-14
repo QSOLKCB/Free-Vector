@@ -1,8 +1,8 @@
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
-import { OPERATIONS, nextObjective } from './sorties.js';
+import { OPERATIONS } from './sorties.js';
 import {
   contactColor, pickupColor, weaponSlot, lockReadout, focusTarget, combatNotice,
-  trafficGlyph, hostile, hostileColor, civilianColor, affiliation, incomingContact,
+  trafficGlyph, hostile, hostileColor, civilianColor, affiliation, incomingContact, objectivePriority, onStation,
 } from './combat-instruments.js';
 import { boxSweep } from './hull.js';
 import { REGIONS } from './atlas.js';
@@ -81,7 +81,7 @@ export function instruments(canvas) {
     }else text('K  /  07     •     PULSE   ∞',x,h-25,15,ice,'center');
   }
   function event(e,tick){
-    if(e.type==='hit'){hit=tick;hitId=e.id;}
+    if(e.type==='hit'&&!e.ally){hit=tick;hitId=e.id;}
     if(e.type==='unavailable') reject={tick,message:e.name.toUpperCase()};
     if(e.type==='pickup') pickup=combatNotice(e,tick);
     if(e.type==='destroy'&&e.name) down=combatNotice(e,tick);
@@ -95,15 +95,18 @@ export function instruments(canvas) {
     const guidance=g.waypoint||objective;
     const card=guidance?121:76;
     box(27,26,264,card);
-    text((OPERATIONS[g.mode]?.[0]||'Free flight').toUpperCase(),42,47,16,white,'left',232);
-    if(a.total)text('TARGETS  '+a.destroyed+'/'+a.total,42,74,14,ice);
+    const title=g.mode==='living'?'Free flight':g.living?.title||OPERATIONS[g.mode]?.[0]||'Free flight';
+    text(title.toUpperCase(),42,47,16,white,'left',232);
+    if(g.mode==='arcade')text('STAGE  '+g.living.stage+'/5',42,74,14,ice);
+    else if(g.living?.scenario==='survival')text('WAVE  '+g.living.wave,42,74,14,ice);
+    else if(a.total)text('TARGETS  '+a.destroyed+'/'+a.total,42,74,14,ice);
     else text('SITES   '+g.discovered.length,42,74,14,ice);
     text(g.route.length?'GATES  '+g.progress+' / '+g.route.length:region.toUpperCase(),275,74,13,ice,'right',122);
     if(guidance){
       const {bearing,distance}=course(g.pos,guidance.pos);
-      const color=g.waypoint?ice:amber;
+      const color=g.waypoint?ice:guidance.ally?civilianColor:amber;
       path([42,90,275,90],'#bdedff45');
-      text((g.waypoint?'MARK   ':'')+guidance.name.toUpperCase(),42,108,14,color,'left',230);
+      text((g.waypoint?'MARK   ':guidance.ally?'ALLY   ':'')+guidance.name.toUpperCase(),42,108,14,color,'left',230);
       text('BRG  '+bearing,42,131,13);
       text(distance,275,131,13,white,'right');
     }
@@ -119,7 +122,7 @@ export function instruments(canvas) {
       text(range(Math.hypot(...g.pos.map((v,i)=>focus.pos[i]-v))),275,top+20,13,white,'right');
       if(armed){
         text(affiliation(focus),42,top+42,13,hostileColor,'left',162);
-        text(focus.state.toUpperCase(),275,top+42,13,white,'right',65);
+        text((focus.state??'watch').toUpperCase(),275,top+42,13,white,'right',65);
         if(focus.maxShield){
           text('SHIELD '+focus.shield+' / '+focus.maxShield,42,top+65,13,ice);
           c.fillStyle='#385063';c.fillRect(166,top+62,109,5);
@@ -215,8 +218,8 @@ export function instruments(canvas) {
     box(left,177,212,nearest?83:60);
     text(g.combat.density.toUpperCase(),left+14,195,14,white);
     text('6 KM',right,195,13,ice,'right');
-    trafficGlyph(path,left+19,219,5,true);
-    text('DOMINION '+pad(counts.hostile),left+30,219,13,hostileColor);
+    trafficGlyph(path,left+15,219,5,true);
+    text('DOMINION '+pad(counts.hostile),left+26,219,13,hostileColor);
     trafficGlyph(path,left+122,219,4,false);
     text('UNION '+pad(counts.cargo),right,219,13,civilianColor,'right');
     if(nearest){
@@ -225,14 +228,78 @@ export function instruments(canvas) {
       text(bearing+'  '+distance,right,243,13,white,'right');
     }
     const alert=incomingContact(g,forward);
+    let top=nearest?269:246;
     if(alert){
       const {bearing,distance}=course(g.pos,alert.pos);
-      const top=nearest?269:246;
       box(left,top,212,54);
       path([left,top,left+212,top],hostileColor,3);
       text('INCOMING  /  '+alert.kind.toUpperCase(),left+14,top+17,15,hostileColor);
       text('BRG  '+bearing,left+14,top+39,13);
       text(distance,right,top+39,13,white,'right');
+      top+=63;
+    }
+    const escort=g.combat.allies?.find(t=>t.kind==='cargo'&&onStation(g,t));
+    if(escort){
+      const hull=100*(escort.hp-escort.shield)/(escort.maxHp-escort.maxShield);
+      box(left,top,212,96);
+      text(escort.name.toUpperCase(),left+14,top+17,14,civilianColor,'left',178);
+      bar('ESCORT SHIELD',100*escort.shield/escort.maxShield,left+14,top+40,ice);
+      bar('ESCORT HULL',hull,left+14,top+69,hull<35?hostileColor:white);
+    }
+  }
+
+  function mission(g,hazard,cockpit){
+    const {objective,radio,score,bonus,bonusWon}=g.living;
+    if(g.mode==='arcade'){
+      box(x+124,26,146,39);
+      text('SCORE',x+136,46,13,ice);
+      text(String(score).padStart(6,'0'),x+258,46,17,white,'right');
+    }
+    if(g.remaining>0){
+      const secs=Math.ceil(g.remaining);
+      box(x-233,26,109,39);
+      text(pad(secs/60)+':'+pad(secs%60),x-179,46,18,secs<11?hostileColor:white,'center');
+    }
+    if(!hazard&&objective){
+      const width=Math.min(496,Math.max(222,Math.max(objective.length,bonus?bonus.length+8:0)*9+42));
+      box(x-width/2,75,width,bonus?56:34);
+      text(objective.toUpperCase(),x,93,15,white,'center',width-28);
+      if(bonus)text('BONUS   '+(bonusWon?'SECURED':bonus.toUpperCase()),x,115,13,bonusWon?pickupColor:amber,'center',width-28);
+    }
+    if(radio&&radio.until>g.tick){
+      const width=Math.min(744,Math.max(260,w-590));
+      const alert=radio.code==='mayday'||radio.code==='warning';
+      const tint=alert?hostileColor:ice;
+      const lines=[];
+      for(const word of radio.text.split(' ')){
+        const i=lines.length-1;
+        if(i<0||lines[i].length+word.length+1>(width-38)/10)lines.push(word);
+        else lines[i]+=' '+word;
+      }
+      const top=h-(cockpit?106:65)-lines.length*21;
+      box(x-width/2,top,width,39+lines.length*21);
+      path([x-width/2,top,x-width/2,top+39+lines.length*21],tint,4);
+      text(radio.speaker.toUpperCase()+'   /   '+(alert?'PRIORITY':'UNION COMMS'),x-width/2+18,top+17,13,tint);
+      for(const [i,line] of lines.entries())
+        text(line,x-width/2+18,top+41+i*21,17,white,'left',width-34);
+    }
+  }
+
+  function identify(camera,target){
+    const focal=y/Math.tan(camera.fov*Math.PI/360);
+    for(const p of camera.userData.contacts??[]){
+      if(p.id===target?.id)continue;
+      const u=x*(1+p.x),v=y*(1-p.y)-Math.max(16,p.size*focal*.64+8);
+      if(v<80||v>h-94||Math.hypot(x-u,y-v)<50)continue;
+      const r=p.team==='cargo'?5:7;
+      if(p.team==='cargo')trafficGlyph(path,u,v,r,false);
+      else{
+        const enemy=p.team==='dominion';
+        const dy=enemy?-5:5;
+        const glyph=[u-r,v+dy,u,v,u+r,v+dy];
+        path(glyph,'#03121e',4);
+        path(glyph,enemy?hostileColor:ice,2.5);
+      }
     }
   }
 
@@ -250,10 +317,10 @@ export function instruments(canvas) {
     const route=g.route||[],next=route[g.progress];
     const region=REGIONS[g.terrain.region?.(px,pz)]||'Cinder Reach';
     const focus=focusTarget(combat);
-    const objective=combat?nextObjective(g):next||pending[0];
+    const objective=combat?objectivePriority(g):next||pending[0];
     const target=g.waypoint||objective||focus;
     const nav=target&&!target.hp;
-    const color=g.waypoint?ice:!objective&&hostile(focus)?hostileColor:amber;
+    const color=g.waypoint?ice:objective?.ally?civilianColor:!objective&&hostile(focus)?hostileColor:amber;
     const active=target&&(opts.markers!==false||g.waypoint);
     if(cockpit) canopy(combat);
     if(g.boosting&&opts.motion&&opts.effects){
@@ -269,6 +336,7 @@ export function instruments(canvas) {
       if(combat&&opts.motion)shieldRipple(hot);
     }
     // Show the next live objective. Direction remains well defined on a return pass.
+    if(g.living&&opts.markers!==false)identify(camera,target);
     if(active){
       const point=new Vector3().fromArray(target.pos);
       const title=nav||combat?target.name.toUpperCase():'D'+pad(target.id);
@@ -391,6 +459,9 @@ export function instruments(canvas) {
         let nearest,closest=Infinity;
         const counts={hostile:0,cargo:0};
         for(const f of combat.freighters)if(radar(f.pos,4,civilianColor,true,'cargo'))counts.cargo++;
+        for(const t of combat.allies??[]){
+          if(onStation(g,t)&&radar(t.pos,t.kind==='cargo'?5:3,civilianColor,true,'cargo'))counts.cargo++;
+        }
         for(const t of combat.objects){
           if(!t.hp||!hostile(t)||!radar(t.pos,5,hostileColor,true,'hostile'))continue;
           counts.hostile++;
@@ -400,7 +471,10 @@ export function instruments(canvas) {
         trafficPanel(g,counts,nearest,forward);
       }
       if(focus)radar(focus.pos,hostile(focus)?8:4,combat.lock>=1?pickupColor:contactColor,false,hostile(focus)?'ring':'dot');
-      if(objective)radar(objective.pos,hostile(objective)?10:5,amber,false,hostile(objective)?'ring':'dot');
+      if(objective){
+        const ring=hostile(objective)||objective.ally;
+        radar(objective.pos,ring?10:5,objective.ally?ice:amber,false,ring?'ring':'dot');
+      }
     }else if(next)radar(next.pos,5,amber);
     if(g.waypoint)radar(g.waypoint.pos,traffic?9:5,ice,false,traffic?'ring':'dot');
     path([cx,cy-9,cx-6,cy+7,cx,cy+4,cx+6,cy+7],ice,1,true);
@@ -428,6 +502,7 @@ export function instruments(canvas) {
     const hazard=margin<Math.max(750,g.speed*3)?'BOUNDARY  /  TURN BACK':
       g.boxes&&boxSweep(g.boxes,g.pos,ahead,10)!==null?'STRUCTURE  /  EVADE':
       (altitude<36||g.terrain.sweep(g.pos,ahead,LIMITS.clearance)!==null)?'TERRAIN  /  PULL UP':'';
+    if(g.living)mission(g,hazard,cockpit);
     if(hazard){
       box(x-124,81,248,36);
       text(hazard,x,99,16,amber,'center');

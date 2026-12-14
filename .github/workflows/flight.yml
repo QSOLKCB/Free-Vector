@@ -59,14 +59,14 @@ jobs:
       - name: Exercise the chart, regional departures and expeditions
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-003/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-004/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
           chrome="$(command -v google-chrome)"
           "$py" scripts/smoke_http.py --chromium "$chrome"
           "$py" scripts/smoke_regions.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/regions"
-          "$py" scripts/smoke_explore.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/expeditions"
+          "$py" scripts/smoke_explore.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/expeditions" --full
 
   armoury:
     runs-on: ubuntu-24.04
@@ -82,7 +82,7 @@ jobs:
       - name: Fly the packaged arsenal, engagements and combat sorties
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-003/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-004/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -91,3 +91,24 @@ jobs:
           "$py" scripts/smoke_hostile.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/traffic"
           "$py" scripts/smoke_sorties.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/operations"
           "$py" scripts/smoke_sorties.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/operations" --cascade
+
+  living-world:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Fly the Story rescue, Arcade, Free Flight and Instant Combat
+        run: |
+          python3 scripts/package_offline.py
+          (cd dist && sha256sum --check ../evidence/fv-004/*.zip.sha256)
+          python3 -m venv "$RUNNER_TEMP/flight"
+          py="$RUNNER_TEMP/flight/bin/python"
+          "$py" -m pip install 'playwright==1.62.0'
+          chrome="$(command -v google-chrome)"
+          "$py" scripts/smoke_living.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/living"

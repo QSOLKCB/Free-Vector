@@ -65,6 +65,7 @@ def exercise(page, args, report):
     page.select_option("#opt-quality", "classic")
     enter("#done")
     for mode in args.modes:
+        enter("#expeditions")
         enter("#combat")
         enter("#op-" + mode)
         if mode != "lab":
@@ -109,6 +110,7 @@ def exercise(page, args, report):
 def photograph(page, args, report):
     # A separate pass holds the camera on the first installation. In the
     # timed run the pilot can turn to the second before a screenshot lands.
+    page.locator("#expeditions").press("Enter")
     page.locator("#combat").press("Enter")
     page.locator("#op-hammer").press("Enter")
     page.select_option("#density", "peaceful")

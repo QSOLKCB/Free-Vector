@@ -6,11 +6,11 @@
 
 # Free-Vector
 
-**FV-003 · The Armoury — The Destruction Revolution · v0.3.0 candidate**
+**FV-004 · Hostile Skies — The Living World · v0.4.0 candidate**
 
-A Wisp scout turns towards you over the Great Rift. An inbound bolt flashes past the cockpit. The freighter on your radar is still making its run to Courier Deck. You have a choice. Stay low and turn back for the scout, take the canyon north or climb out and follow the cargo lanes.
+A Union transport calls for help. A pair of fighters cuts across the canyon ahead. You can break off to protect the freighter, follow the mail run to a hidden transmitter or head straight into a squadron battle.
 
-![Incoming fire in Warzone over the Great Rift](evidence/fv-003/warzone.jpg)
+![Union fighters meet two Dominion flights over the plateau](evidence/fv-004/living-fleet.jpg)
 
 Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven weapons, four combat operations and an independent exploration programme share one continuous world. The game runs locally in a WebGL 2 browser. It uses native JavaScript, three.js and Web Audio.
 
@@ -24,20 +24,32 @@ Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven
 uv run --no-project python -m http.server 8000
 ```
 
-**First patrol** · Choose **Free flight → The Great Rift → Frontier → Take off**. Watch for a red scout over the water. Keep it near the reticle and fire with Space. Fly through the rings to collect supplies. Blue Union freighters run between settlements. Follow one with a map waypoint.
+**Fastest start** · Choose **Instant Combat → Dogfight**. Two Razors are already turning in. Use the mouse or arrows to steer. Hold **Space** to fire and press **F** when the Hunter locks. Press **Escape** to pause, then choose **Restart** for another pass.
 
-**Try all seven weapons** · Choose **Combat → The Weapons Laboratory**. Set 200 HP for long practice passes or 4 HP to see a quick breakup. Try charging a Hunter lock, then press **P** just after firing to photograph its arc. **Armed free flight** also starts fully equipped.
+| Mode | Where to start |
+| --- | --- |
+| Story | Follow Mara’s distress call in *A Signal in the Rift*. Stay close to Petrel after clearing its attackers. |
+| Arcade | Five linked stages from First Contact to the Guardian. Clear a stage to bank your local best and choose Next. |
+| Instant Combat | Dogfight, Survival, Convoy Defence, Ground Assault, Fleet Battle, Canyon Pursuit, Guardian Encounter or Custom Battle |
+| Free Flight | Pick any region. Patrol with Union escorts, find raids already in progress or choose Peaceful. |
+| Expeditions | Explore the four courses or open Combat operations for the original FV-003 sorties. |
+| Training Academy | Try the practice drones, Weapons lab or original FV-001 range. |
+| Settings | Tune controls, assistance, camera, graphics and audio. |
+
+[Mission guide](docs/LIVING-WORLD.md) · [Squadrons](docs/SQUADRON.md) · [What the pilot sees](docs/PACING.md) · [Radio and score](docs/SOUND.md)
+
+**Try all seven weapons** · Choose **Training Academy → Weapons lab**. Set 200 HP for long practice passes or 4 HP to see a quick breakup. Try charging a Hunter lock, then press **P** just after firing to photograph its arc. **Armed free flight** also starts fully equipped.
 
 **Explore at your own pace** · Choose **Free flight → Peaceful** and pick a departure. Press **M** for the [world chart](docs/NAVIGATION.md). Scroll to zoom, drag to pan and click a site to set a waypoint. The original exploration expeditions and training routes stay clear of patrols.
 
 | Encounters | What changes |
 | --- | --- |
 | Peaceful | Quiet survey flights or the combat objectives alone |
-| Frontier | Solo patrols, working freight lanes and defended sites |
-| Hostile | Pairs of faster-reacting defenders, closer patrol sectors |
-| Warzone | Multiple three-ship flights and sustained incoming fire |
+| Frontier | Two-ship dispatches, escorts, defended sites and relief flights |
+| Hostile | Larger formations, closer dispatches and faster reactions |
+| Warzone | Overlapping wings with up to twelve active opponents |
 
-The [encounter guide](docs/HOSTILE.md) covers faction colours, patrol logic and the limits of each preset. Graphics settings never set difficulty.
+Select **Traffic → FV-003 patrols** to fly the [previous rules](docs/HOSTILE.md). Graphics settings never set difficulty.
 
 | Input | Action |
 | --- | --- |
@@ -75,9 +87,9 @@ Throttle holds when released. The minimum speed is 65 m/s. Full throttle reaches
 
 [The seven weapons](docs/ARMOURY.md) · [Combat instruments](docs/COMBAT-HUD.md) · [Photo mode](docs/CAMERA.md) · [Cargo routes](docs/FREIGHT.md) · [Effects](docs/SPECTACLE.md) · [Sound](docs/COMBAT-AUDIO.md) · [Water and rock](docs/MATERIALS.md)
 
-**Launch training → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. The closed bore gates are solid. Underground routes, campaign progression and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
+**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. The closed bore gates are solid. Underground routes, campaign progression and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json) and [The Terraformer](evidence/fv-003/baseline.json). **FV-003 awaits owner review.** See the [validation results and gallery](evidence/fv-003/README.md) for offline captures, replay receipts, timings and unmeasured hardware.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). **FV-004 awaits owner review.** See the [validation results and gallery](evidence/fv-004/README.md) for offline captures, replay receipts, timings and unmeasured hardware.
 
 ## Development
 

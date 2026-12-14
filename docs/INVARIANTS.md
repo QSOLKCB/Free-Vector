@@ -1,4 +1,4 @@
-# Invariants and evidence · FV-003
+# Invariants and evidence · FV-004
 
 The deterministic contract covers identical code, ruleset, world configuration, departure, activity, encounter density, range durability, handling profile and tick inputs on Bun 1.4.5, Linux x64. Browser events may arrive on different ticks. No cross-runtime bitwise identity is claimed. The [FV-001 evidence](../evidence/README.md) remains historical. Its [owner decision](../evidence/fv-002/baseline.json) applies only to the recorded First Flight candidate. The [FV-002 owner decision](../evidence/fv-003/baseline.json) approves The Terraformer and authorises this milestone to proceed. FV-003 has its own review.
 
@@ -35,12 +35,28 @@ Fuel schedules a secondary event 27 ticks later. Mine and power targets schedule
 
 **Presentation.** Camera choice, HUD, sound and visual quality do not feed the simulation. [Photo mode](CAMERA.md) runs no flight ticks. A direct resume preserves the clock remainder and excludes elapsed photo time. It clears held controls, so recorded inputs after resume must still match for replay equivalence. [Input tests](../tests/camera.test.js) check secondary capture, slot commands and controller safety. [Combat view tests](../tests/combat-view.test.js) check frozen matrices, simulation isolation, capacity and disposal. [Audio tests](../tests/sound.test.js) check bounded voice use. The packaged [armoury](../scripts/smoke_armoury.py) and [sortie](../scripts/smoke_sorties.py) probes exercise the game in a browser.
 
-## Reproduce all three replay generations
+## Ruleset 4 · Hostile Skies
+
+| Contract | Evidence |
+| --- | --- |
+| Protected handling | [Identical pre- and post-change inputs](PACING.md) at five departures hash 1,007 ticks per flight plus initial state. Reference physics, controls, terrain and Kestrel modules remain unchanged. |
+| Missions | [Living World tests](../tests/living.test.js) cover the legal next stage, loss and abandonment, confirmed delivery, story sequence, timer, custom options, wave reset, personal score and UI-independent playback. [Record tests](../tests/records.test.js) check storage failure and isolation. |
+| Contacts | [Squadron tests](../tests/squadron.test.js) cover leader changes, sight limits, escape, ground obstruction, relative motion, convoy damage and delivery. Decisions run at 10 Hz. Bodies and projectiles sweep at 120 Hz. Separation is steering. Aircraft have no physical ram damage. |
+| Lifecycle | The 1,000-seed [observatory](../scripts/living-observatory.js) compares restarted encounters and measures active craft, terrain cache, shots, queues and salvage. A serial only advances. Active traffic beyond 7.8 km leaves permanently at the half-second retirement check. Scheduled cargo has separate IDs. |
+| Rendering | Instruments, effects, [model instances](../tests/formation-view.test.js), [audio](SOUND.md) and local records read state without deciding winners or issuing simulation rewards. The live [browser harness](../scripts/smoke_living.py) uses the visible menu, flight inputs and read-only snapshots. |
+
+An ally's confirmed destruction of a required opponent counts for a team objective. It cannot add personal kill points or a pilot hit marker. Convoy arrival occurs on a clear final approach within 150 m after damage resolution. Only living craft can arrive, and the destination flag prevents repeated deliveries. Saving Petrel also requires the proximity and signal checks in the [chapter guide](LIVING-WORLD.md). A pilot loss preempts a win. A terminal game ignores later input. Restart reconstructs every battle record. Only a won Arcade stage can advance the menu and commit a local best.
+
+The v4 [receipts](../evidence/fv-004/replay.json) include five linked stages, Story and eight quick scenarios. Independent playback rechecks recorded inputs, subsequent events, final state, next-stage carry and terminal tick at alternate rendering rates. The browser pilot samples on different frame schedules and may earn a different score. The guarantee is identical tick inputs on the same declared runtime.
+
+## Reproduce all four replay generations
 
 Run from the repository root. The first comparison retains the approved historical training trace. The second verifies ruleset 2, including checkpoint or destruction ticks and final-state digests. The third recreates the [seven combat traces](../evidence/fv-003/replay.json) at seed 49619, including four Peaceful flights and the three field operations on Frontier. Each [v3 receipt](../scripts/combat-replay.js) records the configuration and run-length encoded tick inputs, plus SHA-256 hashes of the trace, tick-stamped event sequence and final state. The last digest includes the remaining site IDs and box count. It omits terrain buffers, individual boxes, the guidance waypoint and presentation state. Geometry has separate tests. The hashes support comparison and do not authenticate the author.
 
 ```sh
 bun test
+bun scripts/living-replay.js > /tmp/fv-004-replay.json
+cmp /tmp/fv-004-replay.json evidence/fv-004/replay.json
 bun src/replay.js > /tmp/fv-001-replay.json
 cmp /tmp/fv-001-replay.json evidence/replay.json
 bun scripts/expedition-replay.js > /tmp/fv-002-replay.json

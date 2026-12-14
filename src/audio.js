@@ -106,7 +106,42 @@ function tracker(context) {
       mix(lead, at + 6, .020, .7);
     });
   }
-  return song;
+  // Three eight-bar variations share Redshift's chord changes and clock.
+  // Wrap delayed notes back across the join, including the last bar.
+  function variation(pattern) {
+    const buffer = context.createBuffer(1, 8 * 16 * row, RATE);
+    const track = buffer.getChannelData(0);
+    for (let bar = 0; bar < roots.length; bar++) {
+      const root = roots[bar], third = [30,35,25].includes(root) ? 3 : 4;
+      pattern(root, third, (clip, step, level) => {
+        const start = (bar * 16 + step) * row;
+        for (let i=0; i<clip.length; i++) track[(start+i)%track.length] += level * clip[i];
+      });
+    }
+    return buffer;
+  }
+  const horizon = variation((root, third, add) => {
+    for (const interval of [0, third, 7]) add(tone(root+24+interval,16,'pad'), 0, .08);
+    for (const step of [2,10]) {
+      const bell = tone(root+36+(step===2 ? 7 : third),5,'lead');
+      add(bell, step, .094);
+      add(bell, step+3, .04);
+    }
+  });
+  const warning = variation((root, third, add) => {
+    for (const k of [0,2,6,8,10,14]) {
+      add(tone(root+12+(k%8===6 ? 7 : 0), 1.6, 'bass'), k, .23);
+      add(hat, k+1, .08);
+    }
+  });
+  const pursuit = variation((root, third, add) => {
+    for (const k of [0,4,8,12]) add(kick,k,.28);
+    for (const k of [1,5,7,9,13,15]) {
+      add(tone(root+24+(k%8===7 ? third : 7), .9, 'lead'), k, .13);
+      add(snare,k,.07);
+    }
+  });
+  return {song, horizon, warning, pursuit};
 }
 
 function effects(context) {
@@ -147,6 +182,11 @@ function effects(context) {
   chime('won', [66, 69, 73, 78, 81, 85], .15, .39);
   chime('lost', [54, 50, 49, 42], .26, .45);
   combatEffects(put, chime);
+  radioBank(put);
+  put('shield-burst', .29, t =>
+    (.31*noise()+.32*Math.sin(TAU*(118*t+5*(1-Math.exp(-31*t))))) * Math.exp(-11*t));
+  put('union-bolt', .23, t => .29 * Math.sin(TAU*(620*t+16*(1-Math.exp(-40*t)))) *
+    (1+.45*Math.sin(TAU*157*t)) * Math.exp(-13*t));
   return clips;
 }
 
@@ -230,8 +270,84 @@ function combatEffects(put, chime) {
   });
 }
 
+// Short, synthetic radio calls. Each voiced phone excites three resonances
+// once per glottal period. Slide the resonances into the next phone to make
+// diphthongs. Bursts and fricatives use a separate deterministic noise stream.
+// The complete dialogue is subtitled, even with the effects bus muted.
+function radioBank(put) {
+  const phones = {
+    m:[250,1050,2100,.63], n:[275,1660,2480,.62], ng:[280,1250,2300,.62],
+    a:[760,1200,2680], ae:[730,1700,2540], eh:[550,1920,2610],
+    i:[290,2270,2890], ih:[400,2020,2520], u:[315,905,2180],
+    uh:[560,1300,2300], oo:[425,1110,2300], aw:[525,870,2410],
+    w:[280,610,2030,.8], y:[300,2390,3100,.85],
+    r:[415,1190,1430], l:[325,1140,2780,.78],
+    b:[270,910,2340,.35], d:[320,1700,2500,.4], g:[300,1180,2060,.37],
+  };
+  const hiss = {s:.19, sh:.15, th:.06, f:.10, h:.06, k:.28, t:.29};
+  const phrases = {
+    // Mara
+    mayday:[196,'m90 eh130 i100 d55 eh180 i130'],
+    thanks:[183,'th110 ae180 ng75 k42 _24 y75 u220'],
+    clear:[180,'k47 l95 i180 r165'],
+    // Kite
+    station:[143,'a108 n86 _48 s120 t37 eh114 i77 sh95 uh62 n110'],
+    break:[159,'b65 r92 eh162 i100 _68 k52'],
+    contact:[160,'k45 a116 n74 _42 t40 ae174 _51 k28 t36'],
+    // Vale
+    hunt:[117,'g53 oo122 d70 _44 h67 uh151 n66 t45 ih80 ng135'],
+    signal:[122,'s96 ih98 g75 n78 uh65 l86 _62 f75 a150 oo64 n70 d59'],
+    warning:[127,'w90 aw179 r80 n78 ih71 ng125'],
+  };
+  const noise = noiseSource();
+  for (const [id,[pitch,score]] of Object.entries(phrases)) {
+    let end=0, index=0, pulse=0, last=0, low=0;
+    const line = ('_85 '+score+' _74').split(' ').map(part => {
+      const [,phone,duration]=part.match(/^([a-z_]+)(\d+)$/);
+      const start=end;
+      end+=Number(duration)*RATE/1000;
+      return {phone,start,end};
+    });
+    put('radio-'+id, end/RATE, (time, i) => {
+      if (i>=line[index].end) index++;
+      const {phone,start,end:stop}=line[index];
+      const v=noise(), high=v-last;
+      last=v;
+      low+=.24*(v-low);
+      const age=(i-start)/RATE, tail=(stop-i)/RATE;
+      if (!index || index===line.length-1) {
+        // Open with a carrier pip and close with a short squelch tail.
+        return (.19*low + (index ? 0 : .135*Math.sin(TAU*1320*time)))*
+          Math.min(1,120*tail)*Math.exp(-20*age);
+      }
+      const shape=phones[phone];
+      if (!shape) {
+        const source=phone==='s' ? high : phone==='sh' ? v : 2.7*low;
+        const decay=phone==='k'||phone==='t' ? Math.exp(-54*age) : 1;
+        return (hiss[phone]??0)*source*decay*Math.min(1,200*age,180*tail);
+      }
+      // Falling inflection with slight pitch movement between syllables.
+      const f=pitch*(1.09-.22*i/end+.055*Math.sin(18*time));
+      pulse+=1/RATE;
+      if (pulse>=1/f) pulse-=1/f;
+      const next=phones[line[index+1].phone];
+      const blend=next ? unit(1-tail/.042) : 0;
+      const ring = (j,width) => {
+        const centre=shape[j]+(next ? blend*(next[j]-shape[j]) : 0);
+        return Math.sin(TAU*centre*pulse)*Math.exp(-width*pulse);
+      };
+      const edge=Math.min(1, phones[line[index-1].phone] ? 1 : age*105, next ? 1 : tail*95);
+      const vocal=(.43*ring(0,375)+.28*ring(1,480)+.15*ring(2,640))*(shape[3]??1);
+      return Math.tanh(1.65*vocal)*edge*.79+.022*low;
+    });
+  }
+}
+
 export function combatClip(name, event) {
   const id = event?.weapon;
+  if (name === 'radio') return 'radio-'+event.code;
+  if (name === 'hit' && event.ally) return 'shield-burst';
+  if (name === 'incoming' && event.ally) return 'union-bolt';
   if (name === 'incoming') return event.kind === 'seeker' ? 'incoming-seeker' : 'incoming-bolt';
   if (name === 'pickup') return 'pickup-' + event.kind;
   if (name === 'destroy') {
@@ -327,6 +443,62 @@ function ambience(c, destination, gain, loop) {
   return layers;
 }
 
+// Mix levels [original, slow chords, syncopated pulse, pursuit percussion].
+// Every combination shares one transport, including across a pause or retry.
+const arrangements = {
+  original:    [1, 0, 0, 0],
+  title:       [.85, .68, 0, 0],
+  exploration: [.33, .9, 0, 0],
+  tension:     [.55, .32, .8, 0],
+  combat:      [.93, 0, .37, .84],
+  recovery:    [.12, 1, 0, 0],
+};
+
+function trafficEngines(context, output, gain, loop) {
+  const motors={};
+  for (const side of ['union','dominion']) {
+    const clip=context.createBuffer(1,RATE,RATE);
+    const data=clip.getChannelData(0);
+    for (let i=0; i<data.length; i++) {
+      const phase=TAU*i/RATE;
+      data[i]=side==='union' ? .52*Math.sin(85*phase)+.21*Math.sin(171*phase)+.18*Math.sin(341*phase)
+        : .49*Math.sin(137*phase+.9*Math.sin(29*phase))+.29*Math.sin(206*phase)+.18*Math.sin(411*phase);
+    }
+    const pan=context.createStereoPanner();
+    pan.connect(output);
+    const level=gain(pan);
+    motors[side]={level,pan,source:loop(clip,level)};
+  }
+  return motors;
+}
+
+// Bound the mix to one passing engine per side, irrespective of fleet size.
+// Listen to committed positions only. Stereo follows the Kestrel's roll.
+export function passingEngine(game, side) {
+  const result={pan:0, level:0, rate:1};
+  const c=game?.combat;
+  if (!game?.living || !c) return result;
+  function scan(craft) {
+    for (const t of craft??[]) {
+      if (!t.air || t.hp===0 || t.arrived) continue;
+      const [x,y,z]=t.pos;
+      const dx=x-game.pos[0], dy=y-game.pos[1], dz=z-game.pos[2];
+      const distance=Math.hypot(dx,dy,dz);
+      const level=.21*unit(1-distance/1160)**2;
+      if (level<=result.level) continue;
+      const [vx,vy,vz]=t.vel;
+      const radial=(dx*vx+dy*vy+dz*vz)/Math.max(distance,1);
+      const base=({guardian:.6,heavy:.78,cargo:.55,scout:1.42})[t.kind]??1;
+      result.rate=base*(.89+.31*unit((400-radial)/800));
+      result.pan=combatPosition(game,t.pos).pan;
+      result.level=level;
+    }
+  }
+  if (side==='union') { scan(c.allies); scan(c.freighters); }
+  else scan(c.objects);
+  return result;
+}
+
 export class FlightAudio {
   levels = [.72, .8, .38];
   voices = new Set();
@@ -358,12 +530,12 @@ export class FlightAudio {
     this.music = gain(this.master);
     this.clips = effects(c);
 
-    const loop = (buffer, destination) => {
+    const loop = (buffer, destination, at=0) => {
       const source = c.createBufferSource();
       source.buffer = buffer;
       source.loop = true;
       source.connect(destination);
-      source.start();
+      source.start(at);
       return source;
     };
     this.engine = gain(this.fx);
@@ -383,9 +555,32 @@ export class FlightAudio {
         .14 * Math.sin(p * 173) + .08 * Math.sin(p * 457);
     }
     this.turbine = loop(core, this.engine);
-    loop(tracker(c), this.music);
+    const tracks = tracker(c);
+    const downbeat = c.currentTime + .035;
+    this.score = gain(this.music,1);
+    this.stems = Object.values(tracks).map((clip,i) => {
+      const level = gain(this.score,i===0 ? 1 : 0);
+      loop(clip,level,downbeat);
+      return level;
+    });
+    this.scene='original';
+    this.motors=trafficEngines(c,this.fx,gain,loop);
     this.ambient = gain(this.fx, 1);
     this.layers = ambience(c, this.ambient, gain, loop);
+  }
+
+  arrange(name) {
+    if (this.scene===name) return;
+    this.scene=name;
+    arrangements[name].forEach((v,i) =>
+      smooth(this.stems[i].gain,v,this.context.currentTime,name==='combat' ? .09 : .33));
+  }
+
+  title() {
+    // A quick return from a result can beat the delayed result fade.
+    if (this.active && this.scene!=='title') this.pause();
+    this.start();
+    if (this.active) this.arrange('title');
   }
 
   volume(master, effects, music) {
@@ -400,6 +595,14 @@ export class FlightAudio {
   update(speed, boosting, altitude, game, profile) {
     if (!this.active) return;
     const now = this.context.currentTime;
+    this.arrange(game?.living?.music ?? 'original');
+    for (const side in this.motors) {
+      const motor=this.motors[side];
+      const {level, pan, rate}=passingEngine(game,side);
+      smooth(motor.source.playbackRate,rate,now,.08);
+      smooth(motor.pan.pan,pan,now,.06);
+      smooth(motor.level.gain,level,now,.08);
+    }
     const thrust = unit((profile?.speedAudio ?? 1) * speed / 620);
     const near = 1 - unit(altitude / 180);
     const lag = boosting ? .055 : .17;
@@ -423,8 +626,10 @@ export class FlightAudio {
     if (!clip) return;
     // Incoming cues can use two reserved slots during a crowded cascade.
     // Preserve room for an impact or pickup and the result.
+    const background=combat && (event.ally || name==='incoming' && event.target && event.target!=='player');
     const cap = !combat || name==='won' || name==='lost' ? 24 :
-      name==='destroy' || name==='pickup' || name==='impact' ? 23 :
+      background && name!=='destroy' ? 16 :
+      name==='radio' || name==='destroy' || name==='pickup' || name==='impact' ? 23 :
       name==='incoming' ? 22 : 20;
     if (this.voices.size >= cap) return;
     const c = this.context;
@@ -434,17 +639,26 @@ export class FlightAudio {
     if (combat && ['hit','miss','destroy','blast','incoming'].includes(name)) {
       const {pan, level} = combatPosition(game, event.pos);
       gain = c.createGain();
-      gain.gain.value = level;
+      gain.gain.value = background ? .58 * level : level;
       panner = c.createStereoPanner();
       panner.pan.value = pan;
       voice.connect(gain).connect(panner).connect(this.fx);
     } else voice.connect(this.fx);
+    if (name==='radio') {
+      this.transmission?.stop();
+      this.transmission=voice;
+      if (this.score) smooth(this.score.gain,.46,c.currentTime,.04);
+    }
     this.voices.add(voice);
     voice.onended = () => {
       voice.disconnect();
       gain?.disconnect();
       panner?.disconnect();
       this.voices.delete(voice);
+      if (this.transmission===voice) {
+        this.transmission=null;
+        if (this.score) smooth(this.score.gain,1,c.currentTime,.19);
+      }
     };
     voice.start();
   }
@@ -457,12 +671,16 @@ export class FlightAudio {
     smooth(this.engine.gain, 0, now, .006);
     smooth(this.wind.gain, 0, now, .006);
     for (const name in this.layers) smooth(this.layers[name].level.gain, 0, now, .006);
+    for (const side in this.motors) smooth(this.motors[side].level.gain,0,now,.006);
+    this.transmission=null;
+    if (this.score) smooth(this.score.gain,1,now,.08);
     for (const voice of this.voices) voice.stop(now + .04);
   }
 
   dispose() {
     this.active = false;
     this.voices.clear();
+    this.transmission=this.motors=this.stems=this.score=null;
     this.context?.close().catch(() => {});
     this.context = this.master = this.music = this.fx = this.engine =
       this.wind = this.filter = this.turbine = this.clips = this.layers = this.ambient = null;

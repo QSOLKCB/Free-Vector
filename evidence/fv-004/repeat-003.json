@@ -1,0 +1,179 @@
+{
+  "chromium": "151.0.7922.34",
+  "combat": false,
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "drawingBuffer": [
+    1920,
+    1080
+  ],
+  "errors": [],
+  "expectGpu": null,
+  "first": {
+    "cockpit": false,
+    "mode": "free",
+    "pos": [
+      0,
+      215,
+      2791.291666666703
+    ],
+    "quality": "high",
+    "region": "rift",
+    "ruleset": 2,
+    "screen": "flying",
+    "seed": 49619,
+    "speed": 155,
+    "stats": {
+      "calls": 106,
+      "combat": null,
+      "geometries": 62,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 128.1000000052154,
+        "builds": 197,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8175115954063962,
+          "hits": 887986,
+          "misses": 198220
+        },
+        "chunks": 169,
+        "disposed": 27,
+        "geometryBytes": 6108000,
+        "lodChunks": 120,
+        "maxTransitionMs": 12.800000000745058,
+        "predictChunks": 1,
+        "transitionMs": 12.800000000745058
+      },
+      "textureBytes": 3107504,
+      "textures": 6,
+      "triangles": 108353
+    },
+    "tick": 239,
+    "traffic": null
+  },
+  "fps": 2.1952144325370693,
+  "frameMs": {
+    "p50": 383.3000000000011,
+    "p95": 1216.7000000000007,
+    "p99": 2633.199999999999
+  },
+  "frames": 33,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "intervalsMs": [
+    2633.199999999999,
+    716.6000000000004,
+    16.700000000000728,
+    16.600000000000364,
+    16.69999999999891,
+    16.700000000000728,
+    16.69999999999891,
+    150,
+    383.3000000000011,
+    50,
+    499.89999999999964,
+    450,
+    200.10000000000036,
+    16.600000000000364,
+    283.2999999999993,
+    466.7000000000007,
+    566.5999999999985,
+    316.7000000000007,
+    250,
+    916.5,
+    1216.7000000000007,
+    366.59999999999854,
+    533.4000000000015,
+    499.8999999999978,
+    350,
+    216.70000000000073,
+    466.7000000000007,
+    450,
+    483.2999999999993,
+    1033.2999999999993,
+    549.9000000000015,
+    683.2999999999993,
+    200
+  ],
+  "last": {
+    "cockpit": false,
+    "mode": "free",
+    "pos": [
+      0,
+      215,
+      1795.4166666667752
+    ],
+    "quality": "high",
+    "region": "rift",
+    "ruleset": 2,
+    "screen": "flying",
+    "seed": 49619,
+    "speed": 155,
+    "stats": {
+      "calls": 102,
+      "combat": null,
+      "geometries": 75,
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "terrain": {
+        "buildMs": 143.00000001117587,
+        "builds": 223,
+        "cache": {
+          "cacheBytes": 1957888,
+          "cacheChunks": 478,
+          "capacity": 1024,
+          "evicted": 160,
+          "hitRate": 0.8284464735143997,
+          "hits": 1022718,
+          "misses": 211783
+        },
+        "chunks": 169,
+        "disposed": 54,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 12.800000000745058,
+        "predictChunks": 0,
+        "transitionMs": 5.699999999254942
+      },
+      "textureBytes": 3107504,
+      "textures": 6,
+      "triangles": 102865
+    },
+    "tick": 1010,
+    "traffic": null
+  },
+  "living": false,
+  "maxFrameMs": 2633.199999999999,
+  "mean60Fps": "FAIL",
+  "offline": true,
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "owner": "OWNER VALIDATION REQUIRED",
+  "requestedSeconds": 15.0,
+  "scope": "RAF capture only",
+  "seconds": 15.032699999999998,
+  "softwareRequested": true,
+  "status": "PASS",
+  "streamingDelta": {
+    "buildMs": 14.900000005960464,
+    "builds": 26,
+    "disposed": 27
+  },
+  "ticks": 771,
+  "ticksPerSecond": 51.28819174200244,
+  "viewport": {
+    "height": 1080,
+    "width": 1920
+  },
+  "warmupMs": 2000,
+  "warzone": false,
+  "zipSha256": "77f9fe622978250de5560df6600201423eef553ed4503d820ad3127ab2045488"
+}

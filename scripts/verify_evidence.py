@@ -9,7 +9,11 @@ from tempfile import TemporaryDirectory
 from package_offline import ROOT, build, verify_archive
 
 PREVIOUS = ROOT / "evidence" / "fv-002"
-EVIDENCE = ROOT / "evidence" / "fv-003"
+ARMOURY = ROOT / "evidence" / "fv-003"
+EVIDENCE = ROOT / "evidence" / "fv-004"
+# Keep historical capture verification separate from the candidate reports.
+# All four of these workloads also fly the current ZIP in the CI browser jobs.
+ARCHIVED = {"armoury", "sorties", "cascade", "expedition"}
 
 
 def require(ok, reason):
@@ -27,16 +31,28 @@ def verify(path, extended=False):
     require(sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
+    baseline = json.loads((EVIDENCE / "baseline.json").read_text())
+    require(baseline["decision"] == "PASS" and
+            baseline["merge"] == "0b96c0a112db8f55fdaa215fb9d7328e5bf30981" and
+            baseline["candidate"] == "ec99ace31182b4263597c371c42d4b558334f8b3" and
+            baseline["tree"] == "1edbd9bbf67d26b03d237f83a9cce0734aa20d17" and
+            baseline["zipSha256"] == (ARMOURY / "Free-Vector-v0.3.0-Offline.zip.sha256").read_text().split()[0],
+            "FV-003 reviewed baseline")
     reports = {}
     for name in ("browser", "mission", "regions", "expedition", "benchmark", "combat-benchmark", "warzone-benchmark", "cascade",
-                 "audio", "armoury", "sorties", "hostile"):
-        r = reports[name] = json.loads((EVIDENCE / f"{name}.json").read_bytes())
+                 "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living"):
+        folder = ARMOURY if name in ARCHIVED else EVIDENCE
+        r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
             require(r["sourceSha256"] == sha(ROOT / "src/audio.js"), "Audio source changed")
         else:
-            require(r["zipSha256"] == digest, f"{name} used a different package")
+            require(r["zipSha256"] == (baseline["zipSha256"] if name in ARCHIVED else digest), f"{name} used a different package")
     for name, expected, requests in (
+        ("living", {"living-" + key + ".jpg" for key in (
+            "title", "dogfight", "fleet", "convoy", "custom", "custom-settings", "living",
+            "stage1", "stage2", "stage3", "stage4", "stage5", "stage5-won", "story", "story-won")},
+            "unexpectedRequests"),
         ("armoury", {name + ".jpg" for name in (
             "cinematic", "destruction", "fusion", "hunter", "ion", "photo", "pickup", "plasma",
             "pulse", "shockwave", "singularity")}, "unexpectedRequests"),
@@ -54,8 +70,30 @@ def verify(path, extended=False):
     ):
         r = reports[name]
         require(r["offline"] and not r[requests] and set(r["screenshots"]) == expected, name)
+        folder = ARMOURY if name in ARCHIVED else EVIDENCE
         for filename in expected:
-            require(sha(EVIDENCE / filename) == r["screenshots"][filename], filename)
+            require(sha(folder / filename) == r["screenshots"][filename], filename)
+    flights = reports["living"]["flights"]
+    score = 0
+    for stage in range(1, 6):
+        run = flights["stage" + str(stage)]
+        require(run["launch"]["stage"] == stage and run["launch"]["score"] == score and
+                run["end"]["status"] == "won" and run["end"]["score"] > score, "Arcade progression")
+        score = run["end"]["score"]
+    require(reports["living"]["localBest"] == score, "Arcade record")
+    for scenario in ("story", "convoy"):
+        run = flights[scenario]
+        require(run["end"]["status"] == "won" and run["firstAtCargo"] and
+                run["end"]["arrivals"] == 1 and run["end"]["cargo"]["hp"] > 0, scenario)
+    require(flights["dogfight"]["firstAtPlayer"]["tick"] <= 1200 and
+            flights["dogfight"]["end"]["status"] == flights["custom"]["end"]["status"] == "won" and
+            flights["fleet"]["firstUnion"] and flights["fleet"]["peak"]["visibleUnion"] and
+            flights["living"]["peak"]["visibleDominion"], "Packaged encounters")
+    pacing = json.loads((EVIDENCE / "pacing.json").read_bytes())
+    require(pacing["status"] == "PASS" and pacing["scenarios"]["seeds"] >= 1000 and
+            pacing["scenarios"]["restarts"] >= 1000 and pacing["battle"]["ticks"] >= 72000 and
+            pacing["instant"]["fire"]["first"] <= 1200 and
+            pacing["baseline"]["flight"] == pacing["living"]["flight"], "Pacing and flight equivalence")
     win = reports["mission"]["final"]
     require(win["status"] == "won" and [t["hp"] for t in win["targets"]] == [0]*5, "Training")
     loss = reports["browser"]["impact"]
@@ -109,37 +147,42 @@ def verify(path, extended=False):
             traffic["dogfight"]["end"]["airKills"] and traffic["ground"]["end"]["destroyed"] and
             traffic["cargo"]["target"]["kind"] == "cargo" and not traffic["cargo"]["peakShots"] and
             traffic["warzone"]["peakShips"] > traffic["dogfight"]["peakShips"], "Patrols and freight")
-    patrols = json.loads((EVIDENCE / "patrols.json").read_bytes())
+    patrols = json.loads((ARMOURY / "patrols.json").read_bytes())
     require(patrols["status"] == "PASS" and patrols["seeds"] == 1000 and len(patrols["cases"]) == 15
             and all(patrols["seen"][k] for k in ("cargo", "interceptor", "scout", "heavy", "guardian")),
             "Spawn corpus")
-    endurance = json.loads((EVIDENCE / "endurance.json").read_bytes())
+    endurance = json.loads((ARMOURY / "endurance.json").read_bytes())
     require(endurance["status"] == "PASS" and endurance["ticks"] == 72000 and
             endurance["starts"] > 1 and endurance["events"]["incoming"] and
             endurance["peak"]["ships"] <= 12 and endurance["peak"]["incoming"] <= 32,
             "Warzone endurance")
     if extended:
+        require(subprocess.check_output(["bun", "scripts/living-observatory.js"], cwd=ROOT) ==
+                (EVIDENCE / "pacing.json").read_bytes(), "Living World corpus differs")
         require(subprocess.check_output(["bun", "scripts/combat-endurance.js"], cwd=ROOT) ==
-                (EVIDENCE / "endurance.json").read_bytes(), "Combat endurance differs")
+                (ARMOURY / "endurance.json").read_bytes(), "Combat endurance differs")
         require(subprocess.check_output(["bun", "scripts/patrol-corpus.js"], cwd=ROOT) ==
-                (EVIDENCE / "patrols.json").read_bytes(), "Live patrol corpus differs")
+                (ARMOURY / "patrols.json").read_bytes(), "Live patrol corpus differs")
     for script, expected in (("src/replay.js", EVIDENCE.parent / "replay.json"),
                              ("scripts/expedition-replay.js", PREVIOUS / "replay.json"),
-                             ("scripts/combat-replay.js", EVIDENCE / "replay.json"),
-                             ("scripts/sortie-corpus.js", EVIDENCE / "approaches.json"),
-                             ("scripts/world-corpus.js", EVIDENCE / "geography.json")):
+                             ("scripts/living-replay.js", EVIDENCE / "replay.json"),
+                             ("scripts/combat-replay.js", ARMOURY / "replay.json"),
+                             ("scripts/sortie-corpus.js", ARMOURY / "approaches.json"),
+                             ("scripts/world-corpus.js", ARMOURY / "geography.json")):
         require(subprocess.check_output(["bun", script], cwd=ROOT) == expected.read_bytes(),
                 f"{script} differs from {expected.name}")
 
-    baseline = json.loads((EVIDENCE / "baseline.json").read_bytes())
     previous = json.loads((EVIDENCE / "baseline-benchmark.json").read_bytes())
-    require(baseline["decision"] == previous["status"] == "PASS" and
-            baseline["zipSha256"] == previous["zipSha256"] and
-            baseline["candidate"] == "a10e9758c630ce00649b1caca5a9337961f107d4" and
-            baseline["tree"] == "75feccbd6dd0b8b011121c749f11f7306cae6db3" and
-            baseline["merge"] == "f104b57f3f3e0be3e9145b2e8605d76c63700bc0" and
-            (PREVIOUS / (baseline["archive"] + ".sha256")).read_text().split()[0]
-            == baseline["zipSha256"], "Terraformer baseline changed")
+    require(previous["status"] == "PASS" and previous["zipSha256"] == baseline["zipSha256"],
+            "Wrong performance baseline")
+    for name, expected in (("repeat-003", baseline["zipSha256"]), ("repeat-004", digest)):
+        run = json.loads((EVIDENCE / f"{name}.json").read_bytes())
+        require(run["status"] == "PASS" and run["zipSha256"] == expected and
+                run["first"]["ruleset"] == 2 and run["gpu"] == previous["gpu"] and
+                run["requestedSeconds"] == previous["requestedSeconds"], name)
+    frontier = reports["frontier-benchmark"]
+    require(frontier["living"] and frontier["first"]["ruleset"] == 4 and
+            frontier["gpu"] == previous["gpu"] and frontier["first"]["traffic"]["active"], "New workload")
     for key in ("viewport", "drawingBuffer", "gpu", "chromium", "requestedSeconds", "softwareRequested"):
         require(previous[key] == reports["benchmark"][key] == reports["combat-benchmark"][key], key)
     require(reports["benchmark"]["first"]["mode"] == previous["first"]["mode"] == "free" and
@@ -174,7 +217,7 @@ def git(*args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("zip", type=Path)
-    p.add_argument("--extended", action="store_true", help="also regenerate patrols and combat endurance")
+    p.add_argument("--extended", action="store_true", help="also regenerate both encounter corpora and endurance tests")
     p.add_argument("--receipt", type=Path, help="write a detached receipt from a clean Git checkout")
     args = p.parse_args()
     if args.receipt:
@@ -184,7 +227,7 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v3", commit=commit, tree=tree,
+        result = dict(format="free-vector.review.v4", commit=commit, tree=tree,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
                       evidence={f.name: sha(f) for f in sorted(EVIDENCE.iterdir()) if f.is_file()})
         with args.receipt.open("x", encoding="utf-8") as f:
