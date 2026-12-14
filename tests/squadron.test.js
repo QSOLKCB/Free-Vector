@@ -1,5 +1,5 @@
 import { test, expect } from 'bun:test';
-import { spawn, squadTick } from '../src/squadron.js';
+import { spawn, squadTick, settleArrivals } from '../src/squadron.js';
 import { blocked } from '../src/hostile.js';
 import { RIFT } from '../src/atlas.js';
 import { obstacle } from '../src/expedition.js';
@@ -23,7 +23,8 @@ function run(g,count=1,damage=()=>{throw Error('Unexpected strike on Dominion');
   for(let i=0;i<count;i++){
     g.events=[];
     g.tick++;
-    squadTick(g,g.pos,damage);
+    const traffic=squadTick(g,g.pos,damage);
+    settleArrivals(g,traffic);
     events.push(...g.events);
   }
   return events;
@@ -284,3 +285,53 @@ test('twelve seeded deliveries per route reach the destination under the real fl
     expect(story?g.living.phase:g.status).toBe(story?'signal':'won');
   }
 },60000);
+
+function lastRunner(){
+  const g=createGame(49619,'instant',{scenario:'pursuit'});
+  const [runner,other]=g.combat.objects;
+  Object.assign(other,{hp:0,shield:0,state:'dead',deadTick:0});
+  g.combat.destroyed=1;
+  Object.assign(runner,{hp:1,shield:0,pos:[0,1700,2151],vel:[0,0,-186],
+    route:[[0,1700,2000]],leg:0});
+  return {g,runner};
+}
+
+test('a final-tick pulse destroys the last runner before it can escape',()=>{
+  const {g,runner}=lastRunner();
+  g.shots.push({weapon:1,pos:[0,1700,2180],vel:[0,0,-1250],life:1,power:1});
+  step(g);
+  expect(g.events.filter(e=>e.type==='destroy').map(e=>e.id)).toEqual([runner.id]);
+  expect(g.combat.destroyed).toBe(g.combat.total);
+  expect(g.events.some(e=>e.type==='arrival'||e.type==='lost')).toBe(false);
+  expect([runner.arrived,runner.leg]).toEqual([false,0]);
+  const results=[];
+  for(let i=0;i<120;i++){
+    step(g);
+    results.push(...g.events.filter(e=>e.type==='won'||e.type==='lost').map(e=>e.type));
+  }
+  expect(results).toEqual(['won']);
+});
+
+test('the same crossing with a surviving runner records one escape and fails the chase',()=>{
+  const {g,runner}=lastRunner();
+  step(g);
+  expect(g.events.filter(e=>e.type==='arrival').map(e=>e.id)).toEqual([runner.id]);
+  expect([runner.arrived,g.status,g.reason]).toEqual([true,'lost','A runner escaped']);
+  step(g);
+  expect(g.events).toHaveLength(0);
+});
+
+test('Union fire and a due detonation can each stop a runner on its last tick',()=>{
+  for(const source of ['union','blast']){
+    const {g,runner}=lastRunner();
+    if(source==='union'){
+      g.combat.incoming.push({...beam([0,1700,2178],[0,0,-840],runner.id),ally:true});
+    }else{
+      g.combat.queue.push({due:1,kind:'fuel',pos:[0,1700,2180],weapon:1});
+    }
+    step(g);
+    expect(g.events.some(e=>e.type==='arrival')).toBe(false);
+    expect([runner.hp,runner.arrived,g.combat.destroyed]).toEqual([0,false,2]);
+    expect(g.status).toBe('flying');
+  }
+});

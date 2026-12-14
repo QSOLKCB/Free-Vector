@@ -357,6 +357,11 @@ export function squadTick(g,previous,damage){
   for(const t of traffic)t.previous=t.pos;
   for(const t of traffic)fly(g,t,traffic);
   volleys(g,traffic,player,damage);
-  // Resolve the last few metres of incoming fire before marking safe arrival.
+  return traffic;
+}
+
+// The same craft may cross a waypoint and take fatal damage in one tick.
+// Commit route progress only after all sides' projectiles have resolved.
+export function settleArrivals(g,traffic){
   for(const t of traffic)if(t.hp&&!t.arrived&&t.route.length)arrival(g,t);
 }

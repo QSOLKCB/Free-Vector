@@ -58,16 +58,36 @@ function arm(c,loadout='full',fraction=1){
   c.secondary=through===1?1:5;
 }
 
-function flight(g,kinds,{friend=false,required=!friend,nose=north,order='intercept',range=1030,offset=0}={}){
-  const l=g.living;
-  const squad='flight:v1:'+g.seed+'/'+l.scenario+'/'+(++l.serial);
-  return kinds.map((kind,slot)=>{
-    const side=offset+(slot%2?1:-1)*Math.ceil(slot/2)*190;
-    const pos=ahead(g,nose,range+slot*215,side,45*slot+(friend?95:0));
-    const t=spawn(g,{id:squad+'/'+slot,squad,slot,kind,order,required,ally:friend,pos});
-    if(!t&&required)throw Error('No clear arrival for '+squad);
-    return t;
-  });
+function flight(g,kinds,{friend=false,required=!friend,nose=north,order='intercept',range=1030,offset=0,wave=false}={}){
+  const l=g.living,c=g.combat;
+  const squad='flight:v1:'+g.seed+'/'+l.scenario+'/'+(l.serial+1);
+  const approaches=[nose];
+  if(wave){
+    // Near a corner multiple forward slots can clamp to the same position.
+    // Approach from the interior on a level diagonal, even in a vertical climb.
+    const d=Math.SQRT1_2;
+    approaches.push({x:g.pos[0]<0?d:-d,y:0,z:g.pos[2]<0?d:-d});
+  }
+  for(const heading of approaches){
+    // Spawn checks earlier slots in this attempt. Publish the roster and
+    // objective count together only after every required slot fits.
+    const combat={...c,objects:c.objects.slice(),allies:c.allies.slice()};
+    const trial={...g,combat};
+    const ships=kinds.map((kind,slot)=>{
+      const side=offset+(slot%2?1:-1)*Math.ceil(slot/2)*190;
+      const pos=ahead(g,heading,range+slot*215,side,45*slot+(friend?95:0));
+      return spawn(trial,{id:squad+'/'+slot,squad,slot,kind,order,required,ally:friend,pos});
+    });
+    if(required&&ships.includes(null))continue;
+    l.serial++;
+    c.objects=combat.objects;
+    c.allies=combat.allies;
+    c.total=combat.total;
+    return ships;
+  }
+  if(!wave)throw Error('No clear arrival for '+squad);
+  l.waveAt=g.tick+120;
+  return null;
 }
 
 function authorities(g){
@@ -94,7 +114,8 @@ function convoy(g,story){
 function survival(g,nose){
   const l=g.living;
   const wings=[['scout','scout'],['interceptor','interceptor','scout'],['heavy','interceptor','heavy']];
-  flight(g,wings[l.wave++],{nose,range:1190});
+  if(!flight(g,wings[l.wave],{nose,range:1190,wave:l.wave>0}))return;
+  l.wave++;
   l.objective='Wave '+l.wave+' / 3 · clear the sky';
   if(l.wave>1)call(g,'Kite','break','More contacts ahead. Break and re-engage!');
 }
@@ -236,11 +257,13 @@ export function direct(g,nose){
   if(l.waveAt===g.tick){
     if(l.scenario==='custom'){
       const c=g.combat;
-      // The next flight has distinct IDs. Retain only its active targets.
-      for(const t of c.objects)delete g.encounters[t.id];
-      c.objects=[];
-      flight(g,l.formation,{nose});
-      call(g,'Vale','warning','Fresh formation crossing your nose.');
+      const previous=c.objects;
+      const next=flight(g,l.formation,{nose,wave:true});
+      if(next){
+        for(const t of previous)delete g.encounters[t.id];
+        c.objects=next;
+        call(g,'Vale','warning','Fresh formation inbound.');
+      }
     }else survival(g,nose);
   }
   if(l.boss&&!l.reinforced){

@@ -23,12 +23,18 @@ A Dominion raid favours the transport. Crossing the incoming fire can save that 
 - Each decision uses the same start-of-tick positions. A conservative terrain envelope and swept structure tests check every proposed step. Soft separation lets a transport keep right of way. Close passes do not cause ship-to-ship collision damage. There is no guarantee of rigid separation during a crossing.
 - The 32 shared projectile slots include friendly fire against Dominion aircraft, hostile fire against Union craft and incoming shots against the player. Every segment, including the final tick, tests relative movement against opposing contact spheres. Terrain and static geometry win ties. Shots in flight can still arrive after their source has fallen. A destroyed ship cannot make a new decision or fire another shot.
 
+## Reinforcements in Survival and Custom Battle
+
+Each new wave first tries the pilot's heading. Near a corner or the ceiling, several slots can converge. If even one required craft cannot fit, the whole formation tries a level approach from inside the map. Both attempts check the same terrain, structure and aircraft clearances as normal flight.
+
+If both fail, the director tries again after 120 ticks. Until the whole wave fits, the previous roster, encounter records, flight serial, wave number and objective counts stay intact. The pilot hears a warning only when the wave arrives. The clock in timed survival continues to run.
+
 ## Arrival contract
 
-An active transport carries ship, cargo, origin and destination identifiers. Its shield contributes to total durability. Overflow removes hull. Every leg must come within 150 m of its waypoint with unobstructed sight to that waypoint. The last leg issues a single arrival event after incoming fire settles. The survivor then leaves combat. Losing a ship in the arrival tick suppresses the event. Missions decide separately whether the player also met their escort or rescue conditions.
+An active transport carries ship, cargo, origin and destination identifiers. Its shield contributes to total durability. Overflow removes hull. Every leg must come within 150 m of its waypoint with unobstructed sight to that waypoint. The game checks progress after due explosions and all player and squadron projectiles resolve for the tick. Only survivors can advance a leg or issue an arrival event. This applies to Canyon Pursuit runners as well as transports. Destroying the final runner at the exit starts normal victory settlement. A live runner crossing the same boundary ends the pursuit in defeat. Missions decide separately whether the player also met their escort or rescue conditions.
 
 Only explicitly dispatched ships take part in these battles. The existing Union timetable continues to supply background freight in combat-enabled Free Flight. Its timetable has no damage, delivery or reward events. No career, commodity or account balance is updated by a flight.
 
-Run `bun test tests/squadron.test.js` for focused checks of formation command, one-hop visibility, retreat, convoy survival, obstacle clearance, arrival settlement, pursuit and active limits.
+Run `bun test tests/squadron.test.js tests/living.test.js` for focused checks of formation command, one-hop visibility, retreat, convoy survival, obstacle clearance, arrival settlement, pursuit and active limits.
 
 The route checks use twelve explicit seeds, including zero and the largest unsigned 32-bit value. Both runners fly every authored leg with the movement layer isolated so that the first escape cannot terminate the slower runner's test. A separate live sortie follows the Rift without firing and verifies failure by escape. The two cargo tests use ordinary secondary input under the flight clock and stop at mission completion or the Story signal phase. A second geometric check uses the exact terrain triangle sweep with vertical clearance and padded structure bounds.

@@ -4,7 +4,7 @@ import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
 import { obstacle } from './expedition.js';
 import { boxContact } from './hull.js';
 import { sphereEntry } from './contact.js';
-import { squadTick } from './squadron.js';
+import { squadTick, settleArrivals } from './squadron.js';
 import { encounters } from './hostile.js';
 import { cache } from './sorties.js';
 
@@ -249,9 +249,11 @@ export function combatTick(g,previous,nose,input){
   collect(g,previous);
   select(g,input);
   detonate(g);
-  if(g.living)squadTick(g,previous,damage);
+  let traffic;
+  if(g.living)traffic=squadTick(g,previous,damage);
   else if(g.encounters)encounters(g,previous);
   const focus=acquire(g,nose);
   if(g.combat.hull??g.shield)trigger(g,nose,input,focus);
   projectiles(g);
+  if(traffic)settleArrivals(g,traffic);
 }

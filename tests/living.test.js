@@ -167,3 +167,78 @@ test('Petrel waits for a distant pilot and parked time cannot earn escort cover'
   expect(ship.order).toBe('transit');
   expect(g.living.cover).toBeGreaterThan(cover);
 });
+
+function clearedWave(scenario='custom'){
+  const g=createGame(seed,'instant',{scenario,victory:'survive',seconds:180,friends:0,foes:8,family:'guardian'});
+  for(const t of g.combat.objects){
+    t.hp=0;
+    t.deadTick=0;
+    g.encounters[t.id]=0;
+  }
+  g.combat.destroyed=g.combat.total;
+  g.living.waveAt=1;
+  return g;
+}
+
+test('eight Guardians can reinforce at the ceiling in every world corner',()=>{
+  for(const x of [-63870,63870])for(const z of [-63870,63870]){
+    const launch=()=>{
+      const g=clearedWave();
+      g.pos=[x,3700,z];
+      if(z>0)g.q=[0,1,0,0];
+      step(g);
+      expect(g.status).toBe('flying');
+      expect(g.combat.destroyed).toBe(8);
+      expect(g.combat.total).toBe(16);
+      expect(g.living.serial).toBe(3);
+      expect(Object.keys(g.encounters)).toBeEmpty();
+      const wing=g.combat.objects;
+      expect(wing).toHaveLength(8);
+      expect(new Set(wing.map(t=>t.id)).size).toBe(8);
+      for(const [i,t] of wing.entries()){
+        expect(t.id).toBe('flight:v1:49619/custom/3/'+i);
+        expect(t.home[1]).toBeLessThanOrEqual(3850);
+        expect(Math.max(Math.abs(t.home[0]),Math.abs(t.home[2]))+t.radius).toBeLessThan(g.terrain.extent);
+        for(const other of wing.slice(0,i)){
+          const d=Math.hypot(...t.home.map((v,j)=>v-other.home[j]));
+          expect(d).toBeGreaterThanOrEqual(t.radius+other.radius+15);
+        }
+      }
+      return wing;
+    };
+    expect(launch()).toEqual(launch());
+  }
+});
+
+test('a blocked wave leaves no partial objectives or IDs and retries once clear',()=>{
+  for(const scenario of ['custom','survival']){
+    const g=clearedWave(scenario),c=g.combat,l=g.living;
+    const {serial,wave}=l, original=c.objects.slice(), total=c.total;
+    const boxes=g.boxes;
+    g.pos=[0,2700,0];
+    // Both possible approaches are outside the pilot's small, clear corridor.
+    g.boxes=[{min:[-4000,0,-4000],max:[4000,4000,-300]},
+      {min:[-4000,0,300],max:[4000,4000,4000]}];
+    step(g);
+    expect(g.status).toBe('flying');
+    expect(c.objects).toEqual(original);
+    expect(c.total).toBe(total);
+    expect(c.destroyed).toBe(total);
+    expect(Object.keys(g.encounters)).toHaveLength(total);
+    expect(l.wave).toBe(wave);
+    expect(l.serial).toBe(serial);
+    expect(l.waveAt).toBe(121);
+    expect(g.events.some(e=>e.type==='radio'&&['warning','break'].includes(e.code))).toBe(false);
+    g.boxes=boxes;
+    fly(g,119,()=>({}));
+    expect(c.total).toBe(total);
+    step(g);
+    const size=scenario==='custom'?8:3;
+    expect(c.total).toBe(total+size);
+    expect(c.objects.filter(t=>t.hp)).toHaveLength(size);
+    expect(l.serial).toBe(serial+1);
+    expect(l.wave).toBe(scenario==='custom'?0:2);
+    step(g);
+    expect(c.total).toBe(total+size);
+  }
+});
