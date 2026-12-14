@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-import { MAX_BYTES, pilotLog, SLOT } from './pilot-log.js';
+import { MAX_BYTES, fleetLog, SLOT, sourceJournal } from './fleet-log.js';
+import { SLOT as PREVIOUS } from './pilot-log.js';
 import { showPort } from './port-ui.js';
 import { confirmOrder } from './confirm.js';
 import { portControls } from './port-controls.js';
@@ -11,7 +12,7 @@ const BACKUP=SLOT+'.backup';
 export function createDesk(root,{setScreen,home,launch,seed,portKey}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
-  const log=pilotLog(storage);
+  const log=fleetLog(storage);
   let stop,boarding,active=false,busy=false,sessionCopy=null;
   function back(){
     if(active&&!busy)home();
@@ -22,11 +23,11 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     stop=null;
     document.querySelector('#pilot-confirm[open]')?.close();
   }
-  function download(){
+  function download(original=false){
     if(log.raw===null)return;
     const a=document.createElement('a'), p=log.snapshot?.player;
-    a.download='Free-Vector-Pilot-'+(p?p.seed+'-'+p.rev:'recovery')+'.json';
-    a.href=URL.createObjectURL(new Blob([log.raw],{type:'application/json'}));
+    a.download=(original===true?'Free-Vector-Original-':'Free-Vector-Pilot-')+(p?p.seed+'-'+p.rev:'recovery')+'.json';
+    a.href=URL.createObjectURL(new Blob([original===true?sourceJournal(log.snapshot):log.raw],{type:'application/json'}));
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
@@ -72,7 +73,7 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
   // Controller-only pilots can keep one explicit copy in this browser.
   // This slot never feeds orders. A restore uses the existing full replay
   // verifier, same-pilot prefix check and conditional primary save.
-  const copy=()=>storage?storage.getItem(BACKUP):sessionCopy;
+  const copy=()=>storage?storage.getItem(BACKUP)??storage.getItem(PREVIOUS+'.backup'):sessionCopy;
   function backup(){
     let before;
     try{before=copy();}catch{return report('Cannot read local backups. Export a file instead.');}
@@ -131,6 +132,7 @@ export function createDesk(root,{setScreen,home,launch,seed,portKey}){
     stop=showPort(root,{
       player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,
       selectTab:show,leave:back,download,restore,reset,backup,recover,
+      original:log.snapshot.migration?()=>download(true):null,
       perform(action,next,destination){
         if(action.type==='flight')return;
         change(()=>log.commit(ticket,action),r=>show(next,destination,r.text),reason=>show(tab,to,reason));

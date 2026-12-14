@@ -1,5 +1,7 @@
 # Discoveries in Independent Pilot
 
+The original 25 signals below retain their IDs. Independent Pilot v2 adds [ten more recoveries](FLEET-FLIGHT.md) along open routes, above the clouds and inside the five facilities. Fly without a booking and land to claim them.
+
 ## Your first survey
 
 At **Courier Deck**, leave the contract board empty and set your first bearing to **Reach Observatory**. Choose Peaceful to practise navigation or bring the usual frontier patrols along. Take off and hold the original heading at 2,270 metres. Roughly four kilometres out, the Shelf wind shear survey crosses the flight path. Fly through the signal. Continue through Reach's docking ring to collect 1,100 credits from a funded port.

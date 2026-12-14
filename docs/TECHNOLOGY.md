@@ -1,5 +1,9 @@
 # Technology review
 
+## FV-005D · The Shipyard
+
+The [current read-only source investigation](SHIPYARD-SOURCES.md) pins both OFFLINE-GAMES games and the FOUNDRY, VANILLAJS, 4XGAMES and OPT comparisons. The fleet extends the existing dealer, control and transaction adaptations. Geometry, bounded collision, previews and persistence use native project code. No new runtime dependency.
+
 ## FV-005C · Controller research
 
 [Controller sources](CONTROLLER-SOURCES.md) pins VANILLAJS and OFFLINE-GAMES down to the files consulted. We retained the existing menu adaptation, adapted in-page confirmations and added an independent mapper for multiple devices. No new runtime dependency. [INVARIANT issue 18](https://github.com/QSOLKCB/INVARIANT/issues/18) is the question tested in [Input equivalence](INPUT-EQUIVALENCE.md). All three repositories remain read-only.

@@ -1,4 +1,10 @@
-# Invariants and evidence · FV-005C
+# Invariants and evidence · FV-005D
+
+## FV-005D · The Shipyard
+
+- Journal reconstruction binds the exact v1 byte prefix, upgraded state, receipt IDs and revision boundary independently of balance conservation. [Interrupted writes and replay](../tests/fleet-log.test.js) exercise refusal and idempotence.
+- A vessel has one location. A fitting moves with its magazine. One active hull must carry all personal and sealed cargo. Slot compatibility, ammunition, rank, dealer, treasury and revision checks must all hold before publication. [Independent purchase corpus](../scripts/shipyard-corpus.js) · [Progression](../scripts/fleet-progression.js).
+- [Rigid geometry](../tests/fleet-geometry.test.js) and [flight checks](../tests/fleet-flight.test.js) cover the declared contact bounds and both stock profiles. [Range checks](../tests/shipyard-arsenal.test.js) cover separate energy, ammunition and collision settlement. [Packaged flight](../scripts/smoke_shipyard.py) observes an actual browser sequence. No finite route set proves arbitrary clearance or device support.
 
 ## FV-005C · Input equivalence
 

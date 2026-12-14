@@ -59,7 +59,7 @@ jobs:
       - name: Exercise the chart, regional departures and expeditions
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-005c/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-005d/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -82,12 +82,13 @@ jobs:
       - name: Fly the packaged arsenal, engagements and combat sorties
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-005c/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-005d/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
           chrome="$(command -v google-chrome)"
           "$py" scripts/smoke_armoury.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/armoury"
+          "$py" scripts/smoke_shipyard_range.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/range"
           "$py" scripts/smoke_hostile.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/traffic"
           "$py" scripts/smoke_sorties.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/operations"
           "$py" scripts/smoke_sorties.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/operations" --cascade
@@ -106,7 +107,7 @@ jobs:
       - name: Fly the Story rescue, Arcade, Free Flight and Instant Combat
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-005c/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-005d/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -127,7 +128,7 @@ jobs:
       - name: Cross the cloud deck, engage patrols and clear the enclosed flight trial
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-005c/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-005d/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -148,7 +149,7 @@ jobs:
       - name: Check interior acoustics and fly a continuous industrial assault
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-005c/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-005d/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -171,7 +172,7 @@ jobs:
       - name: Freelance, trade, fly contracts and verify persistence offline
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-005c/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-005d/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -183,3 +184,4 @@ jobs:
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/planets" --planets
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/universal" --universal --quality retro
           "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/rig" --rig --quality retro
+          "$py" scripts/smoke_career.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/shipyard" --shipyard --quality retro

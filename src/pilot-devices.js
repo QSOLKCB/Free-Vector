@@ -12,8 +12,8 @@ export const FLIGHT = {
   next:'Next primary',prev:'Previous primary',nextSecondary:'Next secondary',prevSecondary:'Previous secondary',
   up:'Pitch up',down:'Pitch down',left:'Yaw left',right:'Yaw right',bankLeft:'Roll left',bankRight:'Roll right',
   faster:'Throttle up',slower:'Throttle down',
-  ...Object.fromEntries(Array.from({length:7},(_,n)=>['slot'+(n+1),'Primary slot '+(n+1)])),
-  ...Object.fromEntries(Array.from({length:7},(_,n)=>['secondary'+(n+1),'Secondary slot '+(n+1)]))
+  ...Object.fromEntries(Array.from({length:13},(_,n)=>['slot'+(n+1),'Primary slot '+(n+1)])),
+  ...Object.fromEntries(Array.from({length:13},(_,n)=>['secondary'+(n+1),'Secondary slot '+(n+1)]))
 };
 export const MENU = {
   '':'Unassigned',use:'Confirm / mark',back:'Back',pause:'Pause / resume',map:'Close map',

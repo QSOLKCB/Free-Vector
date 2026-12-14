@@ -73,16 +73,45 @@ basin('rain-catcher','Condensing mesh','salvage',[-15600,680,12800],
 basin('pressure-tube','Lockkeeper’s case','cache',[-7800,560,6040],
   'Reservoir north mouth · approach at 560 m','plasma');
 
-export const DISCOVERIES=Object.freeze(Object.fromEntries(sites.map(s=>[s.id,s])));
+// Historical readers and flights retain the exact original 25 subjects.
+// Membership is explicit, so an expanded-only signal cannot be claimed in v1.
+const original=Object.freeze(sites.slice());
+const catalogue=list=>Object.freeze(Object.fromEntries(list.map(s=>[s.id,s])));
+export const DISCOVERIES=catalogue(original);
+
+// The two freight-lane containers teach pilots to watch for mauve signals.
+// Other surface leads reward altitude changes. The five underground caches
+// sit on fixed branch nodes, independent of the seeded bends and upper shaft.
+deck('trace-cartridge','Abandoned test pallet','cache',[13324.6,2270,-12027.7],
+  'Transfer Yard bearing · 1.8 km at 2,270 m','flare');
+yard('bay-twelve','Prototype test rack','cache',[8900,630,-6760],
+  'Helix · Prototype bays, 630 m','surge');
+rift('high-perch','Relay test capsule','cache',[1270,5700,-4360],
+  '2 km south of Reach · climb to 5,700 m','arc');
+rift('freight-eye','Misrouted optics','cache',[-1360,560,14080],
+  'Glasswing · Freight sidings, 560 m','echo');
+ash('thermal-baffle','Stratosphere case','cache',[-13900,7400,-9750],
+  '1.45 km south of Cinder Watch · 7,400 m','ripple');
+ash('boiler-loop','Condenser prototype','cache',[-8900,1260,-10640],
+  'Inferno · Upper condenser, 1,260 m','ember');
+glass('prism-case','Drifting prism case','cache',[15484.2,2270,10801.4],
+  'Courier Deck bearing · 1.5 km at 2,270 m','prism');
+glass('drift-matrix','Abandoned matrix','cache',[6320,900,10360],
+  'Blackglass · Amethyst drift, 900 m','nova');
+basin('cloud-net','Storm courier pod','cache',[-14200,3100,11200],
+  '1.5 km west of Water Lab · 3,100 m','vortex');
+basin('substation','Floodgate reserve','cache',[-6570,440,8260],
+  'Reservoir · Flood basin, 440 m','aegis');
+export const ALL_SITES=catalogue(sites);
 
 function knownSite(known,id){
   return known instanceof Set?known.has(id):known.includes(id);
 }
 
 // The crew sees one local signal. Only a physical swept crossing earns it.
-export function nearestDiscovery(pos,known=[],range=2500){
+export function nearestDiscovery(pos,known=[],range=2500,expanded=false){
   let limit=range*range,nearest=null;
-  for(const site of sites){
+  for(const site of expanded?sites:original){
     const p=site.pos,d=(p[0]-pos[0])**2+(p[1]-pos[1])**2+(p[2]-pos[2])**2;
     if(d>limit||knownSite(known,site.id))continue;
     nearest=site;
@@ -91,11 +120,11 @@ export function nearestDiscovery(pos,known=[],range=2500){
   return nearest;
 }
 
-export function sweepDiscoveries(a,b,known=[]){
+export function sweepDiscoveries(a,b,known=[],expanded=false){
   const hits=[];
   const left=Math.min(a[0],b[0]),right=Math.max(a[0],b[0]);
   const front=Math.min(a[2],b[2]),back=Math.max(a[2],b[2]);
-  for(const site of sites){
+  for(const site of expanded?sites:original){
     const {pos,radius}=site;
     if(pos[0]<left-radius||pos[0]>right+radius||pos[2]<front-radius||pos[2]>back+radius||
        knownSite(known,site.id))continue;

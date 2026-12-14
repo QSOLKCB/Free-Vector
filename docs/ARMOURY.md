@@ -1,5 +1,7 @@
 # The Armoury · FV-003
 
+For v0.5.4 Independent Pilot and the expanded Weapons Laboratory, see [Shipyard field trials](SHIPYARD-RANGE.md). The original combat operations below retain their historical rules.
+
 Choose **Combat → The Weapons Laboratory** to try the full loadout. The first projector is straight ahead. For a long practice pass, select **200 HP** at departure. Set **4 HP** to see destruction quickly. Use **P** to freeze an impact for a [photograph](CAMERA.md).
 
 ## Flying a combat sortie

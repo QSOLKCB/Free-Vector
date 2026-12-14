@@ -1,0 +1,344 @@
+{
+  "format": "free-vector.fleet-flight.v1",
+  "seed": 49619,
+  "hz": 120,
+  "scope": "Simulation with test hulls and ports, synthetic controls only after launch",
+  "patrols": [
+    {
+      "hull": "kestrel",
+      "altitude": 6504,
+      "hits": 16,
+      "incoming": 21,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "swift",
+      "altitude": 6504,
+      "hits": 16,
+      "incoming": 21,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "atlas",
+      "altitude": 6504,
+      "hits": 16,
+      "incoming": 21,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "peregrine",
+      "altitude": 6421,
+      "hits": 13,
+      "incoming": 24,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "nomad",
+      "altitude": 6454,
+      "hits": 11,
+      "incoming": 20,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "vindicator",
+      "altitude": 6504,
+      "hits": 16,
+      "incoming": 21,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "spectre",
+      "altitude": 6441,
+      "hits": 11,
+      "incoming": 23,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "leviathan",
+      "altitude": 6478,
+      "hits": 17,
+      "incoming": 20,
+      "peak": 3,
+      "kills": 2
+    },
+    {
+      "hull": "wraith",
+      "altitude": 6426,
+      "hits": 15,
+      "incoming": 27,
+      "peak": 3,
+      "kills": 1
+    },
+    {
+      "hull": "sovereign",
+      "altitude": 6535,
+      "hits": 19,
+      "incoming": 25,
+      "peak": 3,
+      "kills": 3
+    }
+  ],
+  "recoveries": [
+    {
+      "hull": "kestrel",
+      "id": "trace-cartridge",
+      "branch": false,
+      "gear": "flare",
+      "crossings": [],
+      "impacts": 0,
+      "found": 4498,
+      "docked": 9278
+    },
+    {
+      "hull": "kestrel",
+      "id": "bay-twelve",
+      "branch": true,
+      "gear": "surge",
+      "crossings": [
+        [
+          "iron/entry",
+          true
+        ],
+        [
+          "iron/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 15394,
+      "docked": 35196
+    },
+    {
+      "hull": "swift",
+      "id": "bay-twelve",
+      "branch": true,
+      "gear": "surge",
+      "crossings": [
+        [
+          "iron/entry",
+          true
+        ],
+        [
+          "iron/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 15394,
+      "docked": 35196
+    },
+    {
+      "hull": "kestrel",
+      "id": "high-perch",
+      "branch": false,
+      "gear": "arc",
+      "crossings": [],
+      "impacts": 0,
+      "found": 4480,
+      "docked": 9182
+    },
+    {
+      "hull": "atlas",
+      "id": "freight-eye",
+      "branch": true,
+      "gear": "echo",
+      "crossings": [
+        [
+          "rift/relief",
+          true
+        ],
+        [
+          "rift/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 15078,
+      "docked": 37025
+    },
+    {
+      "hull": "peregrine",
+      "id": "freight-eye",
+      "branch": true,
+      "gear": "echo",
+      "crossings": [
+        [
+          "rift/relief",
+          true
+        ],
+        [
+          "rift/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 13981,
+      "docked": 35171
+    },
+    {
+      "hull": "kestrel",
+      "id": "thermal-baffle",
+      "branch": false,
+      "gear": "ripple",
+      "crossings": [],
+      "impacts": 0,
+      "found": 4781,
+      "docked": 9811
+    },
+    {
+      "hull": "nomad",
+      "id": "boiler-loop",
+      "branch": true,
+      "gear": "ember",
+      "crossings": [
+        [
+          "ash/entry",
+          true
+        ],
+        [
+          "ash/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 19168,
+      "docked": 35151
+    },
+    {
+      "hull": "vindicator",
+      "id": "boiler-loop",
+      "branch": true,
+      "gear": "ember",
+      "crossings": [
+        [
+          "ash/entry",
+          true
+        ],
+        [
+          "ash/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 19657,
+      "docked": 36058
+    },
+    {
+      "hull": "kestrel",
+      "id": "prism-case",
+      "branch": false,
+      "gear": "prism",
+      "crossings": [],
+      "impacts": 0,
+      "found": 4488,
+      "docked": 9261
+    },
+    {
+      "hull": "spectre",
+      "id": "drift-matrix",
+      "branch": true,
+      "gear": "nova",
+      "crossings": [
+        [
+          "glass/entry",
+          true
+        ],
+        [
+          "glass/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 17396,
+      "docked": 38127
+    },
+    {
+      "hull": "leviathan",
+      "id": "drift-matrix",
+      "branch": true,
+      "gear": "nova",
+      "crossings": [
+        [
+          "glass/entry",
+          true
+        ],
+        [
+          "glass/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 18563,
+      "docked": 40676
+    },
+    {
+      "hull": "kestrel",
+      "id": "cloud-net",
+      "branch": false,
+      "gear": "vortex",
+      "crossings": [],
+      "impacts": 0,
+      "found": 3855,
+      "docked": 7930
+    },
+    {
+      "hull": "wraith",
+      "id": "substation",
+      "branch": true,
+      "gear": "aegis",
+      "crossings": [
+        [
+          "verdant/entry",
+          true
+        ],
+        [
+          "verdant/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 19873,
+      "docked": 35335
+    },
+    {
+      "hull": "sovereign",
+      "id": "substation",
+      "branch": true,
+      "gear": "aegis",
+      "crossings": [
+        [
+          "verdant/entry",
+          true
+        ],
+        [
+          "verdant/exit",
+          false
+        ]
+      ],
+      "impacts": 0,
+      "found": 20488,
+      "docked": 36758
+    }
+  ],
+  "counterexample": {
+    "hull": "sovereign",
+    "id": "substation",
+    "route": "weir to escape centre, diagonal",
+    "found": 20488,
+    "contact": 25369,
+    "pos": [
+      -7703,
+      562,
+      7629
+    ],
+    "result": "Structure impact",
+    "settled": false
+  }
+}

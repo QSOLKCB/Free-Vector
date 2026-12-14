@@ -284,6 +284,23 @@ function combatEffects(put, chime) {
     const rise = u => sine(glide(u, 1280, -935, 7)) * decay(u, 8);
     return .33*rise(t) + (t < .16 ? 0 : .29*rise(t-.16)) + .62*air()*decay(t, 4.8);
   });
+
+  // Six Shipyard voices generated once, shared by all volleys and echoes.
+  put('fire8', .23, t => (.36*sine(760*t)+.28*sine(1139*t)+.29*air())*decay(t,18));
+  put('fire9', .26, t => (.52*sine(glide(t,1720,-1390,19))+.22*sine(2640*t))*decay(t,15));
+  put('fire10', .42, t => (.51*sine(258*t+.62*sine(176*t))+.24*air())*decay(t,10));
+  put('fire11', .57, t => {
+    const chirp = u => u<0 ? 0 : .46*sine(glide(u,880,-720,17))*decay(u,17);
+    return chirp(t)+chirp(t-.07)+chirp(t-.14)+.32*air()*decay(t,5);
+  });
+  put('fire12', .89, t => (.44*sine(glide(t,60,562,24))+.25*sine(91*t)+.4*low())*decay(t,4));
+  put('fire13', .68, t => {
+    const tone = u => u<0 ? 0 : (.47*sine(740*u)+.27*sine(1110*u))*decay(u,12);
+    return tone(t)+.72*tone(t-.11)+.48*tone(t-.22);
+  });
+  [1720,2410,586,970,248,1190].forEach((f,i)=>
+    put('hit'+(8+i),.28,t=>(.47*sine(f*t)+.21*sine(1.51*f*t)+.14*noise())*decay(t,16)));
+  chime('counter',[85,73,78],.065,.24);
 }
 
 // Short, synthetic radio calls. Each voiced phone excites three resonances

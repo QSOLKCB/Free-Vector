@@ -1,5 +1,8 @@
-// Kestrel 07. Sections run from the nose (-Z) towards the exhausts (+Z).
+// SPDX-License-Identifier: Apache-2.0
+// Kestrel 07 and the shipyard fleet. Sections run from the nose (-Z) towards the exhausts (+Z).
 // Batch all rigid panels by finish. No loaders or per-frame geometry churn.
+import { FLEET } from './fleet.js';
+import { FRAMES, hardpoints } from './fleet-geometry.js';
 import * as T from '../vendor/three/three.module.min.js';
 
 const white = 0xf4f5ef, stone = 0xbcc7ce, edge = 0x77899b;
@@ -8,7 +11,14 @@ const cyan = 0x66faff;
 const liveries = {
   kestrel: [0xff4815, 0xbd2e13, '07'],
   swift: [0x13dfed, 0x037bb8, '24'],
-  atlas: [0xffb629, 0xba6b13, '40']
+  atlas: [0xffb629, 0xba6b13, '40', 0xffc560],
+  peregrine:[0xff273b,0x661826,'09',0xff8761],
+  nomad:[0x37e2b5,0x085351,'12',0x74ffdf],
+  vindicator:[0xff9130,0x772b13,'62',0xffa24e],
+  spectre:[0x9222df,0x35106f,'18',0xb46cff],
+  leviathan:[0xffce38,0x934811,'76',0xff9d64],
+  wraith:[0x10caff,0x00669b,'05',0x48dfff],
+  sovereign:[0xfce482,0xad732d,'01',0xfff092]
 };
 
 function texture(w, h, draw) {
@@ -23,7 +33,8 @@ function texture(w, h, draw) {
 }
 
 export function createShip(hull='kestrel') {
-  const [blaze,deep,serial] = liveries[hull];
+  const [blaze,deep,serial,plasma=0xffffff] = liveries[hull];
+  const frame=FRAMES[hull];
   const group = new T.Group(), panels = new Map(), flares = [], jets = [];
   // Engraved access plates, fasteners and service marks. Repeating the sheet in
   // hull space keeps even the tiny triangular cheeks on the same texel scale.
@@ -87,8 +98,8 @@ export function createShip(hull='kestrel') {
       c.fillText(serial,8,196);
       c.fillRect(17,212,266,10);
       c.font='bold 31px monospace';
-      c.fillText('FV   //',310,74);
-      c.fillText(hull.toUpperCase(),310,119);
+      c.fillText(FLEET[hull].maker.toUpperCase(),310,74,186);
+      c.fillText(hull.toUpperCase(),310,119,186);
       for (let x=310; x<448; x+=13) c.fillRect(x,156,x%3===0?9:5,67);
     })
   });
@@ -101,7 +112,16 @@ export function createShip(hull='kestrel') {
     const axis=normal.indexOf(Math.max(...normal));
     for (let i=1; i<points.length-1; i++) {
       for (const j of [0,i,i+1]) {
-        pos.push(...points[j]);
+        let [px,py,pz]=points[j];
+        // Both variants retain the original family contact envelope.
+        if(hull==='swift'&&Math.abs(px)>3.6){
+          const u=Math.abs(px)-3.6;
+          px=Math.sign(px)*(3.6+u*.75);
+          py+=.03*u;
+          pz-=.2*u;
+        }
+        if(hull==='atlas'&&py>1.3&&Math.abs(px)>1.5)py=1.3+(py-1.3)*.57;
+        pos.push(px,py,pz);
         rgb.push(color.r,color.g,color.b);
         if (finish===decal) uv.push(...coords[j]);
         if (finish===alloy) {
@@ -131,47 +151,66 @@ export function createShip(hull='kestrel') {
     face(black,rings.at(-1));
   }
   const pearl=[white,stone,graphite,edge,graphite], amber=[blaze,blaze,deep,deep,graphite];
-  body(0,[[-8.35,.06,.02,-.09],[-7.7,.26,.18,-.22],[-7.42,.33,.23,-.26],
-    [-4.4,.74,.5,-.57],[-2,1.13,.68,-.81],[.75,1.34,.91,-.9],
-    [1.08,1.34,.89,-.9],[2.6,1.24,.78,-.78],[2.66,1.22,.76,-.78],
-    [4.7,.72,.57,-.63],[5.65,.38,.14,-.31]],
-    [graphite,blaze,pearl,pearl,pearl,amber,pearl,graphite,pearl,graphite]);
-  body(0,[[-7.48,.075,.245,.1],[-4.1,.19,.543,.37],[-3.7,.16,.57,.4]],
-    [blaze,blaze]);
-  // Sill, faceted canopy, transverse brace and raised spine.
-  body(0,[[-4.14,.18,.57,.4],[-2.55,.74,.92,.46],[-.62,.91,1.12,.48],
-    [.69,.88,1.15,.5],[1.55,.68,.94,.5]], [black,graphite,graphite,black]);
-  body(0,[[-3.91,.15,.615,.49],[-2.38,.68,1.29,.58],[-.82,.8,1.69,.68],
-    [.02,.78,1.68,.78],[1.2,.65,1.13,.77]], [white,white,white,white],glass);
-  body(0,[[-.03,.8,1.714,.78],[.07,.8,1.694,.78]],[graphite]);
-  body(0,[[.49,.5,1.46,.93],[1.54,.68,1.28,.74],[3.2,.48,1,.56],
-    [3.28,.46,.99,.55],[4.62,.28,.65,.31]],[pearl,amber,graphite,pearl]);
+  if(!frame){
+    body(0,[[-8.35,.06,.02,-.09],[-7.7,.26,.18,-.22],[-7.42,.33,.23,-.26],
+      [-4.4,.74,.5,-.57],[-2,1.13,.68,-.81],[.75,1.34,.91,-.9],
+      [1.08,1.34,.89,-.9],[2.6,1.24,.78,-.78],[2.66,1.22,.76,-.78],
+      [4.7,.72,.57,-.63],[5.65,.38,.14,-.31]],
+      [graphite,blaze,pearl,pearl,pearl,amber,pearl,graphite,pearl,graphite]);
+    body(0,[[-7.48,.075,.245,.1],[-4.1,.19,.543,.37],[-3.7,.16,.57,.4]],
+      [blaze,blaze]);
+    // Sill, faceted canopy, transverse brace and raised spine.
+    body(0,[[-4.14,.18,.57,.4],[-2.55,.74,.92,.46],[-.62,.91,1.12,.48],
+      [.69,.88,1.15,.5],[1.55,.68,.94,.5]], [black,graphite,graphite,black]);
+    body(0,[[-3.91,.15,.615,.49],[-2.38,.68,1.29,.58],[-.82,.8,1.69,.68],
+      [.02,.78,1.68,.78],[1.2,.65,1.13,.77]], [white,white,white,white],glass);
+    body(0,[[-.03,.8,1.714,.78],[.07,.8,1.694,.78]],[graphite]);
+    body(0,[[.49,.5,1.46,.93],[1.54,.68,1.28,.74],[3.2,.48,1,.56],
+      [3.28,.46,.99,.55],[4.62,.28,.65,.31]],[pearl,amber,graphite,pearl]);
+  }
 
+  const blue=plasma===0xffffff;
   const haze = texture(128,128,c=>{
     const g=c.createRadialGradient(64,64,0,64,64,64);
-    g.addColorStop(0,'#fff'); g.addColorStop(.15,'#9efaffcc');
-    g.addColorStop(.34,'#29ddfe55'); g.addColorStop(1,'#198bff00');
+    g.addColorStop(0,'#fff'); g.addColorStop(.15,blue?'#9efaffcc':'#ffffffcc');
+    g.addColorStop(.34,blue?'#29ddfe55':'#fffbf955'); g.addColorStop(1,blue?'#198bff00':'#ffffff00');
     c.fillStyle=g; c.fillRect(0,0,128,128);
   });
   const plume = texture(512,64,c=>{
     for(let x=0;x<512;x++) {
       const f=x/512, w=31*(1-f)**.72;
       const g=c.createLinearGradient(0,32-w,0,32+w);
-      g.addColorStop(0,'#128aff00'); g.addColorStop(.18,'#008cff8f');
-      g.addColorStop(.5,'#ceffff'); g.addColorStop(.82,'#008cff8f');
-      g.addColorStop(1,'#128aff00');
+      g.addColorStop(0,blue?'#128aff00':'#ffffff00'); g.addColorStop(.18,blue?'#008cff8f':'#fffbee8f');
+      g.addColorStop(.5,blue?'#ceffff':'#ffffff'); g.addColorStop(.82,blue?'#008cff8f':'#fffbee8f');
+      g.addColorStop(1,blue?'#128aff00':'#ffffff00');
       c.fillStyle=g; c.globalAlpha=(1-f)**1.6; c.fillRect(x,0,1,64);
     }
   });
-  const fire = new T.MeshBasicMaterial({map:plume,blending:T.AdditiveBlending,
+  const fire = new T.MeshBasicMaterial({map:plume,color:plasma,blending:T.AdditiveBlending,
     side:T.DoubleSide,transparent:true,depthWrite:false});
-  const halo = new T.SpriteMaterial({map:haze,blending:T.AdditiveBlending,
+  const halo = new T.SpriteMaterial({map:haze,color:plasma,blending:T.AdditiveBlending,
     transparent:true,depthWrite:false});
   const plane = new T.PlaneGeometry(1,1);
   plane.translate(.5,0,0);
   plane.rotateY(-Math.PI/2);
 
-  for (const s of [-1,1]) {
+  function engine(x,z,r){
+    const spark=new T.Sprite(halo);
+    spark.position.set(x,0,z+.2);
+    flares.push(spark);
+    group.add(spark);
+    const jet=new T.Group();
+    for(let i=0;i<3;i++) {
+      const ribbon=new T.Mesh(plane,fire);
+      ribbon.rotation.z=Math.PI*i/3;
+      jet.add(ribbon);
+    }
+    jet.position.set(x,0,z);
+    jets.push({jet,r});
+    group.add(jet);
+  }
+  if(frame)fleetPanels(hull,frame,{face,body,light,glass,decal,engine},blaze,deep,plasma);
+  else for (const s of [-1,1]) {
     const x=1.97*s;
     body(.72*s,[[2.18,.23,.85,.48],[2.36,.31,.89,.43],[4.24,.25,.72,.31],
       [4.41,.19,.56,.26]],[edge,black,graphite]);
@@ -262,19 +301,26 @@ export function createShip(hull='kestrel') {
     belt(5.97,.62,5.68,.54,black);
     belt(5.68,.54,5.69,.4,0x20dfff,light);
     belt(5.69,.4,5.71,0,0xe5ffff,light);
-    const spark=new T.Sprite(halo);
-    spark.position.set(x,0,6.14);
-    flares.push(spark);
-    group.add(spark);
-    const jet=new T.Group();
-    for(let i=0;i<3;i++) {
-      const ribbon=new T.Mesh(plane,fire);
-      ribbon.rotation.z=Math.PI*i/3;
-      jet.add(ribbon);
+    if(hull==='atlas'){
+      // Lockable dorsal luggage and a blunt leading-edge spar.
+      body(x,[[-2.74,.46,.69,-.58],[-1.75,.79,1.08,-.89],[2.4,.83,1.11,-.89],
+        [3.04,.63,1.08,-.85]],[amber,pearl,amber]);
+      for(const z of [-1.5,-.6,.3,1.2,2.1]){
+        body(x,[[z,.8,1.137,.74],[z+.09,.8,1.137,.74]],[graphite]);
+      }
+      wing([[1,-4.11],[2.85,-2],[3.42,-1.15],[3.42,-.52],[1.1,-3.7]]);
     }
-    jet.position.set(x,0,5.94);
-    jets.push(jet);
-    group.add(jet);
+    engine(x,5.94,1);
+  }
+  // The original family retains the built-in pod and nose ports. The
+  // additional Swift and Atlas mounts sit on shallow ventral adapters.
+  if(hull==='swift'||hull==='atlas'){
+    for(const [x,y,z] of hardpoints(hull).slice(2))if(x!==0){
+      body(x,[[z,.08,y+.06,y-.06],[z+.24,.11,y+.11,y-.065],
+        [z+.96,.13,y+.22,y-.055]],[edge,graphite]);
+      face(cyan,[[x-.04,y-.03,z-.004],[x+.04,y-.03,z-.004],
+        [x+.04,y+.03,z-.004],[x-.04,y+.03,z-.004]],light);
+    }
   }
   for(const [mat,{pos,rgb,uv}] of panels) {
     const geo=new T.BufferGeometry();
@@ -287,12 +333,18 @@ export function createShip(hull='kestrel') {
     group.add(mesh);
   }
   panels.clear();
-  function update(time,boosting,speed,bloom) {
+  function update(time,boosting,speed,bloom,integrity=1) {
+    // Damage belongs to this model only. The tint clears on a repaired launch.
+    const heat=1-Math.min(1,Math.max(0,integrity));
+    alloy.color.setRGB(1-.38*heat,1-.67*heat,1-.72*heat);
+    alloy.emissive.setRGB(.14*heat**2,.012*heat**2,0);
+    const flicker=1-heat*(.38+.35*Math.sin(time*48));
     for(let i=0;i<jets.length;i++) {
       const k=.98+.05*Math.sin(time*38+i*5);
       const length=(boosting?16:2+speed*.013)*k;
-      jets[i].scale.set(1.31,1.31,length);
-      flares[i].scale.setScalar((boosting?5.9:3.75)*k);
+      const {jet,r}=jets[i];
+      jet.scale.set(r*1.31,r*1.31,length*r*flicker);
+      flares[i].scale.setScalar((boosting?5.9:3.75)*k*r*flicker);
       flares[i].visible=!!bloom;
     }
   }
@@ -307,4 +359,130 @@ export function createShip(hull='kestrel') {
     group.removeFromParent();
     group.clear();
   }};
+}
+
+// The same component stations feed both the shipyard stand and the in-flight
+// airframe. Decorations are additional faces within the declared envelopes.
+function fleetPanels(id,h,{face,body,light,glass,decal,engine},blaze,deep,plasma){
+  const armour={wraith:0x33455b,leviathan:0xadb5b2,vindicator:0x697786,
+    sovereign:0x434356,nomad:0xfff2e0}[id]??white;
+  const skin=[armour,armour,edge,graphite,graphite],rim=[blaze,blaze,deep,graphite,black];
+  body(0,h.body,h.body.slice(1).map((_,i)=>i===0?rim:skin));
+  const [start,end,width,top]=h.cabin;
+  const station=(t,w,r)=>[start+(end-start)*t,width*w,top*r,.07];
+  body(0,[station(0,.24,.39),station(.32,1,.82),station(.77,1,.88),station(1,.5,.55)],[graphite,black,skin]);
+  body(0,[station(.05,.23,.44),station(.36,.86,.99),station(.65,.93,1),station(.96,.57,.69)],
+    [white,white,white],glass);
+  body(0,[station(.65,.98,1.02),station(.68,.98,1.01)],[rim]);
+  if(h.crates){
+    // Top loading rail between both banks of cargo pods.
+    for(let i=0;i<9;i++) {
+      const a=-4+i*1.19, y=1.27+i*.01;
+      body(0,[[a,.88,y+.035,y-.14],[a+.21,.88,y+.2,y-.12],[a+.88,.85,y+.092,y-.12]],
+        [graphite,i%3===2?rim:skin]);
+    }
+  }
+  if(h.tower){
+    const [a,b]=h.tower;
+    body(0,[[a,1.25,1.68,1],[a+.5,1.39,2.62,1],[b-1,1.38,2.62,1],[b,1.2,1.68,1]],[rim,skin,graphite]);
+    for(let j=0;j<9;j++){
+      const z=a+.83+j*.38;
+      face(j===0?plasma:black,[[-.68,2.63,z],[.68,2.63,z],[.68,2.63,z+.12],[-.68,2.63,z+.12]],light);
+    }
+  }
+  for(const [x,y,z] of hardpoints(id)){
+    body(x,[[z,.11,y+.11,y-.14],[z+.35,.11,y+.11,y-.14],[z+.42,.17,y+.37,y-.15],
+      [z+1.52,.16,y+.46,y-.12]],[silver,blaze,graphite]);
+    face(plasma,[[x-.07,y-.05,z-.006],[x+.07,y-.05,z-.006],[x+.07,y+.05,z-.006],[x-.07,y+.05,z-.006]],light);
+  }
+
+  for(const sign of [-1,1]){
+    for(const wing of h.wings)for(let j=1;j<wing.length;j++){
+      const a=wing[j-1],b=wing[j];
+      // Interpolate leading to trailing edge on each rib and bridge ribs.
+      function strip(color,a0,a1,b0=a0,b1=a1,lift=0,finish,under=false){
+        const p=(r,t)=>[sign*r[0],r[under?4:3]+lift,r[1]+(r[2]-r[1])*t];
+        face(color,[p(a,a0),p(b,b0),p(b,b1),p(a,a1)],finish);
+      }
+      strip(armour,0,1);
+      strip(graphite,0,1,0,1,0,undefined,true);
+      strip(blaze,.027,.145,.027,.245,.016);
+      strip(black,.17,.205,.269,.32,.016);
+      strip(deep,.79,.975,.79,.975,.016);
+      strip(plasma,.81,.835,.81,.835,.027,light);
+      for(const i of [1,2]){
+        face(i===1?edge:graphite,[[sign*a[0],a[3],a[i]],[sign*b[0],b[3],b[i]],
+          [sign*b[0],b[4],b[i]],[sign*a[0],a[4],a[i]]]);
+      }
+      if(j===wing.length-1)face(blaze,[[sign*b[0],b[3],b[1]],[sign*b[0],b[3],b[2]],
+        [sign*b[0],b[4],b[2]],[sign*b[0],b[4],b[1]]]);
+    }
+    if(h.fin){
+      const [x,z,Z,height,cant]=h.fin;
+      const pt=(t,u,shift)=>[sign*(x+cant*u+shift),.29+(height-.29)*u,z+(Z-z)*t];
+      const polygon=(points,d)=>points.map(([t,u])=>pt(t,u,d));
+      const shape=[[0,0],[.63,1],[1,1],[.87,0]];
+      for(const d of [-.09,.09]){
+        face(armour,polygon(shape,d));
+        face(blaze,polygon([[.48,.75],[.63,1],[1,1],[.967,.75]],d*1.1));
+        face(graphite,polygon([[.43,.67],[.456,.71],[.96,.71],[.95,.67]],d*1.1));
+      }
+      shape.forEach((p,i)=>{
+        const line=[p,shape[(i+1)%4]];
+        face(graphite,[...polygon(line,-.09),...polygon(line.reverse(),.09)]);
+      });
+    }
+    if(h.crates)for(const [z,Z] of h.crates){
+      const x=sign*3.42;
+      body(x,[[z,1.28,1.18,-1.12],[z+.23,1.63,1.57,-1.4],[Z-.23,1.63,1.57,-1.4],[Z,1.28,1.18,-1.12]],
+        [graphite,rim,graphite]);
+      for(let i=0;i<6;i++){
+        const p=z+.43+i*.55;
+        body(x,[[p,1.64,1.66,-1.44],[p+.12,1.64,1.66,-1.44]],[i%5?deep:graphite]);
+      }
+    }
+    for(const [centre,z,Z,r] of h.engines){
+      const x=sign*centre;
+      const length=Z-z;
+      const ring=(t,w)=>[z+length*t,r*w,r*w,-r*w];
+      body(x,[ring(0,.48),ring(.07,.73),ring(.12,.75),ring(.22,.88),ring(.24,.9),
+        ring(.34,.92),ring(.41,.91),ring(.74,1),ring(.78,1),ring(.84,.88),ring(.85,.74)],
+        [graphite,rim,skin,black,rim,graphite,skin,rim,graphite,black]);
+      // The intake stays clear of the pylon and lights the forward arc.
+      for(let j=-1;j<=1;j++){
+        const y=.2*r*j,w=(j===0?.395:.28)*r;
+        face(j===0?plasma:edge,[[x-w,y,z-.004],[x+w,y,z-.004],
+          [x+w,y+.078*r,z-.004],[x-w,y+.078*r,z-.004]],j===0?light:undefined);
+      }
+      // Recessed intake vanes and a service stripe on the shoulder.
+      for(let j=0;j<6;j++){
+        const A=z+length*(.17+j*.025),B=A+length*.014;
+        face(j===5?plasma:graphite,[[x-.26*r,.93*r,A],[x+.26*r,.93*r,A],
+          [x+.26*r,.965*r,B],[x-.26*r,.965*r,B]],j===5?light:undefined);
+      }
+      body(x,[[z+length*.46,.48*r,.91*r,.53*r],[z+length*.52,.56*r,1.04*r,.53*r],
+        [z+length*.71,.56*r,1.1*r,.53*r]],[skin,skin]);
+      if(r>.6){
+        const a=z+length*.522,b=z+length*.70,u=.312*r;
+        face(white,[[x-u,1.052*r,a],[x+u,1.052*r,a],[x+u,1.11*r,b],[x-u,1.11*r,b]],decal);
+      }
+      // Tapered alloy collars and stepped luminous exhaust nozzle.
+      const point=(t,f,i)=>[x+r*f*Math.sin(i*Math.PI/8),r*f*Math.cos(i*Math.PI/8),z+length*t];
+      function band(t,f,T,F,color,finish){
+        for(let j=0;j<16;j++){
+          const points=[point(t,f,j),point(t,f,j+1),point(T,F,j+1)];
+          if(F>0)points.push(point(T,F,j));
+          face(color??(j%2?edge:graphite),points,finish);
+        }
+      }
+      band(.81,.75,.87,.87,black);
+      band(.87,.87,.905,.88,plasma,light);
+      band(.905,.88,.99,.79);
+      band(.99,.79,1,.715,silver);
+      band(1,.715,.976,.64,black);
+      band(.976,.64,.965,.35,plasma,light);
+      band(.965,.35,.97,0,white,light);
+      engine(x,Z-.05,r);
+    }
+  }
 }

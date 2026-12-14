@@ -244,11 +244,9 @@ output{min-width:42px;text-align:right}
 .pd-title strong{color:white}
 .pd-title p{margin-top:4px!important}
 .pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.pd-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pd-card{display:flex;flex-direction:column;gap:14px;padding:clamp(14px,1.6vw,22px);background:linear-gradient(117deg,#183748a8,#071722bd);border:1px solid var(--line)}
 .pd-last{margin-top:auto}
 .pd-fitted{border-color:#88e9e98a}
-.pd-ship{width:100%;height:clamp(116px,20vh,220px);background:radial-gradient(ellipse,#295064a6,#04172159)}
 .pd-table{overflow:auto}
 #port table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
 #port td,#port th{padding:7px 11px;border-bottom:1px solid var(--line)}
@@ -310,9 +308,6 @@ output{min-width:42px;text-align:right}
 .pd-rates{padding-inline:5px}
 #port .pd-rates strong{font-size:1.05em;color:#fff5ea}
 #port td em{display:block;font:400 .88em/1.25 Arial,sans-serif;color:#abc7d6;margin-top:2px}
-#port .pd-airframe{gap:10px;padding:clamp(12px,1.2vw,18px)}
-#port .pd-airframe .pd-ship{height:clamp(95px,16vh,170px)}
-#port .pd-airframe p{font-size:.95em}
 .pd-rumours .pd-card{padding:15px 18px;gap:9px}
 @media(max-width:1100px){
   #port .pd-tabs button{font-size:.78em;gap:6px}
@@ -395,3 +390,112 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
 .pilot-confirm p{line-height:1.5;color:#cbdfed;margin:0 0 20px}
 .pilot-confirm .pd-row{display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap}
 .pilot-confirm button{padding:12px 20px}
+
+/* The Shipyard uses the same station navigation and focus order. Keep the
+   selected vessel, its ratings and both costs in view while the list scrolls. */
+.yd-deck{width:min(100%,1180px);max-width:1180px;--yd-gap:clamp(10px,1.1vw,16px)}
+.yd-panel{display:grid;grid-template-columns:minmax(246px,24%) minmax(0,1fr);gap:var(--yd-gap);min-height:clamp(438px,59vh,618px)}
+.yd-stock,.yd-showroom,.yd-compare,.yd-outfit,.yd-footer{border:1px solid var(--line);background:#061825ab}
+.yd-stock{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.yd-stock>.pd-label{padding:10px 14px;background:#133849}
+#port-roster{height:0;min-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#498b96 #061521;display:grid;grid-auto-rows:minmax(max(40px,3em),1fr)}
+#port .yd-entry{
+  display:grid;grid-template-columns:2ch minmax(0,1fr) auto;justify-content:stretch;
+  padding:4px 11px;gap:10px;letter-spacing:0;font-size:1em;text-transform:none;
+  border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;
+}
+#port .yd-entry:last-child{border-bottom:0}
+.yd-number{font:normal .86em monospace;color:#8badbc}
+.yd-name{font-weight:700;line-height:1.12}
+.yd-tag{color:#abc4cf;text-align:right;text-transform:uppercase;font:bold .82em monospace;letter-spacing:.07em}
+.yd-near .yd-tag{color:var(--ice)}
+.yd-entry small{display:block;color:#b1c9d3;font:400 max(11px,.82em)/1.25 Arial;letter-spacing:0;margin-top:2px;text-transform:none}
+.yd-name small:first-letter{text-transform:uppercase}
+.yd-tag small{font-size:max(11px,1em);white-space:nowrap}
+.yd-owned .yd-name,.yd-owned .yd-tag{color:#ffc4a9}
+#port .yd-entry.yd-owned{background:#69342645;border-left-color:var(--hot)}
+#port .yd-entry.yd-selected{background:linear-gradient(90deg,#256077bf,#143446);border-left-color:var(--ice)}
+#port .yd-entry:focus-visible,#port .yd-entry:hover{background-color:#225568;outline-offset:-3px}
+.yd-main{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(285px,1fr);gap:var(--yd-gap);grid-template-rows:1fr auto}
+.yd-heading,.yd-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:var(--yd-gap)}
+.yd-showroom{display:grid;grid-template-rows:auto 1fr auto}
+.yd-heading>div+div{text-align:right}
+#port .yd-heading strong{font:italic 900 clamp(21px,2.1vw,32px)/1.1 Arial;letter-spacing:-.035em;text-transform:uppercase}
+#port .yd-heading .pd-label+strong{margin-top:3px}
+#port .yd-heading span{display:block;margin-top:4px;color:#c4d6e0}
+.yd-orbit{
+  position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(172px,27vh,290px);
+  background:radial-gradient(ellipse 53% 63% at center,#448da9aa,#071c2b20),
+    repeating-linear-gradient(90deg,#87e3fa0b 0 1px,transparent 1px 32px),
+    repeating-linear-gradient(#87e3fa0b 0 1px,transparent 1px 32px),#051321;
+  border-block:1px solid var(--line);
+}
+.yd-orbit:before,.yd-orbit:after{
+  content:"";position:absolute;width:min(70%,390px);height:35%;top:58%;border-radius:50%;
+  border:1px solid #73def251;box-shadow:0 0 14px #38f6e722,inset 0 0 16px #38f6e717;
+}
+.yd-orbit:after{width:min(76%,420px);height:39%;top:56%;border-style:dashed;box-shadow:none}
+#port-preview{position:absolute;z-index:1;touch-action:none;cursor:grab}
+#port-preview:active{cursor:grabbing}
+.yd-caption{padding:var(--yd-gap)}
+#port .yd-caption p+p{margin-top:3px}
+.yd-compare{display:grid;padding:0 var(--yd-gap);align-items:stretch}
+.yd-compare>div{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.yd-compare>div>*:not(:first-child){text-align:right}
+.yd-compare span{color:#b1c9d3}
+.yd-compare .yd-up,.yd-legend span:last-child{color:var(--ice)}
+.yd-down{color:#ffaf86}
+.yd-legend{font-weight:700;line-height:1.3;padding:5px 0}
+#port .yd-compare p{font:.88em/1.3 monospace;align-self:center;padding:4px 0}
+.yd-footer{grid-column:1/-1;gap:var(--yd-gap);background:linear-gradient(110deg,#103442,#071622)}
+.yd-footer>div:first-child{flex:auto}
+#port .yd-footer p{margin-top:4px}
+.yd-quotes,.yd-counters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#port .yd-quotes strong{font-size:1.12em}
+#port .yd-quotes .pd-label{letter-spacing:.08em}
+.yd-orders{display:grid;gap:6px;flex:none}
+#port button.yd-action{background:#ff6b36;color:#05131c;border-color:transparent}
+#port button.yd-action:enabled:is(:hover,:focus-visible){background:#ff956a}
+.yd-fit{grid-template-columns:minmax(266px,27%) minmax(0,1fr)}
+.yd-outfit{display:flex;flex-direction:column}
+.yd-counters,.yd-fitted{padding:var(--yd-gap);background:#183a4a8a;border-block:1px solid var(--line)}
+.yd-description{flex:auto;display:grid;align-content:center;gap:.42em;padding:var(--yd-gap);background:linear-gradient(115deg,#0f3544a6,#0b1929)}
+.yd-description .yd-heading{padding:0 0 .7em;margin-bottom:4px;border-bottom:1px solid var(--line)}
+#port .yd-description .yd-heading>div+div strong{font:700 1.35em Arial;color:var(--ice);letter-spacing:0;text-transform:none}
+#port .yd-description .yd-heading+p{color:white;font-weight:700;font-size:1.15em}
+#port .yd-fitted p{margin-top:4px}
+.yd-outfit .yd-footer{border:0}
+#port .yd-outfit .yd-footer button{min-width:120px}
+.yd-outfit .yd-orders{display:flex;gap:10px}
+.yd-deck #port-denial{overflow-wrap:anywhere}
+@media(max-height:800px){
+  .yd-deck{--yd-gap:10px}
+  .yd-deck .pd-mast{padding-block:10px}
+  #port .yd-deck .pd-body{padding-block:10px;gap:10px}
+  #port .yd-deck #port-message{padding-block:6px}
+  #port .yd-heading strong{font-size:24px}
+  #port .yd-entry{padding-block:3px}
+  #port .yd-footer button{min-height:32px}
+}
+@media(max-width:1050px){
+  .yd-deck{--pad:12px;--yd-gap:9px}
+  .yd-panel{grid-template-columns:minmax(224px,26%) minmax(0,1fr)}
+  #port .yd-entry{gap:6px;padding-inline:6px}
+  .yd-main{grid-template-columns:minmax(0,1fr) minmax(228px,1fr)}
+  .yd-compare,.yd-caption{font-size:.94em}
+  .yd-quotes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #port .yd-heading{flex-wrap:wrap}
+}
+@media(max-width:860px){
+  .yd-panel{grid-template-columns:minmax(0,1fr)}
+  .yd-stock{grid-template-rows:auto 130px}
+  #port-roster{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .yd-compare>div{min-height:23px}
+}
+@media(max-width:600px){
+  #port-roster,.yd-main{grid-template-columns:minmax(0,1fr)}
+  .yd-footer,.yd-orders{flex-wrap:wrap}
+  .yd-counters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .yd-orders{display:flex}
+  .yd-panel .yd-heading>div+div{text-align:left}
+}

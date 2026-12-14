@@ -1,0 +1,486 @@
+{
+  "format": "free-vector.fleet-progression.v1",
+  "seed": 49619,
+  "hz": 120,
+  "scope": "One seed. Fresh 2,500 cr pilots, no contracts. Automated in-memory flights at fixed inputs. Simulation seconds exclude menus and do not measure human playtime.",
+  "projection": "Actual retains every recorded event. Isolated replays the orders with only the named source of cash, keeping genuine kills. Salvage includes wrecks from combat. Only actual journals are restored. Digests exclude random journal IDs.",
+  "trade": "Repeat pad → outpost → yard → reach → pad. Requote after each largest affordable menu lot (10, 5, 2, 1) in the isolated account. Trade machinery, reposition empty, trade alloys, trade medgel. Finish at Cinder Watch with a Sovereign exchange and a return flight to Transfer Yard.",
+  "status": "PASS",
+  "runs": [
+    {
+      "source": "bounty",
+      "density": "frontier",
+      "input": {
+        "throttle": 1,
+        "boost": true,
+        "fire": true
+      },
+      "flights": 1,
+      "ticks": 1587,
+      "simSeconds": 13.225,
+      "firstLegs": [
+        {
+          "from": "pad",
+          "to": "outpost",
+          "ticks": 1587,
+          "kills": 2,
+          "events": [
+            {
+              "kind": "bounty",
+              "id": "v1/0/bounty/wing:v1:49619/iron/1/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/0/bounty/wing:v1:49619/iron/2/D0"
+            }
+          ]
+        }
+      ],
+      "purchases": [
+        {
+          "afterFlight": 1,
+          "station": "outpost",
+          "ticks": 1587,
+          "action": {
+            "type": "equip",
+            "id": "screen"
+          },
+          "cost": 850,
+          "actual": {
+            "credits": 2550,
+            "rank": 1,
+            "worth": 7765,
+            "hull": "kestrel"
+          },
+          "isolated": {
+            "credits": 2550,
+            "rank": 1,
+            "worth": 7765,
+            "hull": "kestrel"
+          }
+        }
+      ],
+      "actual": {
+        "credits": 2550,
+        "rank": 1,
+        "worth": 7765,
+        "hull": "kestrel"
+      },
+      "isolated": {
+        "credits": 2550,
+        "rank": 1,
+        "worth": 7765,
+        "hull": "kestrel"
+      },
+      "stats": {
+        "kills": 2,
+        "flights": 1,
+        "trades": 0,
+        "missions": 0,
+        "earned": 900,
+        "losses": 0,
+        "bounties": 2,
+        "salvage": 0,
+        "surveys": 0,
+        "caches": 0,
+        "freelance": 900
+      },
+      "discoveries": [],
+      "receipts": 2,
+      "actionsSha256": "72785d0791a855c89a907250ccbcc0bdcd1263093b57cac0b6c122f15ddf4ec6",
+      "playerSha256": "2159dfbc906350a156accd3165e62fbeccec02aced8ccebb6b57148a9ee1f2d5",
+      "journalReplay": "PASS"
+    },
+    {
+      "source": "salvage",
+      "density": "frontier",
+      "input": {
+        "throttle": 1,
+        "boost": true,
+        "fire": true
+      },
+      "flights": 2,
+      "ticks": 12265,
+      "simSeconds": 102.208,
+      "firstLegs": [
+        {
+          "from": "pad",
+          "to": "outpost",
+          "ticks": 1587,
+          "kills": 2,
+          "events": [
+            {
+              "kind": "bounty",
+              "id": "v1/0/bounty/wing:v1:49619/iron/1/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/0/bounty/wing:v1:49619/iron/2/D0"
+            }
+          ]
+        },
+        {
+          "from": "outpost",
+          "to": "pool",
+          "ticks": 10678,
+          "kills": 7,
+          "events": [
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/iron/1/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/iron/2/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/iron/2/D1"
+            },
+            {
+              "kind": "salvage",
+              "id": "v1/1/salvage/wreck:wing:v1:49619/iron/2/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/rift/4/D0"
+            },
+            {
+              "kind": "salvage",
+              "id": "v1/1/salvage/wreck:wing:v1:49619/rift/4/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/rift/7/D0"
+            },
+            {
+              "kind": "salvage",
+              "id": "v1/1/salvage/wreck:wing:v1:49619/rift/7/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/verdant/8/D0"
+            },
+            {
+              "kind": "bounty",
+              "id": "v1/1/bounty/wing:v1:49619/verdant/9/D0"
+            }
+          ]
+        }
+      ],
+      "purchases": [
+        {
+          "afterFlight": 2,
+          "station": "pool",
+          "ticks": 12265,
+          "action": {
+            "type": "equip",
+            "id": "scanner"
+          },
+          "cost": 950,
+          "actual": {
+            "credits": 6560,
+            "rank": 2,
+            "worth": 11845,
+            "hull": "kestrel"
+          },
+          "isolated": {
+            "credits": 2510,
+            "rank": 1,
+            "worth": 7795,
+            "hull": "kestrel"
+          }
+        }
+      ],
+      "actual": {
+        "credits": 6560,
+        "rank": 2,
+        "worth": 11845,
+        "hull": "kestrel"
+      },
+      "isolated": {
+        "credits": 2510,
+        "rank": 1,
+        "worth": 7795,
+        "hull": "kestrel"
+      },
+      "stats": {
+        "kills": 9,
+        "flights": 2,
+        "trades": 0,
+        "missions": 0,
+        "earned": 5010,
+        "losses": 0,
+        "bounties": 9,
+        "salvage": 3,
+        "surveys": 0,
+        "caches": 0,
+        "freelance": 5010
+      },
+      "discoveries": [],
+      "receipts": 3,
+      "actionsSha256": "a6ea9c82750f8f2838e282b56886ca7a57813e90cf43be88743dfd61a36cd3f9",
+      "playerSha256": "3bc8c155e191e2c97856bcaafc3a7fe103dfdccec13122a9973add2b0e523c66",
+      "journalReplay": "PASS"
+    },
+    {
+      "source": "survey",
+      "density": "peaceful",
+      "input": {
+        "throttle": 1,
+        "boost": true,
+        "fire": false
+      },
+      "flights": 1,
+      "ticks": 3708,
+      "simSeconds": 30.9,
+      "firstLegs": [
+        {
+          "from": "pad",
+          "to": "reach",
+          "ticks": 3708,
+          "kills": 0,
+          "events": [
+            {
+              "kind": "survey",
+              "id": "v1/0/survey/western-shelf"
+            }
+          ]
+        }
+      ],
+      "purchases": [
+        {
+          "afterFlight": 1,
+          "station": "reach",
+          "ticks": 3708,
+          "action": {
+            "type": "equip",
+            "id": "scanner"
+          },
+          "cost": 950,
+          "actual": {
+            "credits": 2650,
+            "rank": 1,
+            "worth": 7935,
+            "hull": "kestrel"
+          },
+          "isolated": {
+            "credits": 2650,
+            "rank": 1,
+            "worth": 7935,
+            "hull": "kestrel"
+          }
+        }
+      ],
+      "actual": {
+        "credits": 2650,
+        "rank": 1,
+        "worth": 7935,
+        "hull": "kestrel"
+      },
+      "isolated": {
+        "credits": 2650,
+        "rank": 1,
+        "worth": 7935,
+        "hull": "kestrel"
+      },
+      "stats": {
+        "kills": 0,
+        "flights": 1,
+        "trades": 0,
+        "missions": 0,
+        "earned": 1100,
+        "losses": 0,
+        "bounties": 0,
+        "salvage": 0,
+        "surveys": 1,
+        "caches": 0,
+        "freelance": 1100
+      },
+      "discoveries": [
+        "western-shelf"
+      ],
+      "receipts": 2,
+      "actionsSha256": "10ed0e4b99b99094661c746a766a0b113007ddb1b557410a5442c7fed7d68cd1",
+      "playerSha256": "0203b90d4adc14e8e9d61883370cb37ec643f45dac28bd815ecd8fff0776c7e5",
+      "journalReplay": "PASS"
+    },
+    {
+      "source": "trade",
+      "density": "peaceful",
+      "input": {
+        "throttle": 1,
+        "boost": true,
+        "fire": false
+      },
+      "flights": 88,
+      "ticks": 238336,
+      "simSeconds": 1986.133,
+      "firstLegs": [
+        {
+          "from": "pad",
+          "to": "outpost",
+          "ticks": 1587,
+          "kills": 0,
+          "events": [],
+          "sale": {
+            "good": "machinery",
+            "qty": 14,
+            "departureBid": 495,
+            "buy": [
+              {
+                "qty": 10,
+                "unitPrice": 103
+              },
+              {
+                "qty": 2,
+                "unitPrice": 104
+              },
+              {
+                "qty": 2,
+                "unitPrice": 105
+              }
+            ],
+            "sell": [
+              {
+                "qty": 10,
+                "unitPrice": 500
+              },
+              {
+                "qty": 2,
+                "unitPrice": 490
+              },
+              {
+                "qty": 2,
+                "unitPrice": 490
+              }
+            ],
+            "profit": 5512
+          }
+        }
+      ],
+      "purchases": [
+        {
+          "afterFlight": 1,
+          "station": "outpost",
+          "ticks": 1587,
+          "action": {
+            "type": "hull",
+            "id": "swift"
+          },
+          "cost": 4150,
+          "actual": {
+            "credits": 3862,
+            "rank": 2,
+            "worth": 10232,
+            "hull": "swift"
+          },
+          "isolated": {
+            "credits": 3862,
+            "rank": 2,
+            "worth": 10232,
+            "hull": "swift"
+          }
+        },
+        {
+          "afterFlight": 6,
+          "station": "yard",
+          "ticks": 12272,
+          "action": {
+            "type": "hull",
+            "id": "atlas"
+          },
+          "cost": 10400,
+          "actual": {
+            "credits": 10632,
+            "rank": 3,
+            "worth": 22602,
+            "hull": "atlas"
+          },
+          "isolated": {
+            "credits": 9532,
+            "rank": 3,
+            "worth": 21502,
+            "hull": "atlas"
+          }
+        },
+        {
+          "afterFlight": 34,
+          "station": "yard",
+          "ticks": 79864,
+          "action": {
+            "type": "hull",
+            "id": "leviathan"
+          },
+          "cost": 93800,
+          "actual": {
+            "credits": 22751,
+            "rank": 7,
+            "worth": 97021,
+            "hull": "leviathan"
+          },
+          "isolated": {
+            "credits": 21651,
+            "rank": 7,
+            "worth": 95921,
+            "hull": "leviathan"
+          }
+        },
+        {
+          "afterFlight": 87,
+          "station": "magma",
+          "ticks": 231129,
+          "action": {
+            "type": "hull",
+            "id": "sovereign"
+          },
+          "cost": 176500,
+          "actual": {
+            "credits": 17755,
+            "rank": 9,
+            "worth": 193525,
+            "hull": "sovereign"
+          },
+          "isolated": {
+            "credits": 16655,
+            "rank": 9,
+            "worth": 192425,
+            "hull": "sovereign"
+          }
+        }
+      ],
+      "actual": {
+        "credits": 17755,
+        "rank": 9,
+        "worth": 193525,
+        "hull": "sovereign"
+      },
+      "isolated": {
+        "credits": 16655,
+        "rank": 9,
+        "worth": 192425,
+        "hull": "sovereign"
+      },
+      "stats": {
+        "kills": 0,
+        "flights": 88,
+        "trades": 1083,
+        "missions": 0,
+        "earned": 391771,
+        "losses": 0,
+        "bounties": 0,
+        "salvage": 0,
+        "surveys": 1,
+        "caches": 0,
+        "freelance": 1100
+      },
+      "discoveries": [
+        "western-shelf"
+      ],
+      "receipts": 486,
+      "actionsSha256": "0faaf7711e5cb01c571b4d64bc98610e74d1da65ba11ad53c8cca4e1acbd678e",
+      "playerSha256": "7cd5d70a399f484dfd2ca62a3bfcba1f79cc8e82317e0fb3c22d36e56e5b672b",
+      "journalReplay": "PASS"
+    }
+  ]
+}

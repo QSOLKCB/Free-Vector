@@ -63,7 +63,7 @@ export function instruments(canvas) {
       c.fillStyle=color;c.fillRect(a+i*11,b+12,9*Math.max(0,Math.min(1,v*.16-i)),5);
     }
   }
-  function canopy(combat){
+  function canopy(combat,fit){
     for(const sign of [-1,1]){
       c.save();
       if(sign===1){c.translate(w,0);c.scale(-1,1);}
@@ -81,13 +81,13 @@ export function instruments(canvas) {
     path([x-224,h,x-149,h-53,x+149,h-53,x+224,h],'#667a84',4);
     if(combat){
       const primary=weaponSlot(combat,combat.primary);
-      text('K  /  07   •   '+primary.name+'   '+primary.ammo,x,h-25,15,ice,'center',314);
+      text((fit?fit.name.toUpperCase():'K  /  07')+'   •   '+primary.name+'   '+primary.ammo,x,h-25,15,ice,'center',314);
     }else text('K  /  07     •     PULSE   ∞',x,h-25,15,ice,'center');
   }
   function event(e,tick){
     if(e.type==='hit'&&!e.ally){hit=tick;hitId=e.id;}
     if(e.type==='deflect')reject={tick,message:'DEFLECTED  /  FIELD ACTIVE'};
-    if(e.type==='unavailable') reject={tick,message:e.name.toUpperCase()};
+    if(e.type==='unavailable'||e.type==='counter') reject={tick,message:e.name.toUpperCase()};
     if(e.type==='pickup') pickup=combatNotice(e,tick);
     if(e.type==='destroy'&&e.name) down=combatNotice(e,tick);
     if(e.type==='destroy') kill=tick;
@@ -125,7 +125,7 @@ export function instruments(canvas) {
     if(focus){
       const locked=a.lock>=1;
       const lockColor=locked?pickupColor:ice;
-      const armed=hostile(focus);
+      const armed=hostile(focus)||focus.rangeField;
       const tint=g.tick-hit<16&&hitId===focus.id?white:armed?hostileColor:contactColor;
       const extra=armed?(focus.maxShield?46:23):0;
       box(27,top,264,82+extra);
@@ -184,7 +184,8 @@ export function instruments(canvas) {
     const a=g.combat;
     const show=opts.secondaryHUD!==false;
     const weapon=weaponSlot(a,a.primary);
-    const right=w-42,left=w-286,top=h-(show?193:166);
+    const count=a.unlocked.length-1,extended=count>7;
+    const right=w-42,left=w-286,top=h-(show?193:166)-(extended?27:0);
     box(left,top,259,h-26-top);
     text(Math.round(g.speed),left+15,top+26,25);
     text('M/S',left+78,top+30,13,ice);
@@ -200,23 +201,31 @@ export function instruments(canvas) {
     }
     row(weapon,top+87,'PRI');
     if(show)row(weaponSlot(a,a.secondary),top+114,'SEC');
+    if(extended){
+      const capacity=g.fit?.energy??120;
+      const pct=a.energy/capacity;
+      text('CELL  '+Math.floor(a.energy)+' / '+capacity,left+15,h-78,13,ice);
+      c.fillStyle='#385063';c.fillRect(right-96,h-81,96,6);
+      c.fillStyle=ice;c.fillRect(right-96,h-81,96*pct,6);
+    }
     // Dim keys are unavailable. Red indicates an empty magazine.
-    for(let i=1;i<=7;i++){
-      const px=left+15+(i-1)*33;
+    const stride=extended?18:33,width=stride-(extended?1:3);
+    for(let i=1;i<=count;i++){
+      const px=left+15+(i-1)*stride;
       const selected=i===a.primary;
       const available=a.unlocked[i];
       const empty=i!==1&&available&&!a.ammo[i];
       c.fillStyle=selected?weapon.tint:available?'#305562':'#162e3a';
-      c.fillRect(px,h-58,30,21);
-      text(String(i),px+15,h-47,14,selected?'#071525':empty?contactColor:available?white:'#9aadb1','center');
-      if(show&&i===a.secondary)path([px,h-35,px+30,h-35],ice,2.5);
+      c.fillRect(px,h-58,width,21);
+      text(String(i),px+width/2,h-47,extended?11:14,selected?'#071525':empty?contactColor:available?white:'#9aadb1','center');
+      if(show&&i===a.secondary)path([px,h-35,px+width,h-35],ice,2.5);
     }
     if(reject&&g.tick-reject.tick<1.5*HZ){
       box(left,top-34,259,27);
       text(reject.message,left+15,top-20,13,amber,'left',228);
-    }else if((a.primary===5||show&&a.secondary===5)&&!focusTarget(a)){
+    }else if(([5,11].includes(a.primary)||show&&[5,11].includes(a.secondary))&&!focusTarget(a)){
       box(right-138,top-34,153,27);
-      text('HUNTER  /  NO LOCK',right,top-20,12,amber,'right');
+      text((a.primary===11||show&&a.secondary===11?'CHORUS':'HUNTER')+'  /  NO LOCK',right,top-20,12,amber,'right');
     }
     const boosts=[['GUARD',a.guardUntil,'#98c9ff'],['POWER',a.powerUntil,'#e0afff']];
     for(const [i,[name,until,color]] of boosts.entries())if(until>g.tick){
@@ -375,7 +384,7 @@ export function instruments(canvas) {
     const nav=target&&!target.hp;
     const color=g.waypoint?ice:objective?.ally?civilianColor:!objective&&hostile(focus)?hostileColor:amber;
     const active=target&&(opts.markers!==false||g.waypoint);
-    if(cockpit) canopy(combat);
+    if(cockpit) canopy(combat,g.fit);
     if(g.boosting&&opts.motion&&opts.effects){
       for(let i=0;i<48;i++){
         const a=i*2.4,r=.72+.52*((i*17+g.tick)%64)/64;
@@ -506,12 +515,13 @@ export function instruments(canvas) {
     circle(cx,cy,37,'#85e3ed4b');
     path([cx-55,cy,cx+55,cy],'#85e3ed42');
     path([cx-36,cy-54,cx,cy,cx+36,cy-54],'#85e3ed6a');
+    const scan=g.fit?.sensor??1;
     function radar(pos,size,tint,limit=false,shape='dot'){
       const dx=pos[0]-px,dz=pos[2]-pz,theta=Math.atan2(dx,-dz)-heading;
-      let d=Math.hypot(dx,dz)/(training?48:100);
+      let d=Math.hypot(dx,dz)/(training?48:100*scan);
       if(limit&&d>60)return;
       // Give close passes more space on the traffic scope. The reference
-      // circle represents 2 km and the outer contacts still stop at 6 km.
+      // circle spans 2 km and the rim 6 km before the scanner multiplier.
       if(traffic)d=d<=20?d*1.85:37+(d-20)*23/40;
       const x=cx+Math.min(60,d)*Math.sin(theta),y=cy-Math.min(60,d)*Math.cos(theta);
       if(shape==='plus'){
@@ -523,7 +533,7 @@ export function instruments(canvas) {
       return true;
     }
     if(!training)for(const site of g.sites||[]){
-      if(Math.abs(site.x-px)<=6000&&Math.abs(site.z-pz)<=6000)
+      if(Math.abs(site.x-px)<=6000*scan&&Math.abs(site.z-pz)<=6000*scan)
         radar(site.pos,2.5,g.discovered.includes(site.id)?'#7bf0a9':'#c9d6d9',true);
     }
     for(const t of pending)radar(t.pos,t===target?5:3,t===target?amber:'#ff7747');
@@ -556,7 +566,8 @@ export function instruments(canvas) {
     path([cx,cy-9,cx-6,cy+7,cx,cy+4,cx+6,cy+7],ice,1,true);
     const hullRow=combat?.maxHull?42:0;
     box(27,h-132-hullRow,206,106+hullRow);
-    bar('SHIELD',g.shield,43,h-111-hullRow,ice);
+    const maxShield=g.fit?.shield??100;
+    bar(maxShield>100?'SHIELD  '+maxShield:'SHIELD',100*g.shield/maxShield,43,h-111-hullRow,ice);
     if(hullRow){
       const hull=100*combat.hull/combat.maxHull;
       bar('HULL',hull,43,h-111,hull<35?hostileColor:white);

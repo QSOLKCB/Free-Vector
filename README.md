@@ -6,7 +6,19 @@
 
 # Free-Vector
 
-**FV-005C · The Universal Pilot · v0.5.3 candidate**
+**FV-005D · The Shipyard · v0.5.4 candidate**
+
+Earn a ship on your first run. Buy 14 Machine Parts at Courier Deck in lots of 10, 2 and 2, carry them through Meridian’s ring and sell them on arrival. Compare a **Swift** exchange with saving up to park your Kestrel and keep both. Or skip commerce and let bounties, wrecks and survey work pay for your next fitting.
+
+| Inspect all ten airframes | Take the Peregrine into Frontier patrols |
+| --- | --- |
+| ![Sovereign at Vacant Works](evidence/fv-005d/shipyard/sovereign.jpg) | ![Peregrine in flight](evidence/fv-005d/shipyard/continued.jpg) |
+
+**Returning pilot** · Export your old logbook before changing game folders. Independent Pilot reads the original journal, keeps the checkpoint recoverable and writes your fleet to a separate slot. Use **Logbook → Import file** if the new browser location cannot see the old save.
+
+[Compare the fleet](docs/SHIPYARD.md) · [Hangars and fittings](docs/DEALERS.md) · [Six new range trials](docs/SHIPYARD-RANGE.md) · [Save compatibility](docs/CAREER-COMPATIBILITY.md) · [Shipyard flight card](evidence/fv-005d/README.md)
+
+## Fly with your own controls
 
 Connect a standard pad, press and release a button and centre the sticks. The D-pad moves focus, the bottom face button confirms, the right one goes back and the shoulders switch tabs. Start **Independent Pilot** to take a contract or just fly. Release buttons between screens. Crossing the ring docks your ship.
 
@@ -26,7 +38,7 @@ Pick a destination on the concourse to preview its planet. Fly to **Meridian** u
 | --- | --- | --- |
 | ![Aurora](evidence/planetary-skies/outpost.jpg) | ![Twin moons](evidence/planetary-skies/yard.jpg) | ![Eclipse](evidence/planetary-skies/magma.jpg) |
 
-Start on Courier Deck with a Kestrel 07 and 2,500 credits. Choose **Independent Pilot → Take off & roam** to launch directly into Frontier patrols. Earn bounties, collect wreckage and hunt for 25 discoveries across Cinder Reach. **N** cycles port bearings. You can fly off course and cash in at any service ring.
+Start on Courier Deck with a Kestrel 07 and 2,500 credits. Choose **Independent Pilot → Take off & roam** to launch directly into Frontier patrols. Earn bounties, collect wreckage and hunt for 35 discoveries across Cinder Reach. **N** cycles port bearings. You can fly off course and cash in at any service ring.
 
 For a first find, set your bearing to **Reach Observatory** and launch without a contract. Stay level for the turquoise survey signal about 4 km out. Dock at Reach, check your standing and open **Rumours** for the next lead.
 
@@ -50,7 +62,7 @@ The sky was only the beginning. Fly into Helix Deepworks, break the security shu
 
 ![Kestrel 07 in the upper atmosphere over Cinder Reach](evidence/fv-004b/upper.jpg)
 
-Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven weapons, four combat operations and an independent exploration programme share one continuous world. The game runs locally in a WebGL 2 browser. It uses native JavaScript, three.js and Web Audio.
+Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven original weapons, four combat operations and an independent exploration programme share one continuous world. The game runs locally in a WebGL 2 browser. It uses native JavaScript, three.js and Web Audio.
 
 ## Take off
 
@@ -84,7 +96,7 @@ uv run --no-project python -m http.server 8000
 
 **Clearing a sector** · In Iron Hammer, Firestorm, the Guardian stages and the Story finale, follow the marker until all assigned defenders are down. Ground Assault includes the armed mine. The counter updates when guards arrive. Convoy Defence, timed survival and team score retain their own objectives.
 
-**Try all seven weapons** · Choose **Training Academy → Weapons lab**. Set 200 HP for long practice passes or 4 HP to see a quick breakup. Try charging a Hunter lock, then press **P** just after firing to photograph its arc. **Armed free flight** also starts fully equipped.
+**Try the six Shipyard presets or the original seven weapons** · Choose **Training Academy → Weapons lab**. Set 200 HP for long practice passes or 4 HP to see a quick breakup. Try charging a Hunter lock, then press **P** just after firing to photograph its arc. **Armed free flight** also starts fully equipped.
 
 **Explore at your own pace** · Choose **Free flight → Peaceful** and pick a departure. Press **M** for the [world chart](docs/NAVIGATION.md). Scroll to zoom, drag to pan and click a site to set a waypoint. The original exploration expeditions and training routes stay clear of patrols.
 
@@ -137,7 +149,7 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 **Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Salvage and damage last one flight.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. FV-005C awaits owner review. The historical GPU measurements cover only FV-004B.
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. The Shipyard awaits a separate owner decision. The historical GPU measurements cover only FV-004B.
 
 ## Development
 

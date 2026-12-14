@@ -218,7 +218,7 @@ def exercise(page, out, report):
         print("PASS", name, slot, "tick", exposure["tick"], "remaining HP", target["hp"], flush=True)
 
 
-def run(args, uri, report):
+def run(args, uri, report, scenario=exercise):
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=str(args.chromium.resolve()), headless=True,
             args=["--enable-unsafe-swiftshader", "--use-gl=angle", "--use-angle=swiftshader"])
@@ -238,12 +238,12 @@ def run(args, uri, report):
 
         page.route("**/*", guard)
         page.goto(uri)
-        exercise(page, args.out, report)
+        scenario(page, args.out, report)
         browser.close()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(scenario=exercise, title=__doc__, result_name="armoury.json"):
+    parser = argparse.ArgumentParser(description=title)
     parser.add_argument("zip", type=Path)
     parser.add_argument("--chromium", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
@@ -260,13 +260,13 @@ def main():
         with TemporaryDirectory() as temp:
             index = Path(temp) / "index.html"
             index.write_bytes(read_game(payload))
-            run(args, index.as_uri(), report)
+            run(args, index.as_uri(), report, scenario)
         if not report["errors"] and not report["unexpectedRequests"]:
             report["status"] = "PASS"
     except Exception as exc:
         report["errors"].append(str(exc))
     result = json.dumps(report, indent=2, sort_keys=True, allow_nan=False)
-    (args.out / "armoury.json").write_text(result + "\n", encoding="utf-8")
+    (args.out / result_name).write_text(result + "\n", encoding="utf-8")
     print(report["status"], report["errors"][:2])
     return int(report["status"] != "PASS")
 

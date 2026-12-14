@@ -110,7 +110,7 @@ def fly(page, args, report):
     try:
         wait(page, "courierTrace.end.pos[2]<=-16100 || flightReport().screen!=='flying'", 240)
         s = page.evaluate("flightReport()")
-        require(s["screen"] == "flying" and s["mode"] == "career" and s["ruleset"] == 7 and
+        require(s["screen"] == "flying" and s["mode"] == "career" and s["ruleset"] == 8 and
                 s["quality"] == args.quality and s["player"] == booked and
                 not s["career"].get("action"), "Wrong flight or early settlement")
         report["approach"] = {k: s[k] for k in ("tick", "pos", "speed", "ruleset", "quality")}
@@ -168,6 +168,7 @@ def main():
     extra = parser.add_mutually_exclusive_group()
     extra.add_argument("--universal", action="store_true", help="Use synthetic controllers throughout a career")
     extra.add_argument("--rig", action="store_true", help="Calibrate a raw three-device rig, reload, and fly")
+    extra.add_argument("--shipyard", action="store_true", help="Fly a migrated captain through the Shipyard by controller")
     extra.add_argument("--planets", action="store_true", help="Compare the seven destination skies")
     extra.add_argument("--roam", action="store_true", help="Free hunt and dock away from the chosen marker")
     extra.add_argument("--freelance", action="store_true", help="Find and bank a discovery without a contract")
@@ -178,7 +179,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     viewport = {"width": 1920, "height": 1080} if args.hd else {"width": 1280, "height": 720}
-    scenario = next((n for n in ("backup", "patrol", "freelance", "roam", "planets", "universal", "rig") if getattr(args, n)), "career")
+    scenario = next((n for n in ("backup", "patrol", "freelance", "roam", "planets", "universal", "rig", "shipyard") if getattr(args, n)), "career")
     report = dict(status="FAIL", offline=True, viewport=viewport, quality=args.quality, errors=[],
                   inputs="Playwright mouse and keys, no state edits or clock control",
                   requestedHardware=args.hardware, unexpectedRequests=[], screenshots={}, checkpoints={})
@@ -220,6 +221,9 @@ def main():
                 if args.rig:
                     from smoke_rig import fly_rig
                     fly_rig(page, args, report)
+                elif args.shipyard:
+                    from smoke_shipyard import fly_shipyard
+                    fly_shipyard(page, args, report, OBSERVE)
                 elif args.universal:
                     from smoke_universal import fly_universal
                     fly_universal(page, args, report, OBSERVE)

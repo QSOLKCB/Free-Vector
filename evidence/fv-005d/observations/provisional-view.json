@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "scope": "Interim browser trial before the extended material table was wired in",
+  "zipSha256": "9b2ee46bcf4902586c2b9b082ff020cb7c77909e96b3ef0eca375ce5739be48b",
+  "firstError": "Cannot read properties of undefined (reading 'color')",
+  "correction": "Read the new projectile colours from ARSENAL. Check Lumen Thread in the packaged career and the six expanded lab presets."
+}

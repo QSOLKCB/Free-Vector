@@ -104,3 +104,7 @@ export function pilotLog(storage,locks=globalThis.navigator?.locks){
     }
   };
 }
+
+// The v2 journal uses exactly the same canonical command ordering, identity
+// generator and receipt construction. The v1 reader above remains available.
+export {command, execute, nonce};

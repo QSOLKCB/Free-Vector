@@ -1,0 +1,306 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "inputs": "Playwright range menus, synthetic fire and photo taps, camera controls",
+  "offline": true,
+  "renderer": "SwiftShader",
+  "screenshots": {
+    "chorus-swarm.jpg": "0269bf833e82b03f215c40f232110f5412910ef5fb786e7d0ddf67048dbab642",
+    "echo-prism.jpg": "4c88b136d3a34cdbf4b9815e111d597c3dd9fbeb402657a2b5117eb012746cc7",
+    "flux-breaker.jpg": "d9c1245ede25f9d0ba498e34b1729ccbc5d58440b01ec6c8e5b710dc0f2d4f0b",
+    "lumen-thread.jpg": "6218bcd8a24f4b17c2599b40c36b14b26d7637946e26b7a4e9556d80fab1d856",
+    "nova-bloom.jpg": "138e9833f5c9bfd27b733b14edd898561113fc6ca8bcd0c53897831ed186c64b",
+    "prism-fan.jpg": "12076013c579c1681257892845a4deb921f1dc8704fb05fb3422b999a8114818"
+  },
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 630,
+    "width": 1120
+  },
+  "weapons": {
+    "chorus-swarm": {
+      "ammo": 17,
+      "energy": 86.35000000000016,
+      "frozenSha256": "3d17b608a78f6bbc5a9de2351c14b299d25d7e6477c012be9a901fee4225deff",
+      "id": 11,
+      "observedTick": 201,
+      "projectiles": [
+        {
+          "follow": "arm:v1:lab-1",
+          "life": 360,
+          "pos": [
+            0,
+            425,
+            2669.0000000000127
+          ],
+          "power": 1,
+          "vel": [
+            0,
+            0,
+            -1290
+          ],
+          "weapon": 11
+        },
+        {
+          "follow": "arm:v1:lab-1",
+          "life": 360,
+          "pos": [
+            -17.635661923773032,
+            425,
+            2670.303592128499
+          ],
+          "power": 1,
+          "vel": [
+            17.077851831976517,
+            0,
+            -1289.886951239063
+          ],
+          "weapon": 11
+        },
+        {
+          "follow": "arm:v1:lab-1",
+          "life": 360,
+          "pos": [
+            17.635661923773032,
+            425,
+            2670.303592128499
+          ],
+          "power": 1,
+          "vel": [
+            -17.077851831976517,
+            0,
+            -1289.886951239063
+          ],
+          "weapon": 11
+        }
+      ],
+      "projectorHP": [
+        185,
+        200,
+        200
+      ],
+      "tick": 113
+    },
+    "echo-prism": {
+      "ammo": 25,
+      "energy": 80.75000000000003,
+      "frozenSha256": "592252b57090f93ac7603f47bbdb23de9ef8e98358c5f9df72bd3eec721abb91",
+      "id": 13,
+      "observedTick": 92,
+      "projectiles": [
+        {
+          "follow": null,
+          "life": 249,
+          "pos": [
+            0,
+            425,
+            2994.7916666666692
+          ],
+          "power": 1,
+          "vel": [
+            0,
+            0,
+            -1820
+          ],
+          "weapon": 13
+        }
+      ],
+      "projectorHP": [
+        190,
+        193,
+        200
+      ],
+      "tick": 16
+    },
+    "flux-breaker": {
+      "ammo": 43,
+      "energy": 99.35000000000005,
+      "frozenSha256": "272735849ecbe02872d7b9e5ac6c0c622f7116ad7cb5267a2f6e329189828e20",
+      "id": 10,
+      "observedTick": 137,
+      "projectiles": [
+        {
+          "follow": null,
+          "life": 190,
+          "pos": [
+            0,
+            425,
+            2917.2500000000055
+          ],
+          "power": 1,
+          "vel": [
+            0,
+            0,
+            -1480
+          ],
+          "weapon": 10
+        }
+      ],
+      "projectorHP": [
+        184,
+        200,
+        200
+      ],
+      "tick": 55
+    },
+    "lumen-thread": {
+      "ammo": 47,
+      "energy": 104.25000000000009,
+      "frozenSha256": "668e385b69b4c186e3d496a0460ee2ade38c41e4fb3eca8c3bca3d8ac3958a17",
+      "id": 9,
+      "observedTick": 55,
+      "projectiles": [
+        {
+          "follow": null,
+          "life": 149,
+          "pos": [
+            0,
+            425,
+            2603.2083333333353
+          ],
+          "power": 1,
+          "vel": [
+            0,
+            0,
+            -3600
+          ],
+          "weapon": 9
+        }
+      ],
+      "projectorHP": [
+        196,
+        200,
+        200
+      ],
+      "tick": 28
+    },
+    "nova-bloom": {
+      "ammo": 11,
+      "energy": 67.65000000000006,
+      "frozenSha256": "03c995d8e5d76c3aae72a45c96f7c8eea80345e31da5a79bf56e2bfdb8b3ab79",
+      "id": 12,
+      "observedTick": 179,
+      "projectiles": [
+        {
+          "follow": null,
+          "life": 156,
+          "pos": [
+            0,
+            425,
+            2984.5
+          ],
+          "power": 1,
+          "vel": [
+            0,
+            0,
+            -1000
+          ],
+          "weapon": 12
+        }
+      ],
+      "projectorHP": [
+        180,
+        187,
+        200
+      ],
+      "tick": 23
+    },
+    "prism-fan": {
+      "ammo": 63,
+      "energy": 111.75000000000014,
+      "frozenSha256": "46cccdf60b7b1d2e49621dcb293e91b025bc26fb08dfc83009f74b52e74740a1",
+      "id": 8,
+      "observedTick": 137,
+      "projectiles": [
+        {
+          "follow": null,
+          "life": 86,
+          "pos": [
+            0,
+            425,
+            2736.6249999999995
+          ],
+          "power": 1,
+          "vel": [
+            0,
+            0,
+            -1540
+          ],
+          "weapon": 8
+        },
+        {
+          "follow": null,
+          "life": 86,
+          "pos": [
+            -14.334420614967781,
+            425,
+            2736.9330477139342
+          ],
+          "power": 1,
+          "vel": [
+            -66.15886437677442,
+            0,
+            -1538.5782413203353
+          ],
+          "weapon": 8
+        },
+        {
+          "follow": null,
+          "life": 86,
+          "pos": [
+            14.334420614967781,
+            425,
+            2736.9330477139342
+          ],
+          "power": 1,
+          "vel": [
+            66.15886437677442,
+            0,
+            -1538.5782413203353
+          ],
+          "weapon": 8
+        },
+        {
+          "follow": null,
+          "life": 86,
+          "pos": [
+            -28.589803007922573,
+            425,
+            2737.852096807102
+          ],
+          "power": 1,
+          "vel": [
+            -131.95293695964273,
+            0,
+            -1534.3364762749156
+          ],
+          "weapon": 8
+        },
+        {
+          "follow": null,
+          "life": 86,
+          "pos": [
+            28.589803007922573,
+            425,
+            2737.852096807102
+          ],
+          "power": 1,
+          "vel": [
+            131.95293695964273,
+            0,
+            -1534.3364762749156
+          ],
+          "weapon": 8
+        }
+      ],
+      "projectorHP": [
+        194,
+        200,
+        200
+      ],
+      "tick": 48
+    }
+  },
+  "zipSha256": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51"
+}

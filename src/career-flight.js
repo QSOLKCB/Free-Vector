@@ -5,6 +5,7 @@ import { pendingCredits } from './career.js';
 import { nearestDiscovery, sweepDiscoveries } from './discoveries.js';
 import { obstacle } from './expedition.js';
 import { GEAR, HULLS, MAX_EVENTS } from './career-data.js';
+import { KITS, fitStats } from './fleet.js';
 import { ahead, call, distance, freeSky } from './director.js';
 import { supplyForFit } from './sorties.js';
 import { spawn } from './squadron.js';
@@ -61,6 +62,7 @@ export function cyclePort(g,port){
 
 function activity(g,previous){
   const leg=g.career,source=g.captain;
+  const expanded=source.version===2,sensor=g.fit?.sensor??1;
   if(!leg.departed&&distance(g.pos,PORTS[leg.from].pos)>600)leg.departed=true;
   function log(kind,subject,label){
     const id='v1/'+source.rev+'/'+kind+'/'+subject;
@@ -78,18 +80,18 @@ function activity(g,previous){
   }
   // Wreck rewards use the actual swept pickup event. Discovery fields
   // also require clear sight to their centre, including near portal mouths.
-  if(leg.events.length<MAX_EVENTS)for(const site of sweepDiscoveries(previous,g.pos,leg.known)){
+  if(leg.events.length<MAX_EVENTS)for(const site of sweepDiscoveries(previous,g.pos,leg.known,expanded)){
     if(obstacle(g,g.pos,site.pos)!==null)continue;
-    const label=site.gear?GEAR[site.gear].name+' kit':site.name;
+    const label=site.gear?(expanded?KITS:GEAR)[site.gear].name+' kit':site.name;
     if(!log(site.kind,site.id,label))continue;
     leg.known.push(site.id);
     if(g.waypoint?.discovery===site.id)g.waypoint=null;
     g.events.push({type:'discover',id:site.id,name:site.name,pos:site.pos.slice()});
   }
-  leg.signal=leg.events.length<MAX_EVENTS?nearestDiscovery(g.pos,leg.known):null;
+  leg.signal=leg.events.length<MAX_EVENTS?nearestDiscovery(g.pos,leg.known,2500*sensor,expanded):null;
   leg.wreck=null;
   for(const item of g.combat.pickups)if(item.wreck&&!item.taken&&
-      distance(item.pos,g.pos)<(leg.wreck?distance(leg.wreck.pos,g.pos):1800)){
+      distance(item.pos,g.pos)<(leg.wreck?distance(leg.wreck.pos,g.pos):1800*sensor)){
     leg.wreck={id:item.id,pos:item.pos,name:'Wreck salvage',radius:item.radius};
   }
 }
@@ -127,11 +129,19 @@ export function beginCareerFlight(g,p,to){
   const half=Math.atan2(-nose.x,-nose.z)/2;
   g.q=[0,Math.sin(half),0,Math.cos(half)];
   const c=g.combat;
-  c.mission='career:v1/'+(p.mission?.id??from+'/'+to);
-  c.airframe=p.hull==='kestrel'?c.airframe:'ship:v1:'+p.hull;
+  const expanded=p.version===2;
+  const frame=expanded?fitStats(p):HULLS[p.hull],kits=expanded?KITS:GEAR;
+  if(expanded){
+    g.fit=frame;
+    g.shield=frame.shield;
+    c.energy=frame.energy;
+    c.unlocked=Array(14).fill(false);
+  }
+  c.mission=(expanded?'career:v2/':'career:v1/')+(p.mission?.id??from+'/'+to);
+  c.airframe=p.hull==='kestrel'?c.airframe:(Object.hasOwn(HULLS,p.hull)?'ship:v1:':'ship:v2:')+p.hull;
   c.hull=p.hp;
-  c.maxHull=HULLS[p.hull].hp;
-  const fitted=p.equipment.map(id=>GEAR[id].weapon).filter(Boolean);
+  c.maxHull=frame.hp;
+  const fitted=p.equipment.map(id=>kits[id].weapon).filter(Boolean);
   c.fitted=fitted;
   for(const item of c.pickups)supplyForFit(item,fitted);
   c.unlocked=c.unlocked.map((_,i)=>i===1||fitted.includes(i));
@@ -149,7 +159,7 @@ export function beginCareerFlight(g,p,to){
     cleared:!mission||mission.kind==='courier',dock:gates.find(d=>d.port===to),gates,
     departed:false,events:[],known:p.discoveries.slice(),pending:0,
     field:assignment(mission,a,b,normal,length)};
-  g.living.title=HULLS[p.hull].name+' · '+(mission?.kind??'freelance');
+  g.living.title=frame.name+' · '+(mission?.kind??'freelance');
   if(mission?.kind==='patrol')patrol(g,nose);
   if(c.density!=='peaceful')freeSky(g,nose);
   task(g);

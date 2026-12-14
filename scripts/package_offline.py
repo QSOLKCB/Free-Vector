@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE UNIVERSAL PILOT   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE SHIPYARD   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
@@ -86,6 +86,14 @@ Meridian's ring and sell your cargo. Select Peaceful for quiet trading.
 Leaving a flight restores the last port. Export your logbook before moving
 the game, clearing site storage or changing browsers.
 
+First time in The Shipyard? Independent Pilot reads your previous logbook
+and saves the expanded fleet in a new slot. Logbook > Export v1 recovers
+your original checkpoint. Export save includes all new flights and orders.
+Use the same browser origin or import your logbook when changing locations.
+Compare trade-in with buying outright. Outright purchases park your old
+craft here with its fittings and remaining ammunition. Keep enough space
+on board for your cargo and courier freight. Stored hardware stays local.
+
 Choose The Underworld > Industrial Assault for a straight first pass. Hold
 Space to break the shutter and its defenders. Keep level along the lights.
 M opens the chart. Try free flight with Guided Training before a side shaft.
@@ -105,10 +113,10 @@ Listen for short radio calls and read the full transmission at the bottom.
 Free Flight starts on Frontier. Watch the radar for red patrols and blue cargo.
 Select Peaceful on the launch screen for a quiet exploration flight.
 Hostile and Warzone add more patrols. Watch your hull if your shields fail.
-Choose Training Academy to practise all seven systems in the Weapons Laboratory.
+Choose Training Academy to practise all thirteen systems in the Weapons Laboratory.
 Expeditions includes all original combat operations and exploration courses.
 Steer with the mouse or arrows. W/S change throttle, A/D roll and Shift boosts.
-Select primary with 1-7 or the wheel. Hold X and press 1-7 to set secondary.
+Select primary with 1-7 or cycle beyond 7 with the wheel. Hold X and press 1-7 to set secondary.
 Fire with left click or Space and right click or F. Hold a target in sight
 for the Hunter lock. Fly through the coloured rings to collect supplies.
 V changes camera. M opens the chart. Escape pauses and frees the mouse.

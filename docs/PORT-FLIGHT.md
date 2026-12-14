@@ -44,9 +44,9 @@ Survey and salvage have different flight paths. Both markers sit 44% along the d
 
 ## Handling and equipment
 
-Career ruleset 7 starts on the same Cinder Reach terrain and subterranean geometry as Free Flight. It reuses the [120 Hz handling](FLIGHT-MODEL.md), manual tunnel controls, sky director and swept spacecraft hull. Select fixed FV-004 or Classic Atmospheric before departure. The development Flight Laboratory cannot override a career flight. There is no automatic steering or speed change near ports.
+The original career uses ruleset 7. V2 uses ruleset 8. Both start on the same Cinder Reach terrain and subterranean geometry as Free Flight. Each reuses the [120 Hz handling](FLIGHT-MODEL.md), manual tunnel controls, sky director and swept spacecraft hull. Select fixed FV-004 or Classic Atmospheric before departure. The development Flight Laboratory cannot override a career flight. There is no automatic steering or speed change near ports.
 
-Kestrel 07, Swift and Atlas use the same flight envelope and silhouette. The Swift wears cyan with the number 24 and Atlas wears gold with 40. They differ in armour, cargo space and fitting tier. Your ship launches with its last docked hull integrity, fitted magazines and a fresh shield. Pulse Cannon is always available. An ordinary supply pickup for an uninstalled weapon becomes ammunition for fitted gear. Rare discoveries earn a separate dealer entitlement. Only a dockside transaction changes the fit. The inventory rule applies equally to caches placed at launch and those dropped in combat.
+Kestrel 07, Swift and Atlas retain their stock envelopes with distinct artwork. See [ruleset 8](FLEET-FLIGHT.md) for the expanded roster. The Swift wears cyan with the number 24 and Atlas wears gold with 40. They differ in armour, cargo space and fitting tier. Your ship launches with its last docked hull integrity, fitted magazines and a fresh shield. Pulse Cannon is always available. An ordinary supply pickup for an uninstalled weapon becomes ammunition for fitted gear. Rare discoveries earn a separate dealer entitlement. Only a dockside transaction changes the fit. The inventory rule applies equally to caches placed at launch and those dropped in combat.
 
 ## Flight to ledger
 
@@ -64,7 +64,7 @@ Run `bun test tests/career-flight.test.js`. Seed 49619 exercises all 42 ordered 
 For an optional patrol check, use a fresh extracted archive through the browser harness. Supply the ZIP and the path to your Chromium executable.
 
 ```sh
-uv run --no-project --with playwright==1.62.0 python scripts/smoke_career.py Free-Vector-v0.5.1-Offline.zip \
+uv run --no-project --with playwright==1.62.0 python scripts/smoke_career.py Free-Vector-v0.5.4-Offline.zip \
   --chromium /path/to/chromium --out patrol-review --quality classic --patrol
 ```
 
