@@ -83,7 +83,7 @@ def fly_universal(page, args, report, observe):
         pulse(0)
 
     def tab(name):
-        for _ in range(7):
+        for _ in range(8):
             if page.evaluate("document.querySelector('#port [aria-current=page]')?.dataset.tab") == name:
                 return
             pulse(5)
@@ -114,7 +114,7 @@ def fly_universal(page, args, report, observe):
         wait(page, "!document.querySelector('dialog[open]')")
 
     def log():
-        return page.evaluate("localStorage.getItem('fv.independent.v2')")
+        return page.evaluate("localStorage.getItem('fv.independent.v3')")
 
     wait(page, "!!window.flightReport && flightReport().screen==='home' && document.hasFocus()")
     page.evaluate(DRIVER)
@@ -170,7 +170,7 @@ def fly_universal(page, args, report, observe):
     send(buttons=[0], frames=5)
     wait(page, "flightReport().tick>30 && flightReport().screen==='flying'")
     launch = page.evaluate("flightReport()")
-    require(launch["mode"] == "career" and launch["planet"] == "outpost" and
+    require(launch["mode"] == "career" and launch["planet"] == "pad" and launch["worldId"] == "cinder" and
             launch["player"] == booked and launch["shots"] == 0 and launch["quality"] == args.quality,
             "Held launch button fired or changed the captain")
     report["transitions"]["launch"] = {k: launch[k] for k in ("tick", "shots", "planet", "quality")}
@@ -237,7 +237,7 @@ def fly_universal(page, args, report, observe):
             [entry["action"]["type"] for entry in entries] == ["buy", "accept", "flight", "sell", "hull", "equip"],
             "Unexpected transaction identities")
     confirm("#port-backup")
-    wait(page, "!!localStorage.getItem('fv.independent.v2.backup')")
+    wait(page, "!!localStorage.getItem('fv.independent.v3.backup')")
     require(log() == original, "Backup mutated active slot")
     confirm("#port-reset")
     fresh = captain("reset", 0)

@@ -1,6 +1,8 @@
-# The Shipyard · Independent Pilot v2
+# The Shipyard · Independent Pilot
 
 **Pick a job for your next ship.** At every concourse you can inspect the whole fleet, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
+
+The table lists Cinder Reach dealers. Each remote hub has its own stock. **System** lists the locations of parked hulls and stored kits. Carriers accept every hull in the roster with a legal personal load. Only the active hull travels. A vessel parked at Floe Exchange remains there when another vessel travels to Brimstone.
 
 | Ship | Manufacturer | Rank | Credits | Hull | Hold | Points | Mounts | Gear / shield tier | Cell | Dealers |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
@@ -14,6 +16,19 @@
 | Leviathan | Tern Industrial | 6 | 105,000 | 260 | 76 | 24 | 4 | 2 / 3 | 125 | Transfer Yard, Water Lab |
 | Wraith | Vector Forge | 7 | 158,000 | 154 | 12 | 24 | 4 | 3 / 3 | 180 | Vacant Works, Cinder Watch |
 | Sovereign | Bastion Works | 9 | 250,000 | 315 | 26 | 30 | 6 | 3 / 3 | 175 | Cinder Watch |
+
+## Beyond Cinder Reach
+
+| World | Dealers by location, in addition to Kestrel 07 at every port |
+| --- | --- |
+| Iskra | Floe Exchange sells Nomad. Polar Array sells Swift and Spectre. Blue Ice Cut sells Atlas. |
+| Vesper | Vitreous Quay sells Peregrine. Choir Mine sells Wraith. Lenticular sells Swift. |
+| Aurelia | Sundial sells Atlas and Leviathan. Heliostat Six sells Vindicator. Anvil Crossing sells Swift and Peregrine. |
+| Pelagos | Tidemark sells Nomad. Kelp Clinic sells Atlas and Swift. Deepwater Rig sells Leviathan. |
+| Brimstone | Kiln Anchorage sells Vindicator. Basalt Mill sells Sovereign. Vulcan Probe sells Leviathan and Atlas. |
+| Noctis | Far Signal sells Spectre. Umbra Works sells Wraith. Blue Shift sells Nomad and Peregrine. |
+
+Choose **Shipyard** to compare a model with the active vessel and check its rank and fitting requirements. **Outfitter** shows local equipment. V3 preserves existing loadouts, ammunition and fleet serials. The [route trials](../scripts/horizons-flight.js) include every model at each new port and a manual pass through each new facility.
 
 ## Three flights to try
 
@@ -33,10 +48,10 @@ Pulse is permanent. Each installed weapon uses one powered mount and some fittin
 
 ## Progression and scope
 
-Rank uses the highest verified v2 net worth, starting from the actual migrated checkpoint. Equipping or selling a ship does not take away a rank already earned. Cash still limits purchases. The opening courier payment and Swift exchange remain possible in one trip. The price curve gives the interceptor and explorer a place near the observed 37,180-credit checkpoint. One captain's history cannot establish typical earnings or justify a time gate. Compare the [four scripted routes](../evidence/fv-005d/progression.json) with live flights before changing the prices.
+Rank uses the highest verified fleet net worth, starting from the actual migrated checkpoint. Equipping or selling a ship does not take away a rank already earned. Cash still limits purchases. The opening courier payment and Swift exchange remain possible in one trip. The price curve gives the interceptor and explorer a place near the observed 37,180-credit checkpoint. One captain's history cannot establish typical earnings or justify a time gate. Compare the [four scripted routes](../evidence/fv-005d/progression.json) with live flights before changing the prices.
 
 The five manufacturers are local Free-Vector brands. The keys in [MAKERS](../src/fleet.js) are stable within the fleet catalogue. No relationship to a CorpoWars character or historical event is implied. These are atmospheric airframes with freight measured in hold units. A future schema can qualify a type for transatmospheric passage, orbital service, deep-space navigation or capital operations independently. No hull carries those permissions today. See [technology and source identities](SHIPYARD-SOURCES.md).
 
 ## Backups
 
-Open **Logbook → Export save** before changing browser or moving the extracted game. Import an old export through the same screen. If the game has already detected and upgraded your old captain, **Export v1** gives you the original checkpoint. [How migration, interruption and recovery work](CAREER-COMPATIBILITY.md).
+Open **Logbook → Export save** before changing browser or moving the extracted game. Import an old export through the same screen. If the game has already detected and upgraded your old captain, **Export original** gives you the original checkpoint. [How migration, interruption and recovery work](CAREER-COMPATIBILITY.md).

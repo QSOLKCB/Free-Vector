@@ -4,19 +4,9 @@ Select **Independent Pilot** on the title screen. A fresh captain starts on Cour
 
 ## Choose a sky
 
-Use **First bearing** or click a destination on the chart. The concourse shows the selected world. A booked contract selects its own route. Try **Transfer Yard** first to see the moons on a short flight, then set course for **Cinder Watch** to catch the eclipse.
+**System** is the departure board for seven planets. Every port accepts carrier bookings to the other six hubs. The selected destination shows the local relief, prices and terrain advisory. **Review passage** shows your current cargo, ship, fare and remaining credits. Cancel to stay put. Confirm to arrive docked and save the receipt. This is an abstract transfer. **First bearing** chooses a local flight on the same planet.
 
-| Choose this port | Launch world | Look for |
-| --- | --- | --- |
-| Courier Deck | [Cinder Reach](../evidence/planetary-skies/pad.jpg) | The original sunrise and ringed planet |
-| Meridian | [Iskra](../evidence/planetary-skies/outpost.jpg) | Green auroral curtains over icy peaks |
-| Transfer Yard | [Vesper](../evidence/planetary-skies/yard.jpg) | Two moons above violet shale |
-| Reach Observatory | [Aurelia](../evidence/planetary-skies/reach.jpg) | Two suns in ochre dust |
-| Water Lab | [Pelagos](../evidence/planetary-skies/pool.jpg) | A pale moon, green terraces and jade water |
-| Cinder Watch | [Brimstone](../evidence/planetary-skies/magma.jpg) | The exposed solar corona over basalt |
-| Vacant Works | [Noctis](../evidence/planetary-skies/ruin.jpg) | A diagonal band of stars over cobalt flats |
-
-You fly the atmospheric leg. All seven worlds use the same terrain, landmarks and discoveries. No orbital transfer is simulated. Your planet stays fixed while you steer or switch the target with **N** or **M**. If you divert, your actual docking ring still determines your payment and next starting port. To see another sky, choose its route on your next departure. Free Flight and the other modes retain their original appearance.
+Try **Market → Machine Parts** at Courier Deck. Load five, carry them to Iskra and compare immediate sale at Floe Exchange with flying on to Polar Array. A local flight advances the trading day, so check the bid again on arrival. Return to the port where you stored a ship or a kit to collect it. The [departure board](PLANETARY-NAVIGATION.md) lists all ports. The [field guide](PLANETARY-GEOGRAPHY.md) gives underground approach coordinates.
 
 ## Take off and roam
 
@@ -33,7 +23,7 @@ Try a survey from Courier Deck. Select **Reach Observatory**, take off and hold 
 | Fly through a survey signal | 1,100 cr |
 | Find a hidden equipment cache | One free fitting at any port with a compatible ship. If you already have the item installed or waiting, receive its trade-in value instead. |
 
-Use **Rumours** to browse reports from the seven ports. **Set bearing** points to the reporting port. The clues include landmarks and altitude. Each named site pays once, and successful visits appear on the chart after you dock. Look for five zones of discoveries across the Iron Plateau, Great Rift, Ashlands, Glass Desert and Verdant Basin.
+Use **Rumours** to browse reports from the current world’s ports. **Set bearing** points to the reporting port. The clues include landmarks and altitude. Each named site pays once, and successful visits appear on the chart after you dock. Look for five zones of discoveries across the Iron Plateau, Great Rift, Ashlands, Glass Desert and Verdant Basin.
 
 Your flight can record up to 64 rewards. The selected port's treasury limits its quoted payout. The port you actually dock at pays you and raises your reputation with its faction. Better standing can increase contract rates. **Return to port** in the pause menu restores the previous dock and discards all unsaved flight activity.
 
@@ -78,4 +68,4 @@ The Swift accepts any single weapon and has six mounts. Check the combined fitti
 
 Use a pointer, or **Tab** and **Shift+Tab** to move focus and **Enter** to activate a button. **Escape** returns to the title screen. With a browser-recognised standard gamepad, release buttons and centre sticks on entry or after changing tabs. Move up and down through controls using the D-pad or left stick. D-pad left and right change tabs, or change the selected value on a list. The bottom face button activates a button. The right face button or Start goes back. Shoulders also switch tabs while a selector has focus. Confirmations start on Cancel. Logbook offers one local backup and restore slot that works entirely with a controller. OS file pickers may still require a key or click. See the [controller guide](CONTROLLERS.md).
 
-The pilot uses one local slot per browser storage context. File URLs, different browsers and the HTTP edition can use different storage. If the port shows **Session only**, export before leaving the game. Keep an independent backup before using **Import** or **New pilot**. The game checks the receipt chain and rejects conflicting or older history for the same active captain. A v2 logbook holds up to 7,200 transactions subject to the 2.4 MB save limit. [Recover a v1 checkpoint](CAREER-COMPATIBILITY.md). Export and start another pilot if the logbook fills.
+The pilot uses one local slot per browser storage context. File URLs, different browsers and the HTTP edition can use different storage. If the port shows **Session only**, export before leaving the game. Keep an independent backup before using **Import** or **New pilot**. The game checks the receipt chain and rejects conflicting or older history for the same active captain. A v3 logbook holds up to 8,800 transactions subject to a 3 MB save limit. [Recover an older checkpoint](CAREER-COMPATIBILITY.md). Export and start another pilot if the logbook fills.

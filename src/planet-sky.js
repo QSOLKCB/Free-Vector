@@ -72,8 +72,19 @@ export const planetSky = `
       sky=moon(sky,d,vec3(.355,.26,1.),.157,accent,-.82);
       sky=moon(sky,d,vec3(.087,.226,1.),.058,vec3(.6,.89,1.),-.82);
     }else if(styleId==DUST){
-      sky+=star(d,vec3(-.32,.18,1.),.075,accent);
-      sky+=star(d,vec3(-.16,.24,1.),.027,vec3(.98,.61,.29));
+      vec3 primary=star(d,vec3(-.32,.18,1.),.075,accent);
+      vec3 secondary=star(d,vec3(-.16,.24,1.),.027,vec3(.98,.61,.29));
+      if(frontier){
+        // Preserve legible discs in Aurelia's bright yellow dust.
+        vec2 ridge=d.xz/(.32+y)+vec2(.003*time,0.);
+        float dust=textureLod(weather,ridge*.41,0.).r;
+        sky=mix(sky,zenith,.34*smoothstep(.015,.23,y));
+        sky+=.52*primary+.75*secondary;
+        sky+=vec3(.19,.104,.06)*dust*exp(-abs(y-.095)*23.);
+      }else{
+        sky+=primary;
+        sky+=secondary;
+      }
     }else if(styleId==LAGOON){
       sky=moon(sky,d,vec3(-.44,.35,1.),.228,accent,.73);
     }else if(styleId==ECLIPSE){

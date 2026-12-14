@@ -1,0 +1,18 @@
+{
+  "seeds": 1000,
+  "orders": 9000,
+  "refusals": 4000,
+  "transfers": 2000,
+  "arrivals": 2000,
+  "scheduled": 50000,
+  "worlds": {
+    "iskra": 167,
+    "vesper": 167,
+    "aurelia": 167,
+    "pelagos": 167,
+    "brimstone": 166,
+    "noctis": 166
+  },
+  "failures": [],
+  "status": "PASS"
+}

@@ -4,9 +4,21 @@
 
 Keep your old export. Migration and reopening a migrated captain require Web Crypto for SHA-256. Use the extracted file in a compatible desktop browser, HTTPS or the loopback HTTP server. An insecure HTTP LAN address can disable this API and cause verification to fail. The same browser and origin can read the old primary slot automatically. A file opened from a different folder may have different storage. If you see a fresh captain, choose **Independent Pilot → Logbook → Import file** and select the original export. Check credits, cargo, bookings and ship before flying. File pickers may need a click or key. Local backup and recovery also work with controller input.
 
-The first successful conversion writes a separate **fv.independent.v2** primary. It leaves **fv.independent.v1** intact. Subsequent launches open v2. Older game builds keep using the original slot, so separate play in both versions can create divergent histories. There is no automatic merge. Back up both and use separate browser profiles if you want to keep playing both.
+## Alien Horizons · v3
 
-**Export v1** recovers the original checkpoint of a migrated pilot, even after later v2 trades. **Export save** contains the current fleet, receipt history and migration record. A new v2 captain has no earlier v1 checkpoint. New hulls and transactions have no representation in the old game.
+1. Independent Pilot opens **fv.independent.v3** when present. On first use it checks **fv.independent.v2**, then **fv.independent.v1**. It creates a new pilot only if all three primaries are absent. Corrupt data goes to recovery. File import accepts canonical v1, v2 and v3 exports.
+2. The [new reader](../src/galactic-log.js) replays a prior captain under the [original](../src/pilot-log.js) and [Shipyard](../src/fleet-log.js) rules at the recorded boundaries. It retains the exact pilot ID and receipt order. Importing v1 applies the Shipyard upgrade before planetary expansion. Importing a v2 pilot with a v1 prefix keeps both cutovers.
+3. The source ID, revision count, original SHA-256 and expanded state SHA-256 form the expansion record. An old checkpoint is reconstructed from its prefix for **Export original**. A v1 input recovers v1. A v2 input recovers the exact v2 document including its earlier migration, if any. **Export save** includes new orders too. No browser slot is needed to reconstruct either export from the new one.
+4. All legacy station names and IDs keep their original Cinder Reach meanings, including parked vessels and lockers. The old destination sky never proves a journey. Personal balances, ammunition, bookings, freight, stock, treasuries and service history carry forward. New supplies and 18 station treasuries enter once through the [opening endowment](ECONOMY.md). The captain receives no grant.
+5. After replay, the entire canonical export must match the supplied bytes. Treat these documents as offline replay evidence. A person able to write a completely new valid command history can also recalculate its digests. This is no anti-cheat service.
+6. A booking is one captain ID and expected revision, followed by one durable write. Cancellation before confirmation has no effect. A failed write leaves the pilot, cargo and fare at origin. A successful write restores at destination even after a crash. Repeating the same order at the same revision returns the saved receipt. Reusing the revision with another destination fails.
+7. Keep one active window. The game queues writes within a tab, uses Web Locks when available and checks the latest bytes before publication. Without browser locks two concurrent processes cannot be guaranteed serializable. Older builds keep their own primary slots. There is no automatic merging. A conflicting prefix or a rollback for the same current captain is rejected. Export before replacing a captain or clearing storage.
+
+V3 allows at most 8,800 receipts and 3,000,000 UTF-8 bytes, including earlier receipts. It reserves 24,000 bytes for flight settlement. Browser quotas can be smaller, especially when retaining v1 and v2 copies. If a save fails, keep the original, free space or use a separate profile and import an export. The earlier slots remain intact. The local backup command also checks historic backup slots if the new one is empty.
+
+## Shipyard history · v2
+
+The old v2 primary and v1 reader remain available for replay. The following limits and checks describe that earlier boundary.
 
 ## What is checked
 
@@ -21,8 +33,8 @@ The [entry-count boundary check](../scripts/fleet-endurance.js) moves a full v1 
 ## Reproduce
 
 ~~~sh
-bun test tests/fleet-log.test.js tests/shipyard-corpus.test.js
-bun scripts/migrate-pilot.js /path/to/original.json /path/to/new-copy.json
+bun test tests/galactic-log.test.js tests/fleet-log.test.js tests/shipyard-corpus.test.js
+bun scripts/expand-pilot.js /path/to/prior-export.json /path/to/new-copy.json
 ~~~
 
-The optional offline converter refuses an existing output, replays both versions, checks recovery of the exact source bytes and prints the migration and export hashes. Do not commit private pilot files. See [v0.5.1](../evidence/fv-005d/upgrade1/upgrade.json), [v0.5.2](../evidence/fv-005d/upgrade2/upgrade.json) and [v0.5.3](../evidence/fv-005d/upgrade3/upgrade.json) for packaged in-place upgrade probes. Each originates in the older executable with a purchased good and an active courier contract. The probe verifies the checkpoint, source bytes, actual Export v1 download and an uncommitted launch in v0.5.4.
+The optional offline converter refuses an existing output, replays the source and expanded versions, checks recovery of the exact source bytes and prints the migration and export hashes. Do not commit private pilot files. See [v0.5.1](../evidence/fv-005d/upgrade1/upgrade.json), [v0.5.2](../evidence/fv-005d/upgrade2/upgrade.json) and [v0.5.3](../evidence/fv-005d/upgrade3/upgrade.json) for packaged in-place upgrade probes. Each originates in the older executable with a purchased good and an active courier contract. The probe verifies the checkpoint, source bytes, actual Export v1 download and an uncommitted launch in v0.5.4.

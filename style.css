@@ -205,7 +205,7 @@ output{min-width:42px;text-align:right}
 .pd-mast h2 span{font:700 .49em Arial;letter-spacing:.04em;color:#adc7d6;white-space:nowrap;vertical-align:.15em}
 .pd-stats{margin-left:auto;gap:clamp(10px,2.5vw,40px);margin-right:12px}
 #port .pd-stats .pd-label,#port .pd-trace .pd-label{color:#9ab7c6}
-.pd-tabs{display:grid;grid-template-columns:repeat(7,1fr);background:#04151fe8;border-block:1px solid var(--line)}
+.pd-tabs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:#04151fe8;border-block:1px solid var(--line)}
 #port .pd-tabs button{min-height:50px;border:0;border-bottom:3px solid transparent;color:#b6cedb;background:transparent;white-space:nowrap;padding:3px 4px 0}
 #port .pd-tabs button:is(:hover,:focus-visible){background:#22404e80;color:white}
 #port button[aria-current="page"]{color:white;border-bottom-color:var(--hot);background:linear-gradient(transparent,#ff6b3920)}
@@ -240,6 +240,19 @@ output{min-width:42px;text-align:right}
 .pd-hold{display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;color:#cadce4;padding-top:14px;border-top:1px solid var(--line)}
 .pd-hold.pd-row{justify-content:start}
 .pd-hold.pd-row span:last-child{margin-left:auto}
+.pd-network{
+  display:block;width:100%;color:#d4e9f1;font:bold 15px Arial,sans-serif;
+  background:radial-gradient(ellipse at 28% -110%,#3689a785,transparent 71%),
+    radial-gradient(ellipse at 83% 160%,#60388866,transparent 58%),#051422;
+  border-block:1px solid var(--line)
+}
+.pd-network [data-destination]{cursor:pointer}
+.pd-network [data-destination]:hover{color:#ffc794}
+.pd-network [data-destination]:hover circle{stroke:#fff}
+.pd-system .pd-call .pd-row{gap:4px}
+.pd-system .pd-courseplan{min-width:0}
+.pd-system .pd-courseplan>div>strong+p{margin-top:5px!important}
+#port .pd-tabs #port-tab-system:not([aria-current]){color:var(--ice)}
 .pd-title{color:#cce0eb}
 .pd-title strong{color:white}
 .pd-title p{margin-top:4px!important}
@@ -263,6 +276,10 @@ output{min-width:42px;text-align:right}
 @media(max-height:800px){
   #port{padding-block:8px}
   .pd-mast{padding-block:13px}
+  .pd-system{grid-template-columns:1fr 1fr}
+  .pd-deck:has(.pd-system) .pd-body{gap:7px;padding-block:8px}
+  .pd-deck:has(.pd-system) #port-message{padding-block:7px}
+  .pd-deck:has(.pd-system) .pd-hold{padding-top:8px}
   .pd-mast h2{font-size:28px}
   .pd-world{min-height:76px}
   .pd-world>div{padding-block:7px}
@@ -276,6 +293,10 @@ output{min-width:42px;text-align:right}
 }
 @media(max-height:720px){
   .pd-deck{max-width:990px}
+  .pd-deck:has(.pd-system) .pd-mast{padding-block:9px}
+  .pd-system .pd-trace{padding-block:6px}
+  .pd-system .pd-world{min-height:66px}
+  .pd-system .pd-world>div{padding-block:2px}
 }
 @media(min-width:761px) and (max-width:1100px){
   .pd-mast h2 span{display:block;font-size:12px;margin-top:4px}
@@ -303,8 +324,11 @@ output{min-width:42px;text-align:right}
   .pd-inline{grid-template-columns:1fr 1.1fr}
   #port select{min-width:0}
   .pd-plot{max-width:500px;justify-self:center}
+  .pd-network{display:none}
+  .pd-system .pd-plot{order:2}
 }
-.pd-links{justify-content:flex-start;gap:9px}
+.pd-links{justify-content:flex-start;gap:7px}
+#port .pd-links button{padding:0 9px}
 .pd-rates{padding-inline:5px}
 #port .pd-rates strong{font-size:1.05em;color:#fff5ea}
 #port td em{display:block;font:400 .88em/1.25 Arial,sans-serif;color:#abc7d6;margin-top:2px}

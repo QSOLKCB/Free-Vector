@@ -67,7 +67,36 @@ export async function restoreFleet(raw){
   }catch{invalid();}
 }
 
+// Rebuild the exact v2 prefix of a v3 export, including any v1 boundary.
+// Verification against the v2 reader and the original digest follows in v3.
+export function fleetPrefix({id,seed,migration,entries},end){
+  if(!Number.isSafeInteger(end)||end<0||end>MAX_ENTRIES||end>entries.length)invalid();
+  const log=create(id,seed);
+  if(migration){
+    const old=restoreLog(sourceJournal({id,seed,migration,entries}));
+    if(old.entries.length>end)invalid();
+    log.migration=migration;
+    log.entries=old.entries;
+    log.player=upgradePilot(old.player);
+  }
+  replay(log,entries,end);
+  return JSON.stringify(log);
+}
+
 export function fleetLog(storage,locks=globalThis.navigator?.locks){
+  return journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,restore:restoreFleet,previous:[PREVIOUS]});
+}
+
+// One shared publication protocol. Readers and migration boundaries are
+// versioned separately, including the choice of eligible earlier slots.
+export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,restore,previous,compatible=()=>true}){
+  function prior(){
+    for(const key of previous){
+      const value=storage?.getItem(key);
+      if(value!=null)return value;
+    }
+    return null;
+  }
   let raw=null,current=null,legacy=null,queue=Promise.resolve();
   // Queue in-process work even without Web Locks. Recheck the stored bytes
   // after async prefix hashing, just before each single atomic write.
@@ -103,12 +132,12 @@ export function fleetLog(storage,locks=globalThis.navigator?.locks){
         current=null;
         legacy=null;
         if(raw===null){
-          legacy=storage?.getItem(PREVIOUS)??null;
-          const next=legacy===null?create(nonce(),seed):await restoreFleet(legacy);
-          if((storage?.getItem(PREVIOUS)??null)!==legacy)throw Error('Original logbook changed. Reopen Independent Pilot.');
+          legacy=prior();
+          const next=legacy===null?create(nonce(),seed):await restore(legacy);
+          if(prior()!==legacy)throw Error('Original logbook changed. Reopen Independent Pilot.');
           write(next);
         }else{
-          const opened=await restoreFleet(raw);
+          const opened=await restore(raw);
           if(raw!==JSON.stringify(opened))invalid();
           assertCurrent();
           current=opened;
@@ -118,12 +147,12 @@ export function fleetLog(storage,locks=globalThis.navigator?.locks){
     reset(seed){return locked(()=>write(create(nonce(),seed)));},
     restore(value){
       return locked(async()=>{
-        const saved=await restoreFleet(value);
+        const saved=await restore(value);
         if(current?.id===saved.id){
           const prefix=current.migration?.through??0, incoming=saved.migration?.through??0;
           // A later v1 export may extend a pure imported prefix. Once any
           // v2 order exists the ruleset switch must stay at the same point.
-          if(current.seed!==saved.seed||incoming<prefix||(current.migration&&!saved.migration)||
+          if(!compatible(current,saved)||current.seed!==saved.seed||incoming<prefix||(current.migration&&!saved.migration)||
              (current.entries.length>prefix&&incoming!==prefix)||
              current.entries.some((e,i)=>!same(e,saved.entries[i])))
             throw Error('This copy is older or conflicts with this captain’s history.');

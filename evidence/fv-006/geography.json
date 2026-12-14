@@ -1,0 +1,261 @@
+{
+  "status": "PASS",
+  "runtime": "Bun 1.4.5",
+  "scope": "CPU terrain and physical solids. No rendering.",
+  "seedFirst": 0,
+  "seedLast": 1007,
+  "cases": 1008,
+  "seamVertices": 33264,
+  "rayComparisons": 1008,
+  "directedLanes": 11232,
+  "portalLinks": 6912,
+  "elapsedMs": 80737,
+  "maxRssKiB": 128872,
+  "worlds": [
+    {
+      "generation": "surface:v1/cinder",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 86,
+      "clear": 58,
+      "directedLanes": 6048,
+      "portalLinks": 3168,
+      "landmarks": 42624,
+      "peakCacheBytes": 2174976,
+      "peakSolids": 10976,
+      "atlasAndExcavationMs": {
+        "median": 54.085,
+        "p95": 95.605,
+        "max": 150.897
+      },
+      "twoTileMs": {
+        "median": 0.662,
+        "p95": 5.37,
+        "max": 17.097
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 8.77,
+        "meanM": 466,
+        "maxM": 1702,
+        "terrainSha256": "2a7e8207ae3bfa6c3df1140cd54e6eca61fbecd7b4b275407f4e53f4db2c3cbf"
+      },
+      "tilesSitesContactsSha256": "27841e52d42d05bf064f25d682ac1f96564c095c55c551344bfdeb2f37a259e1"
+    },
+    {
+      "generation": "surface:v1/iskra",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 90,
+      "clear": 54,
+      "directedLanes": 864,
+      "portalLinks": 576,
+      "landmarks": 41924,
+      "peakCacheBytes": 1347584,
+      "peakSolids": 6636,
+      "atlasAndExcavationMs": {
+        "median": 22.266,
+        "p95": 45.169,
+        "max": 151.236
+      },
+      "twoTileMs": {
+        "median": 0.357,
+        "p95": 0.811,
+        "max": 10.417
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 10.52,
+        "meanM": 667,
+        "maxM": 1780,
+        "terrainSha256": "52653b06ee35c1952f87fab07c6535af3c7c2d19f53d1720bfb81dbc1e93211c"
+      },
+      "tilesSitesContactsSha256": "942bd98f1b20e9e627dcca77cb0e6e8bc8bd284f773d7ed3302dd7342a631e26"
+    },
+    {
+      "generation": "surface:v1/vesper",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 94,
+      "clear": 50,
+      "directedLanes": 864,
+      "portalLinks": 576,
+      "landmarks": 41921,
+      "peakCacheBytes": 1495040,
+      "peakSolids": 6230,
+      "atlasAndExcavationMs": {
+        "median": 23.935,
+        "p95": 51.687,
+        "max": 86.776
+      },
+      "twoTileMs": {
+        "median": 0.432,
+        "p95": 1.579,
+        "max": 17.399
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 0,
+        "meanM": 726,
+        "maxM": 1599,
+        "terrainSha256": "49cfc1a692fe05234580a279b39cb7a420f6f9b808f692a99dc6b089badac27b"
+      },
+      "tilesSitesContactsSha256": "cdaef4fe72a661d79ee29194569de437ab64492231b838240b285aae41b88388"
+    },
+    {
+      "generation": "surface:v1/aurelia",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 89,
+      "clear": 55,
+      "directedLanes": 864,
+      "portalLinks": 864,
+      "landmarks": 41891,
+      "peakCacheBytes": 1503232,
+      "peakSolids": 9354,
+      "atlasAndExcavationMs": {
+        "median": 26.125,
+        "p95": 56.044,
+        "max": 92.515
+      },
+      "twoTileMs": {
+        "median": 0.386,
+        "p95": 0.798,
+        "max": 10.289
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 0,
+        "meanM": 547,
+        "maxM": 1424,
+        "terrainSha256": "b668617a999497215bca5a7156a7b13f16a0dd8898f16bd284b6ebd0ddb28904"
+      },
+      "tilesSitesContactsSha256": "f6be2b0a416d4f1639737e9807785e1ca61e83adffa5c54535e70659322ed934"
+    },
+    {
+      "generation": "surface:v1/pelagos",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 92,
+      "clear": 52,
+      "directedLanes": 864,
+      "portalLinks": 576,
+      "landmarks": 41958,
+      "peakCacheBytes": 1363968,
+      "peakSolids": 8134,
+      "atlasAndExcavationMs": {
+        "median": 24.421,
+        "p95": 48.87,
+        "max": 104.088
+      },
+      "twoTileMs": {
+        "median": 0.427,
+        "p95": 0.684,
+        "max": 4.645
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 58.01,
+        "meanM": 228,
+        "maxM": 1473,
+        "terrainSha256": "442c3b9ff50a5b5d6c713e62c7effa98df92b30fadd7939b9d45176a6b81ef31"
+      },
+      "tilesSitesContactsSha256": "ee3a5f4c7125568e55426c3ba1bc30e013a02ecb4282982ce908accf9207f06a"
+    },
+    {
+      "generation": "surface:v1/brimstone",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 94,
+      "clear": 50,
+      "directedLanes": 864,
+      "portalLinks": 576,
+      "landmarks": 41944,
+      "peakCacheBytes": 1351680,
+      "peakSolids": 7068,
+      "atlasAndExcavationMs": {
+        "median": 25.855,
+        "p95": 59.458,
+        "max": 96.684
+      },
+      "twoTileMs": {
+        "median": 0.477,
+        "p95": 1.469,
+        "max": 13.461
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 18.88,
+        "meanM": 453,
+        "maxM": 1780,
+        "terrainSha256": "6d9646773078eb30b63b542b7f1b5196c9e97db7a72c69942ab52c7d3d1a9e54"
+      },
+      "tilesSitesContactsSha256": "1fce6ce96fec24185c8e7b6ae7c76f430e3519ed9d08ec34bab268f7878cb4c1"
+    },
+    {
+      "generation": "surface:v1/noctis",
+      "worlds": 144,
+      "seams": 144,
+      "vertices": 4752,
+      "orders": 144,
+      "evictions": 144,
+      "rays": 144,
+      "hits": 95,
+      "clear": 49,
+      "directedLanes": 864,
+      "portalLinks": 576,
+      "landmarks": 42004,
+      "peakCacheBytes": 1372160,
+      "peakSolids": 6009,
+      "atlasAndExcavationMs": {
+        "median": 20.051,
+        "p95": 43.458,
+        "max": 137.158
+      },
+      "twoTileMs": {
+        "median": 0.424,
+        "p95": 1.148,
+        "max": 6.466
+      },
+      "profile": {
+        "seed": 49619,
+        "stepM": 1000,
+        "seaPct": 1.1,
+        "meanM": 409,
+        "maxM": 1505,
+        "terrainSha256": "5690acec728ac77bc6cc9fb475e04e35818b5f455da18dc3d93e099c42bb0605"
+      },
+      "tilesSitesContactsSha256": "566e08e514382f65167337ce89fd1c20b9fc2c918ab74985a037c8135325873b"
+    }
+  ]
+}

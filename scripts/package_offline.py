@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE SHIPYARD   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   ALIEN HORIZONS   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
@@ -73,9 +73,10 @@ each binding before flight. Physical support depends on the browser and OS.
 Export profiles separately from logbooks. The local backup and restore
 commands in Logbook work without the operating system file picker.
 
-Independent Pilot now previews a planet for each route. Try Meridian for
-Iskra’s aurora or Vacant Works for the Noctis night sky. Your initial
-bearing sets the planet for this flight. Diversions only move the marker.
+Tour the frontier from Independent Pilot > System. Book a carrier to Iskra,
+launch for Polar Array to scan the Ice lens station, then sell Machine
+Parts and take Water Ice to Aurelia. Carriers take your active ship and
+personal cargo. Finish or abandon local contracts before changing worlds.
 
 Independent Pilot starts at Courier Deck. Fly without a contract to collect
 bounties, salvage, survey readings and rare equipment. Look under Rumours
@@ -86,8 +87,8 @@ Meridian's ring and sell your cargo. Select Peaceful for quiet trading.
 Leaving a flight restores the last port. Export your logbook before moving
 the game, clearing site storage or changing browsers.
 
-First time in The Shipyard? Independent Pilot reads your previous logbook
-and saves the expanded fleet in a new slot. Logbook > Export v1 recovers
+Visiting Alien Horizons? Independent Pilot reads your previous logbook
+and saves the expanded fleet in a new slot. Logbook > Export original recovers
 your original checkpoint. Export save includes all new flights and orders.
 Use the same browser origin or import your logbook when changing locations.
 Compare trade-in with buying outright. Outright purchases park your old

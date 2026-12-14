@@ -1,0 +1,1221 @@
+{
+  "checkpoints": {
+    "aurelia": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 14125,
+      "day": 9,
+      "discoveries": [
+        "prism-case",
+        "iskra-relay"
+      ],
+      "equipment": [
+        "flare",
+        "radiator"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 32,
+      "station": "aurelia1",
+      "stats": {
+        "bounties": 37,
+        "caches": 1,
+        "earned": 46428,
+        "flights": 9,
+        "freelance": 25110,
+        "kills": 37,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 23,
+        "surveys": 1,
+        "trades": 97
+      },
+      "vessel": "airframe:v2/22",
+      "world": "aurelia"
+    },
+    "aurelia2": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 15675,
+      "day": 10,
+      "discoveries": [
+        "prism-case",
+        "iskra-relay",
+        "aurelia-relay"
+      ],
+      "equipment": [
+        "flare",
+        "radiator"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 33,
+      "station": "aurelia2",
+      "stats": {
+        "bounties": 38,
+        "caches": 1,
+        "earned": 47978,
+        "flights": 10,
+        "freelance": 26660,
+        "kills": 38,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 23,
+        "surveys": 2,
+        "trades": 97
+      },
+      "vessel": "airframe:v2/22",
+      "world": "aurelia"
+    },
+    "fitted": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 14245,
+      "day": 9,
+      "discoveries": [
+        "prism-case",
+        "iskra-relay"
+      ],
+      "equipment": [
+        "flare",
+        "radiator"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 31,
+      "station": "iskra2",
+      "stats": {
+        "bounties": 37,
+        "caches": 1,
+        "earned": 46428,
+        "flights": 9,
+        "freelance": 25110,
+        "kills": 37,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 23,
+        "surveys": 1,
+        "trades": 97
+      },
+      "vessel": "airframe:v2/22",
+      "world": "iskra"
+    },
+    "iskra": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {
+        "machinery": 5
+      },
+      "credits": 11735,
+      "day": 8,
+      "discoveries": [
+        "prism-case"
+      ],
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 28,
+      "station": "iskra1",
+      "stats": {
+        "bounties": 36,
+        "caches": 1,
+        "earned": 41718,
+        "flights": 8,
+        "freelance": 23240,
+        "kills": 36,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 22,
+        "surveys": 0,
+        "trades": 92
+      },
+      "vessel": "airframe:v2/22",
+      "world": "iskra"
+    },
+    "iskra2": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {
+        "machinery": 5
+      },
+      "credits": 13605,
+      "day": 9,
+      "discoveries": [
+        "prism-case",
+        "iskra-relay"
+      ],
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 29,
+      "station": "iskra2",
+      "stats": {
+        "bounties": 37,
+        "caches": 1,
+        "earned": 43588,
+        "flights": 9,
+        "freelance": 25110,
+        "kills": 37,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 23,
+        "surveys": 1,
+        "trades": 92
+      },
+      "vessel": "airframe:v2/22",
+      "world": "iskra"
+    },
+    "loaded": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {
+        "machinery": 5
+      },
+      "credits": 11855,
+      "day": 8,
+      "discoveries": [
+        "prism-case"
+      ],
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 27,
+      "station": "pad",
+      "stats": {
+        "bounties": 36,
+        "caches": 1,
+        "earned": 41718,
+        "flights": 8,
+        "freelance": 23240,
+        "kills": 36,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 22,
+        "surveys": 0,
+        "trades": 92
+      },
+      "vessel": "airframe:v2/22",
+      "world": "cinder"
+    },
+    "migrated": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 9480,
+      "day": 7,
+      "discoveries": [],
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [],
+      "rev": 25,
+      "station": "ruin",
+      "stats": {
+        "bounties": 31,
+        "caches": 0,
+        "earned": 38828,
+        "flights": 7,
+        "freelance": 20350,
+        "kills": 31,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 20,
+        "surveys": 0,
+        "trades": 92
+      },
+      "vessel": "airframe:v2/22",
+      "world": "cinder"
+    },
+    "pad": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 12370,
+      "day": 8,
+      "discoveries": [
+        "prism-case"
+      ],
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 26,
+      "station": "pad",
+      "stats": {
+        "bounties": 36,
+        "caches": 1,
+        "earned": 41718,
+        "flights": 8,
+        "freelance": 23240,
+        "kills": 36,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 22,
+        "surveys": 0,
+        "trades": 92
+      },
+      "vessel": "airframe:v2/22",
+      "world": "cinder"
+    },
+    "restored": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 15675,
+      "day": 10,
+      "discoveries": [
+        "prism-case",
+        "iskra-relay",
+        "aurelia-relay"
+      ],
+      "equipment": [
+        "flare",
+        "radiator"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 33,
+      "station": "aurelia2",
+      "stats": {
+        "bounties": 38,
+        "caches": 1,
+        "earned": 47978,
+        "flights": 10,
+        "freelance": 26660,
+        "kills": 38,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 23,
+        "surveys": 2,
+        "trades": 97
+      },
+      "vessel": "airframe:v2/22",
+      "world": "aurelia"
+    },
+    "sold": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        48,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cargo": {},
+      "credits": 16445,
+      "day": 9,
+      "discoveries": [
+        "prism-case",
+        "iskra-relay"
+      ],
+      "equipment": [
+        "flare"
+      ],
+      "hangar": [
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "equipment": [
+            "fusion"
+          ],
+          "hp": 100,
+          "hull": "kestrel",
+          "station": "ruin",
+          "vessel": "airframe:v2/21"
+        }
+      ],
+      "hp": 112,
+      "hull": "peregrine",
+      "locker": [
+        {
+          "ammo": 30,
+          "id": "fusion",
+          "station": "ruin"
+        }
+      ],
+      "recovered": [
+        "prism"
+      ],
+      "rev": 30,
+      "station": "iskra2",
+      "stats": {
+        "bounties": 37,
+        "caches": 1,
+        "earned": 46428,
+        "flights": 9,
+        "freelance": 25110,
+        "kills": 37,
+        "losses": 0,
+        "missions": 0,
+        "salvage": 23,
+        "surveys": 1,
+        "trades": 97
+      },
+      "vessel": "airframe:v2/22",
+      "world": "iskra"
+    }
+  },
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "inputs": "Synthetic Gamepad API, Enter for file picker, v2 fixture before launch",
+  "legs": {
+    "aurelia": {
+      "action": {
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        "events": [
+          {
+            "id": "v1/32/bounty/wing:v1:49619/aurelia/rift/1/D0",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/32/survey/aurelia-relay",
+            "kind": "survey"
+          }
+        ],
+        "hp": 112,
+        "kills": 1,
+        "lost": false,
+        "proof": null,
+        "ticks": 1647,
+        "to": "aurelia2",
+        "type": "flight"
+      },
+      "contact": {
+        "clearance": 2506.1913902627016,
+        "events": [
+          {
+            "id": "v1/32/bounty/wing:v1:49619/aurelia/rift/1/D0",
+            "kind": "bounty"
+          }
+        ],
+        "pos": [
+          4662.6783661694135,
+          2700,
+          -5706.121407072944
+        ],
+        "region": "iron",
+        "shots": 3,
+        "speed": 641.2913207547166,
+        "tick": 139,
+        "worldId": "aurelia"
+      },
+      "discontinuities": 0,
+      "end": {
+        "pos": [
+          11672.402916112771,
+          2700,
+          -7100.477981960601
+        ],
+        "speed": 725.4,
+        "status": "won",
+        "tick": 1647
+      },
+      "maxStep": 181.34999999998988,
+      "maxTicks": 30,
+      "samples": 93,
+      "start": {
+        "pos": [
+          4280,
+          2700,
+          -5630
+        ],
+        "speed": 155,
+        "status": "flying",
+        "tick": 0
+      }
+    },
+    "cinder": {
+      "action": {
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        "events": [
+          {
+            "id": "v1/25/cache/prism-case",
+            "kind": "cache"
+          },
+          {
+            "id": "v1/25/bounty/wing:v1:49619/glass/2/D0",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/25/bounty/wing:v1:49619/glass/3/D0",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/25/salvage/wreck:wing:v1:49619/glass/3/D0",
+            "kind": "salvage"
+          },
+          {
+            "id": "v1/25/bounty/wing:v1:49619/iron/4/D0",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/25/bounty/wing:v1:49619/iron/5/D0",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/25/bounty/wing:v1:49619/iron/5/D1",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/25/salvage/wreck:wing:v1:49619/iron/5/D0",
+            "kind": "salvage"
+          }
+        ],
+        "hp": 112,
+        "kills": 5,
+        "lost": false,
+        "proof": null,
+        "ticks": 5361,
+        "to": "pad",
+        "type": "flight"
+      },
+      "contact": {
+        "clearance": 2097.910740490415,
+        "events": [
+          {
+            "id": "v1/25/cache/prism-case",
+            "kind": "cache"
+          }
+        ],
+        "pos": [
+          15488.12065137804,
+          2270,
+          10890.866318511666
+        ],
+        "region": "glass",
+        "shots": 10,
+        "speed": 725.4,
+        "tick": 324,
+        "worldId": "cinder"
+      },
+      "discontinuities": 0,
+      "end": {
+        "pos": [
+          14539.857786292969,
+          2270,
+          -10703.238529967284
+        ],
+        "speed": 725.4,
+        "status": "won",
+        "tick": 5361
+      },
+      "maxStep": 181.35000000000258,
+      "maxTicks": 30,
+      "samples": 237,
+      "start": {
+        "pos": [
+          15550,
+          2270,
+          12300
+        ],
+        "speed": 155,
+        "status": "flying",
+        "tick": 0
+      }
+    },
+    "iskra": {
+      "action": {
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          48,
+          0,
+          0,
+          0,
+          0
+        ],
+        "events": [
+          {
+            "id": "v1/28/survey/iskra-relay",
+            "kind": "survey"
+          },
+          {
+            "id": "v1/28/bounty/wing:v1:49619/iskra/ash/2/D0",
+            "kind": "bounty"
+          },
+          {
+            "id": "v1/28/salvage/wreck:wing:v1:49619/iskra/ash/2/D0",
+            "kind": "salvage"
+          }
+        ],
+        "hp": 112,
+        "kills": 1,
+        "lost": false,
+        "proof": null,
+        "ticks": 1783,
+        "to": "iskra2",
+        "type": "flight"
+      },
+      "contact": {
+        "clearance": 1869.8044430051154,
+        "events": [
+          {
+            "id": "v1/28/survey/iskra-relay",
+            "kind": "survey"
+          }
+        ],
+        "pos": [
+          -3053.2975592833645,
+          2700,
+          -5222.970642707182
+        ],
+        "region": "rift",
+        "shots": 10,
+        "speed": 725.4,
+        "tick": 393,
+        "worldId": "iskra"
+      },
+      "discontinuities": 0,
+      "end": {
+        "pos": [
+          -7910.414255535654,
+          2700,
+          -9430.358841255444
+        ],
+        "speed": 637.9800000000017,
+        "status": "won",
+        "tick": 1783
+      },
+      "maxStep": 181.35000000001037,
+      "maxTicks": 30,
+      "samples": 73,
+      "start": {
+        "pos": [
+          -1780,
+          2700,
+          -4120
+        ],
+        "speed": 155,
+        "status": "flying",
+        "tick": 0
+      }
+    }
+  },
+  "migration": {
+    "operation": "horizons:v2-to-v3",
+    "source": "fv.independent.v2",
+    "sourceSha256": "2f5c36ae0294eff11aa74d3f2bd490771563a9a073daee5ee14f282bc0209d70",
+    "stateSha256": "f725bbfe6e30231bbf9698188c1e8da3b72f9ca455852e177fb820458a4c2cd4",
+    "through": 25
+  },
+  "offline": true,
+  "orders": [
+    {
+      "action": "flight",
+      "delta": 2890,
+      "id": "005d005d005d005d005d005d005d005d/26"
+    },
+    {
+      "action": "buy",
+      "delta": -515,
+      "id": "005d005d005d005d005d005d005d005d/27"
+    },
+    {
+      "action": "transfer",
+      "delta": -120,
+      "id": "005d005d005d005d005d005d005d005d/28"
+    },
+    {
+      "action": "flight",
+      "delta": 1870,
+      "id": "005d005d005d005d005d005d005d005d/29"
+    },
+    {
+      "action": "sell",
+      "delta": 2840,
+      "id": "005d005d005d005d005d005d005d005d/30"
+    },
+    {
+      "action": "equip",
+      "delta": -2200,
+      "id": "005d005d005d005d005d005d005d005d/31"
+    },
+    {
+      "action": "transfer",
+      "delta": -120,
+      "id": "005d005d005d005d005d005d005d005d/32"
+    },
+    {
+      "action": "flight",
+      "delta": 1550,
+      "id": "005d005d005d005d005d005d005d005d/33"
+    }
+  ],
+  "physical": "NOT RUN",
+  "quality": "retro",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "requestedHardware": false,
+  "restore": {
+    "continued": 50,
+    "freshContext": true,
+    "sameBytes": true,
+    "sha256": "598009a2de4cd93fe3e13da264fa01efc7e661e6ee95507664b0e1bd1ef469ea",
+    "world": "aurelia"
+  },
+  "safety": {
+    "cancelledWithoutPayment": true,
+    "heldReviewStopped": true,
+    "reconnectStopped": true
+  },
+  "screenshots": {
+    "continued.jpg": "df49593b35df4748fb0ec7e66abc15be48daeeea3642ac50d1f3c2934b3abdbf",
+    "engagement.jpg": "12c1957ecdc17784cb591da99ca391dac36acd838f69ed42930507ab9fc2ae37",
+    "frost.jpg": "5be383604462fc7b6ec779cc8fd6563011baeb4aa88448c51118c61876a3a991",
+    "specialist.jpg": "d49a190539eda8fa5b89b98defeda48c18daed7bf02f65bf237cde88e1e8b305",
+    "suns.jpg": "5293b57d7e338e8207f08c2eb6c1e3e5fa514717ab7e27e9de5c51d802a47648",
+    "system.jpg": "078462dc30876d1192e95c2298ea4d1bc4f95128fda0a67118dfadff56102879",
+    "trade.jpg": "11e760be4f416c930b684f39fddddbfa1416a49d32cdff5efe9ff0636b7c9cd6",
+    "transfer.jpg": "8ee8f0d56d2e271906b017fee67cdc4979306d38e5429814f69ba56c5df90165"
+  },
+  "status": "PASS",
+  "trade": {
+    "cost": 515,
+    "profitAfterFare": 2205,
+    "revenue": 2840
+  },
+  "transfers": {
+    "aurelia": {
+      "fare": 120,
+      "origin": "iskra2",
+      "revision": 32
+    },
+    "iskra": {
+      "fare": 120,
+      "origin": "pad",
+      "revision": 28
+    }
+  },
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  },
+  "zipSha256": "517207eecd25810320f5353fece93a30056d96b0ba5eb3fae243592be9fd3013"
+}

@@ -71,14 +71,14 @@ def fly_shipyard(page, args, report, observe):
         raise ValueError("Shoulder could not open " + name)
 
     def log():
-        return page.evaluate("localStorage.getItem('fv.independent.v2')")
+        return page.evaluate("localStorage.getItem('fv.independent.v3')")
 
     def captain(name, revision):
         wait(page, "flightReport().screen==='port' && !document.getElementById('port').inert "
                    f"&& flightReport().player?.rev==={revision}")
         p = page.evaluate("flightReport().player")
         journal = json.loads(log())
-        require(p == journal["player"] and p["version"] == 2, "Dock and log differ at " + name)
+        require(p == journal["player"] and p["version"] == 3, "Dock and log differ at " + name)
         report["checkpoints"][name] = {k: p[k] for k in
             ("rev", "station", "credits", "vessel", "hull", "hp", "equipment", "ammo", "hangar", "locker", "recovered")}
         print(name, revision, p["hull"], p["credits"], flush=True)
@@ -137,6 +137,12 @@ def fly_shipyard(page, args, report, observe):
     for key, value in legacy["player"].items():
         if key == "ammo":
             require(start[key] == value + [0]*6, "New magazines did not start empty")
+        elif key in ("produced", "consumed"):
+            require(value.items() <= start[key].items(), "Historical totals changed")
+        elif key == "markets":
+            for k, m in value.items():
+                require(start[key][k]["credits"] == m["credits"] and m["stock"].items() <= start[key][k]["stock"].items(),
+                        "Historical market changed")
         elif key != "version":
             require(start[key] == value, "Migration changed " + key)
     require(start["credits"] == 37180 and start["station"] == "ruin" and not start["mission"],
@@ -148,7 +154,8 @@ def fly_shipyard(page, args, report, observe):
     migration = report["migration"] = migrated["migration"]
     require(migrated["id"] == legacy["id"] and migrated["entries"] == legacy["entries"] and
             migration["through"] == len(legacy["entries"]) and migration["sourceSha256"] == digest(source) and
-            migration["operation"] == "fleet:v1-to-v2" and migration["stateSha256"] == digest(
+            migration["operation"] == "fleet:v1-to-v2" and migrated["expansion"]["through"] == start["rev"] and
+            migrated["expansion"]["sourceSha256"] == digest(source) and migrated["expansion"]["stateSha256"] == digest(
                 json.dumps(migrated["player"], separators=(",", ":"), ensure_ascii=False)),
             "Invalid migration receipt or changed journal prefix")
     tab("shipyard")
@@ -220,7 +227,7 @@ def fly_shipyard(page, args, report, observe):
     send(buttons=[2, 6], throttle=1)
     wait(page, "flightReport().combat?.ammo[9]<48 || flightReport().screen!=='flying'")
     state = page.evaluate("flightReport()")
-    require(state["mode"] == "career" and state["screen"] == "flying" and state["ruleset"] == 8 and
+    require(state["mode"] == "career" and state["screen"] == "flying" and state["ruleset"] == 9 and
             state["player"] == ready and state["combat"]["airframe"] == "ship:v2:peregrine" and
             state["combat"]["secondary"] == 9 and state["combat"]["energy"] < 110 and
             state["combat"]["ammo"][9] < 48 and state["boosting"], "Missing upgraded launch and fire")

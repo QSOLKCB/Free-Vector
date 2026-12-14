@@ -1,3 +1,4 @@
+import { worldSeed } from './worlds.js'
 import { region, weights } from './geography.js'
 import { RIFT, CIRCUIT, layout } from './atlas.js'
 
@@ -222,10 +223,86 @@ function continent(seed) {
   return land
 }
 
+// Remote landforms use world metres. Hash absolute cell indices so adjacent
+// patches generated in reverse order agree. Only the inputs to the shared
+// surface change.
+function frontier(worldId,seed) {
+  const {noise,hash}=noiseField(seed)
+  function disc(x,z,size) {
+    const i=Math.floor(x/size), j=Math.floor(z/size)
+    const dx=x/size-i-.38-.24*hash(i,j)
+    const dz=z/size-j-.38-.24*hash(j+9,i-19)
+    return Math.hypot(dx,dz)/.37
+  }
+  function relief(x,z) {
+    const mass=noise(x,z,3600)
+    const ridges=noise(x+1030,z,1080)
+    const rock=noise(x,z,280)-.5
+    const grit=noise(x,z,91)-.5
+    const fold=1-Math.abs(2*ridges-1)
+    const bend=x-1120*Math.sin(z*.00036)-307*Math.sin(z*.0014)
+    switch(worldId){
+      case 'iskra':{
+        // Glaciation cuts parallel channels into the mountain chains.
+        const d=Math.abs(Math.sin((bend+450*rock)*.00051))
+        const ice=145*(mass-.54)+rock*26
+        const crest=1250*fold*fold+390*ridges+145*rock+90*grit
+        return ice+smooth(.09,.32,d)*smooth(.15,.54,mass)*(230+crest)
+      }
+      case 'vesper':{
+        // A winding twin canyon between columns of weathered stone.
+        const d=Math.min(Math.abs(bend),Math.abs(bend-3480*Math.sin(z*.00061)-5400))
+        const column=smooth(1,.32,disc(x,z,1700)+.14*rock)
+        const floor=54+38*rock+13*grit
+        return floor+smooth(210,560,d+180*rock)*
+          (185+530*mass+260*fold+111*rock+595*column**3+65*grit)
+      }
+      case 'aurelia':{
+        const dune=.5+.5*Math.cos(.023*x+.006*z+5*ridges)
+        const terrace=smooth(.49,.59,mass+.095*rock)
+        const mesa=smooth(.62,.70,mass+.055*rock)
+        return 97+151*ridges+25*grit+68*dune**2*(1-terrace)+
+          terrace*(349+225*fold+74*rock)+mesa*(540+193*ridges)
+      }
+      case 'pelagos':{
+        // Shoals meet the common 0 m ocean plane. A steep windward face
+        // and shallower beaches separate the islands from deep channels.
+        const shore=mass+.19*(ridges-.5)+rock*.085-.565
+        const spine=smooth(.016,.28,shore)
+        const shelf=shore*840+spine*(410+670*fold+175*rock)+23*grit
+        // The Reef Chain crosses the Tidemark lane. Authored volcanic
+        // cores stay recognisable while each seed wears different cliffs.
+        if(x< -14500||x> -2740||z<3000||z>12300)return Math.max(-215,shelf)
+        const cones=Math.max(
+          1-Math.hypot((x+7340)/1810,(z-5140)/1510),
+          .78-Math.hypot((x+4890)/1580,(z-7830)/1660),
+          .94-Math.hypot((x+11130)/2290,(z-9560)/1920))
+        const island=cones+.27*rock+.19*ridges
+        const peaks=(1760+114*grit)*smooth(-.04,1.11,island)-228
+        return Math.max(-215,shelf,peaks)
+      }
+      case 'brimstone':{
+        const radius=disc(x,z,6100)+.065*rock
+        const cone=1340*smooth(1,.21,radius)*smooth(.054,.23,radius)
+        const river=Math.abs(Math.sin((bend+ridges*720)*.00069))
+        const shelf=smooth(.10,.31,river)*smooth(.21,.56,mass)
+        return -67+cone+shelf*(330+415*ridges+215*rock+99*grit)
+      }
+      case 'noctis':{
+        const bowl=crater(1.44*disc(x,z,8400))
+        const ridge= smooth(.42,.86,mass)*fold**3
+        return 125+300*mass+68*rock+36*grit+316*bowl+860*ridge
+      }
+    }
+  }
+  return (i,j)=>Math.min(1780,relief(i*CELL,j*CELL))
+}
+
 // A static spatial index keeps preparation of each launch lane and site local.
 // Masks are bounded in metres and affect the actual height field, so both
 // physics and image generation see the same benches, channels and shores.
-function earthworks(seed, extent) {
+function earthworks(seed, extent, worldId) {
+  const remote=worldId!=='cinder'
   const cells = new Map()
   const key = (i,j) => i + j * 1024
   function index(ax,az,bx,bz,radius,modify) {
@@ -239,9 +316,12 @@ function earthworks(seed, extent) {
   }
 
   const decks = { ash:245, iron:550, glass:172, verdant:9, rift:42 }
+  const shore=worldId==='pelagos'
+  const localDeck=({iskra:126,vesper:257,aurelia:192,brimstone:169,noctis:222})[worldId]
   const launch = new Set(['falls', 'quartz', 'pad', 'caldera'])
-  for (const {id,x:cx,z:cz,region,kind} of layout(seed,extent)) {
-    const deck = kind === 'falls' ? 28 : decks[region]
+  for (const {id,x:cx,z:cz,region,kind} of layout(seed,extent,worldId)) {
+    const deck = kind === 'falls' ? 28 : !remote ? decks[region] :
+      shore ? (kind==='pad'||kind==='power'?-12:23) : localDeck
     const lane = launch.has(id) ? 1380 : 0
     const span = kind === 'bridge' || kind === 'arch'
     index(cx,cz,cx,cz+lane,990,(x,z,h) => {
@@ -251,6 +331,7 @@ function earthworks(seed, extent) {
       const lateral = dx*dx + along*along
       if (span) {
         // Open water beneath stone arches, broad enough for a low pass.
+        if (remote) return lerp(h,deck,smooth(930,540,Math.abs(dx))*smooth(530,180,Math.abs(dz)))
         if (region !== 'rift') return lerp(h,deck,smooth(550,378,Math.abs(dx))*smooth(366,127,Math.abs(dz)))
         const gorge = Math.min(84, Math.abs(dx)*.32 - 39)
         return lerp(h,gorge,smooth(525,220,Math.abs(dx))*smooth(800,200,Math.abs(dz)))
@@ -263,11 +344,16 @@ function earthworks(seed, extent) {
         const bank = lerp(deck,-28,smooth(18,78,dz))
         return lerp(h,bank,smooth(680**2,320**2,lateral))
       }
-      return lerp(h,deck,smooth(631**2,304**2,d2))
+      if(shore){
+        // Avoid a circular shoreline around the flat structural footprint.
+        const reach=657+97*Math.sin(x*.012+z*.009)+75*Math.sin(z*.018)
+        return lerp(h,deck,smooth(reach*reach,380**2,d2))
+      }
+      return lerp(h,deck,smooth(631**2,remote?380**2:304**2,d2))
     })
   }
 
-  for (const route of [RIFT,CIRCUIT]) {
+  for (const route of remote?[]:[RIFT,CIRCUIT]) {
     const rift = route === RIFT
     // Each knot is modified once per route, based on the closest segment.
     // Separate segment masks would leave scallops at the joins.
@@ -291,7 +377,7 @@ function earthworks(seed, extent) {
       return lerp(h,cut,smooth(-5000,-5110,z))
     })
   }
-  const base = continent(seed)
+  const base = remote?frontier(worldId,worldSeed(seed,worldId)):continent(seed)
   return function sample(i,j) {
     let h = base(i,j)
     const modifiers = cells.get(key(Math.floor(i/SIDE), Math.floor(j/SIDE)))
@@ -303,10 +389,10 @@ function earthworks(seed, extent) {
 // A direct-mapped cache of 32×32 independent 1,280 m patches. No lookup
 // depends on the renderer. A miss fills just the requested knot on demand.
 const SLOTS = 32
-export function createWorld(seed, extent = 64000) {
+export function createWorld(seed, extent = 64000, worldId = 'cinder') {
   if (extent !== 32000 && extent !== 64000) throw new RangeError('Unsupported world radius')
   seed >>>= 0
-  const sample = earthworks(seed,extent)
+  const sample = earthworks(seed,extent,worldId)
   const slots = new Array(SLOTS * SLOTS)
   let hits = 0, misses = 0, evicted = 0, cacheChunks = 0
   function knot(i, j) {
@@ -329,7 +415,7 @@ export function createWorld(seed, extent = 64000) {
     return entry.data[k] = Math.fround(sample(i, j))
   }
   return {
-    ...surface(knot), seed, extent, region, weights,
+    ...surface(knot), seed, extent, region, weights, worldId, terrainSeed:worldSeed(seed,worldId),
     mapHeight: (x,z) => Math.max(0,Math.fround(sample(Math.round(x/CELL),Math.round(z/CELL)))),
     stats: () => ({ hits, misses, evicted, cacheChunks, capacity:slots.length,
       cacheBytes:cacheChunks*SIDE*SIDE*4, hitRate:hits/Math.max(1,hits+misses) })

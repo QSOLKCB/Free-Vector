@@ -1,16 +1,16 @@
-# Free-Vector v0.5.4 · The Shipyard
+# Free-Vector v0.6.0 · Alien Horizons
 
 ## Take off offline
 
-Extract **Free-Vector-v0.5.4-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.6.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
 
-**Continue a career** · Before replacing the old game, use **Logbook → Export save**. Start Independent Pilot. If your previous checkpoint is missing, use **Logbook → Import file**. Verify your credits, equipment and any dispatches. **Export v1** gives you the original checkpoint. New purchases and dockings are in **Export save**. See [compatibility and recovery](docs/CAREER-COMPATIBILITY.md).
+**Continue a career** · Before replacing the old game, use **Logbook → Export save**. Start Independent Pilot. If your previous checkpoint is missing, use **Logbook → Import file**. Verify your credits, equipment and any dispatches. **Export original** gives you the original checkpoint. New purchases and dockings are in **Export save**. See [compatibility and recovery](docs/CAREER-COMPATIBILITY.md).
 
 **Visit the Shipyard** · Inspect any of the ten models, even at a remote dealership. **Keep both** parks your old ship here. **Trade in** applies the hull's value and requires all your equipment to fit. Try **Outfitter → Store** before changing tiers. The [fleet guide](docs/SHIPYARD.md) lists stockists. For a free test of all six new systems, open **Training Academy → Weapons lab** and choose a Shipyard preset. Cycle with the wheel or bracket keys. Hold **X** while cycling for the secondary.
 
 **Try a controller** · Press a button, let go and centre the sticks. Use the D-pad to focus Independent Pilot, A/Cross to select and the shoulders to reach Contracts. On a booked flight, accelerate with the right stick forward and fly through the service gate. Use **Settings → Controllers** for calibration and mixed devices. [Compatibility and layout](docs/CONTROLLERS.md)
 
-**Choose a sky** · In Independent Pilot, change **First bearing** or click another port on the concourse chart. Your launch world preview changes immediately. Meridian gives you Iskra’s aurora on your first flight. The seven looks share the existing geography and economy. Your sky stays fixed until the next launch, even when you change the marker in flight. [Planet guide](docs/PORT-GUIDE.md#choose-a-sky)
+**Choose a planet** · Open **Independent Pilot → System**. Choose Iskra, check the fare, then review and confirm the carrier. Select **Polar Array** on the Concourse and fly straight from Floe Exchange to scan Ice lens station. Cross the ring to save the discovery. Every port sells passage to the other six worlds. Finish or abandon active contracts first. [Navigation and fares](docs/PLANETARY-NAVIGATION.md)
 
 **Fly on your own terms** · Choose **Independent Pilot → Take off & roam**. The first bearing points to Meridian. Frontier uses the existing encounter director. Press **N** to cycle bearings or choose a gate on the **M** chart. No booking is needed to explore, hunt, trade or recover salvage. Cross a ring to collect and save. To dock back at your home port, fly more than 600 m away first.
 
@@ -114,9 +114,12 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.5.4-Offline.zip
+ZIP=dist/Free-Vector-v0.6.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
-(cd dist && sha256sum -c Free-Vector-v0.5.4-Offline.zip.sha256)
+(cd dist && sha256sum -c Free-Vector-v0.6.0-Offline.zip.sha256)
+bun tests/galactic-ledger.js | cmp - evidence/fv-006/ledger.json
+bun scripts/horizons-flight.js | cmp - evidence/fv-006/flight.json
+bun scripts/verify_worlds.js > dist/worlds.json
 bun scripts/fleet-endurance.js | cmp - evidence/fv-005d/fleet-endurance.json
 bun scripts/shipyard-corpus.js | cmp - evidence/fv-005d/corpus.json
 bun scripts/fleet-flight.js | cmp - evidence/fv-005d/fleet-flight.json
@@ -159,10 +162,10 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.5.4-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-005D-Review.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006-Review.json
 ```
 
 The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
@@ -173,7 +176,7 @@ Run from a checkout with the approved commit available locally. This runs the sa
 
 ```sh
 original="$(mktemp -d)"
-git archive e688138aaec0067c8d4545cde40063645b95e86e | tar -x -C "$original"
+git archive b544a6d6b2c5185b31b6b35fd7a4d416741cd772 | tar -x -C "$original"
 bun scripts/free-flight-contract.js "$original" > dist/approved-flight.json
 bun scripts/free-flight-contract.js > dist/current-flight.json
 cmp dist/current-flight.json dist/approved-flight.json
@@ -185,7 +188,7 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.5.4-Offline.zip
+ZIP=dist/Free-Vector-v0.6.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
@@ -193,15 +196,16 @@ pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_audio.py --chromium "$CHROME" > dist/checks/audio.json
 "${pilot[@]}" scripts/smoke_depth_audio.py --chromium "$CHROME" > dist/checks/depth-audio.json
 "${pilot[@]}" scripts/smoke_depth_chart.py "$ZIP" --chromium "$CHROME" --out dist/checks/chart
-# Put your previous three independently checked archives in dist/previous for the optional history probe
-for prior in dist/previous/Free-Vector-v0.5.[123]-Offline.zip; do
+# Put your previous four independently checked archives in dist/previous for the optional history probe
+for prior in dist/previous/Free-Vector-v0.5.[1234]-Offline.zip; do
   [ -f "$prior" ] || continue
   "${pilot[@]}" scripts/smoke_pilot_upgrade.py "$prior" "$ZIP" --chromium "$CHROME" --out "dist/checks/upgrade-$(basename "$prior")" || break
 done
-for activity in universal rig shipyard; do
+"${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out dist/checks/surfaces --surfaces --quality classic
+for activity in universal rig shipyard planets horizons; do
   "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out "dist/checks/$activity" "--$activity" --quality retro || break
 done
-for activity in planets patrol freelance roam; do
+for activity in patrol freelance roam; do
   "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out "dist/checks/$activity" "--$activity" || break
 done
 "${pilot[@]}" scripts/smoke_career.py "$ZIP" --chromium "$CHROME" --out dist/checks/backup --backup
@@ -242,4 +246,4 @@ To compare five simulated seconds outside and inside the same entrance at cruise
 "${pilot[@]}" scripts/smoke_underworld.py "$ZIP" --chromium "$CHROME" --hardware --quality high --hd --scenes rift --out dist/checks/underworld-hardware
 ```
 
-Use the [Shipyard flight card](evidence/fv-005d/README.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.
+Use the [Alien Horizons flight card](evidence/fv-006/README.md) and record the reviewed commit, tree and ZIP SHA-256. The [four FV-004B hardware reports](evidence/fv-005/fv-004b-hardware/) describe the old archive only. Controller feel, clarity, Story duration and enjoyment require human flight.

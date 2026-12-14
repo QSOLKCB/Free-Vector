@@ -599,7 +599,7 @@ function depthReport(){
     objective:game.living.objective});
 }
 window.flightReport=()=>({
-  planet:game.career?.planet??null,player:structuredClone(desk.player()),career:structuredClone(game.career??null),
+  worldId:game.worldId??null,planet:game.career?.planet??null,player:structuredClone(desk.player()),career:structuredClone(game.career??null),
   under:depthReport(),
   screen,tick:game.tick,pos:[...game.pos],q:[...game.q],speed:game.speed,boosting:game.boosting,
   mode:game.mode,shield:game.shield,shots:game.shots.length,reason:game.reason,throttle:game.throttle,fuel:game.fuel,status:game.status,

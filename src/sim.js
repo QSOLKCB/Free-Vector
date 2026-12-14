@@ -14,7 +14,7 @@ import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosph
 import { createTerrain } from './terrain.js';
 
 import { beginCareerFlight, careerTick } from './career-flight.js';
-import { PORTS } from './ports.js';
+import { STATIONS } from './worlds.js';
 import { startDepths, beforeFlight, afterMove, settleDepths } from './underworld.js';
 
 export const HZ = 120;
@@ -76,10 +76,11 @@ export function createGame(seed = 1, mode = 'training', options={}) {
   }
   if(career){
     const p=options.player;
-    if(!p||p.seed!==g.seed||!Object.hasOwn(PORTS,p.station)||g.atmosphere.departure!=='surface'||
+    if(!p||p.seed!==g.seed||!Object.hasOwn(STATIONS,p.station)||STATIONS[p.station].world!==(p.version===3?p.world:"cinder")||g.atmosphere.departure!=='surface'||
         extent!==64000||profile!==REFERENCE)throw RangeError('Invalid career launch');
-    startDepths(g,extent,{scenario:'free',start:PORTS[p.station].region,density,approach:false,player:p});
-    g.ruleset=p.version===2?8:7;
+    if(p.version===3)g.worldId=p.world;
+    startDepths(g,extent,{scenario:'free',start:STATIONS[p.station].region,density,approach:false,player:p});
+    g.ruleset=p.version===3?9:p.version===2?8:7;
     beginCareerFlight(g,p,options.to);
     return g;
   }

@@ -1,0 +1,57 @@
+{
+  "after": {
+    "createBiquadFilter": 2,
+    "createBuffer": 83,
+    "createBufferSource": 19,
+    "createConvolver": 1,
+    "createDynamicsCompressor": 1,
+    "createGain": 26,
+    "createStereoPanner": 6
+  },
+  "chromium": "151.0.7922.34",
+  "closed": true,
+  "emergency": {
+    "bell": 0.046980160228969045,
+    "radio": 0.09842385282668975,
+    "reactor": 0.06988647823030826,
+    "siren": 0.028825745606345946,
+    "stem": 0.09585505230278453,
+    "wet": 0.02077071258862135
+  },
+  "errors": [],
+  "graph": {
+    "createBiquadFilter": 2,
+    "createBuffer": 83,
+    "createBufferSource": 19,
+    "createConvolver": 1,
+    "createDynamicsCompressor": 1,
+    "createGain": 26,
+    "createStereoPanner": 6
+  },
+  "muted": [
+    0,
+    0,
+    0
+  ],
+  "paused": {
+    "bell": 0,
+    "radio": 0,
+    "reactor": 0,
+    "siren": 0,
+    "stem": 0,
+    "wet": 0
+  },
+  "radioOnly": {
+    "bell": 0.00010490375231088578,
+    "radio": 0.09946019847031118,
+    "reactor": 0.08049732304579842,
+    "siren": 0.002009219050243832,
+    "stem": 0.11377655448372764,
+    "wet": 0.014845891422164244
+  },
+  "remaining": 0,
+  "sourceSha256": "4857249f2038d0f0022ba8bc60564ebc9f0e5d41f3d5080854a694a91cb8bf25",
+  "status": "PASS",
+  "transitions": 1000,
+  "voices": 20
+}

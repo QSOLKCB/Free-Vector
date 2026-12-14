@@ -17,6 +17,7 @@ UNDER = ROOT / "evidence" / "fv-005"
 PILOT = ROOT / "evidence" / "fv-005b"
 UNIVERSAL = ROOT / "evidence" / "fv-005c"
 SHIPYARD = ROOT / "evidence" / "fv-005d"
+HORIZONS = ROOT / "evidence" / "fv-006"
 SKIES = ROOT / "evidence" / "planetary-skies"
 FRONTIER = ROOT / "evidence" / "fv-004b"
 HISTORICAL_BENCHMARKS = {"warzone-benchmark", "combat-benchmark"}
@@ -289,7 +290,7 @@ def verify_underworld(current, historic, extended):
             require(subprocess.check_output(["bun", f"scripts/{name}.js"], cwd=ROOT) ==
                     (UNDER / f"{name}.json").read_bytes(), f"Different {name} receipt")
 
-    audio = json.loads((SHIPYARD / "depth-audio.json").read_bytes())
+    audio = json.loads((HORIZONS / "depth-audio.json").read_bytes())
     require(audio["status"] == "PASS" and audio["transitions"] >= 1000 and not audio["errors"]
             and audio["sourceSha256"] == sha(ROOT / "src/audio.js"), "Interior acoustics")
     browser = report("underworld")
@@ -384,6 +385,22 @@ def verify_universal_history():
     return review["zipSha256"]
 
 
+def verify_shipyard_history():
+    receipt = HORIZONS / "FV-005D-Review.json"
+    base = json.loads((HORIZONS / "baseline.json").read_bytes())
+    review = json.loads(receipt.read_bytes())
+    require(sha(receipt) == base["receiptSha256"] ==
+            "c1d8efc4f3ccbb37c634106404725a8e61e06894eccc88f36167ac5b491649d2" and
+            base["decision"] == "PASS" and base["merge"] == "b544a6d6b2c5185b31b6b35fd7a4d416741cd772" and
+            base["candidate"] == review["commit"] == "91ad98aceefb3e6382f213c797debb77fdd29695" and
+            base["tree"] == review["tree"] == "f7ae7f56cd87636b66a705aaa7809baa3f5f586b" and
+            base["zipSha256"] == review["zipSha256"] ==
+            "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51" and review["extended"],
+            "Shipyard acceptance")
+    require(review["evidence"] == evidence_manifest(SHIPYARD), "Shipyard evidence changed")
+    return review["zipSha256"]
+
+
 def verify_shipyard(current, extended):
     qualification = json.loads((SHIPYARD / "qualification.json").read_bytes())
     reference = qualification["reference"]
@@ -434,14 +451,97 @@ def verify_shipyard(current, extended):
         require(hashlib.sha256(fixture).hexdigest() == trial["source"]["sha256"], "v1 fixture differs")
 
 
+def verify_horizons(digest, previous, extended):
+    worlds = {"cinder", "iskra", "vesper", "aurelia", "pelagos", "brimstone", "noctis"}
+
+    def read(stem):
+        return json.loads((HORIZONS / (stem + ".json")).read_bytes())
+
+    q = read("qualification")
+    require(q["status"] == "PASS" and q["zipSha256"] == digest and q["bun"]["passed"] >= 364 and
+            q["bun"]["failed"] == 0 and q["pythonPassed"] == 2 and q["reference"]["identical"] and
+            q["reference"]["sha256"] == sha(PILOT / "free-flight.json") and
+            q["reference"]["inputHash"] == sha(UNIVERSAL / "input-history.json"), "Alien Horizons qualification")
+    for index, old in enumerate(previous, 1):
+        upgrade = pilot_capture(digest, "upgrade", {"chart", "cockpit"}, HORIZONS / f"upgrade{index}")
+        change = upgrade["migration"]
+        require(upgrade["originalDownload"] and upgrade["unchangedBooking"] and upgrade["previous"] == old and
+                change["source"] == ("fv.independent.v2" if index == 4 else "fv.independent.v1") and
+                change["sourceSha256"] == upgrade["priorLogSha256"] and change["through"] == 2 and
+                len(change["stateSha256"]) == 64, f"v0.5.{index} → Alien Horizons")
+
+    geography, ledger, flight = read("geography"), read("ledger"), read("flight")
+    require(geography["status"] == "PASS" and geography["cases"] >= 1000 and geography["rayComparisons"] >= 1000
+            and {w["generation"] for w in geography["worlds"]} == {"surface:v1/"+k for k in worlds}
+            and len({w["profile"]["terrainSha256"] for w in geography["worlds"]}) == 7, "Planet diversity")
+    require(ledger["status"] == "PASS" and ledger["seeds"] >= 1000 and ledger["transfers"] >= 1000
+            and not ledger["failures"] and ledger["refusals"] >= 1000, "Galactic accounting")
+    require(flight["hz"] == 120 and set(flight["worlds"]) == worlds, "Local flight coverage")
+    for key, planet in flight["worlds"].items():
+        lanes = planet["lanes"]
+        require(len(lanes) == (42 if key == "cinder" else 60) and
+                len({tuple(leg[:3]) for leg in lanes}) == len(lanes) and
+                all(leg[3] > 0 and leg[4] > 0 and leg[6] <= 180 for leg in lanes), key + " gate coverage")
+        if key == "cinder":
+            continue
+        require(len(set(planet["discovered"])) == 8 and all(s.startswith(key+"-") for s in planet["discovered"])
+                and len({e["hull"] for e in planet["tunnels"]}) == 10 and
+                len({e["hull"] for e in planet["patrols"] if e["upper"]}) == 10 and
+                all(e["bounties"] and e["hits"] and e["threats"] for e in planet["patrols"]), key + " activities")
+
+    descents = pilot_capture(digest, "surfaces", worlds - {"cinder"}, HORIZONS / "surfaces")
+    require(set(descents["descents"]) == worlds - {"cinder"} and
+            all(r["pos"][1] < 2260 and r["clearance"] > 0 and r["quality"] == "classic"
+                for r in descents["descents"].values()), "Remote surface approaches")
+    survey = pilot_capture(digest, "planets", worlds | {"concourse"}, HORIZONS)
+    require(set(survey["worlds"]) == worlds and survey["legacy"] == {"mode": "free", "planet": None} and
+            survey["reroute"]["worldId"] == "cinder", "Seven playable planetary routes")
+    for key, r in survey["worlds"].items():
+        require(r["to"] == ("outpost" if key == "cinder" else key+"2") and r["ticks"] > r["tick"] > 0 and
+                r["clearance"] > 0 and len(r["frameMs"]) == 15 and r["resources"]["calls"] > 0, key+" approach")
+    trial = pilot_capture(digest, "horizons", set("engagement system transfer frost trade specialist suns continued".split()),
+                          HORIZONS / "horizons")
+    c, legs = trial["checkpoints"], trial["legs"]
+    require(trial["physical"] == "NOT RUN" and trial["restore"]["freshContext"] and trial["restore"]["sameBytes"]
+            and trial["restore"]["continued"] >= 40 and c["aurelia2"] == c["restored"]
+            and c["restored"]["equipment"] == ["flare","radiator"] and "iskra-relay" in c["iskra2"]["discoveries"]
+            and len({e["id"] for e in trial["orders"]}) == 8 and c["restored"]["rev"] == 33 and
+            c["restored"]["hangar"] == c["migrated"]["hangar"] and c["restored"]["locker"] == c["migrated"]["locker"]
+            and c["restored"]["vessel"] == c["migrated"]["vessel"], "Multiplanet restore and ownership")
+    trade = trial["trade"]
+    require(set(legs) == {"cinder","iskra","aurelia"} and all(not l["discontinuities"] for l in legs.values())
+            and legs["cinder"]["action"]["kills"] > 0 and
+            any("/wreck:" in e["id"] for e in legs["cinder"]["action"]["events"]) and
+            trade["revenue"]-trade["cost"]-trial["transfers"]["iskra"]["fare"] == trade["profitAfterFare"] > 0,
+            "Salvage and net cargo income")
+    fixture = (ROOT / "tests/fixtures/shipyard-v2.json").read_bytes()
+    require(hashlib.sha256(fixture.rstrip()).hexdigest() == trial["migration"]["sourceSha256"], "Migration source")
+    if extended:
+        old = subprocess.check_output(["bun", "scripts/shipyard-fixture.js"], cwd=ROOT)
+        require(subprocess.check_output(["bun", "scripts/horizons-fixture.js"], cwd=ROOT, input=old) == fixture,
+                "Shipyard history reproduction")
+        for program, name in (("tests/galactic-ledger.js","ledger"), ("scripts/horizons-flight.js","flight")):
+            require(subprocess.check_output(["bun", program], cwd=ROOT) == (HORIZONS / f"{name}.json").read_bytes(),
+                    "Divergent " + name)
+        fresh = json.loads(subprocess.check_output(["bun", "scripts/verify_worlds.js"], cwd=ROOT))
+        # Timings and process high-water memory are observations, never replay identities.
+        for run in (fresh, geography):
+            for field in ("elapsedMs", "maxRssKiB"):
+                run.pop(field)
+            for w in run["worlds"]:
+                for field in ("atlasAndExcavationMs", "twoTileMs"):
+                    w.pop(field)
+        require(fresh == geography, "Different terrain, reachability or collision results")
+
+
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (SHIPYARD / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.5.4-Offline.zip" and
+    sidecar = (HORIZONS / (path.name + ".sha256")).read_text()
+    require(path.name == "Free-Vector-v0.6.0-Offline.zip" and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
-    current = digest
+    current = verify_shipyard_history()
     underworld = verify_baseline()
     pilot = verify_pilot_history()
     skies = verify_skies_history()
@@ -456,6 +556,8 @@ def verify(path, extended=False):
     verify_shipyard(current, extended)
     verify_planets(current)
     verify_pilot(current)
+    verify_horizons(digest, (pilot, skies, universal, current), extended)
+    newest = digest
     digest = (FRONTIER / "Free-Vector-v0.4.1-Offline.zip.sha256").read_text().split()[0]
     verify_underworld(underworld, digest, extended)
     baseline = json.loads((EVIDENCE / "baseline.json").read_text())
@@ -468,7 +570,7 @@ def verify(path, extended=False):
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
     for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, skies), (UNIVERSAL, universal),
-                                 (SHIPYARD, current)):
+                                 (SHIPYARD, current), (HORIZONS, newest)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -481,7 +583,7 @@ def verify(path, extended=False):
                  "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
         folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
         if name == "audio":
-            folder = SHIPYARD
+            folder = HORIZONS
         r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
@@ -642,7 +744,7 @@ def verify(path, extended=False):
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
     old = json.loads((UNDER / "observatory.json").read_bytes())
-    obs = json.loads((SHIPYARD / "observatory.json").read_bytes())
+    obs = json.loads((HORIZONS / "observatory.json").read_bytes())
     for run in (old, obs):
         require(run["status"] == "PASS" and run["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
                 [r["widthKm"] for r in run["commonRoute"]] == [18, 64, 128] and
@@ -654,14 +756,14 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((SHIPYARD / "http.json").read_bytes())
+    http = json.loads((HORIZONS / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
     require(http["status"] == "PASS" and not http["errors"] and not http["externalRequests"]
             and http["final"]["speed"] == 220 and
             hashlib.sha256(manifest.encode()).hexdigest() == http["sourceSha256"], "HTTP lab")
-    return current
+    return newest
 
 
 def git(*args):
@@ -681,9 +783,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v9", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v10", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(SHIPYARD))
+                      evidence=evidence_manifest(HORIZONS))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

@@ -124,6 +124,7 @@ const fragmentShader = `
   uniform vec3 haze;
   uniform vec3 skyTint;
   uniform bool graded;
+  uniform bool careerDeck;
   ${horizonShader}
   uniform float clock,density;
   float hash(vec2 v) {
@@ -264,7 +265,13 @@ const fragmentShader = `
     float fog=1.-exp(-d*d);
     vec3 distantHaze=graded ? aerialHaze(normalize(p-cameraPosition),haze,skyTint) : haze;
     vec3 air=mix(vec3(.43,.552,.716),distantHaze,smoothstep(.09,.94,fog));
-    gl_FragColor=vec4(mix(col,air,pow(fog,.57)),1.);
+    // Stations on high service routes need the same altitude correction
+    // as their ground mesh to avoid solid fog silhouettes over the coast.
+    float over=careerDeck?smoothstep(1500.,2260.,cameraPosition.y):0.;
+    float groundRange=length(vec3(p.xz-cameraPosition.xz,(p.y-cameraPosition.y)*.105));
+    float rangeM=mix(distanceM,groundRange,smoothstep(800.,3400.,cameraPosition.y));
+    float gateFade=mix(.055*min(1.,density*rangeM),1.,smoothstep(1.18,2.17,density*rangeM));
+    gl_FragColor=vec4(mix(col,air,mix(pow(fog,.57),gateFade,over)),1.);
   }
 `
 
@@ -326,9 +333,10 @@ const vapourFragment = `
 `
 
 const ranges = {retro:4800, classic:6000, high:7380, ultra:8660}
+const portRanges = {retro:6400, classic:6400, high:7680, ultra:8960}
 
 export function createSettlements(scene,terrain,sites,boxes) {
-  const uniforms = { graded:{value:false}, skyTint:{value:new T.Color()}, clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
+  const uniforms = { careerDeck:{value:false}, graded:{value:false}, skyTint:{value:new T.Color()}, clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
   const alloy = new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})
   const mist = new T.ShaderMaterial({uniforms,vertexShader:vapourVertex,fragmentShader:vapourFragment,
     transparent:true,depthWrite:false})
@@ -344,10 +352,11 @@ export function createSettlements(scene,terrain,sites,boxes) {
     nearby.delete(id)
   }
   return {
-    update(camera,quality,flow,airTint) {
+    update(camera,quality,flow,airTint,careerDeck=false) {
+      uniforms.careerDeck.value=careerDeck
       uniforms.graded.value=!!airTint
       if(airTint)uniforms.skyTint.value.copy(airTint)
-      const radius = ranges[quality] ?? ranges.high
+      const radius = (careerDeck ? portRanges : ranges)[quality] ?? ranges.high
       uniforms.clock.value = flow
       uniforms.haze.value.copy(scene.fog.color).convertLinearToSRGB()
       uniforms.density.value = Math.max(scene.fog.density, 2.2 / radius)

@@ -1,19 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 // A dock is a view over a validated captain. Requests leave through perform()
 // or depart(). Nothing in this module edits the captain, even for previews.
-import { PORTS } from './ports.js';
+import { STATIONS, WORLDS } from './worlds.js';
+import { FACILITIES } from './remote-facilities.js';
+import { systemPanel } from './system-chart.js';
+import { COMMODITIES, dealerPorts, fare, IMPORTS, lanesFor } from './network.js';
+import { sitesFor } from './signals.js';
 import { PLANETS } from './planets.js';
-import { REGIONS } from './atlas.js';
 import { createWorld } from './terrain.js';
 import { confirmOrder } from './confirm.js';
 import { portControls } from './port-controls.js';
-import { ALL_SITES } from './discoveries.js';
 import { FLEET, KITS, fitStats } from './fleet.js';
 import { dealerPanel } from './dealers.js';
 import { mountPreview } from './ship-preview.js';
 import { EVENT_PAY, MAX_EVENTS } from './career-data.js';
 import {
-  GOODS, FACTIONS, LANES, cargoUsed, cargoFree, netWorth, levelOf,
+  FACTIONS, cargoUsed, cargoFree, netWorth, levelOf,
   nextLevelAt, standing, priceAt, offers, transact,
 } from './career.js';
 
@@ -25,9 +27,9 @@ const TABS = {
   shipyard: ['Shipyard', 'M2 17l8-10 2-5 2 5 8 10-7-1 1 5-4-2-4 2 1-5z'],
   outfit: ['Outfitter', 'M3 6h6m4 0h8M9 4h4v4H9zM3 17h11m4 0h3M14 15h4v4h-4z'],
   log: ['Logbook', 'M4 3h16v18H4zM8 3v18M11 8h6M11 12h4'],
+  system: ['System', 'M3 17Q0 14 10 8Q19 3 21 7Q24 10 14 16Q5 21 3 17M19 12a7 7 0 1 1 0-1Z'],
 };
-const ports = Object.values(PORTS);
-const sites = Object.values(ALL_SITES);
+const totalSites=Object.keys(WORLDS).reduce((n,id)=>n+sitesFor(id).length,0);
 const activity = {survey:'Survey',cache:'Gear cache',salvage:'Salvage',bounty:'Bounty'};
 function eventSummary(events) {
   if(!events?.length)return '';
@@ -42,13 +44,13 @@ const credits = n => fmt(n) + ' cr';
 const signed = n => (n > 0 ? '+' : '') + fmt(n);
 const metric = (label, value) => `<div><b class="pd-label">${label}</b><strong>${value}</strong></div>`;
 const text = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const distance = (a,b) => (Math.hypot(...PORTS[a].pos.map((v,i) => v-PORTS[b].pos[i])) / 1000).toFixed(1) + ' km';
+const distance = (a,b) => (Math.hypot(...STATIONS[a].pos.map((v,i) => v-STATIONS[b].pos[i])) / 1000).toFixed(1) + ' km';
 function select(id,label,items,value,locked = false) {
   const options = items.map(([key,name]) => `<option value="${key}" ${key === value ? 'selected' : ''}>${name}</option>`).join('');
   return `<label class="pd-label">${label}<select id="port-${id}" ${locked?'disabled':''}>${options}</select></label>`;
 }
 
-// The same seven destinations can be previewed repeatedly while trading.
+// The seven worlds can be previewed repeatedly while trading.
 // Paint each miniature lazily, with its flight palette and a private noise
 // field. No renderer, animation clock or pilot state is needed at the dock.
 const portraits = new Map();
@@ -59,7 +61,7 @@ function portrait(id) {
   sheet.width=600;
   sheet.height=240;
   const c=sheet.getContext('2d');
-  let seed=ports.findIndex(p=>p.id===id)+1;
+  let seed=Object.keys(PLANETS).indexOf(id)+1;
   const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
   const field=Float32Array.from({length:4096},random);
   const mix=(a,b,t)=>a+(b-a)*t;
@@ -134,11 +136,12 @@ function portrait(id) {
   return url;
 }
 
-function preview(id) {
+function preview(world,caption='Launch world') {
+  const id=world.sky;
   const planet=PLANETS[id];
-  return `<div class="pd-world" data-world="${id}" aria-live="polite">
+  return `<div class="pd-world" data-world="${id}" data-planet="${world.id}" aria-live="polite">
     <img alt="" src="${portrait(id)}">
-    <div><b class="pd-label">Launch world</b>
+    <div><b class="pd-label">${caption}</b>
       <strong class="pd-world-name">${text(planet.name)}</strong>
       <p>${text(planet.description)}</p>
     </div>
@@ -149,13 +152,17 @@ function preview(id) {
 // map sampler. All positions and distances come from the flight registry.
 const plot = ([x,,z]) => [272+x*.0076,176+z*.0076];
 let relief;
-function terrainImage(seed) {
-  if (relief?.seed === seed) return relief.src;
+function terrainImage(seed,world) {
+  if (relief?.seed === seed && relief.world===world.id) return relief.src;
+  const palette=PLANETS[world.sky];
+  const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  const rock=rgb(palette.rock), land=rgb(palette.land), sea=rgb(palette.sea);
   const sheet = document.createElement('canvas');
   const w = sheet.width = 272, h = sheet.height = 160;
   const ctx = sheet.getContext('2d'), img = ctx.createImageData(w,h);
-  const {mapHeight} = createWorld(seed);
+  const {mapHeight} = createWorld(seed,undefined,world.id);
   const prior = new Float32Array(w);
+  const base=[6,23,36], slope=[57,85,93];
   let k=0;
   for(let j=0;j<h;j++){
     let last=0;
@@ -163,24 +170,37 @@ function terrainImage(seed) {
       const y=mapHeight((i-136)/.0038,(j-88)/.0038);
       const grad=(i?y-last:0)+(j?y-prior[i]:0);
       const light=y===0?0:Math.max(.03,Math.min(1,.18+y/1600+grad/1450));
-      img.data[k++]=6+light*57;
-      img.data[k++]=23+light*85;
-      img.data[k++]=36+light*93;
+      for(let a=0;a<3;a++)img.data[k++]=world.id==='cinder'?
+        base[a]+light*slope[a]:
+        y===0?sea[a]*.32:rock[a]*.26+land[a]*light*.41;
       img.data[k++]=255;
       prior[i]=last=y;
     }
   }
   ctx.putImageData(img,0,0);
-  relief={seed,src:sheet.toDataURL()};
+  relief={seed,world:world.id,src:sheet.toDataURL()};
   return relief.src;
 }
 
-function chart(p,to) {
-  const [x,y]=plot(PORTS[p.station].pos), [u,v]=plot(PORTS[to].pos);
+function chart(p,to,systemWorld) {
+  const world=systemWorld??WORLDS[p.world];
+  const ports=world.ports.map(id=>STATIONS[id]);
+  const sites=sitesFor(world.id);
+  const [u,v]=plot(STATIONS[to].pos);
+  const [x,y]=systemWorld?[u,v]:plot(STATIONS[p.station].pos);
+  const cavern=FACILITIES[world.id];
+  let entrance='';
+  if(cavern){
+    const [a,b]=plot([cavern.x,0,cavern.z]);
+    entrance=`<g transform="translate(${a} ${b})" fill="#bdd6ef">
+      <path d="M-7 5L0 -7L7 5Z" fill="none" stroke="#bdd6ef" stroke-width="2"/>
+      <text x="0" y="21" text-anchor="middle">${cavern.name}</text>
+    </g>`;
+  }
   function mark(port) {
     const [a,b]=plot(port.pos), here=port.id===p.station, next=port.id===to;
-    const left=port.id==='yard';
-    return `<g transform="translate(${a} ${b})" class="${here?'pd-ice':next?'pd-sun':''}" ${!p.mission&&!here?'data-stop="'+port.id+'"':''}>
+    const left=port.id==='yard'||a>400;
+    return `<g transform="translate(${a} ${b})" class="${here?'pd-ice':next?'pd-sun':''}" ${!systemWorld&&!p.mission&&!here?'data-stop="'+port.id+'"':''}>
       ${here||next?'<circle r="10" stroke="currentColor" fill="none"/>':''}
       <path d="M0 -6 6 0 0 6-6 0Z" stroke="#04111c" fill="currentColor"/>
       <text x="${left?-14:14}" y="4" text-anchor="${left?'end':'start'}">${port.name}</text>
@@ -194,12 +214,12 @@ function chart(p,to) {
   return `<svg aria-hidden="true" viewBox="0 0 544 320" class="pd-chart">
     <defs><pattern id="pd-grid" width="38" height="38" patternUnits="userSpaceOnUse">
       <path d="M38 0H0V38" stroke="#96ffff" opacity=".21" fill="none"/></pattern></defs>
-    <image href="${terrainImage(p.seed)}" width="544" height="320"/>
+    <image href="${terrainImage(p.seed,world)}" width="544" height="320"/>
     <rect width="544" height="320" fill="url(#pd-grid)"/>
     <path stroke="#a8f7fc" opacity=".44" fill="none" stroke-dasharray="2 4"
-      d="${Object.values(LANES).map(lane=>'M'+lane.map(id=>plot(PORTS[id].pos).join(' ')).join('L')).join('')}"/>
+      d="${Object.values(lanesFor(world.id)).map(lane=>'M'+lane.map(id=>plot(STATIONS[id].pos).join(' ')).join('L')).join('')}"/>
     <path stroke="#ff9664" stroke-width="2.5" stroke-dasharray="7 3" d="M${x} ${y}L${u} ${v}" class="pd-course"/>
-    ${found.join('')}${ports.map(mark).join('')}
+    ${entrance}${found.join('')}${ports.map(mark).join('')}
     <g class="pd-ice"><path fill="currentColor" d="M23 31l7-19 7 19-7-4z"/><text x="44" y="28">N</text>
       <path d="M20 293v5h38v-5" stroke="currentColor" fill="none"/><text x="67" y="300">5 km</text></g>
     </svg>`;
@@ -209,7 +229,9 @@ export function showPort(root,{
   player:p, tab='overview', to='outpost', message='', busy=false, volatile=false,
   perform, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N',
 }) {
-  const here=PORTS[p.station], hull=fitStats(p), job=p.mission, board=job?[]:offers(p);
+  const world=WORLDS[p.world];
+  const ports=world.ports.map(id=>STATIONS[id]),sites=sitesFor(world.id);
+  const here=STATIONS[p.station], hull=fitStats(p), job=p.mission, board=job?[]:offers(p);
   const destinations=ports.filter(stop=>stop!==here);
   to=job?.to??(destinations.some(s=>s.id===to)?to:destinations[0].id);
   const prefs=preferences.get(root)??{density:'frontier',handling:'fv004',qty:'1'};
@@ -230,22 +252,22 @@ export function showPort(root,{
       perform(action,target,route);
     },trial.ok?'':trial.text,cls);
   }
-  const destination=()=>select('destination',job?'Contract destination':tab==='market'?'Compare resale at':'First bearing · '+text(portKey)+' cycles ports in flight',
-    destinations.map(s=>[s.id,s.name+' · '+PLANETS[s.id].name+' · '+distance(here.id,s.id)]),to,!!job);
+  const destination=()=>select('destination',job?'Contract destination':'First bearing · '+text(portKey)+' cycles ports in flight',
+    destinations.map(s=>[s.id,s.name+' · '+distance(here.id,s.id)]),to,!!job);
 
   function overview() {
-    const next=PORTS[to];
+    const next=STATIONS[to];
     const rumours=sites.filter(s=>!p.discoveries.includes(s.id));
     const lead=rumours.find(s=>s.port===here.id)??rumours.find(s=>s.port===to)??rumours[0];
     let cargo='';
-    for(const [id,n] of Object.entries(p.cargo))if(n)cargo+=`<span>${GOODS[id].name} × ${n}</span>`;
-    if(job?.qty)cargo+=`<span class="pd-sun">${GOODS[job.good].name} × ${job.qty} · sealed</span>`;
+    for(const [id,n] of Object.entries(p.cargo))if(n)cargo+=`<span>${COMMODITIES[id].name} × ${n}</span>`;
+    if(job?.qty)cargo+=`<span class="pd-sun">${COMMODITIES[job.good].name} × ${job.qty} · sealed</span>`;
     return `<div class="pd-overview">
       <div class="pd-plot">
-        ${preview(to)}
+        ${preview(world)}
         ${chart(p,to)}
         <div class="pd-row pd-trace">
-          ${metric('Docked',here.name)}<span class="pd-route">➝</span>${metric(REGIONS[next.region],next.name)}
+          ${metric('Docked',here.name)}<span class="pd-route">➝</span>${metric(world.regions[next.region],next.name)}
           ${metric('Distance',distance(here.id,to))}
         </div>
       </div>
@@ -258,13 +280,14 @@ export function showPort(root,{
         ${job?`<div class="pd-call"><b class="pd-label">${job.kind} · booked · ${credits(job.reward)}</b>
           <strong>${job.name}</strong><p>${job.description} ${job.kind==='patrol'?'Includes a hostile even in Peaceful.':''}</p></div>`:
           `<div class="pd-call">
-            <b class="pd-label">${lead?PORTS[lead.port].name+' · '+activity[lead.kind]:'Independent Pilot'}</b>
+            <b class="pd-label">${lead?STATIONS[lead.port].name+' · '+activity[lead.kind]:'Independent Pilot'}</b>
             <p>${lead?text(lead.hint):'All known sites found. Hunt raiders or compare trade routes.'}</p>
             <div class="pd-row pd-links">${button('intel','Rumours →',()=>{prefs.source=lead?.port;selectTab('intel',to);})}
-            ${button('board','Contracts →',()=>selectTab('contracts',to))}</div>
+            ${button('board','Contracts →',()=>selectTab('contracts',to))}
+            ${button('network','System →',()=>selectTab('system',to))}</div>
           </div>
           <div class="pd-row pd-rates">${metric('Bounty',credits(EVENT_PAY.bounty))}${metric('Salvage',credits(EVENT_PAY.salvage))}${metric('Survey',credits(EVENT_PAY.survey))}</div>`}
-        <p>${job?'Fly through the destination ring to dock and save. '+(job.kind!=='courier'?'Clear the objective first.':''):'Your first bearing sets the world for this flight. Dock at any ring to cash in and save.'}</p>
+        <p>${job?'Fly through the destination ring to dock and save. '+(job.kind!=='courier'?'Clear the objective first.':''):'Dock at any ring to save. Use System for carrier passage to other worlds.'}</p>
         ${button('depart',(job?'Launch · '+next.name:'Take off &amp; roam')+'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 18 6M7 6h11v11"/></svg>',()=>depart(to,prefs.density,prefs.handling),'','primary')}
       </div>
     </div>
@@ -272,16 +295,16 @@ export function showPort(root,{
   }
 
   function intel() {
-    const source=PORTS[prefs.source]??here;
+    const source=ports.find(s=>s.id===prefs.source)??here;
     const reports=sites.filter(site=>site.port===source.id);
     const found=site=>p.discoveries.includes(site.id);
     const count=reports.filter(found).length;
-    const stock=Object.values(FLEET).filter(h=>h.ports.length<ports.length&&h.ports.includes(source.id))
+    const stock=Object.values(FLEET).filter(h=>h.id!=='kestrel'&&dealerPorts(h).includes(source.id))
       .map(h=>h.name+' · '+h.role);
     return `<div class="pd-row pd-title">
       <div><strong>${source.name} · ${count} / ${reports.length} found</strong>
-        <p>${REGIONS[source.region]} · Fly through a signal to claim it in open flight.</p></div>
-      <div class="pd-row">${select('source','Rumours from',ports.map(s=>[s.id,s.name+' · '+PLANETS[s.id].name]),source.id)}
+        <p>${world.regions[source.region]} · Fly through a signal to claim it in open flight.</p></div>
+      <div class="pd-row">${select('source','Rumours from',ports.map(s=>[s.id,s.name+' · '+world.regions[s.region]]),source.id)}
         ${!job?button('plot',source===here?'Prepare flight →':'Set bearing →',()=>selectTab('overview',source===here?to:source.id)):''}
       </div>
     </div>
@@ -310,7 +333,7 @@ export function showPort(root,{
           <div class="pd-row"><b class="pd-label">${j.kind} · ${FACTIONS[j.faction].name}</b><strong class="pd-sun">${credits(j.reward)}</strong></div>
           <strong>${j.name}</strong>
           <p>${j.description} ${j.kind==='patrol'?'Includes combat in Peaceful.':''}</p>
-          <div class="pd-row pd-last"><span>${PORTS[j.to].name} · ${PLANETS[j.to].name} · ${distance(here.id,j.to)}</span>
+          <div class="pd-row pd-last"><span>${STATIONS[j.to].name} · ${world.regions[STATIONS[j.to].region]} · ${distance(here.id,j.to)}</span>
             ${job?button('abandon','Cancel job',()=>{
               confirmOrder(root,'Cancel job?',j.name+' · Forfeit payment and lose up to 4 reputation with '+FACTIONS[j.faction].name+'.',
                 'Cancel job',()=>perform({type:'abandon'},tab,to),'Keep job');
@@ -323,24 +346,42 @@ export function showPort(root,{
 
   function market() {
     const qty=Number(prefs.qty);
+    // A price comparison is never a new local bearing or a travel order.
+    const target=STATIONS[prefs.compare??to],remote=target.world!==world.id;
+    const others=Object.values(WORLDS).filter(w=>w.id!==world.id);
+    const compare=select('destination','Compare resale at',[
+      ...destinations.map(s=>[s.id,s.name+' · '+distance(here.id,s.id)]),
+      ...others.map(w=>[w.hub,w.name+' · '+STATIONS[w.hub].name]),
+    ],target.id);
+    const conditions=remote?
+      'Carrier fare with current cargo '+credits(fare(p,target.world))+'. '+(job?'Complete or cancel your local job to travel.':''):
+      'Local flight. Prices may change on docking.';
+    const lanes=lanesFor(world.id);
+    function route(good) {
+      const lane=lanes[good]?.map(id=>STATIONS[id].name).join(' → ');
+      const demand=ports.filter(s=>IMPORTS[s.id]===good).map(s=>s.name).join(', ');
+      return demand?'Import demand · '+demand:lane??'Offworld supply';
+    }
     return `<div class="pd-row pd-title"><div><strong>Commodity exchange</strong>
       <p>${credits(p.markets[here.id].credits)} station funds · ${cargoFree(p)} free hold</p></div>
-      <div class="pd-row">${destination()}${select('qty','Trade size',['1','2','5','10'].map(n=>[n,n+' unit'+(n==='1'?'':'s')]),prefs.qty)}</div></div>
+      <div class="pd-row">${compare}${select('qty','Trade size',['1','2','5','10'].map(n=>[n,n+' unit'+(n==='1'?'':'s')]),prefs.qty)}</div></div>
       <div class="pd-table"><table>
       <thead><tr><th>Commodity</th><th>Stock</th><th>Held</th><th>Buy × ${qty}</th><th>Sell × ${qty}</th><th>Resale / unit</th><th>Gain / unit</th></tr></thead>
-      <tbody>${Object.entries(GOODS).map(([good,g])=>{
-        const {buy,sell,event}=priceAt(p,here.id,good), remote=priceAt(p,to,good).sell;
+      <tbody>${Object.entries(COMMODITIES).map(([good,g])=>{
+        const {buy,sell,event}=priceAt(p,here.id,good), resale=priceAt(p,target.id,good).sell;
         return `<tr>
           <td>${g.name}${event?' <span class="pd-sun">'+event+'</span>':''}
-            <em>${LANES[good].map(id=>PORTS[id].name).join(' → ')}</em>
+            <em>${route(good)}</em>
           </td>
           <td>${p.markets[here.id].stock[good]}</td><td class="pd-ice">${p.cargo[good]??0}</td>
           <td>${order('buy-'+good,'Buy '+credits(qty*buy),{type:'buy',good,qty})}</td>
           <td>${order('sell-'+good,'Sell '+credits(qty*sell),{type:'sell',good,qty})}</td>
-          <td>${fmt(remote)}</td><td class="${remote>buy?'pd-ice':''}">${signed(remote-buy)}</td>
+          <td>${fmt(resale)}</td><td class="${resale>buy?'pd-ice':''}">${signed(resale-buy)}</td>
         </tr>`;
       }).join('')}</tbody></table></div>
-      <p>Routes run from producer to buyer. Orders settle immediately. Gain uses today’s sale quote at ${PORTS[to].name}. Prices change after each flight.</p>`;
+      <div class="pd-row"><p>Gain uses today’s quote at ${target.name} before travel costs. ${conditions}</p>
+        ${remote?button('carrier','View passage →',()=>{prefs.world=target.world;selectTab('system',to);}):''}
+      </div>`;
   }
 
   const dealer=()=>dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text});
@@ -353,13 +394,13 @@ export function showPort(root,{
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
       ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
-      ${button('export','Export save',download)}${original?button('original','Export v1',original):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
-          <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Ports',p.visited.length+' / '+ports.length)}</div>
+          <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Ports',p.visited.length+' / '+Object.keys(STATIONS).length)}</div>
           <div class="pd-row">${metric('Flights',fmt(s.flights))}${metric('Contracts',fmt(s.missions))}${metric('Kills',fmt(s.kills))}${metric('Units sold',fmt(s.trades))}</div>
           <div class="pd-row">${metric('Bounties',fmt(s.bounties))}${metric('Salvage',fmt(s.salvage))}${metric('Surveys',fmt(s.surveys))}${metric('Caches',fmt(s.caches))}</div>
-          <div class="pd-row">${metric('Sites found',p.discoveries.length+' / '+sites.length)}${metric('Free-roam income',credits(s.freelance))}</div>
+          <div class="pd-row">${metric('Sites found',p.discoveries.length+' / '+totalSites)}${metric('Free-roam income',credits(s.freelance))}</div>
           ${p.recovered.length?'<span class="pd-sun">Ready to fit · '+p.recovered.map(id=>KITS[id].name).join(', ')+'</span>':''}
           <b class="pd-label">Reputation</b>
           ${Object.entries(FACTIONS).map(([id,f])=>`<div class="pd-row"><span>${f.name}</span><b class="pd-ice">${standing(p.rep[id])} · ${signed(p.rep[id])}</b></div>`).join('')}
@@ -369,14 +410,16 @@ export function showPort(root,{
         </div>
       </div>
       <div class="pd-hold"><b class="pd-label">In transit · Scheduled freight</b>
-      ${p.transit.map(t=>`<span>${GOODS[t.good].name} × ${t.qty} → ${PORTS[t.to].name}</span>`).join('')||'No freight in transit'}</div>
+      ${p.transit.map(t=>`<span>${COMMODITIES[t.good].name} × ${t.qty} → ${STATIONS[t.to].name}</span>`).join('')||'No freight in transit'}</div>
       <p>Local backup keeps one copy ${volatile?'until this page closes':'in this browser'}. You cannot roll back a pilot’s transactions. Export a file before moving the game.</p>`;
   }
 
-  const sections={overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log};
+  const system=()=>systemPanel({p,to,prefs,root,button,select,selectTab,perform,preview,chart,metric,text});
+  const sections={overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system};
   if(tab!=='shipyard')delete prefs.inspect;
   if(tab!=='outfit')delete prefs.item;
   if(tab!=='intel')delete prefs.source;
+  if(tab!=='market')delete prefs.compare;
   const byId=id=>root.querySelector('#port-'+id);
   const go=id=>!busy&&selectTab(tab,id);
   const scroll=root.scrollTop, rosterTop=byId('tab-'+tab)?.hasAttribute('aria-current')?byId('roster')?.scrollTop:0;
@@ -389,11 +432,12 @@ export function showPort(root,{
     market:'Buy and sell here. Compare resale prices by changing destination.',
     outfit:'Select equipment to inspect. Store fittings and magazines in a local locker.',
     shipyard:'Inspect any ship. Trade in your hull or keep it here with its fittings.',
+    system:'System chart · Any port can book an instant carrier transfer. Only your active ship and personal cargo travel.',
     log:'Your highest net worth sets your level. Export your pilot before changing browser or device.',
   };
   root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
     <div class="pd-mast">
-      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[here.faction].name}</b><h2>${here.name} <span>/ ${PLANETS[here.id].name}</span></h2></div>
+      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[here.faction].name}</b><h2>${here.name} <span>/ ${world.name}</span></h2></div>
       <div class="pd-row pd-stats">
         ${metric('Level '+levelOf(p),hull.name)}
         ${metric('Hull',p.hp+' / '+hull.hp)}
@@ -416,10 +460,19 @@ export function showPort(root,{
     for(const [id,fn] of actions)byId(id).onclick=fn;
     for(const id of Object.keys(TABS))byId('tab-'+id).onclick=()=>selectTab(id,to);
     for(const marker of root.querySelectorAll('[data-stop]'))marker.onclick=()=>go(marker.dataset.stop);
-    if(byId('destination'))byId('destination').onchange=e=>go(e.target.value);
-    for(const key of ['density','handling','qty','source'])if(byId(key))byId(key).onchange=e=>{
+    if(byId('destination'))byId('destination').onchange=e=>{
+      if(tab==='market'){
+        prefs.compare=e.target.value;
+        go(to);
+      } else go(e.target.value);
+    };
+    for(const orb of root.querySelectorAll('[data-destination]'))orb.onclick=()=>{
+      prefs.world=orb.dataset.destination;
+      go(to);
+    };
+    for(const key of ['density','handling','qty','source','world'])if(byId(key))byId(key).onchange=e=>{
       prefs[key]=e.target.value;
-      if(key==='qty'||key==='source')go(to);
+      if(key==='qty'||key==='source'||key==='world')go(to);
     };
     if(byId('roster')){
       const selected=root.querySelector('.yd-selected');

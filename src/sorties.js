@@ -120,7 +120,7 @@ export function deploy(g,extent,start,rangeHP,mode=g.mode){
     }
     stream([5,2,'fuel']);
   }else if(roam){
-    if(start!=='rift'){
+    if(start!=='rift'&&g.terrain.worldId==='cinder'){
       const s=g.sites.find(s=>s.id===({ash:'caldera',iron:'pad',verdant:'falls',glass:'quartz'})[start]);
       g.pos=[s.x+80,s.ground+430,s.z+1250];
     }

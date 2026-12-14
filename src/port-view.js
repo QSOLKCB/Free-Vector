@@ -2,7 +2,7 @@
 // The service gate is projected light. The charted surface settlement
 // below it remains solid. Only the central rim marks the docking plane.
 import * as T from '../vendor/three/three.module.min.js';
-import { PORTS } from './ports.js';
+import { STATIONS } from './worlds.js';
 
 function paint(width,height,draw){
   const canvas=document.createElement('canvas');
@@ -64,7 +64,7 @@ function sign(dock){
     c.fillStyle='#ffffff';
     c.fillText(dock.name.toUpperCase(),512,88,870);
     c.fillStyle='#7af5ff';c.font='bold 37px monospace';
-    const code=PORTS[dock.port].faction.toUpperCase();
+    const code=STATIONS[dock.port].faction.toUpperCase();
     c.fillText(code+'   /   SERVICE GATE   /   '+dock.pos[1]+' M',512,139,698);
   });
 }

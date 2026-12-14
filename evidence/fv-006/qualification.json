@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "zipSha256": "517207eecd25810320f5353fece93a30056d96b0ba5eb3fae243592be9fd3013",
+  "bun": {
+    "version": "1.4.5",
+    "passed": 388,
+    "failed": 0,
+    "assertions": 274071,
+    "files": 61
+  },
+  "pythonPassed": 2,
+  "reference": {
+    "source": "b544a6d6b2c5185b31b6b35fd7a4d416741cd772",
+    "sha256": "9c695480521b5960f926480408ff1ca505ce389548604090414cccfac77cc85b",
+    "identical": true,
+    "routes": 16,
+    "ticks": 57600,
+    "inputHash": "8a87443e7b0acf8dd581f6cecd08d174a66b60ebf720fb674252515278120a87",
+    "inputComparisons": 48
+  },
+  "physicalGPU": "NOT RUN",
+  "physicalControllers": "NOT RUN",
+  "hardwareEndurance": "NOT RUN",
+  "owner": "OWNER VALIDATION REQUIRED"
+}

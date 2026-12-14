@@ -35,3 +35,7 @@ The controller panel and map cursor use native HTML, CSS and canvas rendering. N
 The ZIP embeds the compiled game and CSS in one document. It retains the [project licence](../LICENSE) and the three.js notice as separate files. Bun, Python, Playwright, Chromium and the graphics driver are build or validation tools only.
 
 Run `uv run --no-project python scripts/verify_vendor.py` to check the reviewed vendor inventory. See [technology review](TECHNOLOGY.md) for adoption decisions and [reference study](REFERENCE-STUDY.md) for historical sources. No proprietary maps, game code, characters, game artwork, music or sound effects were imported.
+
+## FV-006
+
+The six surface functions, station and discovery layouts, local route chart, planetary relief maps, material variations and regional audio are original procedural work in this repository. The seven established sky themes, installation families, tunnel geometry and locally vendored Three.js continue under their recorded terms. The [source register](HORIZONS-PROVENANCE.md) lists the investigated designs and pins. No donor binary, external terrain data, new third-party package or online runtime service was added.

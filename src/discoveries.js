@@ -111,7 +111,7 @@ function knownSite(known,id){
 // The crew sees one local signal. Only a physical swept crossing earns it.
 export function nearestDiscovery(pos,known=[],range=2500,expanded=false){
   let limit=range*range,nearest=null;
-  for(const site of expanded?sites:original){
+  for(const site of Array.isArray(expanded)?expanded:expanded?sites:original){
     const p=site.pos,d=(p[0]-pos[0])**2+(p[1]-pos[1])**2+(p[2]-pos[2])**2;
     if(d>limit||knownSite(known,site.id))continue;
     nearest=site;
@@ -124,7 +124,7 @@ export function sweepDiscoveries(a,b,known=[],expanded=false){
   const hits=[];
   const left=Math.min(a[0],b[0]),right=Math.max(a[0],b[0]);
   const front=Math.min(a[2],b[2]),back=Math.max(a[2],b[2]);
-  for(const site of expanded?sites:original){
+  for(const site of Array.isArray(expanded)?expanded:expanded?sites:original){
     const {pos,radius}=site;
     if(pos[0]<left-radius||pos[0]>right+radius||pos[2]<front-radius||pos[2]>back+radius||
        knownSite(known,site.id))continue;

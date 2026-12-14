@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // One airborne leg. The captain's docked snapshot is never modified here.
-import { PORTS } from './ports.js';
+import { WORLDS, STATIONS } from './worlds.js';
+import { sitesFor } from './signals.js';
+import { weatherTick } from './world-weather.js';
 import { pendingCredits } from './career.js';
 import { nearestDiscovery, sweepDiscoveries } from './discoveries.js';
 import { obstacle } from './expedition.js';
@@ -62,8 +64,8 @@ export function cyclePort(g,port){
 
 function activity(g,previous){
   const leg=g.career,source=g.captain;
-  const expanded=source.version===2,sensor=g.fit?.sensor??1;
-  if(!leg.departed&&distance(g.pos,PORTS[leg.from].pos)>600)leg.departed=true;
+  const expanded=source.version===3?sitesFor(source.world):source.version===2,sensor=g.fit?.sensor??1;
+  if(!leg.departed&&distance(g.pos,STATIONS[leg.from].pos)>600)leg.departed=true;
   function log(kind,subject,label){
     const id='v1/'+source.rev+'/'+kind+'/'+subject;
     if(leg.events.length>=MAX_EVENTS||leg.events.some(e=>e.id===id))return false;
@@ -121,15 +123,16 @@ function task(g){
 
 export function beginCareerFlight(g,p,to){
   const from=p.station;
-  if(!Object.hasOwn(PORTS,to)||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
+  const sector=WORLDS[p.version===3?p.world:'cinder'];
+  if(!sector.ports.includes(to)||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
     throw RangeError('Choose the booked destination');
-  const a=PORTS[from].pos,b=PORTS[to].pos,length=distance(a,b);
+  const a=STATIONS[from].pos,b=STATIONS[to].pos,length=distance(a,b);
   const normal=b.map((v,i)=>(v-a[i])/length);
   const nose={x:normal[0],y:0,z:normal[2]};
   const half=Math.atan2(-nose.x,-nose.z)/2;
   g.q=[0,Math.sin(half),0,Math.cos(half)];
   const c=g.combat;
-  const expanded=p.version===2;
+  const expanded=p.version>=2;
   const frame=expanded?fitStats(p):HULLS[p.hull],kits=expanded?KITS:GEAR;
   if(expanded){
     g.fit=frame;
@@ -137,7 +140,7 @@ export function beginCareerFlight(g,p,to){
     c.energy=frame.energy;
     c.unlocked=Array(14).fill(false);
   }
-  c.mission=(expanded?'career:v2/':'career:v1/')+(p.mission?.id??from+'/'+to);
+  c.mission=('career:v'+p.version+'/')+(p.mission?.id??from+'/'+to);
   c.airframe=p.hull==='kestrel'?c.airframe:(Object.hasOwn(HULLS,p.hull)?'ship:v1:':'ship:v2:')+p.hull;
   c.hull=p.hp;
   c.maxHull=frame.hp;
@@ -148,17 +151,18 @@ export function beginCareerFlight(g,p,to){
   c.ammo=p.ammo.slice();
   c.secondary=fitted.includes(4)?4:fitted[0]??1;
   const mission=p.mission?{id:p.mission.id,kind:p.mission.kind}:null;
-  const gates=(mission?[PORTS[to]]:Object.values(PORTS)).map(port=>{
+  const gates=(mission?[STATIONS[to]]:sector.ports.map(id=>STATIONS[id])).map(port=>{
     const d=distance(a,port.pos);
     return gate(port,d?port.pos.map((v,i)=>(v-a[i])/d):normal);
   });
   // Read-only quotes for pending earnings. No ledger mutation during flight.
   g.captain=p;
   // Sky stays fixed to the booked or initial bearing even when the pilot diverts.
-  g.career={from,to,planet:to,hull:p.hull,fitted,mission,proof:null,action:null,
+  g.career={from,to,planet:p.version===3?sector.sky:to,hull:p.hull,fitted,mission,proof:null,action:null,
     cleared:!mission||mission.kind==='courier',dock:gates.find(d=>d.port===to),gates,
     departed:false,events:[],known:p.discoveries.slice(),pending:0,
     field:assignment(mission,a,b,normal,length)};
+  if(p.version===3)g.career.departureNormal=normal;
   g.living.title=frame.name+' · '+(mission?.kind??'freelance');
   if(mission?.kind==='patrol')patrol(g,nose);
   if(c.density!=='peaceful')freeSky(g,nose);
@@ -168,6 +172,7 @@ export function beginCareerFlight(g,p,to){
 export function careerTick(g,previous,finish){
   const leg=g.career,c=g.combat;
   if(g.status!=='flying'||leg.action)return;
+  if(weatherTick(g))return finish(g,'lost','Hull breached · thermal exposure');
   if(!leg.mission)activity(g,previous);
   if(!leg.cleared){
     const field=leg.field;

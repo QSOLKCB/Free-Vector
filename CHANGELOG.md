@@ -1,6 +1,13 @@
 # Changelog
 
-## v0.5.4 candidate · FV-005D — The Shipyard
+## v0.6.0 candidate · FV-006 — Alien Horizons
+
+- Visit six new physical worlds by carrier. Each has three ports, a distinct landscape, a buried facility, ambient traffic, regional patrols and eight persistent discoveries.
+- Compare fares and cargo bids, carry personal freight, fit local technology and return for stored vessels. Trade Phase Crystals, Reef Cultures and Quantum Circuits.
+- Recover v1 and v2 logbooks into a separate v3 slot. All historical berths still belong to Cinder Reach. The original journal is exportable.
+- Use System with a controller. A held button cannot book passage. Controller and flight evidence uses synthetic input. Physical qualification is outstanding.
+
+## v0.5.4 · FV-005D — The Shipyard
 
 - Inspect ten original spacecraft in a rotating 3D view. Compare dealer locations, ranks, fitting budgets and handling. Trade in or park a ship and retain its equipment.
 - Combine six additional systems and fourteen passive fittings with the original inventory. Test the six new presets in Training Academy. Search for ten more caches, including high-altitude and underground recoveries.

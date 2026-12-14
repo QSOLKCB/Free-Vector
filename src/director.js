@@ -14,6 +14,13 @@ const regions={
   ash:['scramble','fleet','patrol']
 };
 
+// Regional leads alternate within the same density, altitude and recovery
+// budget. Keep upper flights, recovery probes and guardians unchanged.
+const patrols={
+  iskra:['scout','interceptor','scout'],vesper:['interceptor','interceptor','scout'],
+  aurelia:['scout','heavy','interceptor'],pelagos:['scout','scout','interceptor'],
+  brimstone:['heavy','interceptor','heavy'],noctis:['interceptor','heavy','interceptor']
+};
 export function call(g,speaker,code,text,seconds=4){
   const r={speaker,text,code,until:g.tick+seconds*120};
   g.living.radio=r;
@@ -94,7 +101,7 @@ function dispatch(g,nose,clearAhead){
     l.dispatchAltitude=y;
     l.dispatchTick=g.tick;
   }
-  const squad='wing:v1:'+g.seed+'/'+region+'/'+wave;
+  const squad='wing:v1:'+g.seed+'/'+(patrols[g.worldId]?g.worldId+'/':'')+region+'/'+wave;
   const wing=(kind,slot,ally,pos,order)=>spawn(g,{kind,slot,ally,pos,order,
     squad:squad+(ally?'/U':'/D'),id:squad+(ally?'/U':'/D')+slot});
   const rescue=type==='raid'||type==='escort';
@@ -122,7 +129,9 @@ function dispatch(g,nose,clearAhead){
     if(!rescue&&type==='assistance')call(g,'Kite','station',weak?'Covering your retreat. Take the shield cell.':'Union patrol on station. Watch the ridge.');
   }
   if(type==='assistance')return;
-  const lead=type==='probe'?'scout':type==='guardian'?'guardian':high?'interceptor':region==='ash'?'heavy':
+  const local=patrols[g.worldId];
+  const lead=type==='probe'?'scout':type==='guardian'?'guardian':high?'interceptor':
+    local?local[(wave-1)%local.length]:region==='ash'?'heavy':
     region==='glass'||type==='interception'&&wave>1?'interceptor':'scout';
   // A second flight crosses the approach in Warzone. Altitude and speed
   // affect the first point, the region selects the remaining formation.

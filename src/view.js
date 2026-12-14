@@ -264,7 +264,7 @@ export function createView(canvas) {
       leg=activeLeg;
       port=leg?createPortView(scene,leg):null;
       planet=PLANETS[leg?.planet]??PLANETS.pad;
-      heading=leg?.gates.find(gate=>gate.port===leg.planet)?.normal;
+      heading=leg?.departureNormal??leg?.gates.find(gate=>gate.port===leg.planet)?.normal;
       horizon.set(planet.horizon);
       skyTint.set(planet.sky).convertLinearToSRGB();
       // Use bounced light to tie the airframe to the new environment.
@@ -411,11 +411,12 @@ export function createView(canvas) {
     if(planet===PLANETS.pad)scene.fog.color.lerp(rim,strato);
     else scene.fog.color.lerp(horizon,.95).lerp(tint.set(planet.sky),strato*.62);
     scene.fog.density=.00024-.00014*strato;
-    terrain.update(camera,quality,flow,velocity.toArray(),air,planet);
+    terrain.update(camera,quality,flow,velocity.toArray(),air,planet,heading,!!leg?.departureNormal);
     const airTint=planet===PLANETS.pad?null:skyTint;
-    settlements?.update(camera,quality,flow,airTint);
+    settlements?.update(camera,quality,flow,airTint,!!leg?.departureNormal);
     const closed=depth?.update(g,camera,opts,flow,airTint)??false;
-    sky.update(camera,quality,flow,renderer,air,strato,closed,planet,heading);
+    sky.update(camera,quality,flow,renderer,air,strato,closed,planet,heading,
+      !!leg?.departureNormal);
     renderer.render(scene,camera);
   }
   function stats(){

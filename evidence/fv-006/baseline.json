@@ -1,0 +1,16 @@
+{
+  "candidate": "91ad98aceefb3e6382f213c797debb77fdd29695",
+  "merge": "b544a6d6b2c5185b31b6b35fd7a4d416741cd772",
+  "tree": "f7ae7f56cd87636b66a705aaa7809baa3f5f586b",
+  "archive": "Free-Vector-v0.5.4-Offline.zip",
+  "zipSha256": "132ad85645f4434a83be875e73f768b55c9456441d83cf638a3964b357745a51",
+  "receiptSha256": "c1d8efc4f3ccbb37c634106404725a8e61e06894eccc88f36167ac5b491649d2",
+  "decision": "PASS",
+  "owner": "Trent Slade",
+  "statement": "PASS FV-005D and proceed with FV-006",
+  "postMergeChecks": {"run":49335439161, "passed":7, "pages":49335437049, "deployment":"success"},
+  "physicalControllers": "NOT RUN",
+  "physicalGPU": "NOT RUN",
+  "physicalEndurance": "NOT RUN",
+  "regression": {"bun":"1.4.5","passed":364,"failed":0,"assertions":269590,"pythonPassed":2}
+}

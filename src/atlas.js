@@ -1,3 +1,4 @@
+import {remoteLayout} from './frontier.js';
 import {region as regionAt} from './geography.js';
 // Cinder Reach, metres. +X east, +Z south. The inner courses are authored,
 // the hinterland repeats groups of related uses, never individual map tiles.
@@ -70,7 +71,8 @@ const outliers = {
   rift:[['arch','Gorge'],['array','Relay'],['portal','Sealed shaft']],
 };
 
-export function layout(seed, extent=64000) {
+export function layout(seed, extent=64000, worldId='cinder') {
+  if(worldId!=='cinder')return remoteLayout(seed,extent,worldId);
   const sites = Object.entries(anchors).flatMap(([region,rows])=>
     rows.map(([id,name,kind,x,z])=>({id,name,kind,x,z,region})));
   // One seeded site per outlying sector. IDs remain stable across map sizes.
