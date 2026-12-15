@@ -26,3 +26,15 @@ The career detector, view, HUD and jump adapters now join a funded identity to a
 - `bun scripts/merchant-actors.js | cmp - evidence/fv-011/merchant-actors.json` matched 1,000 lifecycles, 144,986 checks, 14 directed orbital lanes, four gate passages and a peak of two local craft with 42 of 48 mesh instances.
 
 The first projection resumed directly at the receiving rally point. A rapid pilot approach could leave insufficient time for that displacement. The qualified route uses its mapped exit and a bounded inbound path. The 120 Hz pilot transition and existing time for responding to a raid are unchanged. Check the commercial desk, actual freight and alternate recovery next.
+
+Batch B source `2c3c6f45af0c5f4a23fc0ea9b6350700159af3b2`, tree `021fd94b4ead1f3de2c5999ab0de2966fc8bdc0b`. The changes are in career-flight, jump-flight, jump-view, jump-hud, HUD, view and merchant-view, plus actor, cost and traffic experiments.
+
+## C · Commercial gameplay
+
+The Traders desk, port and career controls offer dispatch, funded work, regional comparisons, production requirements, receipts and an original journal download. The new [voyage](MERCHANT-VOYAGE.md) continues an exact v1.0.0 checkpoint on day 104.
+
+- The 22-test run of merchant, merchant-log, merchant-desk and merchant-voyage passed 1,259 assertions. The separate nine traffic tests above also passed. Reproduce all five files with `bun test tests/merchant*.test.js`.
+- `bun scripts/merchant-voyage.js | cmp - evidence/fv-011/merchant-voyage.json` matched 9,964 main ticks, 5,892 alternate ticks, 14 duplicate order submissions and an ending balance of 207,301 CR. Meridian received two machine parts from the packet and six from the pilot. One failed watch split two ore units into one written off and one recoverable unit. A later contract delivered that single unit.
+- A disconnected Chromium smoke on the candidate game below paid 1,170 CR once and restored the pilot in a second profile. An earlier harness read the visual uppercase style as literal mixed-case text. The corrected assertion checks the case-preserved DOM string.
+
+Next bind the actual browser evidence, perform serial timing, refresh qualification, verify all precursor replays and independently rebuild the exact review ZIP payload. No physical hardware verdict.
