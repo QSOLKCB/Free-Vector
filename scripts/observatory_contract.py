@@ -10,6 +10,11 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = {
+    "commit": "2c226188683303fa7d86080ca02f98daf197af2c",
+    "tree": "da6140f86050fb8b841da8fa79d35d38532e934a",
+    "zipSha256": "9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe",
+}
+OBSERVATORY = {
     "commit": "76b28a68b0c6bb62738dfc26a977b7717ff7b161",
     "tree": "5c2c3716eab14a6c41c7c22cfc60788336797c58",
     "zipSha256": "8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05",
@@ -31,7 +36,8 @@ ENDURANCE = {
 }
 ARCHIVED_REPORTS = dict(hardware="FV-009-Hardware-Report.json", comparison="FV-009-Performance-Comparison.json",
                         endurance="FV-009-Endurance-Report.json")
-REPORTS = {key: name.replace("FV-009", "FV-010") for key, name in ARCHIVED_REPORTS.items()}
+GENERATION_I_REPORTS = {key: name.replace("FV-009", "FV-010") for key, name in ARCHIVED_REPORTS.items()}
+REPORTS = {key: name.replace("FV-009", "FV-011") for key, name in ARCHIVED_REPORTS.items()}
 UNKNOWN = "UNAVAILABLE"
 SIZE = [1920, 1080]
 SOFTWARE = ("swiftshader", "llvmpipe", "lavapipe", "softpipe", "software", "basic render", "warp")
@@ -45,14 +51,17 @@ class Edition(NamedTuple):
 
 
 ARCHIVE = Edition(("FV-008", "FV-009"), SPECTACLE, ARCHIVED_REPORTS)
-RELEASE = Edition(("FV-009", "FV-010"), BASELINE, REPORTS)
+GENERATION_I = Edition(("FV-009", "FV-010"), OBSERVATORY, GENERATION_I_REPORTS)
+RELEASE = Edition(("FV-010", "FV-011"), BASELINE, REPORTS)
 FIRST_ZIP = "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf"
 
 
 def edition(source):
     # Select the historical labels only from the *candidate* package.
     # A trial name, reference ZIP or editable dashboard field cannot opt in.
-    return ARCHIVE if source["zipSha256"] in (FIRST_ZIP, BASELINE["zipSha256"]) else RELEASE
+    if source["zipSha256"] in (FIRST_ZIP, OBSERVATORY["zipSha256"]):
+        return ARCHIVE
+    return GENERATION_I if source["zipSha256"] == BASELINE["zipSha256"] else RELEASE
 
 
 def require(value, message):
@@ -89,6 +98,7 @@ def case(suite, name, trial=1, quality="high", detail="full", build=RELEASE.buil
 
 
 archived_case = partial(case, build=ARCHIVE.builds[1])
+generation_i_case = partial(case, build=GENERATION_I.builds[1])
 
 
 def schedule(options, protocol=RELEASE):

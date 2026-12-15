@@ -9,17 +9,21 @@ import subprocess
 
 import generation_history as history
 from observatory import verify as verify_performance
-from observatory_contract import (BASELINE, RELEASE, TIERS, WORKLOADS, case, load, REPORTS)
+from observatory_contract import (OBSERVATORY as BASELINE, GENERATION_I as RELEASE,
+                                  GENERATION_I_REPORTS as REPORTS, generation_i_case as case,
+                                  TIERS, WORKLOADS, encode, load)
 from observatory_summary import report
 from package_offline import ROOT
 from qualify_observatory import FOLDER as PRIOR
 from qualify_sovereignty import HARDWARE, reproduce
 from qualify_spectacle import check_http, runtime_hash
-from release_audit import ARCHIVE as PACKAGE, audit
+from merchant_inputs import MERCHANT_MODULES, MERCHANT_TOOLS
+from release_audit import audit
 from verify_capital import manifest, read, sha
 from verify_observatory import BUILD, check_render, check_smoke, check_stages, check_voyage
 
 FOLDER = ROOT/'evidence/fv-010'
+PACKAGE = 'Free-Vector-v1.0.0-Offline.zip'
 APPROVAL = history.OBSERVATORY['merged']
 HISTORY = APPROVAL['history']
 REVIEW = APPROVAL['reviewSha256']
@@ -35,7 +39,7 @@ UPDATED = {'qualify_observatory.py', 'qualify_spectacle.py', 'qualify_sovereignt
            'observatory.py', 'observatory_controller.py', 'observatory_contract.py',
            'observatory_render.py', 'observatory_summary.py', 'observatory-dashboard.html',
            'qualify-workstation.sh'}
-VIEWS = {'main.js', 'port-ui.js', 'observatory-ui.js'}
+VIEWS = MERCHANT_MODULES | {'main.js', 'port-ui.js', 'observatory-ui.js'}
 
 
 def check(ok, message):
@@ -133,9 +137,26 @@ def check_profiles(record, digest, index):
           'portable profile transfer or conflict checks')
 
 
+def verified_lab_receipts(directory):
+    # The v20 review pins the earlier ZIP and every trial. Regenerate each
+    # elapsed interval, result and stage seal without substituting the new ZIP.
+    from observatory import dashboard, manifest as lab_manifest, reports, result_path
+    sums = directory/'SHA256SUMS'
+    check(sha(sums) == LAB and sums.read_bytes() == lab_manifest(directory), 'v20 laboratory seal')
+    run = load(directory/'run.json')
+    check(run['source'] == MEASURED and run['complete'] is True and
+          all(load(directory/result_path(i))['capture'] == 'PASS' for i in range(len(run['jobs']))),
+          'v20 incomplete measurements or substituted runtime')
+    output = reports(directory,run)
+    check(all((directory/REPORTS[k]).read_bytes() == encode(v) for k,v in output.items())
+          and (directory/'dashboard.html').read_bytes() == dashboard(output), 'v20 timing summary')
+    return run
+
+
 def check_lab(path):
     directory = FOLDER/'performance'
-    run = verify_performance(directory,path,LAB,pinned=MEASURED)
+    run = (verified_lab_receipts(directory) if path is None else
+           verify_performance(directory,path,LAB,pinned=MEASURED))
     expected = []
     for n in (1,2,3):
         for edition in (RELEASE.builds if n%2 else reversed(RELEASE.builds)):
@@ -155,10 +176,30 @@ def check_lab(path):
           and report(FOLDER).encode() == (FOLDER/'MEASUREMENTS.md').read_bytes(), 'measurement scope')
 
 
+def historical_runtime():
+    # Fixed v20 stylesheet and entry point. The release review binds every
+    # module hash. The same pinned Three.js files ship in both editions.
+    files = {Path('src')/k:v for k,v in read(FOLDER,'qualification')['modules'].items()}
+    files[Path('index.html')] = '7ce5e8849ffbaadeabeea013621868622edc95aec4d2b8196287f589b2f6faec'
+    files[Path('style.css')] = 'b64ad547449627ab45140c4c1a55188fc032d3e5ddc769ab431a72eab6494f1c'
+    files.update({p.relative_to(ROOT):sha(p) for p in ROOT.glob('vendor/three/*.js')})
+    return sha256(''.join(f'{files[p]}  {p.as_posix()}\n' for p in sorted(files)).encode()).hexdigest()
+
+
+def verify_release_tools(current):
+    prior = read(FOLDER,'qualification')
+    tools = {name:sha(ROOT/'scripts'/name) for name in MERCHANT_TOOLS}
+    modules = {name:sha(ROOT/'src'/name) for name in MERCHANT_MODULES | {'observatory-ui.js'}}
+    check(current == dict(prior,tools={**prior['tools'],**tools},modules={**prior['modules'],**modules}),
+          'v20 qualification, tools or simulation binding')
+
+
 def release_record(path, extended=False):
-    receipt = audit(path)
+    historical = path is None
+    prior = read(FOLDER,'qualification') if historical else None
+    receipt = read(FOLDER,'audit') if historical else audit(path)
     digest = receipt['zipSha256']
-    runtime = runtime_hash()
+    runtime = historical_runtime() if historical else runtime_hash()
     check(receipt == read(FOLDER,'audit') and digest == MEASURED['zipSha256']
           and runtime == MEASURED['runtimeSource'] == receipt['runtimeSource']
           and (FOLDER/(PACKAGE+'.sha256')).read_bytes() == f'{digest}  {PACKAGE}\n'.encode(),
@@ -196,8 +237,10 @@ def release_record(path, extended=False):
                 runtimeSource=runtime, measured=MEASURED, owner='OWNER VALIDATION REQUIRED',
                 hardware=HARDWARE, historySha256=HISTORY, historyFiles=1778, baselineReviewSha256=REVIEW,
                 tools={p.name:sha(p) for p in (ROOT/'scripts').iterdir() if p.is_file()
-                       and p.suffix in ('.js','.py','.html','.css','.sh','.json')},
-                modules={p.name:sha(p) for p in ROOT.glob('src/*.js')},
+                       and p.suffix in ('.js','.py','.html','.css','.sh','.json')
+                       and (not historical or p.name in prior['tools'])},
+                modules={p.name:sha(p) for p in ROOT.glob('src/*.js')
+                         if not historical or p.name in prior['modules']},
                 members=receipt['members'], files=manifest(FOLDER))
 
 

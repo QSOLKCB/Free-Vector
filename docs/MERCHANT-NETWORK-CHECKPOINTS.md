@@ -38,3 +38,11 @@ The Traders desk, port and career controls offer dispatch, funded work, regional
 - A disconnected Chromium smoke on the candidate game below paid 1,170 CR once and restored the pilot in a second profile. An earlier harness read the visual uppercase style as literal mixed-case text. The corrected assertion checks the case-preserved DOM string.
 
 Next bind the actual browser evidence, perform serial timing, refresh qualification, verify all precursor replays and independently rebuild the exact review ZIP payload. No physical hardware verdict.
+
+Batch C source `f2ef5849d39fe746c52c4fb01c92cac7e743c243`, tree `fb733f6a1298437bf5683bb329fb1c572318a6c3`. Changes include the merchant desk, log, menus, protected journal activation and deterministic voyage.
+
+## D · Qualification protocol
+
+Freeze game SHA-256 `ae8887c198bfa894282b577a1e810a38a18e99b28381d9314bf96657dcb276ed`. Compare the preserved v1.0.0 game on the same software renderer with three independent trials, two seconds of warm-up and fifteen seconds of wall time. Separately compare identical orbit inputs with charter off, active and unloaded via `bun scripts/merchant-cost.js`. Keep all trials. Run these serially in an isolated checkout. Verify the timing source and archive before importing measurements.
+
+The runtime freeze includes version metadata and packaging. Qualification tools retain the historical bindings and add a current edition. Reproduce with `uv run --no-project python scripts/package_offline.py` and check against the tracked FV-011 checksum from dist. The timing commit follows this entry. Measurements, full regression, hosted checks, independent reproduction and owner playtest remain to be reconciled.

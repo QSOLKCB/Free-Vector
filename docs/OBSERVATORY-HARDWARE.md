@@ -1,6 +1,8 @@
-# Free-Vector v1.0.0 · physical qualification
+# Free-Vector v1.1.0 · physical qualification
 
 Use the exact candidate checkout, an installed desktop Chromium browser and a quiet, mains-powered workstation. The known Ubuntu 26.04.1, Ryzen 9 5950X, RTX 5060 Ti 16 GB, 30 GB RAM, 1920 × 1080 and Bun 1.4.5 details are a planning reference. Read the actual identity from the receipt. Physical hardware remains **NOT RUN** until a real rig supplies its own evidence.
+
+For independent Generation I recovery, use the earlier [PR #22 workstation instructions](https://github.com/QSOLKCB/Free-Vector/blob/2c226188683303fa7d86080ca02f98daf197af2c/docs/OBSERVATORY-HARDWARE.md) and that checkout. The charter changes the runtime. A successful run on either package applies only to that tested package.
 
 ## Prepare the rig
 
@@ -12,13 +14,13 @@ Install Git, Bun 1.4.5, uv, a desktop Chromium-compatible browser and normal GPU
 
 ## Owner run
 
-Use a new clone or clean worktree. Enter the exact commit, tree and ZIP SHA-256 from the detached v1.0.0 review when prompted. Keep the checkout unchanged throughout the run. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model. On Ubuntu, point `CHROME` at a native browser executable if Chromium resolves to the Snap launcher. The launcher may report its own version and fail the browser identity check. If you change `GPU_NAME`, supply the same value to `--expect-gpu` on independent verification.
+Use a new clone or clean worktree. Enter the exact commit, tree and ZIP SHA-256 from the detached v1.1.0 review when prompted. Keep the checkout unchanged throughout the run. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model. On Ubuntu, point `CHROME` at a native browser executable if Chromium resolves to the Snap launcher. The launcher may report its own version and fail the browser identity check. If you change `GPU_NAME`, supply the same value to `--expect-gpu` on independent verification.
 
 ```bash
 set -eu
-git clone https://github.com/QSOLKCB/Free-Vector.git FV-010-lab
-cd FV-010-lab
-git fetch origin refs/pull/22/head
+git clone https://github.com/QSOLKCB/Free-Vector.git FV-011-lab
+cd FV-011-lab
+git fetch origin refs/pull/23/head
 read -r -p 'Exact reviewed candidate SHA > ' CANDIDATE
 read -r -p 'Exact reviewed tree SHA > ' TREE
 read -r -p 'Exact reviewed ZIP SHA-256 > ' PACKAGE_SHA
@@ -26,29 +28,29 @@ test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
 git switch --detach "$CANDIDATE"
 test "$(git rev-parse HEAD)" = "$CANDIDATE"
 test "$(git rev-parse 'HEAD^{tree}')" = "$TREE"
-test "$(cut -d' ' -f1 evidence/fv-010/Free-Vector-v1.0.0-Offline.zip.sha256)" = "$PACKAGE_SHA"
-bash scripts/qualify-workstation.sh "$HOME/FV-010-owner"
+test "$(cut -d' ' -f1 evidence/fv-011/Free-Vector-v1.1.0-Offline.zip.sha256)" = "$PACKAGE_SHA"
+bash scripts/qualify-workstation.sh "$HOME/FV-011-owner"
 ```
 
 The three repeats of each of 56 matrix configurations, twelve comparison trials and four endurance runs take **at least 191 minutes** in series before setup, regressions, browser startups and overruns. Keep the terminal open. The owner script creates a new output directory and leaves `STATUS` at **INCOMPLETE** until the measurements and checksum checks finish. Both short browser checks use SwiftShader. The voyage uses a controlled clock. The dedicated trials launch separately with normal hardware rendering.
 
-The dedicated summary in `FV-010-Workstation.json` requires the exact reviewed checkout, matching lab configuration and complete 184-trial schedule. For each High workload one failed repeat leaves the result **FAIL**, even if the average across three trials exceeds 60 FPS. Each soak reports FPS and duration separately. Tail latency remains visible. A completed script can legitimately report performance failures. The owner playthrough and [physical input record](#human-controller-record) remain separate.
+The dedicated summary in `FV-011-Workstation.json` requires the exact reviewed checkout, matching lab configuration and complete 184-trial schedule. For each High workload one failed repeat leaves the result **FAIL**, even if the average across three trials exceeds 60 FPS. Each soak reports FPS and duration separately. Tail latency remains visible. A completed script can legitimately report performance failures. The owner playthrough and [physical input record](#human-controller-record) remain separate.
 
 ## Detailed laboratory commands
 
-For separate sessions run from the exact checkout. Use a fresh output path each time. `BASE` must identify the accepted Flight Observatory offline archive. These commands reproduce it from the accepted candidate and check the digest before use.
+For separate sessions run from the exact checkout. Use a fresh output path each time. `BASE` must identify the exact v1.0.0 offline archive. These commands reproduce it from the PR #22 candidate and check the digest before use.
 
 ```bash
 set -eu
-LAB="$HOME/FV-010-separate"
+LAB="$HOME/FV-011-separate"
 mkdir "$LAB"
 CHROME="$(command -v google-chrome || command -v chromium)"
-git worktree add --detach "$LAB/observatory" 76b28a68b0c6bb62738dfc26a977b7717ff7b161
-(cd "$LAB/observatory" && uv run --no-project python scripts/package_offline.py)
-BASE="$LAB/observatory/dist/Free-Vector-v0.9.0-Offline.zip"
-printf '8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05  %s\n' "$BASE" | sha256sum -c -
+git worktree add --detach "$LAB/generation-i" 2c226188683303fa7d86080ca02f98daf197af2c
+(cd "$LAB/generation-i" && uv run --no-project python scripts/package_offline.py)
+BASE="$LAB/generation-i/dist/Free-Vector-v1.0.0-Offline.zip"
+printf '9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe  %s\n' "$BASE" | sha256sum -c -
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v1.0.0-Offline.zip
+ZIP=dist/Free-Vector-v1.1.0-Offline.zip
 observe() { uv run --no-project --with playwright==1.62.0 python scripts/observatory.py "$@"; }
 observe run "$ZIP" --chromium "$CHROME" --mode dedicated --expect-gpu 'RTX 5060 Ti' \
   --suite compare --baseline "$BASE" --out "$LAB/pairs"
@@ -65,7 +67,7 @@ The same run can be obtained in one invocation with `--suite full --baseline "$B
 
 ## Reproduce the software observations
 
-Use the setup through the definition of `observe` above on a fresh output path. The v1.0.0 candidate repeats all fourteen High workloads, two plans across the three other tiers and twelve paired recordings. The remaining 36 software cells stay **NOT RUN** on this package. Use the actual checkout identity in every new record. Matching the schedule cannot reproduce host timings exactly.
+Use the setup through the definition of `observe` above on a fresh output path. The v1.0.0 reference schedule included all fourteen High workloads, two plans across the three other tiers and twelve paired recordings. The commands below repeat that schedule with the v1.1.0 candidate and v1.0.0 reference. A schedule alone establishes no result. The fourteen plans preserve their Generation I workloads. Assess active merchant traffic separately using the merchant experiments. Use the actual checkout identity in every new record. Matching the schedule cannot reproduce host timings exactly.
 
 Both earlier 68-capture series are preserved. The [corrected series](../evidence/fv-009/MEASUREMENTS.md) ran on `35b6e53499ef69dbfdadfa2b4887facb1ba3942b`. The [earlier observations](../evidence/fv-009/first-run/MEASUREMENTS.md) at `82406aaa1ff4aa83b16fe71b368ff2cb154acc38` had a different ZIP and a saved-tier audio defect. Reproduce those protocols with their own original scripts and packages.
 
@@ -87,7 +89,7 @@ pilot=(uv run --no-project --with playwright==1.62.0 python)
 "${pilot[@]}" scripts/smoke_observatory_voyage.py "$ZIP" --cycles 3 --out "$LAB/cycles.json" --chromium "$CHROME"
 ```
 
-Keep other performance jobs idle during these commands. The last two commands are additional diagnostics using externally controlled clocks. The first drains each frame with a colour readback and the second replays complete flight plans at Retro. They answer different questions from the wall-clock benchmark. See [candidate pacing and coverage](../evidence/fv-010/MEASUREMENTS.md).
+Keep other performance jobs idle during these commands. The last two commands are additional diagnostics using externally controlled clocks. The first drains each frame with a colour readback and the second replays complete flight plans at Retro. They answer different questions from the wall-clock benchmark. See [v1.0.0 pacing and coverage](../evidence/fv-010/MEASUREMENTS.md).
 
 ## What to compare
 
@@ -127,11 +129,11 @@ Use the [controller reference](CONTROLLERS.md) for bindings, presets and neutral
 
 ```bash
 set -eu
-ZIP="$HOME/FV-010-owner/Free-Vector-v1.0.0-Offline.zip"
+ZIP="$HOME/FV-011-owner/Free-Vector-v1.1.0-Offline.zip"
 CHROME=${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser)}
 read -r -p 'Rig, e.g. keyboard-mouse or gamepad > ' RIG
 read -r -p 'Device, driver and connection without serial numbers > ' MODEL
-OUTPUT="$HOME/FV-010-$RIG"
+OUTPUT="$HOME/FV-011-$RIG"
 uv run --no-project --with playwright==1.62.0 python scripts/observatory_controller.py \
   "$ZIP" --chromium "$CHROME" --out "$OUTPUT" --rig "$RIG" --model "$MODEL"
 (cd "$OUTPUT" && sha256sum --check SHA256SUMS && sha256sum SHA256SUMS)
@@ -143,7 +145,7 @@ Use `keyboard-mouse`, `gamepad`, `stick`, `throttle`, `pedals` and `mixed` for s
 2. Try idle, midpoint and full throttle. Distinguish a lever from spring-centred rate control. Try the rudder pedals singly and together. Compare each device with the mixed rig.
 3. Use Free Flight and Fleet Academy. Note steering lag, heavy precision mode, controlled braking, approach guidance, deliberate takeover and physical slip recovery. Check Atlas selection, approach, admission and arrival in an eligible ship.
 4. Pause with input held. Change focus, release and refocus. Disconnect and reconnect under load. Confirm no stale command fires, neutral re-arms the controls and one new input produces one intended action.
-5. Navigate the campaign board, inspect a briefing and cancel without purchase or commitment. Record lost focus, unexpected repeats or simultaneous confirmation as defects.
+5. Navigate the campaign board, inspect a briefing and cancel without purchase or commitment. Open Traders, inspect schedules, compare markets and back out before signing any order. Record lost focus, unexpected repeats or simultaneous confirmation as defects.
 
 The v2 control report resets its evidence window at each prompt. Move the mouse and press a key during every keyboard and mouse check, or move an axis or press a button on the device under review. For a focus check, leave and return to the game. For reconnection, unplug and reconnect the same device once the prompt has appeared. The browser may assign a new slot. A different model does not satisfy this check. Test one device at a time when their names are identical. Unobserved activity leaves a reported PASS incomplete.
 
@@ -151,17 +153,17 @@ The helper records browser device names, axis ranges, trusted event counts and c
 
 ## Return and verification
 
-Keep the complete owner directory with `STATUS`, `source.txt`, `qualification.log`, the detached review and reproduction receipts, `FV-010-Workstation.json`, `SHA256SUMS` and `measurements/`. Store the outer and measurement manifest digests separately. From the same reviewed checkout, verify a returned folder with the recorded measurement digest. Substitute the expected GPU model if the nominated rig changed.
+Keep the complete owner directory with `STATUS`, `source.txt`, `qualification.log`, the detached review and reproduction receipts, `FV-011-Workstation.json`, `SHA256SUMS` and `measurements/`. Store the outer and measurement manifest digests separately. From the same reviewed checkout, verify a returned folder with the recorded measurement digest. Substitute the expected GPU model if the nominated rig changed.
 
 ```bash
 set -eu
-OUT="$HOME/FV-010-owner"
+OUT="$HOME/FV-011-owner"
 (cd "$OUT" && sha256sum -c SHA256SUMS && sha256sum SHA256SUMS measurements/SHA256SUMS)
 read -r -p 'Previously recorded measurements/SHA256SUMS SHA-256 > ' MEASURED
 uv run --no-project python scripts/verify_workstation.py "$OUT/measurements" \
-  --zip "$OUT/Free-Vector-v1.0.0-Offline.zip" --manifest-sha256 "$MEASURED"
+  --zip "$OUT/Free-Vector-v1.1.0-Offline.zip" --manifest-sha256 "$MEASURED"
 ```
 
-Return the complete measured output directory, including `run.json`, `trials/*.json`, `FV-010-Hardware-Report.json`, `FV-010-Performance-Comparison.json`, `FV-010-Endurance-Report.json`, `dashboard.html` and `SHA256SUMS`. Include the verified ZIP digest, candidate commit and tree, display and setup notes, any partial or failed sessions, and one `FV-010-Controller-Report.json` plus checksum file per physical rig. Keep separate runs in separate directories. Report unavailable rigs as **NOT RUN**.
+Return the complete measured output directory, including `run.json`, `trials/*.json`, `FV-011-Hardware-Report.json`, `FV-011-Performance-Comparison.json`, `FV-011-Endurance-Report.json`, `dashboard.html` and `SHA256SUMS`. Include the verified ZIP digest, candidate commit and tree, display and setup notes, any partial or failed sessions, and one `FV-011-Controller-Report.json` plus checksum file per physical rig. Keep separate runs in separate directories. Report unavailable rigs as **NOT RUN**.
 
 Record the printed digest of each `SHA256SUMS` separately. For a smaller diagnostic run, use `observe verify RESULTS --zip "$ZIP" --manifest-sha256 DIGEST`. The full owner check additionally requires the nominated hardware and complete schedule. Checksums protect the recorded bytes. They cannot authenticate the physical operator or sensor provenance by themselves. Verification recomputes metrics, validates input traces and profile geometry, checks source, host and ZIP bindings and reconstructs the three reports. An integrity PASS leaves the individual FPS failures, missing equipment and unfinished tasks visible. Open `dashboard.html` locally for review even without a network connection.
