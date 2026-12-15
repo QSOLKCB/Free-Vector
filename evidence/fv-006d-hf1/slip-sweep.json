@@ -1,0 +1,34 @@
+{
+  "format": "free-vector.slip-sweep.v1",
+  "scope": "Peaceful simulation at 120 Hz. Synthetic cleared poses 2100 m from the stationary slip, including rear and elevated approaches.",
+  "runs": 1008,
+  "ticks": 2469440,
+  "longest": 4090,
+  "byHull": {
+    "shrike": 336,
+    "longhaul": 336,
+    "resolute": 336
+  },
+  "byWorld": {
+    "cinder": 144,
+    "iskra": 144,
+    "vesper": 144,
+    "aurelia": 144,
+    "pelagos": 144,
+    "brimstone": 144,
+    "noctis": 144
+  },
+  "byPitch": {
+    "0": 336,
+    "20": 336,
+    "-20": 336
+  },
+  "bySpeed": {
+    "0": 336,
+    "100": 336,
+    "180": 336
+  },
+  "entries": 1008,
+  "minimumClearanceMM": 121273,
+  "sha256": "121833064b06c262efcf443ebf8b154c7d9fe9ccb911fe8d350709c2f7950564"
+}
