@@ -8,7 +8,7 @@ from time import monotonic
 
 from playwright.sync_api import sync_playwright
 from benchmark import read_game
-from observatory_contract import BASELINE, SIZE, require, sha, write
+from observatory_contract import BASELINE, RELEASE, SIZE, require, sha, write
 from observatory_probe import read_renderer
 from package_offline import verify_archive
 from smoke_spectacle import DRIVER
@@ -116,10 +116,11 @@ def main():
     parser.add_argument("--chromium", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    paths = {"FV-008":args.baseline,"FV-009":args.zip}
+    before, after = RELEASE.builds
+    paths = {before: args.baseline, after: args.zip}
     packages = {name:verify_archive(path) for name,path in paths.items()}
-    require(packages["FV-008"] == BASELINE["zipSha256"] and not args.out.exists(),
-            "Unexpected Spectacle ZIP or occupied destination")
+    require(packages[before] == BASELINE["zipSha256"] and packages[after] != packages[before]
+            and not args.out.exists(), "Unexpected Flight Observatory ZIP, duplicate or occupied destination")
     record = dict(schema="free-vector.observatory.render.v1",status="INCOMPLETE",
                   protocol="Controlled 250 ms steps, serial full RGBA8 readback, no FPS verdict",
                   scope=["commands before copy","copyTexSubImage2D","remaining commands"],

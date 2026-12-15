@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+from functools import partial
 from pathlib import Path
 import re
 import shutil
@@ -15,8 +16,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
-from observatory_contract import (BASELINE, ENDURANCE, REPORTS, ROOT, TIERS, WORKLOADS, aggregates,
-                                  case, check_host, check_job, differences, encode, load, require,
+from observatory_contract import (ARCHIVE, BASELINE, ENDURANCE, RELEASE, ROOT, TIERS, WORKLOADS, aggregates,
+                                  case, check_host, check_job, differences, edition, encode, load, require,
                                   schedule, sha, verify_trial, write)
 from observatory_probe import host_identity
 from package_offline import build, verify_archive
@@ -61,6 +62,9 @@ def dashboard(reports):
     html = (SCRIPT / "observatory-dashboard.html").read_text(encoding="utf-8")
     marker = 'id="records" type="application/json">[]</script>'
     require(html.count(marker) == 1, "Missing unique dashboard data block")
+    # Recreate the legacy template exactly when verifying either sealed archive.
+    if "comparison" in reports and edition(reports["comparison"]["source"]) is ARCHIVE:
+        html = html.replace("'Reference ", "'FV-008 ")
     data = dashboard_data(reports)
     return html.replace(marker, marker.replace("[]", data)).encode()
 
@@ -74,17 +78,18 @@ def reports(folder, run):
     check_host(host)
     require(run["schema"] == SCHEMA and 0 < len(run["jobs"]) <= 3000, "Unexpected schedule")
     records = {}
-    for group in REPORTS:
+    protocol = edition(source_info)
+    for group in protocol.filenames:
         records[group] = dict(schema=f"free-vector.observatory.{group}.v1",
                               host=host, source=source_info, rows=[],
                               target="60 mean RAF FPS per workload, 1920x1080 High reference",
                               physical="NOT RUN" if host["mode"] != "dedicated" else "Individual trials only",
                               driverAllocations="UNAVAILABLE", controllerQualification="Separate physical record")
-    records["comparison"]["baseline"] = BASELINE
+    records["comparison"]["baseline"] = protocol.reference
     seen = set()
     device = None
     for i, job in enumerate(run["jobs"]):
-        check_job(job, host)
+        check_job(job, host, protocol)
         key = encode(job)
         require(key not in seen, "Duplicate scheduled trial")
         seen.add(key)
@@ -103,10 +108,11 @@ def reports(folder, run):
             row.update(observation, path=relative, sha256=sha(path))
         records[job["group"]]["rows"].append(row)
     # Every omitted slot is explicit, including physical-only endurance for software runs.
-    defaults = [case("hardware", name, quality=tier) for tier in TIERS for name in WORKLOADS]
-    defaults += [case("comparison", "living", detail="legacy", build=b) for b in ("FV-008", "FV-009")]
-    defaults += [case("comparison", "atmosphere", detail=d) for d in ("minimal", "full")]
-    defaults += [case("endurance", name) for name in ENDURANCE]
+    make = partial(case, build=protocol.builds[1])
+    defaults = [make("hardware", name, quality=tier) for tier in TIERS for name in WORKLOADS]
+    defaults += [make("comparison", "living", detail="legacy", build=b) for b in protocol.builds]
+    defaults += [make("comparison", "atmosphere", detail=d) for d in ("minimal", "full")]
+    defaults += [make("endurance", name) for name in ENDURANCE]
     for entry in defaults:
         rows = records[entry["group"]]["rows"]
         keys = ("id", "quality", "build") if entry["group"] == "hardware" else ("id", "detail", "build")
@@ -117,15 +123,16 @@ def reports(folder, run):
     for record in records.values():
         record["aggregate"] = aggregates(record["rows"])
     comparison = records["comparison"]
-    comparison["pairs"] = differences(comparison["rows"])
+    comparison["pairs"] = differences(comparison["rows"], protocol)
     return records
 
 
 def seal(folder, run):
     write(folder / "run.json", run)
     records = reports(folder, run)
+    filenames = edition(run["source"]).filenames
     for key, record in records.items():
-        write(folder / REPORTS[key], record)
+        write(folder / filenames[key], record)
     (folder / "dashboard.html").write_bytes(dashboard(records))
     (folder / "SHA256SUMS").write_bytes(manifest(folder))
     print("SHA256SUMS", sha(folder / "SHA256SUMS"), flush=True)
@@ -147,8 +154,9 @@ def verify(folder, zipfile, digest=None, *, pinned=None, historical=False):
     require(verify_archive(zipfile) == info["zipSha256"]
             and (historical or runtime() == info["runtimeSource"]), "ZIP or runtime fingerprint mismatch")
     records = reports(folder, run)
+    filenames = edition(run["source"]).filenames
     for key, record in records.items():
-        require((folder / REPORTS[key]).read_bytes() == encode(record), "Report differs from trial receipts")
+        require((folder / filenames[key]).read_bytes() == encode(record), "Report differs from trial receipts")
     html = (folder / "dashboard.html").read_bytes()
     if pinned is not None:
         block = 'id="records" type="application/json">' + dashboard_data(records) + '</script>'
@@ -163,7 +171,7 @@ def verify(folder, zipfile, digest=None, *, pinned=None, historical=False):
 def watch(folder, run, options, index):
     job = run["jobs"][index]
     output = folder / result_path(index)
-    reference = job["build"] == "FV-008"
+    reference = job["build"] == RELEASE.builds[0]
     digest = (BASELINE if reference else run["source"])["zipSha256"]
     path = options.baseline if reference else options.zip
     require(sha(path) == digest and sha(options.chromium) == run["host"]["executableSha256"],
@@ -216,9 +224,9 @@ def start(options):
     check_host(host)
     for job in jobs:
         check_job(job, host)
-    if any(job["build"] == "FV-008" for job in jobs):
-        require(options.baseline and sha(options.baseline) == BASELINE["zipSha256"],
-                "Provide exact FV-008 offline archive with --baseline")
+    if any(job["build"] == RELEASE.builds[0] for job in jobs):
+        require(options.baseline and verify_archive(options.baseline) == BASELINE["zipSha256"],
+                "Provide exact FV-009 offline archive and sidecar with --baseline")
     run = dict(schema=SCHEMA, source=source(options.zip, options.development), host=host,
                jobs=jobs, complete=False, started=datetime.now(timezone.utc).isoformat())
     folder = options.out

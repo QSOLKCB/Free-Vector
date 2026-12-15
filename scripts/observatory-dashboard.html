@@ -193,7 +193,7 @@ function choose(index){
   ids.replaceChildren();
   const device=Array.isArray(host.gpu)?host.gpu.map(g=>[g.name,g.driver,g.vramMiB+' MiB'].join(' · ')).join(' / '):null;
   if(source.commit)facts(ids,{'Commit':source.commit,'Git tree':source.tree,'Offline SHA-256':source.zipSha256});
-  if(baseline)facts(ids,{'FV-008 commit':baseline.commit,'FV-008 tree':baseline.tree,'FV-008 SHA-256':baseline.zipSha256});
+  if(baseline)facts(ids,{'Reference commit':baseline.commit,'Reference tree':baseline.tree,'Reference SHA-256':baseline.zipSha256});
   if(host.mode)facts(ids,{'Host':host.os,'CPU':host.cpu,'System RAM':bytes(host.ramBytes),
     'Browser':host.browserVersion||host.browser,'Viewport':area(host.viewport),'GPU inventory':device||'UNAVAILABLE',
     'Driver allocations':current.driverAllocations,'Physical qualification':current.physical});

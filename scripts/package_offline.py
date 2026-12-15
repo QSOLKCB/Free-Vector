@@ -54,18 +54,40 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE FLIGHT OBSERVATORY   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE FREE VECTOR   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
-Use a desktop browser with WebGL 2 enabled. A local server, internet
-connection and installed developer tools are unnecessary.
+Use a desktop browser with WebGL 2 enabled. All game content runs locally.
 
-THE FLIGHT OBSERVATORY   /   Fourteen fixed plans
-Use Observatory on the title screen. Select a flight, quality and length,
-then Run flight. Export JSON saves your latest measurements locally.
-Esc stops a run or leaves the desk. No pilot purchases or saves are made.
-Short probes are diagnostic only. Hardware qualification uses the exact
-package and the repository runner. See docs/OBSERVATORY-HARDWARE.md.
+YOUR FIRST FLIGHT
+Choose Training academy > Take off. Click the flight view to steer with
+the mouse, or use the arrow keys. Follow the amber arrow to the drones.
+Hold Space or left click for three hits per drone. W/S adjust throttle,
+A/D roll, Shift boosts, V changes view and Esc pauses. The optional
+First flight guide in Training academy shows your current key bindings.
+For a quiet flight choose Free flight and Peaceful.
+
+YOUR FIRST PAID JOB
+Choose Independent Pilot. At Courier Deck buy one unit of Machine Parts
+in Market. Leave four spaces free for Priority freight in Contracts.
+Book the job and choose Peaceful on the Concourse. Launch and hold W
+on your starting heading. Fly through the lit ring at Meridian to dock
+and collect payment. Sell the parts in Market. Check Outfitter for
+upgrades and Shipyard for your next ship.
+
+KEEP YOUR CAPTAIN
+Confirmed port orders save locally. Dock to save flight progress.
+Discarding a flight restores the last berth with your booking still open.
+Use one window per captain. Before changing browser, location or game
+version, use Independent Pilot > Logbook > Export save. Keep the JSON
+somewhere safe. Use Import file to restore in a fresh browser profile.
+Export original preserves a previous checkpoint after migration.
+
+If the browser restricts local storage, export first. You can serve the
+extracted Free-Vector folder on loopback with Python 3 if available.
+Run python3 -m http.server 8000 --bind 127.0.0.1 in that folder, then
+open http://127.0.0.1:8000/ and import the backup. Keep the same address
+and port for future sessions. Stop the server with Ctrl+C.
 
 THE SPECTACLE   /   Ten automated flights
 Open Showcase and select a scene. V changes camera, H hides the overlay
@@ -109,7 +131,7 @@ guidance. M / View opens the tactical chart. Esc pauses the passage.
 A map order never moves the ship. Only a physical docking commits the
 trip. Abandonment restores your last berth. After mooring, open Atlas
 to sell your cargo or travel onward. The route home has no gate toll.
-Use Display / Reduce jump effects for a quieter transition.
+Use Display / Reduce motion and flashes for a quieter transition.
 
 THE HELMSMAN   /   Capital ship practice
 Select Fleet Academy and Peaceful. Try Knife range, Freight under fire and
@@ -124,8 +146,10 @@ and keep closing speed at or below 200 m/s with less sideways than inward
 speed. Only an actual inward crossing counts. Check the approach panel
 if refused. Academy exercises never spend or save career credits.
 
-Start in Independent Pilot. Export an existing pilot first. Join the Orbital
-Network, then open Industry. Fit mining equipment and fly an unbooked leg.
+THE PROSPECTOR   /   Your first ore
+In Independent Pilot join the Orbital Network and sign the Industry charter.
+Install a field cutter in Outfitter. Leave room in the hold and fly
+without a contract.
 Mark a deposit on the chart (M), approach, brake with U and hold I to scan.
 Hold K to extract and O to collect. Check free space before cutting. Loose
 ore left at landing is lost. Dock through a gate to save the haul, then sell
@@ -134,18 +158,19 @@ On a standard pad use R3 on the chart to cycle deposits. In mining flight,
 hold R3 and use D-pad up to scan, right to extract, left to collect and LT
 to brake. Release controls between screens. A tap of R3 still opens Photo.
 
+FLEET COMMAND   /   Orbital exercises
 Select Fleet Academy for immediate orbital exercises. Try Cut the drive
 on Cadet. M opens tactical orders. T cycles targets, R selects subsystems,
 J assists an approach and Space fires. Invite a wingman with G, collect
 wreckage with Z and request a guided return with L. Use Settings for bindings.
 
 In Independent Pilot, export before joining the Orbital Network or using the
-new Fleet desk. Visit the eastern commercial shipyard in orbit without an
+Fleet desk. Visit the eastern commercial shipyard in orbit without an
 active contract. Try escort duty in your fighter or buy a heavy vessel.
 Board your stored fighter again to resume standard travel and trading.
 
-Controller setup is in Settings > Controllers. For automatic mapping press a
-button on a standard gamepad, release and centre the sticks. Use D-pad to
+CONTROLLERS   /   Settings > Controllers
+Press a button on a standard gamepad, release and centre the sticks. Use D-pad to
 move or adjust, A/Cross to choose, B/Circle to return, shoulders for tabs.
 LS steers, RS rolls and changes throttle. Right trigger fires, left trigger
 boosts. X/Square fires secondary, Y/Triangle changes view. L3 cycles service
@@ -157,6 +182,7 @@ each binding before flight. Physical support depends on the browser and OS.
 Export profiles separately from logbooks. The local backup and restore
 commands in Logbook work without the operating system file picker.
 
+FLY INDEPENDENTLY   /   Seven worlds
 Tour the frontier from Independent Pilot > System. Book a carrier to Iskra,
 launch for Polar Array to scan the Ice lens station, then sell Machine
 Parts and take Water Ice to Aurelia. Carriers take your active ship and
@@ -166,23 +192,16 @@ Independent Pilot starts at Courier Deck. Fly without a contract to collect
 bounties, salvage, survey readings and rare equipment. Look under Rumours
 for local leads. Try the Reach Observatory bearing for a first discovery.
 N cycles service gates. Cross any open ring to dock and claim earnings.
-For a trade run, buy Machine Parts, accept Priority freight, fly through
-Meridian's ring and sell your cargo. Select Peaceful for quiet trading.
-Leaving a flight restores the last port. Export your logbook before moving
-the game, clearing site storage or changing browsers.
 
-Visiting Alien Horizons? Independent Pilot reads your previous logbook
-and saves the expanded fleet in a new slot. Logbook > Export original recovers
-your original checkpoint. Export save includes all new flights and orders.
-Use the same browser origin or import your logbook when changing locations.
 Compare trade-in with buying outright. Outright purchases park your old
 craft here with its fittings and remaining ammunition. Keep enough space
 on board for your cargo and courier freight. Stored hardware stays local.
 
+MORE FLIGHTS   /   Practice and story
 Choose The Underworld > Industrial Assault for a straight first pass. Hold
 Space to break the shutter and its defenders. Keep level along the lights.
 M opens the chart. Try free flight with Guided Training before a side shaft.
-For the new story, choose The Missing Manifest. Cleared chapters unlock the
+For the story, choose The Missing Manifest. Cleared chapters unlock the
 next flight. Resume a saved story checkpoint from The Underworld.
 
 Fly Expeditions > Cloudbreak for a guided ascent and dive. Choose Glasswing
@@ -221,6 +240,17 @@ for the Hunter lock. Fly through the coloured rings to collect supplies.
 V changes camera. M opens the chart. Escape pauses and frees the mouse.
 P freezes flight for a photo. Drag to orbit, +/- to zoom and H for a clean shot.
 
+THE FLIGHT OBSERVATORY   /   Fourteen fixed plans
+Use Observatory on the title screen. Select a flight, quality and length,
+then Run flight. Export JSON saves your latest measurements locally.
+Esc stops a run or leaves the desk. No pilot purchases or saves are made.
+Short probes are diagnostic only. Hardware qualification uses the exact
+package and the repository runner. The hardware guide lives in the source
+repository at docs/OBSERVATORY-HARDWARE.md.
+
+CREDITS AND CHECKSUMS
+Free-Vector and the adapted work below use Apache-2.0. The local three.js
+r180 renderer uses the MIT licence in vendor/three/LICENSE.
 Keep both licences with the game. To check the extracted files on Linux,
 run sha256sum -c SHA256SUMS in this folder.
 
