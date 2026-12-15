@@ -1,0 +1,10 @@
+{
+  "format": "fv-007.automated-timing.v1",
+  "bun": "1.4.5",
+  "scope": "Elapsed milliseconds for each automated Bun run including save restoration and duplicate checks. No rendering or human playtime.",
+  "ms": {
+    "mutual": 7402,
+    "office": 6015,
+    "bond": 5269
+  }
+}

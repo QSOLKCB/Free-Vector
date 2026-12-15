@@ -1,0 +1,59 @@
+{
+  "format": "fv-007.voyage.v1",
+  "hz": 120,
+  "source": {
+    "path": "evidence/fv-006d/studies/return/surface.json",
+    "sha256": "8681138bd9553bb45e235982e036680da36b2d0c7c026ccf1fa58f72aa0060a9",
+    "revision": 378,
+    "credits": 242525
+  },
+  "mining": {
+    "path": "evidence/fv-006d/voyage/voyage.json",
+    "sha256": "e915731b0e23d6f91bac284d08848d7ee7b8570b3a086671467a4e563492fd58"
+  },
+  "endings": {
+    "mutual": {
+      "ending": "mutual",
+      "completedSha256": "de4146961ce4cfbb99a347d4aa8007cec292aef8d66932db302afa30d5e315b4",
+      "completedRevision": 463,
+      "completedCredits": 210996,
+      "finalSha256": "0163dae866c5ff1ff208355e16cf73464dfabc7fb26b7f558efb34fc4d5a63f5",
+      "finalRevision": 465,
+      "finalCredits": 210945,
+      "simulationTicks": 161349,
+      "campaignTicks": 62673,
+      "controlsSha256": "94bcdea3752519994579b76452b0e5bbebe044ab392ae6f206c77a1f7a4731f3",
+      "orders": 87,
+      "awards": 6990
+    },
+    "office": {
+      "ending": "office",
+      "completedSha256": "8b455e9c1fcb9c783eed110139c58cef0808083799a82e17fb6689ebbab42fc3",
+      "completedRevision": 461,
+      "completedCredits": 210996,
+      "finalSha256": "6b9bfc78fffea4a20e94fc74bc9f2818ed015a985970169c8136a7c7bb5f97a5",
+      "finalRevision": 463,
+      "finalCredits": 210945,
+      "simulationTicks": 161975,
+      "campaignTicks": 63299,
+      "controlsSha256": "218043b608fafc04c63d079957b18b78a78e48cb181b24321f31a6b7188fc7ea",
+      "orders": 85,
+      "awards": 6990
+    },
+    "bond": {
+      "ending": "bond",
+      "completedSha256": "ff43f5157df4de27bc30130ca68f770099b1dba73e48cbfbe599e59191be0d76",
+      "completedRevision": 461,
+      "completedCredits": 210996,
+      "finalSha256": "37d68337c27c27985e0da592249315e6a48b73e49d6377e1e4287751799dd088",
+      "finalRevision": 463,
+      "finalCredits": 210945,
+      "simulationTicks": 159600,
+      "campaignTicks": 60924,
+      "controlsSha256": "f44bafd138f31d97d36ffe0728b0ce32f7630fd2d606dfba72f452211e703c78",
+      "orders": 85,
+      "awards": 6990
+    }
+  },
+  "firstDecisionSha256": "8556a89bcc24dee95635f03be779fdd7f9c48986bdc19bc4264dbcec39c98487"
+}
