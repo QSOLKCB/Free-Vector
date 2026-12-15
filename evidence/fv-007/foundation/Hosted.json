@@ -38,7 +38,7 @@
     ],
     "artifactId": "16846175724",
     "artifactDigest": "2a8ceed5fa981c415843978748b5cffb40bdbaa236b37d4c0be7ccc9f978cc08",
-    "scope": "GitHub deployment record only. The artifact digest covers the Pages upload wrapper.",
+    "scope": "GitHub deployment and independently compared artifact payload. The artifact digest covers the Pages upload wrapper. No live CDN cache assertion.",
     "artifact": {
       "id": 16846175724,
       "name": "github-pages",

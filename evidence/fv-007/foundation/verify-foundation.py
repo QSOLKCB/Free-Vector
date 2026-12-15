@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Verify Git, detached receipts, Pages tar contents and archived v0.6.5 evidence without running the game."""
 from hashlib import sha256
 from pathlib import Path

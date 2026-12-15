@@ -66,3 +66,27 @@ The verifier accepts an optional third argument naming the original Pages wrappe
 Read the latest entry below, then inspect `git status --short --branch` and `git log -3 --format='%H %T %s'`. The local branch is `fv-007/corporate-sovereignty`. The only changes at this stage are this file, the continuity document and evidence under `evidence/fv-007/`. No gameplay changed. Confirm the decision against the exact head, tree and ZIP before implementing anything. If no decision is recorded, the next action is to obtain it from Trent.
 
 After acceptance, Batch A covers the optional state machine and the evidence admission contract. Batch B covers Chapters I–III and evidence custody. Batch C covers Chapters IV–VI, bounded reputation and regional consequences. Batch D covers migration, interface, recordings of every ending, packaging and CI. Record each source identity, executed checks, failures, limitations and next action. No merge, tag, publication or FV-008 work is authorised.
+
+## Completed foundation replay · 15 December 2026
+
+The first local investigation commit is `130a3aeecc2b1983f2c22150420db3d1e766d083` with tree `1b254d1f3e7fbaba3ff7c1663a9b89703d0045e9`. All game tests below ran against clean merge `02da1c8bf4cb995db6d0abc456459e9f1c96cb10`, tree `980a12089a8f2cfc8569e9f8bf38a7024d63b894`. Read the current documentation commit and tree with `git log -1 --format='%H %T %s'`. The private foundation package records the final local identities in SOURCE.json.
+
+- The extended historical replay, vendor audit, rebuild and receipt comparison passed. The [merge review](../evidence/fv-007/foundation/merge-review.json) has SHA-256 `01fceb04da562776c38afcf4e2d4abc1c6674c6535ec96115a4c355bf9c7f815` and the reproduction has SHA-256 `24d19fe6c4d2d623365248c480f38e3ca638d2902365c10da1586342c4e47a8b`. Both match the original structured receipts after substituting the merge commit. The game ZIP digest is unchanged. The simulation repeated 1,008 of 1,008 transits.
+- The [fresh offline browser results](../evidence/fv-007/foundation/merge-browser.json) cover Chromium 151.0.7922.34 on SwiftShader at 1280 × 720 Retro. Three fresh profiles, 18 screenshots, zero browser errors and zero unexpected requests. The regular voyage matched both prior recordings across 51 commands, all four saves, gate and docking samples and eight receipts. One alloy cost 52 credits. The dispatch earned 745, the outbound toll cost 40 and the sale earned 269. Net gain was 922 credits. Home at Courier Deck, revision 409, balance 201,508.
+- The Shrike replay matched 32 commands, three receipts and both moorings. The same hull returned from Spindle to Sawtooth at revision 378 with 237,685 credits. Veil denied entry. Cancellation before admission and during transit preserved the same checkpoint. Browser sampling ticks differed. Two negative controls on temporary copies rejected a changed balance and a changed cancellation checkpoint. No original input was edited.
+- Changes in this follow-up are limited to this file and checks and observations under `evidence/fv-007/foundation`. All 43 pinned files and the line bounds of 35 citations were checked independently in local clones. Ownership of the disputed records and the fates of earlier characters remain open questions. No earlier evidence or donor content changed.
+
+To reproduce the browser comparisons from the clean merge checkout after the commands above, set CHROME to the Chromium executable. If using the private capture set, replace dist/fresh with the path to its captures directory and skip the first three lines.
+
+```bash
+pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_jump.py "$zip" --chromium "$CHROME" --out dist/fresh/jump --compare evidence/fv-006e/jump
+"${pilot[@]}" scripts/smoke_jump_controls.py "$zip" --chromium "$CHROME" --out dist/fresh/heavy
+uv run --no-project python "$audit/check-browser.py" dist/fresh
+uv run --no-project python "$audit/check-negative.py" dist/fresh
+uv run --no-project python "$audit/check-continuity.py" --Free-Vector . \
+  --CorpoWars /path/to/CorpoWars --CorpoWars3d /path/to/CorpoWars3d \
+  --OFFLINE-GAMES /path/to/OFFLINE-GAMES
+```
+
+**Next action · owner decision pending.** Record Trent’s explicit acceptance of the exact reviewed head, tree and ZIP before implementing Batch A. Check the current conversation for new instructions. A separate owner decision is still required for any eventual release. Hardware qualification and the historical software performance failures remain open.
