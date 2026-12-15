@@ -1,0 +1,15 @@
+{
+  "milestone": "FV-011",
+  "baseline": "FV-010",
+  "merged": "e4f76e84d465eea8d5f46e7ebd9a7d2bdbff64af",
+  "candidate": "2c226188683303fa7d86080ca02f98daf197af2c",
+  "tree": "da6140f86050fb8b841da8fa79d35d38532e934a",
+  "zipSha256": "9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe",
+  "reviewSha256": "9f3bf795369ac4ada53e2dd6254a4b8aa026e3ef8ce417cf95175fba94f84827",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "scope": "PASS — authorise FV-011 from merged PR #22",
+  "releaseAtAudit": "No v1.0.0 Git ref or published GitHub release observed on 2026-12-16 in Adelaide",
+  "humanPlaythrough": "Outstanding",
+  "hardware": {"gpu":"NOT RUN","peripherals":"NOT RUN","endurance":"NOT RUN"}
+}
