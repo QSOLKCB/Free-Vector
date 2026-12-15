@@ -59,7 +59,7 @@ jobs:
       - name: Exercise the chart, regional departures and expeditions
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -82,7 +82,7 @@ jobs:
       - name: Fly the packaged arsenal, engagements and combat sorties
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -107,7 +107,7 @@ jobs:
       - name: Fly the Story rescue, Arcade, Free Flight and Instant Combat
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -128,7 +128,7 @@ jobs:
       - name: Cross the cloud deck, engage patrols and clear the enclosed flight trial
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -149,7 +149,7 @@ jobs:
       - name: Check interior acoustics and fly a continuous industrial assault
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -172,7 +172,7 @@ jobs:
       - name: Freelance, trade, fly contracts and verify persistence offline
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -199,7 +199,7 @@ jobs:
       - name: Visit seven worlds and carry a pilot through a clean offline restore
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -221,7 +221,7 @@ jobs:
       - name: Fly from a v3 save to Beacon Nine, restore and return to port
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -242,7 +242,7 @@ jobs:
       - name: Charter a v3 pilot, fly two lanes, trade, deliver, restore and descend
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -263,7 +263,7 @@ jobs:
       - name: Fly a carrier sortie and a funded captain, dock and restore heavy command
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -287,9 +287,44 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../evidence/fv-006d/*.zip.sha256)
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
           chrome="$(command -v google-chrome)"
           "$py" scripts/smoke_prospector.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/prospector"
+
+  helmsman:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: '1.4.5'
+      - name: Check out merged PR 16 for the same input experiments
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          ref: 403e64b6d8738dcd6ff2009e9713b66efc614868
+          path: dist/prospector-baseline
+      - name: Reproduce the original steering and docking failures
+        run: |
+          set -euo pipefail
+          for test in turns courses; do
+            bun "scripts/helm-$test.js" --baseline dist/prospector-baseline > "$RUNNER_TEMP/$test.json"
+            cmp "$RUNNER_TEMP/$test.json" "evidence/fv-006d-hf1/$test-before.json"
+          done
+      - name: Fly the corrected Shrike, Longhaul and Resolute through the slip
+        run: |
+          python3 scripts/verify_vendor.py
+          python3 scripts/package_offline.py
+          (cd dist && sha256sum --check ../evidence/fv-006d-hf1/*.zip.sha256)
+          python3 -m venv "$RUNNER_TEMP/flight"
+          py="$RUNNER_TEMP/flight/bin/python"
+          "$py" -m pip install 'playwright==1.62.0'
+          chrome="$(command -v google-chrome)"
+          "$py" scripts/smoke_helmsman.py dist/*.zip --chromium "$chrome" --out "$RUNNER_TEMP/helm"

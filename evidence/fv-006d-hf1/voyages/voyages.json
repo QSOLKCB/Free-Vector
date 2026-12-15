@@ -1,0 +1,5779 @@
+{
+  "status": "PASS",
+  "offline": true,
+  "quality": "retro",
+  "errors": [],
+  "unexpectedRequests": [],
+  "screenshots": {
+    "wing-launch.jpg": "8f0f73c8767bec5e0f5ff84f045d64a798526b01029faeabcad2b4f6696e83ea",
+    "wing-attack.jpg": "51f5c2b88e2f48a39b1041d7e13c025a0368583bd32f5e344b853d749f160617",
+    "wing-approach.jpg": "efd828345ba8cfce1bf5755f7cd0265d3b28210015ecc4ef13f492a96b804106",
+    "wing-paid.jpg": "44f8ee9a1068299de2a0f351d97e540fd681fcffe3bc93ea2c288fde72a70fe5",
+    "shipyard.jpg": "75fd235341d93485e9e3a14ef215eedcb30d3a3495c681f0ccb08cd0e0a1ab41",
+    "outfitter.jpg": "7f328ba64494a706064769080cc9e5ac7c3e1d418c176596ca0d3166f658877d",
+    "captain-launch.jpg": "785ed81ca9787cad625387900bfac145bea2b93dbdaaa1732beb9ea9f9e21afa",
+    "captain-attack.jpg": "95c1f856af6c625274585dd2aa118104ae92b65d2a585f38f018d7b223017868",
+    "captain-approach.jpg": "d16a010cf9d8214d91001cb879dae53855286fca9270a578fa9bfb259a9889f0",
+    "captain-paid.jpg": "a4468af1e2e299a533e1312dd122dd46d19be662b3cb2250777bf14b7ad6d6e9",
+    "restored.jpg": "16063eabb5cca1da96e02df9417b7985dc995e3fff67f0b91145108342d9299e",
+    "returned.jpg": "77e2bc02ae46d1e8ece81d15fe759190a523a684ecd29f02a17a92d0b4d1856a",
+    "academy.jpg": "57e3a318cb478b7d4044ca59e15982661c271c9873a5ab3bc7d68cd2fda0553a",
+    "battle.jpg": "5874686e0929e07b57ab3c4748d0fd84fc687d56297667a0239350766b2e88e5",
+    "tactics.jpg": "eea94344505993af71635c9ba10b91f0bcfcf9e6f5410a3da707af9a4b134498"
+  },
+  "journals": {
+    "historical": "b0b6b0924a03d2677f76009fec888c99444fd5a514c039d96088a7f495f94a7a",
+    "wing-paid": "04807fd8f52f1a5d841a9346463354fbfdd6ad63eb485f9f30377cd9ec726a06",
+    "funded": "b64feb77012b50e7b6c74e05cb8042dc838fc383cd2a948cad512d2e53f00c49",
+    "boarded": "faf23f93719120bd1f1201626b19da3cd18565294417ebd9371a27c09793cee9",
+    "fitted": "8ea8949cdcb83da15b659893cd4193742c6d3eba5455f71247a02f4744ba3024",
+    "captain-paid": "6c07d6c7bcd47fac91272884ecfab8b8976181462946f1fc8d16f94051ed61ab",
+    "fighter": "07c370dbe975beed28c718e40b4db5d7dcd91a178f2ed13b008adfd1917dc155"
+  },
+  "voyages": {
+    "wing": {
+      "commands": [
+        {
+          "code": "KeyG",
+          "tick": 0,
+          "hold": false
+        },
+        {
+          "code": "KeyJ",
+          "tick": 0,
+          "hold": false
+        },
+        {
+          "code": "Space",
+          "tick": 0,
+          "hold": true
+        },
+        {
+          "code": "KeyR",
+          "tick": 146,
+          "hold": false
+        },
+        {
+          "code": "KeyZ",
+          "tick": 542,
+          "hold": false
+        },
+        {
+          "code": "KeyL",
+          "tick": 1114,
+          "hold": false
+        }
+      ],
+      "samples": [
+        {
+          "tick": 0,
+          "pos": [
+            26840,
+            23500,
+            -54495
+          ],
+          "speed": 130,
+          "hp": 100,
+          "shields": [
+            100
+          ],
+          "assist": null,
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 0,
+          "actors": 5,
+          "shots": 0,
+          "stats": {
+            "geometries": 62,
+            "textures": 18,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14987
+          }
+        },
+        {
+          "tick": 30,
+          "pos": [
+            26840.551400034143,
+            23500.953445273062,
+            -54541.7166942402
+          ],
+          "speed": 242.4328503115379,
+          "hp": 100,
+          "shields": [
+            100
+          ],
+          "assist": "attack",
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 17.500000000000004,
+          "actors": 5,
+          "shots": 4,
+          "stats": {
+            "geometries": 62,
+            "textures": 18,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 15363
+          }
+        },
+        {
+          "tick": 60,
+          "pos": [
+            26842.02513005049,
+            23503.501723892634,
+            -54605.66516809671
+          ],
+          "speed": 216.16458450209393,
+          "hp": 100,
+          "shields": [
+            97.25
+          ],
+          "assist": "attack",
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 35.00000000000001,
+          "actors": 5,
+          "shots": 4,
+          "stats": {
+            "geometries": 62,
+            "textures": 18,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 16903
+          }
+        },
+        {
+          "tick": 116,
+          "pos": [
+            26843.242394283454,
+            23505.606538468506,
+            -54655.49935965443
+          ],
+          "speed": 1.497917835607759,
+          "hp": 100,
+          "shields": [
+            91.75
+          ],
+          "assist": "attack",
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 63.99999999999999,
+          "actors": 5,
+          "shots": 2,
+          "stats": {
+            "geometries": 62,
+            "textures": 18,
+            "actors": 5,
+            "calls": 44,
+            "triangles": 12203
+          }
+        },
+        {
+          "tick": 146,
+          "pos": [
+            26843.098610841338,
+            23505.585611801976,
+            -54662.20611924471
+          ],
+          "speed": 76.66666627560153,
+          "hp": 100,
+          "shields": [
+            91.75
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 64,
+          "actors": 5,
+          "shots": 4,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 4,
+            "calls": 26,
+            "triangles": 10099
+          }
+        },
+        {
+          "tick": 176,
+          "pos": [
+            26842.33484890004,
+            23505.477550769785,
+            -54696.218181003234
+          ],
+          "speed": 191.66653872660834,
+          "hp": 100,
+          "shields": [
+            91.75
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 47,
+          "enemySpeed": 63.99999999999999,
+          "actors": 5,
+          "shots": 6,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 4,
+            "calls": 26,
+            "triangles": 10287
+          }
+        },
+        {
+          "tick": 206,
+          "pos": [
+            26840.90706609932,
+            23505.277131323994,
+            -54758.972420193866
+          ],
+          "speed": 306.6665013015353,
+          "hp": 100,
+          "shields": [
+            89.45
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 47,
+          "enemySpeed": 64,
+          "actors": 5,
+          "shots": 8,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 4,
+            "calls": 26,
+            "triangles": 9597
+          }
+        },
+        {
+          "tick": 236,
+          "pos": [
+            26839.087022274714,
+            23505.017830267214,
+            -54840.95596446031
+          ],
+          "speed": 330.00000000000006,
+          "hp": 100,
+          "shields": [
+            89.45
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 47,
+          "enemySpeed": 63.99999999999999,
+          "actors": 5,
+          "shots": 7,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 4,
+            "calls": 26,
+            "triangles": 11043
+          }
+        },
+        {
+          "tick": 250,
+          "pos": [
+            26838.24819067092,
+            23504.896966824115,
+            -54879.44663535088
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            87.15
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 45.5,
+          "enemySpeed": 64,
+          "actors": 6,
+          "shots": 5,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 11627
+          }
+        },
+        {
+          "tick": 264,
+          "pos": [
+            26837.419231481916,
+            23504.776655332353,
+            -54917.93752185076
+          ],
+          "speed": 330.00000000000006,
+          "hp": 100,
+          "shields": [
+            87.15
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 20.75,
+          "enemySpeed": 64.00000000000001,
+          "actors": 6,
+          "shots": 6,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 11721
+          }
+        },
+        {
+          "tick": 276,
+          "pos": [
+            26836.716693894377,
+            23504.673978404157,
+            -54950.92988299356
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            87.15
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 63.41666666666667,
+          "actors": 6,
+          "shots": 6,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 12529
+          }
+        },
+        {
+          "tick": 306,
+          "pos": [
+            26834.991103743047,
+            23504.419005515996,
+            -55033.41143964099
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            87.15
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 45.916666666666686,
+          "actors": 6,
+          "shots": 6,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 10989
+          }
+        },
+        {
+          "tick": 344,
+          "pos": [
+            26832.854385737435,
+            23504.098781113535,
+            -55137.8891010178
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            84.85000000000001
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 23.75000000000004,
+          "actors": 6,
+          "shots": 6,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 9137
+          }
+        },
+        {
+          "tick": 386,
+          "pos": [
+            26830.529133589353,
+            23503.74688312123,
+            -55253.36515619371
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            82.55000000000001
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 12.800000000000002,
+          "actors": 6,
+          "shots": 5,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 10583
+          }
+        },
+        {
+          "tick": 422,
+          "pos": [
+            26828.554887346145,
+            23503.44630891917,
+            -55352.34501263098
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            82.55000000000001
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 12.800000000000002,
+          "actors": 6,
+          "shots": 6,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 9907
+          }
+        },
+        {
+          "tick": 454,
+          "pos": [
+            26826.824584156566,
+            23503.181370336377,
+            -55439.87775227755
+          ],
+          "speed": 314.3293149173443,
+          "hp": 100,
+          "shields": [
+            77.00000000000001
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 12.799999999999999,
+          "actors": 6,
+          "shots": 4,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 9719
+          }
+        },
+        {
+          "tick": 484,
+          "pos": [
+            26825.48238879748,
+            23502.97463723311,
+            -55508.14520301399
+          ],
+          "speed": 234.77530185575478,
+          "hp": 100,
+          "shields": [
+            77.00000000000001
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 11.890789244299746,
+          "actors": 6,
+          "shots": 4,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 9719
+          }
+        },
+        {
+          "tick": 522,
+          "pos": [
+            26823.78306745972,
+            23502.762290213555,
+            -55566.38102094187
+          ],
+          "speed": 136.6653923745493,
+          "hp": 100,
+          "shields": [
+            74.70000000000002
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 12.400000000000002,
+          "actors": 7,
+          "shots": 4,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 6,
+            "calls": 26,
+            "triangles": 9721
+          }
+        },
+        {
+          "tick": 556,
+          "pos": [
+            26822.405668987107,
+            23502.677877145317,
+            -55598.66526602784
+          ],
+          "speed": 142.8290318311314,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 2,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 6431
+          }
+        },
+        {
+          "tick": 596,
+          "pos": [
+            26820.625794560303,
+            23502.641800535675,
+            -55672.44127621295
+          ],
+          "speed": 296.13260657500115,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 2,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 6431
+          }
+        },
+        {
+          "tick": 628,
+          "pos": [
+            26819.05863208094,
+            23502.644704535778,
+            -55759.319191079696
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 2,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 5553
+          }
+        },
+        {
+          "tick": 660,
+          "pos": [
+            26817.48667504409,
+            23502.64894961131,
+            -55847.30514980631
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 1,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 5459
+          }
+        },
+        {
+          "tick": 712,
+          "pos": [
+            26814.932244859203,
+            23502.655847859114,
+            -55990.28233273705
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 5365
+          }
+        },
+        {
+          "tick": 742,
+          "pos": [
+            26813.458535137153,
+            23502.659827617463,
+            -56072.76916904325
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 5365
+          }
+        },
+        {
+          "tick": 780,
+          "pos": [
+            26811.669707896202,
+            23502.664658351794,
+            -56172.893839183904
+          ],
+          "speed": 277.42308015850494,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 5365
+          }
+        },
+        {
+          "tick": 822,
+          "pos": [
+            26810.227595995184,
+            23502.66855278011,
+            -56253.61207462366
+          ],
+          "speed": 190.21958778398613,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 854,
+          "pos": [
+            26809.406206201413,
+            23502.670770946126,
+            -56299.5871024387
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 890,
+          "pos": [
+            26808.499230132336,
+            23502.67322023816,
+            -56350.35258591498
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 922,
+          "pos": [
+            26807.693029182046,
+            23502.675397386636,
+            -56395.47746011612
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 952,
+          "pos": [
+            26806.93721579115,
+            23502.67743846333,
+            -56437.782029679685
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 994,
+          "pos": [
+            26805.879077043894,
+            23502.680295970706,
+            -56497.00842706868
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 1032,
+          "pos": [
+            26804.921713415424,
+            23502.68288133452,
+            -56550.59421518253
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 1070,
+          "pos": [
+            26803.964349786955,
+            23502.685466698334,
+            -56604.18000329638
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 1114,
+          "pos": [
+            26802.855823480306,
+            23502.688460277488,
+            -56666.226705322944
+          ],
+          "speed": 169.24528301886792,
+          "hp": 100,
+          "shields": [
+            71.45000000000002
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 1154,
+          "pos": [
+            26802.436367413284,
+            23502.65991516001,
+            -56696.444979345484
+          ],
+          "speed": 15.930017694691763,
+          "hp": 100,
+          "shields": [
+            71.60000000000014
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 1196,
+          "pos": [
+            26803.224873340652,
+            23502.56589937416,
+            -56673.179600632146
+          ],
+          "speed": 145.09195568566307,
+          "hp": 100,
+          "shields": [
+            71.95000000000041
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 55,
+            "textures": 14,
+            "actors": 5,
+            "calls": 24,
+            "triangles": 4391
+          }
+        },
+        {
+          "tick": 1232,
+          "pos": [
+            26804.895166714017,
+            23502.434981506634,
+            -56608.39890162125
+          ],
+          "speed": 283.0908273778539,
+          "hp": 100,
+          "shields": [
+            72.25000000000065
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 57,
+            "textures": 14,
+            "actors": 5,
+            "calls": 26,
+            "triangles": 7291
+          }
+        },
+        {
+          "tick": 1274,
+          "pos": [
+            26807.674232610072,
+            23502.241300050613,
+            -56495.13241640863
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            72.60000000000093
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 64,
+            "triangles": 16237
+          }
+        },
+        {
+          "tick": 1316,
+          "pos": [
+            26810.501601948374,
+            23502.045265012515,
+            -56379.66719414271
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            72.95000000000121
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1350,
+          "pos": [
+            26812.790424746046,
+            23501.886569981674,
+            -56286.19534754649
+          ],
+          "speed": 330.00000000000006,
+          "hp": 100,
+          "shields": [
+            73.23333333333477
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1394,
+          "pos": [
+            26815.752430719505,
+            23501.681199941762,
+            -56165.231781363145
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            73.60000000000173
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1428,
+          "pos": [
+            26818.041253517178,
+            23501.52250491092,
+            -56071.759934766924
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            73.88333333333529
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1462,
+          "pos": [
+            26820.33007631485,
+            23501.36380988008,
+            -55978.2880881707
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            74.16666666666885
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1492,
+          "pos": [
+            26822.34962584217,
+            23501.223784852868,
+            -55895.81292940933
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            74.41666666666904
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1530,
+          "pos": [
+            26824.90772191009,
+            23501.046419818398,
+            -55791.34439497826
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            74.73333333333596
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1578,
+          "pos": [
+            26828.13900115378,
+            23500.822379774858,
+            -55659.384140960065
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            75.13333333333628
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1614,
+          "pos": [
+            26830.56246058655,
+            23500.65434974226,
+            -55560.41395044642
+          ],
+          "speed": 329.99999999999994,
+          "hp": 100,
+          "shields": [
+            75.43333333333652
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1660,
+          "pos": [
+            26833.659103195085,
+            23500.43964470062,
+            -55433.95204034565
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            75.81666666667016
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1690,
+          "pos": [
+            26835.67865272239,
+            23500.29961967346,
+            -55351.476881584276
+          ],
+          "speed": 330,
+          "hp": 100,
+          "shields": [
+            76.06666666667036
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1722,
+          "pos": [
+            26837.627769101142,
+            23500.164478113336,
+            -55271.87809947548
+          ],
+          "speed": 256.58435601400475,
+          "hp": 100,
+          "shields": [
+            76.33333333333724
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1768,
+          "pos": [
+            26839.42066779053,
+            23500.040167872725,
+            -55198.65899687279
+          ],
+          "speed": 128.22293112403935,
+          "hp": 100,
+          "shields": [
+            76.71666666667087
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 46,
+            "triangles": 14405
+          }
+        },
+        {
+          "tick": 1798,
+          "pos": [
+            26839.689051204474,
+            23500.021559567114,
+            -55168.66273590813
+          ],
+          "speed": 125.00000000000001,
+          "hp": 100,
+          "shields": [
+            76.96666666667107
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 1852,
+          "pos": [
+            26839.712414018453,
+            23500.019939711547,
+            -55112.41274078339
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            77.41666666667143
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 1892,
+          "pos": [
+            26839.729719806586,
+            23500.018739818534,
+            -55070.74607772802
+          ],
+          "speed": 125.00000000000001,
+          "hp": 100,
+          "shields": [
+            77.75000000000503
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 1928,
+          "pos": [
+            26839.745295015906,
+            23500.01765991482,
+            -55033.24608097819
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            78.05000000000527
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 1968,
+          "pos": [
+            26839.76260080404,
+            23500.01646002181,
+            -54991.579417922825
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            78.38333333333887
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2004,
+          "pos": [
+            26839.77817601336,
+            23500.015380118097,
+            -54954.079421172995
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            78.6833333333391
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2044,
+          "pos": [
+            26839.79548180149,
+            23500.014180225084,
+            -54912.41275811763
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            79.0166666666727
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2078,
+          "pos": [
+            26839.810191721404,
+            23500.013160316023,
+            -54876.99609452057
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            79.30000000000626
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2110,
+          "pos": [
+            26839.82403635191,
+            23500.01220040157,
+            -54843.662764076274
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            79.56666666667314
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2148,
+          "pos": [
+            26839.840476850637,
+            23500.011060503137,
+            -54804.07943417368
+          ],
+          "speed": 125.00000000000001,
+          "hp": 100,
+          "shields": [
+            79.88333333334006
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2184,
+          "pos": [
+            26839.856052059957,
+            23500.00998059936,
+            -54766.57943742385
+          ],
+          "speed": 125.00000000000001,
+          "hp": 100,
+          "shields": [
+            80.1833333333403
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2222,
+          "pos": [
+            26839.872492558683,
+            23500.008840700928,
+            -54726.99610752125
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            80.50000000000722
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2252,
+          "pos": [
+            26839.885471899783,
+            23500.007940781114,
+            -54695.746110229724
+          ],
+          "speed": 125.00000000000001,
+          "hp": 100,
+          "shields": [
+            80.75000000000742
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2286,
+          "pos": [
+            26839.900181819696,
+            23500.00692087199,
+            -54660.32944663266
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            81.03333333334098
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 28,
+            "triangles": 12573
+          }
+        },
+        {
+          "tick": 2324,
+          "pos": [
+            26839.916622318422,
+            23500.00578097356,
+            -54620.746116730064
+          ],
+          "speed": 125,
+          "hp": 100,
+          "shields": [
+            81.3500000000079
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 27,
+            "triangles": 11369
+          }
+        },
+        {
+          "tick": 2362,
+          "pos": [
+            26839.93306281715,
+            23500.004641075127,
+            -54581.162786827466
+          ],
+          "speed": 125.00000000000003,
+          "hp": 100,
+          "shields": [
+            81.66666666667481
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 7,
+          "shots": 0,
+          "stats": {
+            "geometries": 67,
+            "textures": 22,
+            "actors": 5,
+            "calls": 27,
+            "triangles": 11369
+          }
+        }
+      ],
+      "initial": {
+        "id": "airframe:v2/0",
+        "hull": "fighter",
+        "home": "watch/ark",
+        "gate": [
+          26840,
+          23500,
+          -54550
+        ],
+        "upgrades": [],
+        "seed": 49619,
+        "mode": "Auto",
+        "world": "cinder",
+        "scenario": "assault",
+        "difficulty": "cadet"
+      },
+      "finished": true,
+      "intervals": [
+        499.9,
+        650.1,
+        83.3,
+        33.2,
+        16.8,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        516.6,
+        4166.5,
+        3583.2,
+        866.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        33.4,
+        116.7,
+        49.9,
+        50,
+        83.4,
+        33.3,
+        133.3,
+        100.1,
+        116.6,
+        16.6,
+        83.4,
+        83.3,
+        100,
+        166.7,
+        150,
+        50,
+        16.6,
+        83.3,
+        183.4,
+        33.4,
+        50,
+        99.9,
+        150,
+        200,
+        116.6,
+        166.8,
+        116.6,
+        150,
+        183.3,
+        133.4,
+        16.6,
+        66.7,
+        49.9,
+        50.1,
+        133.3,
+        83.4,
+        99.9,
+        16.7,
+        99.9,
+        216.7,
+        66.8,
+        183.3,
+        83.3,
+        66.6,
+        166.7,
+        183.4,
+        166.6,
+        100,
+        166.6,
+        83.3,
+        216.7,
+        150,
+        116.7,
+        49.9,
+        50.1,
+        16.6,
+        50,
+        16.7,
+        66.7,
+        83.3,
+        100,
+        166.6,
+        116.7,
+        100,
+        100,
+        83.3,
+        100,
+        33.3,
+        100,
+        66.7,
+        83.3,
+        83.4,
+        133.3,
+        66.7,
+        49.9,
+        100,
+        116.8,
+        183.2,
+        166.8,
+        166.6,
+        16.6,
+        116.7,
+        116.7,
+        83.3,
+        150,
+        133.3,
+        100,
+        116.6,
+        166.7,
+        116.7,
+        166.7,
+        66.7,
+        133.3,
+        116.6,
+        166.7,
+        150,
+        133.2,
+        116.7,
+        50.1,
+        83.2,
+        66.8,
+        100,
+        66.6,
+        83.3,
+        100.1,
+        49.9,
+        300.1,
+        83.3,
+        133.2,
+        83.4,
+        133.4,
+        249.9,
+        350.1,
+        99.9,
+        16.7,
+        33.3,
+        16.7,
+        16.6,
+        33.4,
+        50,
+        83.2,
+        150.1,
+        150,
+        116.6,
+        133.3,
+        200.1,
+        283.3,
+        216.6,
+        116.7,
+        33.4,
+        150,
+        116.6,
+        83.3,
+        250,
+        150,
+        150,
+        166.7,
+        166.6,
+        150.1,
+        133.2,
+        133.4,
+        133.3,
+        183.3,
+        133.4,
+        133.3,
+        166.7,
+        149.9,
+        166.7,
+        133.3,
+        116.7,
+        33.3,
+        133.4,
+        116.6,
+        100,
+        116.7,
+        100,
+        133.3,
+        83.4,
+        100,
+        116.6,
+        33.3
+      ],
+      "latest": {
+        "tick": 2380,
+        "pos": [
+          26839.940850421808,
+          23500.00410112324,
+          -54562.41278845255
+        ],
+        "speed": 125.00000000000003,
+        "hp": 100,
+        "shields": [
+          81.81666666667493
+        ],
+        "assist": "dock",
+        "selected": null,
+        "subsystem": null,
+        "drive": 0,
+        "enemySpeed": 12.4,
+        "actors": 7,
+        "shots": 0,
+        "stats": {
+          "geometries": 67,
+          "textures": 22,
+          "actors": 5,
+          "calls": 27,
+          "triangles": 11369
+        }
+      },
+      "final": {
+        "status": "won",
+        "reason": "Dawn Ark \u00b7 recovered and rearmed",
+        "tick": 2392,
+        "player": "airframe:v2/0",
+        "home": "watch/ark",
+        "scenario": "assault",
+        "wing": "follow",
+        "kills": 2,
+        "log": [
+          {
+            "type": "launch",
+            "tick": 0,
+            "id": "airframe:v2/0",
+            "source": "watch/ark",
+            "pos": [
+              26840,
+              23500,
+              -54495
+            ],
+            "vel": [
+              0,
+              0,
+              -130
+            ]
+          },
+          {
+            "type": "command",
+            "id": "airframe:v2/0",
+            "pos": [
+              26840,
+              23500,
+              -54495
+            ],
+            "order": "wing",
+            "target": "raider0",
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 1
+          },
+          {
+            "type": "fire",
+            "id": "airframe:v2/0",
+            "pos": [
+              26840,
+              23499.91,
+              -54504.44548611111
+            ],
+            "mount": "pulse",
+            "weapon": "Pulse",
+            "shot": 1,
+            "target": "raider0",
+            "tick": 1
+          },
+          {
+            "type": "command",
+            "id": "airframe:v2/0",
+            "pos": [
+              26840,
+              23500,
+              -54496.09548611111
+            ],
+            "order": "assistFleet",
+            "target": "raider0",
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 2
+          },
+          {
+            "id": "airframe:v2/0",
+            "source": "raider0",
+            "pos": [
+              26840.896960004677,
+              23501.547178934736,
+              -54578.40299952584
+            ],
+            "shot": 2,
+            "sector": 0,
+            "absorb": 2.75,
+            "hull": 0,
+            "system": null,
+            "type": "hit",
+            "tick": 42
+          },
+          {
+            "id": "raider0",
+            "source": "airframe:v2/0",
+            "pos": [
+              26858.824799569455,
+              23532.54628960292,
+              -55292.99764530826
+            ],
+            "shot": 1,
+            "sector": 0,
+            "absorb": 16.5,
+            "hull": 0,
+            "system": null,
+            "type": "hit",
+            "tick": 45
+          },
+          {
+            "id": "raider0",
+            "source": "airframe:v2/0",
+            "pos": [
+              26855.297884229036,
+              23526.451901987606,
+              -55149.040027916264
+            ],
+            "shot": 11,
+            "sector": 0,
+            "absorb": 0,
+            "hull": 4.5,
+            "system": null,
+            "type": "destroyed",
+            "tick": 126
+          },
+          {
+            "type": "wreck",
+            "id": "wreck/13/raider0",
+            "pos": [
+              26855.934163413625,
+              23527.995826900078,
+              -55159.04610699756
+            ],
+            "source": "raider0",
+            "tick": 126
+          },
+          {
+            "type": "command",
+            "id": "airframe:v2/0",
+            "pos": [
+              26843.098610841338,
+              23505.585611801976,
+              -54662.20611924471
+            ],
+            "order": "subsystem",
+            "target": "raider1",
+            "subsystem": "engine",
+            "wing": "follow",
+            "tick": 147
+          },
+          {
+            "type": "launch",
+            "id": "watch/ark/fighter/1",
+            "pos": [
+              26840,
+              23500,
+              -54515
+            ],
+            "source": "watch/ark",
+            "vel": [
+              0,
+              0,
+              -195
+            ],
+            "wingman": true,
+            "tick": 249
+          },
+          {
+            "id": "raider1",
+            "source": "airframe:v2/0",
+            "pos": [
+              26811.019428014057,
+              23500.907390056636,
+              -56163.23021913154
+            ],
+            "shot": 20,
+            "sector": 1,
+            "absorb": 0,
+            "hull": 16.5,
+            "system": "engine",
+            "type": "disabled",
+            "tick": 275
+          },
+          {
+            "type": "impaired",
+            "id": "raider1",
+            "pos": [
+              26812.55794280609,
+              23500.842305574206,
+              -56242.09062549264
+            ],
+            "normalLimit": 64,
+            "limit": 12.8,
+            "speed": 63.41666666666667,
+            "tick": 276
+          },
+          {
+            "type": "salvage",
+            "id": "wreck/13/raider0",
+            "pos": [
+              26855.934163413625,
+              23527.995826900078,
+              -55159.04610699756
+            ],
+            "source": "raider0",
+            "tick": 317
+          },
+          {
+            "type": "launch",
+            "id": "watch/ark/fighter/2",
+            "pos": [
+              26840,
+              23500,
+              -54515
+            ],
+            "source": "watch/ark",
+            "vel": [
+              0,
+              0,
+              -195
+            ],
+            "wingman": false,
+            "tick": 489
+          },
+          {
+            "id": "raider1",
+            "source": "airframe:v2/0",
+            "pos": [
+              26801.089499570473,
+              23501.582313809853,
+              -56215.658459536855
+            ],
+            "shot": 49,
+            "sector": 1,
+            "absorb": 0,
+            "hull": 9.5,
+            "system": null,
+            "type": "destroyed",
+            "tick": 542
+          },
+          {
+            "type": "wreck",
+            "id": "wreck/13/raider1",
+            "pos": [
+              26809.642686079267,
+              23502.670132331423,
+              -56286.350793630074
+            ],
+            "source": "raider1",
+            "tick": 542
+          },
+          {
+            "type": "command",
+            "id": "airframe:v2/0",
+            "pos": [
+              26822.952279182005,
+              23502.703049794844,
+              -55584.91841262607
+            ],
+            "order": "salvage",
+            "target": null,
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 543
+          },
+          {
+            "type": "salvage",
+            "id": "wreck/13/raider1",
+            "pos": [
+              26809.642686079267,
+              23502.670132331423,
+              -56286.350793630074
+            ],
+            "source": "raider1",
+            "tick": 786
+          },
+          {
+            "type": "command",
+            "id": "airframe:v2/0",
+            "pos": [
+              26802.855823480306,
+              23502.688460277488,
+              -56666.226705322944
+            ],
+            "order": "dock",
+            "target": null,
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 1115
+          },
+          {
+            "type": "dock",
+            "id": "airframe:v2/0",
+            "pos": [
+              26839.946042158248,
+              23500.003741155313,
+              -54549.91278953594
+            ],
+            "dock": "watch/ark",
+            "vel": [
+              0.05191736439740265,
+              -0.003599679257888474,
+              124.99998916651785
+            ],
+            "hp": 100,
+            "previous": [
+              26839.945609513547,
+              23500.003771152642,
+              -54550.954456112326
+            ],
+            "gate": [
+              26840,
+              23500,
+              -54550
+            ],
+            "radius": 65,
+            "craftRadius": 9.3,
+            "tick": 2392
+          },
+          {
+            "type": "won",
+            "id": "airframe:v2/0",
+            "pos": [
+              26839.946042158248,
+              23500.003741155313,
+              -54549.91278953594
+            ],
+            "reason": "Dawn Ark \u00b7 recovered and rearmed",
+            "tick": 2392
+          }
+        ],
+        "salvage": [
+          "wreck/13/raider0",
+          "wreck/13/raider1"
+        ],
+        "combatStats": {
+          "fired": 51,
+          "peak": 8,
+          "visits": 1323,
+          "scans": 196,
+          "sightChecks": 99,
+          "obstructed": 48
+        },
+        "escort": false,
+        "world": "cinder",
+        "launches": 2,
+        "recoveries": 0
+      }
+    },
+    "captain": {
+      "commands": [
+        {
+          "code": "KeyG",
+          "tick": 0,
+          "hold": false
+        },
+        {
+          "code": "KeyJ",
+          "tick": 0,
+          "hold": false
+        },
+        {
+          "code": "Space",
+          "tick": 0,
+          "hold": true
+        },
+        {
+          "code": "KeyR",
+          "tick": 111,
+          "hold": false
+        },
+        {
+          "code": "KeyZ",
+          "tick": 331,
+          "hold": false
+        },
+        {
+          "code": "KeyL",
+          "tick": 1587,
+          "hold": false
+        }
+      ],
+      "samples": [
+        {
+          "tick": 0,
+          "pos": [
+            26840,
+            23500,
+            -54128
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 0,
+          "actors": 5,
+          "shots": 0,
+          "stats": {
+            "geometries": 59,
+            "textures": 14,
+            "actors": 5,
+            "calls": 30,
+            "triangles": 14257
+          }
+        },
+        {
+          "tick": 30,
+          "pos": [
+            26840.183571824182,
+            23500.184478976873,
+            -54162.36096620463
+          ],
+          "speed": 174.90001239822692,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 17.5,
+          "actors": 5,
+          "shots": 4,
+          "stats": {
+            "geometries": 59,
+            "textures": 14,
+            "actors": 5,
+            "calls": 30,
+            "triangles": 14633
+          }
+        },
+        {
+          "tick": 60,
+          "pos": [
+            26840.752385858577,
+            23500.75610390664,
+            -54216.08923235276
+          ],
+          "speed": 252.39265029602856,
+          "hp": 390,
+          "shields": [
+            62.25,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 34.99999999999995,
+          "actors": 5,
+          "shots": 6,
+          "stats": {
+            "geometries": 59,
+            "textures": 14,
+            "actors": 5,
+            "calls": 30,
+            "triangles": 16361
+          }
+        },
+        {
+          "tick": 90,
+          "pos": [
+            26841.611654363063,
+            23501.62155067688,
+            -54284.096087113336
+          ],
+          "speed": 275.00000000000006,
+          "hp": 390,
+          "shields": [
+            62.25,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider0",
+          "subsystem": null,
+          "drive": 47,
+          "enemySpeed": 52.4999999999999,
+          "actors": 5,
+          "shots": 7,
+          "stats": {
+            "geometries": 59,
+            "textures": 14,
+            "actors": 5,
+            "calls": 30,
+            "triangles": 15685
+          }
+        },
+        {
+          "tick": 120,
+          "pos": [
+            26842.49245873643,
+            23502.29585121544,
+            -54352.83696544321
+          ],
+          "speed": 274.99999999999994,
+          "hp": 390,
+          "shields": [
+            59.5,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 47,
+          "enemySpeed": 63.99999999999999,
+          "actors": 5,
+          "shots": 8,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 15027
+          }
+        },
+        {
+          "tick": 151,
+          "pos": [
+            26843.435930117765,
+            23502.925057661192,
+            -54423.86957981898
+          ],
+          "speed": 275.00000000000006,
+          "hp": 390,
+          "shields": [
+            56.75,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 47,
+          "enemySpeed": 64,
+          "actors": 5,
+          "shots": 9,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 15121
+          }
+        },
+        {
+          "tick": 195,
+          "pos": [
+            26844.736826755157,
+            23503.792082821703,
+            -54524.69079184646
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            54.45,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 47,
+          "enemySpeed": 63.99999999999999,
+          "actors": 6,
+          "shots": 8,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 5,
+            "calls": 12,
+            "triangles": 16461
+          }
+        },
+        {
+          "tick": 216,
+          "pos": [
+            26845.341522629347,
+            23504.194862339376,
+            -54572.81030683644
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            54.45,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 35,
+          "enemySpeed": 63.99999999999999,
+          "actors": 6,
+          "shots": 9,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 5,
+            "calls": 12,
+            "triangles": 15785
+          }
+        },
+        {
+          "tick": 234,
+          "pos": [
+            26845.851359674132,
+            23504.534328788253,
+            -54614.055758965624
+          ],
+          "speed": 274.99999999999994,
+          "hp": 390,
+          "shields": [
+            54.45,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 58.75000000000002,
+          "actors": 6,
+          "shots": 10,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 5,
+            "calls": 12,
+            "triangles": 15917
+          }
+        },
+        {
+          "tick": 269,
+          "pos": [
+            26846.8229240387,
+            23505.180922610136,
+            -54694.25560091966
+          ],
+          "speed": 274.99999999999994,
+          "hp": 390,
+          "shields": [
+            52.150000000000006,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 38.33333333333342,
+          "actors": 6,
+          "shots": 8,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 5,
+            "calls": 12,
+            "triangles": 17269
+          }
+        },
+        {
+          "tick": 309,
+          "pos": [
+            26847.93886950382,
+            23505.924844543642,
+            -54785.91243735785
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            48.900000000000006,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "attack",
+          "selected": "raider1",
+          "subsystem": "engine",
+          "drive": 0,
+          "enemySpeed": 16.74699658804256,
+          "actors": 6,
+          "shots": 8,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 5,
+            "calls": 12,
+            "triangles": 14851
+          }
+        },
+        {
+          "tick": 353,
+          "pos": [
+            26849.372967862753,
+            23507.52822585349,
+            -54886.72138947789
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 6,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 12331
+          }
+        },
+        {
+          "tick": 389,
+          "pos": [
+            26850.47521050111,
+            23509.268754029265,
+            -54969.19566196834
+          ],
+          "speed": 274.99999999999994,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 5,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 9,
+            "triangles": 11033
+          }
+        },
+        {
+          "tick": 419,
+          "pos": [
+            26851.393746033074,
+            23510.719194175792,
+            -55037.92422237705
+          ],
+          "speed": 274.99999999999994,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "salvage",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 3,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 9,
+            "triangles": 9967
+          }
+        },
+        {
+          "tick": 449,
+          "pos": [
+            26852.249723728386,
+            23512.070850557797,
+            -55101.9719512852
+          ],
+          "speed": 237.5416666666665,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 2,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7203
+          }
+        },
+        {
+          "tick": 481,
+          "pos": [
+            26853.020105973697,
+            23513.287344964327,
+            -55159.615080859534
+          ],
+          "speed": 196.20833333333346,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 517,
+          "pos": [
+            26853.710761190465,
+            23514.37794409632,
+            -55211.29271023598
+          ],
+          "speed": 149.7083333333338,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 549,
+          "pos": [
+            26854.16821044163,
+            23515.10029259111,
+            -55245.52092177528
+          ],
+          "speed": 108.37500000000054,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 583,
+          "pos": [
+            26854.549333101335,
+            23515.70211537008,
+            -55274.03806763579
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 621,
+          "pos": [
+            26854.972416134202,
+            23516.370196892105,
+            -55305.694859096795
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 661,
+          "pos": [
+            26855.417766695115,
+            23517.0734405995,
+            -55339.0177974768
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 699,
+          "pos": [
+            26855.84084972798,
+            23517.741522121523,
+            -55370.67458893781
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 731,
+          "pos": [
+            26856.19713017671,
+            23518.30411708744,
+            -55397.33293964181
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 775,
+          "pos": [
+            26856.687015793716,
+            23519.077685165572,
+            -55433.98817185982
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 817,
+          "pos": [
+            26857.154633882674,
+            23519.816091058336,
+            -55468.977257158826
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 857,
+          "pos": [
+            26857.599984443586,
+            23520.51933476573,
+            -55502.30019553883
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 891,
+          "pos": [
+            26857.978532420362,
+            23521.117091917014,
+            -55530.62469316184
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.60000000000001,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 931,
+          "pos": [
+            26858.423882981275,
+            23521.82033562441,
+            -55563.94763154184
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            46.89791666666664,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 973,
+          "pos": [
+            26858.891501070233,
+            23522.558741517172,
+            -55598.93671684085
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            48.0354166666665,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1005,
+          "pos": [
+            26859.247781518963,
+            23523.121336483087,
+            -55625.595067544855
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            48.90208333333306,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1037,
+          "pos": [
+            26859.604061967693,
+            23523.683931449003,
+            -55652.25341824886
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            49.76874999999962,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1087,
+          "pos": [
+            26860.160750168834,
+            23524.562986083245,
+            -55693.90709122387
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            51.12291666666612,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1131,
+          "pos": [
+            26860.650635785838,
+            23525.33655416138,
+            -55730.562323441874
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            52.31458333333264,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1169,
+          "pos": [
+            26861.073718818705,
+            23526.004635683403,
+            -55762.21911490288
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            53.34374999999918,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1205,
+          "pos": [
+            26861.474534323526,
+            23526.637555020057,
+            -55792.209759444886
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            54.31874999999906,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1235,
+          "pos": [
+            26861.80854724421,
+            23527.164987800603,
+            -55817.20196322989
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            55.131249999998964,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1273,
+          "pos": [
+            26862.231630277078,
+            23527.833069322627,
+            -55848.8587546909
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            56.160416666665505,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1313,
+          "pos": [
+            26862.67698083799,
+            23528.53631303002,
+            -55882.1816930709
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            57.243749999998705,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1353,
+          "pos": [
+            26863.122331398903,
+            23529.239556737415,
+            -55915.50463145091
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            58.327083333331906,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1387,
+          "pos": [
+            26863.50087937568,
+            23529.8373138887,
+            -55943.829129073914
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            59.24791666666513,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1435,
+          "pos": [
+            26864.035300048774,
+            23530.681206337573,
+            -55983.81665512992
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            60.54791666666497,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1469,
+          "pos": [
+            26864.41384802555,
+            23531.278963488858,
+            -56012.14115275293
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            61.46874999999819,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1499,
+          "pos": [
+            26864.747860946234,
+            23531.806396269403,
+            -56037.13335653793
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            62.28124999999809,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1529,
+          "pos": [
+            26865.08187386692,
+            23532.33382904995,
+            -56062.12556032294
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            63.09374999999799,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1559,
+          "pos": [
+            26865.415886787603,
+            23532.861261830494,
+            -56087.11776410794
+          ],
+          "speed": 100,
+          "hp": 390,
+          "shields": [
+            63.90624999999789,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": null,
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 7015
+          }
+        },
+        {
+          "tick": 1603,
+          "pos": [
+            26865.866655780348,
+            23533.573061669664,
+            -56120.846131571576
+          ],
+          "speed": 58.66666666666666,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 6041
+          }
+        },
+        {
+          "tick": 1661,
+          "pos": [
+            26865.598368297633,
+            23533.244525377395,
+            -56112.60240565798
+          ],
+          "speed": 90.41666666666671,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 6041
+          }
+        },
+        {
+          "tick": 1709,
+          "pos": [
+            26864.060576233507,
+            23531.24739936114,
+            -56051.170761035515
+          ],
+          "speed": 214.41666666666697,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 6041
+          }
+        },
+        {
+          "tick": 1747,
+          "pos": [
+            26862.024307906075,
+            23528.602903692547,
+            -55969.82601023008
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 6041
+          }
+        },
+        {
+          "tick": 1789,
+          "pos": [
+            26859.616948412906,
+            23525.476473021976,
+            -55873.656927092576
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 6041
+          }
+        },
+        {
+          "tick": 1831,
+          "pos": [
+            26857.209588919737,
+            23522.350042351405,
+            -55777.487843955074
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 52,
+            "textures": 10,
+            "actors": 4,
+            "calls": 8,
+            "triangles": 6041
+          }
+        },
+        {
+          "tick": 1875,
+          "pos": [
+            26854.687593260227,
+            23519.074734029855,
+            -55676.73928066817
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 11,
+            "triangles": 13019
+          }
+        },
+        {
+          "tick": 1905,
+          "pos": [
+            26852.968050765106,
+            23516.84156926516,
+            -55608.047078427095
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 1935,
+          "pos": [
+            26851.248508269986,
+            23514.60840450046,
+            -55539.35487618602
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 1965,
+          "pos": [
+            26849.528965774865,
+            23512.375239735713,
+            -55470.66267394495
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 1995,
+          "pos": [
+            26847.809423279745,
+            23510.14207497097,
+            -55401.97047170388
+          ],
+          "speed": 275.00000000000006,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 2025,
+          "pos": [
+            26846.089880784624,
+            23507.908910206224,
+            -55333.278269462804
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 2055,
+          "pos": [
+            26844.370338289504,
+            23505.67574544148,
+            -55264.58606722173
+          ],
+          "speed": 275,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 2089,
+          "pos": [
+            26842.6081803466,
+            23503.38723612044,
+            -55194.19146508901
+          ],
+          "speed": 218.0037314864422,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 2129,
+          "pos": [
+            26841.111212322307,
+            23501.443128164232,
+            -55134.39065727819
+          ],
+          "speed": 142.95157342850268,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 12,
+            "triangles": 14223
+          }
+        },
+        {
+          "tick": 2173,
+          "pos": [
+            26840.314468200017,
+            23500.4083989235,
+            -55092.5772357747
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2205,
+          "pos": [
+            26840.304217363522,
+            23500.395086192446,
+            -55059.24390667593
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2245,
+          "pos": [
+            26840.291403817904,
+            23500.378445278628,
+            -55017.57724530248
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2275,
+          "pos": [
+            26840.28179365869,
+            23500.365964593264,
+            -54986.327249272385
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2321,
+          "pos": [
+            26840.26705808123,
+            23500.346827542373,
+            -54938.41058869291
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2361,
+          "pos": [
+            26840.254244535612,
+            23500.330186628555,
+            -54896.743927319454
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2413,
+          "pos": [
+            26840.23758692631,
+            23500.30855344059,
+            -54842.57726753396
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2443,
+          "pos": [
+            26840.22797676714,
+            23500.296072755227,
+            -54811.32727150387
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2483,
+          "pos": [
+            26840.215163221594,
+            23500.27943184141,
+            -54769.66061013041
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2513,
+          "pos": [
+            26840.205553062435,
+            23500.266951156045,
+            -54738.41061410032
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2551,
+          "pos": [
+            26840.193380194167,
+            23500.251142287918,
+            -54698.82728579554
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2581,
+          "pos": [
+            26840.183770035008,
+            23500.238661602554,
+            -54667.577289765446
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2611,
+          "pos": [
+            26840.17415987585,
+            23500.22618091719,
+            -54636.327293735354
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2653,
+          "pos": [
+            26840.160705653027,
+            23500.20870795768,
+            -54592.577299293225
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2693,
+          "pos": [
+            26840.14789210748,
+            23500.192067043863,
+            -54550.91063791977
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2751,
+          "pos": [
+            26840.12931246644,
+            23500.167937718827,
+            -54490.49397892826
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2783,
+          "pos": [
+            26840.119061630005,
+            23500.154624987772,
+            -54457.16064982949
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2823,
+          "pos": [
+            26840.10624808446,
+            23500.137984073954,
+            -54415.49398845604
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2855,
+          "pos": [
+            26840.095997248023,
+            23500.1246713429,
+            -54382.16065935727
+          ],
+          "speed": 124.99999999999999,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2903,
+          "pos": [
+            26840.08062099337,
+            23500.104702246317,
+            -54332.160665709125
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2941,
+          "pos": [
+            26840.0684481251,
+            23500.08889337819,
+            -54292.57733740434
+          ],
+          "speed": 124.99999999999997,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        },
+        {
+          "tick": 2985,
+          "pos": [
+            26840.054353225,
+            23500.07058837299,
+            -54246.74400989354
+          ],
+          "speed": 125,
+          "hp": 390,
+          "shields": [
+            65,
+            65,
+            65,
+            65,
+            65,
+            65
+          ],
+          "assist": "dock",
+          "selected": null,
+          "subsystem": null,
+          "drive": 0,
+          "enemySpeed": 12.4,
+          "actors": 6,
+          "shots": 0,
+          "stats": {
+            "geometries": 54,
+            "textures": 10,
+            "actors": 4,
+            "calls": 10,
+            "triangles": 8941
+          }
+        }
+      ],
+      "initial": {
+        "id": "capital:v1/374",
+        "hull": "shrike",
+        "home": "slip/cinderEast",
+        "gate": [
+          26840,
+          23500,
+          -54200
+        ],
+        "upgrades": [
+          "turret"
+        ],
+        "seed": 49619,
+        "mode": "Auto",
+        "world": "cinder",
+        "scenario": "assault",
+        "difficulty": "cadet"
+      },
+      "finished": true,
+      "intervals": [
+        583.3,
+        933.3,
+        833.3,
+        183.3,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.8,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        66.7,
+        100,
+        150,
+        166.7,
+        66.6,
+        83.4,
+        83.2,
+        116.7,
+        100,
+        116.7,
+        116.7,
+        100,
+        183.3,
+        183.3,
+        33.4,
+        49.9,
+        83.4,
+        133.3,
+        66.6,
+        166.7,
+        16.7,
+        66.7,
+        83.2,
+        100.1,
+        83.3,
+        83.3,
+        16.7,
+        83.3,
+        116.6,
+        83.4,
+        100,
+        66.7,
+        100,
+        100,
+        99.9,
+        183.4,
+        83.3,
+        233.3,
+        50,
+        16.7,
+        16.7,
+        83.3,
+        166.7,
+        149.9,
+        83.4,
+        83.3,
+        166.6,
+        100.1,
+        116.6,
+        116.7,
+        133.3,
+        116.7,
+        116.6,
+        116.7,
+        150,
+        183.3,
+        133.3,
+        150.1,
+        133.3,
+        83.3,
+        116.7,
+        116.6,
+        116.7,
+        116.6,
+        133.3,
+        133.4,
+        133.3,
+        133.4,
+        116.7,
+        116.6,
+        183.4,
+        116.6,
+        316.6,
+        66.7,
+        400,
+        150,
+        150,
+        133.3,
+        16.6,
+        100.1,
+        16.6,
+        16.7,
+        66.6,
+        100,
+        116.8,
+        83.2,
+        116.8,
+        133.3,
+        116.6,
+        83.3,
+        133.4,
+        116.6,
+        83.4,
+        83.3,
+        150,
+        83.3,
+        166.7,
+        133.3,
+        150,
+        300,
+        299.9,
+        150.1,
+        100,
+        16.6,
+        50,
+        33.4,
+        133.3,
+        133.3,
+        233.3,
+        283.4,
+        149.9,
+        250,
+        100,
+        83.3,
+        16.7,
+        116.7,
+        133.3,
+        100,
+        116.6,
+        83.4,
+        133.4,
+        133.3,
+        116.6,
+        250,
+        300,
+        266.7,
+        266.6,
+        250,
+        249.9,
+        183.4,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        49.9,
+        116.7,
+        100,
+        116.6,
+        100,
+        116.7,
+        83.3,
+        100,
+        183.4,
+        150,
+        116.6,
+        116.7,
+        116.7,
+        100,
+        333.2,
+        83.3,
+        16.8,
+        33.3,
+        66.7,
+        183.3,
+        83.4,
+        333.2,
+        233.4,
+        199.9,
+        183.3,
+        50.1,
+        16.7,
+        16.6,
+        16.7,
+        150,
+        150,
+        250,
+        216.6,
+        16.7,
+        83.4,
+        116.6,
+        133.3,
+        133.4,
+        116.6,
+        133.3,
+        100,
+        116.6,
+        116.7,
+        100,
+        116.7,
+        100,
+        133.3,
+        250,
+        150,
+        33.3,
+        83.3,
+        100,
+        116.7,
+        116.7,
+        116.6,
+        150,
+        100,
+        133.4,
+        166.7,
+        149.9,
+        166.6,
+        216.8,
+        149.9,
+        183.4
+      ],
+      "latest": {
+        "tick": 3007,
+        "pos": [
+          26840.04730577495,
+          23500.06143587039,
+          -54223.82734613814
+        ],
+        "speed": 124.99999999999999,
+        "hp": 390,
+        "shields": [
+          65,
+          65,
+          65,
+          65,
+          65,
+          65
+        ],
+        "assist": "dock",
+        "selected": null,
+        "subsystem": null,
+        "drive": 0,
+        "enemySpeed": 12.4,
+        "actors": 6,
+        "shots": 0,
+        "stats": {
+          "geometries": 54,
+          "textures": 10,
+          "actors": 4,
+          "calls": 10,
+          "triangles": 8941
+        }
+      },
+      "final": {
+        "status": "won",
+        "reason": "External slip \u00b7 moored",
+        "tick": 3030,
+        "player": "capital:v1/374",
+        "home": "slip/cinderEast",
+        "scenario": "assault",
+        "wing": "follow",
+        "kills": 2,
+        "log": [
+          {
+            "type": "launch",
+            "tick": 0,
+            "id": "capital:v1/374",
+            "source": "slip/cinderEast",
+            "pos": [
+              26840,
+              23500,
+              -54128
+            ],
+            "vel": [
+              0,
+              0,
+              -100
+            ]
+          },
+          {
+            "type": "command",
+            "id": "capital:v1/374",
+            "pos": [
+              26840,
+              23500,
+              -54128
+            ],
+            "order": "wing",
+            "target": "raider0",
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 1
+          },
+          {
+            "type": "fire",
+            "id": "capital:v1/374",
+            "pos": [
+              26840,
+              23500,
+              -54208.833333333336
+            ],
+            "mount": "bow",
+            "weapon": "Cannon",
+            "shot": 1,
+            "target": "raider0",
+            "tick": 1
+          },
+          {
+            "type": "command",
+            "id": "capital:v1/374",
+            "pos": [
+              26840,
+              23500,
+              -54128.833333333336
+            ],
+            "order": "assistFleet",
+            "target": "raider0",
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 2
+          },
+          {
+            "type": "fire",
+            "id": "capital:v1/374",
+            "pos": [
+              26840.217939244405,
+              23524.4400162298,
+              -54167.76815639677
+            ],
+            "mount": "turret0",
+            "weapon": "Turret",
+            "shot": 3,
+            "target": "raider0",
+            "tick": 2
+          },
+          {
+            "id": "raider0",
+            "source": "capital:v1/374",
+            "pos": [
+              26854.2447922553,
+              23513.368030682224,
+              -55278.087707571845
+            ],
+            "shot": 4,
+            "sector": 0,
+            "absorb": 13.799999999999999,
+            "hull": 0,
+            "system": null,
+            "type": "hit",
+            "tick": 54
+          },
+          {
+            "id": "capital:v1/374",
+            "source": "raider0",
+            "pos": [
+              26841.411054107542,
+              23501.409562924542,
+              -54289.00930955834
+            ],
+            "shot": 2,
+            "sector": 0,
+            "absorb": 2.75,
+            "hull": 0,
+            "system": null,
+            "type": "hit",
+            "tick": 58
+          },
+          {
+            "id": "raider0",
+            "source": "capital:v1/374",
+            "pos": [
+              26853.26067253113,
+              23513.32620249434,
+              -55200.51846203158
+            ],
+            "shot": 6,
+            "sector": 0,
+            "absorb": 0,
+            "hull": 11.700000000000003,
+            "system": null,
+            "type": "destroyed",
+            "tick": 98
+          },
+          {
+            "type": "wreck",
+            "id": "wreck/375/raider0",
+            "pos": [
+              26853.695624163778,
+              23514.354041535746,
+              -55210.16009639996
+            ],
+            "source": "raider0",
+            "tick": 98
+          },
+          {
+            "type": "command",
+            "id": "capital:v1/374",
+            "pos": [
+              26842.214460574738,
+              23502.11039382219,
+              -54332.2146729621
+            ],
+            "order": "subsystem",
+            "target": "raider1",
+            "subsystem": "engine",
+            "wing": "follow",
+            "tick": 112
+          },
+          {
+            "type": "launch",
+            "id": "watch/ark/fighter/1",
+            "pos": [
+              25590,
+              23500,
+              -54515
+            ],
+            "source": "watch/ark",
+            "vel": [
+              0,
+              0,
+              -195
+            ],
+            "wingman": true,
+            "tick": 180
+          },
+          {
+            "id": "raider1",
+            "source": "capital:v1/374",
+            "pos": [
+              26864.990196574727,
+              23517.277479608656,
+              -56163.016768312365
+            ],
+            "shot": 16,
+            "sector": 1,
+            "absorb": 0,
+            "hull": 63,
+            "system": "engine",
+            "type": "disabled",
+            "tick": 225
+          },
+          {
+            "type": "impaired",
+            "id": "raider1",
+            "pos": [
+              26863.640387232164,
+              23516.342819436093,
+              -56241.69611475801
+            ],
+            "normalLimit": 64,
+            "limit": 12.8,
+            "speed": 63.41666666666667,
+            "tick": 226
+          },
+          {
+            "id": "raider1",
+            "source": "capital:v1/374",
+            "pos": [
+              26863.91616420069,
+              23516.538766794696,
+              -56199.522358391194
+            ],
+            "shot": 28,
+            "sector": 1,
+            "absorb": 0,
+            "hull": 31.69999999999999,
+            "system": null,
+            "type": "destroyed",
+            "tick": 331
+          },
+          {
+            "type": "wreck",
+            "id": "wreck/375/raider1",
+            "pos": [
+              26861.616964909706,
+              23516.668234436267,
+              -56270.66304744061
+            ],
+            "source": "raider1",
+            "tick": 331
+          },
+          {
+            "type": "command",
+            "id": "capital:v1/374",
+            "pos": [
+              26848.699375139313,
+              23506.464569746076,
+              -54836.32044517817
+            ],
+            "order": "salvage",
+            "target": null,
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 332
+          },
+          {
+            "type": "salvage",
+            "id": "wreck/375/raider0",
+            "pos": [
+              26853.695624163778,
+              23514.354041535746,
+              -55210.16009639996
+            ],
+            "source": "raider0",
+            "tick": 420
+          },
+          {
+            "type": "salvage",
+            "id": "wreck/375/raider1",
+            "pos": [
+              26861.616964909706,
+              23516.668234436267,
+              -56270.66304744061
+            ],
+            "source": "raider1",
+            "tick": 1576
+          },
+          {
+            "type": "command",
+            "id": "capital:v1/374",
+            "pos": [
+              26865.727632180242,
+              23533.35353242567,
+              -56110.443820973946
+            ],
+            "order": "dock",
+            "target": null,
+            "subsystem": null,
+            "wing": "follow",
+            "tick": 1588
+          },
+          {
+            "type": "dock",
+            "id": "capital:v1/374",
+            "pos": [
+              26840.03993798626,
+              23500.051867344944,
+              -54199.8690158484
+            ],
+            "dock": "slip/cinderEast",
+            "vel": [
+              -0.03844063663712673,
+              -0.0499227414027657,
+              124.99998412014837
+            ],
+            "hp": 390,
+            "previous": [
+              26840.0402583249,
+              23500.05228336779,
+              -54200.91068238274
+            ],
+            "gate": [
+              26840,
+              23500,
+              -54200
+            ],
+            "radius": 275,
+            "craftRadius": 78.64351530800235,
+            "tick": 3030
+          },
+          {
+            "type": "won",
+            "id": "capital:v1/374",
+            "pos": [
+              26840.03993798626,
+              23500.051867344944,
+              -54199.8690158484
+            ],
+            "reason": "External slip \u00b7 moored",
+            "tick": 3030
+          }
+        ],
+        "salvage": [
+          "wreck/375/raider0",
+          "wreck/375/raider1"
+        ],
+        "combatStats": {
+          "fired": 36,
+          "peak": 10,
+          "visits": 1545,
+          "scans": 260,
+          "sightChecks": 37,
+          "obstructed": 1
+        },
+        "escort": false,
+        "world": "cinder",
+        "launches": 1,
+        "recoveries": 0
+      }
+    }
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "requestedHardware": false,
+  "zipSha256": "c73bb0d4dd8fe1e6ceb9840a362575f5419d38e9d638b2d2d9db9cf9d3d78995",
+  "chromium": "151.0.7922.34",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "restored": "6c07d6c7bcd47fac91272884ecfab8b8976181462946f1fc8d16f94051ed61ab",
+  "academy": {
+    "tick": 804,
+    "scenario": "battle",
+    "hulls": [
+      "ark",
+      "berth",
+      "resolute",
+      "fighter",
+      "dreadstar",
+      "vanguard",
+      "fighter",
+      "ark",
+      "ironclad",
+      "shrike",
+      "dreadstar",
+      "vanguard",
+      "fighter",
+      "fighter",
+      "fighter",
+      "fighter",
+      "fighter"
+    ],
+    "launches": 5,
+    "statistics": {
+      "fired": 439,
+      "peak": 51,
+      "visits": 3330,
+      "scans": 222,
+      "sightChecks": 645,
+      "obstructed": 206
+    },
+    "career": null,
+    "paused": 619,
+    "unchanged": "07c370dbe975beed28c718e40b4db5d7dcd91a178f2ed13b008adfd1917dc155"
+  }
+}

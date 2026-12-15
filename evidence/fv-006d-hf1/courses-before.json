@@ -1,0 +1,1047 @@
+{
+  "format": "free-vector.helmsman-courses.v1",
+  "baseline": "403e64b6d8738dcd6ff2009e9713b66efc614868",
+  "build": "PR16",
+  "sourceSha256": "b64feb77012b50e7b6c74e05cb8042dc838fc383cd2a948cad512d2e53f00c49",
+  "hz": 120,
+  "scope": "Simulation. Manual keys and orders at the tick boundary. Angles and admission probes use labelled synthetic starts. No hardware or browser claim.",
+  "launches": [
+    {
+      "hull": "shrike",
+      "test": "manual-left",
+      "outcome": "won",
+      "ticks": 3046,
+      "clearTick": 567,
+      "entry": {
+        "closing": 85.183,
+        "drift": 53.955,
+        "angleDeg": 32.35,
+        "lipMM": 193543
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "manual-centre",
+      "outcome": "won",
+      "ticks": 1959,
+      "clearTick": 567,
+      "entry": {
+        "closing": 100.827,
+        "drift": 1.142,
+        "angleDeg": -0.649,
+        "lipMM": 190017
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "manual-right",
+      "outcome": "won",
+      "ticks": 3046,
+      "clearTick": 567,
+      "entry": {
+        "closing": 85.183,
+        "drift": 53.955,
+        "angleDeg": -32.35,
+        "lipMM": 193543
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "clean",
+      "outcome": "won",
+      "ticks": 1376,
+      "clearTick": 228,
+      "entry": {
+        "closing": 125,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 196356
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "mouse12px",
+      "outcome": "lost",
+      "ticks": 5608,
+      "clearTick": 228,
+      "dropTick": 241,
+      "reason": "Left patrol volume · last dock retained"
+    },
+    {
+      "hull": "shrike",
+      "test": "axis4pct",
+      "outcome": "lost",
+      "ticks": 5608,
+      "clearTick": 228,
+      "dropTick": 241,
+      "reason": "Left patrol volume · last dock retained"
+    },
+    {
+      "hull": "shrike",
+      "test": "overspeed-retry",
+      "outcome": "won",
+      "ticks": 3706,
+      "clearTick": 567,
+      "refused": {
+        "tick": 1488,
+        "closing": 489.969
+      },
+      "entry": {
+        "closing": 124.996,
+        "drift": 1.04,
+        "angleDeg": -0.477,
+        "lipMM": 195274
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "paid-escort",
+      "outcome": "won",
+      "ticks": 5979,
+      "clearTick": 236,
+      "entry": {
+        "closing": 125,
+        "drift": 0.02,
+        "angleDeg": -0.007,
+        "lipMM": 196335
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "manual-left",
+      "outcome": "won",
+      "ticks": 4023,
+      "clearTick": 567,
+      "entry": {
+        "closing": 84.699,
+        "drift": 52.972,
+        "angleDeg": 32.023,
+        "lipMM": 144183
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "manual-centre",
+      "outcome": "won",
+      "ticks": 2563,
+      "clearTick": 567,
+      "entry": {
+        "closing": 99.891,
+        "drift": 1.35,
+        "angleDeg": -0.774,
+        "lipMM": 146346
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "manual-right",
+      "outcome": "won",
+      "ticks": 4023,
+      "clearTick": 567,
+      "entry": {
+        "closing": 84.699,
+        "drift": 52.972,
+        "angleDeg": -32.023,
+        "lipMM": 144183
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "clean",
+      "outcome": "won",
+      "ticks": 1608,
+      "clearTick": 321,
+      "entry": {
+        "closing": 125,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 154290
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "mouse12px",
+      "outcome": "lost",
+      "ticks": 5857,
+      "clearTick": 339,
+      "dropTick": 241,
+      "reason": "Left patrol volume · last dock retained"
+    },
+    {
+      "hull": "longhaul",
+      "test": "axis4pct",
+      "outcome": "lost",
+      "ticks": 5857,
+      "clearTick": 339,
+      "dropTick": 241,
+      "reason": "Left patrol volume · last dock retained"
+    },
+    {
+      "hull": "longhaul",
+      "test": "overspeed-retry",
+      "outcome": "won",
+      "ticks": 4948,
+      "clearTick": 567,
+      "refused": {
+        "tick": 2118,
+        "closing": 331.97
+      },
+      "entry": {
+        "closing": 124.989,
+        "drift": 1.663,
+        "angleDeg": -0.762,
+        "lipMM": 152561
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "paid-escort",
+      "outcome": "won",
+      "ticks": 6498,
+      "clearTick": 328,
+      "entry": {
+        "closing": 125,
+        "drift": 0.009,
+        "angleDeg": -0.002,
+        "lipMM": 154281
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "manual-left",
+      "outcome": "won",
+      "ticks": 3482,
+      "clearTick": 567,
+      "entry": {
+        "closing": 84.736,
+        "drift": 51.733,
+        "angleDeg": 31.405,
+        "lipMM": 105368
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "manual-centre",
+      "outcome": "won",
+      "ticks": 2315,
+      "clearTick": 567,
+      "entry": {
+        "closing": 99.272,
+        "drift": 1.248,
+        "angleDeg": -0.72,
+        "lipMM": 115598
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "manual-right",
+      "outcome": "won",
+      "ticks": 3482,
+      "clearTick": 567,
+      "entry": {
+        "closing": 84.736,
+        "drift": 51.733,
+        "angleDeg": -31.405,
+        "lipMM": 105368
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "clean",
+      "outcome": "won",
+      "ticks": 1517,
+      "clearTick": 279,
+      "entry": {
+        "closing": 125,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 122900
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "mouse12px",
+      "outcome": "lost",
+      "ticks": 5756,
+      "clearTick": 283,
+      "dropTick": 241,
+      "reason": "Left patrol volume · last dock retained"
+    },
+    {
+      "hull": "resolute",
+      "test": "axis4pct",
+      "outcome": "lost",
+      "ticks": 5756,
+      "clearTick": 283,
+      "dropTick": 241,
+      "reason": "Left patrol volume · last dock retained"
+    },
+    {
+      "hull": "resolute",
+      "test": "overspeed-retry",
+      "outcome": "won",
+      "ticks": 4509,
+      "clearTick": 567,
+      "refused": {
+        "tick": 1850,
+        "closing": 379.97
+      },
+      "entry": {
+        "closing": 124.99,
+        "drift": 1.544,
+        "angleDeg": -0.708,
+        "lipMM": 121294
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "paid-escort",
+      "outcome": "won",
+      "ticks": 6269,
+      "clearTick": 293,
+      "entry": {
+        "closing": 125,
+        "drift": 0.025,
+        "angleDeg": -0.011,
+        "lipMM": 122874
+      }
+    }
+  ],
+  "syntheticApproaches": [
+    {
+      "hull": "shrike",
+      "test": "bearing -155",
+      "outcome": "won",
+      "ticks": 2318,
+      "entry": {
+        "closing": 124.996,
+        "drift": 1.038,
+        "angleDeg": -0.476,
+        "lipMM": 195277
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing -120",
+      "outcome": "lost",
+      "ticks": 602,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing -100",
+      "outcome": "lost",
+      "ticks": 464,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing -90",
+      "outcome": "lost",
+      "ticks": 317,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing -70",
+      "outcome": "won",
+      "ticks": 1713,
+      "entry": {
+        "closing": 124.998,
+        "drift": 0.788,
+        "angleDeg": -0.361,
+        "lipMM": 195536
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing -25",
+      "outcome": "won",
+      "ticks": 1417,
+      "entry": {
+        "closing": 124.999,
+        "drift": 0.417,
+        "angleDeg": 0.191,
+        "lipMM": 195922
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 0",
+      "outcome": "won",
+      "ticks": 1349,
+      "entry": {
+        "closing": 125,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 196356
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 25",
+      "outcome": "won",
+      "ticks": 1417,
+      "entry": {
+        "closing": 124.999,
+        "drift": 0.417,
+        "angleDeg": -0.191,
+        "lipMM": 195922
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 70",
+      "outcome": "won",
+      "ticks": 1713,
+      "entry": {
+        "closing": 124.998,
+        "drift": 0.788,
+        "angleDeg": 0.361,
+        "lipMM": 195536
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 90",
+      "outcome": "won",
+      "ticks": 1909,
+      "entry": {
+        "closing": 124.996,
+        "drift": 0.961,
+        "angleDeg": 0.441,
+        "lipMM": 195356
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 100",
+      "outcome": "won",
+      "ticks": 2034,
+      "entry": {
+        "closing": 124.996,
+        "drift": 0.958,
+        "angleDeg": 0.439,
+        "lipMM": 195359
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 120",
+      "outcome": "won",
+      "ticks": 2203,
+      "entry": {
+        "closing": 124.996,
+        "drift": 0.986,
+        "angleDeg": 0.452,
+        "lipMM": 195330
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 155",
+      "outcome": "won",
+      "ticks": 2318,
+      "entry": {
+        "closing": 124.996,
+        "drift": 1.038,
+        "angleDeg": 0.476,
+        "lipMM": 195277
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "bearing 180",
+      "outcome": "won",
+      "ticks": 2760,
+      "entry": {
+        "closing": 124.996,
+        "drift": 1.04,
+        "angleDeg": 0.477,
+        "lipMM": 195274
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing -155",
+      "outcome": "won",
+      "ticks": 3070,
+      "entry": {
+        "closing": 124.989,
+        "drift": 1.662,
+        "angleDeg": -0.762,
+        "lipMM": 152562
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing -120",
+      "outcome": "lost",
+      "ticks": 829,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing -100",
+      "outcome": "lost",
+      "ticks": 610,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing -90",
+      "outcome": "lost",
+      "ticks": 414,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing -70",
+      "outcome": "won",
+      "ticks": 2116,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.523,
+        "angleDeg": -0.698,
+        "lipMM": 152707
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing -25",
+      "outcome": "won",
+      "ticks": 1669,
+      "entry": {
+        "closing": 125,
+        "drift": 0.039,
+        "angleDeg": -0.018,
+        "lipMM": 154249
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 0",
+      "outcome": "won",
+      "ticks": 1565,
+      "entry": {
+        "closing": 125,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 154290
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 25",
+      "outcome": "won",
+      "ticks": 1669,
+      "entry": {
+        "closing": 125,
+        "drift": 0.039,
+        "angleDeg": 0.018,
+        "lipMM": 154249
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 70",
+      "outcome": "won",
+      "ticks": 2116,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.523,
+        "angleDeg": 0.698,
+        "lipMM": 152707
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 90",
+      "outcome": "won",
+      "ticks": 2397,
+      "entry": {
+        "closing": 124.989,
+        "drift": 1.684,
+        "angleDeg": 0.772,
+        "lipMM": 152539
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 100",
+      "outcome": "won",
+      "ticks": 2583,
+      "entry": {
+        "closing": 124.989,
+        "drift": 1.681,
+        "angleDeg": 0.771,
+        "lipMM": 152542
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 120",
+      "outcome": "won",
+      "ticks": 2836,
+      "entry": {
+        "closing": 124.988,
+        "drift": 1.705,
+        "angleDeg": 0.782,
+        "lipMM": 152517
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 155",
+      "outcome": "won",
+      "ticks": 3070,
+      "entry": {
+        "closing": 124.989,
+        "drift": 1.662,
+        "angleDeg": 0.762,
+        "lipMM": 152562
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "bearing 180",
+      "outcome": "won",
+      "ticks": 3691,
+      "entry": {
+        "closing": 124.989,
+        "drift": 1.666,
+        "angleDeg": 0.764,
+        "lipMM": 152557
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing -155",
+      "outcome": "won",
+      "ticks": 2815,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.532,
+        "angleDeg": -0.702,
+        "lipMM": 121306
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing -120",
+      "outcome": "lost",
+      "ticks": 704,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing -100",
+      "outcome": "lost",
+      "ticks": 554,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing -90",
+      "outcome": "lost",
+      "ticks": 360,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing -70",
+      "outcome": "won",
+      "ticks": 1948,
+      "entry": {
+        "closing": 124.993,
+        "drift": 1.353,
+        "angleDeg": -0.62,
+        "lipMM": 121493
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing -25",
+      "outcome": "won",
+      "ticks": 1570,
+      "entry": {
+        "closing": 125,
+        "drift": 0.081,
+        "angleDeg": 0.037,
+        "lipMM": 122816
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 0",
+      "outcome": "won",
+      "ticks": 1482,
+      "entry": {
+        "closing": 125,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 122900
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 25",
+      "outcome": "won",
+      "ticks": 1570,
+      "entry": {
+        "closing": 125,
+        "drift": 0.081,
+        "angleDeg": -0.037,
+        "lipMM": 122816
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 70",
+      "outcome": "won",
+      "ticks": 1948,
+      "entry": {
+        "closing": 124.993,
+        "drift": 1.353,
+        "angleDeg": 0.62,
+        "lipMM": 121493
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 90",
+      "outcome": "won",
+      "ticks": 2196,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.515,
+        "angleDeg": 0.695,
+        "lipMM": 121324
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 100",
+      "outcome": "won",
+      "ticks": 2354,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.511,
+        "angleDeg": 0.693,
+        "lipMM": 121329
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 120",
+      "outcome": "won",
+      "ticks": 2566,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.534,
+        "angleDeg": 0.703,
+        "lipMM": 121305
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 155",
+      "outcome": "won",
+      "ticks": 2815,
+      "entry": {
+        "closing": 124.991,
+        "drift": 1.532,
+        "angleDeg": 0.702,
+        "lipMM": 121306
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "bearing 180",
+      "outcome": "won",
+      "ticks": 3342,
+      "entry": {
+        "closing": 124.99,
+        "drift": 1.542,
+        "angleDeg": 0.707,
+        "lipMM": 121296
+      }
+    }
+  ],
+  "probes": [
+    {
+      "hull": "shrike",
+      "test": "unarmed",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "early",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "no-crossing",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "outbound",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "too-fast",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "lateral",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "outside-lip",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "shrike",
+      "test": "inside-lip",
+      "outcome": "won",
+      "ticks": 1,
+      "entry": {
+        "closing": 100,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 20
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "aligned",
+      "outcome": "won",
+      "ticks": 1,
+      "entry": {
+        "closing": 100,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 196356
+      }
+    },
+    {
+      "hull": "shrike",
+      "test": "solid-pier",
+      "outcome": "lost",
+      "ticks": 181,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "longhaul",
+      "test": "unarmed",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "early",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "no-crossing",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "outbound",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "too-fast",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "lateral",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "outside-lip",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "longhaul",
+      "test": "inside-lip",
+      "outcome": "won",
+      "ticks": 1,
+      "entry": {
+        "closing": 100,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 19
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "aligned",
+      "outcome": "won",
+      "ticks": 1,
+      "entry": {
+        "closing": 100,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 154290
+      }
+    },
+    {
+      "hull": "longhaul",
+      "test": "solid-pier",
+      "outcome": "lost",
+      "ticks": 132,
+      "reason": "Hull collision · last dock retained"
+    },
+    {
+      "hull": "resolute",
+      "test": "unarmed",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "early",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "no-crossing",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "outbound",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "too-fast",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "lateral",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "outside-lip",
+      "outcome": "flying",
+      "ticks": 1
+    },
+    {
+      "hull": "resolute",
+      "test": "inside-lip",
+      "outcome": "won",
+      "ticks": 1,
+      "entry": {
+        "closing": 100,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 19
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "aligned",
+      "outcome": "won",
+      "ticks": 1,
+      "entry": {
+        "closing": 100,
+        "drift": 0,
+        "angleDeg": 0,
+        "lipMM": 122900
+      }
+    },
+    {
+      "hull": "resolute",
+      "test": "solid-pier",
+      "outcome": "lost",
+      "ticks": 93,
+      "reason": "Hull collision · last dock retained"
+    }
+  ],
+  "precision": [],
+  "settlements": [
+    {
+      "hull": "shrike",
+      "rev": 376,
+      "salvage": 2,
+      "escort": true,
+      "delta": 11240,
+      "interrupted": 1,
+      "concurrentRetry": 1,
+      "reopenedRetry": 1,
+      "conflicts": 2,
+      "writes": 1,
+      "journalSha256": "4162c247df7c64a4cd4daeaa5f6be51264fd406164d1306af5e76a3e30299775"
+    },
+    {
+      "hull": "longhaul",
+      "rev": 376,
+      "salvage": 2,
+      "escort": true,
+      "delta": 14840,
+      "interrupted": 1,
+      "concurrentRetry": 1,
+      "reopenedRetry": 1,
+      "conflicts": 2,
+      "writes": 1,
+      "journalSha256": "c3e7ea24e514556b76020520ccf3aaa46d2184da4e27e663b115f1086df10552"
+    },
+    {
+      "hull": "resolute",
+      "rev": 376,
+      "salvage": 2,
+      "escort": true,
+      "delta": 12620,
+      "interrupted": 1,
+      "concurrentRetry": 1,
+      "reopenedRetry": 1,
+      "conflicts": 2,
+      "writes": 1,
+      "journalSha256": "08f69888fc581a341cc03f357fc18d630bbe636f2f8c111135799c2c5e219b66"
+    }
+  ],
+  "totals": {
+    "launches": 24,
+    "manual": 9,
+    "syntheticApproaches": 42,
+    "won": 51,
+    "failed": 15,
+    "probes": 30,
+    "precision": 0,
+    "replays": 96,
+    "ticks": 176617,
+    "paid": 38700
+  },
+  "traceSha256": "e683a0f6ee4491a41391efc5039e181631bcbf6e8547cb40c64cb955f8e8e6e8"
+}

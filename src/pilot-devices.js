@@ -15,7 +15,7 @@ export const FLEET_ACTIONS = Object.freeze({
 });
 export const INDUSTRIAL_ACTIONS = Object.freeze({
   scan:'Prospecting · Scan',mine:'Prospecting · Extract',collect:'Prospecting · Collect',
-  brake:'Prospecting · Hold position'
+  brake:'Hold position / Heavy precision'
 });
 export const FLIGHT = {
   '':'Unassigned',fire:'Primary fire',secondary:'Secondary fire',boost:'Afterburner',

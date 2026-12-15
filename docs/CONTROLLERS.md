@@ -112,7 +112,8 @@ Use the existing steering, roll, throttle, boost and camera controls in Fleet Ac
 | Cycle wing orders | G | D-pad down |
 | Cycle heavy batteries | B | D-pad left |
 | Approach selected target | J | Right stick click |
-| Return to compatible dock | L | Left stick click |
+| Engage or cancel docking guidance | L | Left stick click |
+| Precision steering and speed limit on a heavy ship | Hold U | Hold LB + RB |
 | Shift shield recharge and request deflection | C | Tactical → Shift shields |
 | Cycle turret mode | Y | Tactical → Turret mode |
 | Recover nearest wreck | Z | Tactical → Recover salvage |
@@ -121,6 +122,8 @@ Use the existing steering, roll, throttle, boost and camera controls in Fleet Ac
 **Tactical** pauses the sortie. Move between rows with up and down. Use left and right to step through every order and then every chart symbol, including overlapping contacts. Activate with Enter, A/Cross or a click. Use **Resume flight** to issue no order. Esc, Back or the map key opens Pause. Select a red hostile for a target lock, an ally to designate for turret protection, a gold wreck to recover it or the green home aperture to request docking guidance. These orders leave the ordinary orbital chart, commercial destination and discovery waypoint alone. The chart shows the local horizontal plane. Check the relative bearing, vertical angle and distance before turning.
 
 **Flight** resumes after an order. The order takes effect on a simulation tick. Approach and docking assistance steer the ship. Repeat the corresponding action to cancel. A docking order still requires a physical crossing. Use **Follow** to request a wingman when the carrier can launch one. **Solo** recalls the wingman. Shield allocation, turret modes and battery selection apply to heavy vessels. A number beside a turret identifies its target on the chart.
+
+**Heavy ships** use stick travel beyond the central 25% in either yaw direction for extra turning thrust. Hold both roll buttons to limit commanded speed to 100 m/s and restore fine steering. Release both before rolling. Give the ship room to decelerate. Precision, boost and deliberate steering override docking guidance. [Manual and guided returns](HELMSMAN.md)
 
 **Custom rigs** can bind any fleet action directly. Existing controller bindings for next and previous primary become target and battery. Next and previous secondary become subsystem and wing. Next service gate and Photo become dock and approach. Bind **Tactical map** in flight and **Confirm / mark** in menus for access to the full order panel. Release buttons and centre steering after changing screens or reconnecting. Test a new configuration in the Academy before attempting a career sortie.
 

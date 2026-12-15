@@ -1,0 +1,19 @@
+{
+  "milestone": "FV-006D-HF1",
+  "baseline": "FV-006D",
+  "candidate": "2cfd24bb758ddfa73e2640c7ee8df0e747fdd47f",
+  "tree": "e4e7d64cbb4ddb3f60cb2b32ea214631a2acc674",
+  "merged": "403e64b6d8738dcd6ff2009e9713b66efc614868",
+  "zipSha256": "be62b5c0da37f7a68f491ebbe8e83516f59d92b2425531075f562b0d0e93e5e0",
+  "reviewSha256": "49e5100620035b6948dd65f3463c4e673df26607f6f8795a1adaf383c666b5b6",
+  "recordedTools": {
+    "package_offline.py": "8910a966ef2b3a487d9c3f66ece8a046ecedbc504ce15413166197d2fa5b5e6c",
+    "verify_evidence.py": "81eb91a6b579ec9c9f380006ee94ce20b0c2208321c2d5a22a375638b262909f"
+  },
+  "scope": "Merged Prospector with two owner playtest findings. Hotfix only. No owner PASS recorded for progression.",
+  "findings": [
+    "The slip gate appears to do nothing.",
+    "Larger ships are excessively difficult to steer left and right."
+  ],
+  "hardware": "No physical qualification of the correction yet."
+}

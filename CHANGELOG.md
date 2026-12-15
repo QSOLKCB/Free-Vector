@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.4 HF1 playtest · FV-006D-HF1 — The Helmsman
+
+- Follow the green assigned ring. Docking guidance can now brake and steer around stationary obstructions. The approach panel reports clearance, direction, sideways drift, centring and closing speed.
+- Steer Shrike, Longhaul and Resolute with bounded mouse travel between simulation ticks. Stronger key and stick turns retain each hull’s own limits. Hold **U** or both shoulders for precision.
+- Compare [the owner playtest flights](docs/HELMSMAN.md) with [the merged Prospector](evidence/fv-006d-hf1/README.md). Owner acceptance, physical controls, GPU and endurance checks remain open.
+
 ## v0.6.4 candidate · FV-006D — The Prospector
 
 - Start prospecting in a regular ship or buy one of four industrial hulls. Survey 28 ground seams and 84 mineral-bearing asteroids across seven worlds.

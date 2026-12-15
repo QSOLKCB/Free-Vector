@@ -62,7 +62,9 @@ Save earnings from regular trade, contracts, salvage and convoy work. Compare th
 
 **Heavy outfitter** offers Prism screens for sector strength, Arc servos for turret cadence, a Flux plant for power recovery and a Freight cradle for convoy capacity. The cradle increases reserved lots by half. A Longhaul with the cradle can earn up to 12,560 CR per successful escort. Reserved freight does not expand your regular ship's market hold. Removing a fitting sells it at the quoted refund. The regular ship's equipment stays aboard. [Shipyard](SHIPYARD.md)
 
-Heavy ships depart from and return to the large external slip. They stay at their purchase yard. Select **Board** beside your regular ship to restore the other port tabs and resume trade, surface landings or interplanetary travel. Return to this same yard to board your heavy again. Ironclad, Vanguard, Dreadstar and Dawn Ark operate under computer command only.
+Heavy ships depart from and return to the large external slip. Follow the green ring and check the approach panel before you cross. A heavy ship can hold **U** or both shoulders for a slow manual approach. For guidance, release those controls and press **L** or click the left stick. [Clearance, alignment, speed and owner checks](HELMSMAN.md)
+
+Heavy ships use external berths. They stay at their purchase yard. Select **Board** beside your regular ship to restore the other port tabs and resume trade, surface landings or interplanetary travel. Return to this same yard to board your heavy again. Ironclad, Vanguard, Dreadstar and Dawn Ark operate under computer command only.
 
 ## What carries over
 

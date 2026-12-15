@@ -48,6 +48,7 @@ export function inputs(canvas,opts,action) {
   let sampled=null;
   const pending=[],orders=[];
   let fleet=false,industrial=false,photoTap=false;
+  let helmReset=false,shoulderBrake=false;
   const suppressed=new Set();
   // In a rig-equipped free leg R3 is a hold modifier. A clean tap still
   // opens Photo. Release each chord member before returning to normal
@@ -76,6 +77,8 @@ export function inputs(canvas,opts,action) {
   }
   function resetPad(){
     reader.reset();
+    shoulderBrake=false;
+    helmReset=true;
     photoTap=false;
     suppressed.clear();
     sampled=null;
@@ -119,6 +122,7 @@ export function inputs(canvas,opts,action) {
       own=true;
       clearTriggers();
       dx=dy=0;
+      helmReset=true;
     } else if(own) {
       own=false;
       if(playing) action('pause');
@@ -198,6 +202,8 @@ export function inputs(canvas,opts,action) {
     }
     let pad=reader.sample(getPads(),context,now);
     if(!pad.armed){
+      if(sampled)helmReset=true;
+      shoulderBrake=false;
       photoTap=false;
       suppressed.clear();
       sampled=null;
@@ -261,6 +267,17 @@ export function inputs(canvas,opts,action) {
     };
     if(industrial)for(const name of industrialKeys)input[name]=!!(key(name)||active(name));
     if(fleet){
+      // The heavy pilot consumes these fields only in a capital battle.
+      // The two shoulders together request precision. Releasing just one
+      // must not send a full-strength roll through an active approach.
+      if(helmReset){input.helmReset=true;helmReset=false;}
+      if(!rate&&previous.lever!==undefined)input.lever=previous.lever;
+      const left=active('bankLeft'),right=active('bankRight');
+      if(left&&right)shoulderBrake=true;
+      if(!left&&!right)shoulderBrake=false;
+      if(shoulderBrake&&Math.abs(previous.roll)===1&&
+         (previous.roll<0?left:right))input.helmRoll=key('bankRight')-key('bankLeft');
+      if(key('brake')||active('brake')||(left&&right))input.brake=true;
       // A command chosen on the map enters after the flight re-arms. Do
       // not flush keyboard orders when there is no connected controller.
       const commands=new Set(edge.fleet);
