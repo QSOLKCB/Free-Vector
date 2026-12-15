@@ -1,0 +1,38 @@
+# FV-006E · The Jump Gate
+
+## 006E-01 · Baseline review · 15 December 2026
+
+**Owner decision · PASS for FV-006E implementation only.** Trent explicitly accepted the [exact baseline](../evidence/fv-006e/baseline.json) following review of this preflight. The independent preflight below describes the starting state. The working branch is `fv-006e/the-jump-gate`. Physical hardware and final candidate review remain separate.
+
+| Binding | Verified value |
+| --- | --- |
+| [Merged PR #17](https://github.com/QSOLKCB/Free-Vector/pull/17) | `78510469ba31e8fa917057a69977aa783e5a696b` |
+| Second parent and reviewed Helmsman head | `7d40c2c3a023890892055a4db7e64dfafd8463c5` |
+| Shared Git tree | `96a53f881674dae7908a1e4380bb65b200da6497` |
+| Free-Vector-v0.6.4-HF1-Offline.zip SHA-256 | `c73bb0d4dd8fe1e6ceb9840a362575f5419d38e9d638b2d2d9db9cf9d3d78995` |
+| Extended HF1 review receipt SHA-256 | `e7671d634f21f3405f0006ca0208d2e830a084ddfe756da606f2386f1d75b26b` |
+
+### Completed checks
+
+- Rebuilt the offline archive on a detached merge checkout with Bun 1.4.5 and Python 3.12.16 through uv. Compared the ZIP to the delivered HF1 build. The 115 reviewed evidence digests match. The independent merge receipt differs from the reviewed receipt only in the commit field.
+- All 562 Bun tests passed with 409,646 assertions. All 18 Python tests passed. The original flight replay matched byte for byte. The extended verification reproduced prior flight, mining, fleet and Helmsman checks including 66 matched returns and 1,008 guided entries. These tests cover existing slips. Jump trials require their own evidence.
+- Re-ran the actual offline merge package in Chromium 151.0.7922.34 with Playwright 1.62.0. Simulated mouse, gamepad and keyboard recovered Shrike at tick 1,584, Longhaul at 1,814 and Resolute at 1,747. Input timing varies between browser runs. The report retains the observed samples.
+- [Candidate CI](https://github.com/QSOLKCB/Free-Vector/actions/runs/49444842487) passed 13 jobs. [Merge CI](https://github.com/QSOLKCB/Free-Vector/actions/runs/49447973562) passed 13 jobs. Log checks bind each post-merge job to the merge and ZIP. [Pages](https://github.com/QSOLKCB/Free-Vector/actions/runs/49447973711) built and deployed the same merge through the existing workflow. The Pages artifact digest belongs to the hosting wrapper. It differs from the game ZIP digest.
+- The retained HF1 HIGH 1080p SwiftShader measurement failed the 60 FPS target at 1.032 FPS. The prior Prospector and Capital Fleet performance failures stand. Dedicated GPU, physical controller and hardware endurance remain outstanding.
+
+### Navigation and persistence boundaries
+
+The seven established planets each have a 128 km square chart and a 16–30 km local orbit. The protected 120 Hz pilot runs in east, up and south metres. North is −Z. The chart can select a port or set a discovery waypoint. It cannot grant a crossing or an award. Preserve the paid surface carrier, local lanes, service rings and the physically separate external slip. The orbital lane ends 2,500 m short of the service ring. A heavy recovery still requires launch clearance, an inbound crossing, strict hull clearance and positive closing speed at most 200 m/s with lower transverse speed.
+
+Existing v3 docking receipts reject other-world arrivals. Current heavy records bind the active captain and retained regular vessel to one yard. Safe departure needs enough journal space for a return, regular boarding and descent, including cancellation of any industrial commitment. Preserve the existing migration readers and dock checkpoint. Keep physical flight, receipt admission and durable journal writes separate. Unloaded shipment custody must remain distinct from visual convoy traffic.
+
+Review the [navigation directory](https://github.com/QSOLKCB/Free-Vector/tree/78510469ba31e8fa917057a69977aa783e5a696b/docs) including NAVIGATION, PLANETARY-NAVIGATION, SPACEFLIGHT, ASCENSION, COORDINATE-FRAMES, TRADE-LANES, ORBITAL-NETWORK, ORBITAL-GEOMETRY, ORBITAL-TRAFFIC, PORT-FLIGHT, DISCOVERIES, CARRIER-OPERATIONS, HELMSMAN, CONTROLLERS, PROSPECTOR and CAREER-COMPATIBILITY before modifying their contracts.
+
+### Read-only studies
+
+- [OFFLINE-GAMES](https://github.com/QSOLKCB/OFFLINE-GAMES/tree/2ccc87108316327ff19b622d62952114d555aee7) supplies the pinned VAGRANT STARS and IRONWAKE references. The VAGRANT STARS route search traverses declared neighbours. Its jump admission at `VAGRANT_STARS/js/sim/world.js` accepts distance alone. A stationary unflown ship at offsets 559 and 560 started a jump on one use command, then arrived after 103 donor ticks at speed 70. At 561 it requested guidance. Do not adopt the proximity test, forced exit velocity or fallback to a different arrival gate. This is a compatibility counterexample.
+- Both games credit just one unit from a three-unit pickup when one space remains and retire the other two. Re-running the exact Prospector fixture reproduced the committed file byte for byte. Keep both cases. Reject any economic transfer without an identified source, recipient and residual owner.
+- [INVARIANT](https://github.com/QSOLKCB/INVARIANT/tree/eeaffa40ff2243c8350b72304ec45f6e3d502802) supplied the INV-016 and INV-017 references. Eight tests passed in isolation, including 1,944 frame cases, 45 derivative cases and 4,681 finite histories. INV-016 concerns instantaneous positions and velocities, including the world angular velocity crossed with the rotated offset. It does not validate a swept rotating aperture. Prefer declared stationary rigid gate mappings with independent forward anchors. Keep threshold decisions in the source frame. INV-017 concerns disjoint inventory partitions. Freshness and payment need separate tests.
+
+### Resume after the baseline
+Run the tests in [Getting started](../GETTING_STARTED.md) on the recorded merge. Compare the extended receipt with [the merge replay](../evidence/fv-006e/FV-006D-HF1-Merge.json). The [preflight log](../evidence/fv-006e/Hosted.json) binds the hosted checks to the baseline. Next implement a bounded atlas and stationary mappings, then physical travel, trade, journals, UI, qualification and packaging. Keep the historical files byte-identical.

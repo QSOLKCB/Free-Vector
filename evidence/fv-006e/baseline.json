@@ -1,0 +1,22 @@
+{
+  "milestone": "FV-006E",
+  "baseline": "FV-006D-HF1",
+  "candidate": "7d40c2c3a023890892055a4db7e64dfafd8463c5",
+  "tree": "96a53f881674dae7908a1e4380bb65b200da6497",
+  "merged": "78510469ba31e8fa917057a69977aa783e5a696b",
+  "zipSha256": "c73bb0d4dd8fe1e6ceb9840a362575f5419d38e9d638b2d2d9db9cf9d3d78995",
+  "reviewSha256": "e7671d634f21f3405f0006ca0208d2e830a084ddfe756da606f2386f1d75b26b",
+  "recordedTools": {
+    "package_offline.py": "8572573eaca35fc6364099ecf567f16383ad8afeb68dfae973d26000278780cd",
+    "verify_evidence.py": "8b045674f894b3ee5be67b738ede4ec304ad8c296c05214dc9e426ae3173491b"
+  },
+  "decision": "PASS",
+  "owner": "Trent Slade",
+  "date": "2026-12-15",
+  "scope": "Explicit owner acceptance of The Prospector with Helmsman HF1 for FV-006E implementation only. No release, merge, tag or FV-007 authorisation.",
+  "hardware": {
+    "gpu": "NOT RUN",
+    "peripherals": "NOT RUN",
+    "endurance": "NOT RUN"
+  }
+}
