@@ -1,0 +1,30 @@
+{
+  "schema": "FV-009-cpu-1",
+  "status": "FAIL",
+  "seed": 49619,
+  "runnerSHA256": "980078e94e7126fc60a4b2ac3f7cc70b9847f105e20c0ff1196c3e6bc29f8d07",
+  "bun": "1.4.5",
+  "os": [
+    "linux",
+    "6.18.64"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "arch": "x64",
+  "quality": "high",
+  "profileIntervalUs": 1000,
+  "cadence": "120 Hz fixed steps, unpaced. No GPU or audio backend.",
+  "plan": [
+    {
+      "round": 1,
+      "arm": "candidate",
+      "sampled": false
+    },
+    {
+      "round": 1,
+      "arm": "candidate",
+      "sampled": true
+    }
+  ],
+  "trials": [],
+  "error": "Commit source and vendor changes first\n+ actual - expected\n\n+ '?? src/observatory-probes.js\\n' +\n+   '?? src/observatory-telemetry.js\\n' +\n+   '?? src/observatory-ui.js\\n' +\n+   '?? src/observatory-workloads.js'\n- ''\n"
+}

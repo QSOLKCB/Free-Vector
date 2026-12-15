@@ -1,0 +1,2332 @@
+{
+  "schema": "FV-009-cpu-1",
+  "status": "PASS",
+  "seed": 49619,
+  "runnerSHA256": "980078e94e7126fc60a4b2ac3f7cc70b9847f105e20c0ff1196c3e6bc29f8d07",
+  "bun": "1.4.5",
+  "os": [
+    "linux",
+    "6.18.64"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "arch": "x64",
+  "quality": "high",
+  "profileIntervalUs": 1000,
+  "cadence": "120 Hz fixed steps, unpaced. No GPU or audio backend.",
+  "plan": [
+    {
+      "round": 1,
+      "arm": "reference",
+      "sampled": false
+    },
+    {
+      "round": 1,
+      "arm": "candidate",
+      "sampled": false
+    },
+    {
+      "round": 1,
+      "arm": "candidate",
+      "sampled": true
+    },
+    {
+      "round": 1,
+      "arm": "reference",
+      "sampled": true
+    },
+    {
+      "round": 2,
+      "arm": "candidate",
+      "sampled": false
+    },
+    {
+      "round": 2,
+      "arm": "reference",
+      "sampled": false
+    },
+    {
+      "round": 2,
+      "arm": "reference",
+      "sampled": true
+    },
+    {
+      "round": 2,
+      "arm": "candidate",
+      "sampled": true
+    },
+    {
+      "round": 3,
+      "arm": "reference",
+      "sampled": false
+    },
+    {
+      "round": 3,
+      "arm": "candidate",
+      "sampled": false
+    },
+    {
+      "round": 3,
+      "arm": "candidate",
+      "sampled": true
+    },
+    {
+      "round": 3,
+      "arm": "reference",
+      "sampled": true
+    }
+  ],
+  "trials": [
+    {
+      "round": 1,
+      "arm": "reference",
+      "sampled": false,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 82.56182700000001,
+          "userMs": 106.533,
+          "systemMs": 62.765,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 540.091969,
+          "userMs": 802.706,
+          "systemMs": 141.179,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 58.26163900000006,
+          "userMs": 124.42,
+          "systemMs": 39.964,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 63.291890999999964,
+          "userMs": 90.558,
+          "systemMs": 20.184,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 42.89970100000005,
+          "userMs": 110.412,
+          "systemMs": 9.518,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 332.3195700000001,
+          "userMs": 426.737,
+          "systemMs": 86.559,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 58.97200500000008,
+          "userMs": 93.776,
+          "systemMs": 46.657,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 46.90726399999994,
+          "userMs": 62.604,
+          "systemMs": 14.357,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 188.6684499999999,
+          "userMs": 325.969,
+          "systemMs": 22.732,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "arm": "candidate",
+      "sampled": false,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 60.693538000000004,
+          "userMs": 126.995,
+          "systemMs": 11.996,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 552.73721,
+          "userMs": 900.675,
+          "systemMs": 24.885,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 60.11048800000003,
+          "userMs": 154.141,
+          "systemMs": 11.768,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 57.650671999999986,
+          "userMs": 97.211,
+          "systemMs": 4.42,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 42.53491500000007,
+          "userMs": 100.032,
+          "systemMs": 8.935,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 315.3765219999999,
+          "userMs": 396.298,
+          "systemMs": 105.001,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 52.029043,
+          "userMs": 77.02,
+          "systemMs": 51.115,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 40.25475400000005,
+          "userMs": 76.449,
+          "systemMs": 0,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 178.56247900000017,
+          "userMs": 321.253,
+          "systemMs": 35.733,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "arm": "candidate",
+      "sampled": true,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 77.605174,
+          "userMs": 127.323,
+          "systemMs": 21.711,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 664.6163690000001,
+          "userMs": 951.066,
+          "systemMs": 102.851,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 78.68581299999994,
+          "userMs": 178.558,
+          "systemMs": 4.811,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 98.48310400000003,
+          "userMs": 145.715,
+          "systemMs": 5.845,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 80.75659399999995,
+          "userMs": 154.773,
+          "systemMs": 7.622,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 333.88627700000006,
+          "userMs": 476.638,
+          "systemMs": 40.977,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 66.08472000000006,
+          "userMs": 108.98,
+          "systemMs": 38.087,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 56.00240499999995,
+          "userMs": 83.919,
+          "systemMs": 5.348,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 261.941953,
+          "userMs": 400.635,
+          "systemMs": 47.958,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ],
+      "profile": {
+        "samples": 1441,
+        "groups": {
+          "collision": 250,
+          "weapons": 55,
+          "behaviour": 65,
+          "terrain": 196,
+          "streaming": 93,
+          "controller": 47,
+          "campaign": 8,
+          "accounting": 47,
+          "fleet": 399,
+          "flight": 117,
+          "event": 0,
+          "presentation": 106,
+          "other": 58
+        },
+        "top": [
+          [
+            "capital-hulls.js:19 segmentHit",
+            166
+          ],
+          [
+            "terrain.js:398 knot",
+            50
+          ],
+          [
+            "terrain.js:24 noise",
+            45
+          ],
+          [
+            "capital.js:527 autonomous",
+            38
+          ],
+          [
+            "native:0 hypot",
+            35
+          ],
+          [
+            "terrain.js:157 land",
+            34
+          ],
+          [
+            "native:0 structuredClone",
+            32
+          ],
+          [
+            "landscape.js:357 buildChunk",
+            30
+          ],
+          [
+            "carrier.js:7 vector",
+            26
+          ],
+          [
+            "geography.js:8 weights",
+            25
+          ],
+          [
+            "terrain.js:37 sample",
+            24
+          ],
+          [
+            "capital-combat.js:12 sub",
+            21
+          ],
+          [
+            "native:1 map",
+            19
+          ],
+          [
+            "three.core.min.js:6 fromArray",
+            19
+          ],
+          [
+            "native:0 freeze",
+            18
+          ],
+          [
+            "capital-combat.js:13 dot",
+            17
+          ],
+          [
+            "capital-combat.js:282 traverse",
+            16
+          ],
+          [
+            "carrier.js:19 point",
+            16
+          ],
+          [
+            "capital-combat.js:190 solution",
+            15
+          ],
+          [
+            "capital.js:625 separation",
+            15
+          ],
+          [
+            "capital-combat.js:304 firstContact",
+            15
+          ],
+          [
+            "three.core.min.js:6 toArray",
+            15
+          ],
+          [
+            "capital.js:619 contactCandidate",
+            15
+          ],
+          [
+            "capital-combat.js:51 fighter",
+            15
+          ],
+          [
+            "capital.js:703 battleTick",
+            14
+          ],
+          [
+            "capital.js:32 len",
+            14
+          ],
+          [
+            "capital-combat.js:342 combatTick",
+            14
+          ],
+          [
+            "capital-hulls.js:13 bounds",
+            14
+          ],
+          [
+            "capital-combat.js:53 active",
+            14
+          ],
+          [
+            "native:0 atan2",
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "round": 1,
+      "arm": "reference",
+      "sampled": true,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 64.01440199999999,
+          "userMs": 116.862,
+          "systemMs": 7.871,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 566.914542,
+          "userMs": 822.596,
+          "systemMs": 100.543,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 58.46842400000003,
+          "userMs": 141.145,
+          "systemMs": 16.147,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 68.174667,
+          "userMs": 107.19,
+          "systemMs": 0.689,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 45.66162300000008,
+          "userMs": 104.428,
+          "systemMs": 2.159,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 279.2205949999999,
+          "userMs": 376.088,
+          "systemMs": 54.647,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 68.59785399999987,
+          "userMs": 135.567,
+          "systemMs": 16.757,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 47.8263629999999,
+          "userMs": 67.46,
+          "systemMs": 20.927,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 184.85015199999998,
+          "userMs": 328.63,
+          "systemMs": 19.515,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ],
+      "profile": {
+        "samples": 1127,
+        "groups": {
+          "collision": 244,
+          "weapons": 22,
+          "behaviour": 34,
+          "terrain": 153,
+          "streaming": 81,
+          "controller": 41,
+          "campaign": 5,
+          "accounting": 40,
+          "fleet": 317,
+          "flight": 74,
+          "event": 1,
+          "presentation": 71,
+          "other": 44
+        },
+        "top": [
+          [
+            "capital-hulls.js:19 segmentHit",
+            145
+          ],
+          [
+            "capital-combat.js:304 firstContact",
+            44
+          ],
+          [
+            "terrain.js:398 knot",
+            40
+          ],
+          [
+            "terrain.js:24 noise",
+            34
+          ],
+          [
+            "terrain.js:157 land",
+            26
+          ],
+          [
+            "native:0 structuredClone",
+            26
+          ],
+          [
+            "geography.js:8 weights",
+            25
+          ],
+          [
+            "capital.js:32 len",
+            21
+          ],
+          [
+            "native:0 hypot",
+            21
+          ],
+          [
+            "three.core.min.js:6 fromArray",
+            19
+          ],
+          [
+            "terrain.js:37 sample",
+            19
+          ],
+          [
+            "capital.js:619 contactCandidate",
+            17
+          ],
+          [
+            "landscape.js:357 buildChunk",
+            17
+          ],
+          [
+            "capital-combat.js:13 dot",
+            16
+          ],
+          [
+            "capital-combat.js:12 sub",
+            16
+          ],
+          [
+            "native:0 atan2",
+            16
+          ],
+          [
+            "pilot-devices.js:155 sample",
+            16
+          ],
+          [
+            "capital-hulls.js:10 diff",
+            15
+          ],
+          [
+            "native:0 freeze",
+            14
+          ],
+          [
+            "native:1 map",
+            14
+          ],
+          [
+            "three.core.min.js:6 toArray",
+            14
+          ],
+          [
+            "native:0 stringify",
+            13
+          ],
+          [
+            "capital.js:527 autonomous",
+            13
+          ],
+          [
+            "capital.js:31 sub",
+            13
+          ],
+          [
+            "carrier.js:7 vector",
+            13
+          ],
+          [
+            "capital.js:30 add",
+            12
+          ],
+          [
+            "terrain.js:11 smooth",
+            11
+          ],
+          [
+            "landscape.js:18 sample",
+            10
+          ],
+          [
+            "spectacle-ships.js:161 capital",
+            10
+          ],
+          [
+            "native:1 filter",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "arm": "candidate",
+      "sampled": false,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 55.95702800000001,
+          "userMs": 102.283,
+          "systemMs": 20.119,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 484.86571499999997,
+          "userMs": 803.769,
+          "systemMs": 20.086,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 56.84820400000001,
+          "userMs": 139.169,
+          "systemMs": 20.358,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 59.36052500000005,
+          "userMs": 101.026,
+          "systemMs": 8.214,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 40.40778899999998,
+          "userMs": 104.31,
+          "systemMs": 6.371,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 270.6579600000001,
+          "userMs": 379.07,
+          "systemMs": 33.3,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 43.636756000000105,
+          "userMs": 66.378,
+          "systemMs": 37.701,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 39.901976000000104,
+          "userMs": 67.917,
+          "systemMs": 4.473,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 168.34362600000009,
+          "userMs": 290.957,
+          "systemMs": 28.692,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "arm": "reference",
+      "sampled": false,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 56.39214,
+          "userMs": 113.334,
+          "systemMs": 16.987,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 532.22122,
+          "userMs": 825.044,
+          "systemMs": 67.485,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 55.24041399999999,
+          "userMs": 149.228,
+          "systemMs": 1.826,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 63.98114199999998,
+          "userMs": 114.67,
+          "systemMs": 2.978,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 42.803638999999976,
+          "userMs": 93.892,
+          "systemMs": 8.401,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 264.12375599999996,
+          "userMs": 395.848,
+          "systemMs": 14.585,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 55.68687099999988,
+          "userMs": 85.235,
+          "systemMs": 59.039,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 39.77939500000002,
+          "userMs": 63.059,
+          "systemMs": 0.095,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 163.0533150000001,
+          "userMs": 304.092,
+          "systemMs": 32.117,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "arm": "reference",
+      "sampled": true,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 62.53561499999999,
+          "userMs": 101.226,
+          "systemMs": 18.881,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 620.759469,
+          "userMs": 838.761,
+          "systemMs": 121.081,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 60.00251100000003,
+          "userMs": 148.181,
+          "systemMs": 7.023,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 69.40465899999992,
+          "userMs": 110.135,
+          "systemMs": 2.082,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 45.021402999999964,
+          "userMs": 100.409,
+          "systemMs": 1.682,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 342.9144070000001,
+          "userMs": 452.677,
+          "systemMs": 82.189,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 37.17610100000002,
+          "userMs": 69.441,
+          "systemMs": 8.413,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 45.19173599999999,
+          "userMs": 74.965,
+          "systemMs": 0,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 179.3773349999999,
+          "userMs": 290.442,
+          "systemMs": 18.462,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ],
+      "profile": {
+        "samples": 1227,
+        "groups": {
+          "collision": 247,
+          "weapons": 48,
+          "behaviour": 49,
+          "terrain": 191,
+          "streaming": 91,
+          "controller": 29,
+          "campaign": 12,
+          "accounting": 37,
+          "fleet": 321,
+          "flight": 82,
+          "event": 1,
+          "presentation": 70,
+          "other": 49
+        },
+        "top": [
+          [
+            "capital-hulls.js:19 segmentHit",
+            172
+          ],
+          [
+            "terrain.js:24 noise",
+            52
+          ],
+          [
+            "terrain.js:398 knot",
+            49
+          ],
+          [
+            "geography.js:8 weights",
+            38
+          ],
+          [
+            "terrain.js:157 land",
+            31
+          ],
+          [
+            "capital-combat.js:304 firstContact",
+            31
+          ],
+          [
+            "native:0 structuredClone",
+            26
+          ],
+          [
+            "capital-combat.js:12 sub",
+            25
+          ],
+          [
+            "capital.js:527 autonomous",
+            25
+          ],
+          [
+            "native:0 hypot",
+            24
+          ],
+          [
+            "capital-combat.js:13 dot",
+            23
+          ],
+          [
+            "landscape.js:357 buildChunk",
+            23
+          ],
+          [
+            "three.core.min.js:6 fromArray",
+            21
+          ],
+          [
+            "carrier.js:7 vector",
+            19
+          ],
+          [
+            "capital.js:619 contactCandidate",
+            18
+          ],
+          [
+            "native:0 freeze",
+            17
+          ],
+          [
+            "capital.js:32 len",
+            16
+          ],
+          [
+            "capital-combat.js:190 solution",
+            15
+          ],
+          [
+            "carrier.js:19 point",
+            15
+          ],
+          [
+            "terrain.js:37 sample",
+            15
+          ],
+          [
+            "three.core.min.js:6 Ks",
+            14
+          ],
+          [
+            "capital.js:39 size",
+            13
+          ],
+          [
+            "capital-combat.js:282 traverse",
+            13
+          ],
+          [
+            "native:1 map",
+            11
+          ],
+          [
+            "landscape.js:18 sample",
+            11
+          ],
+          [
+            "native:0 atan2",
+            10
+          ],
+          [
+            "capital.js:703 battleTick",
+            10
+          ],
+          [
+            "capital-combat.js:51 fighter",
+            10
+          ],
+          [
+            "capital-combat.js:337 combatTick",
+            10
+          ],
+          [
+            "native:0 Map",
+            10
+          ]
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "arm": "candidate",
+      "sampled": true,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 79.020065,
+          "userMs": 136.731,
+          "systemMs": 16.76,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 671.860755,
+          "userMs": 978.631,
+          "systemMs": 82.09,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 83.05661799999996,
+          "userMs": 166.733,
+          "systemMs": 27.101,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 84.75998500000003,
+          "userMs": 125.012,
+          "systemMs": 9.513,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 62.01114299999995,
+          "userMs": 114.666,
+          "systemMs": 11.594,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 334.289673,
+          "userMs": 435.685,
+          "systemMs": 84.539,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 63.332992000000104,
+          "userMs": 102.677,
+          "systemMs": 44.839,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 55.91903900000011,
+          "userMs": 71.878,
+          "systemMs": 15.486,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 323.0908260000001,
+          "userMs": 499.818,
+          "systemMs": 62.176,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ],
+      "profile": {
+        "samples": 1467,
+        "groups": {
+          "collision": 266,
+          "weapons": 47,
+          "behaviour": 53,
+          "terrain": 202,
+          "streaming": 93,
+          "controller": 49,
+          "campaign": 13,
+          "accounting": 46,
+          "fleet": 404,
+          "flight": 97,
+          "event": 0,
+          "presentation": 140,
+          "other": 57
+        },
+        "top": [
+          [
+            "capital-hulls.js:19 segmentHit",
+            184
+          ],
+          [
+            "terrain.js:24 noise",
+            58
+          ],
+          [
+            "terrain.js:398 knot",
+            50
+          ],
+          [
+            "native:0 hypot",
+            35
+          ],
+          [
+            "terrain.js:157 land",
+            31
+          ],
+          [
+            "native:0 structuredClone",
+            31
+          ],
+          [
+            "carrier.js:7 vector",
+            28
+          ],
+          [
+            "three.core.min.js:6 fromArray",
+            27
+          ],
+          [
+            "terrain.js:37 sample",
+            25
+          ],
+          [
+            "capital-combat.js:13 dot",
+            23
+          ],
+          [
+            "capital.js:527 autonomous",
+            23
+          ],
+          [
+            "geography.js:8 weights",
+            23
+          ],
+          [
+            "capital-combat.js:342 combatTick",
+            20
+          ],
+          [
+            "pilot-devices.js:155 sample",
+            20
+          ],
+          [
+            "capital.js:703 battleTick",
+            19
+          ],
+          [
+            "landscape.js:357 buildChunk",
+            19
+          ],
+          [
+            "native:1 map",
+            18
+          ],
+          [
+            "capital-combat.js:282 traverse",
+            18
+          ],
+          [
+            "native:0 freeze",
+            17
+          ],
+          [
+            "capital-combat.js:12 sub",
+            17
+          ],
+          [
+            "capital.js:39 size",
+            16
+          ],
+          [
+            "capital-combat.js:304 firstContact",
+            16
+          ],
+          [
+            "capital.js:619 contactCandidate",
+            15
+          ],
+          [
+            "capital.js:625 separation",
+            15
+          ],
+          [
+            "capital-combat.js:190 solution",
+            15
+          ],
+          [
+            "capital.js:32 len",
+            15
+          ],
+          [
+            "capital.js:30 add",
+            14
+          ],
+          [
+            "three.core.min.js:6 Ks",
+            12
+          ],
+          [
+            "native:0 atan2",
+            12
+          ],
+          [
+            "spectacle-ships-atlas.js:22 pigment",
+            12
+          ]
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "arm": "reference",
+      "sampled": false,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 61.85705300000001,
+          "userMs": 122.331,
+          "systemMs": 12.267,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 583.33533,
+          "userMs": 903.265,
+          "systemMs": 45.047,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 72.808225,
+          "userMs": 182.438,
+          "systemMs": 7.805,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 71.106672,
+          "userMs": 107.838,
+          "systemMs": 7.647,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 42.19244600000002,
+          "userMs": 101.39,
+          "systemMs": 3.389,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 322.287508,
+          "userMs": 438.396,
+          "systemMs": 57.575,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 66.5341370000001,
+          "userMs": 100.738,
+          "systemMs": 57.581,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 42.89112900000009,
+          "userMs": 68.185,
+          "systemMs": 0.961,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 234.906428,
+          "userMs": 377.286,
+          "systemMs": 33.768,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "arm": "candidate",
+      "sampled": false,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 86.06786199999999,
+          "userMs": 142.096,
+          "systemMs": 13.923,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 579.868456,
+          "userMs": 879.453,
+          "systemMs": 57.096,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 55.692499999999995,
+          "userMs": 136.649,
+          "systemMs": 15.967,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 58.89493600000003,
+          "userMs": 102.228,
+          "systemMs": 4.102,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 40.39315700000009,
+          "userMs": 106.154,
+          "systemMs": 0.571,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 265.37717299999997,
+          "userMs": 384.343,
+          "systemMs": 21.885,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 37.08233300000006,
+          "userMs": 71.86,
+          "systemMs": 14.988,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 39.53036199999997,
+          "userMs": 69.271,
+          "systemMs": 0.802,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 162.18502000000012,
+          "userMs": 309.345,
+          "systemMs": 10.235,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "arm": "candidate",
+      "sampled": true,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 67.55528900000002,
+          "userMs": 109.152,
+          "systemMs": 20.075,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 582.19676,
+          "userMs": 798.869,
+          "systemMs": 118.054,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 97.726718,
+          "userMs": 176.939,
+          "systemMs": 8.564,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 64.36568,
+          "userMs": 94.519,
+          "systemMs": 8.999,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 49.16278299999999,
+          "userMs": 99.503,
+          "systemMs": 13.832,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 284.45043999999996,
+          "userMs": 389.518,
+          "systemMs": 29.971,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 41.915218000000095,
+          "userMs": 77.208,
+          "systemMs": 12.331,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 42.25226900000007,
+          "userMs": 65.571,
+          "systemMs": 7.798,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 184.39793600000007,
+          "userMs": 299.499,
+          "systemMs": 31.705,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ],
+      "profile": {
+        "samples": 1172,
+        "groups": {
+          "collision": 236,
+          "weapons": 47,
+          "behaviour": 35,
+          "terrain": 157,
+          "streaming": 85,
+          "controller": 34,
+          "campaign": 18,
+          "accounting": 39,
+          "fleet": 320,
+          "flight": 84,
+          "event": 2,
+          "presentation": 66,
+          "other": 49
+        },
+        "top": [
+          [
+            "capital-hulls.js:19 segmentHit",
+            147
+          ],
+          [
+            "terrain.js:398 knot",
+            44
+          ],
+          [
+            "terrain.js:24 noise",
+            34
+          ],
+          [
+            "three.core.min.js:6 fromArray",
+            26
+          ],
+          [
+            "native:0 hypot",
+            26
+          ],
+          [
+            "terrain.js:157 land",
+            26
+          ],
+          [
+            "landscape.js:357 buildChunk",
+            22
+          ],
+          [
+            "geography.js:8 weights",
+            22
+          ],
+          [
+            "native:0 structuredClone",
+            22
+          ],
+          [
+            "capital.js:32 len",
+            20
+          ],
+          [
+            "capital-combat.js:12 sub",
+            20
+          ],
+          [
+            "capital.js:619 contactCandidate",
+            19
+          ],
+          [
+            "capital-combat.js:304 firstContact",
+            19
+          ],
+          [
+            "capital.js:527 autonomous",
+            18
+          ],
+          [
+            "capital.js:30 add",
+            17
+          ],
+          [
+            "capital-combat.js:13 dot",
+            17
+          ],
+          [
+            "native:0 stringify",
+            16
+          ],
+          [
+            "capital.js:625 separation",
+            16
+          ],
+          [
+            "terrain.js:37 sample",
+            16
+          ],
+          [
+            "native:0 freeze",
+            15
+          ],
+          [
+            "three.core.min.js:6 toArray",
+            15
+          ],
+          [
+            "capital-combat.js:282 traverse",
+            14
+          ],
+          [
+            "native:0 min",
+            13
+          ],
+          [
+            "landscape.js:18 sample",
+            12
+          ],
+          [
+            "pilot-devices.js:155 sample",
+            12
+          ],
+          [
+            "native:1 map",
+            11
+          ],
+          [
+            "capital-hulls.js:13 bounds",
+            11
+          ],
+          [
+            "capital.js:703 battleTick",
+            11
+          ],
+          [
+            "capital-combat.js:190 solution",
+            11
+          ],
+          [
+            "carrier.js:7 vector",
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "arm": "reference",
+      "sampled": true,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 64.758917,
+          "userMs": 100.712,
+          "systemMs": 25.007,
+          "receipt": {
+            "ticks": 1680,
+            "status": "flying"
+          },
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 554.1032260000001,
+          "userMs": 836.516,
+          "systemMs": 63.843,
+          "receipt": {
+            "ticks": 1080,
+            "status": "flying",
+            "fired": 608
+          },
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "campaign",
+          "wallMs": 63.482879000000025,
+          "userMs": 144.58,
+          "systemMs": 12.828,
+          "receipt": {
+            "ticks": 2977,
+            "status": "won",
+            "fired": 0
+          },
+          "sha256": "833cfc75600cab609389eb842431068887464fe3ef5269435c6364748f051791"
+        },
+        {
+          "id": "combat",
+          "wallMs": 65.576099,
+          "userMs": 100.456,
+          "systemMs": 2.55,
+          "receipt": {
+            "ticks": 1200,
+            "status": "flying",
+            "fired": 92
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        },
+        {
+          "id": "jump",
+          "wallMs": 46.26000899999997,
+          "userMs": 92.121,
+          "systemMs": 11.91,
+          "receipt": {
+            "ticks": 2350,
+            "status": "flying"
+          },
+          "sha256": "994346637cf4530ef595cd3b332140ed212579ded58ee20dcc5295e8db1aa7cb"
+        },
+        {
+          "id": "terrain",
+          "wallMs": 281.667318,
+          "userMs": 380.849,
+          "systemMs": 34.388,
+          "receipt": {
+            "draws": 240,
+            "builds": 340,
+            "chunks": 169,
+            "disposed": 135
+          },
+          "sha256": "24079fb4fcc193d896dcf5b3ed3ba49c9c87ae66c5859569deb754e25a90d097"
+        },
+        {
+          "id": "controller",
+          "wallMs": 38.602509000000055,
+          "userMs": 71.728,
+          "systemMs": 15.719,
+          "receipt": {
+            "samples": 12000,
+            "armed": 11760,
+            "edges": 120
+          },
+          "sha256": "f3531e6430b7410333c9f92b485b20cb6b85f80cd639e9e4628d0ab4ed08cee7"
+        },
+        {
+          "id": "ledger",
+          "wallMs": 86.56408599999986,
+          "userMs": 84.242,
+          "systemMs": 27.52,
+          "receipt": {
+            "commands": 402,
+            "credits": 1900
+          },
+          "sha256": "f2f0f523af396fe553ebf72b3136b2aa31101d21b235878e025c13bb4d102a9d"
+        },
+        {
+          "id": "presentation",
+          "wallMs": 221.500274,
+          "userMs": 356.06,
+          "systemMs": 35.924,
+          "receipt": {
+            "events": 155,
+            "draws": 600
+          },
+          "sha256": "a6e57b3121ada98d3ac01e27390172bf5a653f403ecc12a8848e4ea0703acf98"
+        }
+      ],
+      "profile": {
+        "samples": 1208,
+        "groups": {
+          "collision": 239,
+          "weapons": 51,
+          "behaviour": 40,
+          "terrain": 162,
+          "streaming": 77,
+          "controller": 32,
+          "campaign": 6,
+          "accounting": 58,
+          "fleet": 327,
+          "flight": 78,
+          "event": 1,
+          "presentation": 81,
+          "other": 56
+        },
+        "top": [
+          [
+            "capital-hulls.js:19 segmentHit",
+            144
+          ],
+          [
+            "terrain.js:398 knot",
+            50
+          ],
+          [
+            "capital-combat.js:304 firstContact",
+            39
+          ],
+          [
+            "terrain.js:24 noise",
+            37
+          ],
+          [
+            "native:0 structuredClone",
+            34
+          ],
+          [
+            "geography.js:8 weights",
+            26
+          ],
+          [
+            "terrain.js:157 land",
+            24
+          ],
+          [
+            "native:0 hypot",
+            23
+          ],
+          [
+            "capital-combat.js:282 traverse",
+            19
+          ],
+          [
+            "native:0 freeze",
+            17
+          ],
+          [
+            "carrier.js:7 vector",
+            17
+          ],
+          [
+            "capital.js:527 autonomous",
+            17
+          ],
+          [
+            "capital.js:619 contactCandidate",
+            17
+          ],
+          [
+            "capital.js:32 len",
+            16
+          ],
+          [
+            "capital.js:703 battleTick",
+            16
+          ],
+          [
+            "capital-combat.js:12 sub",
+            16
+          ],
+          [
+            "landscape.js:357 buildChunk",
+            16
+          ],
+          [
+            "pilot-devices.js:155 sample",
+            16
+          ],
+          [
+            "capital.js:30 add",
+            15
+          ],
+          [
+            "terrain.js:37 sample",
+            15
+          ],
+          [
+            "three.core.min.js:6 fromArray",
+            14
+          ],
+          [
+            "capital-combat.js:13 dot",
+            13
+          ],
+          [
+            "capital-hulls.js:10 diff",
+            13
+          ],
+          [
+            "native:1 map",
+            12
+          ],
+          [
+            "native:0 stringify",
+            12
+          ],
+          [
+            "capital-combat.js:337 combatTick",
+            12
+          ],
+          [
+            "capital-combat.js:190 solution",
+            12
+          ],
+          [
+            "capital.js:39 size",
+            11
+          ],
+          [
+            "three.core.min.js:6 toArray",
+            10
+          ],
+          [
+            "native:0 max",
+            9
+          ]
+        ]
+      }
+    }
+  ],
+  "source": {
+    "candidate": {
+      "commit": "98790d07adc388324d0de7d382f2bea7b77c355c",
+      "tree": "6bff83db1323ca6151d110da47e159b9f2e8d487"
+    },
+    "reference": {
+      "commit": "17d2a3658069683da57e60bcd12f479d9563dda2",
+      "tree": "dab52b0613a34706dccff5061fa84109ba594eac"
+    }
+  },
+  "summary": {
+    "candidate": {
+      "medianWallMs": {
+        "sunrise": 60.693538000000004,
+        "destruction": 552.73721,
+        "campaign": 56.84820400000001,
+        "combat": 58.89493600000003,
+        "jump": 40.40778899999998,
+        "terrain": 270.6579600000001,
+        "controller": 43.636756000000105,
+        "ledger": 39.901976000000104,
+        "presentation": 168.34362600000009
+      },
+      "medianTotalMs": 1325.0917990000003,
+      "medianProfiledTotalMs": 1718.0624090000001,
+      "sampledRatio": 1.296561046032102
+    },
+    "reference": {
+      "medianWallMs": {
+        "sunrise": 61.85705300000001,
+        "destruction": 540.091969,
+        "campaign": 58.26163900000006,
+        "combat": 63.98114199999998,
+        "jump": 42.803638999999976,
+        "terrain": 322.287508,
+        "controller": 58.97200500000008,
+        "ledger": 42.89112900000009,
+        "presentation": 188.6684499999999
+      },
+      "medianTotalMs": 1413.974316,
+      "medianProfiledTotalMs": 1422.515317,
+      "sampledRatio": 1.0060404215998504
+    }
+  }
+}

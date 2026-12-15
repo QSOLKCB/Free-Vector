@@ -409,6 +409,19 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: '1.4.5'
+      - name: Regenerate both sealed reports on additional preinstalled Python versions
+        run: |
+          shopt -s nullglob
+          for version in 3.11 3.13 3.14; do
+            choices=("$RUNNER_TOOL_CACHE"/Python/"$version".*/x64/bin/python3)
+            if ((${#choices[@]} == 0)); then
+              echo "Python $version · NOT RUN · absent from runner tool cache"
+              continue
+            fi
+            interpreter="${choices[-1]}"
+            "$interpreter" --version
+            "$interpreter" -m unittest discover -s tests -p 'test_observatory*.py'
+          done
       - name: Exercise recording, exact flight plans, restore and interruption in installed Chrome
         run: |
           python3 scripts/verify_vendor.py

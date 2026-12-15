@@ -72,10 +72,28 @@ def exercise(page, folder, report):
     page.select_option("#obs-seconds", "1")
     page.select_option("#obs-mode", "compare")
     require(page.is_disabled("#obs-quality"), "Tier selector active during comparison")
+    # The previous mixer silently kept the saved Classic budget for all tiers.
+    # Observe one live frame per tier, independently of the telemetry export.
+    page.evaluate("""()=>{
+        const seen=window.recordingLimits={};
+        function readTier(){
+            const api=window.flightObservatory;
+            if(['warmup','running'].includes(api.status().phase)){
+                const quality=api.report().config.quality;
+                seen[quality] ??= window.spectacleSound().backgroundLimit;
+            }
+            if(Object.keys(seen).length<4)requestAnimationFrame(readTier);
+        }
+        requestAnimationFrame(readTier);
+    }""")
     begin()
     wait("document.querySelectorAll('#obs-records button').length===4 || "
          "document.querySelector('#obs-error').textContent!==''")
     require(not page.inner_text("#obs-error"), "Failed quality round")
+    report["mixerLimits"] = page.evaluate("window.recordingLimits")
+    report["restoredLimit"] = page.evaluate("window.spectacleSound().backgroundLimit")
+    require(report["mixerLimits"] == dict(retro=6, classic=10, high=13, ultra=16)
+            and report["restoredLimit"] == 10, "Mismatched recorded or restored audio tier")
     require("No recommendation" in page.inner_text("#obs-annotation"), "Short run recommendation")
     require(page.locator(".ob-data .ob-line[d^=M]").count() == 2, "Empty recorder plots")
     # Reopen the first row to exercise history navigation. Export must still

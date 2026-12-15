@@ -68,6 +68,7 @@ def sample(page, name, tick, total):
     draw = subset(snap["draw"], COUNTERS)
     require(draw["calls"] > 0 and draw["triangles"] > 0 and draw["geometries"] > 0,
             f"Missing rendered scene at {name}/{tick}")
+    require(snap["audio"]["backgroundLimit"] == 6, f"Wrong Retro mixer at {name}/{tick}")
     require(draw["audioState"] == "running" and 0 < draw["loops"] <= 21
             and 0 <= draw["voices"] <= draw["peakVoices"] <= 24, f"Audio lifecycle at {name}/{tick}")
     return dict(id=name, missionClass=plan["kind"], tick=tick, recordingTick=total,
