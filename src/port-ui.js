@@ -7,6 +7,7 @@ import {SYSTEMS} from './stellar.js';
 import {campaignBoard} from './sovereign-board.js';
 import {jumpPanel,bindJump} from './jump-desk.js';
 import {merchantPanel, merchantNav, merchantBrief, merchantArrival} from './merchant-desk.js';
+import {enterprisePanel, enterpriseNav, bindEnterprise} from './enterprise-desk.js';
 import {industryPanel, industryCargo} from './industry-panel.js';
 import {HULLS as CAPITAL} from './capital-hulls.js';
 import { WORLDS } from './worlds.js';
@@ -251,7 +252,7 @@ function chart(p,to,systemWorld,surfaceOnly=false) {
 
 export function showPort(root,{
   player:p, tab='overview', to, message='', busy=false, volatile=false, surfaceOnly=false, canBookOrbit=true,
-  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, generationOne, restore, reset, backup, recover, receipts=[], portKey='N', key,
+  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, generationOne, preEnterprise, restore, reset, backup, recover, receipts=[], portKey='N', key,
 }) {
   const world=WORLDS[p.world], relay=stationFor(world.id), orbit=!!p.berth;
   const layout=p.network&&networkFor(p.world,p.seed), from=departure(p), service=atRelay(p);
@@ -267,7 +268,8 @@ export function showPort(root,{
     ...(service?{}:{industry:['Industry','M3 19h18M4 16l1-9 6-4 8 3 2 8-6 2H4ZM5 7l8 3 6-4M13 10l2 6']})}:base;
   const dockTabs=transitOnly?{...atlas,log:TABS.log}:layout?{...local,...atlas}:local;
   const traders=layout?{merchant:['Traders','M3 7h12v10H3zM15 10h4l3 4v3h-7M7 7v10M11 7v10']}:{};
-  const tabs={...dockTabs,...traders,campaign:['Campaign','M4 3h16v18l-8-5-8 5ZM7 8h10M7 12h6']};
+  const enterpriseTabs=layout?{enterprise:['Enterprise','M3 20V9l6 4V9l6 4 2-10h3l1 17H3ZM7 16v1m4-1v1m5-1v1']}:{};
+  const tabs={...dockTabs,...enterpriseTabs,...traders,campaign:['Campaign','M4 3h16v18l-8-5-8 5ZM7 8h10M7 12h6']};
   if(!Object.hasOwn(tabs,tab))tab=transitOnly?'jump':heavy?'fleet':'overview';
   const tradePorts=layout?exchanges(world.id):[];
   const ports=world.ports.map(id=>STATIONS[id]).concat(tradePorts);
@@ -514,7 +516,7 @@ export function showPort(root,{
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
       ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
-      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${preEnterprise?button('pre-enterprise','Export pre-enterprise',preEnterprise):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
           <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Markets visited',p.visited.length+' / '+Object.keys(p.markets).length)}</div>
@@ -540,7 +542,8 @@ export function showPort(root,{
     canLaunch:!surfaceOnly,metric,text});
   const campaign=()=>campaignBoard({p,root,prefs,to,button,selectTab,perform,sortie,canCampaign,text,key,message,receipts});
   const merchant=()=>merchantPanel({p,prefs,root,to,button,select,selectTab,perform,text,metric,tabs,canBookOrbit,surfaceOnly});
-  const sections={merchant,campaign,jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
+  const enterprise=()=>enterprisePanel({p,prefs,root,to,button,select,selectTab,perform,text,metric,tabs,receipts,surfaceOnly});
+  const sections={enterprise,merchant,campaign,jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
     orbit:()=>orbitPanel({p,prefs,to,button,select,selectTab,metric,surfaceOnly})};
   if(tab!=='campaign')delete prefs.caseView;
   if(tab!=='orbit')delete prefs.focus;
@@ -555,6 +558,7 @@ export function showPort(root,{
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
+    enterprise:'Enterprise · Select a property to manage it. Accounts holds your funds, history and logbook recovery.',
     merchant:'Merchant Network · Dock to advance commercial time. Inspect funded routes, cargo and receipts.',
     campaign:'Optional campaign · Save each operation on extraction. Keep trading between assignments.',
     jump:'Plot a route • Fly through the gate • Dock at the far station to save.',
@@ -573,7 +577,7 @@ export function showPort(root,{
   if(!p.rev&&from==='pad')
     tips.overview='First job? Choose Contracts → Priority freight, or fly freely. Cross a service ring to save. Campaign is optional.';
   root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
-    ${tabs.merchant?merchantNav:''}
+    ${tabs.merchant?merchantNav+enterpriseNav:''}
     <div class="pd-mast">
       <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${remote?current.name:FACTIONS[STATIONS[p.station].faction].name}</b><h2>${remote?current.station.name:here.name} <span>/ ${remote?current.body:world.name}</span></h2></div>
       <div class="pd-row pd-stats">
@@ -596,6 +600,7 @@ export function showPort(root,{
     </div>
   </div>`;
   if(!busy) {
+    if(tab==='enterprise')bindEnterprise(root,prefs,()=>go(to));
     if(tab==='jump')bindJump(root,prefs,()=>go(to));
     for(const [id,fn] of actions)byId(id).onclick=fn;
     for(const id of Object.keys(tabs))byId('tab-'+id).onclick=()=>selectTab(id,to);
@@ -629,7 +634,7 @@ export function showPort(root,{
     const focus=last&&!last.disabled&&(!last.dataset.tab||tab===last.dataset.tab)?last:byId('tab-'+tab);
     focus.focus({preventScroll:true});
     root.scrollTop=prev&&focus===last?scroll:0;
-    if((tab==='industry'||tab==='jump'||tab==='campaign'||tab==='merchant')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
+    if((tab==='industry'||tab==='jump'||tab==='campaign'||tab==='merchant'||tab==='enterprise')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
   } else {
     for(const el of root.querySelectorAll('select'))el.disabled=true;
   }

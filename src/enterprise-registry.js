@@ -150,5 +150,8 @@ export function enterpriseReceipt(p){
   const change=e.changes[0]?.rev===rev?e.changes[0]:null;
   const batches=Object.values(e.facilities).flatMap(f=>(f.recent??[]).filter(w=>w.end===rev)
     .map(w=>({id:w.id,good:w.good,result:w.result})));
-  return {funds:e.funds,postings,...(change?{change}:{}),...(batches.length?{batches}:{})};
+  const shipments=p.merchant.recent.filter(s=>s.receipt===rev&&
+    ['sale','buy','move','recall','reclaim'].includes(s.kind));
+  return {funds:e.funds,postings,...(change?{change}:{}),...(batches.length?{batches}:{}),
+    ...(shipments.length?{shipments}:{})};
 }

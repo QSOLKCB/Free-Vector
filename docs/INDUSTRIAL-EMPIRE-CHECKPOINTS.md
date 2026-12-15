@@ -27,3 +27,22 @@ bun scripts/enterprise-production.js | cmp - evidence/fv-012/enterprise-producti
 ```
 
 Next reserve a packet on an existing commercial lane, verify loss, refund and recovery, and keep a path to close both cargo and work at the journal limit.
+
+B source `6c82abaf2e02af50ed8585b1396fd1814013cee4`, tree `23bffaf2f7778bc199eef8bdc03f39ea7534bb51`.
+
+## C · Commercial integration and the industrial voyage
+
+Three hundred and thirty-four funded sales, 333 private transfers and 333 purchases exercised all 14 orbital directions. The [reference career](INDUSTRIAL-EMPIRE-VOYAGE.md) closed its 26 orders with nine iron recovered, one held back, four steel converted to two trusses and one funded packet delivered. Holding the same watch back refunded the buyer and left one recoverable truss. The supplied receipts preserve the actual amounts.
+
+The working selection passed 84 tests and 19,927 assertions, plus a separate 110-assertion maximum-capacity case. The first run of the new supplier regression showed 453 CR instead of 445 CR after two crystal lots were set aside. The four-lot sale gained 32 CR even if the reservation was cancelled. Charge the bid against recallable supply until the packet settles. The corrected regression passed all four assertions. The prototype transport oracle also distinguished signed zero unnecessarily. It now checks the sum of the actual counterparties.
+
+A new public batch could occupy the last journal slot. The post-activation public bin now reserves an exit while processing. Emergency cancellation retains the original materials for collection at the same public port. The 12-facility test covers 48 distinct batches at the byte and entry caps with a separate reserved descent. A loss also rolled out of the last 33 merchant rows on a later flight. Keep the full terminal row on its own journal entry. The first orbital mesh comparison found a float32 panel outside a Cinder West box. Snapping to 1/128 m corrected it. An obscured surface sign moved clear of a gantry. The original collision envelope, lanes and service gates remain authoritative.
+
+```bash
+bun test tests/enterprise*.test.js tests/merchant*.test.js tests/{industry,industry-panel,structures,orbital-layout,orbit-view}.test.js
+bun scripts/enterprise-transport.js | cmp - evidence/fv-012/enterprise-transport.json
+bun scripts/enterprise-voyage.js | cmp - evidence/fv-012/enterprise-voyage.json
+uv run --no-project python scripts/package_offline.py
+```
+
+The v1.2.0 runtime is frozen here for paired Observatory measurements and fresh browser captures. A preliminary browser pass on f33eacabd4b0 preceded the supplier correction. Supersede those captures. Next run all historical tests, independently rebuild the ZIP, and gather the detached receipts and hosted checks. The screenshots and timings must identify the tested build.

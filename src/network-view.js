@@ -3,6 +3,7 @@
 // panel lighting and rock surface detail are cosmetic.
 import * as T from '../vendor/three/three.module.min.js';
 import {orbitalPanels} from './orbit-view.js';
+import {fitOut} from './enterprise-view.js';
 
 const rockShader=`
   varying vec2 extent;
@@ -147,7 +148,7 @@ function lamps(layout,glow){
     transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
 }
 
-export function networkView(scene,layout,glow,planet){
+export function networkView(scene,layout,glow,planet,enterprise){
   const group=new T.Group();
   const [west,east]=layout.stations;
   const accent=new T.Color(planet.cloud).convertLinearToSRGB();
@@ -160,8 +161,8 @@ export function networkView(scene,layout,glow,planet){
     group.add(mesh);
     batches.push({mesh,center:new T.Vector3(...pos)});
   }
-  pack(west.id,west.pos,west.boxes,cyan);
-  pack(east.id,east.pos,east.boxes,amber);
+  pack(west.id,west.pos,fitOut(west.boxes,enterprise,west.id,true),cyan);
+  pack(east.id,east.pos,fitOut(east.boxes,enterprise,east.id,true),amber);
   for(const s of layout.sites)pack(s.id,s.pos,layout.remnants.filter(b=>b.site===s.id),amber);
   for(let i=0;i<4;i++){
     const groupRocks=layout.rocks.slice(16*i,16*i+16);

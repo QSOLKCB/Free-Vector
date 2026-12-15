@@ -18,7 +18,8 @@ const lot=(id,qty)=>qty+' × '+(COMMODITIES[id]??MATERIALS[id]).name;
 const lane=s=>place(s.from)+' → '+place(s.to);
 const identity=s=>s.carrier+' · '+s.id+(s.parent?' · Related '+s.parent:'');
 const type=s=>({escort:'Convoy escort',refinery:'Refinery supply',freight:'Pilot freight',recovery:'Recovery',
-  jump:'Interstellar convoy'}[s.kind]??(NETWORK_PORTS[s.from]?'Carrier':'Scheduled depot · off-screen'));
+  sale:'Funded works delivery',buy:'Input supply',move:'Warehouse transfer',reclaim:'Industrial salvage',
+  recall:'Carrier recall',jump:'Interstellar convoy'}[s.kind]??(NETWORK_PORTS[s.from]?'Carrier':'Scheduled depot · off-screen'));
 const departure=rev=>rev==null?'Inherited · revision unknown':'Departure revision '+rev;
 
 const guidance='Use full throttle and boost immediately. Hold the starting bearing within 1 km of the carrier through both lane rings. Reach the exit within 12.625 s, then dock.';
@@ -72,6 +73,7 @@ function custody(job){
 }
 
 function balance(s){
+  if(s.privateWatch)return 'Private watch · no pilot fee';
   if(s.kind==='escort')return s.fee?'Escort paid':'Escort fee returned to buyer';
   const rows=[['delivered',s.delivered],['returned',s.returned],['lost',s.lost],
     ['in salvage',s.salvage]];
@@ -198,7 +200,7 @@ export function merchantPanel({p,prefs,root,to,button,select,selectTab,perform,t
   function convoys(){
     const stock=[...desk.transit,...desk.jumps,...desk.feeds];
     function row(s,salvage=false){
-      const operation=salvage?'Salvage':desk.feeds.includes(s)?'Scheduled depot · off-screen':
+      const operation=s.industrial?(salvage?'Industrial salvage · claim via Enterprise':type(s)):salvage?'Salvage':desk.feeds.includes(s)?'Scheduled depot · off-screen':
         SYSTEMS[s.from]?'Interstellar convoy':'Orbital carrier';
       return `<article class="pd-card">
         <b class="pd-label">${operation} · ${departure(s.rev)}</b>
@@ -218,15 +220,15 @@ export function merchantPanel({p,prefs,root,to,button,select,selectTab,perform,t
         <div class="pd-journal" aria-label="Recovery manifests" tabindex="0">
           ${desk.salvage.map(s=>row(s,true)).join('')||'No goods in salvage custody.'}
         </div>
-        <p>Check Freight at the source berth for recovery work. Cargo marked lost cannot be claimed.</p>
+        <p>Choose Freight for trade recovery or Enterprise for industrial salvage at the source berth. Cargo marked lost cannot be claimed.</p>
       </div></div>`;
   }
   function history(){
-    return `<p>Up to 33 recent settlements · Buyer stock immediately before and after settlement. Further daily consumption or production can change the next quote.</p>
+    return `<p>Up to 33 recent settlements · Stock immediately before and after cargo settlement. Further daily consumption or production can change the next quote.</p>
       <div class="pd-journal" tabindex="0" aria-label="Merchant settlements">
         ${desk.recent.map(s=>`<article class="pd-card">
           <div class="pd-row"><b class="pd-label">Day ${s.day} · ${lane(s)}</b><strong>${type(s)}${s.qty?' · '+lot(s.good,s.qty):''}</strong></div>
-          <div class="pd-row"><span class="pd-ice">${balance(s)}</span><span>Buyer stock ${s.stockBefore} → ${s.stockAfter}</span></div>
+          <div class="pd-row"><span class="pd-ice">${balance(s)}</span>${s.qty?`<span>${s.kind==='reclaim'?'Hold':s.kind==='recall'?'Source':s.kind==='move'||s.kind==='buy'?'Warehouse':'Buyer stock'} ${s.stockBefore} → ${s.stockAfter}</span>`:''}</div>
           <div class="pd-row">${metric('Supplier',money(s.paid))}${metric('Buyer refund',money(s.refund))}${metric('Pilot fee',money(s.fee))}</div>
           <span class="mn-ref">${departure(s.departure)} · Settled at ${s.receipt}<br>${text(identity(s))}</span>
         </article>`).join('')||'No settlements yet. Fly a route and dock to close the day.'}

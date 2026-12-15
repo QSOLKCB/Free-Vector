@@ -1,6 +1,7 @@
 // One solid mesh per nearby site. All the rings, vents, antennae and crowns
 // stay inside their own collision boxes. See docs/LANDMARKS.md.
 import { horizonShader } from './planet-sky.js'
+import { fitOut } from './enterprise-view.js'
 import * as T from '../vendor/three/three.module.min.js'
 
 const finish = {
@@ -336,7 +337,7 @@ const vapourFragment = `
 const ranges = {retro:4800, classic:6000, high:7380, ultra:8660}
 const portRanges = {retro:6400, classic:6400, high:7680, ultra:8960}
 
-export function createSettlements(scene,terrain,sites,boxes) {
+export function createSettlements(scene,terrain,sites,boxes,enterprise) {
   const uniforms = { skyFade:{value:0}, careerDeck:{value:false}, graded:{value:false}, skyTint:{value:new T.Color()}, clock:{value:0}, density:{value:.00032}, haze:{value:new T.Color()} }
   const alloy = new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,side:T.DoubleSide})
   const mist = new T.ShaderMaterial({uniforms,vertexShader:vapourVertex,fragmentShader:vapourFragment,
@@ -383,7 +384,7 @@ export function createSettlements(scene,terrain,sites,boxes) {
           if (dist2 > (radius+700)**2) remove(id)
         } else if (dist2 < radius**2) {
           const records = parts.get(id)
-          const mesh = buildMesh(records,alloy)
+          const mesh = buildMesh(enterprise ? fitOut(records,enterprise,id) : records,alloy)
           const cloud = vapour(records,mist)
           if (cloud) mesh.add(cloud)
           mesh.name = site.name

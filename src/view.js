@@ -189,7 +189,7 @@ export function createView(canvas) {
   const peach=new T.Color(0xf1bda0), tint=new T.Color(), trail=new V();
   const directionRotation=new T.Quaternion();
   const orbitAngles=new T.Euler(0,0,0,'YXZ');
-  let previousTime,previousView,boxes,sites;
+  let previousTime,previousView,boxes,sites,enterprise;
   let recoilAt=-100,recoil=0;
   const gates=Array.from({length:3},(_,i)=>{
     const group=new T.Group();
@@ -290,11 +290,13 @@ export function createView(canvas) {
       depth=g.under?createDepthView(scene,g.under.facilities,terrain.stone):null;
     }
     // A site can vanish while the underlying terrain stays resident.
-    if(boxes!==g.boxes||sites!==g.sites){
+    const registry=menu?undefined:g.captain?.enterprise;
+    if(boxes!==g.boxes||sites!==g.sites||registry!==enterprise){
       boxes=g.boxes;
       sites=g.sites;
+      enterprise=registry;
       settlements?.dispose();
-      settlements=sites?createSettlements(scene,g.terrain,sites,boxes):null;
+      settlements=sites?createSettlements(scene,g.terrain,sites,boxes,enterprise):null;
     }
     if(!menu&&!g.combat&&arsenal){
       arsenal.dispose();
@@ -307,12 +309,12 @@ export function createView(canvas) {
       seenStation=station;
       port?.dispose();
       leg=activeLeg;
-      port=leg?createPortView(scene,leg):null;
+      port=leg?createPortView(scene,leg,enterprise):null;
       planet=PLANETS[leg?.planet]??PLANETS.pad;
       outpost?.dispose();
       outpost=station?orbitalView(scene,station,glow,planet):null;
       network?.dispose();
-      network=station&&g.network?networkView(scene,g.network,glow,planet):null;
+      network=station&&g.network?networkView(scene,g.network,glow,planet,enterprise):null;
       merchants?.dispose();
       merchants=leg&&g.captain?.merchant&&g.network?merchantView(scene):null;
       industrial?.dispose();

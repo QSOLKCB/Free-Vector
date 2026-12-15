@@ -182,11 +182,13 @@ export function industryPanel({p,key,to,prefs,root,button,select,selectTab,perfo
     const remote=i.jobs.filter(job=>job.station!==p.station);
     const warn=contract&&contract.expires===i.day?['Advance past deadline?',
       'Your supply contract expires after this shift. The buyer will recover the reserved funds.','Advance']:null;
+    const output=job=>job.returned?'Reclaim '+Object.entries(RECIPES[job.good].input)
+      .map(([id,n])=>name(id)+' × '+n).join(' + '):name(job.good)+' × '+job.qty;
     function batch(job,n){
       const ready=job.ready<=i.day;
       return `<div class="pd-row in-batch">
         <div><b class="pd-label">Bin ${n+1} · ${ready?'Ready':'Due day '+job.ready}</b>
-          <strong>${name(job.good)} × ${job.qty}</strong></div>
+          <strong>${output(job)}</strong></div>
         ${submit('collect-'+n,'Collect',{type:'collect',id:job.id})}
       </div>`;
     }
@@ -209,7 +211,7 @@ export function industryPanel({p,key,to,prefs,root,button,select,selectTab,perfo
         <p>A market day advances industry too. Pay for an extra industrial day while work is pending here. This also advances delivery deadlines.</p>
         <p>Inputs and fees leave your ship at the start. Finished batches stay here until you collect them with room in the hold.</p>
         ${remote.length?`<b class="pd-label">Other works</b>
-          ${remote.map(j=>`<p>${place(j.station)} · ${name(j.good)} × ${j.qty} · ${j.ready<=i.day?'Ready':'Due day '+j.ready}</p>`).join('')}`:''}
+          ${remote.map(j=>`<p>${place(j.station)} · ${output(j)} · ${j.ready<=i.day?'Ready':'Due day '+j.ready}</p>`).join('')}`:''}
       </div>
     </div>`;
   }

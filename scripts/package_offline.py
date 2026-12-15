@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE MERCHANT NETWORK   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE INDUSTRIAL EMPIRE   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. All game content runs locally.
@@ -83,6 +83,16 @@ Look for an assigned shipment number. Ambient traffic carries no consignment.
 Commercial time advances with successful flights. Dock to save a delivery.
 Use Logbook > Export Generation I to retrieve the pre-charter checkpoint.
 Merchant progress needs v1.1.0. The original career still works in v1.0.0.
+
+THE INDUSTRIAL EMPIRE   /   Optional enterprise
+Back up your pilot. Join the Orbital Network and sign the free Industry
+and Traders charters. Open Enterprise and confirm the new ledger.
+Inspect Properties before buying or leasing. Fund operations in Accounts.
+Bring ore to the right berth, move it to Warehouse and set a recipe in
+Production. A paid shift advances industry only. Closing the game earns
+nothing. Follow orbital consignments in Freight until the buyer settles.
+Use Logbook > Export pre-enterprise to recover the earlier checkpoint.
+Enterprise progress requires v1.2.0.
 
 KEEP YOUR CAPTAIN
 Confirmed port orders save locally. Dock to save flight progress.

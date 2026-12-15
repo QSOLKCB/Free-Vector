@@ -7,11 +7,13 @@ import {COMMODITIES,priceAt,lanesFor} from './network.js';
 import {fitStats} from './fleet.js';
 import {MATERIALS,industryDesk} from './industry.js';
 import {verifyGuard} from './merchant-traffic.js';
+import {merchantCarrier,MAX_RECEIPTS,packet,record} from './merchant-packet.js';
+import {launchTransport,settleTransport} from './enterprise-transport.js';
+export {merchantCarrier};
 
 export const merchantFields=Object.freeze({
   merchantCharter:[],merchantDispatch:[],merchantBook:['id'],merchantCancel:[]
 });
-const MAX_RECEIPTS=33; // 14 lane + 14 feeder + 4 jump + 1 personal
 const ports=Object.keys(NETWORK_PORTS);
 // One supplier per depot. Prefer an established surface production lane in
 // the same world. Cross-world freight uses the scheduled Reach carrier pool.
@@ -31,19 +33,13 @@ const once=(q,key,n)=>{
 };
 const tally=(p,key,n)=>p.merchant[key]+=n;
 
-export function merchantCarrier(p,s){
-  const fleet=s.from==='veil'||s.to==='veil'?'titan':
-    s.from==='reach'||s.to==='reach'?'longhaul':'packet';
-  return ['carrier:v1',fleet,s.id].join('/');
-}
-
 function route(p,from){
   const to=NETWORK_PORTS[from].partner,good=NETWORK_PORTS[to].importGood;
   const src=p.markets[from],dst=p.markets[to];
   const stock=src.stock[good],destinationStock=dst.stock[good];
   const unit=COMMODITIES[good].price;
   const already=p.merchant?.transit.find(s=>s.from===from);
-  const inbound=(already?.qty??0)+(p.merchant?.job?.from===from&&
+  const inbound=(already?.good===good?already.qty:0)+(p.merchant?.job?.from===from&&
     p.merchant.job.good===good?p.merchant.job.qty:0);
   const shortage=Math.max(0,8-destinationStock-inbound);
   const qty=already?0:Math.min(2,stock,shortage,Math.floor(dst.credits/unit));
@@ -66,16 +62,10 @@ function obstacle(p,r){
 function dispatch(p,r){
   const {from,to,good,qty,unit}=r;
   if(!qty)return;
-  const value=unit*qty,rev=p.rev+1;
-  const id=['merchant:v1',p.seed,rev,from,to,good].join('/');
-  // The first westbound demonstration is sheltered. Later closures are
-  // scheduled mechanical incidents, including in Peaceful (no hostile actor).
-  const threat=from.endsWith('West')?(p.day-p.merchant.epoch)%3===1:
-    (p.day-p.merchant.epoch)%4===3;
+  const value=unit*qty;
   p.markets[from].stock[good]-=qty;
   p.markets[to].credits-=value;
-  p.merchant.transit.push({id,carrier:merchantCarrier(p,{id,from,to}),from,to,good,
-    qty,value,rev,due:p.day+1,threat,custody:'transit'});
+  p.merchant.transit.push(packet(p,{from,to,good,qty,value}));
   tally(p,'loaded',qty);
   tally(p,'reserved',value);
 }
@@ -115,10 +105,15 @@ function offers(p,r){
   if(qty>0)post('freight',shortage>=5?'Emergency supply':'Priority freight',
     'Dock at the buyer with the sealed lots.',good,qty,qty*unit,180+qty*(shortage>=5?165:110));
   const convoy=m.transit.find(s=>s.from===from);
-  if(convoy)post('escort',convoy.threat?'Emergency escort':'Convoy escort',
-    'Boost straight through both lane rings in formation, then dock.',good,0,0,
-    convoy.threat?1150:480,convoy.id);
-  const cache=m.salvage.find(s=>s.from===from);
+  if(convoy){
+    // Only a public buyer can issue a paid watch. Protect your own freight
+    // without drawing an unrelated station's treasury as a recurring fee.
+    const privateWatch=convoy.industrial&&convoy.kind!=='sale';
+    post('escort',privateWatch?'Protect your cargo':convoy.threat?'Emergency escort':'Convoy escort',
+      'Boost straight through both lane rings in formation, then dock.',convoy.good,0,0,
+      privateWatch?0:convoy.threat?1150:480,convoy.id);
+  }
+  const cache=m.salvage.find(s=>s.from===from&&!s.industrial);
   if(cache&&free>=cache.qty&&shortage>=cache.qty)
     post('recovery','Recover stranded freight','Collect the sealed salvage at this depot and fly it to the buyer.',
       cache.good,cache.qty,cache.value,390+cache.qty*90,cache.id);
@@ -142,14 +137,6 @@ export function merchantDesk(p){
     feeds:m?.feeds??[],offers:offers(p,r),job:m?.job??null,transit:m?.transit??[],salvage:m?.salvage??[],
     recent:m?.recent??[],jumps:(p.jump?.transit??[]).map(s=>({...s,
       carrier:merchantCarrier(p,s),rev:m?.jumpRev??null,due:p.day+1,custody:'transit'}))};
-}
-
-function record(p,s,result){
-  const recent=p.merchant.recent;
-  recent.unshift({id:s.id,from:s.from,to:s.to,good:s.good,qty:s.qty,
-    carrier:s.carrier,departure:s.rev,day:p.day,receipt:p.rev+1,paid:0,refund:0,fee:0,
-    delivered:0,lost:0,salvage:0,returned:0,recovered:0,...result});
-  recent.length=Math.min(MAX_RECEIPTS,recent.length);
 }
 
 function closeJob(p,arrived,guarded=false){
@@ -186,8 +173,10 @@ function closeJob(p,arrived,guarded=false){
       outcome.salvage=qty;
     }else if(works)outcome.returned=qty; // unlocked, never left this hold
   }
+  if(kind==='escort'&&!reward)outcome.privateWatch=true;
   record(p,job,{...outcome,parent:job.shipment,kind,stockAfter:bin[good]??0});
   m.job=null;
+  if(outcome.privateWatch)return success?'Your convoy arrived safely.':'Private watch closed.';
   return success?'Assignment delivered · +'+reward+' cr.':'Assignment closed · escrow refunded.';
 }
 
@@ -274,13 +263,17 @@ export function merchantAdvance(before,p,a,check){
   for(const s of m.transit){
     check(s.due===p.day,'Shipment outside its arrival window.');
     const lost=s.threat&&!(guarded&&job.shipment===s.id);
-    settle(p,s,lost);
+    if(s.industrial)settleTransport(p,s,lost,check);
+    else settle(p,s,lost);
     if(a.type==='flight'&&before.station===s.from)
-      note=lost?'Convoy disabled · buyer refunded.':'Convoy delivered '+s.qty+' '+COMMODITIES[s.good].name+'.';
+      note=lost?'Convoy disabled · buyer refunded.':'Convoy delivered '+s.qty+' '+(COMMODITIES[s.good]??MATERIALS[s.good]).name+'.';
   }
   m.transit=[];
   if(job)note=closeJob(p,a.to===job.to,guarded)+' '+note;
   if(before.jump)m.jumpRev=p.rev+1;
+  // Use the slot just vacated by the previous packet. An industrial
+  // delivery takes that direction's one slot before ordinary departures.
+  if(p.enterprise)launchTransport(p,check);
   for(const from of ports)dispatch(p,route(p,from));
   replenish(p);
   return note.trim();
@@ -305,15 +298,16 @@ export function checkMerchant(p,check){
     'Invalid merchant epoch.');
   check([m.loaded,m.lost,m.returned,m.delivered,m.reserved,m.paid,m.refunded].every(count)&&
     sum(m.lostByGood)===m.lost&&Object.entries(m.lostByGood).every(([k,n])=>
-      Object.hasOwn(COMMODITIES,k)&&count(n)&&n>0)&&m.recent.length<=MAX_RECEIPTS&&[t,c].every(list=>list.length<=ports.length&&
+      (Object.hasOwn(COMMODITIES,k)||p.enterprise&&Object.hasOwn(MATERIALS,k))&&count(n)&&n>0)&&m.recent.length<=MAX_RECEIPTS&&[t,c].every(list=>list.length<=ports.length&&
       new Set(list.map(s=>s.from)).size===list.length)&&
     new Set([...t,...c].map(s=>s.id)).size===t.length+c.length,'Duplicate or invalid manifest.');
   for(const s of [...t,...c]){
     const src=NETWORK_PORTS[s.from];
-    check(src&&src.partner===s.to&&s.good===NETWORK_PORTS[s.to].importGood&&count(s.rev)&&s.rev<=p.rev&&
+    const goods=s.industrial?p.enterprise&&Object.hasOwn(MATERIALS,s.good)&&count(s.value):
+      src&&src.partner===s.to&&s.good===NETWORK_PORTS[s.to].importGood&&s.value===COMMODITIES[s.good].price*s.qty;
+    check(src&&src.partner===s.to&&goods&&count(s.rev)&&s.rev<=p.rev&&
       s.id===['merchant:v1',p.seed,s.rev,s.from,s.to,s.good].join('/')&&
       s.carrier===merchantCarrier(p,s)&&count(s.qty)&&s.qty>0&&s.qty<=2&&
-      s.value===COMMODITIES[s.good].price*s.qty&&
       (s.custody==='transit'?s.due===p.day+1&&t.includes(s):s.custody==='salvage'&&s.due===null&&c.includes(s)),
       'Invalid merchant custody.');
   }

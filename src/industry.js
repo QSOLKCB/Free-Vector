@@ -61,8 +61,11 @@ export function industryDesk(p,station=p.station){
   const capacity=valid(NETWORK_PORTS,station)?4:2;
   const prices={}, demand={}, offers=[], contract=i.contract;
   const stock=i.stock[station]??{};
-  const reserved={};
+  const reserved={},recallable={};
   if(p.enterprise)for(const s of materialPackets(p)){
+    // Until the purchase settles the operator can put this stock back.
+    // Booking and cancelling it cannot make the supplier bid more.
+    if(s.kind==='buy'&&s.from===station)add(recallable,s.good,s.qty);
     if((s.kind==='sale'&&s.to===station)||(s.kind==='buy'&&s.from===station))add(reserved,s.good,s.qty);
   }
   const focus=station==='pad'||station==='cinderEast'?0:index%4;
@@ -72,7 +75,7 @@ export function industryDesk(p,station=p.station){
     const ceiling=n<4?24:n<8?12:6;
     demand[good]=ceiling-local-held-amount(reserved,good);
     const premium=n%4===focus?25:0;
-    const percent=90+hash(p.seed,index*goods.length+n)%21+premium-Math.floor(24*local/ceiling);
+    const percent=90+hash(p.seed,index*goods.length+n)%21+premium-Math.floor(24*(local+amount(recallable,good))/ceiling);
     prices[good]=Math.floor(MATERIALS[good].price*percent/100);
     const qty=n<4?3:1, pay=Math.floor(prices[good]*qty*13/10);
     if(!contract&&n%4===focus&&demand[good]>=qty&&p.markets[station].credits>=pay){
@@ -143,13 +146,18 @@ export function industryOrder(p,a,charge,check,adjustRep){
     }
     charge(p,rule.fee);
     const id=['batch:v1',p.seed,p.rev,station,good].join('/');
-    i.jobs.push({id,station,good,qty:rule.qty,ready:i.day+rule.days});
+    i.jobs.push({id,station,good,qty:rule.qty,ready:i.day+rule.days,...(p.enterprise?{protected:true}:{})});
     return 'Started '+MATERIALS[good].name+' · '+rule.fee+' cr.';
   }
   if(a.type==='collect'){
     const job=jobs.find(j=>j.id===a.id);
     check(job,'Unknown local batch.');
     check(job.ready<=i.day,'Batch still in production.');
+    if(job.returned){
+      for(const [id,n] of Object.entries(RECIPES[job.good].input))add(i.hold,id,n);
+      i.jobs.splice(i.jobs.indexOf(job),1);
+      return 'Reclaimed inputs from '+job.id+'.';
+    }
     for(const [id,n] of Object.entries(RECIPES[job.good].input))add(i.used,id,n);
     add(i.made,job.good,job.qty);
     add(i.hold,job.good,job.qty);

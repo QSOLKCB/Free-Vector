@@ -253,3 +253,29 @@ test('the last reserved receipt can unwind all queues with no operating funds, e
     expect((await restoreGalactic(tiny.log.raw)).player).toEqual(tiny.p());
   }
 });
+
+test('post-activation public work retains one terminal return to the original bin',async()=>{
+  const {p,log,send}=await start({raw:{iron:3}});
+  const raw=log.raw,base=p().rev;
+  const limited=async extra=>{
+    const slot=journalSlot(null,null,{SLOT,previous:[],restore:restoreGalactic,
+      MAX_BYTES:3000000,MAX_ENTRIES:base+extra});
+    await slot.restore(raw);
+    return controls(slot);
+  };
+  const process={type:'process',good:'steel'};
+  await (await limited(1)).deny(process,/reserved/);
+  const tiny=await limited(2);
+  await tiny.send(process);
+  const job=tiny.p().industry.jobs[0];
+  expect(reservedLandings(tiny.p())).toBe(1);
+  await tiny.send(release);
+  expect(tiny.p().industry.jobs[0].returned).toBeTrue();
+  expect(reservedLandings(tiny.p())).toBe(0);
+  await log.restore(tiny.log.raw);
+  await send({type:'collect',id:job.id});
+  expect(p().industry.hold).toEqual({iron:3});
+  expect(p().industry.made).toEqual({});
+  expect(p().industry.jobs).toHaveLength(0);
+  await expect(send({type:'collect',id:job.id})).rejects.toThrow();
+});

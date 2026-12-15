@@ -3,6 +3,7 @@
 // below it remains solid. Only the central rim marks the docking plane.
 import * as T from '../vendor/three/three.module.min.js';
 import { STATIONS } from './worlds.js';
+import {tenants,cutaway,beaconColor} from './enterprise-view.js';
 
 function paint(width,height,draw){
   const canvas=document.createElement('canvas');
@@ -88,9 +89,30 @@ function sign(dock){
   });
 }
 
-export function createPortView(scene,leg){
+function register(rows){
+  return paint(1024,rows.length*62+12,c=>{
+    c.fillStyle='#051628ef';
+    c.fillRect(0,0,1024,c.canvas.height);
+    for(const [index,f] of rows.entries()){
+      const y=index*62+6;
+      c.fillStyle='#'+beaconColor(f).toString(16).padStart(6,'0');
+      c.fillRect(0,y,11,53);
+      c.textAlign='right';
+      c.font='bold 36px sans-serif';
+      c.fillText(f.status.toUpperCase(),1002,y+40,375);
+      c.textAlign='left';
+      c.fillStyle='#f2fcff';
+      c.font='bold 41px monospace';
+      // The full title remains in the desk. Use its location and a compact
+      // captain mark on the approach, where a 32-digit ID is unreadable.
+      c.fillText((f.id+' · '+f.owner.slice(-4)).toUpperCase(),30,y+41,570);
+    }
+  });
+}
+
+export function createPortView(scene,leg,enterprise){
   const group=new T.Group();
-  const mats=new Set(),geos=new Set();
+  const mats=new Set(),geos=new Set(),previews=[];
   function surface(geo,options,root=group){
     const mat=new T.MeshBasicMaterial({fog:false,transparent:true,side:T.DoubleSide,
       depthWrite:false,...options});
@@ -119,7 +141,28 @@ export function createPortView(scene,leg){
     banner.scale.setScalar(dock.radius);
     const rim=surface(torus,{color:0xfaffff},gate);
     const lane=dock.orbital?surface(approachLights(),{color:0x77ffff},gate):null;
-    return {gate,wheel,banner,rim,dock,lane};
+    const rows=tenants(enterprise,dock.port);
+    let board;
+    if(rows.length){
+      board=new T.Group();
+      group.add(board);
+      const preview=cutaway(rows);
+      previews.push(preview);
+      board.add(preview);
+      geos.add(preview.geometry);
+      mats.add(preview.material);
+      const labels=register(rows),width=3.2,height=width*labels.image.height/labels.image.width;
+      const serials=surface(new T.PlaneGeometry(width,height),{map:labels},board);
+      serials.position.y=-.72-height/2;
+      board.scale.setScalar(dock.radius);
+      // Keep the entire billboard outside even the projected guide lights
+      // regardless of camera roll. No part of the board arms a crossing.
+      const bound=Math.max(2,Math.hypot(width/2,.72+height));
+      const axis=dock.orbital?lift.clone().negate():new T.Vector3(...dock.normal).cross(new T.Vector3(0,1,0));
+      if(!axis.lengthSq())axis.copy(lift).negate();
+      board.position.copy(gate.position).addScaledVector(axis.normalize(),(1.6+bound)*dock.radius);
+    }
+    return {gate,wheel,banner,rim,dock,lane,board};
   });
 
   const ticks=[];
@@ -166,12 +209,16 @@ export function createPortView(scene,leg){
   }
   return {
     update(camera,time){
-      for(const {gate,dock,banner,wheel,rim,lane} of gates){
+      for(const {gate,dock,banner,wheel,rim,lane,board} of gates){
         const selected=dock===leg.dock;
         const armed=dock.port!==leg.from||leg.departed;
         gate.visible=armed&&gate.position.distanceTo(camera.position)<8700;
         banner.visible=gate.visible&&leg.cleared;
         if(banner.visible)banner.quaternion.copy(camera.quaternion);
+        if(board){
+          board.visible=banner.visible&&gate.position.distanceToSquared(camera.position)<4600**2;
+          if(board.visible)board.quaternion.copy(camera.quaternion);
+        }
         wheel.material.color.setHex(!leg.cleared?0x5d6871:selected?0xffffff:0x96dbe1);
         rim.material.color.setHex(!leg.cleared?0xff693b:selected?0xfaffff:0x72e2ff);
         if(lane){
@@ -192,6 +239,7 @@ export function createPortView(scene,leg){
     },
     dispose(){
       group.removeFromParent();
+      for(const preview of previews)preview.dispose();
       const maps=new Set();
       for(const mat of mats){if(mat.map)maps.add(mat.map);mat.dispose();}
       for(const map of maps)map.dispose();
