@@ -15,3 +15,14 @@ Read [the foundation](GENERATION-II-FOUNDATION.md). The v3 charter, export bound
 Initial failures are retained in the negative checks. A comparison harness moved the revision field during reconstruction. Preserving its original position fixed the false rejection. The first jump projection reported the charter revision for an older consignment and a 20-row display dropped fresh jump statements. The inherited revision is now unknown and the larger limit preserves a full commercial day. Test both in tests/merchant.test.js.
 
 Next check the visible routes, sweep geometry, cancellation and physical handoff before relying on a ledger projection for flight evidence.
+
+Batch A source `f1743573c87f5acc67a18b87b49df0f51f75e29b`, tree `5a42e92c93f218739947fa8333a93a89f37cdbde`. Changed the career and journal adapters, merchant ledger and traffic projection, foundation, roadmap, custody and migration studies. The 4,096-day stress run peaked at 28 local and feeder consignments and 23,705 merchant state bytes. A separate 18-passage review confirmed the correction for fresh jump receipts.
+
+## B · Physical merchants
+
+The career detector, view, HUD and jump adapters now join a funded identity to a visible carrier. Local projections use a bounded instanced mesh. Two swept lane samples authenticate an escort, and an absent or failed watch cannot also pay the pilot. A faster pilot can unload the last part of a merchant’s approach. The same scheduled crossing is checked without moving the pilot.
+
+- `bun test tests/merchant-traffic.test.js` passed 9 tests, 107 assertions. All three heavy hulls kept their serials on Reach–Lyra. Veil rejected them.
+- `bun scripts/merchant-actors.js | cmp - evidence/fv-011/merchant-actors.json` matched 1,000 lifecycles, 144,986 checks, 14 directed orbital lanes, four gate passages and a peak of two local craft with 42 of 48 mesh instances.
+
+The first projection resumed directly at the receiving rally point. A rapid pilot approach could leave insufficient time for that displacement. The qualified route uses its mapped exit and a bounded inbound path. The 120 Hz pilot transition and existing time for responding to a raid are unchanged. Check the commercial desk, actual freight and alternate recovery next.

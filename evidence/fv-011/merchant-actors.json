@@ -1,0 +1,11 @@
+{
+  "format": "fv.merchant.actors.v1",
+  "histories": 1000,
+  "checks": 144986,
+  "hash": "4185e49f086e18e84febb93d0d3752103141144b8d2634f1eda798ce78e2c58f",
+  "peak": 2,
+  "instances": 42,
+  "lanes": 14,
+  "passages": 4,
+  "status": "PASS"
+}

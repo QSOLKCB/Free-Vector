@@ -440,7 +440,7 @@ export function createJumpView(renderer,camera,glow){
     for(const pool of pools)pool.mesh.count=0;
     for(const ring of rings)structure(ring,b,time,fold);
     contact('pilot',p,opts,time,interior);
-    contact('convoy',b.convoy,opts,time,fold);
+    contact('convoy',b.convoy,opts,time,fold||b.convoy?.retired);
     contact('raider',b.raider,opts,time,fold);
     if(!fold){
       for(const site of system.sites)siteMark(site,b,time);

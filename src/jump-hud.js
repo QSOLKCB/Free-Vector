@@ -2,6 +2,7 @@
 // Observe one live or paused flight. Sending an order only changes the next
 // flight input. No marker, button or position calculation can admit a jump.
 import {Vector3,Quaternion} from '../vendor/three/three.core.min.js';
+import {COMMODITIES} from './network.js';
 import {SYSTEMS} from './stellar.js';
 import {shortKey} from './controls.js';
 import {CAPTAIN_HULLS} from './fleet.js';
@@ -77,7 +78,7 @@ export function jumpHud(canvas,opts,onOrder,key=name=>shortKey(opts.keys[name]))
       ...s.sites.map(site=>({name:site.name,pos:site.pos,kind:'signal',id:site.id,
         tone:known(b,site.id)?mint:gold}))
     ];
-    if(b.convoy?.hp>0)list.push({name:'Convoy',pos:b.convoy.pos,kind:'convoy',tone:blue});
+    if(b.convoy?.hp>0&&!b.convoy.retired)list.push({name:b.manifest?'Bonded · '+b.manifest.qty+' × '+COMMODITIES[b.manifest.good].name:'Convoy',pos:b.convoy.pos,kind:'convoy',tone:blue});
     if(b.raider?.hp>0)list.push({name:'Raider',pos:b.raider.pos,kind:'enemy',tone:pink});
     return list;
   }
@@ -184,9 +185,20 @@ export function jumpHud(canvas,opts,onOrder,key=name=>shortKey(opts.keys[name]))
     fill(181,bottom+72,121,5,border);fill(181,bottom+72,121*bound(p.throttle,0,1),5,gold);
     panel(x,bottom,296,94,blue);
     text('SURVEYS   /   '+b.discoveries.length+' new',x+16,bottom+22,15,gold);
-    text('Convoy',x+16,bottom+49,14,slate);
+    const lot=b.manifest;
+    const label=lot?lot.qty+' × '+COMMODITIES[lot.good].name:'Convoy';
+    text(label,x+16,bottom+49,14,slate,'left',155);
     const escort=b.convoy?.hp>0;
-    text(escort?range(distance(p.pos,b.convoy.pos)):'Off scope',w-40,bottom+49,15,blue,'right');
+    const status=lot?.moored?'Moored':escort?range(distance(p.pos,b.convoy.pos)):
+      lot?(departure?'Through gate':'Lost'):'Off scope';
+    text(status,w-40,bottom+49,15,blue,'right',103);
+    if(lot){
+      panel(mid-231,110,462,52,blue);
+      const title=lot.hull==='titan'?'Titan':'Longhaul';
+      text('MERCHANT   /   '+title+'   ·   '+lot.value+' CR HELD   →   '+SYSTEMS[b.to].station.name,
+        mid,126,13,blue,'center',444);
+      text(lot.id,mid,146,12,white,'center',440);
+    }
     const hostile=b.raider?.hp>0;
     text('Contacts',x+16,bottom+73,14,slate);
     text(hostile?'Raider   '+range(distance(p.pos,b.raider.pos)):'Clear',w-40,bottom+73,15,hostile?pink:mint,'right');

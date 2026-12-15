@@ -14,6 +14,7 @@ import { CAPTAIN_KITS as KITS, fitStats } from './fleet.js';
 import { ahead, call, distance, freeSky } from './director.js';
 import { supplyForFit } from './sorties.js';
 import { spawn } from './squadron.js';
+import { guardTick } from './merchant-traffic.js';
 import { sphereEntry } from './contact.js';
 
 function gate(port,normal){
@@ -46,7 +47,7 @@ function patrol(g,nose){
 // apertures. Open pilots may turn back or land elsewhere without retargeting.
 export function cyclePort(g,port){
   const leg=g.career;
-  if(!leg||leg.mission||g.status!=='flying')return false;
+  if(!leg||leg.mission||g.captain?.merchant?.job||g.status!=='flying')return false;
   const gates=leg.gates;
   const target=port?gates.find(d=>d.port===port):gates[(gates.indexOf(leg.dock)+1)%gates.length];
   if(!target)return false;
@@ -130,6 +131,8 @@ export function beginCareerFlight(g,p,to){
   const sector=WORLDS[p.version===3?p.world:'cinder'];
   if((!sector.ports.includes(to)&&!ports.some(s=>s.id===to)&&!(g.orbit&&!g.orbit.surfaceOnly&&to==='orbit'))||to===from||p.mission&&(p.mission.from!==from||p.mission.to!==to))
     throw RangeError('Choose the booked destination');
+  const run=p.merchant?.job;
+  if(run&&(from!==run.from||to!==run.to))throw RangeError('Choose the merchant booking or cancel it at port.');
   const remote=g.orbit?.station;
   const a=from==='orbit'?remote.pos:ALL_PORTS[from].pos;
   const b=to==='orbit'?remote.pos:ALL_PORTS[to].pos,length=distance(a,b);
@@ -173,6 +176,12 @@ export function beginCareerFlight(g,p,to){
     const {id,name,pos,normal,radius}=station;
     gates.push({id,port:id,name,pos,normal,radius,orbital:true});
   }
+  if(run){
+    // A return through the origin aperture can abandon the paid route.
+    for(let i=gates.length-1;i>=0;i--){
+      if(gates[i].port!==from&&gates[i].port!==to)gates.splice(i,1);
+    }
+  }
   // Read-only quotes for pending earnings. No ledger mutation during flight.
   g.captain=p;
   // Sky stays fixed to the booked or initial bearing even when the pilot diverts.
@@ -195,6 +204,7 @@ export function careerTick(g,previous,finish){
   const leg=g.career,c=g.combat;
   if(g.status!=='flying'||leg.action)return;
   if(weatherTick(g))return finish(g,'lost','Hull breached · thermal exposure');
+  if(g.captain.merchant?.job)guardTick(g,previous);
   if(!leg.mission)activity(g,previous);
   if(!leg.cleared){
     const field=leg.field;
@@ -211,7 +221,12 @@ export function careerTick(g,previous,finish){
   const arrived=leg.gates.find(dock=>(dock.port!==leg.from||leg.departed&&g.tick>=153)&&
     crossedGate(previous,g.pos,dock));
   if(!arrived)return;
-  if(arrived!==leg.dock)cyclePort(g,arrived.port);
+  if(arrived!==leg.dock){
+    if(g.captain.merchant?.job){
+      leg.to=arrived.port;
+      leg.dock=arrived;
+    }else cyclePort(g,arrived.port);
+  }
   // The courier's proof is the crossing itself. Supply pickups may
   // replenish a mounted magazine, but never create installed equipment.
   leg.proof=leg.mission?.id??null;
@@ -219,6 +234,7 @@ export function careerTick(g,previous,finish){
     ammo:c.ammo.map((n,i)=>leg.fitted.includes(i)?n:0),
     kills:c.airKills,proof:leg.proof,lost:false};
   if(arrived.orbital)leg.action.outpost=arrived.id;
+  if(leg.guard?.exit)leg.action.guard=leg.guard;
   if(leg.events.length)leg.action.events=leg.events.slice();
   if(leg.from===leg.to)leg.action.returned=true;
   if(g.prospect?.lots.length)leg.action.mining=miningReturn(g.prospect);
