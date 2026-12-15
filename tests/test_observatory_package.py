@@ -19,7 +19,9 @@ class PackageObservatory(unittest.TestCase):
         verify_first_run(FOLDER)
 
     def test_recorded_identity_and_series_boundary(self):
-        self.assertEqual(runtime(), BUILD['runtimeSource'])
+        from qualify_release import archived_runtime, MEASURED
+        self.assertEqual(archived_runtime(), BUILD['runtimeSource'])
+        self.assertEqual(runtime(), MEASURED['runtimeSource'])
         original = FOLDER/'performance'
         check_measurements(original)
         with TemporaryDirectory() as tmp:

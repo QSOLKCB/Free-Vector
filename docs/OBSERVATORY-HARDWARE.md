@@ -12,7 +12,7 @@ Install Git, Bun 1.4.5, uv, a desktop Chromium-compatible browser and normal GPU
 
 ## Owner run
 
-Use a new clone or clean worktree. Enter the exact commit, tree and ZIP SHA-256 from the detached v1.0.0 review when prompted. Keep the checkout unchanged throughout the run. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model.
+Use a new clone or clean worktree. Enter the exact commit, tree and ZIP SHA-256 from the detached v1.0.0 review when prompted. Keep the checkout unchanged throughout the run. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model. On Ubuntu, point `CHROME` at a native browser executable if Chromium resolves to the Snap launcher. The launcher may report its own version and fail the browser identity check. If you change `GPU_NAME`, supply the same value to `--expect-gpu` on independent verification.
 
 ```bash
 set -eu

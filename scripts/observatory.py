@@ -127,7 +127,7 @@ def reports(folder, run):
     return records
 
 
-def seal(folder, run):
+def seal(folder, run, *, quiet=False):
     write(folder / "run.json", run)
     records = reports(folder, run)
     filenames = edition(run["source"]).filenames
@@ -135,7 +135,8 @@ def seal(folder, run):
         write(folder / filenames[key], record)
     (folder / "dashboard.html").write_bytes(dashboard(records))
     (folder / "SHA256SUMS").write_bytes(manifest(folder))
-    print("SHA256SUMS", sha(folder / "SHA256SUMS"), flush=True)
+    if not quiet:
+        print("SHA256SUMS", sha(folder / "SHA256SUMS"), flush=True)
 
 
 def verify(folder, zipfile, digest=None, *, pinned=None, historical=False):
