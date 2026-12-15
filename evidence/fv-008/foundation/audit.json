@@ -1,0 +1,20 @@
+{
+  "merge": "f088f9fd1d4b9cadd5f44cdbd767056d4b641006",
+  "candidate": "9946cb27596a0f461e364d7a5a90b6169e60a4ff",
+  "tree": "ab522273601d19d5a21eebdd4d2065ed5895408a",
+  "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+  "reviewSha256": "2077c059bf38e9b95972dedc76f380767fc93b84b2e7562a5731706881d558f4",
+  "reviewArchiveSha256": "dbc801d6ec70d288a9501ff562e5604cc8d68354199a5b4024cfba410489246b",
+  "archiveMembers": 5,
+  "reviewFiles": 273,
+  "deployedIndexSha256": "440b2b5360e34bfe03416862758512238005598e4b8af14f7d4dae432de580de",
+  "history": 1274,
+  "campaign": 164,
+  "historySha256": "10bc02673e0311fca7e4a6916209b2df3af16723e9930571b842ab4ba6a27513",
+  "campaignSha256": "23d16fd01056b34302465b9d4ed85c88532e9c9061a62bdebf38430c79139f9c",
+  "combinedSha256": "4a4d216b49491264029e5d3f2031b0a81a23fc57cb9ddae2e213985e58219c92",
+  "hosted": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835",
+  "reproduced": true,
+  "mergeReviewReplayed": true,
+  "sortRule": "Python pathlib.Path component order. A trial using full path strings differed on the pre-campaign set at 31f659228cb1325e4b0f7478338c64a76ac9bb982fb1fd491bd2873680657fb9. All individual digests and the original path order match."
+}

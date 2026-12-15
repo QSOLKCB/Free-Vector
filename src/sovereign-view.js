@@ -87,6 +87,7 @@ export function campaignDisplay(canvas,opts){
       cue.set(s,s.stage);
       dispatchCall(audio,op.chapter,s.stage);
     }
+    if(audio.fleet)return audio.fleet(s.battle);
     for(const e of s.battle.events){
       if(e.type==='fire'&&e.id!==s.battle.player.id)continue;
       audio.cue(e.type==='destroyed'?'destroy':e.type==='salvage'?'pickup':e.type==='disabled'?'impact':e.type,e);

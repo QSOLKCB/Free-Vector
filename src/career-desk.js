@@ -11,7 +11,7 @@ const BACKUP=SLOT+'.backup';
 
 // Only the active flight can supply a docking action. Port menus can request
 // other transactions against the exact revision that priced the order.
-export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,launchSovereign,seed,portKey,key}){
+export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,launchSovereign,seed,portKey,key,portSound}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
   const log=galacticLog(storage);
@@ -128,7 +128,8 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       change(()=>log.reset(seed()),()=>show('overview',undefined,'New pilot registered.'),report);
     });
   }
-  function show(tab='overview',to,message=''){
+  function show(tab='overview',to,message='',action){
+    portSound?.(tab,action?.type);
     stop?.();
     const {player,entries}=log.snapshot, ticket=log.ticket, surfaceOnly=!log.canStage;
     const away=!!player.jump&&(player.jump.system!=='reach'||!!player.jump.contract);
@@ -155,7 +156,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       original:log.snapshot.expansion?()=>download(true):null,
       perform(action,next,destination){
         if(action.type==='flight'||action.type==='capitalFlight'||action.type==='jumpFlight'||action.type==='campaignFlight')return;
-        change(()=>log.commit(ticket,action),r=>show(next,destination,r.text),reason=>show(tab,to,reason));
+        change(()=>log.commit(ticket,action),r=>show(next,destination,r.text,action),reason=>show(tab,to,reason));
       },
       patrol(scenario,difficulty){
         const ship=activeCapital(player);
@@ -188,7 +189,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
     function save(){
       change(()=>log.commit(ticket,action),r=>{
         boarding=null;
-        show(action.type==='campaignFlight'?'campaign':action.type==='jumpFlight'?'jump':action.type==='capitalFlight'?'fleet':'overview',undefined,r.text);
+        show(action.type==='campaignFlight'?'campaign':action.type==='jumpFlight'?'jump':action.type==='capitalFlight'?'fleet':'overview',undefined,r.text,action);
       },err=>recovery('Arrival unsaved. '+err,save,true));
     }
     save();

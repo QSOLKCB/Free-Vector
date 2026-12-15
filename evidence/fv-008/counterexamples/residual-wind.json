@@ -1,0 +1,14 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [
+    "Page.evaluate: Error: Music missing or wind in a local orbital frame\n    at check (eval at evaluate (:311:30), <anonymous>:6:56)\n    at eval (eval at evaluate (:311:30), <anonymous>:35:3)\n    at async <anonymous>:337:30"
+  ],
+  "externalRequests": [],
+  "source": {
+    "audio.js": "8367a35f132cef4e7ef71b6812a794106871f8ec77a80e34fd8a3947d49edbba",
+    "jump-sound.js": "2d35ad24622f45fc22be9ef2c4a61a7572985a5541b755b4bd473de6ea4481d3",
+    "spectacle-audio-bank.js": "a48beeb4a1adf7242a2a8fbf46fc6070482b774a53cb657cdd206d726e6b943b",
+    "spectacle-audio.js": "9ad1fd800eb9ef363c31a2200b79fda99859b6ef772491a49b521671a65e1e5b"
+  },
+  "status": "FAIL"
+}

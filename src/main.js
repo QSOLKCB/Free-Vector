@@ -4,7 +4,7 @@ import {createSortie,sortieTick,sortieProof} from './sovereign-flight.js';
 import {campaignDisplay,flightTelemetry} from './sovereign-view.js';
 import {createPassage,passageTick,passageReceipt} from './jump-flight.js';
 import {jumpHud} from './jump-hud.js';
-import {jumpSound} from './jump-sound.js';
+import {instruments as glass} from './spectacle-instruments.js';
 import {SYSTEMS} from './stellar.js';
 import {industrialTraffic} from './industry-traffic.js';
 import {SCENARIOS as COURSES,createBattle,battleTick,battleOrder,dockingInfo} from './capital.js';
@@ -34,7 +34,7 @@ import { photoControls } from './photo.js';
 import { REGIONS } from './atlas.js';
 import { labEnabled, currentProfile, showLab } from './lab.js';
 import { createDiagnostics } from './diagnostics.js';
-import { FlightAudio } from './audio.js';
+import {SpectacleAudio} from './spectacle-audio.js';
 
 const $=id=>document.getElementById(id);
 const records=arcadeRecords(), book=journal();
@@ -43,10 +43,14 @@ let launchOptions={}, accolade='', titleActive=false;
 let screen='home', modalFrom='home', cockpit=false, muted=false;
 let cinematic=false, hudHidden=false, photoPending=false;
 let game=createGame(opts.seed), last=0, timer=0, quiet=0, fps=0;
-const clock=createClock(), audio=new FlightAudio();
+const clock=createClock(), audio=new SpectacleAudio();
 const controls=inputs($('world'),opts,action);
 const hud=instruments($('hud'));
-const volume=()=>audio.volume(muted?0:opts.master/100,opts.effectsVol/100,opts.music/100,opts.radioVol/100,opts.environmentVol/100);
+const volume=()=>{
+  audio.configure(opts);
+  audio.volume(muted?0:opts.master/100,opts.effectsVol/100,opts.music/100,opts.radioVol/100,opts.environmentVol/100);
+};
+window.spectacleSound=()=>audio.stats();
 const settings=preferences(controls,volume,notice);
 const key=name=>shortKey(opts.keys[name]);
 let view,battle=null,sortie=null,lastSortie=null;
@@ -70,7 +74,7 @@ catch(e) {
 }
 const diagnostics=createDiagnostics();
 const photo=photoControls($('world'),opts,()=>{photoPending=true;},leavePhoto);
-const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,launchJump,launchSovereign,seed:()=>opts.seed,key,portKey:()=>key('port')});
+const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,launchJump,launchSovereign,portSound:(tab,event)=>audio.port(tab,event),seed:()=>opts.seed,key,portKey:()=>key('port')});
 function notice(message){
   clearTimeout(timer);
   $('notice').hidden=!message;
@@ -107,6 +111,7 @@ function inMenu(){
     (screen==='settings'&&modalFrom==='home');
 }
 function titleMusic(){
+  audio.foreground();
   if(inMenu()&&!titleActive&&!document.hidden){
     audio.title();volume();
     titleActive=true;
@@ -114,7 +119,7 @@ function titleMusic(){
 }
 function hush(){
   titleActive=false;
-  audio.pause();
+  audio.background();
 }
 // Music starts on a pilot gesture to respect browser autoplay policies.
 document.addEventListener('pointerdown',titleMusic);
@@ -432,6 +437,7 @@ function drawCampaign(){
   const {flight:s,operation,practice}=campaign;
   view.drawFleet({...s.battle,assignment:{goal:s.goal,hold:s.hold,surface:s.surface,system:operation.system}},opts,cockpit);
   channel.draw(s,operation,view.camera,practice);
+  glass($('hud'),s.battle,'fleet',opts,cockpit);
 }
 function finishCampaign(discard=false){
   const {flight:s,operation,practice,rev}=campaign;
@@ -455,7 +461,7 @@ function campaignFrame(dt){
     channel.sound(audio,s,operation);
   });
   if(s.status!=='flying')return finishCampaign();
-  audio.update(ship.speed,ship.boosting,ship.pos[1],{orbit:!s.surface,pos:ship.pos,worldId:s.battle.world});
+  audio.ship(s.battle,s.surface?'surface':'fleet');
   drawCampaign();
 }
 function campaignPause(){
@@ -501,12 +507,13 @@ function jumpFrame(dt){
     if(chartOrder){Object.assign(input,chartOrder);chartOrder=null;}
     passageTick(b,input);
     view.stream(b,'jump',opts);
-    jumpSound(audio,b);
+    audio.jump(b);
   });
   const ship=b.player;
-  audio.update(ship.speed,ship.boosting,23500,{orbit:true,pos:ship.pos,worldId:'cinder'});
+  audio.ship(b,'jump');
   view.drawPassage(b,opts,cockpit);
   starMap.draw(b,view.camera);
+  glass($('hud'),b,'jump',opts,cockpit);
   if(b.status==='flying')return;
   lastPassage=structuredClone(b);
   audio.pause();
@@ -861,7 +868,7 @@ window.flightReport=()=>campaign?window.campaignReport():passage?{screen,mode:'j
   visited:[...(game.visited??[])],discovered:[...(game.discovered??[])],
   living:structuredClone(game.living??null),combat:structuredClone(game.combat??null),projectiles:structuredClone(game.shots),
   photo:structuredClone(photo.state),cinematic,hudHidden,
-  targets:game.targets.map(t=>({hp:t.hp,pos:[...t.pos]})),cockpit,quality:opts.quality,stats:view.stats()
+  targets:game.targets.map(t=>({hp:t.hp,pos:[...t.pos]})),cockpit,quality:opts.quality,stats:{...view.stats(),audio:audio.stats()}
 });
 function tick(){
   if(game.status!=='flying') return;
@@ -925,14 +932,12 @@ function fleetFrame(dt){
     if(b.status!=='flying')return;
     battleTick(b,controls.read(ship.throttle));
     view.stream(b,'fleet',opts);
-    for(const e of b.events){
-      if(e.type==='fire'&&e.id!==ship.id)continue;
-      audio.cue(e.type==='destroyed'?'destroy':e.type==='salvage'?'pickup':e.type==='disabled'?'impact':e.type,e);
-    }
+    audio.fleet(b);
   });
-  audio.update(ship.speed,ship.boosting,ship.pos[1],{orbit:true,pos:ship.pos,worldId:b.world});
+  audio.ship(b,'fleet');
   view.drawFleet(b,opts,cockpit);
   tactical.draw(b,view.camera);
+  glass($('hud'),b,'fleet',opts,cockpit);
   if(b.status!=='flying')battleDebrief();
 }
 function frame(now) {
@@ -956,6 +961,7 @@ function frame(now) {
     audio.update(game.speed,game.boosting,game.under?depthClearance(game):y-game.terrain.height(x,z),game,game.profile,game.atmosphere?windLevel(y):1);
     view.draw(game,opts,false,game.tick/HZ,cockpit,cinematic);
     if(hud.draw(game,view.camera,cockpit,opts,fps)) audio.cue('warning');
+    glass($('hud'),game,'surface',opts,cockpit);
     diagnostics.frame(now,game.tick-before,simMs,view.stats);
     if(game.status!=='flying'){
       if(game.career&&!game.orbit?.practice&&game.status==='won')desk.arrived(game.career.action);
