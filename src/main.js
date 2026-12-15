@@ -1,3 +1,4 @@
+import {screening,showcaseMenu} from './showcase-screen.js';
 import {campaignStatus} from './sovereignty.js';
 import {OPERATIONS as CASES} from './sovereign-story.js';
 import {createSortie,sortieTick,sortieProof} from './sovereign-flight.js';
@@ -55,7 +56,7 @@ const settings=preferences(controls,volume,notice);
 const key=name=>shortKey(opts.keys[name]);
 let view,battle=null,sortie=null,lastSortie=null;
 let passage=null,lastPassage=null,chartOrder=null;
-let campaign=null,lastCampaign=null;
+let campaign=null,lastCampaign=null,demo=null;
 const channel=campaignDisplay($('hud'),opts);
 const starMap=jumpHud($('hud'),opts,order=>{
   if(screen!=='map'||!passage)return;
@@ -393,7 +394,8 @@ function customBattle(){
   dropDown('Victory','victory',[['clear','Clear all hostiles'],['survive','Survive the timer'],['score','3 team kills or all if fewer']]);
 }
 function clearBattle(){
-  if(battle||passage||campaign)view.reset();
+  if(battle||passage||campaign||demo)view.reset();
+  demo=null;
   campaign=null;
   passage=chartOrder=null;
   battle=sortie=null;
@@ -554,6 +556,17 @@ function battleDebrief(){
     [['Flight time',(b.tick/HZ).toFixed(1)+' s'],['Recovered wrecks',b.salvage.length],['Career change','None']]);
   audio.pause();
 }
+function showcase(){
+  clearBattle();
+  showcaseMenu(panel,startDemo,home,key);
+}
+function startDemo(id){
+  clearBattle();
+  view.reset();hud.reset();
+  cockpit=cinematic=hudHidden=false;
+  demo=screening(id,{audio,view,hud,clock,opts,key});
+  fly();
+}
 function instant(){
   const choices=Object.entries(SCENARIOS);
   panel('instant','Cinder Reach   /   Quick play','Instant combat',
@@ -681,6 +694,10 @@ function returnOption(){
   return game.career&&!game.orbit?.practice?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
 }
 function pause(){
+  if(demo)return panel('pause','Showcase   /   Playback paused',demo.scene.title,demo.scene.brief,
+    [['Resume',fly,'resume'],['Next scene',()=>startDemo(demo.next),'next-scene'],
+      ['Restart',()=>startDemo(demo.id),'restart'],['Settings',configure],
+      ['Scene selection',showcase,'scene-list'],['Main menu',home,'exit-demo']]);
   if(campaign)return campaignPause();
   if(passage)return panel('pause','Galactic atlas  /  '+SYSTEMS[passage.system].name,'Passage paused',
     'Bound for '+SYSTEMS[passage.to].station.name+'. Your previous dock remains saved until a successful arrival.',
@@ -744,6 +761,12 @@ function action(name){
     if(name==='escape'&&screen!=='home'&&screen!=='pause') back();
     return;
   }
+  if(demo){
+    if(name==='pause'||name==='escape'||name==='map')pause();
+    else if(name==='camera')cockpit=!cockpit;
+    else if(name==='hud')$('hud').hidden=hudHidden=!hudHidden;
+    return;
+  }
   if(campaign){
     if(name==='map'||name==='pause'||name==='escape')campaignPause();
     else if(name==='camera')cockpit=!cockpit;
@@ -791,6 +814,7 @@ $('career').onclick=()=>desk.enter();
 $('arcade').onclick=()=>narrative('arcade');
 $('instant').onclick=instant;
 $('academy').onclick=academy;
+$('showcase').onclick=showcase;
 $('expeditions').onclick=expeditions;
 $('training').onclick=()=>briefing('training');
 $('free').onclick=()=>briefing('free');
@@ -815,7 +839,7 @@ document.addEventListener('keydown',e=>{
   const title=screen==='home';
   if(e.target.matches?.('select,input'))return;
   if(!title&&!['catalogue','operations','instant'].includes(screen))return;
-  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld,#career,#academy':'.depths button,#actions button')];
+  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld,#career,#academy,#showcase':'.depths button,#actions button')];
   const current=buttons.indexOf(document.activeElement);
   if(title&&current<0&&e.code==='Enter'&&document.activeElement===document.body&&!e.repeat){
     e.preventDefault();
@@ -850,7 +874,8 @@ window.fleetReport=()=>battle?structuredClone({...battle,docking:dockingInfo(bat
 window.campaignDebrief=()=>structuredClone(lastCampaign);
 window.campaignReport=()=>campaign?structuredClone({...flightTelemetry(campaign),screen,cockpit,
   stats:view.fleetStats(),quality:opts.quality,player:desk.player()}):null;
-window.flightReport=()=>campaign?window.campaignReport():passage?{screen,mode:'jump',tick:passage.tick,status:passage.status,
+window.showcaseReport=()=>demo?{...demo.snapshot(),screen,cockpit,hudHidden,mode:'showcase'}:null;
+window.flightReport=()=>demo?window.showcaseReport():campaign?window.campaignReport():passage?{screen,mode:'jump',tick:passage.tick,status:passage.status,
   player:structuredClone(desk.player()),pos:[...passage.player.pos],q:[...passage.player.q],speed:passage.player.speed}:battle?{screen,mode:'fleet',tick:battle.tick,status:battle.status,player:structuredClone(desk.player()),
   pos:[...battle.player.pos],q:[...battle.player.q],speed:battle.player.speed,stats:view.fleetStats()}:({
   prospect:structuredClone(game.prospect??null),
@@ -950,7 +975,9 @@ function frame(now) {
   // A menu press may just have launched, paused, or resumed the flight.
   // Never simulate the elapsed menu time against a new input context.
   if(prior!==screen){requestAnimationFrame(frame);return;}
-  if(screen==='flying'&&campaign)campaignFrame(dt);
+  if(screen==='flying'&&demo){
+    if(demo.draw(dt,cockpit))startDemo(demo.next);
+  }else if(screen==='flying'&&campaign)campaignFrame(dt);
   else if(screen==='flying'&&passage)jumpFrame(dt);
   else if(screen==='flying'&&battle)fleetFrame(dt);
   else if(screen==='flying') {
@@ -978,6 +1005,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 window.addEventListener('resize',()=>{
+  if(demo)return;
   if(campaign){
     if(screen==='pause')drawCampaign();
     return;
@@ -998,4 +1026,4 @@ window.addEventListener('resize',()=>{
 });
 setScreen('home');
 frame(performance.now());
-for(const b of document.querySelectorAll('#home nav button,#underworld,#career,#academy'))b.disabled=false;
+for(const b of document.querySelectorAll('#home nav button,#underworld,#career,#academy,#showcase'))b.disabled=false;
