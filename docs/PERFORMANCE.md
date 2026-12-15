@@ -33,6 +33,23 @@ Every cell and all 12 paired observations failed the 60 FPS requirement. A plan 
 
 The [High fleet observation](../evidence/fv-009/performance/trials/0017.json) recorded the actual 13-voice background allowance, 1.465 FPS over 23 frames, P95 1,800 ms, P99 2,116.6 ms and 14 debt clamps. It processed 30.77 ticks per wall second. Average CPU time was 0.610 ms per simulation tick, 0.063 ms per audio update and 7.357 ms per draw stage. Seven completed elapsed queries averaged 891.12 ms. Seven were pending and nine frames skipped query submission. Peak submissions were 99 draws and 65,654 triangles. These observations support investigating scene cost and queuing before further simulation changes. They do not identify a dedicated-GPU bottleneck. The flight did not complete its input plan within the observation window.
 
+#### Matched frame retest
+
+[All 18 corrected pairs](../evidence/fv-009/render.json) matched the baseline pose, camera, submitted geometry, particle budget and full RGBA digest. The observations below pool nine frames per scene and build, comprising ticks 30, 60 and 90 in three launches. Times are medians in milliseconds. The serial clock includes stepping and readback. Do not add the query timings to the host clock.
+
+| Scene | Build | Before copy | Copy | After copy | Serial |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Sunrise | FV-008 | 1,351.624 | 7.383 | 85.182 | 1,482.1 |
+| Sunrise | Corrected FV-009 | 1,461.930 | 7.594 | 88.344 | 1,604.3 |
+| Destruction | FV-008 | 1,348.749 | 4.538 | 86.116 | 1,557.3 |
+| Destruction | Corrected FV-009 | 1,444.296 | 5.954 | 84.128 | 1,644.5 |
+
+The serial median rose by 8.2% and 5.6% respectively. This unfavourable result differs from the first series. Both experiments put most of the command time before the full-frame copy. The readback enforces comparable work, but changes how much work the driver can queue. It cannot establish the cause of the wall-clock regression. The existing atmospheric workload does not exercise capital collision optimisations, and direct image comparison found no change in the two controlled views.
+
+#### Corrected resource and recovery observations
+
+With the corrected package and Retro's six background voices, [three complete circuits](../evidence/fv-009/cycles.json) covered 86,565 controlled ticks, 42 scene changes and 21 late markers. Each return sampled 75 geometries, 14 textures, 21 loops, 103 net GL buffers, six net GL textures and 3,153,920 terrain cache bytes. Peak voices reached 23 out of 24. Coarse JS heap samples reported 60,300,000 bytes. The accelerated flight recorded 8,703 dropped cues. This is a priority and scheduling stress result. Native mixer cost and audible loss require physical testing. The [single circuit](../evidence/fv-009/voyage.json) and the longer replay produced identical admitted endpoint summaries to their respective first-run counterparts. The exported pilot restored byte-for-byte. The [offline controls check](../evidence/fv-009/observatory/report.json) measured each tier and restored Classic's saved limit of 10 after the four-tier comparison.
+
 ### Superseded first recording series
 
 Keep the pre-existing 1.195, 1.242, 0.714 and 0.476 FPS records below and all seven Retro fleet failures. None established a dedicated-GPU rate. A new comparison used the same local Intel Xeon Platinum 8573C host, Debian, Chrome for Testing 151.0.7922.34, explicit SwiftShader, 1920 × 1080 at DPR 1, High, Great Rift, seed 49619, hands-off Frontier traffic and the original two-second warm-up and fifteen-second request. Both builds ran from the reviewed offline ZIPs. Trial 2 reversed the order. No two performance trials ran concurrently.

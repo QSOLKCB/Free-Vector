@@ -2,17 +2,24 @@
   "chromium": "151.0.7922.34",
   "contextLoss": "WEBGL_lose_context and reload",
   "errors": [],
-  "exportSha256": "6c865e114c70de2af7ba72fc5677cd055818bd20f26eac2ce5aed7a7c5dd3a2f",
+  "exportSha256": "872d403ce17f5add87ccd3465988fc4e4c524155039a0d7cef1d463c2f820655",
   "exported": true,
   "external": [],
+  "mixerLimits": {
+    "classic": 10,
+    "high": 13,
+    "retro": 6,
+    "ultra": 16
+  },
   "preferencesUnchanged": true,
   "purpose": "UI probes only. Excluded from performance qualification.",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
   "restarted": true,
+  "restoredLimit": 10,
   "screenshots": {
-    "comparison.png": "d3a74feed1dec6579e811b4b5c18ec5bb57899929a029db92996532bf8f263da",
-    "live.png": "0cf65cd97ebcd96fd51ecba35dc3995ea7af81c456115ae423afb35e44cbafdf",
-    "recovery.png": "0c25e1de40ab007ee6eef1856bcd67bbf0e77d4eaa5bf3ad4f542a3208509328"
+    "comparison.png": "d2062bdb6cf02581002eb3bc208bb4ba0d11766f3a18dfdc95e0a8fd191afb24",
+    "live.png": "2b1658d969d2724b95cb87f37cba34e926c290b945d21ee5d55916ec1bb96f00",
+    "recovery.png": "b8547bdd875bd047440a97f2b2287637bc9ca32f0a8a7e1d9bc78da4375caac3"
   },
   "status": "pass",
   "stopped": true,
@@ -44,5 +51,5 @@
     "campaign",
     "transitions"
   ],
-  "zipSha256": "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf"
+  "zipSha256": "8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05"
 }

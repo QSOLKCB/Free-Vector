@@ -20,11 +20,11 @@
     "boosting": true,
     "career": null,
     "cinematic": false,
-    "clearance": 8.159062208626608,
+    "clearance": 8.159062208626606,
     "cockpit": false,
     "combat": null,
     "discovered": [],
-    "fuel": 65.83333333333236,
+    "fuel": 66.83333333333239,
     "hudHidden": false,
     "industryTraffic": [],
     "lane": null,
@@ -36,17 +36,17 @@
     "player": null,
     "pos": [
       0,
-      8.159062208626608,
-      2361.8853623251034
+      8.159062208626606,
+      2367.05022180205
     ],
     "progress": 0,
     "projectiles": [],
     "prospect": null,
     "q": [
-      -0.5734769615577859,
+      -0.5734838643024595,
       0,
       0,
-      0.8192216882886156
+      0.8192168561404961
     ],
     "quality": "retro",
     "reason": "Terrain impact",
@@ -75,12 +75,12 @@
         "samplesAdded": 1021120,
         "spatial": true,
         "state": "running",
-        "voices": 4
+        "voices": 3
       },
       "calls": 29,
       "clouds": null,
       "combat": null,
-      "geometries": 75,
+      "geometries": 65,
       "network": null,
       "orbital": null,
       "presentation": {
@@ -143,24 +143,24 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 346.5000000037253,
-        "builds": 356,
+        "buildMs": 451.60000000707805,
+        "builds": 380,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8973695710253102,
-          "hits": 1733176,
+          "hitRate": 0.9039181166360968,
+          "hits": 1864812,
           "misses": 198220
         },
         "chunks": 81,
-        "disposed": 275,
+        "disposed": 299,
         "geometryBytes": 2958000,
         "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
+        "maxTransitionMs": 53.19999999925494,
         "predictChunks": 0,
-        "transitionMs": 3.900000000372529
+        "transitionMs": 8.200000001117587
       },
       "textureBytes": 3435184,
       "textures": 9,
@@ -212,7 +212,7 @@
       }
     ],
     "throttle": 0.33962264150943394,
-    "tick": 215,
+    "tick": 229,
     "under": null,
     "visited": [
       "rift"
@@ -235,7 +235,7 @@
         "loops": 17,
         "master": 0.72,
         "musicScene": "exploration",
-        "peakVoices": 2,
+        "peakVoices": 4,
         "reverb": true,
         "samplesAdded": 1021120,
         "spatial": true,
@@ -245,7 +245,7 @@
       "calls": 122,
       "clouds": null,
       "combat": null,
-      "geometries": 59,
+      "geometries": 63,
       "network": null,
       "orbital": null,
       "presentation": {
@@ -306,24 +306,24 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 311.19999999925494,
-        "builds": 261,
+        "buildMs": 376.800000006333,
+        "builds": 285,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8602177759380225,
-          "hits": 1219843,
+          "hitRate": 0.8719269113722855,
+          "hits": 1349490,
           "misses": 198220
         },
         "chunks": 81,
-        "disposed": 180,
+        "disposed": 204,
         "geometryBytes": 2958000,
         "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
+        "maxTransitionMs": 53.19999999925494,
         "predictChunks": 0,
-        "transitionMs": 14.900000000372529
+        "transitionMs": 10.599999999627471
       },
       "textureBytes": 3435184,
       "textures": 9,
@@ -342,7 +342,7 @@
         "loops": 17,
         "master": 0.72,
         "musicScene": "exploration",
-        "peakVoices": 2,
+        "peakVoices": 4,
         "reverb": true,
         "samplesAdded": 1021120,
         "spatial": true,
@@ -352,7 +352,7 @@
       "calls": 122,
       "clouds": null,
       "combat": null,
-      "geometries": 60,
+      "geometries": 64,
       "network": null,
       "orbital": null,
       "presentation": {
@@ -413,24 +413,24 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 326.2000000011176,
-        "builds": 299,
+        "buildMs": 425.7000000067055,
+        "builds": 323,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8777351833633003,
-          "hits": 1423015,
+          "hitRate": 0.8868339247024838,
+          "hits": 1553365,
           "misses": 198220
         },
         "chunks": 81,
-        "disposed": 218,
+        "disposed": 242,
         "geometryBytes": 2958000,
         "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
+        "maxTransitionMs": 53.19999999925494,
         "predictChunks": 0,
-        "transitionMs": 8.400000000372529
+        "transitionMs": 29
       },
       "textureBytes": 3435184,
       "textures": 9,
@@ -449,7 +449,7 @@
         "loops": 17,
         "master": 0.72,
         "musicScene": "exploration",
-        "peakVoices": 2,
+        "peakVoices": 4,
         "reverb": true,
         "samplesAdded": 1021120,
         "spatial": true,
@@ -520,24 +520,24 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 339.60000000335276,
-        "builds": 337,
+        "buildMs": 440.70000000856817,
+        "builds": 361,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8913623713278213,
-          "hits": 1626378,
+          "hitRate": 0.8986520860378446,
+          "hits": 1757617,
           "misses": 198220
         },
         "chunks": 81,
-        "disposed": 256,
+        "disposed": 280,
         "geometryBytes": 2958000,
         "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
+        "maxTransitionMs": 53.19999999925494,
         "predictChunks": 0,
-        "transitionMs": 6.300000000745058
+        "transitionMs": 4.699999999254942
       },
       "textureBytes": 3435184,
       "textures": 9,
@@ -556,7 +556,114 @@
         "loops": 17,
         "master": 0.72,
         "musicScene": "exploration",
-        "peakVoices": 2,
+        "peakVoices": 4,
+        "reverb": true,
+        "samplesAdded": 1021120,
+        "spatial": true,
+        "state": "running",
+        "voices": 1
+      },
+      "calls": 122,
+      "clouds": null,
+      "combat": null,
+      "geometries": 66,
+      "network": null,
+      "orbital": null,
+      "presentation": {
+        "environment": {
+          "capacity": 0,
+          "entry": 0,
+          "gate": false,
+          "geometries": 3,
+          "instances": 0,
+          "lights": 0,
+          "particles": 0,
+          "profile": null,
+          "sky": false,
+          "textureBytes": 65536,
+          "textures": 1
+        },
+        "fx": {
+          "batches": 0,
+          "disposed": false,
+          "events": 0,
+          "fragments": 0,
+          "kinds": {},
+          "lights": 0,
+          "particles": 0,
+          "rings": 0,
+          "smoke": 0,
+          "sparks": 0,
+          "sprites": 0
+        },
+        "lighting": {
+          "region": "cinder",
+          "shadow": false,
+          "shadowSize": 0
+        },
+        "post": {
+          "baseCalls": 0,
+          "baseTriangles": 0,
+          "fallback": false,
+          "passes": 0,
+          "rgbaBytes": 0
+        },
+        "ships": {
+          "actors": 0,
+          "bearings": 0,
+          "calls": 0,
+          "damaged": 0,
+          "lampLimit": 0,
+          "lamps": 0,
+          "materials": 0,
+          "plateLimit": 0,
+          "plates": 0
+        }
+      },
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "surveyBytes": 0,
+      "terrain": {
+        "buildMs": 440.70000000856817,
+        "builds": 361,
+        "cache": {
+          "cacheBytes": 1908736,
+          "cacheChunks": 466,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8986598063585323,
+          "hits": 1757766,
+          "misses": 198220
+        },
+        "chunks": 81,
+        "disposed": 280,
+        "geometryBytes": 2958000,
+        "lodChunks": 56,
+        "maxTransitionMs": 53.19999999925494,
+        "predictChunks": 0,
+        "transitionMs": 4.699999999254942
+      },
+      "textureBytes": 3435184,
+      "textures": 9,
+      "triangles": 78151,
+      "under": null
+    },
+    {
+      "audio": {
+        "active": true,
+        "adaptive": true,
+        "available": true,
+        "backgroundLimit": 6,
+        "changes": 2,
+        "dropped": 0,
+        "engine": 0.8,
+        "loops": 17,
+        "master": 0.72,
+        "musicScene": "exploration",
+        "peakVoices": 4,
         "reverb": true,
         "samplesAdded": 1021120,
         "spatial": true,
@@ -627,24 +734,24 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 339.60000000335276,
-        "builds": 337,
+        "buildMs": 440.70000000856817,
+        "builds": 361,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8913874916439272,
-          "hits": 1626800,
+          "hitRate": 0.8987211643744977,
+          "hits": 1758951,
           "misses": 198220
         },
         "chunks": 81,
-        "disposed": 256,
+        "disposed": 280,
         "geometryBytes": 2958000,
         "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
+        "maxTransitionMs": 53.19999999925494,
         "predictChunks": 0,
-        "transitionMs": 6.300000000745058
+        "transitionMs": 4.699999999254942
       },
       "textureBytes": 3435184,
       "textures": 9,
@@ -663,7 +770,7 @@
         "loops": 17,
         "master": 0.72,
         "musicScene": "exploration",
-        "peakVoices": 2,
+        "peakVoices": 4,
         "reverb": true,
         "samplesAdded": 1021120,
         "spatial": true,
@@ -734,131 +841,24 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 339.60000000335276,
-        "builds": 337,
+        "buildMs": 440.70000000856817,
+        "builds": 361,
         "cache": {
           "cacheBytes": 1908736,
           "cacheChunks": 466,
           "capacity": 1024,
           "evicted": 158,
-          "hitRate": 0.8914189649250719,
-          "hits": 1627329,
+          "hitRate": 0.898754375417877,
+          "hits": 1759593,
           "misses": 198220
         },
         "chunks": 81,
-        "disposed": 256,
+        "disposed": 280,
         "geometryBytes": 2958000,
         "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
+        "maxTransitionMs": 53.19999999925494,
         "predictChunks": 0,
-        "transitionMs": 6.300000000745058
-      },
-      "textureBytes": 3435184,
-      "textures": 9,
-      "triangles": 78151,
-      "under": null
-    },
-    {
-      "audio": {
-        "active": true,
-        "adaptive": true,
-        "available": true,
-        "backgroundLimit": 6,
-        "changes": 2,
-        "dropped": 0,
-        "engine": 0.8,
-        "loops": 17,
-        "master": 0.72,
-        "musicScene": "exploration",
-        "peakVoices": 2,
-        "reverb": true,
-        "samplesAdded": 1021120,
-        "spatial": true,
-        "state": "running",
-        "voices": 0
-      },
-      "calls": 122,
-      "clouds": null,
-      "combat": null,
-      "geometries": 66,
-      "network": null,
-      "orbital": null,
-      "presentation": {
-        "environment": {
-          "capacity": 0,
-          "entry": 0,
-          "gate": false,
-          "geometries": 3,
-          "instances": 0,
-          "lights": 0,
-          "particles": 0,
-          "profile": null,
-          "sky": false,
-          "textureBytes": 65536,
-          "textures": 1
-        },
-        "fx": {
-          "batches": 0,
-          "disposed": false,
-          "events": 0,
-          "fragments": 0,
-          "kinds": {},
-          "lights": 0,
-          "particles": 0,
-          "rings": 0,
-          "smoke": 0,
-          "sparks": 0,
-          "sprites": 0
-        },
-        "lighting": {
-          "region": "cinder",
-          "shadow": false,
-          "shadowSize": 0
-        },
-        "post": {
-          "baseCalls": 0,
-          "baseTriangles": 0,
-          "fallback": false,
-          "passes": 0,
-          "rgbaBytes": 0
-        },
-        "ships": {
-          "actors": 0,
-          "bearings": 0,
-          "calls": 0,
-          "damaged": 0,
-          "lampLimit": 0,
-          "lamps": 0,
-          "materials": 0,
-          "plateLimit": 0,
-          "plates": 0
-        }
-      },
-      "structures": {
-        "siteTriangles": 2016,
-        "sites": 2,
-        "structureBoxes": 7682
-      },
-      "surveyBytes": 0,
-      "terrain": {
-        "buildMs": 339.60000000335276,
-        "builds": 337,
-        "cache": {
-          "cacheBytes": 1908736,
-          "cacheChunks": 466,
-          "capacity": 1024,
-          "evicted": 158,
-          "hitRate": 0.8914332379042704,
-          "hits": 1627569,
-          "misses": 198220
-        },
-        "chunks": 81,
-        "disposed": 256,
-        "geometryBytes": 2958000,
-        "lodChunks": 56,
-        "maxTransitionMs": 29.799999998882413,
-        "predictChunks": 0,
-        "transitionMs": 6.300000000745058
+        "transitionMs": 4.699999999254942
       },
       "textureBytes": 3435184,
       "textures": 9,
@@ -867,11 +867,11 @@
     }
   ],
   "screenshots": {
-    "chase.jpg": "891439d220c3d355ad083cacb1c77b79c9be2109a97744e698c254d840c4f892",
-    "cockpit.jpg": "007793b62a053e1bdc18f3957f449396ba95988dfb1b20295bfd9f0704ce1ea6",
-    "map.jpg": "46eda1b810c092b82e289cfdbd31c5d6414b39b48f40a82aef78a9a9d55ad219",
-    "menu.jpg": "d95bebce3e0e0a45b494ea6f1923975fbf75180da6aab03a43e611a6b207ff90"
+    "chase.jpg": "127358e67eda615e30dd0b33f6b4f37a6f32fcaaa94b3127fca584d1ff1b218d",
+    "cockpit.jpg": "066d772834f082a067f7a76fbc53f8cdcf32498589c387453850911993bc886c",
+    "map.jpg": "94ed07f742e975c1855fd4bec6af1e8a994e0df089cf4210cb6ecbc3e30d3ae9",
+    "menu.jpg": "2233fc53c7f86661f7c5298dba574f65047b044382e2a1e10c33dc7ef9b1429a"
   },
   "status": "PASS",
-  "zipSha256": "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf"
+  "zipSha256": "8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05"
 }

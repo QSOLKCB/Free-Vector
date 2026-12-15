@@ -245,8 +245,17 @@ def verify_observatory(folder,digest,extended=False):
     verify_first_run(folder)
     verify_cpu(folder,extended)
     check_smoke(folder/'observatory',digest)
-    check_voyage(read(folder,'voyage'),digest)
-    check_voyage(read(folder,'cycles'),digest,3)
+    for name, count in [('voyage',1),('cycles',3)]:
+        before = read(folder/'first-run',name)['data']
+        after = read(folder,name)
+        check_voyage(after,digest,count)
+        # Only compare the input and simulation summaries. Driver timing,
+        # instantaneous mixer activity and browser resource use can vary.
+        current = after['data']
+        check(before['workload'] == current['workload']
+              and [t['summary'] for t in before['transitions']] ==
+                  [t['summary'] for t in current['transitions']],
+              'admitted endpoints changed with audio correction')
     host = check_measurements(folder/'performance')
     check_render(read(folder,'render'),host)
     from observatory_summary import report
