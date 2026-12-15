@@ -90,3 +90,9 @@ uv run --no-project python "$audit/check-continuity.py" --Free-Vector . \
 ```
 
 **Next action · owner decision pending.** Record Trent’s explicit acceptance of the exact reviewed head, tree and ZIP before implementing Batch A. Check the current conversation for new instructions. A separate owner decision is still required for any eventual release. Hardware qualification and the historical software performance failures remain open.
+
+## Owner clearance · 15 December 2026
+
+Trent answered **PASS** to the exact candidate, tree and ZIP in the foundation review. [The decision](../evidence/fv-007/baseline.json) supersedes the pending status above. The last private preflight commit was `6766594e1d36db0b29e56a80946118ad568c0837`, tree `6f90ab061b6ed94691ee63f244d8a32a99939e75`. Its Git bundle was restored into a repository containing only the merged history and the independent audit passed there. The authorisation covers implementation and draft PR review. Dedicated hardware qualification is still outstanding.
+
+Next implement the opt-in case ledger in the v3 command stream. Preserve legacy prefixes and protect reserved entries for cancellation, docking and return.

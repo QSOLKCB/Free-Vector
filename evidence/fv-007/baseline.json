@@ -1,0 +1,22 @@
+{
+  "milestone": "FV-007",
+  "baseline": "FV-006E",
+  "candidate": "9f419ff45b5d998ba045a753a4c1e71d342d5558",
+  "tree": "980a12089a8f2cfc8569e9f8bf38a7024d63b894",
+  "merged": "02da1c8bf4cb995db6d0abc456459e9f1c96cb10",
+  "zipSha256": "d61ae62a95b07cbf201d985514a17c233e6fa895aa8207d91b5cd58f32302c84",
+  "reviewSha256": "43d12b62708f3a44d4efb1a2835b4f077555baa6fe20ce5a831024bbf62e78bf",
+  "recordedTools": {
+    "package_offline.py": "06ae499189e4af470dc6c7af334b4816d72034f25e8c4ec30e188f6a57f18aa4",
+    "verify_evidence.py": "a239e1903aa0239f0dec24e1b9a427ae51e5f8d22b85130a0a57fbd5a93b6ae3"
+  },
+  "decision": "PASS",
+  "owner": "Trent Slade",
+  "date": "2026-12-15",
+  "scope": "Trent replied “PASS” to the exact candidate, tree and ZIP for progression to Corporate Sovereignty, Batches A–D. Draft review only. Merge, tags, release and FV-008 require further owner authorisation.",
+  "hardware": {
+    "gpu": "NOT RUN",
+    "peripherals": "NOT RUN",
+    "endurance": "NOT RUN"
+  }
+}
