@@ -11,7 +11,7 @@ const BACKUP=SLOT+'.backup';
 
 // Only the active flight can supply a docking action. Port menus can request
 // other transactions against the exact revision that priced the order.
-export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,seed,portKey,key}){
+export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,launchSovereign,seed,portKey,key}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
   const log=galacticLog(storage);
@@ -133,6 +133,15 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,s
     const {player,entries}=log.snapshot, ticket=log.ticket, surfaceOnly=!log.canStage;
     const away=!!player.jump&&(player.jump.system!=='reach'||!!player.jump.contract);
     stop=showPort(root,{
+      canCampaign:log.canCampaign,
+      sortie(options){
+        if(!active||busy||player!==log.snapshot.player)return;
+        if(!options.practice&&!log.canCampaign)
+          return show('campaign',to,'Journal near capacity. Keep room to return safely.');
+        boarding=options.practice?null:ticket;
+        try{launchSovereign(player,options);}
+        catch(error){boarding=null;show('campaign',to,error.message);}
+      },
       canJump:(to,booking)=>log.canJump(to,booking),
       jump(options){
         if(!active||busy||!player.jump)return;
@@ -145,7 +154,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,s
       selectTab:show,leave:back,download,restore,reset,backup,recover,
       original:log.snapshot.expansion?()=>download(true):null,
       perform(action,next,destination){
-        if(action.type==='flight'||action.type==='capitalFlight'||action.type==='jumpFlight')return;
+        if(action.type==='flight'||action.type==='capitalFlight'||action.type==='jumpFlight'||action.type==='campaignFlight')return;
         change(()=>log.commit(ticket,action),r=>show(next,destination,r.text),reason=>show(tab,to,reason));
       },
       patrol(scenario,difficulty){
@@ -164,12 +173,12 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,s
       }
     });
   }
-  function enter(message=''){
+  function enter(message='',tab='overview'){
     setScreen('port');
     active=true;
     boarding=null;
     root.replaceChildren();
-    change(()=>log.open(seed()),()=>show('overview',undefined,message),err=>recovery(err,()=>enter()));
+    change(()=>log.open(seed()),()=>show(tab,undefined,message),err=>recovery(err,()=>enter()));
   }
   function arrived(action){
     setScreen('port');
@@ -179,7 +188,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,s
     function save(){
       change(()=>log.commit(ticket,action),r=>{
         boarding=null;
-        show(action.type==='jumpFlight'?'jump':action.type==='capitalFlight'?'fleet':'overview',undefined,r.text);
+        show(action.type==='campaignFlight'?'campaign':action.type==='jumpFlight'?'jump':action.type==='capitalFlight'?'fleet':'overview',undefined,r.text);
       },err=>recovery('Arrival unsaved. '+err,save,true));
     }
     save();

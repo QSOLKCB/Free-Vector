@@ -4,6 +4,7 @@
 import {capitalPort,activeCapital,capacity} from './capital-ledger.js';
 import {capitalYard} from './capital-yard.js';
 import {SYSTEMS} from './stellar.js';
+import {campaignBoard} from './sovereign-board.js';
 import {jumpPanel,bindJump} from './jump-desk.js';
 import {industryPanel, industryCargo} from './industry-panel.js';
 import {HULLS as CAPITAL} from './capital-hulls.js';
@@ -249,7 +250,7 @@ function chart(p,to,systemWorld,surfaceOnly=false) {
 
 export function showPort(root,{
   player:p, tab='overview', to, message='', busy=false, volatile=false, surfaceOnly=false, canBookOrbit=true,
-  perform, patrol, jump, canJump, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N', key,
+  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N', key,
 }) {
   const world=WORLDS[p.world], relay=stationFor(world.id), orbit=!!p.berth;
   const layout=p.network&&networkFor(p.world,p.seed), from=departure(p), service=atRelay(p);
@@ -263,7 +264,8 @@ export function showPort(root,{
   const local=heavy?{...duty,log:TABS.log}:layout?{overview:TABS.overview,orbit:ORBIT_TAB,...base,
     ...(capitalPort(p)?duty:{}),
     ...(service?{}:{industry:['Industry','M3 19h18M4 16l1-9 6-4 8 3 2 8-6 2H4ZM5 7l8 3 6-4M13 10l2 6']})}:base;
-  const tabs=transitOnly?{...atlas,log:TABS.log}:layout?{...local,...atlas}:local;
+  const dockTabs=transitOnly?{...atlas,log:TABS.log}:layout?{...local,...atlas}:local;
+  const tabs={...dockTabs,campaign:['Campaign','M4 3h16v18l-8-5-8 5ZM7 8h10M7 12h6']};
   if(!Object.hasOwn(tabs,tab))tab=transitOnly?'jump':heavy?'fleet':'overview';
   const tradePorts=layout?exchanges(world.id):[];
   const ports=world.ports.map(id=>STATIONS[id]).concat(tradePorts);
@@ -529,8 +531,10 @@ export function showPort(root,{
   const industry=()=>industryPanel({p,key,to,prefs,root,button,select,selectTab,perform,metric,text,markets,surfaceOnly});
   const jumpSection=()=>jumpPanel({root,p,prefs,to,button,select,selectTab,perform,jump,canJump,
     canLaunch:!surfaceOnly,metric,text});
-  const sections={jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
+  const campaign=()=>campaignBoard({p,root,prefs,to,button,selectTab,perform,sortie,canCampaign,text,key,message,receipts});
+  const sections={campaign,jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
     orbit:()=>orbitPanel({p,prefs,to,button,select,selectTab,metric,surfaceOnly})};
+  if(tab!=='campaign')delete prefs.caseView;
   if(tab!=='orbit')delete prefs.focus;
   if(tab!=='shipyard')delete prefs.inspect;
   if(tab!=='outfit')delete prefs.item;
@@ -542,6 +546,7 @@ export function showPort(root,{
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
+    campaign:'Optional campaign · Save each operation on extraction. Keep trading between assignments.',
     jump:'Plot a route • Fly through the gate • Dock at the far station to save.',
     industry:'Explore without a flight contract. Dock to record extraction and keep your haul. Loose ore is lost on landing.',
     fleet:'Choose your ship. Press Map during the sortie for tactical orders and recovery guidance.',
@@ -566,7 +571,7 @@ export function showPort(root,{
       </div>
       ${button('exit','Menu',leave)}
     </div>
-    <div role="navigation" aria-label="Port services" class="pd-tabs${tabs.jump?' jump-tabs':''}${tabs.industry?' in-tabs':''}${heavy?' fy-active':capitalPort(p)?' fy-tabs':layout?' oc-tabs':''}" ${service||transitOnly||heavy?'style="grid-template-columns:repeat('+Object.keys(tabs).length+',1fr)"':''}>
+    <div role="navigation" aria-label="Port services" class="pd-tabs cs-tabs${tabs.jump?' jump-tabs':''}${tabs.industry?' in-tabs':''}${heavy?' fy-active':capitalPort(p)?' fy-tabs':layout?' oc-tabs':''}" data-count="${Object.keys(tabs).length}" style="--count:${Object.keys(tabs).length}">
       ${Object.entries(tabs).map(([id,[name,path]])=>`<button data-tab="${id}" id="port-tab-${id}" ${tab===id?'aria-current="page"':''} ${busy?'disabled':''}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</button>`).join('')}
     </div>
@@ -610,7 +615,7 @@ export function showPort(root,{
     const focus=last&&!last.disabled&&(!last.dataset.tab||tab===last.dataset.tab)?last:byId('tab-'+tab);
     focus.focus({preventScroll:true});
     root.scrollTop=prev&&focus===last?scroll:0;
-    if((tab==='industry'||tab==='jump')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
+    if((tab==='industry'||tab==='jump'||tab==='campaign')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
   } else {
     for(const el of root.querySelectorAll('select'))el.disabled=true;
   }

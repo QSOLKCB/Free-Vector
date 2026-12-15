@@ -3,6 +3,7 @@
 // the renderer compile these same full-size, ship-local plate triangles.
 import * as T from '../vendor/three/three.module.min.js';
 import {HULLS,segmentHit} from './capital-hulls.js';
+import {operationSector} from './sovereign-sector.js';
 import {createShip} from './ship.js';
 import {createSky} from './sky.js';
 import {createWorld} from './terrain.js';
@@ -236,7 +237,7 @@ export function createCapitalView(renderer,camera,glow){
     plume.add(mid,orient(dir),width*2.5,width*2.5,length,c,.32);
   };
 
-  let terrain,planet;
+  let terrain,planet,sector;
   function update(b,s,time,opts,hidden){
     let visual=actors.get(s);
     if(!visual){
@@ -324,7 +325,7 @@ export function createCapitalView(renderer,camera,glow){
     const follow=(p.hull==='fighter'?3.45:2.76)*size*.61/Math.tan(camera.fov*Math.PI/360);
     const offset=new V(0,follow*(p.hull==='fighter'?.258:.209),follow).applyQuaternion(camera.quaternion);
     const chase=camera.position.clone().add(offset).toArray();
-    const inside=cockpit||b.ships.some(s=>s!==p&&live(s)&&segmentHit(s,p.pos,chase,1));
+    const inside=cockpit||(b.assignment?.surface&&chase[1]<3)||b.ships.some(s=>s!==p&&live(s)&&segmentHit(s,p.pos,chase,1));
     if(!inside)camera.position.add(offset);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
@@ -365,11 +366,16 @@ export function createCapitalView(renderer,camera,glow){
       bands.add(p,camera.quaternion,31,31,31,0xffbf39);
       spark(p,72,0xffad3d);
     }
+    if(b.assignment){
+      sector??=operationSector(scene,b.assignment,planet,{metal,signal,plume,spark});
+      sector.draw(b.assignment,opts.reducedMotion?0:time,camera.position);
+    }
     for(const batch of pools)batch.end();
-    sky.update(camera,opts.quality,time,renderer,true,1,false,planet,undefined,true,terrain);
+    sky.update(camera,opts.quality,time,renderer,true,b.assignment?.surface?0:1,false,sector?.planet??planet,undefined,true,terrain);
     renderer.render(scene,camera);
   }
   function dispose(){
+    sector?.dispose();
     for(const visual of actors.values())visual.dispose();
     actors.clear();
     for(const batch of pools)batch.dispose();
