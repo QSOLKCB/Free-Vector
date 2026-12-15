@@ -1,0 +1,873 @@
+{
+  "format": "fv-010.professions.v1",
+  "status": "PASS",
+  "hz": 120,
+  "seed": 49619,
+  "scope": "Three isolated test pilots. The heavy uses the accelerated Capital Fleet transaction fixture.",
+  "paths": [
+    {
+      "name": "freight",
+      "before": {
+        "rev": 0,
+        "credits": 2500,
+        "station": "pad",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "160a4eca5fe735527589dda9f1c752882ac4258788e23b10cf3be59fa510b4bc"
+      },
+      "after": {
+        "rev": 4,
+        "credits": 5164,
+        "station": "outpost",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "c0b57f8858dc97077fd2918d01c3da4100e4a27bfcf8b4b91df954dea811f360"
+      },
+      "observation": {
+        "sealed": 4,
+        "freight": 1880,
+        "margin": 784
+      },
+      "receipts": [
+        {
+          "id": "001b001b001b001b001b001b001b001b/1",
+          "action": {
+            "id": "job:v1/49619/pad/0/courier/outpost",
+            "type": "accept"
+          },
+          "text": "Priority freight booked for Meridian.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/2",
+          "action": {
+            "good": "machinery",
+            "qty": 2,
+            "type": "buy"
+          },
+          "text": "Bought 2 Machine Parts for 206 cr.",
+          "delta": -206
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/3",
+          "action": {
+            "ammo": [
+              0,
+              0,
+              0,
+              0,
+              30,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hp": 100,
+            "kills": 0,
+            "lost": false,
+            "proof": "job:v1/49619/pad/0/courier/outpost",
+            "ticks": 1587,
+            "to": "outpost",
+            "type": "flight"
+          },
+          "text": "Priority freight complete · +1880 cr · Union Freight +8.",
+          "delta": 1880
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/4",
+          "action": {
+            "good": "machinery",
+            "qty": 2,
+            "type": "sell"
+          },
+          "text": "Sold 2 Machine Parts for 990 cr.",
+          "delta": 990
+        }
+      ]
+    },
+    {
+      "name": "bounties",
+      "before": {
+        "rev": 4,
+        "credits": 5164,
+        "station": "outpost",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "c0b57f8858dc97077fd2918d01c3da4100e4a27bfcf8b4b91df954dea811f360"
+      },
+      "after": {
+        "rev": 5,
+        "credits": 6064,
+        "station": "pad",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "632a3f7cf50d31f410d473cdcab7ab50ad208f65e1493b1782087a414c9b2574"
+      },
+      "observation": {
+        "bounties": [
+          "v1/4/bounty/wing:v1:49619/iron/1/D0",
+          "v1/4/bounty/wing:v1:49619/iron/2/D0"
+        ],
+        "kills": 2,
+        "paid": 900
+      },
+      "receipts": [
+        {
+          "id": "001b001b001b001b001b001b001b001b/5",
+          "action": {
+            "ammo": [
+              0,
+              0,
+              0,
+              0,
+              30,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "events": [
+              {
+                "kind": "bounty",
+                "id": "v1/4/bounty/wing:v1:49619/iron/1/D0"
+              },
+              {
+                "kind": "bounty",
+                "id": "v1/4/bounty/wing:v1:49619/iron/2/D0"
+              }
+            ],
+            "hp": 100,
+            "kills": 2,
+            "lost": false,
+            "proof": null,
+            "ticks": 1587,
+            "to": "pad",
+            "type": "flight"
+          },
+          "text": "Docked at Courier Deck. +900 cr · Union Freight +2.",
+          "delta": 900
+        }
+      ]
+    },
+    {
+      "name": "mining",
+      "before": {
+        "rev": 5,
+        "credits": 6064,
+        "station": "pad",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "632a3f7cf50d31f410d473cdcab7ab50ad208f65e1493b1782087a414c9b2574"
+      },
+      "after": {
+        "rev": 11,
+        "credits": 2414,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "7fb1c29d6fa7813b3e0391002e9e4c253769af431165af106b6220438c49c39b"
+      },
+      "observation": {
+        "tape": "evidence/fv-006d/voyage/voyage.json",
+        "sha256": "e915731b0e23d6f91bac284d08848d7ee7b8570b3a086671467a4e563492fd58",
+        "lot": {
+          "id": "rock:v1/cinder/49619/11/-1/-1",
+          "cut": 9,
+          "taken": 9
+        }
+      },
+      "receipts": [
+        {
+          "id": "001b001b001b001b001b001b001b001b/6",
+          "action": {
+            "type": "charter"
+          },
+          "text": "Orbital network charter v1 · 14 commercial berths connected.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/7",
+          "action": {
+            "type": "industry"
+          },
+          "text": "Industrial charter v1 · seven worlds and seven belts open for prospecting.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/8",
+          "action": {
+            "id": "cutter",
+            "type": "equip"
+          },
+          "text": "Field cutter installed.",
+          "delta": -400
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/9",
+          "action": {
+            "id": "analyser",
+            "type": "equip"
+          },
+          "text": "Assay lens installed.",
+          "delta": -950
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/10",
+          "action": {
+            "id": "collector",
+            "type": "equip"
+          },
+          "text": "Collector drone installed.",
+          "delta": -2300
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/11",
+          "action": {
+            "ammo": [
+              0,
+              0,
+              0,
+              0,
+              30,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hp": 100,
+            "kills": 0,
+            "lost": false,
+            "mining": {
+              "rev": 10,
+              "vessel": "airframe:v2/0",
+              "lots": [
+                {
+                  "id": "rock:v1/cinder/49619/11/-1/-1",
+                  "cut": 9,
+                  "taken": 9
+                }
+              ]
+            },
+            "outpost": "cinderEast",
+            "proof": null,
+            "ticks": 13629,
+            "to": "cinderEast",
+            "type": "flight"
+          },
+          "text": "Docked at Sawtooth Yards. Recovered 9 units · 0 left in the field.",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "name": "production",
+      "before": {
+        "rev": 11,
+        "credits": 2414,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "7fb1c29d6fa7813b3e0391002e9e4c253769af431165af106b6220438c49c39b"
+      },
+      "after": {
+        "rev": 15,
+        "credits": 2888,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "577645af2756d6f16dcac43a982cd8d94b37d879815769151f0f254e949f4e9a"
+      },
+      "observation": {
+        "used": {
+          "iron": 2
+        },
+        "made": {
+          "steel": 1
+        },
+        "hold": {
+          "iron": 7
+        },
+        "sale": 578
+      },
+      "receipts": [
+        {
+          "id": "001b001b001b001b001b001b001b001b/12",
+          "action": {
+            "good": "steel",
+            "type": "process"
+          },
+          "text": "Started Vacuum steel · 64 cr.",
+          "delta": -64
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/13",
+          "action": {
+            "type": "shift"
+          },
+          "text": "Expedited shift · 40 cr · industrial day 2.",
+          "delta": -40
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/14",
+          "action": {
+            "id": "batch:v1/49619/11/cinderEast/steel",
+            "type": "collect"
+          },
+          "text": "Collected 1 Vacuum steel.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/15",
+          "action": {
+            "good": "steel",
+            "qty": 1,
+            "type": "deliver"
+          },
+          "text": "Sold 1 Vacuum steel · +578 cr.",
+          "delta": 578
+        }
+      ]
+    },
+    {
+      "name": "convoy",
+      "before": {
+        "rev": 15,
+        "credits": 2888,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "577645af2756d6f16dcac43a982cd8d94b37d879815769151f0f254e949f4e9a"
+      },
+      "after": {
+        "rev": 17,
+        "credits": 3418,
+        "station": "cinderEast",
+        "system": "lyra",
+        "vessel": "airframe:v2/0",
+        "sha256": "011d891f5ad7d7c0f30844ee830ebc8508871cb81f6969148121619e14c228ba"
+      },
+      "observation": {
+        "shipment": {
+          "id": "consignment:v1/49619/3/reach/lyra/alloys",
+          "from": "reach",
+          "to": "lyra",
+          "good": "alloys",
+          "qty": 2,
+          "value": 260
+        },
+        "contacts": 3,
+        "fee": 40,
+        "discoveries": [
+          "survey:v1/lyra/wreck"
+        ],
+        "net": 530,
+        "escort": 460
+      },
+      "receipts": [
+        {
+          "id": "001b001b001b001b001b001b001b001b/16",
+          "action": {
+            "type": "jumpCharter"
+          },
+          "text": "Jump charter signed · Reach, Lyra and Veil connected.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/17",
+          "action": {
+            "receipt": {
+              "version": 1,
+              "rev": 16,
+              "from": "reach",
+              "to": "lyra",
+              "vessel": "airframe:v2/0",
+              "hp": 100,
+              "discoveries": [
+                "survey:v1/lyra/wreck"
+              ],
+              "escort": true,
+              "convoyLost": false,
+              "contract": null,
+              "difficulty": "frontier",
+              "gate": "jump:v1/reach/lyra",
+              "exit": "jump:v1/lyra/reach",
+              "berth": "lyraSpindle",
+              "samples": {
+                "launch": {
+                  "tick": 0,
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "discoveries": [
+                  {
+                    "tick": 3936,
+                    "pos": [
+                      -2180.8388261607206,
+                      462.6021752462134,
+                      -2319.9848814586653
+                    ]
+                  }
+                ],
+                "guard": [
+                  {
+                    "tick": 2446,
+                    "pos": [
+                      -24.62964028094014,
+                      5.224469150502454,
+                      -4324.739313294755
+                    ],
+                    "q": [
+                      0.12895922120032047,
+                      0.9530935452255506,
+                      0,
+                      0.27382880293497
+                    ]
+                  },
+                  {
+                    "tick": 2482,
+                    "pos": [
+                      -75.55502431258287,
+                      16.026823339032745,
+                      -4275.698196018037
+                    ],
+                    "q": [
+                      0.189757388180521,
+                      0.8945705442795991,
+                      0,
+                      0.40464265091338186
+                    ]
+                  },
+                  {
+                    "tick": 2518,
+                    "pos": [
+                      -127.68034540373338,
+                      27.08370963109499,
+                      -4227.276133209131
+                    ],
+                    "q": [
+                      0.189757388180521,
+                      0.8945705442795991,
+                      0,
+                      0.40464265091338186
+                    ]
+                  }
+                ],
+                "clear": {
+                  "tick": 235,
+                  "pos": [
+                    0,
+                    0,
+                    -601.4097222222221
+                  ]
+                },
+                "gate": {
+                  "tick": 1938,
+                  "pos": [
+                    0,
+                    0,
+                    -5000.826388888879
+                  ],
+                  "previous": [
+                    0,
+                    0,
+                    -4998.243055555546
+                  ],
+                  "vel": [
+                    0,
+                    0,
+                    -310
+                  ],
+                  "q": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "fuel": 100
+                },
+                "exit": {
+                  "tick": 2118,
+                  "pos": [
+                    -1.012034507616216e-16,
+                    0,
+                    -4999.173611111121
+                  ],
+                  "vel": [
+                    -3.7964050773567946e-14,
+                    0,
+                    310
+                  ],
+                  "q": [
+                    0,
+                    1,
+                    0,
+                    6.123233995736766e-17
+                  ],
+                  "fuel": 100
+                },
+                "released": {
+                  "tick": 2405,
+                  "pos": [
+                    -7.109337080293086e-16,
+                    0,
+                    -4397.673611111206
+                  ]
+                },
+                "dock": {
+                  "tick": 6001,
+                  "pos": [
+                    -2.7488222301556022,
+                    0.5830835033663387,
+                    0.1417756934023715
+                  ],
+                  "previous": [
+                    -2.757128703083141,
+                    0.5848454824721803,
+                    -1.066527804226258
+                  ],
+                  "vel": [
+                    0.996776751304612,
+                    -0.2114374927009779,
+                    144.99641971543554
+                  ],
+                  "q": [
+                    -0.20750292744746449,
+                    -0.9782280865380474,
+                    0,
+                    0.0035136603198099407
+                  ],
+                  "fuel": 100
+                }
+              }
+            },
+            "rev": 16,
+            "type": "jumpFlight"
+          },
+          "text": "Spindle Refinery · moored · toll 40 cr · 1 new finds · convoy safe · +570 cr.",
+          "delta": 530
+        }
+      ]
+    },
+    {
+      "name": "interstellar",
+      "before": {
+        "rev": 17,
+        "credits": 3418,
+        "station": "cinderEast",
+        "system": "lyra",
+        "vessel": "airframe:v2/0",
+        "sha256": "011d891f5ad7d7c0f30844ee830ebc8508871cb81f6969148121619e14c228ba"
+      },
+      "after": {
+        "rev": 21,
+        "credits": 4898,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "76851d8c6122a7ccc6596f98735ef92b682d1a9d7119b8b480eacce0e2c4c1df"
+      },
+      "observation": {
+        "good": "fuel",
+        "units": 4,
+        "reward": 1480
+      },
+      "receipts": [
+        {
+          "id": "001b001b001b001b001b001b001b001b/18",
+          "action": {
+            "id": "manifest:v1/49619/17/lyra/reach/freight",
+            "type": "jumpBook"
+          },
+          "text": "Sealed Fuel Cells · bound for Sawtooth Yards.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/19",
+          "action": {
+            "type": "jumpCancel"
+          },
+          "text": "Booking cancelled · goods and funds returned.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/20",
+          "action": {
+            "id": "manifest:v1/49619/19/lyra/reach/freight",
+            "type": "jumpBook"
+          },
+          "text": "Sealed Fuel Cells · bound for Sawtooth Yards.",
+          "delta": 0
+        },
+        {
+          "id": "001b001b001b001b001b001b001b001b/21",
+          "action": {
+            "receipt": {
+              "version": 1,
+              "rev": 20,
+              "from": "lyra",
+              "to": "reach",
+              "vessel": "airframe:v2/0",
+              "hp": 100,
+              "discoveries": [],
+              "escort": false,
+              "convoyLost": false,
+              "contract": "manifest:v1/49619/19/lyra/reach/freight",
+              "difficulty": "peaceful",
+              "gate": "jump:v1/lyra/reach",
+              "exit": "jump:v1/reach/lyra",
+              "berth": "cinderEast",
+              "samples": {
+                "launch": {
+                  "tick": 0,
+                  "pos": [
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                "discoveries": [],
+                "clear": {
+                  "tick": 235,
+                  "pos": [
+                    0,
+                    0,
+                    -601.4097222222221
+                  ]
+                },
+                "gate": {
+                  "tick": 1938,
+                  "pos": [
+                    0,
+                    0,
+                    -5000.826388888879
+                  ],
+                  "previous": [
+                    0,
+                    0,
+                    -4998.243055555546
+                  ],
+                  "vel": [
+                    0,
+                    0,
+                    -310
+                  ],
+                  "q": [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "fuel": 100
+                },
+                "exit": {
+                  "tick": 2118,
+                  "pos": [
+                    -1.012034507616216e-16,
+                    0,
+                    -4999.173611111121
+                  ],
+                  "vel": [
+                    -3.7964050773567946e-14,
+                    0,
+                    310
+                  ],
+                  "q": [
+                    0,
+                    1,
+                    0,
+                    6.123233995736766e-17
+                  ],
+                  "fuel": 100
+                },
+                "released": {
+                  "tick": 2405,
+                  "pos": [
+                    -7.109337080293086e-16,
+                    0,
+                    -4397.673611111206
+                  ]
+                },
+                "dock": {
+                  "tick": 6036,
+                  "pos": [
+                    -5.2985249407015443e-17,
+                    0,
+                    1.0784722222673568
+                  ],
+                  "previous": [
+                    -5.314574173088208e-17,
+                    0,
+                    -0.12986111106597642
+                  ],
+                  "vel": [
+                    1.925907886399629e-17,
+                    0,
+                    145
+                  ],
+                  "q": [
+                    0,
+                    1,
+                    0,
+                    6.123233995736766e-17
+                  ],
+                  "fuel": 100
+                }
+              }
+            },
+            "rev": 20,
+            "type": "jumpFlight"
+          },
+          "text": "Sawtooth Yards · moored · toll 0 cr · 0 new finds · Sealed Fuel Cells delivered · +1480 cr.",
+          "delta": 1480
+        }
+      ]
+    },
+    {
+      "name": "survey",
+      "before": {
+        "rev": 0,
+        "credits": 2500,
+        "station": "pad",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "4f95a21d0eda7856e0630e004a142a19ba7d82348d56cb8c8ea3652cec15eca2"
+      },
+      "after": {
+        "rev": 2,
+        "credits": 4650,
+        "station": "magma",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "9e4ce6b2c41fe4cabdbc956e8709101f18db91b2685eac63a500c20a0ff59398"
+      },
+      "observation": {
+        "beacon": "job:v1/49619/pad/0/survey/magma",
+        "reward": 2150
+      },
+      "receipts": [
+        {
+          "id": "001a001a001a001a001a001a001a001a/1",
+          "action": {
+            "id": "job:v1/49619/pad/0/survey/magma",
+            "type": "accept"
+          },
+          "text": "Chart the approach booked for Cinder Watch.",
+          "delta": 0
+        },
+        {
+          "id": "001a001a001a001a001a001a001a001a/2",
+          "action": {
+            "ammo": [
+              0,
+              0,
+              0,
+              0,
+              30,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hp": 100,
+            "kills": 0,
+            "lost": false,
+            "proof": "job:v1/49619/pad/0/survey/magma",
+            "ticks": 7731,
+            "to": "magma",
+            "type": "flight"
+          },
+          "text": "Chart the approach complete · +2150 cr · Union Freight +8.",
+          "delta": 2150
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "before": {
+        "rev": 373,
+        "credits": 403725,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "b64feb77012b50e7b6c74e05cb8042dc838fc383cd2a948cad512d2e53f00c49"
+      },
+      "after": {
+        "rev": 376,
+        "credits": 203725,
+        "station": "cinderEast",
+        "system": "reach",
+        "vessel": "airframe:v2/0",
+        "sha256": "e1837396a0d82e1750e34cbb809199102659df1479c6dae4aa8adcd7f76ce7e3"
+      },
+      "observation": {
+        "fundedFixture": "evidence/fv-006c/voyages/funded.json",
+        "serial": "capital:v1/374",
+        "dock": "slip/cinderEast",
+        "ticks": 1608
+      },
+      "receipts": [
+        {
+          "id": "9e03231d327cff9a1ec8d74103d8c801/374",
+          "action": {
+            "id": "longhaul",
+            "type": "capitalBuy"
+          },
+          "text": "Purchased and boarded Longhaul · 200000 cr.",
+          "delta": -200000
+        },
+        {
+          "id": "9e03231d327cff9a1ec8d74103d8c801/375",
+          "action": {
+            "difficulty": "peaceful",
+            "diverted": false,
+            "dock": "slip/cinderEast",
+            "escort": false,
+            "hp": 500,
+            "kills": 0,
+            "rev": 374,
+            "salvage": [],
+            "scenario": "assault",
+            "station": "cinderEast",
+            "ticks": 1608,
+            "type": "capitalFlight",
+            "vessel": "capital:v1/374"
+          },
+          "text": "Fleet return · 0 recoveries · +0 cr.",
+          "delta": 0
+        },
+        {
+          "id": "9e03231d327cff9a1ec8d74103d8c801/376",
+          "action": {
+            "id": "airframe:v2/0",
+            "type": "capitalBoard"
+          },
+          "text": "Returned to your regular ship. Heavy hull moored.",
+          "delta": 0
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 A recording covers one fixed configuration, including any workload changes within the run. The game exports `free-vector.observatory.telemetry.v1`. Its browser-only report describes the observed flight. The local qualification runner binds that report to an exact source, package and host and checks hardware identity and duration separately. A successful software-rendered run cannot certify a physical GPU.
 
+The release comparison uses the accepted FV-009 offline ZIP as the Living reference and FV-010 as the candidate. The historic FV-008 to FV-009 comparisons retain their own report names, dashboard and measurements. An archived report is selected by its candidate ZIP digest. Trial labels alone cannot reclassify a new capture.
+
 ## Clock, frame pacing and completion
 
 The first requestAnimationFrame (RAF) timestamp starts warm-up. The first callback at or after the requested warm-up becomes the measurement anchor. Its ticks belong to `warmupTicks`. Every subsequent callback contributes one complete interval in milliseconds and the actual tick count since the previous callback. Measurement includes the entire first interval reaching or exceeding the requested duration. A slow frame at the end still counts. Browser RAF intervals describe delivered frame opportunities, with no claim about panel scanout or input-to-photon delay.

@@ -1,5 +1,11 @@
 # The Universal Pilot · controller guide
 
+## First flight · v1.0.0 candidate
+
+From **Training academy**, move to **First flight guide** and confirm. Use the shoulders to change topic or move focus to a tab with the D-pad and confirm. Back returns to Training. During ordinary flight, pause and choose the same guide. Back returns to the paused flight. Choose **Resume** when ready. A career pause explains which checkpoint survives if you discard the flight.
+
+Use [the physical input checklist](OBSERVATORY-HARDWARE.md#human-controller-record) to record a controller, keyboard and mouse or a mixed rig. The [offline guide check](../evidence/fv-010/first-flight.json) injected a standard pad. No physical response time or mapping coverage follows from it.
+
 ## The Flight Observatory · v0.9.0
 
 Use the same menu controls to reach **Observatory** on the title screen. Move up or down between fields and left or right to change a selection. Confirm toggles a checkbox or presses a button. Keyboard users can use Tab, arrows and Enter. Back stops a recording or returns to the title. Export before leaving. The selected test tape owns the aircraft. Live steering cannot perturb the recording.
