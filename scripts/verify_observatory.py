@@ -12,12 +12,18 @@ from verify_observatory_cpu import verify_cpu
 
 # These are the actual measurement inputs. The final detached receipts include
 # the completed evidence tree and MUST reproduce exactly the same ZIP and runtime.
-BUILD = dict(commit='82406aaa1ff4aa83b16fe71b368ff2cb154acc38',
+FIRST = dict(commit='82406aaa1ff4aa83b16fe71b368ff2cb154acc38',
              tree='f8b452d1fd046e015e08c389d789d5c891d97f6a',
              zipSha256='509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf',
              runtimeSource='df6cc01f12ba3303fc0fd30ee3b16dc55da62f558f69a230dfd170a3aa56aca4',
              development=False)
-LAB_MANIFEST = 'a961cd8dc2aae2e97ff1c62cc360470c7b49dc33e0884a214ff88324432e1b91'
+FIRST_MANIFEST = 'a961cd8dc2aae2e97ff1c62cc360470c7b49dc33e0884a214ff88324432e1b91'
+BUILD = dict(commit='35b6e53499ef69dbfdadfa2b4887facb1ba3942b',
+             tree='08575600a56843905b4365b8a4f3a74cc8ac9b8f',
+             zipSha256='8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05',
+             runtimeSource='a7ad081faae4caa7da6effe3db6011b93ee5443ce10b7bb841c6808bfd32e90d',
+             development=False)
+LAB_MANIFEST = 'dd5f2afc8aa5fbbd01108553734ecdb7407abce6784d1779f35c27e9752638d6'
 CASES = ('atmosphere','fleet')
 
 
@@ -30,6 +36,9 @@ def check_smoke(folder, digest):
           and r['stopped'] is True and r['visibility'] == 'synthetic visibilitychange'
           and r['restarted'] is True and r['contextLoss'] == 'WEBGL_lose_context and reload'
           and 'swiftshader' in r['renderer'].lower(), 'offline controls and recovery')
+    if digest == BUILD['zipSha256']:
+        check(r.get('mixerLimits') == dict(retro=6, classic=10, high=13, ultra=16)
+              and r.get('restoredLimit') == 10, 'recording or retained audio budget')
     check(set(r['screenshots']) == {'live.png','comparison.png','recovery.png'}
           and all(sha(folder/key) == checksum for key, checksum in r['screenshots'].items()),
           'recording desk screenshots')
@@ -80,6 +89,9 @@ def check_voyage(v, digest, cycles=1):
                   and r['arrival'] == 0 and r['credits'] == r['departureCredits'] + r['sale'], 'voyage custody')
         else:
             check(plan['settlement'] is None, 'unexpected payment')
+    expected_limit = 13 if digest == FIRST['zipSha256'] else 6
+    check(all(point['audio']['backgroundLimit'] == expected_limit
+              for point in [*v['checkpoints'], *v['markers']]), 'wrong tier across transitions')
     if cycles == 3:
         # Compare the identical atmospheric endpoint after each warm circuit.
         # Absolute GL handle counts include the probe's own creation boundary.
@@ -103,10 +115,10 @@ def valid_ms(ms):
     return type(ms) in (float,int) and math.isfinite(ms) and ms > 0
 
 
-def check_render(record, host):
+def check_render(record, host, build=BUILD):
     check(record['schema'] == 'free-vector.observatory.render.v1' and record['status'] == 'COMPLETE'
           and record['browserSha256'] == host['executableSha256']
-          and record['packages'] == {'FV-008':BASELINE['zipSha256'],'FV-009':BUILD['zipSha256']}
+          and record['packages'] == {'FV-008':BASELINE['zipSha256'],'FV-009':build['zipSha256']}
           and len(record['runs']) == 6, 'fixed-frame diagnostic binding')
     for i, run in enumerate(record['runs']):
         trial = i//2+1
@@ -128,7 +140,7 @@ def check_render(record, host):
                   'unsupported timer promoted')
 
 
-def check_stages(folder, run):
+def check_stages(folder, run, build):
     # The original stage reports use local indices. Reconstruct every byte
     # from the combined folder rather than retaining duplicate trial payloads.
     from contextlib import redirect_stdout
@@ -143,7 +155,7 @@ def check_stages(folder, run):
     for session,name in zip(run['sessions'],groups,strict=True):
         stage = load(stages/(name+'.json'))
         sums = stages/(name+'.sha256')
-        check(stage['complete'] is True and stage['source'] == BUILD and stage['host'] == run['host']
+        check(stage['complete'] is True and stage['source'] == build and stage['host'] == run['host']
               and session == dict(started=stage['started'],ended=stage['ended'],manifest=sha(sums)),
               'stage provenance')
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
@@ -158,19 +170,19 @@ def check_stages(folder, run):
     check(offset == len(run['jobs']), 'incomplete stage series')
 
 
-def check_measurements(folder):
+def check_measurements(folder, build=BUILD, expected_manifest=LAB_MANIFEST):
     sums = folder/'SHA256SUMS'
-    check(sha(sums) == LAB_MANIFEST and manifest(folder) == sums.read_bytes(), 'portable manifest')
+    check(sha(sums) == expected_manifest and manifest(folder) == sums.read_bytes(), 'portable manifest')
     run = load(folder/'run.json')
     host = run['host']
-    check(run['complete'] is True and run['source'] == BUILD and host['mode'] == 'swiftshader'
+    check(run['complete'] is True and run['source'] == build and host['mode'] == 'swiftshader'
           and host['browser'] == '151.0.7922.34' and host['bun'] == '1.4.5'
           and host['viewport'] == SIZE and host['dpr'] == 1 and host['adaptive'] is False,
           'software source, identity or completion')
     expected = []
     for n in (1,2,3):
-        for build in (['FV-008','FV-009'] if n%2 else ['FV-009','FV-008']):
-            expected.append(case('comparison','living',n,detail='legacy',build=build))
+        for edition in (['FV-008','FV-009'] if n%2 else ['FV-009','FV-008']):
+            expected.append(case('comparison','living',n,detail='legacy',build=edition))
         for detail in (['minimal','full'] if n%2 else ['full','minimal']):
             expected.append(case('comparison','atmosphere',n,detail=detail))
     expected += [case('hardware', name) for name in WORKLOADS]
@@ -181,7 +193,7 @@ def check_measurements(folder):
     for i, session in enumerate(run['sessions']):
         check((not i or run['sessions'][i-1]['ended'] <= session['started'])
               and session['started'] < session['ended'], 'concurrent measurements')
-    check_stages(folder,run)
+    check_stages(folder,run,build)
     records = reports(folder,run)
     for i, job in enumerate(expected):
         trial = load(folder/result_path(i))
@@ -205,8 +217,32 @@ def check_measurements(folder):
     return host
 
 
+def verify_first_run(folder):
+    # Permanently preserve both reviewed counterexamples, including incorrect
+    # mixer observations. The old reports have no authority over the retest.
+    first = folder/'first-run'
+    records = folder/'review-corrections'
+    check(sha(records/'FV-009-Review.json') == 'd701c223df0125146202dd10b7287d9f13ad2637275aab65f6ade8f592ee9ce9'
+          and sha(records/'FV-009-Reproduction.json') == '5f1c2b715d0e428032e0c2e8b588f091825445758680388d19354d9294c2215e'
+          and sha(records/'FV-009-Hosted.json') == 'c56d74e3681ccde0b0ab49b87e9625033cc98d315cef2fb119fdc72b94035a35',
+          'first checkout receipts')
+    original = read(records,'FV-009-Review')
+    files = {p.relative_to(first).as_posix():sha(p) for p in first.rglob('*') if p.is_file()}
+    digest = FIRST['zipSha256']
+    check(original['extended'] and original['zipSha256'] == digest
+          and original['commit'] == '790355dd0b1f01171d09fc3ebd41ab4384ced4c0'
+          and original['tree'] == 'fb37034c558c8b8bb334b023cefad9d4144be4fe'
+          and original['evidence'] == files and len(files) == 119, 'first checkout evidence changed')
+    check_smoke(first/'observatory', digest)
+    check_voyage(read(first,'voyage'), digest)
+    check_voyage(read(first,'cycles'), digest, 3)
+    host = check_measurements(first/'performance',FIRST,FIRST_MANIFEST)
+    check_render(read(first,'render'), host, FIRST)
+
+
 def verify_observatory(folder,digest,extended=False):
     check(BUILD['zipSha256'] == digest and runtime() == BUILD['runtimeSource'], 'measured package or runtime changed')
+    verify_first_run(folder)
     verify_cpu(folder,extended)
     check_smoke(folder/'observatory',digest)
     check_voyage(read(folder,'voyage'),digest)

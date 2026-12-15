@@ -23,6 +23,8 @@ The desk deliberately uses a fixed 62° field of view, full render scale, nomina
 | High | 1080 | Reference lighting, full-frame grading and bloom |
 | Ultra | 1800 | Higher scene budgets. On a 1080p display at DPR 1 this still uses a 1080p buffer |
 
+With sound active the desk uses that recording’s background voice budget, even when the saved flight tier differs. Stopping restores the saved setting. Use the desk’s sound selector before recording. Switching the global mute during a trial interrupts it.
+
 The desk suggests a tier only after comparing all four on one plan for at least 15 seconds each. It looks for a 60 FPS mean and P95 at or below 16.67 ms. Repeat the demanding terrain and fleet workloads before adopting a choice manually. A profile that works for one plan may fail on another. We have no measured physical hardware recommendation yet. Dynamic resolution could make identical traces render different workloads. This candidate keeps automatic changes disabled and exposes the actual resolution in each record.
 
 ## Two clocks and one simulation

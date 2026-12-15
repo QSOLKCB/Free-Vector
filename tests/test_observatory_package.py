@@ -11,10 +11,13 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from qualify_observatory import FOLDER
 from verify_observatory import (BUILD, check_measurements, check_render, check_smoke,
-                                 check_voyage, read, runtime)
+                                 check_voyage, read, runtime, verify_first_run)
 
 
 class PackageObservatory(unittest.TestCase):
+    def test_first_checkout_retains_problem_and_all_seals(self):
+        verify_first_run(FOLDER)
+
     def test_recorded_identity_and_series_boundary(self):
         self.assertEqual(runtime(), BUILD['runtimeSource'])
         original = FOLDER/'performance'
@@ -59,6 +62,20 @@ class PackageObservatory(unittest.TestCase):
             test['checkpoints'][28]['draw'][key] += 1
             with self.subTest(key=key), self.assertRaisesRegex(ValueError,'resource growth'):
                 check_voyage(test,BUILD['zipSha256'],3)
+
+    def test_swapping_a_saved_mixer_for_a_flight_tier_is_detected(self):
+        record = read(FOLDER,'voyage')
+        record['checkpoints'][5]['audio']['backgroundLimit'] = 13
+        with self.assertRaisesRegex(ValueError,'tier across transitions'):
+            check_voyage(record,BUILD['zipSha256'])
+        with TemporaryDirectory() as tmp:
+            copy = Path(tmp)/'smoke'
+            shutil.copytree(FOLDER/'observatory',copy)
+            r = read(copy,'report')
+            r['mixerLimits']['ultra'] = 6
+            (copy/'report.json').write_text(json.dumps(r))
+            with self.assertRaisesRegex(ValueError,'audio budget'):
+                check_smoke(copy, BUILD['zipSha256'])
 
     def test_one_second_probe_has_no_authority(self):
         path = FOLDER/'observatory'

@@ -59,7 +59,7 @@ The same run can be obtained in one invocation with `--suite full --baseline "$B
 
 ## Reproduce the software observations
 
-For the exact 68-capture schedule use the setup through the definition of `observe` above on a fresh output path. The archived four groups ran on the clean measurement checkout `82406aaa1ff4aa83b16fe71b368ff2cb154acc38`. The final checkout includes the same runtime and ZIP plus the diagnostic and verification scripts. Use the actual checkout identity in every new record. A matching schedule cannot reproduce host timings exactly.
+For the exact 68-capture schedule use the setup through the definition of `observe` above on a fresh output path. The corrected four groups ran on the clean measurement checkout `35b6e53499ef69dbfdadfa2b4887facb1ba3942b`. The earlier measurements at `82406aaa1ff4aa83b16fe71b368ff2cb154acc38` had a different ZIP and a saved-tier audio defect. Keep them separate. The final checkout includes the same runtime and ZIP plus the diagnostic and verification scripts. Use the actual checkout identity in every new record. A matching schedule cannot reproduce host timings exactly.
 
 ```bash
 capture_series() {

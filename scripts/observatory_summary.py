@@ -31,6 +31,8 @@ def report(folder):
              'Each recording requests two seconds of warm-up followed by fifteen seconds of measurement. '
              'Every interval counts through the first callback at or beyond the cutoff. '
              'See [the reports and raw observations](performance/) for the full precision and per-trial SHA-256 values.', '',
+             'Each non-legacy capture verifies the measured background voice limit for its tier. '
+             'See the [superseded series](first-run/MEASUREMENTS.md) for the earlier mixer defect.', '',
              '## Three independent pairs per comparison','',
              '| Flight | Build | Instrumentation | Run 1 FPS | Run 2 | Run 3 | Mean | Median |',
              '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |']
