@@ -1,3 +1,4 @@
+import {createObservatory} from './observatory-session.js';
 import {screening,showcaseMenu} from './showcase-screen.js';
 import {campaignStatus} from './sovereignty.js';
 import {OPERATIONS as CASES} from './sovereign-story.js';
@@ -98,7 +99,7 @@ function setScreen(next) {
   notice();
   $('home').hidden=next!=='home';
   $('port').hidden=next!=='port';
-  $('overlay').hidden=['port','home','flying','photo'].includes(next);
+  $('overlay').hidden=['port','home','flying','photo','observatory'].includes(next);
   $('config').hidden=next!=='settings';
   $('hud').hidden=next==='flying'?hudHidden:next!=='map';
   controls.setPlaying(next==='flying',!!(battle||passage||campaign),!campaign&&!passage&&!battle&&!!game.prospect);
@@ -125,7 +126,10 @@ function hush(){
 // Music starts on a pilot gesture to respect browser autoplay policies.
 document.addEventListener('pointerdown',titleMusic);
 document.addEventListener('keydown',titleMusic);
-window.addEventListener('blur',hush);
+window.addEventListener('blur',()=>{
+  if(screen==='observatory')lab.fail('Recording lost focus');
+  hush();
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();});
 function panel(next,kicker,title,brief,actions,guide=[]) {
   setScreen(next);
@@ -753,6 +757,10 @@ function fleetMap(){
   tactical.map(battle);
 }
 function action(name){
+  if(screen==='observatory'){
+    if(name==='pause'||name==='escape')lab.back();
+    return;
+  }
   if(screen==='port')return;
   if(document.querySelector('dialog[open]')) return;
   if(screen==='photo'&&name==='escape')return game.status==='flying'?pause():result();
@@ -815,6 +823,13 @@ $('arcade').onclick=()=>narrative('arcade');
 $('instant').onclick=instant;
 $('academy').onclick=academy;
 $('showcase').onclick=showcase;
+const lab=createObservatory({root:$('observatory-ui'),canvas:$('world'),view,audio,channel,
+  opts,muted:()=>muted,volume,home});
+window.flightObservatory=lab.api;
+$('observatory').onclick=()=>{
+  if(screen!=='home')return;
+  setScreen('observatory');lab.open();
+};
 $('expeditions').onclick=expeditions;
 $('training').onclick=()=>briefing('training');
 $('free').onclick=()=>briefing('free');
@@ -839,7 +854,8 @@ document.addEventListener('keydown',e=>{
   const title=screen==='home';
   if(e.target.matches?.('select,input'))return;
   if(!title&&!['catalogue','operations','instant'].includes(screen))return;
-  const buttons=[...document.querySelectorAll(title?'#home nav button,#underworld,#career,#academy,#showcase':'.depths button,#actions button')];
+  const buttons=title?[...document.querySelectorAll('#home nav button,#underworld,#career,#academy,#showcase'),$('observatory')]:
+    [...document.querySelectorAll('.depths button,#actions button')];
   const current=buttons.indexOf(document.activeElement);
   if(title&&current<0&&e.code==='Enter'&&document.activeElement===document.body&&!e.repeat){
     e.preventDefault();
@@ -856,9 +872,18 @@ document.addEventListener('keydown',e=>{
 $('world').addEventListener('webglcontextlost',e=>{
   e.preventDefault();
   if(screen==='flying') pause();
-  notice('Display interrupted. Reload to reinitialise WebGL.');
+  interruptDisplay('WebGL context lost');
 });
-window.addEventListener('pagehide',()=>audio.dispose());
+let displayLost=false;
+function interruptDisplay(reason){
+  if(displayLost)return;
+  displayLost=true;
+  lab.fail(reason);hush();
+  $('display-recovery').hidden=false;
+  $('display-reload').focus();
+}
+$('display-reload').onclick=()=>location.reload();
+window.addEventListener('pagehide',()=>{lab.stop();audio.dispose();});
 
 // Snapshot only. The browser harness can observe a flight but cannot set its state.
 function depthReport(){
@@ -915,12 +940,12 @@ function tick(){
 // order, opening a modal or returning to the same page disarms confirmation.
 function controllerMenu(now){
   const dialog=document.querySelector('dialog[open]');
-  const root=dialog??$(screen==='home'?'home':screen==='port'?'port':screen==='photo'?'photo-tools':'overlay');
+  const root=dialog??$(screen==='observatory'?'observatory-ui':screen==='home'?'home':screen==='port'?'port':screen==='photo'?'photo-tools':'overlay');
   if((screen==='settings'&&$('device-deck')?.hasAttribute('data-testing'))||root.inert||screen==='port'&&!dialog&&!root.firstElementChild){
     controls.resetPad();
     return;
   }
-  const context=dialog??(screen==='port'?root.firstElementChild:
+  const context=dialog??(screen==='observatory'?root.querySelector(':scope > :not([hidden])')??root:screen==='port'?root.firstElementChild:
     screen==='settings'?$('fields').firstElementChild??root:root);
   const sample=controls.poll(context,now);
   if(!sample)return;
@@ -944,6 +969,7 @@ function controllerMenu(now){
   if(!dialog&&screen==='home'&&!root.contains(document.activeElement))$('story').focus({preventScroll:true});
   stepMenu(sample,root,()=>{
     if(dialog)return dialog.close();
+    if(screen==='observatory')return lab.back();
     if(screen==='port')return desk.back();
     if(screen==='pause')return fly();
     if(screen!=='home')back();
@@ -966,6 +992,13 @@ function fleetFrame(dt){
   if(b.status!=='flying')battleDebrief();
 }
 function frame(now) {
+  if(displayLost)return;
+  if(screen==='observatory'){
+    last=now;
+    lab.frame(now,controllerMenu);
+    requestAnimationFrame(frame);
+    return;
+  }
   const dt=Math.max(0,(now-last)/1000);
   last=now;
   if(dt>0) fps=fps*.93+.07/dt;
@@ -1026,4 +1059,4 @@ window.addEventListener('resize',()=>{
 });
 setScreen('home');
 frame(performance.now());
-for(const b of document.querySelectorAll('#home nav button,#underworld,#career,#academy,#showcase'))b.disabled=false;
+for(const b of document.querySelectorAll('#home nav button,#underworld,#career,#academy,#showcase,#observatory'))b.disabled=false;

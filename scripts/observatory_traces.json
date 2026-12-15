@@ -1,0 +1,16 @@
+{
+  "atmosphere": {"limit":2400,"trace":[{"until":2400,"input":{}}]},
+  "terrain": {"limit":1680,"trace":[{"until":1680,"input":{"throttle":1}}]},
+  "speed": {"limit":1500,"trace":[{"until":1500,"input":{"throttle":1,"boost":true}}]},
+  "tunnel": {"limit":1960,"trace":[{"until":1960,"input":{"throttle":1,"fire":true,"boost":false}}]},
+  "fighter": {"limit":1250,"trace":[{"until":1,"input":{"fire":true}},{"until":2,"input":{"fire":true,"fleet":["wing","assistFleet"]}},{"until":219,"input":{"fire":true}},{"until":220,"input":{"fire":true,"fleet":["subsystem"]}},{"until":740,"input":{"fire":true}},{"until":741,"input":{"fleet":["salvage"]}},{"until":1250,"input":{}}]},
+  "fleet": {"limit":1440,"trace":[{"until":1,"input":{"fire":true,"fleet":["wing:attack"]}},{"until":1440,"input":{"fire":true}}]},
+  "destruction": {"limit":1080,"trace":[{"until":1,"input":{"fleet":["target:raider1","assistFleet","wing:attack"],"fire":true,"secondary":true}},{"until":180,"input":{"fleet":[],"fire":true,"secondary":false}},{"until":181,"input":{"fleet":[],"fire":true,"secondary":true}},{"until":360,"input":{"fleet":[],"fire":true,"secondary":false}},{"until":361,"input":{"fleet":[],"fire":true,"secondary":true}},{"until":540,"input":{"fleet":[],"fire":true,"secondary":false}},{"until":541,"input":{"fleet":[],"fire":true,"secondary":true}},{"until":720,"input":{"fleet":[],"fire":true,"secondary":false}},{"until":721,"input":{"fleet":[],"fire":true,"secondary":true}},{"until":900,"input":{"fleet":[],"fire":true,"secondary":false}},{"until":901,"input":{"fleet":[],"fire":true,"secondary":true}},{"until":1080,"input":{"fleet":[],"fire":true,"secondary":false}}]},
+  "carrier": {"limit":2217,"trace":[{"until":1,"input":{"fleet":["wing"]}},{"until":525,"input":{}},{"until":526,"input":{"fleet":["wing:return"]}},{"until":1100,"input":{}},{"until":1160,"input":{"dx":0.05235987755982988}},{"until":2300,"input":{}}]},
+  "station": {"limit":5454,"trace":[{"until":5600,"input":{"throttle":1,"boost":true}}]},
+  "surface-mining": {"limit":1200,"trace":[{"until":1200,"input":{"brake":true,"scan":true,"mine":true,"collect":true}}]},
+  "mining": {"limit":960,"trace":[{"until":960,"input":{"brake":true,"scan":true,"mine":true,"collect":true}}]},
+  "jump": {"limit":2350,"trace":[{"until":2350,"input":{}}]},
+  "campaign": {"limit":2977,"trace":[{"until":4800,"input":{}}]},
+  "transitions": {"limit":1587,"trace":[{"until":1700,"input":{"throttle":1,"boost":true}}]}
+}

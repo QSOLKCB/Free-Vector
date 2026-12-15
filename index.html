@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071420">
-<title>Free-Vector • The Spectacle</title>
+<title>Free-Vector • The Flight Observatory</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff562b' d='M0 38 20 2 40 38 20 24Z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css">
 </head>
@@ -15,6 +15,9 @@
   <header>
     <div class="brand"><svg viewBox="0 0 56 34" width="53" aria-hidden="true"><path fill="currentColor" d="M0 7h11l15 19 5-7-6-8h10L44 0h12L29 34h-7zM15 7h8l9 12h-8z"/></svg>QSOL-IMC</div>
     <div class="tools">
+      <button id="observatory" disabled aria-label="Flight Observatory" title="Benchmark flights and export measurements">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 14h5l3-10 5 16 3-10 2 4h4"/></svg> Observatory
+      </button>
       <button id="mute" aria-label="Toggle sound" title="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></button>
       <button id="full" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
     </div>
@@ -69,10 +72,17 @@
     <span><small>Flight reel &nbsp; / &nbsp; 10 scenes</small>Showcase</span>
   </button>
   </div>
-  <footer><span>FV-008 &nbsp; / &nbsp; THE SPECTACLE &nbsp; <i>v0.8.0</i></span>
+  <footer><span>FV-009 &nbsp; / &nbsp; THE FLIGHT OBSERVATORY &nbsp; <i>v0.9.0</i></span>
     <div class="sector"><small>SECTOR &nbsp; 01</small>Cinder Reach</div>
   </footer>
 </div>
+<section id="observatory-ui" aria-label="Flight Observatory" hidden></section>
+<section id="display-recovery" role="alert" hidden>
+  <div><h2>Display interrupted</h2>
+    <p>WebGL stopped. Reload to restart. Your last saved career checkpoint remains available. Unsaved flight progress will be lost.</p>
+    <button id="display-reload">Reload Free-Vector</button>
+  </div>
+</section>
 <section id="port" class="screen" aria-label="Independent Pilot" hidden></section>
 <section id="overlay" class="screen" hidden>
   <div class="panel">
