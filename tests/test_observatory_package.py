@@ -77,6 +77,20 @@ class PackageObservatory(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'audio budget'):
                 check_smoke(copy, BUILD['zipSha256'])
 
+    def test_mixer_checks_use_the_recorded_sound_configuration(self):
+        original = read(FOLDER,'voyage')
+        for key, value in [('quality','high'), ('audio',False)]:
+            with self.subTest(key=key):
+                record = deepcopy(original)
+                record['data']['config'][key] = value
+                with self.assertRaisesRegex(ValueError,'tier across transitions'):
+                    check_voyage(record,BUILD['zipSha256'])
+        for active in (False, 'false'):
+            with self.subTest(active=active):
+                original['markers'][0]['audio']['active'] = active
+                with self.assertRaisesRegex(ValueError,'tier across transitions'):
+                    check_voyage(original,BUILD['zipSha256'])
+
     def test_one_second_probe_has_no_authority(self):
         path = FOLDER/'observatory'
         check_smoke(path, BUILD['zipSha256'])
@@ -84,12 +98,17 @@ class PackageObservatory(unittest.TestCase):
             copy = Path(tmp)/'archive'
             shutil.copytree(path,copy)
             data = read(copy,'session')
-            data['rows'][0]['status']='PASS'
             file = copy/'session.json'
-            file.write_text(json.dumps(data))
             from hashlib import sha256
             report = read(copy,'report')
-            report['exportSha256']=sha256(file.read_bytes()).hexdigest()
-            (copy/'report.json').write_text(json.dumps(report))
-            with self.assertRaisesRegex(ValueError,'probe improperly qualified'):
-                check_smoke(copy,BUILD['zipSha256'])
+            for key, value in [('status','PASS'), ('quality','classic'), ('audio',False)]:
+                with self.subTest(key=key):
+                    altered = deepcopy(data)
+                    row = altered['rows'][0]
+                    target = row if key == 'status' else row['config']
+                    target[key] = value
+                    file.write_text(json.dumps(altered))
+                    report['exportSha256']=sha256(file.read_bytes()).hexdigest()
+                    (copy/'report.json').write_text(json.dumps(report))
+                    with self.assertRaisesRegex(ValueError,'probe improperly qualified'):
+                        check_smoke(copy,BUILD['zipSha256'])

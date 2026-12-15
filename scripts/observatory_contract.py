@@ -10,8 +10,8 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = {
-    "commit": "55c09336538ca107864511ffbf65be73f67f85e2",
-    "tree": "a07f95df89e73ca8a68055e8c49000000982e468",
+    "commit": "76b28a68b0c6bb62738dfc26a977b7717ff7b161",
+    "tree": "5c2c3716eab14a6c41c7c22cfc60788336797c58",
     "zipSha256": "8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05",
 }
 SPECTACLE = {
@@ -191,7 +191,8 @@ def interval_total(intervals):
     return total + correction if correction else total
 
 
-def metrics(intervals, ticks):
+def _measure(intervals, ticks):
+    """Validate once and use the same binary64 total for elapsed time and rates."""
     require(0 < len(intervals) <= 1_000_000 and all(type(t) in (float, int) and math.isfinite(t)
             and t > 0 for t in intervals), "Invalid intervals")
     count = len(intervals)
@@ -203,9 +204,13 @@ def metrics(intervals, ticks):
         n = math.ceil(count * fraction / 100)
         return n * 1000 / interval_total(times[-n:])
 
-    return dict(fps=count * 1000 / total, ticksPerSecond=ticks * 1000 / total,
-                meanMs=total / count, maxMs=times[-1], low1Fps=low(1), low01Fps=low(.1),
-                **{f"p{p}Ms": times[math.ceil(count * p / 100) - 1] for p in (50, 95, 99)})
+    return total, dict(fps=count * 1000 / total, ticksPerSecond=ticks * 1000 / total,
+                       meanMs=total / count, maxMs=times[-1], low1Fps=low(1), low01Fps=low(.1),
+                       **{f"p{p}Ms": times[math.ceil(count * p / 100) - 1] for p in (50, 95, 99)})
+
+
+def metrics(intervals, ticks):
+    return _measure(intervals, ticks)[1]
 
 
 def close(a, b):
@@ -299,8 +304,7 @@ def verify_trial(job, result, host, source):
     data = result["data"]
     require(not data["errors"], "Trial has errors")
     intervals = data["intervalsMs"]
-    measured = interval_total(intervals)
-    values = metrics(intervals, data["ticks"])
+    measured, values = _measure(intervals, data["ticks"])
     require(data["frames"] == len(intervals) and measured + 1e-6 >= job["seconds"] * 1000
             and result["wallMs"] + 100 >= measured + job["warmup"] * 1000,
             "Early termination or incorrect frame count")

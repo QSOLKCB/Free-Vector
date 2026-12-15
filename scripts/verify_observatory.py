@@ -47,7 +47,8 @@ def check_smoke(folder, digest):
     check(session['schema'] == 'free-vector.observatory.session.v1' and len(rows) == 4,
           'quality comparison export')
     for tier, row in zip(TIERS, rows, strict=True):
-        check(row['quality'] == tier and row['id'] == 'fleet' and row['phase'] == 'complete'
+        check(row['quality'] == row['config']['quality'] == tier and row['config']['audio'] is True
+              and row['id'] == 'fleet' and row['phase'] == 'complete'
               and row['status'] == 'INCOMPLETE' and row['seconds'] == 1 and not row['errors']
               and row['config']['seed'] == 49619 and row['frames'] > 0 and row['ticks'] > 0,
               'probe improperly qualified')
@@ -90,8 +91,9 @@ def check_voyage(v, digest, cycles=1):
         else:
             check(plan['settlement'] is None, 'unexpected payment')
     expected_limit = 13 if digest == FIRST['zipSha256'] else 6
-    check(all(point['audio']['backgroundLimit'] == expected_limit
-              for point in [*v['checkpoints'], *v['markers']]), 'wrong tier across transitions')
+    check(data['config']['quality'] == v['quality'] and data['config']['audio'] is True
+          and all(point['audio']['active'] is True and point['audio']['backgroundLimit'] == expected_limit
+                  for point in [*v['checkpoints'], *v['markers']]), 'wrong tier across transitions')
     if cycles == 3:
         # Compare the identical atmospheric endpoint after each warm circuit.
         # Absolute GL handle counts include the probe's own creation boundary.
