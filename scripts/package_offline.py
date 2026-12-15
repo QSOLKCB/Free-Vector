@@ -54,11 +54,24 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE PROSPECTOR   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version} HF1   /   THE HELMSMAN   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+THE HELMSMAN   /   Capital ship practice
+Select Fleet Academy and Peaceful. Try Knife range, Freight under fire and
+Cross the bow. Use Q/E or left stick to yaw. For fine steering hold U or
+both shoulders. Allow time to slow down. Press L or left stick click for
+guidance. Leave the controls centred. Press again to cancel.
+
+Follow the green ring. Heavy ships use the external slip. Fighters use
+Dawn Ark unless diverted. Clear 400 m from launch before returning. Fly
+in from the approach side, keep inside the marked allowance for your hull
+and keep closing speed at or below 200 m/s with less sideways than inward
+speed. Only an actual inward crossing counts. Check the approach panel
+if refused. Academy exercises never spend or save career credits.
 
 Start in Independent Pilot. Export an existing pilot first. Join the Orbital
 Network, then open Industry. Fit mining equipment and fly an unbooked leg.
@@ -201,7 +214,7 @@ def build(directory):
     files["START-HERE.txt"] = instructions(version)
     files["SHA256SUMS"] = manifest(files)
     directory.mkdir(exist_ok=True, parents=True)
-    path = directory / f"Free-Vector-v{version}-Offline.zip"
+    path = directory / f"Free-Vector-v{version}-HF1-Offline.zip"
     # Fixed timestamps, paths, permissions and stored bytes avoid clock and zlib variance.
     with ZipFile(path, "w") as archive:
         for name, data in sorted(files.items()):

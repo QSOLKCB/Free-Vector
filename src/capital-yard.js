@@ -60,7 +60,7 @@ export function capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch
         else start();
       },blocked,'primary')}
     </div>
-    <p class="fy-note">${blocked||warning} Hit a raider before convoy arrival to earn up to ${credits(escortQuote(p))}. Recoveries pay ${credits(SALVAGE_FEE)} each. No Peaceful bonus. Yard funds limit payouts. Return to this berth to save.</p>
+    <p class="fy-note">${blocked||warning} Hit a raider before convoy arrival to earn up to ${credits(escortQuote(p))}. Recoveries pay ${credits(SALVAGE_FEE)} each. No Peaceful bonus. Yard funds limit payouts. ${ship?'Return through the external slip':'Return through Dawn Ark unless diverted'} to save. Follow the green ring.</p>
     <div class="fy-models">${models}</div>
     ${ship?`<h3>Heavy outfitter · ${ship.upgrades.length} / ${slots(ship)} fitted</h3><div class="fy-kits">${kits}</div>`:''}
     ${remote.length?'<p>Stored elsewhere · '+remote.map(s=>HULLS[s.hull].name+' at '+NETWORK_PORTS[s.station].name).join(' · ')+'</p>':''}

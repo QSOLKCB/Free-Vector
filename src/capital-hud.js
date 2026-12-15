@@ -4,7 +4,7 @@
 import {Quaternion,Vector3} from '../vendor/three/three.core.min.js';
 import {shortKey} from './controls.js';
 import {point} from './carrier.js';
-import {WING_ORDERS} from './capital.js';
+import {WING_ORDERS,dockingInfo} from './capital.js';
 import {HULLS} from './capital-hulls.js';
 import {CAPTAIN_HULLS} from './fleet.js';
 import {SECTORS,BATTERIES} from './capital-combat.js';
@@ -109,7 +109,7 @@ export function capitalHud(canvas,opts,onOrder){
       name:'Salvage',type:'salvage',colour:amber});
     return list;
   }
-  function sights(b,camera,marks){
+  function sights(b,camera,marks,dock){
     const x=w/2,y=h/2,selected=threat(b);
     const projection=new Vector3();
     // Behind-camera points need camera-local signs, not the mirrored NDC.
@@ -143,9 +143,12 @@ export function capitalHud(canvas,opts,onOrder){
     else mark=marks.find(m=>m.home);
     if(mark){
       const lock=mark.selected&&selected?.systems[b.subsystem];
-      const pos=lock?reticle(b,selected):mark.pos;
+      // Lead to the entry side before pointing through the aperture.
+      // Do not move the actual gate marker or the tactical contact.
+      const outer=mark.home&&dock&&(dock.stage==='route'||dock.stage==='clear'||dock.axial<=0);
+      const pos=lock?reticle(b,selected):outer?dock.marker:mark.pos;
       const [a,d,edge]=project(pos,true);
-      const colour=lock?amber:mark.colour;
+      const colour=lock?amber:outer?ice:mark.colour;
       if(edge){
         const angle=Math.atan2(d-y,a-x);
         c.save();c.translate(a,d);c.rotate(angle);
@@ -155,7 +158,7 @@ export function capitalHud(canvas,opts,onOrder){
         bracket(a,d,lock?13:23,colour);
         if(lock)ring(a,d,5,colour,1.5);
       }
-      const desc=lock?unitName(b.subsystem):mark.name.toUpperCase();
+      const desc=lock?unitName(b.subsystem):outer?'OUTER MARKER':mark.name.toUpperCase();
       const captionY=Math.abs(a-x)<134&&Math.abs(d-36-y)<24?d+36:d-36;
       text(desc+'  '+range(distance(b.player.pos,pos)),clamp(a,124,w-124),captionY,15,colour,'center',222);
     }
@@ -219,12 +222,47 @@ export function capitalHud(canvas,opts,onOrder){
     const s=b.player,x=w/2,y=h-125;
     panel(x-237,y,474,70,s.boosting?amber:ice);
     text(Math.round(s.speed)+' m/s',x-220,y+22,20,s.boosting?amber:white);
-    text('THR '+pct(s.throttle),x-220,y+47,14,dim);
+    text(s.precision?'FINE 100':'THR '+pct(s.throttle),x-220,y+47,14,s.precision?mint:dim);
     meter(x-146,y+44,40,s.throttle,ice);
     text(s.battery.toUpperCase(),x,y+21,18,amber,'center');
     text('RANGE '+range(BATTERIES[s.battery].range),x,y+47,14,dim,'center');
     text('TORPEDO ×'+s.ammo,x+221,y+21,16,s.ammo?white:red,'right');
     text('BOOST '+pct(s.fuel/100),x+221,y+47,14,ice,'right');
+  }
+  function approachPanel(b,d,pad){
+    const assisted=b.assist==='dock', heavy=b.player.hull!=='fighter';
+    const x=34,r=291,y=126;
+    const warn=d.recent||d.reason==='berth'||d.reason==='closed';
+    const clearing=!b.cleared&&!warn;
+    const colour=warn?d.reason==='cancel'?amber:red:assisted?mint:d.reason?amber:mint;
+    const phase=d.recent&&d.reason!=='cancel'?'REJECTED':assisted?'AUTO':'MANUAL';
+    const closing=d.closing>0, valid=closing&&d.closing<=200;
+    // Indicate the measured quantity used by the crossing rule. The
+    // speedometer at the foot of the HUD instead shows total speed.
+    panel(18,y,289,155,colour);
+    text(homeName(b).toUpperCase(),x,y+19,15,white);
+    text(phase,r,y+19,14,colour,'right');
+    text(clearing?'Launch range  '+Math.floor(400-d.clearance)+' / 400 m':d.message,x,y+42,15,colour,'left',257);
+    if(clearing)meter(x,y+56,257,1-d.clearance/400,ice,3);
+    else bar(x,y+55,257,1,border);
+    text(closing?'CLOSING':d.closing<0?'OUTBOUND':'STOPPED',x,y+72,13,dim);
+    const departing=clearing||d.stage==='route';
+    text(Math.ceil(Math.abs(d.closing))+(departing?'':' / 200')+' m/s',r,y+72,14,
+      departing?white:valid?mint:amber,'right');
+    if(departing){
+      text('OUTER MARKER',x,y+92,13,dim);
+      text(bearing(b.player,d.marker),r,y+92,14,ice,'right');
+    }else{
+      text('APPROACH',x,y+92,13,dim);
+      text((b.player.speed?d.approach.toFixed(1)+'°':'—')+' / <45°',r,y+92,14,
+        closing&&d.drift<d.closing?mint:amber,'right');
+    }
+    text('OFFSET',x,y+112,13,dim);
+    text(d.offset.toFixed(1)+' / <'+d.limit.toFixed(1)+' m',r,y+112,14,d.offset<d.limit?mint:amber,'right');
+    text((pad?'L3':key('dock'))+(assisted?' CANCEL':' AUTO DOCK'),x,y+137,14,ice,'left',122);
+    if(heavy&&!assisted)text('HOLD '+(pad?'LB+RB':key('brake'))+' FINE',r,y+137,14,
+      b.player.precision?mint:ice,'right',128);
+    else text(range(distance(b.player.pos,b.gate)),r,y+137,14,mint,'right');
   }
   function wingPanel(b,marks){
     const p=b.player,heavy=p.hull!=='fighter';
@@ -253,10 +291,9 @@ export function capitalHud(canvas,opts,onOrder){
     text('UNION  '+marks.filter(m=>m.ship&&!m.enemy&&m.type!=='berth').length,x+123,row,14,ice);
     text('LOOT  '+b.salvage.length,w-34,row,14,amber,'right');
   }
-  function navPanel(b){
+  function navPanel(b,pad){
     const x=w/2,goal=b.assist==='dock'?'DOCKING':b.assist==='attack'?'PURSUIT':
       b.assist==='salvage'?'RECOVERY':'MANUAL';
-    const pad=document.body?.classList.contains('pad-active');
     const objective=b.objective||b.scenario;
     panel(x-288,18,576,68,amber);
     text(b.world.toUpperCase()+'   /   '+b.difficulty.toUpperCase(),x-271,38,14,ice);
@@ -276,8 +313,10 @@ export function capitalHud(canvas,opts,onOrder){
       const colour=s&&friend(s)&&event.type!=='arrival'?red:amber;
       panel(x-169,97,338,34,colour);text(message,x,115,14,colour,'center',314);
     }
-    const tag=b.player.hull==='fighter'?'':'    '+key('battery')+' Battery    '+key('turret')+' Turrets    '+key('shield')+' Shield';
-    const help=pad?'VIEW  Tactical orders     →  Target     ↑  Subsystem     ↓  Wing     R3  Approach     L3  Dock     RT  Fire     X  Torpedo':
+    const heavy=b.player.hull!=='fighter';
+    const tag=heavy?'    '+key('battery')+' Battery    '+key('turret')+' Turrets    '+key('shield')+' Shield    '+key('brake')+' Fine':'';
+    const help=pad?'VIEW  Tactical orders     →  Target     ↑  Subsystem     ↓  Wing     R3  Approach     L3  Dock     RT  Fire     X  Torpedo'+
+      (heavy?'     LB+RB  Fine':''):
       [key('map')+' Orders',key('target')+' Target',key('subsystem')+' System',key('wing')+' Wing',key('assistFleet')+' Approach',
         key('salvage')+' Salvage',key('dock')+' Dock',key('fire')+' Fire',key('secondary')+' Torpedo'].join('    ')+tag;
     bar(0,h-39,w,39,glass);bar(0,h-39,w,1,border);
@@ -286,9 +325,14 @@ export function capitalHud(canvas,opts,onOrder){
   function draw(b,camera){
     setup();
     const marks=contacts(b);
-    sights(b,camera,marks);
+    const pad=document.body?.classList.contains('pad-active');
+    const info=dockingInfo(b);
+    const show=b.assist==='dock'||info.recent||info.reason==='berth'||!b.assist&&
+      (!b.cleared||b.player.precision||distance(b.player.pos,b.gate)<1400&&(info.closing>0||!threat(b)));
+    sights(b,camera,marks,show?info:null);
     playerPanel(b);targetPanel(b);
-    wingPanel(b,marks);helm(b);navPanel(b);
+    wingPanel(b,marks);helm(b);navPanel(b,pad);
+    if(show)approachPanel(b,info,pad);
   }
 
   // The order grid and contact chart share one focus list. Pad and keyboard
@@ -328,7 +372,9 @@ export function capitalHud(canvas,opts,onOrder){
     const guard=find(b,b.protect);
     text('GUARD   '+(guard?callsign(guard).toUpperCase():'UNAVAILABLE'),x,base+48,14,ice,'left',width-160);
     text('SALVAGE   '+b.salvage.length,x+width,base+48,14,amber,'right');
-    if(!heavy){
+    if(heavy){
+      text('Green slip · enter from marker at ≤200 m/s and <45°',x,base+76,14,mint,'left',width);
+    }else{
       const target=threat(b);
       text('LOCK   '+(target?callsign(target).toUpperCase():'NONE')+
         (b.subsystem?'   /   '+unitName(b.subsystem):''),x,base+82,15,red);
@@ -336,7 +382,8 @@ export function capitalHud(canvas,opts,onOrder){
     }
   }
   function chart(b,x,y,width,height){
-    const marks=contacts(b),positions=[b.player.pos,...marks.map(m=>m.pos)];
+    const marker=dockingInfo(b).marker;
+    const marks=contacts(b),positions=[b.player.pos,marker,...marks.map(m=>m.pos)];
     if(b.convoy?.end)positions.push(b.convoy.end);
     const extents=k=>{
       const values=positions.map(p=>p[k]),min=Math.min(...values),max=Math.max(...values);
@@ -352,6 +399,12 @@ export function capitalHud(canvas,opts,onOrder){
     text('N ↑    GRID '+range(spacing/factor),x+15,y+19,13,dim);
     text('ALT   '+range(b.player.pos[1]),x+width-15,y+19,13,ice,'right');
     const [a,d]=project(b.player.pos);
+    const [mx,my]=project(marker),[gx,gy]=project(b.gate);
+    // Both fixed bays face north. Point from the outer marker towards
+    // the assigned gate, without creating an extra selectable contact.
+    ring(mx,my,5,mint);
+    line([mx,my,gx,gy],mint,1.3);
+    if(gy-my>34)line([mx-5,my+12,mx,my+18,mx+5,my+12],mint,2);
     const [e,f]=project(point(b.player,[0,0,-300]));
     line([a,d,e,f],white,2);
     const t=threat(b);

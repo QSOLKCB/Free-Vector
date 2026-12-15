@@ -1,5 +1,5 @@
 import {industrialTraffic} from './industry-traffic.js';
-import {SCENARIOS as COURSES,createBattle,battleTick,battleOrder} from './capital.js';
+import {SCENARIOS as COURSES,createBattle,battleTick,battleOrder,dockingInfo} from './capital.js';
 import {capitalHud} from './capital-hud.js';
 import { newV3, transact } from './career.js';
 import { frameReport } from './frames.js';
@@ -378,7 +378,7 @@ function clearBattle(){
 function academy(){
   clearBattle();
   panel('instant','Fleet Academy   /   Orbital exercises','The Capital Fleet',
-    'Practise without spending career credits. Choose a sortie, then open tactical orders with '+key('map')+'.',
+    'Clear 400 m, then return through the green ring. '+key('dock')+' / L3 guides you home. Heavy ships use '+key('brake')+' / LB + RB for precision.',
     [...COURSES.map(c=>[c.name,()=>launchBattle({scenario:c.id,hull:c.hull,seed:opts.seed,
       difficulty:$('academy-level').value,world:$('academy-world').value}),'academy-'+c.id]),['Main menu',home]]);
   $('actions').className='courses quick fleet-courses';
@@ -699,7 +699,7 @@ function depthReport(){
     objective:game.living.objective});
 }
 window.fleetDebrief=()=>structuredClone(lastSortie);
-window.fleetReport=()=>battle?structuredClone({...battle,screen,cockpit,stats:view.fleetStats(),quality:opts.quality}):null;
+window.fleetReport=()=>battle?structuredClone({...battle,docking:dockingInfo(battle),screen,cockpit,stats:view.fleetStats(),quality:opts.quality}):null;
 window.flightReport=()=>battle?{screen,mode:'fleet',tick:battle.tick,status:battle.status,player:structuredClone(desk.player()),
   pos:[...battle.player.pos],q:[...battle.player.q],speed:battle.player.speed,stats:view.fleetStats()}:({
   prospect:structuredClone(game.prospect??null),

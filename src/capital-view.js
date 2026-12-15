@@ -298,12 +298,16 @@ export function createCapitalView(renderer,camera,glow){
     const gate=HULLS[s.hull].gate;
     if(gate){
       const p=position(s,gate.pos),r=gate.radius;
-      const guidance=hostile||s.systems.launch?.hp===0?0xff3652:0x46f6c8;
-      bands.add(p,q,r,r,r,guidance,.93);
-      for(let i=0;i<12;i++){
+      // Only the assigned opening can accept the pilot. Cut the lamp
+      // count on the spare as well as changing its colour. A diversion
+      // switches the lights on the same frame as the destination.
+      const inactive=!hostile&&s!==b.home;
+      const guidance=hostile||s.systems.launch?.hp===0?0xff3652:inactive?0xffad45:0x46f6c8;
+      bands.add(p,q,r,r,r,guidance,inactive?.34:.93);
+      for(let i=0;i<12;i+=inactive?3:1){
         const a=i*Math.PI/6;
         const marker=new V(Math.sin(a)*r,Math.cos(a)*r,0).applyQuaternion(q).add(p);
-        spark(marker,r*.26,guidance,1.3);
+        spark(marker,r*(inactive?.12:.26),guidance,inactive?.65:1.3);
       }
     }
   }

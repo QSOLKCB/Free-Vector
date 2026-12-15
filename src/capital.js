@@ -3,6 +3,7 @@
 // station transactions run in parallel with this sortie.
 import {Quaternion,Vector3} from '../vendor/three/three.core.min.js';
 import {steer,engines,HZ} from './sim.js';
+import {manualHelm,resetHelm} from './helm.js';
 import {REFERENCE} from './lab.js';
 import {CAPTAIN_ENVELOPES} from './fleet-geometry.js';
 import {fitStats} from './fleet.js';
@@ -49,15 +50,16 @@ function nearest(all,pos,eligible){
   return best;
 }
 // Same bounded throttle/fuel and body-axis controls as ordinary flight.
-// Heavy pilots gain a zero-throttle stop and deliberately slow the helm.
+// The last column is the maximum manual yaw with manoeuvring thrusters.
+// Guidance and fine adjustments keep the original rate and ramp.
 const handling={
-  shrike:[275,490,115,155,266,1.18,.97,1.52,5],
-  longhaul:[185,332,53,83,123,.62,.55,.78,2.8],
-  resolute:[219,380,70,94,164,.82,.68,.97,3.4]
+  shrike:[275,490,115,155,266,1.18,.97,1.52,5,1.62],
+  longhaul:[185,332,53,83,123,.62,.55,.78,2.8,.96],
+  resolute:[219,380,70,94,164,.82,.68,.97,3.4,1.18]
 };
 function heavyProfile(hull){
-  const [max,boost,acceleration,braking,ignition,pitchRate,yawRate,rollRate,ramp]=handling[hull];
-  return {...REFERENCE,min:0,max,boost,acceleration,braking,ignition,pitchRate,yawRate,rollRate,
+  const [max,boost,acceleration,braking,ignition,pitchRate,yawRate,rollRate,ramp,helmRate]=handling[hull];
+  return {...REFERENCE,min:0,max,boost,acceleration,braking,ignition,pitchRate,yawRate,rollRate,helmRate,
     pitchRamp:ramp,yawRamp:ramp,rollRamp:ramp};
 }
 function place(b,id,hull,side,pos,q=baseQ,fields={}){
@@ -200,8 +202,15 @@ function order(b,key){
     if(!find(b,b.target))b.target=nearest(b.ships,p.pos,enemy)?.id??null;
     b.assist=b.target&&b.assist!=='attack'?'attack':null;
   }else if(key==='dock'){
-    b.assist=b.assist==='dock'?null:'dock';
-    b.inbound=false;
+    if(b.assist==='dock')cancelDock(b);
+    else{
+      b.assist='dock';
+      b.notice=null;
+      b.dragX=b.dragY=0;
+      b.dockLever=null;
+    }
+    b.route=null;
+    p.inbound=b.inbound=false;
   }else if(key==='salvage'||key.startsWith('salvage:')){
     const wreck=key==='salvage'?nearest(b.wrecks,p.pos,()=>true):b.wrecks.find(w=>w.id===key.slice(8));
     if(!wreck)return;
@@ -244,9 +253,103 @@ function glidepath(base,s){
   if(dist(s.pos,marker)<18&&s.speed<105)s.inbound=true;
   return s.inbound?point(base,add(gate.pos,gate.normal,-130)):marker;
 }
+// A parked slip and Dawn Ark share the same yard. Rounding the turn
+// immediately behind the slip can drive a large hull into either structure.
+// Plan straight legs around the actual padded solids. At a corner the
+// velocity servo comes to rest before changing course. Contact still wins.
+function outerMarker(b){
+  const {home,player}=b;
+  return point(home,add(home.bay.pos,home.bay.normal,fighter(player)?625:890));
+}
+function slipRoute(b,marker){
+  const p=b.player,[x,y,z]=p.pos;
+  const pad=size(p)+8;
+  const parked=b.ships.filter(s=>s!==p&&live(s)&&!len(s.vel));
+  // A non-contacting hull may already lie inside a conservative padded
+  // corner. On the initial exit allow its existing clearance, never less.
+  const initial=parked.map(s=>{
+    const pos=localPoint(s,p.pos);
+    let gap=pad;
+    for(const {min,max} of HULLS[s.hull].boxes){
+      const d=Math.max(...pos.map((x,i)=>Math.max(min[i]-x,x-max[i])));
+      gap=Math.min(gap,Math.max(0,d-1e-5));
+    }
+    return gap;
+  });
+  const clear=(a,d)=>!parked.some((s,i)=>segmentHit(s,a,d,a===p.pos?initial[i]:pad));
+  if(clear(p.pos,marker))return [];
+  // First try a straight run to the outer plane. If blocked, route
+  // above/below the structures or around the edge of the slip.
+  const reach=size(b.home)+pad+40;
+  const [cx,cy,front]=marker;
+  const exits=[[x,y,front],[x,cy+reach,z],[x,cy-reach,z],[cx+reach,y,z],[cx-reach,y,z]];
+  let shortest=Infinity,route;
+  for(const turn of exits){
+    if(!clear(p.pos,turn))continue;
+    const corner=[turn[0],turn[1],front];
+    const direct=clear(turn,marker);
+    if(!direct&&(!clear(turn,corner)||!clear(corner,marker)))continue;
+    const length=dist(p.pos,turn)+(direct?dist(turn,marker):dist(turn,corner)+dist(corner,marker));
+    if(length<shortest){
+      shortest=length;
+      route=direct?[turn]:[turn,corner];
+    }
+  }
+  return route;
+}
+
+function slipCourse(b){
+  const p=b.player,marker=outerMarker(b);
+  if(!b.route){
+    // Keep the straight departure profile. Else brake before planning so
+    // that existing momentum cannot drag the turn through an obstruction.
+    const straight=p.pos[0]===marker[0]&&p.pos[1]===marker[1]&&!p.vel[0]&&!p.vel[1]&&p.vel[2]<=0;
+    if(straight&&!b.cleared)return add(b.launchGate,b.launchNormal,700);
+    if(!straight&&p.speed>0)return p.pos;
+    b.route=slipRoute(b,marker);
+    if(!b.route){
+      b.notice={reason:'blocked',until:b.tick+4*HZ};
+      p.throttle=0;
+      b.assist=null;
+      return p.pos;
+    }
+  }
+  if(b.route.length){
+    if(dist(p.pos,b.route[0])>.01||p.speed>0)return b.route[0];
+    b.route.shift();
+    if(b.route.length)return b.route[0];
+  }
+  if(b.cleared&&dist(p.pos,marker)<18&&p.speed<105)b.inbound=p.inbound=true;
+  return b.inbound?point(b.home,add(b.home.bay.pos,b.home.bay.normal,-130)):marker;
+}
+
+// Docking ignores incidental stick drift and short mouse jitter. A deliberate
+// drag can span several packets. A latched absolute throttle is not a command
+// to disengage. Pressing Dock again always transfers control immediately.
+function overrideDock(b,input){
+  if(input.helmReset){
+    b.dragX=b.dragY=0;
+    b.dockLever=null;
+  }
+  b.dockLever??=input.lever;
+  const dx=input.dx||0,dy=input.dy||0;
+  b.dragX=.94*(b.dragX||0)+dx;
+  b.dragY=.94*(b.dragY||0)+dy;
+  return Math.hypot(dx,dy)>=.08||Math.hypot(b.dragX,b.dragY)>=.12||
+    [input.yaw,input.pitch,input.roll,input.lever==null?input.throttle:0].some(x=>Math.abs(x)>.25)||
+    (input.lever!=null&&Math.abs(input.lever-b.dockLever)>.1)||
+    input.boost||(!fighter(b.player)&&input.brake);
+}
+
+function cancelDock(b){
+  b.assist=null;
+  b.notice={reason:'cancel',until:b.tick+4*HZ};
+}
+
 function copilot(b){
   const p=b.player;
   if(b.assist==='dock'){
+    if(!fighter(p))return slipCourse(b);
     if(!b.cleared)return add(b.launchGate,b.launchNormal,700);
     const g=glidepath(b.home,p);
     b.inbound=p.inbound;
@@ -260,7 +363,13 @@ function copilot(b){
 }
 function pilot(b,input){
   const p=b.player;
-  if([input.pitch,input.yaw,input.roll,input.dx,input.dy,input.throttle].some(v=>Math.abs(v)>.02)||input.boost)b.assist=null;
+  if(!fighter(p)){
+    if(input.helmReset||b.assist)resetHelm(p);
+    if(input.helmRoll!==undefined)input={...input,roll:input.helmRoll};
+  }
+  if(b.assist==='dock'){
+    if(overrideDock(b,input))cancelDock(b);
+  }else if([input.pitch,input.yaw,input.roll,input.dx,input.dy,input.throttle].some(v=>Math.abs(v)>.02)||input.boost)b.assist=null;
   if(b.assist!=='dock')p.inbound=b.inbound=false;
   const goal=copilot(b);
   const impaired=disabled(p,'engine');
@@ -275,10 +384,9 @@ function pilot(b,input){
     return;
   }
   b.assist=null;
-  const mouse=(v,rate)=>Math.max(-rate/HZ,Math.min(rate/HZ,v||0));
-  const manual=fighter(p)?input:{...input,dx:mouse(input.dx,p.profile.yawRate),dy:mouse(input.dy,p.profile.pitchRate)};
+  const manual=fighter(p)?input:manualHelm(p,input,b.tick);
   const direction=steer(p,manual);
-  engines(p,input);
+  engines(p,manual);
   if(impaired)p.speed=Math.min(p.speed,p.profile.max*.35);
   p.vel=direction.multiplyScalar(p.speed).toArray();
   p.pos=add(p.pos,p.vel,1/HZ);
@@ -288,6 +396,62 @@ function aperture(s,base){
   const [vx,vy,vz]=localVelocity(base,s.pos,s.vel);
   return vz>0&&vz<=200&&Math.hypot(vx,vy)<vz&&crossing(base,base.bay,s.previous,s.pos,
     size(s));
+}
+
+// Both station-keeping apertures have local normal -Z. Admission below
+// remains the swept crossing, never this advisory display.
+const messages={
+  clearance:'Clear launch by 400 m',direction:'Cross from marker side',
+  speed:'Close at 200 m/s or less',angle:'Reduce sideways drift',
+  alignment:'Centre the hull inside gate',cancel:'Guidance off · manual flight',
+  blocked:'Route blocked · back clear',closed:'Dock unavailable'
+};
+function gateIssue(b,offset,closing,drift){
+  if(!b.cleared||b.tick<HZ)return 'clearance';
+  if(closing<=0)return 'direction';
+  if(closing>200)return 'speed';
+  if(drift>=closing)return 'angle';
+  if(offset>=b.home.bay.radius-size(b.player))return 'alignment';
+  return null;
+}
+export function dockingInfo(b){
+  const {home,player:p}=b;
+  const [x,y,z]=sub(localPoint(home,p.pos),home.bay.pos);
+  const [vx,vy,closing]=localVelocity(home,p.pos,p.vel);
+  const drift=Math.hypot(vx,vy),offset=Math.hypot(x,y);
+  const limit=home.bay.radius-size(p);
+  const clearance=b.cleared?0:Math.max(0,400-dist(p.pos,b.launchGate));
+  const approach=Math.atan2(drift,closing)*180/Math.PI;
+  const stage=b.status==='won'?'moored':!b.cleared?'clear':
+    b.assist!=='dock'?'manual':b.inbound?'final':'route';
+  const recent=b.notice?.until>b.tick&&b.assist!=='dock'&&stage!=='moored';
+  const other=home===b.carrier?b.berth:b.carrier;
+  let reason=null,message='Fly through gate to dock';
+  if(stage==='moored')message=b.reason;
+  else if(recent)reason=b.notice.reason;
+  else if(b.assist==='dock')message=stage==='final'?'Final approach · hands off':
+    stage==='clear'?messages.clearance:'Routing to outer marker';
+  else if(live(other)&&dist(p.pos,point(other,other.bay.pos))<550){
+    reason='berth';
+    message=home===b.carrier?'Use Dawn Ark instead':'Use external slip instead';
+  }else reason=!b.cleared?'clearance':z>=0?'direction':gateIssue(b,offset,closing,drift);
+  return {stage,reason,message:messages[reason]??message,recent,axial:-z,offset,limit,closing,drift,
+    clearance,approach,marker:outerMarker(b)};
+}
+function missedGate(b){
+  if(b.assist==='dock')return;
+  const {player:p,home}=b;
+  // Both bases hold identity attitude while the aperture is active.
+  if((p.previous[2]-b.gate[2])*(p.pos[2]-b.gate[2])>0)return;
+  const [x,y,z]=sub(localPoint(home,p.previous),home.bay.pos);
+  const [u,v,w]=sub(localPoint(home,p.pos),home.bay.pos);
+  if(!(z<0&&w>=0)&&!(b.cleared&&z>0&&w<=0))return;
+  const t=z/(z-w);
+  const offset=Math.hypot(x+(u-x)*t,y+(v-y)*t);
+  if(offset>home.bay.radius+size(p))return;
+  const [vx,vy,closing]=localVelocity(home,p.pos,p.vel);
+  const reason=gateIssue(b,offset,closing,Math.hypot(vx,vy))??'closed';
+  b.notice={reason,until:b.tick+4*HZ};
 }
 
 function transferAt(b,carrier,id,action){
@@ -534,7 +698,7 @@ function consequences(b){
     emit(b,'dock',b.player,{dock:b.home.id,vel:b.player.vel.slice(),hp:b.player.hp,
       previous:b.player.previous.slice(),gate:b.gate.slice(),radius:b.home.bay.radius,craftRadius:size(b.player)});
     finish(b,'won',b.home===b.carrier?'Dawn Ark · recovered and rearmed':'External slip · moored');
-  }
+  }else missedGate(b);
 }
 export function battleTick(b,input={}){
   if(b.status!=='flying')return;
