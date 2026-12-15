@@ -4,9 +4,10 @@
 // VAGRANT_STARS/js/sim/player.js. Changes include finite double-entry markets,
 // sealed freight, integer standings, the Kestrel family and atomic draft updates.
 // No browser state, rendering, randomness or wall clock enters these rules.
-import { ALL_HULLS as FLEET, ALL_KITS as KITS, fitStats } from './fleet.js';
+import { CAPTAIN_HULLS as FLEET, CAPTAIN_KITS as KITS, fitStats } from './fleet.js';
 import { checkFleet, fleetOrder, fleetOrders, fleetWorth, upgradePilot } from './fleet-ledger.js';
 import { capitalFields, capitalOrder, capitalWorth, checkCapital } from './capital-ledger.js';
+import { checkIndustry, industrialDay, industrialWorth, industryFields, industryOrder, settleMining } from './industry.js';
 import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { STATIONS, WORLDS } from './worlds.js';
@@ -58,11 +59,12 @@ const stock=p=>p.version>=2?KITS:GEAR;
 
 // Contract freight occupies space but is never personal property.
 export const cargoUsed = p => Object.values(p.cargo).reduce((s, n) => s + n, 0) +
+  (p.industry?Object.values(p.industry.hold).reduce((s,n)=>s+n,0):0) +
   (p.mission?.kind === 'courier' ? p.mission.qty : 0);
 export const cargoFree = p => (p.version>=2?fitStats(p):frame(p)).cargo - cargoUsed(p);
 export const equipmentValue = p => p.equipment.reduce((s, id) => s + stock(p)[id].price, 0);
 export function netWorth(p) {
-  if(p.version>=2)return fleetWorth(p)+(p.capital?capitalWorth(p):0);
+  if(p.version>=2)return fleetWorth(p)+(p.capital?capitalWorth(p):0)+(p.industry?industrialWorth(p):0);
   const cargo = Object.entries(p.cargo).reduce((s, [id, n]) => s + GOODS[id].price * n, 0);
   return p.credits + tradeIn(HULLS[p.hull].price + equipmentValue(p)) + cargo;
 }
@@ -136,6 +138,7 @@ export function offers(p) {
 // A delivered lot is removed before that lane may dispatch its successor.
 function marketDay(p) {
   p.day++;
+  if(p.industry)industrialDay(p);
   for (const {to, good, qty} of p.transit) p.markets[to].stock[good] += qty;
   p.transit = [];
   function dispatch(good,from,to,id) {
@@ -396,6 +399,11 @@ function dock(p, leg) {
     if (leg.events.length) text += settleEvents(p, leg);
   }
   checkOrbitalDistance(p,leg,outbound);
+  if(Object.hasOwn(leg,'mining')){
+    const start=fromOrbit&&!departure?stationFor(p.world).pos:ALL_PORTS[p.station].pos;
+    const end=outbound?relay:{pos:STATIONS[leg.to].pos,radius:180};
+    text+=settleMining(p,leg,start,end,cargoFree(p),check);
+  }
   if (m) {
     check(m.from === p.station && leg.to === m.to, 'Wrong contract route.');
     check(m.kind !== 'patrol' || leg.kills > 0, 'Patrol requires an intercept.');
@@ -445,6 +453,7 @@ function apply(p, action) {
       p.station===WORLDS[p.world].hub&&!p.mission,'Invalid orbital checkpoint.');
     check(['flight','repair','resupply','charter'].includes(action.type),'Surface service only. Descend to a local port.');
   }
+  if(validId(industryFields,action.type))return industryOrder(p,action,charge,check,adjustRep);
   if(p.version>=2 && fleetOrders.includes(action.type))
     return fleetOrder(p,action,levelOf(p),charge,check);
   switch (action.type) {
@@ -501,9 +510,12 @@ export function transact(player, action) {
     const order=fleet&&fleetOrders.includes(action?.type) ||
       player.version===3&&action?.type==='transfer';
     const capital=player.version===3&&validId(capitalFields,action?.type);
-    check(action && (order||capital||validId(fields, action.type)), 'Unknown command.');
-    const keys = order?['id']:capital?capitalFields[action.type]:fields[action.type].slice();
+    const industrial=player.version===3&&validId(industryFields,action?.type);
+    check(action && (order||capital||industrial||validId(fields, action.type)), 'Unknown command.');
+    const keys = order?['id']:capital?capitalFields[action.type]:
+      industrial?industryFields[action.type]:fields[action.type].slice();
     if (action.type === 'flight') {
+      if(player.industry&&Object.hasOwn(action,'mining'))keys.push('mining');
       if(player.version===3&&Object.hasOwn(action,'outpost'))keys.push('outpost');
       for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
     }
@@ -515,6 +527,7 @@ export function transact(player, action) {
     if(fleet){
       checkFleet(draft,check);
       if(draft.capital)checkCapital(draft,check);
+      if(draft.industry)checkIndustry(draft,check);
       check(cargoFree(draft)>=0,'Not enough hold space for cargo and sealed freight.');
       draft.peakWorth=Math.max(player.peakWorth,netWorth(draft));
       check(count(draft.peakWorth),'Invalid career high-water mark.');

@@ -1,6 +1,6 @@
 // Physical envelopes, independent of scene visibility. See docs/COLLISION.md.
 import { Quaternion, Vector3 } from '../vendor/three/three.core.min.js';
-import { ENVELOPES } from './fleet-geometry.js';
+import { CAPTAIN_ENVELOPES } from './fleet-geometry.js';
 import { CELL } from './terrain.js';
 
 // Local metres. The core covers the nacelles. Mirrored pieces cover the fins,
@@ -210,7 +210,7 @@ function sweepPieces(object, axes, a, velocity, pad, start, finish, pieces) {
 export function hullSweep(terrain, boxes, a, b, oldQ, newQ, hull) {
   let first = terrain.sweep(a, b, 8) ?? Infinity;
   let kind = 'terrain';
-  const shape = ENVELOPES[hull];
+  const shape = CAPTAIN_ENVELOPES[hull];
   const radius = shape?.radius ?? RADIUS;
   // At an interval of 0.02 radians the rotated midpoint needs at most
   // 2R sin(.005) per face. Inflate the sphere by the diagonal of that pad.

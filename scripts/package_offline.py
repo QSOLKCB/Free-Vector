@@ -54,11 +54,21 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE CAPITAL FLEET   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE PROSPECTOR   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+Start in Independent Pilot. Export an existing pilot first. Join the Orbital
+Network, then open Industry. Fit mining equipment and fly an unbooked leg.
+Mark a deposit on the chart (M), approach, brake with U and hold I to scan.
+Hold K to extract and O to collect. Check free space before cutting. Loose
+ore left at landing is lost. Dock through a gate to save the haul, then sell
+or process it at Industry. Leaving a flight restores the previous checkpoint.
+On a standard pad use R3 on the chart to cycle deposits. In mining flight,
+hold R3 and use D-pad up to scan, right to extract, left to collect and LT
+to brake. Release controls between screens. A tap of R3 still opens Photo.
 
 Select Fleet Academy for immediate orbital exercises. Try Cut the drive
 on Cadet. M opens tactical orders. T cycles targets, R selects subsystems,

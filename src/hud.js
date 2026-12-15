@@ -1,3 +1,4 @@
+import { prospectHud } from './prospect-hud.js';
 import { directedLane } from './orbital-layout.js';
 import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
@@ -595,6 +596,12 @@ export function instruments(canvas) {
         radar(objective.pos,ring?10:5,objective.ally?ice:amber,false,ring?'ring':'dot');
       }
     }else if(next)radar(next.pos,5,amber);
+    if(g.prospect&&opts.markers!==false){
+      for(const seam of g.prospect.sites){
+        if(Math.abs(seam.pos[1]-py)<6000*scan)radar(seam.pos,4,seam.scanned?'#81ffd2':'#ffd184',true,'ring');
+      }
+      if(g.prospect.fragment)radar(g.prospect.fragment.pos,5,'#81ffd2',true,'plus');
+    }
     if(g.waypoint)radar(g.waypoint.pos,traffic?9:5,ice,false,traffic?'ring':'dot');
     path([cx,cy-9,cx-6,cy+7,cx,cy+4,cx+6,cy+7],ice,1,true);
     const hullRow=combat?.maxHull?42:0;
@@ -625,6 +632,7 @@ export function instruments(canvas) {
       g.boxes&&boxSweep(g.boxes,g.pos,ahead,10)!==null?(g.under?.inside?'WALL  /  BREAK AWAY':'STRUCTURE  /  EVADE'):
       (altitude<36||g.terrain.sweep(g.pos,ahead,LIMITS.clearance)!==null)?'TERRAIN  /  PULL UP':'');
     if(g.living)mission(g,hazard,cockpit);
+    if(g.prospect&&!g.under?.inside)prospectHud(g,camera,opts,{x,y,box,text,path,range});
     if(hazard){
       const half=g.under?194:124,top=g.under?112:81;
       box(x-half,top,half*2,36);

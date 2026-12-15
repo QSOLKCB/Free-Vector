@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Schematic carrier links. Positions on this diagram are not orbital coordinates.
 // This module projects the same read-only ticket used by the local services.
+import {MATERIALS} from './industry.js';
 import { WORLDS } from './worlds.js';
 import { ALL_PORTS as STATIONS } from './orbital-economy.js';
 import { networkFor } from './orbital-layout.js';
@@ -8,7 +9,7 @@ import { PLANETS } from './planets.js';
 import { sitesFor } from './signals.js';
 import { orbitalSites, stationFor } from './orbit.js';
 import { COMMODITIES, fare, priceAt } from './network.js';
-import { ALL_HULLS as FLEET, ALL_KITS as KITS } from './fleet.js';
+import { CAPTAIN_HULLS as FLEET, CAPTAIN_KITS as KITS } from './fleet.js';
 import { transact } from './career.js';
 import { confirmOrder } from './confirm.js';
 
@@ -81,7 +82,9 @@ export function systemPanel({p,to,prefs,root,button,select,selectTab,perform,pre
     const action={type:'transfer',id:target.id}, trial=transact(p,action);
     const price=fare(p,target.id), balance=p.credits-price;
     const personal=Object.entries(p.cargo).filter(([,n])=>n)
-      .map(([id,n])=>COMMODITIES[id].name+' × '+n).join(', ')||'empty hold';
+      .map(([id,n])=>COMMODITIES[id].name+' × '+n)
+      .concat(Object.entries(p.industry?.hold??{}).map(([id,n])=>MATERIALS[id].name+' × '+n))
+      .join(', ')||'empty hold';
     const summary=`${ship} and cargo (${personal}) arrive docked at ${station.name}, ${target.name}. Other ships and stored equipment stay in place. Pay ${money(price)} and save now. Balance after travel ${money(balance)}.`;
     const quotes=carrierQuotes(p,target.id).slice(0,2);
     const market=quotes.map(q=>`<div class="pd-row"><span>${q.name} · ${q.stock} in stock</span>

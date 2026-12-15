@@ -9,7 +9,7 @@ import {createWorld} from './terrain.js';
 import {WORLDS} from './worlds.js';
 import {PLANETS} from './planets.js';
 import {point} from './carrier.js';
-import {ENVELOPES} from './fleet-geometry.js';
+import {CAPTAIN_ENVELOPES} from './fleet-geometry.js';
 
 const V=T.Vector3;
 const white=0xf8f3db, dark=0x1e293c, trim=0x607285, plate=0xd2d6da, steel=0x8d9aab;
@@ -316,7 +316,7 @@ export function createCapitalView(renderer,camera,glow){
     camera.position.fromArray(p.pos);
     camera.quaternion.fromArray(p.q);
     camera.fov=opts.fov??62;
-    const size=ENVELOPES[p.airframe]?.radius??HULLS[p.hull].radius;
+    const size=CAPTAIN_ENVELOPES[p.airframe]?.radius??HULLS[p.hull].radius;
     const follow=(p.hull==='fighter'?3.45:2.76)*size*.61/Math.tan(camera.fov*Math.PI/360);
     const offset=new V(0,follow*(p.hull==='fighter'?.258:.209),follow).applyQuaternion(camera.quaternion);
     const chase=camera.position.clone().add(offset).toArray();

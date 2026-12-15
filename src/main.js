@@ -1,3 +1,4 @@
+import {industrialTraffic} from './industry-traffic.js';
 import {SCENARIOS as COURSES,createBattle,battleTick,battleOrder} from './capital.js';
 import {capitalHud} from './capital-hud.js';
 import { newV3, transact } from './career.js';
@@ -53,7 +54,7 @@ catch(e) {
 }
 const diagnostics=createDiagnostics();
 const photo=photoControls($('world'),opts,()=>{photoPending=true;},leavePhoto);
-const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,seed:()=>opts.seed,portKey:()=>key('port')});
+const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,seed:()=>opts.seed,key,portKey:()=>key('port')});
 function notice(message){
   clearTimeout(timer);
   $('notice').hidden=!message;
@@ -79,7 +80,7 @@ function setScreen(next) {
   $('overlay').hidden=['port','home','flying','photo'].includes(next);
   $('config').hidden=next!=='settings';
   $('hud').hidden=next==='flying'?hudHidden:next!=='map';
-  controls.setPlaying(next==='flying',!!battle);
+  controls.setPlaying(next==='flying',!!battle,!!game.prospect);
   if(!inMenu()){
     titleActive=false;
     if(next!=='flying'&&next!=='result')audio.pause();
@@ -701,6 +702,8 @@ window.fleetDebrief=()=>structuredClone(lastSortie);
 window.fleetReport=()=>battle?structuredClone({...battle,screen,cockpit,stats:view.fleetStats(),quality:opts.quality}):null;
 window.flightReport=()=>battle?{screen,mode:'fleet',tick:battle.tick,status:battle.status,player:structuredClone(desk.player()),
   pos:[...battle.player.pos],q:[...battle.player.q],speed:battle.player.speed,stats:view.fleetStats()}:({
+  prospect:structuredClone(game.prospect??null),
+  industryTraffic:structuredClone(industrialTraffic(game)),
   lane:game.lane?{id:game.lane.id,from:game.lane.from,to:game.lane.to,length:game.lane.length,distance:game.lane.distance}:null,
   orbit:structuredClone(game.orbit??null),ascensionLog:structuredClone(ascensionLog),
   survey:frameReport(game,view.camera),
@@ -726,7 +729,7 @@ function tick(){
     notice(written?'Story checkpoint saved':'Checkpoint unavailable on disk');
   }
   for(const e of game.events){
-    if(game.orbit&&['domain','laneEnter','laneExit','discover','hit','destroy','pickup','won','lost','impact'].includes(e.type))logAscent(e);
+    if(game.orbit&&['domain','laneEnter','laneExit','discover','assay','oreCut','oreCollect','hit','destroy','pickup','won','lost','impact'].includes(e.type))logAscent(e);
     audio.cue(e.type,e,game);
     view.event(e,game.tick,game);
     hud.event(e,game.tick);

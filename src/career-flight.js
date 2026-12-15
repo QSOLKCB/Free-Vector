@@ -9,7 +9,8 @@ import { pendingCredits } from './career.js';
 import { nearestDiscovery, sweepDiscoveries } from './discoveries.js';
 import { obstacle } from './expedition.js';
 import { GEAR, HULLS, MAX_EVENTS } from './career-data.js';
-import { ALL_KITS as KITS, fitStats } from './fleet.js';
+import { miningReturn } from './prospect-flight.js';
+import { CAPTAIN_KITS as KITS, fitStats } from './fleet.js';
 import { ahead, call, distance, freeSky } from './director.js';
 import { supplyForFit } from './sorties.js';
 import { spawn } from './squadron.js';
@@ -220,5 +221,6 @@ export function careerTick(g,previous,finish){
   if(arrived.orbital)leg.action.outpost=arrived.id;
   if(leg.events.length)leg.action.events=leg.events.slice();
   if(leg.from===leg.to)leg.action.returned=true;
+  if(g.prospect?.lots.length)leg.action.mining=miningReturn(g.prospect);
   finish(g,'won','Docked at '+leg.dock.name);
 }

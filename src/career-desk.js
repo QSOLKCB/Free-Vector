@@ -11,7 +11,7 @@ const BACKUP=SLOT+'.backup';
 
 // Only the active flight can supply a docking action. Port menus can request
 // other transactions against the exact revision that priced the order.
-export function createDesk(root,{setScreen,home,launch,launchBattle,seed,portKey}){
+export function createDesk(root,{setScreen,home,launch,launchBattle,seed,portKey,key}){
   let storage=null;
   try{window.localStorage.getItem(SLOT);storage=window.localStorage;}catch{/* Storage denied. Offer explicit session play. */}
   const log=galacticLog(storage);
@@ -132,7 +132,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,seed,portKey
     stop?.();
     const {player,entries}=log.snapshot, ticket=log.ticket, surfaceOnly=!log.canStage;
     stop=showPort(root,{
-      player,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,surfaceOnly,canBookOrbit:log.canBookOrbit,
+      player,key,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,surfaceOnly,canBookOrbit:log.canBookOrbit,
       selectTab:show,leave:back,download,restore,reset,backup,recover,
       original:log.snapshot.expansion?()=>download(true):null,
       perform(action,next,destination){
@@ -145,13 +145,13 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,seed,portKey
         boarding=ticket;
         launchBattle({scenario,difficulty,career:player,seed:player.seed,world:player.world,hull:ship?.hull??'fighter'});
       },
-      depart(destination,density,handling){
+      depart(destination,density,handling,deposit){
         if(activeCapital(player))return;
         if(!active||busy)return;
         if(!log.canDepart)return report('Logbook full. Export a copy before starting a new career.');
         boarding=ticket;
         const ascension=player.version===3&&(!!player.berth||!surfaceOnly);
-        launch('career',{player,to:destination,ascension,surfaceOnly,density,atmosphere:{handling,departure:'surface'}},player.seed);
+        launch('career',{player,to:destination,ascension,surfaceOnly,density,deposit,atmosphere:{handling,departure:'surface'}},player.seed);
       }
     });
   }

@@ -6,7 +6,7 @@ import { obstacle } from './expedition.js';
 import { interiorFly, interiorOrders, reserved } from './interior-pilot.js';
 import { inside } from './depths.js';
 import { boxContact } from './hull.js';
-import { ENVELOPES } from './fleet-geometry.js';
+import { CAPTAIN_ENVELOPES } from './fleet-geometry.js';
 import { sphereEntry } from './contact.js';
 
 const HZ=120;
@@ -404,7 +404,7 @@ export function squadTick(g,previous,damage){
   const c=g.combat;
   // Hostile rounds strike the shield sphere. Two large airframes
   // extend beyond the legacy 12 m envelope, including at full bank.
-  const radius=Math.max(12,ENVELOPES[g.career?.hull]?.radius??0);
+  const radius=Math.max(12,CAPTAIN_ENVELOPES[g.career?.hull]?.radius??0);
   const player={id:'player',pos:g.pos,vel:sub(g.pos,previous).map(v=>v*HZ),
     previous,ally:true,radius,hp:c.hull};
   const traffic=c.objects.filter(t=>t.hp&&t.air)

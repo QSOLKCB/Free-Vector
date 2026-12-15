@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Pure v2 fleet operations on the transaction's private draft. Cargo and
 // sealed freight remain on the captain. Hangared ships keep their own fit.
-import { ALL_HULLS as FLEET, ALL_KITS as KITS, NETWORK_HULLS, NETWORK_KITS, hullsFor, kitsFor, fitStats } from './fleet.js';
+import { CAPTAIN_HULLS as FLEET, CAPTAIN_KITS as KITS, NETWORK_HULLS, NETWORK_KITS, INDUSTRIAL_HULLS, INDUSTRIAL_KITS, industrialPilot, hullsFor, kitsFor, fitStats } from './fleet.js';
 import { GOODS, tradeIn } from './career-data.js';
 import { PORTS } from './ports.js';
 import { STATIONS } from './worlds.js';
@@ -21,6 +21,8 @@ const outlets={
   noctisWest:['spectre','scanner','chaff','ion'], noctisEast:['kestrel','hunter','vortex','nova'],
 };
 export function sellers(p,item){
+  if(Object.hasOwn(INDUSTRIAL_HULLS,item.id)||Object.hasOwn(INDUSTRIAL_KITS,item.id))
+    return industrialPilot(p)?item.ports:[];
   const orbital=Object.hasOwn(NETWORK_HULLS,item.id)||Object.hasOwn(NETWORK_KITS,item.id);
   if(orbital)return p.version===3&&p.network?item.ports:[];
   if(p.version!==3)return item.ports;
@@ -57,6 +59,8 @@ export function checkLoadout(s,check,p=s){
   const spec=FLEET[s.hull],slots=new Set();
   for(const id of s.equipment){
     check(valid(kitsFor(p),id),'Unknown fitting.');
+    check(id!=='cutter'||!Object.hasOwn(INDUSTRIAL_HULLS,s.hull),
+      'Cutter already built in. Store a fitted field cutter before trading.');
     const k=KITS[id],key=k.weapon?id:k.slot;
     check(!slots.has(key),'Already fitted · store or sell the existing '+k.slot+' first.');
     slots.add(key);

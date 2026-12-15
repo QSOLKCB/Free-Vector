@@ -7,7 +7,7 @@ import {networkFor,directedLane} from './orbital-layout.js';
 import {NETWORK_PORTS,ALL_PORTS as desks} from './orbital-economy.js';
 import {COMMODITIES,priceAt} from './network.js';
 import {FACTIONS,standing} from './career.js';
-import {hullsFor,kitsFor,ALL_HULLS,ALL_KITS} from './fleet.js';
+import {hullsFor,kitsFor,CAPTAIN_HULLS,CAPTAIN_KITS} from './fleet.js';
 import {sellers} from './fleet-ledger.js';
 
 export const atRelay=p=>!!p.berth&&!NETWORK_PORTS[p.station];
@@ -98,8 +98,8 @@ export function orbitPanel({p,prefs,to,button,select,selectTab,metric,surfaceOnl
     const s=portAt(p.world,id);
     return [id,s.name+(id===origin?' · docked':' · '+span(here,s))];
   });
-  const residents=market?[...p.hangar.filter(v=>v.station===choice).map(v=>ALL_HULLS[v.hull].name),
-    ...p.locker.filter(v=>v.station===choice).map(v=>ALL_KITS[v.id].name)]:[];
+  const residents=market?[...p.hangar.filter(v=>v.station===choice).map(v=>CAPTAIN_HULLS[v.hull].name),
+    ...p.locker.filter(v=>v.station===choice).map(v=>CAPTAIN_KITS[v.id].name)]:[];
   function trade(){
     if(!market)return `<div class="pd-call"><b class="pd-label">Service outpost</b>
       <p>Repairs, magazines and bounty settlement. Fly to the exchange or shipyard for markets, contracts and dealers.</p></div>`;

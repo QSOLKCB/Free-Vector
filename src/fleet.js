@@ -2,6 +2,7 @@
 // FV-005D. Immutable v2 definitions. IDs are local to Free-Vector.
 // Keep the original catalogues and their property order intact for v1.
 import { HULLS, GEAR } from './career-data.js';
+import { ALL_PORTS, NETWORK_PORTS } from './orbital-economy.js';
 
 const reach='Reach Aeroworks', tern='Tern Industrial', forge='Vector Forge';
 const lantern='Far Lantern', bastion='Bastion Works';
@@ -97,15 +98,58 @@ export const NETWORK_KITS=table([
 ]);
 export const ALL_HULLS=Object.freeze({...FLEET,...NETWORK_HULLS});
 export const ALL_KITS=Object.freeze({...KITS,...NETWORK_KITS});
-export const hullsFor=p=>p.version===3&&p.network?ALL_HULLS:FLEET;
-export const kitsFor=p=>p.version===3&&p.network?ALL_KITS:KITS;
+
+// Industry charter v1. Preserve the two preceding epochs including their
+// enumeration order. Only the serialised charter enables these orders.
+const outfitters=Object.keys(ALL_PORTS),orbit=Object.keys(NETWORK_PORTS);
+const brokers=['pad','yard',...orbit],yards=orbit.filter(id=>NETWORK_PORTS[id].family==='yard');
+export const INDUSTRIAL_HULLS=table([
+  frame('seeker',lantern,'Assay scout','Integrated cutter · 2× scan. Fast brakes for close surveys, light plating.',14,2,2,120,
+    [1.12,1.16,1.31,1.14,1.02],{name:'Seeker',hp:108,cargo:22,tier:2,price:9400,level:2,ports:brokers}),
+  frame('excavator',tern,'Belt miner','Integrated cutter · 1.5× extraction rate. A deep cell for long cuts.',19,2,2,180,
+    [.94,.89,1.16,.95,.96],{name:'Excavator',hp:166,cargo:42,tier:2,price:37000,level:4,ports:brokers}),
+  frame('mule',bastion,'Armoured transport','Integrated cutter · reinforced hold. A short boost and heavy steering.',21,4,3,130,
+    [.81,.84,.99,.93,.87],{name:'Mule',hp:284,cargo:66,tier:2,price:64000,level:5,ports:yards}),
+  frame('harvester',tern,'Heavy extractor','Integrated cutter · 1.5× extraction and cooling. Large bins, long stopping distance.',25,2,3,200,
+    [.73,.68,.79,.85,.86],{name:'Harvester',hp:235,cargo:84,tier:3,price:147000,level:7,ports:yards}),
+]);
+export const INDUSTRIAL_KITS=table([
+  kit('cutter','Field cutter',tern,'mining',1,2,400,outfitters,
+    'Scan, cut and collect by hand on any ship · industrial ships already include a cutter'),
+  kit('analyser','Assay lens',lantern,'assay',1,1,950,outfitters,
+    '1.6× scan with a cutter · combines with sensors up to 2×'),
+  kit('collector','Collector drone',tern,'drone',1,2,2300,outfitters,
+    'Remote fragment collection with a cutter · shares the cargo hold'),
+  kit('extractor','Split-beam laser',forge,'mining',2,4,5600,outfitters,
+    'Replaces the field cutter · 2× extraction rate including hull bonuses'),
+]);
+export const CAPTAIN_HULLS=Object.freeze({...ALL_HULLS,...INDUSTRIAL_HULLS});
+export const CAPTAIN_KITS=Object.freeze({...ALL_KITS,...INDUSTRIAL_KITS});
+export const industrialPilot=p=>p.version===3&&p.network?.version===1&&p.industry?.version===1;
+export const hullsFor=p=>industrialPilot(p)?CAPTAIN_HULLS:p.version===3&&p.network?ALL_HULLS:FLEET;
+export const kitsFor=p=>industrialPilot(p)?CAPTAIN_KITS:p.version===3&&p.network?ALL_KITS:KITS;
+
+// Derive capabilities from this vessel, never the captain's storage or
+// inactive ships. No tool can alter the amount remaining in a deposit.
+export function miningRig(p){
+  if(!industrialPilot(p))return null;
+  const has=id=>p.equipment.includes(id);
+  if(!Object.hasOwn(INDUSTRIAL_HULLS,p.hull)&&!has('cutter')&&!has('extractor'))return null;
+  const {sensor,cooling}=fitStats(p);
+  return {
+    scan:p.hull==='seeker'?2:Math.min(2,sensor*(has('analyser')?1.6:1)),
+    rate:has('extractor')?2:['excavator','harvester'].includes(p.hull)?1.5:1,
+    cooling:Math.min(2,cooling*(p.hull==='harvester'?1.5:1)),
+    drone:has('collector')
+  };
+}
 
 export function fitStats(p){
-  const spec=ALL_HULLS[p.hull],has=id=>p.equipment.includes(id);
+  const spec=CAPTAIN_HULLS[p.hull],has=id=>p.equipment.includes(id);
   let used=0,armed=0;
   for(const id of p.equipment){
-    used+=ALL_KITS[id].cost;
-    if(ALL_KITS[id].weapon)armed++;
+    used+=CAPTAIN_KITS[id].cost;
+    if(CAPTAIN_KITS[id].weapon)armed++;
   }
   const emitter=has('pulsar')?'pulsar':has('daystar')?'daystar':null;
   return {...spec,used,armed,...(emitter?{emitter}:{}),

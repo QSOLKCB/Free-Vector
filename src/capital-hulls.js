@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // One metric construction plan for visible panels, local contact and sockets.
 import {Quaternion, Vector3} from '../vendor/three/three.core.min.js';
-import {ENVELOPES} from './fleet-geometry.js';
+import {CAPTAIN_ENVELOPES} from './fleet-geometry.js';
 import {HULL} from './hull.js';
 
 const classic={radius:9.3,boxes:HULL};
@@ -11,7 +11,7 @@ const diff=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 const axisProduct=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const rotate=(v,q)=>new Vector3(...v).applyQuaternion(q).toArray();
 function bounds(ship){
-  return ship.hull==='fighter'?(ENVELOPES[ship.airframe]??classic):HULLS[ship.hull];
+  return ship.hull==='fighter'?(CAPTAIN_ENVELOPES[ship.airframe]??classic):HULLS[ship.hull];
 }
 
 // Point sweep in a fixed vessel frame. Use the previous centre for translation

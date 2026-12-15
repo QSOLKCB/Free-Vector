@@ -6,7 +6,7 @@ import {shortKey} from './controls.js';
 import {point} from './carrier.js';
 import {WING_ORDERS} from './capital.js';
 import {HULLS} from './capital-hulls.js';
-import {ALL_HULLS} from './fleet.js';
+import {CAPTAIN_HULLS} from './fleet.js';
 import {SECTORS,BATTERIES} from './capital-combat.js';
 
 const ice='#80ecff', mint='#92ffc5', amber='#ffcc73', red='#ff7794', white='#f2fdff';
@@ -26,7 +26,7 @@ const bearing=(ship,p)=>{
 };
 
 const live=s=>s.hp>0&&!s.retired;
-const label=s=>ALL_HULLS[s.airframe]?.name??HULLS[s.hull].name;
+const label=s=>CAPTAIN_HULLS[s.airframe]?.name??HULLS[s.hull].name;
 const number=s=>String(s.formation).padStart(2,'0');
 const callsign=s=>label(s)+' #'+number(s);
 const friend=s=>s.side==='union';

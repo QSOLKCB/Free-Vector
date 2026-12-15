@@ -13,6 +13,7 @@ import { prepareCavern } from './cavern.js';
 import { airspace, CEILING, cloudbreak, limitsAt, setDeparture } from './atmosphere.js';
 import { createTerrain } from './terrain.js';
 
+import { beginProspecting, prospectTick } from './prospect-flight.js';
 import { beginCareerFlight, careerTick } from './career-flight.js';
 import { installOrbit, updateDomain } from './orbit.js';
 import { laneSteering, lanePass } from './trade-lanes.js';
@@ -96,10 +97,11 @@ export function createGame(seed = 1, mode = 'training', options={}) {
     startDepths(g,extent,{scenario:'free',start:station.region,density,approach:false,player:p,networkOrigin:yard});
     g.ruleset=g.network?10:p.version===3?9:p.version===2?8:7;
     if(orbital){
-      installOrbit(g,options.orbitPractice===true,p.hull,charter);
+      installOrbit(g,options.orbitPractice===true,p.hull,charter,p.industry?.version===1);
       if(options.surfaceOnly)g.orbit.surfaceOnly=true;
     }
     beginCareerFlight(g,p,options.to);
+    beginProspecting(g,options.deposit);
     return g;
   }
   if(deep){
@@ -174,7 +176,8 @@ export function engines(g, input) {
     g.speed=approach(g.speed,800,640/HZ);
     return;
   }
-  g.boosting = !!input.boost && !g.overheat && g.fuel > 0;
+  const hold=!!(g.prospect&&input.brake);
+  g.boosting = !hold && !!input.boost && !g.overheat && g.fuel > 0;
   if (g.boosting) {
     g.fuel = Math.max(0, g.fuel - 20 / (g.fit?.endurance??1) / HZ);
     if (g.fuel < 1e-9) {
@@ -185,7 +188,7 @@ export function engines(g, input) {
     g.fuel = Math.min(100, g.fuel + 8 / HZ);
     if (g.fuel >= 25) g.overheat = false;
   }
-  const desired = g.boosting ? boost : min + g.throttle * (max - min);
+  const desired = hold ? 0 : g.boosting ? boost : min + g.throttle * (max - min);
   const drive = g.boosting ? ignition : desired > g.speed ? acceleration : braking;
   const response = g.boosting||desired>g.speed ? g.fit?.accel : g.fit?.brake;
   g.speed = approach(g.speed, desired, drive * (response??1) / HZ);
@@ -221,7 +224,7 @@ function move(g, nose, oldQ) {
   stop(oldQ ? Math.max(0,ground-1e-4) : ground);
   event(g, 'impact', g.pos);
   const altitude = ([x, y, z]) => y - g.terrain.height(x, z);
-  const closure = (altitude(start) - altitude(end)) * HZ / g.speed;
+  const closure = g.speed ? (altitude(start) - altitude(end)) * HZ / g.speed : 0;
   if(contact?.kind==='structure') {
     g.shield=0;
     return finish(g,'lost','Structure impact');
@@ -317,6 +320,7 @@ export function step(g, input = {}) {
     if(!g.shield&&c.hull===undefined)return finish(g,'lost','Shield depleted');
     if(g.under){
       settleDepths(g,previous,finish);
+      if(g.prospect&&g.status==='flying')prospectTick(g,nose,input);
       if(g.career&&g.status==='flying')careerTick(g,previous,finish);
       return;
     }
