@@ -58,3 +58,21 @@ Continue with the other 36 matrix cells serially. Use the exact checkout and hos
 - `bun test` passed 692 tests in 113 files with 445,932 assertions. `bun src/replay.js | cmp - evidence/replay.json` and vendor lock passed. `uv run --no-project python -m unittest discover -s tests -p 'test_*.py'` passed 68. Packaged control, orbital sidebar, module HTTP, Observatory recording, export, interruption, context loss and restoration checks passed. Replayed 30,455 and 86,565 controlled ticks. All three warm returns matched resources and settlements. All 18 readback pairs matched. The original failed progress print remains in the record.
 - The High fleet trial missed at 1.365 FPS. Median copy time was below 9 ms on both controlled FV-009 scenes, compared with over 1,350 ms for commands preceding it. Isolate scene passes before changing the colour pass. The 36.6% median Living regression remains unresolved. All 68 software captures failed performance. No physical GPU or input evidence and no 20, 30, 30 or 60 minute hardware tests. No owner approval for the new build.
 - Refresh only from executed captures with `uv run --no-project python scripts/observatory_summary.py >evidence/fv-009/MEASUREMENTS.md` and `uv run --no-project python scripts/qualify_observatory.py "$ZIP" >evidence/fv-009/qualification.json`. No prior evidence changed. Continue with a clean independent build, full extended replay and the hosted draft checks. Keep detached receipts separate to avoid self-reference.
+
+### Batch D · Evidence freeze
+
+All implementation and evidence above are in `def1f7e3f007f92b1efa09fc302fd3ca8972e00c`, tree `2839b68668add9e9548c55eedf3a9b3bab3d6e72`. See `git diff --stat 9a0da33 def1f7e` for the changed files. The standard evidence, replay and rebuild command passed on the exact Batch C ZIP. All 1,536 earlier files pass the historical fingerprint and Git diff. Use the tip that contains this checkpoint for the detached receipts. The final commit, tree, evidence digest, extended result and live workflow belong in those receipts and the draft review. Reproduce on a fresh, clean checkout with Bun 1.4.5.
+
+```bash
+set -eu
+git log -1 --format='%H %T'
+git diff --exit-code 30d637434d4ea8e9b6859a41015b54f0118ce0ac -- evidence ':!evidence/fv-009'
+uv run --no-project python scripts/verify_vendor.py
+uv run --no-project python scripts/package_offline.py
+ZIP=dist/Free-Vector-v0.9.0-Offline.zip
+(cd dist && sha256sum -c ../evidence/fv-009/*.zip.sha256)
+uv run --no-project python scripts/qualify_observatory.py "$ZIP" --reproduce dist/FV-009-Reproduction.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-009-Review.json
+```
+
+Next confirm all 17 hosted jobs and detached evidence against the draft head. If a run fails retain the failure, correct it on the same feature branch and repeat qualification. With software checks complete, follow the [workstation and return procedure](OBSERVATORY-HARDWARE.md). Leave the owner decision, physical checks and performance bottlenecks open until evidence arrives. Never promote a successful integrity check to a 60 FPS claim.
