@@ -11,6 +11,7 @@ const panels = {
   display:[
     ['quality','Graphics','high',['retro','classic','high','ultra']],
     ['fov','Vertical field of view',62,48,95],
+    ['reducedMotion','Reduce jump effects',globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false],
     ['motion','Camera motion',true],['shake','Impact shake',true],
     ['bloom','Engine glow',true],['effects','Particles and light',true],
     ['markers','Objective markers',true],['secondaryHUD','Secondary indicator',true],['fps','Frame counter',false]

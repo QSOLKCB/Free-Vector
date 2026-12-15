@@ -54,11 +54,27 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version} HF1   /   THE HELMSMAN   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE JUMP GATE   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+THE JUMP GATE   /   First interstellar voyage
+Back up your existing pilot under Independent Pilot / Logbook.
+At Courier Deck join the Orbital Network and set First bearing to
+Sawtooth Yards on Cinder Reach. Launch on Peaceful and hold W with
+Left Shift to climb through the orbital ring. Buy Hull Alloys at the
+Market. Open Atlas and sign the jump charter. Check the berth, load
+and quoted fee. Choose Lyra, the Rime sounder and guidance, then launch.
+
+Keep the controls neutral. Cross the lit jump gate and watch for the
+arrival message. Press L or click the left stick to take over or resume
+guidance. M / View opens the tactical chart. Esc pauses the passage.
+A map order never moves the ship. Only a physical docking commits the
+trip. Abandonment restores your last berth. After mooring, open Atlas
+to sell your cargo or travel onward. The route home has no gate toll.
+Use Display / Reduce jump effects for a quieter transition.
 
 THE HELMSMAN   /   Capital ship practice
 Select Fleet Academy and Peaceful. Try Knife range, Freight under fire and
@@ -214,7 +230,7 @@ def build(directory):
     files["START-HERE.txt"] = instructions(version)
     files["SHA256SUMS"] = manifest(files)
     directory.mkdir(exist_ok=True, parents=True)
-    path = directory / f"Free-Vector-v{version}-HF1-Offline.zip"
+    path = directory / f"Free-Vector-v{version}-Offline.zip"
     # Fixed timestamps, paths, permissions and stored bytes avoid clock and zlib variance.
     with ZipFile(path, "w") as archive:
         for name, data in sorted(files.items()):

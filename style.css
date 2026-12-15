@@ -674,3 +674,14 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
 @media(max-width:510px){
   #port .in-keys{grid-template-columns:1fr 1fr}
 }
+
+/* The atlas uses the same tab order and focus handling as the port. */
+#port .pd-tabs.jump-tabs.in-tabs{grid-template-columns:repeat(11,minmax(0,1fr))}
+#port .pd-tabs.jump-tabs.in-tabs.fy-tabs{grid-template-columns:repeat(12,minmax(0,1fr))}
+#port .pd-tabs #port-tab-jump{color:#ffcd84}
+@media(max-width:1190px){
+  #port .pd-tabs.jump-tabs.in-tabs,#port .pd-tabs.jump-tabs.in-tabs.fy-tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:740px){
+  #port .pd-tabs.jump-tabs.in-tabs,#port .pd-tabs.jump-tabs.in-tabs.fy-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
