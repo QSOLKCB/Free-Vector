@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free-Vector • The Spectacle comparison</title>
+<style>
+:root{color-scheme:dark;background:#06111b;color:#d7ecf4;font:15px system-ui;--ice:#81ece5}
+body{max-width:1152px;margin:2vh auto;padding:0 2vw}h1{font-size:clamp(20px,3vw,30px);margin:.3rem 0}
+small,output{font:13px monospace;letter-spacing:.04em;color:var(--ice)}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+select,button{font:inherit;border:1px solid #427789;background:#0e2637;padding:.55em;cursor:pointer}
+button:hover,select:hover{background:#144055}a{color:var(--ice)}input{flex:1;accent-color:var(--ice)}
+figure{margin:.8em 0;position:relative;aspect-ratio:16/9;touch-action:pan-y;cursor:ew-resize}
+img{position:absolute;width:100%;height:100%;user-select:none;pointer-events:none}
+#before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+figure:after{content:"";position:absolute;inset:0 auto 0 var(--split);border-left:1px solid white}
+footer{margin:1em 0;line-height:1.6;color:#a4c3d1}button:last-child{border-color:#fcaa62}
+</style>
+<header><div><small>FREE-VECTOR / FV-008</small><h1>The Spectacle</h1></div>
+<div><select id="scene" aria-label="Scene"></select> <select id="tier" aria-label="Quality"></select></div></header>
+<output id="details"></output>
+<figure id="stage"><img id="after" alt="The Spectacle"><img id="before" alt="Corporate Sovereignty"></figure>
+<nav><button id="old">FV-007</button><input id="split" aria-label="Visible percentage of FV-007" type="range" value="50">
+<button id="new">FV-008</button></nav>
+<footer>Move the divider or choose one build to fill the frame. Select High for every location.<br>
+<span id="stats"></span><br>Captured in Chromium using SwiftShader.
+<a href="captures.json">Flight data and image checksums</a></footer>
+<script>
+const rows=[{"tier":"classic","scene":"destruction","title":"Battleship destruction","tick":884,"ship":"resolute","before":{"path":"classic/destruction-before.jpg","calls":12,"triangles":34879},"after":{"path":"classic/destruction-after.jpg","calls":19,"triangles":36340},"unchanged":false},{"tier":"classic","scene":"jump","title":"Between stars","tick":2028,"ship":"fighter","before":{"path":"classic/jump-before.jpg","calls":19,"triangles":1834},"after":{"path":"classic/jump-after.jpg","calls":22,"triangles":1851},"unchanged":false},{"tier":"classic","scene":"mining","title":"Knifepoint","tick":332,"ship":"excavator","before":{"path":"classic/mining-before.jpg","calls":31,"triangles":12541},"after":{"path":"classic/mining-after.jpg","calls":38,"triangles":12830},"unchanged":false},{"tier":"classic","scene":"sunrise","title":"First light","tick":540,"ship":"kestrel","before":{"path":"classic/sunrise-before.jpg","calls":87,"triangles":74811},"after":{"path":"classic/sunrise-after.jpg","calls":91,"triangles":74920},"unchanged":false},{"tier":"high","scene":"aperture","title":"Gate approach","tick":1450,"ship":"fighter","before":{"path":"high/aperture-before.jpg","calls":8,"triangles":12044},"after":{"path":"high/aperture-after.jpg","calls":11,"triangles":12049},"unchanged":false},{"tier":"high","scene":"aurelia","title":"Aurelia","tick":300,"ship":"kestrel","before":{"path":"high/aurelia-before.jpg","calls":110,"triangles":62158},"after":{"path":"high/aurelia-after.jpg","calls":115,"triangles":62403},"unchanged":false},{"tier":"high","scene":"brimstone","title":"Brimstone","tick":300,"ship":"kestrel","before":{"path":"high/brimstone-before.jpg","calls":128,"triangles":80994},"after":{"path":"high/brimstone-after.jpg","calls":133,"triangles":81283},"unchanged":false},{"tier":"high","scene":"campaign","title":"Receipt for a Hand","tick":690,"ship":"fighter","before":{"path":"high/campaign-before.jpg","calls":28,"triangles":14211},"after":{"path":"high/campaign-after.jpg","calls":33,"triangles":14434},"unchanged":false},{"tier":"high","scene":"capital","title":"Capital engagement","tick":615,"ship":"resolute","before":{"path":"high/capital-before.jpg","calls":51,"triangles":43277},"after":{"path":"high/capital-after.jpg","calls":58,"triangles":46516},"unchanged":false},{"tier":"high","scene":"cinder","title":"Cinder Reach","tick":300,"ship":"kestrel","before":{"path":"high/cinder-before.jpg","calls":115,"triangles":73156},"after":{"path":"high/cinder-after.jpg","calls":120,"triangles":73381},"unchanged":false},{"tier":"high","scene":"combat","title":"Fighter destruction","tick":150,"ship":"shrike","before":{"path":"high/combat-before.jpg","calls":30,"triangles":17913},"after":{"path":"high/combat-after.jpg","calls":38,"triangles":19672},"unchanged":false},{"tier":"high","scene":"destruction","title":"Battleship destruction","tick":884,"ship":"resolute","before":{"path":"high/destruction-before.jpg","calls":12,"triangles":34879},"after":{"path":"high/destruction-after.jpg","calls":20,"triangles":37914},"unchanged":false},{"tier":"high","scene":"frontier","title":"A signal in Veil","tick":2960,"ship":"fighter","before":{"path":"high/frontier-before.jpg","calls":25,"triangles":13464},"after":{"path":"high/frontier-after.jpg","calls":29,"triangles":13483},"unchanged":false},{"tier":"high","scene":"iskra","title":"Iskra","tick":300,"ship":"kestrel","before":{"path":"high/iskra-before.jpg","calls":123,"triangles":72134},"after":{"path":"high/iskra-after.jpg","calls":128,"triangles":72385},"unchanged":false},{"tier":"high","scene":"jump","title":"Between stars","tick":2028,"ship":"fighter","before":{"path":"high/jump-before.jpg","calls":19,"triangles":1834},"after":{"path":"high/jump-after.jpg","calls":23,"triangles":1853},"unchanged":false},{"tier":"high","scene":"launch","title":"Deck watch","tick":1140,"ship":"shrike","before":{"path":"high/launch-before.jpg","calls":29,"triangles":14851},"after":{"path":"high/launch-after.jpg","calls":33,"triangles":15264},"unchanged":false},{"tier":"high","scene":"mining","title":"Knifepoint","tick":332,"ship":"excavator","before":{"path":"high/mining-before.jpg","calls":31,"triangles":12541},"after":{"path":"high/mining-after.jpg","calls":39,"triangles":13112},"unchanged":false},{"tier":"high","scene":"noctis","title":"Noctis","tick":300,"ship":"kestrel","before":{"path":"high/noctis-before.jpg","calls":87,"triangles":56264},"after":{"path":"high/noctis-after.jpg","calls":92,"triangles":56481},"unchanged":false},{"tier":"high","scene":"pelagos","title":"Pelagos","tick":300,"ship":"kestrel","before":{"path":"high/pelagos-before.jpg","calls":130,"triangles":94366},"after":{"path":"high/pelagos-after.jpg","calls":135,"triangles":94685},"unchanged":false},{"tier":"high","scene":"shadow","title":"Midnight Watch","tick":4405,"ship":"kestrel","before":{"path":"high/shadow-before.jpg","calls":56,"triangles":5269},"after":{"path":"high/shadow-after.jpg","calls":61,"triangles":5392},"unchanged":false},{"tier":"high","scene":"shield","title":"Shield impact","tick":65,"ship":"shrike","before":{"path":"high/shield-before.jpg","calls":46,"triangles":15857},"after":{"path":"high/shield-after.jpg","calls":53,"triangles":16786},"unchanged":false},{"tier":"high","scene":"station","title":"Beacon Nine","tick":4530,"ship":"kestrel","before":{"path":"high/station-before.jpg","calls":56,"triangles":5269},"after":{"path":"high/station-after.jpg","calls":61,"triangles":5392},"unchanged":false},{"tier":"high","scene":"storm","title":"The storm front","tick":1216,"ship":"kestrel","before":{"path":"high/storm-before.jpg","calls":113,"triangles":90610},"after":{"path":"high/storm-after.jpg","calls":118,"triangles":90981},"unchanged":false},{"tier":"high","scene":"sunrise","title":"First light","tick":540,"ship":"kestrel","before":{"path":"high/sunrise-before.jpg","calls":104,"triangles":102867},"after":{"path":"high/sunrise-after.jpg","calls":109,"triangles":103090},"unchanged":false},{"tier":"high","scene":"tunnel","title":"Night shift","tick":1260,"ship":"kestrel","before":{"path":"high/tunnel-before.jpg","calls":101,"triangles":85478},"after":{"path":"high/tunnel-after.jpg","calls":105,"triangles":85848},"unchanged":false},{"tier":"high","scene":"vesper","title":"Vesper","tick":300,"ship":"kestrel","before":{"path":"high/vesper-before.jpg","calls":115,"triangles":67570},"after":{"path":"high/vesper-after.jpg","calls":120,"triangles":67795},"unchanged":false},{"tier":"retro","scene":"destruction","title":"Battleship destruction","tick":884,"ship":"resolute","before":{"path":"retro/destruction-before.jpg","calls":12,"triangles":34879},"after":{"path":"retro/destruction-after.jpg","calls":16,"triangles":35311},"unchanged":false},{"tier":"retro","scene":"jump","title":"Between stars","tick":2028,"ship":"fighter","before":{"path":"retro/jump-before.jpg","calls":19,"triangles":1834},"after":{"path":"retro/jump-after.jpg","calls":19,"triangles":1834},"unchanged":true},{"tier":"retro","scene":"mining","title":"Knifepoint","tick":332,"ship":"excavator","before":{"path":"retro/mining-before.jpg","calls":31,"triangles":12541},"after":{"path":"retro/mining-after.jpg","calls":34,"triangles":12573},"unchanged":false},{"tier":"retro","scene":"sunrise","title":"First light","tick":540,"ship":"kestrel","before":{"path":"retro/sunrise-before.jpg","calls":70,"triangles":62979},"after":{"path":"retro/sunrise-after.jpg","calls":70,"triangles":62979},"unchanged":true},{"tier":"ultra","scene":"destruction","title":"Battleship destruction","tick":884,"ship":"resolute","before":{"path":"ultra/destruction-before.jpg","calls":12,"triangles":34879},"after":{"path":"ultra/destruction-after.jpg","calls":20,"triangles":39418},"unchanged":false},{"tier":"ultra","scene":"jump","title":"Between stars","tick":2028,"ship":"fighter","before":{"path":"ultra/jump-before.jpg","calls":19,"triangles":1834},"after":{"path":"ultra/jump-after.jpg","calls":23,"triangles":1853},"unchanged":false},{"tier":"ultra","scene":"mining","title":"Knifepoint","tick":332,"ship":"excavator","before":{"path":"ultra/mining-before.jpg","calls":31,"triangles":12541},"after":{"path":"ultra/mining-after.jpg","calls":39,"triangles":13240},"unchanged":false},{"tier":"ultra","scene":"sunrise","title":"First light","tick":540,"ship":"kestrel","before":{"path":"ultra/sunrise-before.jpg","calls":125,"triangles":140159},"after":{"path":"ultra/sunrise-after.jpg","calls":130,"triangles":140528},"unchanged":false}], get=id=>document.getElementById(id);
+const stage=get('stage'), split=get('split'), scene=get('scene'), tier=get('tier');
+for(const t of ['retro','classic','high','ultra'])if(rows.some(r=>r.tier===t))
+  tier.add(new Option(t.toUpperCase(),t));
+if(rows.some(r=>r.tier==='high'))tier.value='high';
+function position(){stage.style.setProperty('--split',split.value+'%')}
+function fill(){
+  const keep=scene.value||'sunrise';
+  const available=rows.filter(r=>r.tier===tier.value);
+  scene.replaceChildren(...available.map(r=>new Option(r.title,r.scene)));
+  if(available.some(r=>r.scene===keep))scene.value=keep;
+  show();
+}
+function show(){
+  const r=rows.find(r=>r.tier===tier.value&&r.scene===scene.value);
+  get('before').src=r.before.path;
+  get('after').src=r.after.path;
+  get('details').textContent='TICK '+r.tick+'  /  '+r.ship.toUpperCase()+'  /  MATCHED CAMERA'+
+    (r.unchanged?'  /  ORIGINAL RETRO FRAME':'');
+  const summary=f=>f.calls+' calls, '+f.triangles.toLocaleString('en-AU')+' triangles';
+  get('stats').textContent='FV-007 · '+summary(r.before)+'   →   FV-008 · '+summary(r.after);
+}
+tier.onchange=fill;
+scene.onchange=show;
+split.oninput=position;
+get('old').onclick=()=>{split.value=100;position()};
+get('new').onclick=()=>{split.value=0;position()};
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag(e)};
+stage.onpointermove=e=>{if(stage.hasPointerCapture(e.pointerId))drag(e)};
+function drag(e){
+  const box=stage.getBoundingClientRect();
+  split.value=(e.clientX-box.left)*100/box.width;
+  position();
+}
+fill();position();
+</script></html>

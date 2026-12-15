@@ -6,7 +6,15 @@
 
 # Free-Vector
 
-**FV-007 · Corporate Sovereignty · v0.7.0 candidate**
+**FV-008 · The Spectacle · v0.8.0 candidate**
+
+Launch **Showcase → First light** to skim the Great Rift at sunrise. Try **Night shift** to hear the engines change as you pass through the industrial works. On **The outer line**, follow the Dreadstar’s glowing vents as its hull breaks apart. All ten flights run locally from scripted controls. You need no purchases or saved captain, and nothing you collect goes into a career.
+
+Extract `Free-Vector-v0.8.0-Offline.zip` and open `Free-Vector/index.html`. For a quieter first flight, turn on **Settings → Display → Reduce motion and flashes**. Under **Audio** you can lower engine noise independently of the radio or turn off the adaptive score. Press **Escape** to pause.
+
+[Showcase flights](docs/SPECTACLE-SHOWCASE.md) · [Display and sound](docs/SPECTACLE.md) · [Candidate notes](docs/FV-008-RELEASE-NOTES.md) · [Verify the ZIP](GETTING_STARTED.md#verify-and-build) · [Performance](docs/PERFORMANCE.md) · [Implementation record](docs/SPECTACLE-CHECKPOINTS.md)
+
+## Corporate Sovereignty
 
 ![The freight offer at Courier Deck](evidence/fv-007/campaign/offer.jpg)
 
@@ -142,7 +150,8 @@ uv run --no-project python -m http.server 8000
 
 | Mode | Where to start |
 | --- | --- |
-| Independent Pilot | Trade seven commodities between seven ports. Choose freight, patrol, salvage or survey work, exchange hulls and fit upgrades. Career progress stays separate from other modes. |
+| Showcase | Watch ten repeatable flights from sunrise to interstellar transit. |
+| Independent Pilot | Trade, mine, upgrade ships and travel between Reach, Lyra and Veil. Take on a six-chapter case or stay independent. |
 | The Underworld | Fly through eleven entrances across five regions. Choose four Story chapters, a second five-stage Arcade episode, six Instant Combat scenarios and four expeditions. |
 | Story | Follow Mara’s distress call in *A Signal in the Rift*. Stay close to Petrel after clearing its attackers. |
 | Arcade | Five linked stages from First Contact to the Guardian. Clear a stage to bank your local best and choose Next. |

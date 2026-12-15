@@ -54,11 +54,19 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   CORPORATE SOVEREIGNTY   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE SPECTACLE   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+THE SPECTACLE   /   Ten automated flights
+Open Showcase and select a scene. V changes camera, H hides the overlay
+and Esc pauses for restart, scene selection and settings. The recorder
+plays real flight plans without opening your career. Display offers four
+tiers, reduced motion, flash controls and optional hull shadows. Sound
+has six level controls, positional sound and an adaptive score switch.
+Start audio by clicking or pressing a key. All sound is made locally.
 
 CORPORATE SOVEREIGNTY   /   Optional campaign
 Open Independent Pilot. If you have a captain already, use Logbook to

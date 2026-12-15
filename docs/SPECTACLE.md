@@ -1,8 +1,39 @@
-# Combat in motion
+# The Spectacle · pilot guide
+
+Open the extracted **Free-Vector/index.html**. Select **Showcase** on the title screen. Choose a scene with a mouse, arrow keys and Enter, or a configured controller. Each scene uses a fixed sequence of orders through the normal 120 Hz simulation. Scenes advance automatically and loop. Press **V** to compare chase and cockpit views, **H** for an unobstructed frame or **Esc** for playback controls. The camera and HUD keys follow your bindings. Use **Restart** to repeat a shot with another preset. Playback never opens the captain's journal.
+
+## Suggested owner flight
+
+1. Listen in stereo at a comfortable level. Select **First light**. Look for a well-defined horizon, separate engine rings and terrain detail under the haze. Change to **The storm front**, then **Night shift**. Compare the sealed interior to the open sky.
+2. Select **Knifepoint** to see a cut and the returning collector. Follow **Deck watch**, **First contact** and **The outer line**. A shield flare, a fighter breaking up and a heavy ship losing its reactor should look and sound distinct. In cockpit view the port strip reads the weakest shield arc. The opposite strip reads available reactor health, energy or burner reserve. HOT comes from the existing overheat flag.
+3. Use **Beacon Nine** for a physical station approach, then **Between stars** and **A signal in Veil**. Watch the gate rim, the emergence corridor and the local lighting. CLEAR gives priority to departure clearance. OFFSET and AXIS refer only to lateral alignment. The flight HUD carries full speed, direction and clearance diagnostics. The strip never admits a docking or a jump.
+4. For manual control, leave the recorder. Try **Fleet Academy** in Peaceful difficulty and fly out beyond 400 m before requesting recovery. Check the aperture in cockpit and chase views. Reopen an existing pilot through **Independent Pilot** and try the campaign archive. Back up the journal before moving between browser storage origins. No save migration or new career field is required.
+5. In **Settings → Display** repeat the heavy encounter at each tier. Test reduced motion, bright flashes off, shake off, a 50% render scale and a clean HUD. Try independent engine and radio levels, then mute, switch tabs and return. Use a fresh key press or click to resume sound.
+
+## Choosing a display
+
+| Bound per active view | Retro | Classic | High | Ultra |
+| --- | ---: | ---: | ---: | ---: |
+| Internal height cap in pixels at full scale | 320 | 720 | 1080 | 1800 |
+| New marking quads / lamp sprites | 0 / 0 | 384 / 64 | 768 / 128 | 1536 / 256 |
+| Environment motes and lights | 0 | 80 | 176 | 304 |
+| Concurrent impact events | 4 | 8 | 16 | 24 |
+| Particle instances / fragments | 32 / 4 | 128 / 16 | 334 / 46 | 636 / 90 |
+| Impact point lights | 0 | 1 | 1 | 2 |
+| Local shadow maps, opt-in | 0 | 0 | 1 | 1 |
+| Background voice admission | 6 | 10 | 13 | 16 |
+
+**Retro** keeps pixel edges and the original sky. **Classic** adds nearby metalwork and atmospheric depth. **High** and **Ultra** add colour grading and glow. Ultra carries more small detail further into the distance. The HUD uses its own canvas. **Render scale** affects the scene only. **Exposure** adjusts midtones from 70–130%. Try turning off bloom before raising exposure. **Local hull shadows** uses a 512 × 512 map, off by default. It casts from solid ship meshes only. No ship silhouette, hit volume or target coordinate is derived from a shadow.
+
+One optional finishing pass uses an RGBA8 framebuffer copy, up to 6,500,000 pixels or 26,000,000 bytes. It includes an exposure-only pass on lower tiers when requested. Unsupported copies fall back to the ordinary frame. WebGL 2 remains necessary for the base game. The display transform compresses highlights by the remaining headroom. There is no HDR requirement. Colour grading and original engine glow have independent switches. **Visual effects**, **Hull details**, **Weather overlays** and **Particles** govern separate layers. Turn off colour grading and restore exposure to 100% as well to bypass the finish. **Reduce motion and flashes** overrides camera motion, shake and bright flashes. Disable **Cockpit indicators** to remove the extra rails.
+
+The mixer allows 24 transient voices in one context plus up to 21 continuous sources. In space, exterior sound is a deliberate cockpit translation of telemetry. See [audio](SPECTACLE-AUDIO.md) for levels, reflections and the listening demonstration. See [materials](SPECTACLE-SHIPS.md), [weather](SPECTACLE-ENVIRONMENTS.md), [effects](SPECTACLE-DESTRUCTION.md), [shot list](SPECTACLE-SHOWCASE.md), [source study](SPECTACLE-VISUAL-DESIGN.md), [tick comparison](SPECTACLE-INVARIANT.md) and [performance](PERFORMANCE.md) for limits and reproduction. The [local comparison viewer](../evidence/fv-008/captures/index.html) works from an extracted review directory.
+
+## Combat in motion
 
 [Combat view](../src/combat-view.js) draws the current sortie from snapshots of confirmed events and the current 120 Hz simulation tick. A frozen photograph can change the viewing angle while the explosion stays at the same stage. No visual component consumes ammunition, inflicts damage, awards credit or removes a collider.
 
-## Reading the scene
+### Reading the scene
 
 A rotating orange core sits inside each target shield. Projectors have four arms, industrial cores and relays have six. The visible sphere follows the target's centre and radius. A confirmed hit ripples its rim for 40 ticks. The core vents smoke after taking damage and turns red at half durability. The shield ripple is a shader effect. The HUD independently signals damage to the player's ship.
 

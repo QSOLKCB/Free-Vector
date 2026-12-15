@@ -415,7 +415,7 @@ export function instruments(canvas) {
     const color=g.waypoint?ice:objective?.ally?civilianColor:!objective&&hostile(focus)?hostileColor:amber;
     const active=target&&(opts.markers!==false||g.waypoint);
     if(cockpit) canopy(combat,g.fit);
-    if(g.boosting&&opts.motion&&opts.effects){
+    if(g.boosting&&opts.motion&&!opts.reducedMotion&&opts.effects&&opts.particles!==false){
       for(let i=0;i<48;i++){
         const a=i*2.4,r=.72+.52*((i*17+g.tick)%64)/64;
         const u=x*Math.cos(a),v=y*Math.sin(a);
@@ -423,7 +423,7 @@ export function instruments(canvas) {
       }
     }
     const hot=g.tick-damage;
-    if(hot<48&&opts.effects){
+    if(hot<48&&opts.effects&&opts.flashes!==false&&!opts.reducedMotion){
       c.strokeStyle='rgba(255,65,20,'+(.68-hot/75)+')';c.lineWidth=42;c.strokeRect(0,0,w,h);
       if(combat&&opts.motion)shieldRipple(hot);
     }

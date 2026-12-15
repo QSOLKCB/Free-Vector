@@ -1,0 +1,51 @@
+{
+  "source": "GitHub QSOLKCB public repositories. Read-only inspection, 2026-12-15. Blob IDs are Git SHA-1.",
+  "repositories": {
+    "QSOLKCB/BlackSector": {
+      "commit": "4914276742188da1e317b0b99a84ef904a3e0461",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "src/render/sector-fx.js": "545390f06a8c109bec0b021cb6074cbb2bda4a59",
+        "src/audio/industrial.js": "265dbd174b93d7f613c9c3b49251f22ce844a34f",
+        "tests/sector-fx.test.js": "ebdd89ea95e1afd185f92b973a84091bcf25bd10",
+        "src/game/occlusion.js": "8f3adef2ba70aea7bad8e29176032c016f620693"
+      }
+    },
+    "QSOLKCB/FOUNDRY": {
+      "commit": "366eeb755ec2dfcaad4fa8af287f48352a447064",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "foundry/preview-resources.js": "42e4b64f1a1c2baebe72677035ffd848a31b29bb",
+        "foundry/lod-policy.js": "98be33fc213ad01c7b325713f29c781151d80d78",
+        "docs/QUALIFICATION.md": "854d7c8e3a8ccb6ad8a37e4633f9ab390f72e703"
+      }
+    },
+    "QSOLKCB/OFFLINE-GAMES": {
+      "commit": "2ccc87108316327ff19b622d62952114d555aee7",
+      "license": "Apache-2.0",
+      "files": {
+        "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "NOTICE": "f923e851dc9a0439ccabde43fcebfb2af4a5c708",
+        "IRONWAKE/js/app.js": "88407dd1462fd9c1331986964472ece3390d6723",
+        "VAGRANT_STARS/js/app.js": "b286f836735cbb93e6c183e3a81f91c46dd35f16",
+        "shared/presentation.js": "f138aa89596da5387f8949cfddd2391df9af47ec",
+        "IRONWAKE/NOTICE.md": "9c585edadb5778c840aae879bba25e97ec29bd46",
+        "IRONWAKE/js/render.js": "eaae5b2eb950ba22d14e5fc62ba28489017fff92",
+        "IRONWAKE/js/audio.js": "48a6ab31dcae823a718cf2e7590954c4ad328a1d",
+        "IRONWAKE/js/environment.js": "972866eb88bd1c800704388049d856c171aedf15",
+        "IRONWAKE/js/sim/models.js": "f413b20c25292ca1c6c251d65a781e7e6ad4faef",
+        "IRONWAKE/js/sim/world.js": "6b59a198f000735c9ca68720bcaeeae3d6318fa1",
+        "IRONWAKE/js/soundscape.js": "f397981161565db170605438c40f0ed286c10e54",
+        "VAGRANT_STARS/NOTICE.md": "b911a769e700932150ff908504eb77d5e6bff980",
+        "VAGRANT_STARS/js/render.js": "67e5d4dcbc31026e8fe48107d167bfac66c2a519",
+        "VAGRANT_STARS/js/audio.js": "9b8e167098ca275f996371b95fd62b405b6d12b1",
+        "VAGRANT_STARS/js/environment.js": "972866eb88bd1c800704388049d856c171aedf15",
+        "VAGRANT_STARS/js/sim/models.js": "f0fc90df1c5dc2a2de70149c3c744eae55804f55",
+        "VAGRANT_STARS/js/sim/world.js": "9bc48b143c44d0aace9d4d4754c4a3e250831ae5",
+        "VAGRANT_STARS/js/soundscape.js": "f397981161565db170605438c40f0ed286c10e54"
+      }
+    }
+  }
+}

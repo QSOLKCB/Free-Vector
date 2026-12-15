@@ -1,4 +1,19 @@
-# The Universal Pilot · v0.5.4
+# The Universal Pilot · controller guide
+
+## The Spectacle · v0.8.0
+
+Open **Showcase** from the title screen. The ten scenes use the normal menu controls. Each flight runs a script with its own temporary pilot. Keep your sticks centred while watching.
+
+| Action | Standard controller | Keyboard or mouse |
+| --- | --- | --- |
+| Move between scenes | D-pad | Tab or Shift+Tab |
+| Start the focused scene | A / Cross | Enter or click a scene |
+| Pause playback | Menu / Options | Escape |
+| Select a pause option | D-pad and A / Cross | Tab and Enter or click |
+
+Use your assigned menu actions on a configured rig. Release buttons and centre navigation axes after reconnecting. **Settings → Display → Reduce motion and flashes** quiets jumps and impacts. **Impact shake** can be disabled on its own. The steering profile stays the same. See the [scene list](SPECTACLE-SHOWCASE.md) and [presentation guide](SPECTACLE.md).
+
+The compatibility matrix below records earlier synthetic checks. Physical device timing, reconnect behaviour and comfort still require hands-on review for this candidate.
 
 ## Corporate Sovereignty · v0.7.0
 
@@ -28,7 +43,7 @@ Use the existing configured port controls to open Atlas. Move between fields wit
 | Camera | Y | V |
 | Pause or abandon | Menu | Escape |
 
-Use **Display → Reduce jump effects** for less motion. A map order does not move the vessel. [Fly and test](JUMP-GATE.md) with the same profile used for the Helmsman. Device fixtures cannot establish physical controller compatibility.
+Use **Display → Reduce motion and flashes** for less motion. A map order does not move the vessel. [Fly and test](JUMP-GATE.md) with the same profile used for the Helmsman. Device fixtures cannot establish physical controller compatibility.
 
 The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
 

@@ -793,3 +793,25 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
   #port .cs .cs-settings button{padding-inline:3px}
   .cs-stub{font-size:10px}
 }
+
+/* The recorder shares the Fleet row without displacing the main flight list. */
+#academy {grid-column:1}
+#academy em {display:none}
+#academy svg {width:clamp(36px,4vw,65px)}
+#showcase {grid-area:1/2;justify-content:start;border-left:4px solid #cca5ff;padding:1.2vw 1.55vw;
+  background:linear-gradient(110deg,#392458f7,#0e1831f5 75%);font:italic 900 clamp(14px,1.42vw,25px) Arial}
+#showcase:hover,#showcase:focus-visible {background:#492e68;transform:translateY(-2px)}
+#showcase svg {width:clamp(28px,3vw,52px);color:#d8adff}
+#showcase small {display:block;color:#d7b8ff;font:700 11px monospace;letter-spacing:.12em;margin-bottom:6px}
+.panel:has(.reels){width:min(800px,94vw)}
+#actions.reels button[id]{min-height:60px;padding:10px 14px}
+#actions.reels button:last-child{grid-column:span 2}
+#actions.reels button[id] small{line-height:1.18}
+@media(max-width:1100px){
+  #showcase small,#academy small{letter-spacing:0;font-size:10px}
+}
+@media(max-aspect-ratio:1/1),(max-width:820px){
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #academy,#showcase{grid-row:1;min-height:38px;justify-content:center;font-size:clamp(10px,2.6vw,13px)}
+  #academy svg,#showcase svg,#showcase small{display:none}
+}

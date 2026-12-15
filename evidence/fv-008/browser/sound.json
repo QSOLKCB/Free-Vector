@@ -1,0 +1,202 @@
+{
+  "chromium": "151.0.7922.34",
+  "demo": {
+    "chapters": [
+      {
+        "scene": "exploration",
+        "seconds": 0
+      },
+      {
+        "scene": "approach",
+        "seconds": 3.3333333333333335
+      },
+      {
+        "scene": "tunnel",
+        "seconds": 5
+      },
+      {
+        "scene": "industry",
+        "seconds": 6.666666666666667
+      },
+      {
+        "scene": "briefing",
+        "seconds": 8.333333333333334
+      },
+      {
+        "scene": "combat",
+        "seconds": 10
+      },
+      {
+        "scene": "fleet",
+        "seconds": 11.666666666666666
+      },
+      {
+        "scene": "gate",
+        "seconds": 18.333333333333332
+      },
+      {
+        "scene": "transit",
+        "seconds": 20
+      },
+      {
+        "scene": "commerce",
+        "seconds": 21.666666666666668
+      },
+      {
+        "scene": "recovery",
+        "seconds": 23.333333333333332
+      }
+    ],
+    "frames": 1280000,
+    "name": "Spectacle-Flight-Mix.wav",
+    "peak": 0.6871475577354431,
+    "peakVoices": 3,
+    "rate": 48000,
+    "rms": 0.06834422985790606,
+    "sha256": "8780283fe680a1f79010600553640f8d1a2f6060bee0e0fa3ca7a48e24a00b01"
+  },
+  "errors": [],
+  "externalRequests": [],
+  "package": {
+    "defaults": {
+      "effectsVol": "80",
+      "engineVol": "80",
+      "environmentVol": "80",
+      "master": "72",
+      "music": "36",
+      "radioVol": "80"
+    },
+    "fixed": {
+      "active": true,
+      "adaptive": false,
+      "available": true,
+      "backgroundLimit": 6,
+      "changes": 2,
+      "dropped": 0,
+      "engine": 0.23,
+      "loops": 17,
+      "master": 0.72,
+      "musicScene": "original",
+      "peakVoices": 1,
+      "reverb": false,
+      "samplesAdded": 1021120,
+      "spatial": false,
+      "state": "running",
+      "voices": 0
+    },
+    "mute": true,
+    "reloaded": true,
+    "resumed": {
+      "active": true,
+      "adaptive": false,
+      "available": true,
+      "backgroundLimit": 6,
+      "changes": 2,
+      "dropped": 0,
+      "engine": 0.23,
+      "loops": 17,
+      "master": 0.72,
+      "musicScene": "original",
+      "peakVoices": 1,
+      "reverb": false,
+      "samplesAdded": 1021120,
+      "spatial": false,
+      "state": "running",
+      "voices": 1
+    },
+    "zipSha256": "62cb9cf131a4b6d1a629c5c2fd2aaac4af94f8e713bcb94b5f2a04251db35ae3"
+  },
+  "resume": {
+    "awake": {
+      "active": true,
+      "adaptive": true,
+      "available": true,
+      "backgroundLimit": 16,
+      "changes": 1509,
+      "dropped": 1018,
+      "engine": 0.74,
+      "loops": 21,
+      "master": 0.8,
+      "musicScene": "briefing",
+      "peakVoices": 24,
+      "reverb": true,
+      "samplesAdded": 1021120,
+      "spatial": true,
+      "state": "running",
+      "voices": 0
+    },
+    "closed": true,
+    "rms": 0.028079262748555447
+  },
+  "signal": {
+    "after": {
+      "buffers": 106,
+      "pans": 6,
+      "sources": 21
+    },
+    "asleep": {
+      "active": false,
+      "adaptive": true,
+      "available": true,
+      "backgroundLimit": 16,
+      "changes": 1509,
+      "dropped": 1018,
+      "engine": 0.74,
+      "loops": 21,
+      "master": 0.8,
+      "musicScene": "briefing",
+      "peakVoices": 24,
+      "reverb": true,
+      "samplesAdded": 1021120,
+      "spatial": true,
+      "state": "suspended",
+      "voices": 0
+    },
+    "before": {
+      "buffers": 106,
+      "pans": 6,
+      "sources": 21
+    },
+    "levels": {
+      "engineOff": 3.0699745364998534e-06,
+      "engineOnly": 0.04485539202743803,
+      "fixed": 0.06280262987274848,
+      "flight": 0.05461037706054128,
+      "musicOnly": 0.04137172786075765,
+      "mute": 0,
+      "paused": 0,
+      "saturated": 0.3085336486050471
+    },
+    "priority": [
+      16,
+      23,
+      24
+    ],
+    "rate": 44100,
+    "sceneTransitions": 1000,
+    "setupMs": 965.7000000001863
+  },
+  "source": {
+    "audio.js": "8367a35f132cef4e7ef71b6812a794106871f8ec77a80e34fd8a3947d49edbba",
+    "jump-sound.js": "2d35ad24622f45fc22be9ef2c4a61a7572985a5541b755b4bd473de6ea4481d3",
+    "spectacle-audio-bank.js": "a48beeb4a1adf7242a2a8fbf46fc6070482b774a53cb657cdd206d726e6b943b",
+    "spectacle-audio.js": "91d06135587c2972c9740bc6a63ee39888f7e0a85c0dfb522b4ed5a20c494762"
+  },
+  "status": "PASS",
+  "stereo": {
+    "chapters": [],
+    "frames": 144000,
+    "left": [
+      0.020790414672832696,
+      0.0013090032162721885
+    ],
+    "peak": 0.7501950860023499,
+    "peakVoices": 24,
+    "rate": 48000,
+    "right": [
+      0.0022776553828260594,
+      0.03606196401085108
+    ],
+    "rms": 0.27607687575835144
+  }
+}

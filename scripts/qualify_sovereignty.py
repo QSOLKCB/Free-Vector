@@ -67,7 +67,10 @@ def accepted_jump():
           and read(foundation, 'merge-reproduction') ==
           dict(read(foundation, 'FV-006E-Reproduction'), commit=MERGE),
           'Jump Gate review, merge or reproduction')
-    paths = (p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents)
+    # Freeze the pre-campaign set. The next review checks this set plus
+    # every file under FV-007 together, including its qualification record.
+    paths = (p for p in (ROOT/'evidence').rglob('*') if p.is_file()
+             and FOLDER not in p.parents and ROOT/'evidence/fv-008' not in p.parents)
     check(fingerprint(paths) == HISTORY, 'historical evidence changed')
     hosted = read(foundation, 'Hosted')
     check(hosted['candidate'] == HEAD and hosted['merge'] == MERGE and hosted['zipSha256'] == ARCHIVE
@@ -86,14 +89,17 @@ def accepted_jump():
     return ARCHIVE
 
 
-def verify_jump_tools(current):
+def verify_jump_tools(current, *, spectacle=False):
     # The old review authenticates the old tools. The new record below pins
     # their replacements. Every other historical program and module must agree.
     prior = read(JUMP, 'qualification')
     registered = read(FOLDER, 'baseline')['recordedTools']
     updated = {name: sha(ROOT/'scripts'/name) for name in UPDATED}
+    modules = prior['modules']
+    if spectacle:
+        modules = {**modules, 'jump-view.js': sha(ROOT/'src/jump-view.js')}
     check(registered == {name: prior['tools'][name] for name in UPDATED}
-          and current == dict(prior, tools={**prior['tools'], **updated}),
+          and current == dict(prior, tools={**prior['tools'], **updated}, modules=modules),
           'Jump Gate qualification or tool binding')
 
 
@@ -231,16 +237,19 @@ def campaign_record(digest, extended=False):
                 modules={p.name: sha(p) for p in modules}, files=manifest(FOLDER))
 
 
-def reproduce(path, receipt):
+def reproduce(path, receipt, *, folder=FOLDER, package=PACKAGE, require=check):
     """Independently build only committed inputs in an empty directory."""
     def git(*args):
         return subprocess.check_output(['git', *args], cwd=ROOT, text=True).strip()
 
-    check(not git('status', '--porcelain'), 'reproduction requires a clean checkout')
+    require(not git('status', '--porcelain'), 'reproduction requires a clean checkout')
     commit, tree = git('log', '-1', '--format=%H %T').split()
     digest = verify_archive(path)
-    check(read(FOLDER, 'qualification')['zipSha256'] == digest and
-          (FOLDER/(PACKAGE+'.sha256')).read_text() == f'{digest}  {PACKAGE}\n', 'reviewed package mismatch')
+    qualification = read(folder, 'qualification')
+    require(qualification['zipSha256'] == digest and qualification['package'] == path.name == package
+            and qualification['files'] == manifest(folder)
+            and (folder/(package+'.sha256')).read_bytes() == f'{digest}  {package}\n'.encode(),
+            'reviewed package or manifest mismatch')
     inputs = ['src', 'vendor/three', 'scripts/package_offline.py', 'scripts/verify_vendor.py',
               'package.json', 'index.html', 'style.css', 'LICENSE', 'OFFLINE-GAMES-NOTICE.txt']
     with TemporaryDirectory() as tmp:
@@ -251,19 +260,19 @@ def reproduce(path, receipt):
         with tarfile.open(snapshot/'inputs.tar') as archive:
             archive.extractall(snapshot, filter='data')
         subprocess.run([sys.executable, 'scripts/package_offline.py'], cwd=snapshot, check=True)
-        rebuilt = snapshot/'dist'/PACKAGE
-        check(verify_archive(rebuilt) == digest and rebuilt.read_bytes() == path.read_bytes(),
-              'independent archive differs')
+        rebuilt = snapshot/'dist'/package
+        require(verify_archive(rebuilt) == digest and rebuilt.read_bytes() == path.read_bytes(),
+                'independent archive differs')
         with ZipFile(rebuilt) as z:
             members = {name: sha256(z.read(name)).hexdigest() for name in z.namelist()}
         result = dict(format='free-vector.reproduction.v1', commit=commit, tree=tree,
-                      archive=PACKAGE, zipSha256=digest, bytes=rebuilt.stat().st_size, members=members,
+                      archive=package, zipSha256=digest, bytes=rebuilt.stat().st_size, members=members,
                       vendorLockSha256=sha(snapshot/'vendor/three/lock.json'), inputs=inputs,
-                      evidenceSha256=fingerprint(p for p in FOLDER.rglob('*') if p.is_file()),
+                      evidenceSha256=fingerprint(p for p in folder.rglob('*') if p.is_file()),
                       bun=subprocess.check_output(['bun', '--version'], text=True).strip(),
                       python=platform.python_version(), byteIdentical=True)
-    check(not git('status', '--porcelain') and git('rev-parse', 'HEAD') == commit,
-          'checkout changed during reproduction')
+    require(not git('status', '--porcelain') and git('rev-parse', 'HEAD') == commit,
+            'checkout changed during reproduction')
     with receipt.open('x', encoding='utf-8') as stream:
         stream.write(json.dumps(result, indent=2, sort_keys=True)+'\n')
 
