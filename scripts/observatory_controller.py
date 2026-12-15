@@ -102,7 +102,7 @@ def session(args):
                   started=datetime.now(timezone.utc).isoformat(), status="INCOMPLETE",
                   checks={name: dict(status="NOT RUN") for name in CHECKS}, errors=[])
     args.out.mkdir(parents=True, exist_ok=False)
-    output = args.out / "FV-011-Controller-Report.json"
+    output = args.out / "FV-012-Controller-Report.json"
     write(output, record)
     try:
         with TemporaryDirectory() as directory, sync_playwright() as pw:

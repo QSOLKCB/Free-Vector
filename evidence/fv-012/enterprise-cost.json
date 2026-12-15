@@ -1,0 +1,328 @@
+{
+  "format": "fv.enterprise.cost.v1",
+  "scope": "Source CPU, no rendering or persistence",
+  "reference": "station",
+  "openingSha256": "8e772096636647c9f9bf1d0e15414db501b11d630a39391fc24584e4c330e050",
+  "hz": 120,
+  "input": {
+    "throttle": 1,
+    "boost": true
+  },
+  "action": {
+    "type": "flight",
+    "to": "cinderWest",
+    "ticks": 1911,
+    "hp": 100,
+    "ammo": [
+      0,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "kills": 0,
+    "proof": null,
+    "lost": false,
+    "outpost": "cinderWest"
+  },
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "bun": "1.4.5",
+  "medians": {
+    "merchant": {
+      "simulationMs": 69.13186799999949,
+      "settlementMs": 0.2158139500000061,
+      "checkpointBytes": 16163
+    },
+    "registered": {
+      "simulationMs": 71.91595800000187,
+      "settlementMs": 0.2371532000000002,
+      "checkpointBytes": 16521
+    },
+    "producing": {
+      "simulationMs": 70.75154899999825,
+      "settlementMs": 0.29071667499999876,
+      "checkpointBytes": 19200
+    }
+  },
+  "trials": [
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 74.63933000000145,
+      "p95Ms": 0.09929299999998875,
+      "p99Ms": 0.15540000000009968,
+      "settlementMs": 0.2425431500000002,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 71.91595800000187,
+      "p95Ms": 0.0958259999999882,
+      "p99Ms": 0.17592599999989034,
+      "settlementMs": 0.25912705000000075,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 81.17219999999679,
+      "p95Ms": 0.12347700000009354,
+      "p99Ms": 0.21978200000012293,
+      "settlementMs": 0.3576545249999981,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 86.55555800000002,
+      "p95Ms": 0.12108299999999872,
+      "p99Ms": 0.22352300000011383,
+      "settlementMs": 0.2499486250000018,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 74.43423099999995,
+      "p95Ms": 0.10044700000003104,
+      "p99Ms": 0.24388900000008107,
+      "settlementMs": 0.35781432500000393,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 64.24833300000228,
+      "p95Ms": 0.08469599999989441,
+      "p99Ms": 0.1621989999998732,
+      "settlementMs": 0.25112307499999814,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 66.08298499999773,
+      "p95Ms": 0.09621100000003935,
+      "p99Ms": 0.19537100000002283,
+      "settlementMs": 0.3325963000000002,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 72.45949299999825,
+      "p95Ms": 0.11352600000009261,
+      "p99Ms": 0.25093199999992066,
+      "settlementMs": 0.3301948500000037,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 96.55920100000208,
+      "p95Ms": 0.0986000000000331,
+      "p99Ms": 0.2325980000000527,
+      "settlementMs": 0.44197005000000333,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 78.42352100000039,
+      "p95Ms": 0.09714900000017224,
+      "p99Ms": 0.27458599999999933,
+      "settlementMs": 0.25370525000000155,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 78.7832510000037,
+      "p95Ms": 0.09721700000000055,
+      "p99Ms": 0.2769060000000536,
+      "settlementMs": 0.25030497499999455,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 70.75154899999825,
+      "p95Ms": 0.08577500000001237,
+      "p99Ms": 0.15857199999982186,
+      "settlementMs": 0.6495514749999984,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 64.51909199999636,
+      "p95Ms": 0.08480400000007648,
+      "p99Ms": 0.12963500000023487,
+      "settlementMs": 0.22613637500001005,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 67.24551299999212,
+      "p95Ms": 0.08995800000002419,
+      "p99Ms": 0.20240499999999884,
+      "settlementMs": 0.29071667499999876,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 74.66896799999813,
+      "p95Ms": 0.08753900000010617,
+      "p99Ms": 0.21059799999966344,
+      "settlementMs": 0.2158139500000061,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 64.08360500000481,
+      "p95Ms": 0.08011400000032154,
+      "p99Ms": 0.2085119999997005,
+      "settlementMs": 0.24983320000000048,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 63.34070500000189,
+      "p95Ms": 0.0801379999998062,
+      "p99Ms": 0.12829599999986385,
+      "settlementMs": 0.20731480000000602,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 65.19196599999896,
+      "p95Ms": 0.08105100000011589,
+      "p99Ms": 0.16410199999972974,
+      "settlementMs": 0.21575579999999944,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 66.21761199999446,
+      "p95Ms": 0.0755050000002484,
+      "p99Ms": 0.12943200000017896,
+      "settlementMs": 0.19206257499999993,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 84.9054439999959,
+      "p95Ms": 0.1048200000000179,
+      "p99Ms": 0.1950099999999111,
+      "settlementMs": 0.2371532000000002,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 73.2642330000067,
+      "p95Ms": 0.09197400000039124,
+      "p99Ms": 0.17686899999989691,
+      "settlementMs": 0.23775642499999777,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 67.17544099999168,
+      "p95Ms": 0.08015999999997803,
+      "p99Ms": 0.1404250000000502,
+      "settlementMs": 0.20560445000000982,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 71.06137800000306,
+      "p95Ms": 0.09946100000024671,
+      "p99Ms": 0.24100900000030379,
+      "settlementMs": 0.2456450249999989,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 69.13186799999949,
+      "p95Ms": 0.0873650000003181,
+      "p99Ms": 0.16256299999986368,
+      "settlementMs": 0.1991683999999964,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "producing",
+      "ticks": 1911,
+      "simulationMs": 69.38000300000158,
+      "p95Ms": 0.08715899999970134,
+      "p99Ms": 0.1859150000000227,
+      "settlementMs": 0.2550135750000095,
+      "checkpointBytes": 19200,
+      "after": "4ca901cd21b70ba1a6741bc38add3173b41185f38497bdcd5a9f9c12150bc7f5"
+    },
+    {
+      "mode": "merchant",
+      "ticks": 1911,
+      "simulationMs": 68.80692399999134,
+      "p95Ms": 0.08229799999980969,
+      "p99Ms": 0.15060999999968772,
+      "settlementMs": 0.19392599999999902,
+      "checkpointBytes": 16163,
+      "after": "4ba0abf03cc608d5135cf71c23d32c2ee7fc423bdc903125949679e1f3eee448"
+    },
+    {
+      "mode": "registered",
+      "ticks": 1911,
+      "simulationMs": 68.48955999999544,
+      "p95Ms": 0.08532999999988533,
+      "p99Ms": 0.16741999999976542,
+      "settlementMs": 0.20281835000000684,
+      "checkpointBytes": 16521,
+      "after": "adea2891e18b1ec3155eabc7e4a9df7b3441c79daf092426238368bfde65c471"
+    }
+  ]
+}

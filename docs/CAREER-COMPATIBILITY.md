@@ -1,5 +1,14 @@
 # Pilot logbook compatibility
 
+## Moving to v1.2.0 · optional Enterprise v1
+
+1. Save at a berth and **Export save** before changing builds. A v3 captain can keep playing without activating Enterprise. Join Industry and Traders before confirming the optional register. The new entry changes the revision, adds empty operating accounts and records your captain ID. It leaves existing titles, cargo, receipts, balances, survey depletion, jobs, campaign and location untouched.
+2. **Logbook → Export pre-enterprise** reconstructs the exact v1.1.0-compatible prefix immediately before registration. **Export Generation I** retains its distinct earlier boundary before the merchant charter. Use **Export save** to carry the current enterprise forward. Restore an old prefix in a separate profile. A stale or conflicting copy cannot replace a later history in the same slot.
+3. After registration the journal budgets 131,072 UTF-8 bytes per outstanding terminal or return receipt inside the existing 3,000,000 bytes and 8,800 entries. A single protected emergency entry can unwind all private queues, new unfinished public work and the one pending or loaded industrial shipment. Cancel a merchant booking first using its own reserved slot. Already completed production, paid fees and prior losses remain recorded. Further collection, including returned public inputs, needs its own normal receipt. Finish trading before hitting the cap.
+4. A full history is never compacted. The most recent batch and transaction panels are projections. Accounts pages through the complete history and preserves terminal cargo rows after Traders refreshes. Committing in another window or a rejected storage write leaves the stale view unable to publish. Use a single window per pilot. Two offline copies can diverge independently.
+
+[Restore coverage](../evidence/fv-012/enterprise-registry.json) · [Maximum occupancy](../tests/enterprise-capacity.test.js) · [Industrial reference](INDUSTRIAL-EMPIRE-VOYAGE.md)
+
 ## Moving to v1.1.0 · optional merchant charter
 
 1. Dock and use **Logbook → Export save** in your current edition. Keep that JSON and your game together. Import the file into a separate profile in v1.1.0. Compare your funds, berth, open orders and fleet before extending it.

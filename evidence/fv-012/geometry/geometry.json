@@ -1,0 +1,676 @@
+{
+  "chromium": "151.0.7922.34",
+  "format": "free-vector.enterprise-geometry.v1",
+  "inputs": {
+    "src/armoury.js": "fcc939c75e2134324b28e988d8f875d05350d413d601e97e7ca717937a27732e",
+    "src/atlas.js": "6eb3387f52e4e18440be4e6626b151bb76311451c65e61810e5e79e9e985711b",
+    "src/atmosphere.js": "045d830faf00ecc820d1c1430d57eb71fddaa8e31bd7a7f5fabbca6d3d3cb55f",
+    "src/bore-assist.js": "6295fbcd3090234b2c5509d2389b983bd46405ee6a29fdc2c8121a7b5ae1880e",
+    "src/capital-combat.js": "80cfa8c80eba569963fc41cea35ac090ae4e6b57808288213519b3fa9b706b6e",
+    "src/capital-hulls.js": "f87ac751565d18ffb3324aa6280a5de65b0319b8a81eba7ef919c83766df6a14",
+    "src/capital-ledger.js": "17331edb621bf3699c4a9586aa0b1e1b772a342af8c628842dbcbd30f7f2289d",
+    "src/capital-view.js": "7b64ba2e58f0abbe9ddb26b2e20a7614194c0000b22c79f8196086e6b0461c07",
+    "src/capital.js": "56660dda13ce6bfadde9adbc119a596bf7b171c6d350b0259c9974ef531f1113",
+    "src/career-data.js": "ab5ab25c6c5a42c8bb27e67f1eb1c5e8482777cb60e523371a579e7984290955",
+    "src/career-flight.js": "0f80672e0bb06efc36c5959e71b5eca964d9056fc12c67f23e29560dba58fd1a",
+    "src/career.js": "1cb3b8ce0f3abeb0077f9d8936f27660d28ad92fe74630d475099ebcf928bda0",
+    "src/carrier.js": "e84a6010a712f9d60ca819b8be6f814e7bf223f8953b22aa9ed928b69776296f",
+    "src/cavern.js": "fc9bde7fa5ae27f680ada1e46be728176c1486bdfb65bbc0b2e608344b0200cf",
+    "src/chart.js": "e117b941c65138d0a478cefb1eca2914798b726c23eb7f99f53fa3c9b04bb91a",
+    "src/clouds.js": "39f577b1b8a0bba5eef0def33e628f256893d71e1d6eaa51c07a23ff0b47ecdc",
+    "src/combat-instruments.js": "3789b4ec364edabac59cf6d0f6b8272df34c3c57331daf704d7c26c2ea56a88f",
+    "src/combat-view.js": "ab80543816e02912b577d65f41a95419c2c6da12ed7d9b47a2363131c8a04b71",
+    "src/contact.js": "2841487e65d7ad5165d87d759d11f84b54572e9fd37e209adcebb8dd48d81149",
+    "src/controls.js": "0c625d9d3d2466cfa78b0b70e0075395fe465721757f06643fc846cf00acc14b",
+    "src/deposits.js": "32b3bce60014327a7884d85a26cc7c45afb75ec76dd311b6ac80583a57593b07",
+    "src/depth-chart.js": "cc90a18463c7ec9f8523b206d721d04527eda8dcccc5c23ba2de16ee85ab640f",
+    "src/depth-materials.js": "30d29b09334efbff25a1126fb01267126df937f128379f1c77b024f78bd5f79c",
+    "src/depth-view.js": "3abc99b503ecc04182c9692b14431ab7bc19d39f3203e22e5ea1efc660825464",
+    "src/depths.js": "76935e7fb0bf72d89bf58c467c7711a442a1567ead846e66aa69de7314910371",
+    "src/device-panel.js": "46715b8e34d9373e1702cf682273cb92a4be95f856caa462693e521451294438",
+    "src/diagnostics.js": "a2d8d1f43575187b7d74753be50422cd6709328506cccea6b483e2e7f950f98d",
+    "src/director.js": "363cc8c1b075ef52f9e6e62444f5c3eba0b7fc1f3c58ecd198a9dd0e5ff5712a",
+    "src/discoveries.js": "22c4d515695b8599342638928f2eb87d80a6f3c3ad67bad455b2d643fffd13b6",
+    "src/enterprise-production.js": "995ea00a17c446194d370253fb0b9f614262cb33068310205321ad42d9557b98",
+    "src/enterprise-registry.js": "38bc1f2c26ca94d6202004b468287918bf3f7ed034d40bcd0777ab183608544f",
+    "src/enterprise-transport.js": "e7a5ec25edd9e980e4d87a4e1fa9b49b66e574f1a06724ae0d79ecbe76828f91",
+    "src/enterprise-view.js": "3e500c6415eeeefbdd155449be09b837875d53d5ddc986ec1b05065a3ceae209",
+    "src/enterprise.js": "946e7947a608a97c32148b29f782b7edfa34ed2442b48c2aaedf2c9ff4ce5281",
+    "src/expedition.js": "7566d63df1b7d6df89321017246ac601719530ed4335b6226bff098d78b071b6",
+    "src/fleet-geometry.js": "ada6d2be924633671c27e8d0170acf48351b2fdbf909c4931051dfeec3da3876",
+    "src/fleet-ledger.js": "b18a7af61419aced208a6d1f0f310676b982e476f5b0a140aedaf34f7c00abe4",
+    "src/fleet.js": "a3a5657254be111319cbbde2c55c5c124791d426b592a9990483d4df7ca335fd",
+    "src/frames.js": "9f2ca239cdd9cca542a04a3ee019ae38c7e32c367bb9dda769c92e16160e4a45",
+    "src/freight.js": "c871dd1b0409e796ccb1212342fd74ad0318bba781fdb8c51312b14c8edf1c60",
+    "src/frontier-materials.js": "b85643f8883131166ccfe53bef68c84fbe8e276f23d05c6b876218f596bffbae",
+    "src/frontier.js": "ef85130ed20bee1bc6ac74fb28e9d3c8b133273a73f643f89eb35c6fa090ba24",
+    "src/geography.js": "d3da198b88b24d88d020891918708e7845f54c73a07104b8207d1ce7a4e2448b",
+    "src/girders.js": "48f2b7d4bee90263cebe24cac193ffe820ec3a8a9d01156a9de9ecf23f9a972b",
+    "src/helm.js": "b798aa5007d9d687ede836c847001e3d6027245d273383c78a4da24ad46b7353",
+    "src/hostile.js": "c98bc1e0b019e85f7f7321f21edc057898e74fc62ed772e05606f6c79faf4472",
+    "src/hud.js": "dbe07e602fd75dc9e62bab3d7ecc895f0e9a038cdbf8c84960af26f39ecaf232",
+    "src/hull.js": "e5b15340a093866149649705229a39657c480c21e7efa5c2fa44a7e73d48b89d",
+    "src/industry-traffic-view.js": "f56cb81c6580474ea1fbb967563a54484409b433ce9e912606bec8822baea9ab",
+    "src/industry-traffic.js": "d30cda5cb964701d7d22783272283011e34e2e04dc636caadc6fd0aab4b87efc",
+    "src/industry.js": "b94f5560fbcf3f7fa891499ffee348638bc4aeccd7522721fa68a3df1751d6fc",
+    "src/interior-pilot.js": "d7fe765f66f0896ebadd0dfa38ba810f15927a66d20dc1d1e51b284b356c9336",
+    "src/jump-ledger.js": "0dfccf32d734e3c4c84d2bd5c5b37f105692221d62a2f86d7ac2ac075782ff98",
+    "src/jump-verify.js": "8b7d8eaf9a6d2cef31cd5d9e29da94d196620f08f0ef31da4a42d2337738cefb",
+    "src/jump-view.js": "02c518f4e73f7dbf8830a6dfc1b03e9cd35eeaa09d866f580ba2d5a9a1a5dc56",
+    "src/lab.js": "e863de725c298674b133ff0d52f5a129ccaf406f927816a212ec6ae842baf1ff",
+    "src/landscape.js": "cca8c8eb8fc8d3fc13e863a62ea5314ce367ff11d823b97007be1a7814ae4c17",
+    "src/living.js": "5631a4b4eb165447ed6c9a59e62c0c7795331079c3da4de88b9058574a4bd483",
+    "src/machines.js": "7eb36cec4016448fe14e9c457f1e43aeeaea4b4c4ffac41a9d7e6fdcc9531ced",
+    "src/merchant-packet.js": "d04eebb75af1574d798fe9e881def42eee20d2eec1f37e5f4ab07b18d1260726",
+    "src/merchant-traffic.js": "69f58643e9ccb2da4be7de7fbdf68f9869b49c18980f9ebc2a9171205e8cf3e7",
+    "src/merchant-view.js": "e47e868006a46d4bf66e8b974b432112064c591999108d9ff46573c43f4f3c2e",
+    "src/merchant.js": "ddcbf3e4607ce4d916af8a961f38f96fa8c9f04a7cd9d78271e6919ddf49d76c",
+    "src/network-traffic.js": "81a66ad44df617f692502c74a7c76e03f35651a12e2f371c1f1f00dfe0cac4e0",
+    "src/network-view.js": "2edd5383e759ede94eb23077915848035abcad87145909a2d27ea84f6feb9a12",
+    "src/network.js": "f2edec698b6a59f654ba7fcac1e899cc29c036fe7dcf91266c2b555097ffe4d4",
+    "src/orbit-sky.js": "bc9f1d3dd48186bcfe11264dcac62cf56f75529e62fbedc657e86c23af290ae3",
+    "src/orbit-view.js": "a32d7b39dcf613e905bca860e704a431d7aa8e655860811be5413e3ccd135cd9",
+    "src/orbit.js": "bb1c73f841fd0bd88ac4faf433500c67e327a28728880fc9c754cdacddd4b526",
+    "src/orbital-economy.js": "f281188bf09104a105f8260c1cd9a7e9710598662d83142def8c0fd2bc6d6d17",
+    "src/orbital-layout.js": "0349c8c18a1ef35f50040791176bb32105a510773894b43864f6ea7c7c341660",
+    "src/pilot-devices.js": "f588c5eea31f4a4f9bc8f6ba42b371fa2d4002afd72401803b9c05ac7810aa01",
+    "src/planet-sky.js": "cd5c4f9673e33572ac2ca1876f6f9e5eee3944215ec77a4adfbe6ac77de8295f",
+    "src/planets.js": "9e033995145ad62eae8763c8bb14c2d1a3027ad1291a28234a97396a2dc5c70c",
+    "src/port-view.js": "b91a2f01d033e480381ea63722c0acbbd92935a75c6a23c918747cd21daa9213",
+    "src/ports.js": "3b5efd5d479f7ad4c027d1abba1b27de75e2191242f7faa9ce646829b270a4e1",
+    "src/presentation.js": "6365ecc1f039c4433b072fa3a522f8b64645f6fedf75b9f89b170e5dc1a1aa6a",
+    "src/prospect-chart.js": "a300a9652b8ec11b586583c511c91b0eac7363c748a8ab31765a3f3a64110da8",
+    "src/prospect-flight.js": "e0adf3e3762aa330b413df109c1c408e639efcf94320d10bb654861634e5798f",
+    "src/prospect-hud.js": "170b1bb13a1c87a01a60d0ab526be50aa42cee080a70c6ed3be10d1d011f6749",
+    "src/prospect-view.js": "cc8ba48c0982e12de481c70faf9da294579834b87d086620a0d71751c8e322f0",
+    "src/remote-facilities.js": "e6a11b0f7c149398cbe162981555cbf87751eb064fe19f1525c139a4fb0b0f71",
+    "src/settings.js": "efb967ce95b78a0f9817c491ddf6f048989c4bf74b400bdd8466e9d1db834c67",
+    "src/settlements.js": "180053d56075584237ae589bb1312d5f092330844543d7652667ed96e8897926",
+    "src/ship.js": "2e5dd871a9552667e1ef0df33f67cff98213ee576931d25723c6f1a7392a3bda",
+    "src/signals.js": "4c97ddb4e101ca0c472662a50b0bc89abcc7d0ff30777d6193ac43c453414a09",
+    "src/sim.js": "8939e2665931231674dcd6b0068f85f2b05d26fcead17d30cfe5a065c85120aa",
+    "src/sky.js": "6876dadd8a26b7814810b75c9364c911ce931e256ec8396f786bdb762a7cb45d",
+    "src/sorties.js": "fb2c88bd2206e3aca164d94d63b75d369fba63cb65b065efc7fada0481cfba36",
+    "src/sovereign-case.js": "150bcd60c6193de8679fda945569ce21eb1a448a568dae3bf8ca679b759118dd",
+    "src/sovereign-charter.js": "70a0a0affd7757098cf4d4872999167af111d8a08322b99788375f4eb8c624fc",
+    "src/sovereign-flight.js": "fbc3102993c700a61ecf3575d6ed9530048f45663b19088276c423154f43b917",
+    "src/sovereign-inquiry.js": "ebc39e0b8308da18e0e98fc51b4866b80dcff41d4fcae2aba1f7ea9557fa0a85",
+    "src/sovereign-sector.js": "9765d9fc36e478688534f9e56ae3bbba9b7c883048dfb79814dbd64c1dee693b",
+    "src/sovereign-story.js": "ead21a1533220e07ba094a9345aeb5f3c2bc02a77bc5caecce4b29189feb43d3",
+    "src/sovereignty.js": "bb52aa8a43c054d957137f0b142927d6a912b7a197e5635756962395ea0368c2",
+    "src/spectacle-environment-sky.js": "1713774012f5d21fb2530803895da01a373dca223acad16f9e83d856163c71ba",
+    "src/spectacle-environment.js": "c3883d487ad479e7097542e0723fea1933cd146e71aeb5a2b768d8d4f6121ac3",
+    "src/spectacle-fx.js": "2cb4dbf925f4d631b6c0ed1261680e485616c731374765e11273f495db074466",
+    "src/spectacle-layer.js": "c467733a167bd879883243e06278489362a5b1787242009b7b8a0576c0ca4dd6",
+    "src/spectacle-light.js": "c9e8ceb9a2c5fabb1cb7c0a1504bcc0ad774ba794bfc7bb523f71bfc2ccc79bf",
+    "src/spectacle-ships-atlas.js": "e61ea505871483077fd519aabd1473f43554a042f317b1fbdfaac887bcf961cf",
+    "src/spectacle-ships.js": "56990678d29efbe2de48074daa3394ee3d77b3014a6dfc9f7aac608b9cd76390",
+    "src/squadron.js": "22d477e6780114df83f5ba841da1fdf5927cb34e7b65afbe281f01ade61a9e82",
+    "src/stellar.js": "76ef541b2cb5dfd5e6e77e8cc94c56f97876fbfde9fb39f2c39d8eb67374195d",
+    "src/structures.js": "88e472051f43a5dd0b46a23641a4cfa6378a37ab63eb61e037ee451a3dae9476",
+    "src/terrain.js": "d471ea965acfb2150fc9617b3391c9f1d9d7e1e15d6f2fc0333794313fad1051",
+    "src/trade-lanes.js": "56ec970e80bcb581a5af33c0d4f02bae7eb12c683f6c0772bae67bd6374fd751",
+    "src/traffic-view.js": "347f695274e4d0254abef9578f6a61729449819322c0d18549532ce43043aef9",
+    "src/under-combat.js": "679fc0163003593a2e360c7c002d9c6433c96eafd234a3558e789de375d21bfd",
+    "src/under-missions.js": "64389a073f2ae90ff7f09af23d42412c54c11c0ec959ba358f361a917e4c00eb",
+    "src/underworld.js": "7bc34e375fdc524800c3ecbd76b776e2de48ba0cac5ed19b2e5ebe3e221eb42a",
+    "src/view.js": "c9963c55d4847473598facc1b8d7eb7d6c01b0eedcf17117f245e27daf4ade9e",
+    "src/world-weather.js": "7f88b08296b037594dfa3049ff814c3b66e6461c0b8bd02f24233a260072ffaa",
+    "src/worlds.js": "cc250f7ee78589c7f97d62bb5f7527168e6d8e7a77f2f2fad3e36c0826cbbe35",
+    "vendor/three/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+    "vendor/three/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6"
+  },
+  "quality": "high",
+  "scope": "Source only. Three fresh profiles, one Kestrel route. Renderer counts, no FPS finding.",
+  "scriptSha256": "d51858ab018685d458539d61e0d5e430ad66438692db2e8c68fc8908d402a12e",
+  "trials": {
+    "leased": {
+      "HZ": 120,
+      "actions": [
+        {
+          "type": "charter"
+        },
+        {
+          "type": "industry"
+        },
+        {
+          "type": "merchantCharter"
+        },
+        {
+          "type": "enterpriseCharter"
+        },
+        {
+          "id": "surface/pad",
+          "tenure": "lease",
+          "type": "acquireWorks"
+        },
+        {
+          "id": "workshop/pad",
+          "tenure": "lease",
+          "type": "acquireWorks"
+        },
+        {
+          "id": "warehouse/pad",
+          "tenure": "lease",
+          "type": "acquireWorks"
+        },
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "proof": null,
+          "ticks": 1587,
+          "to": "outpost",
+          "type": "flight"
+        }
+      ],
+      "arrival": {
+        "action": {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "proof": null,
+          "ticks": 1587,
+          "to": "pad",
+          "type": "flight"
+        },
+        "day": 2,
+        "station": "pad"
+      },
+      "boost": {
+        "boost": true,
+        "throttle": 1
+      },
+      "frames": {
+        "1150": {
+          "deltaFromMerchant": {
+            "calls": 3,
+            "geometries": 2,
+            "siteTriangles": 1620,
+            "textureBytes": 1080316,
+            "textures": 1,
+            "triangles": 616
+          },
+          "flight": {
+            "buffer": [
+              1600,
+              900
+            ],
+            "camera": [
+              14540,
+              2270,
+              -11848.069097222482,
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "port": "pad",
+            "pos": [
+              14540,
+              2270,
+              -11848.069097222482
+            ],
+            "q": [
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "solids": 10850,
+            "speed": 443.7499999999986,
+            "tick": 1217
+          },
+          "image": {
+            "file": "works-1150.jpg",
+            "sha256": "6c1da9749ddca174e05845b0565e420e94fc255aadd96aad216d3a2c35474fad"
+          },
+          "metrics": {
+            "calls": 96,
+            "geometries": 78,
+            "siteTriangles": 13228,
+            "textureBytes": 34314240,
+            "textures": 14,
+            "triangles": 77603
+          }
+        },
+        "1550": {
+          "deltaFromMerchant": {
+            "calls": 3,
+            "geometries": 2,
+            "siteTriangles": 1620,
+            "textureBytes": 1080316,
+            "textures": 1,
+            "triangles": 616
+          },
+          "flight": {
+            "buffer": [
+              1600,
+              900
+            ],
+            "camera": [
+              14540,
+              2270,
+              -12246.240972222482,
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "port": "pad",
+            "pos": [
+              14540,
+              2270,
+              -12246.240972222482
+            ],
+            "q": [
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "solids": 10850,
+            "speed": 620,
+            "tick": 1127
+          },
+          "image": {
+            "file": "works-1550.jpg",
+            "sha256": "b5d5737c3a4c256117bb76fbc648ff339c27b7ac3ca94897dfdb28e0bd9a89c7"
+          },
+          "metrics": {
+            "calls": 102,
+            "geometries": 78,
+            "siteTriangles": 13228,
+            "textureBytes": 34314240,
+            "textures": 14,
+            "triangles": 87185
+          }
+        }
+      },
+      "owner": "ad337aefde42cad7b81e20833e81d940",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 49619
+    },
+    "merchant": {
+      "HZ": 120,
+      "actions": [
+        {
+          "type": "charter"
+        },
+        {
+          "type": "industry"
+        },
+        {
+          "type": "merchantCharter"
+        },
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "proof": null,
+          "ticks": 1587,
+          "to": "outpost",
+          "type": "flight"
+        }
+      ],
+      "arrival": {
+        "action": {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "proof": null,
+          "ticks": 1587,
+          "to": "pad",
+          "type": "flight"
+        },
+        "day": 2,
+        "station": "pad"
+      },
+      "boost": {
+        "boost": true,
+        "throttle": 1
+      },
+      "frames": {
+        "1150": {
+          "deltaFromMerchant": {
+            "calls": 0,
+            "geometries": 0,
+            "siteTriangles": 0,
+            "textureBytes": 0,
+            "textures": 0,
+            "triangles": 0
+          },
+          "flight": {
+            "buffer": [
+              1600,
+              900
+            ],
+            "camera": [
+              14540,
+              2270,
+              -11848.069097222482,
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "port": "pad",
+            "pos": [
+              14540,
+              2270,
+              -11848.069097222482
+            ],
+            "q": [
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "solids": 10850,
+            "speed": 443.7499999999986,
+            "tick": 1217
+          },
+          "metrics": {
+            "calls": 93,
+            "geometries": 76,
+            "siteTriangles": 11608,
+            "textureBytes": 33233924,
+            "textures": 13,
+            "triangles": 76987
+          }
+        },
+        "1550": {
+          "deltaFromMerchant": {
+            "calls": 0,
+            "geometries": 0,
+            "siteTriangles": 0,
+            "textureBytes": 0,
+            "textures": 0,
+            "triangles": 0
+          },
+          "flight": {
+            "buffer": [
+              1600,
+              900
+            ],
+            "camera": [
+              14540,
+              2270,
+              -12246.240972222482,
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "port": "pad",
+            "pos": [
+              14540,
+              2270,
+              -12246.240972222482
+            ],
+            "q": [
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "solids": 10850,
+            "speed": 620,
+            "tick": 1127
+          },
+          "metrics": {
+            "calls": 99,
+            "geometries": 76,
+            "siteTriangles": 11608,
+            "textureBytes": 33233924,
+            "textures": 13,
+            "triangles": 86569
+          }
+        }
+      },
+      "owner": "ad337aefde42cad7b81e20833e81d940",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 49619
+    },
+    "registered": {
+      "HZ": 120,
+      "actions": [
+        {
+          "type": "charter"
+        },
+        {
+          "type": "industry"
+        },
+        {
+          "type": "merchantCharter"
+        },
+        {
+          "type": "enterpriseCharter"
+        },
+        {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "proof": null,
+          "ticks": 1587,
+          "to": "outpost",
+          "type": "flight"
+        }
+      ],
+      "arrival": {
+        "action": {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "proof": null,
+          "ticks": 1587,
+          "to": "pad",
+          "type": "flight"
+        },
+        "day": 2,
+        "station": "pad"
+      },
+      "boost": {
+        "boost": true,
+        "throttle": 1
+      },
+      "frames": {
+        "1150": {
+          "deltaFromMerchant": {
+            "calls": 0,
+            "geometries": 0,
+            "siteTriangles": 0,
+            "textureBytes": 0,
+            "textures": 0,
+            "triangles": 0
+          },
+          "flight": {
+            "buffer": [
+              1600,
+              900
+            ],
+            "camera": [
+              14540,
+              2270,
+              -11848.069097222482,
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "port": "pad",
+            "pos": [
+              14540,
+              2270,
+              -11848.069097222482
+            ],
+            "q": [
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "solids": 10850,
+            "speed": 443.7499999999986,
+            "tick": 1217
+          },
+          "metrics": {
+            "calls": 93,
+            "geometries": 76,
+            "siteTriangles": 11608,
+            "textureBytes": 33233924,
+            "textures": 13,
+            "triangles": 76987
+          }
+        },
+        "1550": {
+          "deltaFromMerchant": {
+            "calls": 0,
+            "geometries": 0,
+            "siteTriangles": 0,
+            "textureBytes": 0,
+            "textures": 0,
+            "triangles": 0
+          },
+          "flight": {
+            "buffer": [
+              1600,
+              900
+            ],
+            "camera": [
+              14540,
+              2270,
+              -12246.240972222482,
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "port": "pad",
+            "pos": [
+              14540,
+              2270,
+              -12246.240972222482
+            ],
+            "q": [
+              0,
+              -1,
+              0,
+              6.123233995736766e-17
+            ],
+            "solids": 10850,
+            "speed": 620,
+            "tick": 1127
+          },
+          "metrics": {
+            "calls": 99,
+            "geometries": 76,
+            "siteTriangles": 11608,
+            "textureBytes": 33233924,
+            "textures": 13,
+            "triangles": 86569
+          }
+        }
+      },
+      "owner": "ad337aefde42cad7b81e20833e81d940",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "seed": 49619
+    }
+  }
+}

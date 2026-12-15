@@ -73,7 +73,8 @@ def accepted_jump():
              and FOLDER not in p.parents and ROOT/'evidence/fv-008' not in p.parents
              and ROOT/'evidence/fv-009' not in p.parents
              and ROOT/'evidence/fv-010' not in p.parents
-             and ROOT/'evidence/fv-011' not in p.parents)
+             and ROOT/'evidence/fv-011' not in p.parents
+             and ROOT/'evidence/fv-012' not in p.parents)
     check(fingerprint(paths) == HISTORY, 'historical evidence changed')
     hosted = read(foundation, 'Hosted')
     check(hosted['candidate'] == HEAD and hosted['merge'] == MERGE and hosted['zipSha256'] == ARCHIVE

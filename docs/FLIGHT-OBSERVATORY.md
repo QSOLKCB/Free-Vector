@@ -1,6 +1,6 @@
 # The Flight Observatory · operating guide
 
-Open **Observatory** in the title bar of the extracted game. The v1.0.0 session export identifies this build as `FV-010`. The desk runs locally on the same canvas and audio context as normal flight. Select **Fleet engagement**, **High**, **15 s** and **Live**. Watch frame times as the opposing carriers launch. Try **Compare four** on the same workload. Stop with Escape or Back. Before leaving, select **Export JSON**. The last eight summaries and the most recent complete or partial trace travel together. Open the review's `dashboard.html` from disk to compare files without a server.
+Open **Observatory** in the title bar of the extracted game. The v1.2.0 session export identifies this build as `FV-012`. The desk runs locally on the same canvas and audio context as normal flight. Select **Fleet engagement**, **High**, **15 s** and **Live**. Watch frame times as the opposing carriers launch. Try **Compare four** on the same workload. Stop with Escape or Back. Before leaving, select **Export JSON**. The last eight summaries and the most recent complete or partial trace travel together. Open the review's `dashboard.html` from disk to compare files without a server.
 
 ![Quality comparison in the extracted game](../evidence/fv-010/observatory/comparison.png)
 

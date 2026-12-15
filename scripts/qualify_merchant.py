@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Bind the optional merchant charter, sealed v1.0.0 history and v1.1.0 package."""
 import argparse
+from hashlib import sha256
 import json
 from math import isclose, isfinite
 from pathlib import Path
@@ -9,19 +10,20 @@ from statistics import median
 import re
 import subprocess
 
-from observatory import verify as verify_performance
-from observatory_contract import BASELINE, schedule
+from observatory_contract import FREE_VECTOR as BASELINE, MERCHANT, schedule
+from enterprise_inputs import ENTERPRISE_MODULES, ENTERPRISE_TOOLS
 from package_offline import ROOT
 from qualify_release import (FOLDER as PRIOR, HISTORY as PRIOR_HISTORY, MEASURED,
                              PACKAGE as PRIOR_PACKAGE, REVIEW as PRIOR_REVIEW,
                              accepted_observatory, check_profiles, historical_runtime)
 from qualify_sovereignty import HARDWARE, fingerprint, reproduce
 from qualify_spectacle import check_http, runtime_hash
-from release_audit import ARCHIVE as PACKAGE, audit
+from release_audit import audit
 from verify_capital import manifest, read, sha
 from verify_spectacle import check_sound
 
 FOLDER = ROOT/'evidence/fv-011'
+PACKAGE = 'Free-Vector-v1.1.0-Offline.zip'
 MERGE = 'e4f76e84d465eea8d5f46e7ebd9a7d2bdbff64af'
 REVIEW = '9f3bf795369ac4ada53e2dd6254a4b8aa026e3ef8ce417cf95175fba94f84827'
 REPRODUCTION = '4a4f0080fe71e93c9c84eab40e92befcab0fe8aeda0064dae4eaeadfd8dfca6a'
@@ -62,7 +64,8 @@ def check_decision(record):
 
 def accepted_release():
     check_decision(read(FOLDER,'baseline'))
-    prior_files = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents]
+    prior_files = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents
+                   and ROOT/'evidence/fv-012' not in p.parents]
     check(len(prior_files) == 1861 and fingerprint(prior_files) == HISTORY, 'Generation I evidence')
     original = read(PRIOR,'qualification')
     foundation = FOLDER/'foundation'
@@ -244,7 +247,7 @@ def preflight():
     # Reconstruct the earlier observations solely against their recorded
     # source and package identities. Never substitute the corrected archive.
     from observatory import dashboard, manifest as lab_manifest, reports, result_path
-    from observatory_contract import encode, load, RELEASE
+    from observatory_contract import encode, load
     prior = FOLDER/'preflight'
     directory = prior/'performance'
     check(sha(prior/'merchant-cost.json') == FIRST_CPU
@@ -254,11 +257,11 @@ def preflight():
     check_cost(read(prior, 'merchant-cost'))
     run = load(directory/'run.json')
     check(run['source'] == PREFLIGHT and run['complete'] and run['host']['mode'] == 'swiftshader'
-          and run['jobs'] == schedule(argparse.Namespace(suite='compare', repetitions=3))
+          and run['jobs'] == schedule(argparse.Namespace(suite='compare', repetitions=3), MERCHANT)
           and all(load(directory/result_path(i))['capture'] == 'PASS' for i in range(len(run['jobs']))),
           'preflight comparison source or schedule')
     outputs = reports(directory, run)
-    check(all((directory/RELEASE.filenames[k]).read_bytes() == encode(v) for k,v in outputs.items())
+    check(all((directory/MERCHANT.filenames[k]).read_bytes() == encode(v) for k,v in outputs.items())
           and (directory/'dashboard.html').read_bytes() == dashboard(outputs), 'preflight reports')
     audit_record = read(prior, 'audit')
     check(audit_record['zipSha256'] == PREFLIGHT['zipSha256']
@@ -267,26 +270,58 @@ def preflight():
                   audit_record['members']['Free-Vector/index.html'])
 
 
-def check_measurements(path, digest, runtime):
+def check_measurements(digest, runtime):
     preflight()
     check(digest == TIMED['zipSha256'] and runtime == TIMED['runtimeSource']
           and sha(FOLDER/'merchant-cost.json') == CPU, 'merchant timing source')
     check_cost(read(FOLDER, 'merchant-cost'))
-    run = verify_performance(FOLDER/'performance', path, PERFORMANCE, pinned=TIMED)
-    expected = schedule(argparse.Namespace(suite='reference', repetitions=3))
+    # Recompute every trial from the sealed raw intervals. The successor
+    # archive cannot serve as a stand-in for the measured FV-011 package.
+    from observatory import dashboard, manifest as lab_manifest, reports, result_path
+    from observatory_contract import encode, load
+    directory = FOLDER/'performance'
+    seal = directory/'SHA256SUMS'
+    check(sha(seal) == PERFORMANCE and seal.read_bytes() == lab_manifest(directory),
+          'merchant performance seal')
+    run = load(directory/'run.json')
+    check(run['source'] == TIMED and run['complete'] and
+          all(load(directory/result_path(i))['capture'] == 'PASS' for i in range(len(run['jobs']))),
+          'merchant performance source or capture')
+    outputs = reports(directory, run)
+    check(all((directory/MERCHANT.filenames[k]).read_bytes() == encode(v) for k,v in outputs.items())
+          and (directory/'dashboard.html').read_bytes() == dashboard(outputs), 'merchant performance reports')
+    expected = schedule(argparse.Namespace(suite='reference', repetitions=3), MERCHANT)
     check(run['jobs'] == expected and run['host']['mode'] == 'swiftshader',
           'incomplete merchant comparison or different renderer')
 
 
+def merchant_runtime():
+    files = {Path('src')/k:v for k,v in read(FOLDER,'qualification')['modules'].items()}
+    files[Path('index.html')] = '87b6cb06256c7626ce5d1c96577c6341e7860fdd4c75244a190552d2493bd9d5'
+    files[Path('style.css')] = 'b64ad547449627ab45140c4c1a55188fc032d3e5ddc769ab431a72eab6494f1c'
+    files.update({p.relative_to(ROOT):sha(p) for p in ROOT.glob('vendor/three/*.js')})
+    return sha256(''.join(f'{files[p]}  {p.as_posix()}\n' for p in sorted(files)).encode()).hexdigest()
+
+
+def verify_merchant_tools(current):
+    prior = read(FOLDER, 'qualification')
+    tools = {name:sha(ROOT/'scripts'/name) for name in ENTERPRISE_TOOLS}
+    modules = {name:sha(ROOT/'src'/name) for name in ENTERPRISE_MODULES}
+    check(current == dict(prior, tools={**prior['tools'],**tools}, modules={**prior['modules'],**modules}),
+          'v21 qualification, tools or simulation binding')
+
+
 def merchant_record(path, extended=False):
-    receipt = audit(path)
+    historical = path is None
+    prior = read(FOLDER, 'qualification') if historical else None
+    receipt = read(FOLDER, 'audit') if historical else audit(path)
     digest = receipt['zipSha256']
-    runtime = runtime_hash()
+    runtime = merchant_runtime() if historical else runtime_hash()
     check(receipt == read(FOLDER,'audit') and digest != BASELINE['zipSha256']
           and runtime == receipt['runtimeSource'] and runtime != MEASURED['runtimeSource']
           and (FOLDER/(PACKAGE+'.sha256')).read_bytes() == f'{digest}  {PACKAGE}\n'.encode(),
           'merchant package or audit')
-    check_measurements(path, digest, runtime)
+    check_measurements(digest, runtime)
     check_http(read(FOLDER,'http'),runtime)
     guide = read(FOLDER,'first-flight')
     check(guide['zipSha256'] == digest and guide['offline'] is True and guide['status'] == 'pass'
@@ -312,8 +347,10 @@ def merchant_record(path, extended=False):
                 runtimeSource=runtime, owner='OWNER VALIDATION REQUIRED', hardware=HARDWARE,
                 historySha256=HISTORY, historyFiles=1861, baselineReviewSha256=REVIEW,
                 tools={p.name:sha(p) for p in (ROOT/'scripts').iterdir() if p.is_file()
-                       and p.suffix in ('.js','.py','.html','.css','.sh','.json')},
-                modules={p.name:sha(p) for p in ROOT.glob('src/*.js')},
+                       and p.suffix in ('.js','.py','.html','.css','.sh','.json')
+                       and (not historical or p.name in prior['tools'])},
+                modules={p.name:sha(p) for p in ROOT.glob('src/*.js')
+                         if not historical or p.name in prior['modules']},
                 members=receipt['members'], files=manifest(FOLDER))
 
 

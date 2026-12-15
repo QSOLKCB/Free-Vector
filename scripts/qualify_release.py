@@ -17,6 +17,7 @@ from package_offline import ROOT
 from qualify_observatory import FOLDER as PRIOR
 from qualify_sovereignty import HARDWARE, reproduce
 from qualify_spectacle import check_http, runtime_hash
+from enterprise_inputs import SHARED_MODULES
 from merchant_inputs import MERCHANT_MODULES, MERCHANT_TOOLS
 from release_audit import audit
 from verify_capital import manifest, read, sha
@@ -39,7 +40,7 @@ UPDATED = {'smoke_spectacle_audio.py', 'qualify_observatory.py', 'qualify_specta
            'observatory.py', 'observatory_controller.py', 'observatory_contract.py',
            'observatory_render.py', 'observatory_summary.py', 'observatory-dashboard.html',
            'qualify-workstation.sh'}
-VIEWS = MERCHANT_MODULES | {'main.js', 'port-ui.js', 'observatory-ui.js'}
+VIEWS = SHARED_MODULES | MERCHANT_MODULES | {'main.js', 'port-ui.js', 'observatory-ui.js'}
 
 
 def check(ok, message):
@@ -189,7 +190,7 @@ def historical_runtime():
 def verify_release_tools(current):
     prior = read(FOLDER,'qualification')
     tools = {name:sha(ROOT/'scripts'/name) for name in MERCHANT_TOOLS}
-    modules = {name:sha(ROOT/'src'/name) for name in MERCHANT_MODULES | {'observatory-ui.js'}}
+    modules = {name:sha(ROOT/'src'/name) for name in SHARED_MODULES | MERCHANT_MODULES | {'observatory-ui.js'}}
     check(current == dict(prior,tools={**prior['tools'],**tools},modules={**prior['modules'],**modules}),
           'v20 qualification, tools or simulation binding')
 

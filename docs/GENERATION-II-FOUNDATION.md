@@ -97,3 +97,7 @@ These snapshots are Apache-2.0. The investigation transfers ideas only. It adds 
 - **OPT-ID-001, OPT-INV-001 and OPT-FAN-001.** Derive displays from a single authoritative lot. Reuse a projection only when its complete inputs agree. Never key persistence by a mesh slot, route label or fleet size.
 - **OPT-INV-005.** Omit off-screen presentation work where no required state depends on it. Dropping settlement because the actor is absent would violate the record's endpoint assumption.
 - **OPT-HYBRID-001 and OPT-OBS-001.** Retain serial execution for the bounded ledger. Additional workers would add coordination and transfer cost. Compare like-for-like runs, include setup and teardown, and retain slow or failed measurements. No donor timing establishes a Free-Vector speedup.
+
+## Continuation · FV-012
+
+The [industrial investigation](INDUSTRIAL-EMPIRE-FOUNDATION.md) identifies which title, bins and credits the Merchant Network can carry for a private operator. The [Generation II roadmap](GENERATION-II-ROADMAP.md) distinguishes accepted development scope, the current candidate and future decisions.

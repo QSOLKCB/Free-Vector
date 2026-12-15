@@ -10,6 +10,11 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = {
+    "commit": "2617af28484f8a6a73a80a2b8b9ed545a4e366e3",
+    "tree": "30921f11210af6b6bb630f29c49df51186254a66",
+    "zipSha256": "41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7",
+}
+FREE_VECTOR = {
     "commit": "2c226188683303fa7d86080ca02f98daf197af2c",
     "tree": "da6140f86050fb8b841da8fa79d35d38532e934a",
     "zipSha256": "9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe",
@@ -37,7 +42,8 @@ ENDURANCE = {
 ARCHIVED_REPORTS = dict(hardware="FV-009-Hardware-Report.json", comparison="FV-009-Performance-Comparison.json",
                         endurance="FV-009-Endurance-Report.json")
 GENERATION_I_REPORTS = {key: name.replace("FV-009", "FV-010") for key, name in ARCHIVED_REPORTS.items()}
-REPORTS = {key: name.replace("FV-009", "FV-011") for key, name in ARCHIVED_REPORTS.items()}
+MERCHANT_REPORTS = {key: name.replace("FV-009", "FV-011") for key, name in ARCHIVED_REPORTS.items()}
+REPORTS = {key: name.replace("FV-009", "FV-012") for key, name in ARCHIVED_REPORTS.items()}
 UNKNOWN = "UNAVAILABLE"
 SIZE = [1920, 1080]
 SOFTWARE = ("swiftshader", "llvmpipe", "lavapipe", "softpipe", "software", "basic render", "warp")
@@ -52,7 +58,9 @@ class Edition(NamedTuple):
 
 ARCHIVE = Edition(("FV-008", "FV-009"), SPECTACLE, ARCHIVED_REPORTS)
 GENERATION_I = Edition(("FV-009", "FV-010"), OBSERVATORY, GENERATION_I_REPORTS)
-RELEASE = Edition(("FV-010", "FV-011"), BASELINE, REPORTS)
+MERCHANT = Edition(("FV-010", "FV-011"), FREE_VECTOR, MERCHANT_REPORTS)
+RELEASE = Edition(("FV-011", "FV-012"), BASELINE, REPORTS)
+MERCHANT_PREFLIGHT = "ae8887c198bfa894282b577a1e810a38a18e99b28381d9314bf96657dcb276ed"
 FIRST_ZIP = "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf"
 
 
@@ -61,7 +69,9 @@ def edition(source):
     # A trial name, reference ZIP or editable dashboard field cannot opt in.
     if source["zipSha256"] in (FIRST_ZIP, OBSERVATORY["zipSha256"]):
         return ARCHIVE
-    return GENERATION_I if source["zipSha256"] == BASELINE["zipSha256"] else RELEASE
+    if source["zipSha256"] == FREE_VECTOR["zipSha256"]:
+        return GENERATION_I
+    return MERCHANT if source["zipSha256"] in (BASELINE["zipSha256"], MERCHANT_PREFLIGHT) else RELEASE
 
 
 def require(value, message):

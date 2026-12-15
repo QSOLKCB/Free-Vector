@@ -2,6 +2,37 @@
 
 See [the portable benchmark](#measure-the-portable-game) for FV-002 and FV-003 flight comparisons and the FV-003 combat trial.
 
+## FV-012 · The Industrial Empire
+
+[CPU samples](../evidence/fv-012/enterprise-cost.json) · [Approach comparison](../evidence/fv-012/geometry/geometry.json) · [Packaged flights](../evidence/fv-012/performance/FV-012-Performance-Comparison.json)
+
+### What changes at settlement?
+
+The same boosted crossing from Sawtooth to Meridian took 1,911 simulation ticks at 120 Hz in every case. The [study](../scripts/enterprise-cost.js) uses the Observatory station input, one warmup per case and nine measured runs per case with rotated order. For each crossing it evaluates settlement 40 times independently from the same revision. The producing case finishes two steel batches and admits another two. Each mode reached a single reproducible final state. These medians are from Bun 1.4.5 on an Intel Xeon Platinum 8573C. They exclude rendering, browser storage and journal replay.
+
+| Starting state in v1.2.0 | Simulation per crossing | One settlement | Serialised player |
+|---|---:|---:|---:|
+| Merchant charter only | 69.132 ms | 0.216 ms | 16,163 bytes |
+| Empty enterprise | 71.916 ms | 0.237 ms | 16,521 bytes |
+| Working refinery | 70.752 ms | 0.291 ms | 19,200 bytes |
+
+The active case added about 0.075 ms at settlement and 3,037 bytes to this player record relative to merchant-only play. Production runs on admitted orders and clock advances. Each site holds at most four plans and each enterprise has at most twelve properties and one outstanding freight order. No factory worker runs between receipts. Flight timings fluctuate on this shared host.
+
+### How much geometry is visible?
+
+The [source experiment](../scripts/enterprise-geometry.py) flew three fresh profiles to the same gate. All three docked on tick 1,587 with 10,850 collision boxes. Empty registration added no drawing resources. At the [1,150-tick sample](../evidence/fv-012/geometry/works-1150.jpg), three leases added three draw calls, 616 submitted triangles, two geometries and one texture. Resident settlement geometry grew by 1,620 triangles and the renderer's texture estimate grew by 1,080,316 bytes. These are scene counters on this approach. They do not measure total GPU allocations.
+
+### Can this host meet 60 FPS?
+
+**All six software-rendered trials missed the target.** The reference workload used High, legacy detail, 1920 × 1080, a two-second warmup and 15 requested seconds per trial. Chrome for Testing 151.0.7922.34 ran SwiftShader. The earlier regression suite was also running on the host.
+
+| ZIP | Trial 1 | Trial 2 | Trial 3 |
+|---|---:|---:|---:|
+| v1.1.0 | 0.339 FPS | 0.663 FPS | 0.449 FPS |
+| v1.2.0 | 0.358 FPS | 0.842 FPS | 0.581 FPS |
+
+Each trial collected only 6–13 frame intervals. This comparison cannot establish a speedup or dedicated GPU performance. The [raw captures and dashboard](../evidence/fv-012/performance/) passed the Observatory integrity check. The input ZIPs are the exact FV-011 and FV-012 builds. The tested runtime comes from commit `20e949d62af754e6ebf5c4401ddd694e3e97a072`. Batch D binds that unchanged runtime to the comparison tools, archive digest and review receipts. See [workstation qualification](OBSERVATORY-HARDWARE.md) for the remaining physical tests.
+
 ## FV-011 · The Merchant Network
 
 ### What does a merchant cost?

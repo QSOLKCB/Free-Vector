@@ -1,4 +1,4 @@
-# Free-Vector v1.1.0 · physical qualification
+# Free-Vector v1.2.0 · physical qualification
 
 Use the exact candidate checkout, an installed desktop Chromium browser and a quiet, mains-powered workstation. The known Ubuntu 26.04.1, Ryzen 9 5950X, RTX 5060 Ti 16 GB, 30 GB RAM, 1920 × 1080 and Bun 1.4.5 details are a planning reference. Read the actual identity from the receipt. Physical hardware remains **NOT RUN** until a real rig supplies its own evidence.
 
@@ -14,13 +14,13 @@ Install Git, Bun 1.4.5, uv, a desktop Chromium-compatible browser and normal GPU
 
 ## Owner run
 
-Use a new clone or clean worktree. Enter the exact commit, tree and ZIP SHA-256 from the detached v1.1.0 review when prompted. Keep the checkout unchanged throughout the run. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model. On Ubuntu, point `CHROME` at a native browser executable if Chromium resolves to the Snap launcher. The launcher may report its own version and fail the browser identity check. If you change `GPU_NAME`, supply the same value to `--expect-gpu` on independent verification.
+Use a new clone or clean worktree. Enter the exact commit, tree and ZIP SHA-256 from the detached v1.2.0 review when prompted. Keep the checkout unchanged throughout the run. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model. On Ubuntu, point `CHROME` at a native browser executable if Chromium resolves to the Snap launcher. The launcher may report its own version and fail the browser identity check. If you change `GPU_NAME`, supply the same value to `--expect-gpu` on independent verification.
 
 ```bash
 set -eu
-git clone https://github.com/QSOLKCB/Free-Vector.git FV-011-lab
-cd FV-011-lab
-git fetch origin refs/pull/23/head
+git clone https://github.com/QSOLKCB/Free-Vector.git FV-012-lab
+cd FV-012-lab
+git fetch origin refs/pull/24/head
 read -r -p 'Exact reviewed candidate SHA > ' CANDIDATE
 read -r -p 'Exact reviewed tree SHA > ' TREE
 read -r -p 'Exact reviewed ZIP SHA-256 > ' PACKAGE_SHA
@@ -28,29 +28,29 @@ test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
 git switch --detach "$CANDIDATE"
 test "$(git rev-parse HEAD)" = "$CANDIDATE"
 test "$(git rev-parse 'HEAD^{tree}')" = "$TREE"
-test "$(cut -d' ' -f1 evidence/fv-011/Free-Vector-v1.1.0-Offline.zip.sha256)" = "$PACKAGE_SHA"
-bash scripts/qualify-workstation.sh "$HOME/FV-011-owner"
+test "$(cut -d' ' -f1 evidence/fv-012/Free-Vector-v1.2.0-Offline.zip.sha256)" = "$PACKAGE_SHA"
+bash scripts/qualify-workstation.sh "$HOME/FV-012-owner"
 ```
 
 The three repeats of each of 56 matrix configurations, twelve comparison trials and four endurance runs take **at least 191 minutes** in series before setup, regressions, browser startups and overruns. Keep the terminal open. The owner script creates a new output directory and leaves `STATUS` at **INCOMPLETE** until the measurements and checksum checks finish. Both short browser checks use SwiftShader. The voyage uses a controlled clock. The dedicated trials launch separately with normal hardware rendering.
 
-The dedicated summary in `FV-011-Workstation.json` requires the exact reviewed checkout, matching lab configuration and complete 184-trial schedule. For each High workload one failed repeat leaves the result **FAIL**, even if the average across three trials exceeds 60 FPS. Each soak reports FPS and duration separately. Tail latency remains visible. A completed script can legitimately report performance failures. The owner playthrough and [physical input record](#human-controller-record) remain separate.
+The dedicated summary in `FV-012-Workstation.json` requires the exact reviewed checkout, matching lab configuration and complete 184-trial schedule. For each High workload one failed repeat leaves the result **FAIL**, even if the average across three trials exceeds 60 FPS. Each soak reports FPS and duration separately. Tail latency remains visible. A completed script can legitimately report performance failures. The owner playthrough and [physical input record](#human-controller-record) remain separate.
 
 ## Detailed laboratory commands
 
-For separate sessions run from the exact checkout. Use a fresh output path each time. `BASE` must identify the exact v1.0.0 offline archive. These commands reproduce it from the PR #22 candidate and check the digest before use.
+For separate sessions run from the exact checkout. Use a fresh output path each time. `BASE` must identify the exact v1.1.0 offline archive. These commands reproduce it from the PR #23 candidate and check the digest before use.
 
 ```bash
 set -eu
-LAB="$HOME/FV-011-separate"
+LAB="$HOME/FV-012-separate"
 mkdir "$LAB"
 CHROME="$(command -v google-chrome || command -v chromium)"
-git worktree add --detach "$LAB/generation-i" 2c226188683303fa7d86080ca02f98daf197af2c
-(cd "$LAB/generation-i" && uv run --no-project python scripts/package_offline.py)
-BASE="$LAB/generation-i/dist/Free-Vector-v1.0.0-Offline.zip"
-printf '9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe  %s\n' "$BASE" | sha256sum -c -
+git worktree add --detach "$LAB/merchant" 2617af28484f8a6a73a80a2b8b9ed545a4e366e3
+(cd "$LAB/merchant" && uv run --no-project python scripts/package_offline.py)
+BASE="$LAB/merchant/dist/Free-Vector-v1.1.0-Offline.zip"
+printf '41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7  %s\n' "$BASE" | sha256sum -c -
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v1.1.0-Offline.zip
+ZIP=dist/Free-Vector-v1.2.0-Offline.zip
 observe() { uv run --no-project --with playwright==1.62.0 python scripts/observatory.py "$@"; }
 observe run "$ZIP" --chromium "$CHROME" --mode dedicated --expect-gpu 'RTX 5060 Ti' \
   --suite compare --baseline "$BASE" --out "$LAB/pairs"

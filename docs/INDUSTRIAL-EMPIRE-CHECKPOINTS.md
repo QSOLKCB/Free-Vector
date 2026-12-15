@@ -46,3 +46,37 @@ uv run --no-project python scripts/package_offline.py
 ```
 
 The v1.2.0 runtime is frozen here for paired Observatory measurements and fresh browser captures. A preliminary browser pass on f33eacabd4b0 preceded the supplier correction. Supersede those captures. Next run all historical tests, independently rebuild the ZIP, and gather the detached receipts and hosted checks. The screenshots and timings must identify the tested build.
+
+C source `20e949d62af754e6ebf5c4401ddd694e3e97a072`, tree `65d71d5a4a3646bb73d60dc460fccb24e2dfc6e6`. The historical extended verifier reproduced the exact [FV-011 review](../evidence/fv-012/foundation/FV-011-Review.json) and [reproduction receipt](../evidence/fv-012/foundation/FV-011-Reproduction.json). For both sets of 19 hosted jobs and the two Pages jobs see the [recorded conclusions and selected log lines](../evidence/fv-012/foundation/hosted-011.json).
+
+## D · Qualification and owner handoff
+
+The unchanged C runtime has SHA-256 `e996806faffdfab14a5e3e2d40192cce394a1d806c7b62b347671f90441dd607`. Its five-member v1.2.0 ZIP has SHA-256 `bdef796c358cf721811730ccd89f299ff365b3353488a25ce8172f6bc5097474`. Check the full D commit and tree in the detached FV-012-Review.json and FV-012-Reproduction.json against [draft #24](https://github.com/QSOLKCB/Free-Vector/pull/24) and the first lines of its flight job. Both receipts are created after the commit to avoid circular references. [Qualification](../evidence/fv-012/qualification.json) pins the runtime, tools, measurements and evidence from this tree. The earlier 1,939 evidence files retain their original bytes.
+
+The first Python pass ran before the package audit and baseline JSON existed. Two of 105 tests raised FileNotFoundError. After generating both records and adding six evidence tests, 111 passed. The installed Chromium wrapper lacked its binary. Specifying the Chrome for Testing 151.0.7922.34 headless executable worked. All nine [packaged desk checks](../evidence/fv-012/enterprise-browser.json) passed, including simulated reconnect, purchase confirmation, order reservation and restore in a second profile. No browser error or unexpected request was recorded. The held inputs are synthetic. Physical controls remain open.
+
+All six Flight Observatory captures passed integrity and failed the 60 FPS target on SwiftShader. The separate settlement study measured an additional 0.075 ms for two completing batches and two starts relative to merchant-only play. Read [the experiment boundaries](PERFORMANCE.md) before drawing conclusions. Inspect [the original quote failure](../evidence/fv-012/observations/) and the missed-watch branch in the [voyage](../evidence/fv-012/enterprise-voyage.json) alongside the successful trials.
+
+### Resume from a clean clone
+
+Use Bun 1.4.5, uv and Python 3.12. The regression script requires full Git history and an unused output path. The separate browser check needs Playwright 1.62.0 and a Chrome executable. Use a fresh output path to retain prior measurements.
+
+```bash
+git switch fv-012/the-industrial-empire
+git log -1 --format='%H %T'
+git diff --exit-code 189d292dbcdfa6ad4ada344ce2bdf38f63e74d97 HEAD -- evidence ':!evidence/fv-012'
+bash scripts/enterprise-regression.sh dist/enterprise-review
+game=dist/enterprise-review/Free-Vector-v1.2.0-Offline.zip
+uv run --no-project python scripts/observatory.py verify evidence/fv-012/performance --zip "$game"
+uv run --no-project python scripts/smoke_enterprise.py "$game" --chromium "$CHROME" --out dist/check-enterprise.json
+bun scripts/enterprise-cost.js > dist/cost-local.json
+```
+
+Compare the local log headers and counts against the exact head on [Flight checks](https://github.com/QSOLKCB/Free-Vector/pull/24/checks). For a new review, capture the completed PR run, all 20 job identities, steps and matching log lines as FV-012-Hosted.json in the regression directory. The [review script](../scripts/review_enterprise.py) checks these results against the clean local run, embeds five exact voyage checkpoints and rejects a partial package. Use the independently supplied review ZIP digest when verifying an existing handoff.
+
+```bash
+uv run --no-project python scripts/review_enterprise.py assemble dist/enterprise-review
+uv run --no-project python scripts/review_enterprise.py verify dist/enterprise-review/FV-012-Review.zip "$REVIEW_SHA256"
+```
+
+Next, use [Two dock trusses for Meridian](INDUSTRIAL-EMPIRE-VOYAGE.md) for the owner test. Record the exact head, tree, archive digest, expected and observed balances in both profiles. The public starting pilot has a historical synthetic funding study. Keep personal files private. Preserve the Generation I, [workstation](OBSERVATORY-HARDWARE.md), human and publication decisions separately.

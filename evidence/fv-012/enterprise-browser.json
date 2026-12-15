@@ -1,0 +1,86 @@
+{
+  "agreement": {
+    "custody": "reserved",
+    "facility": "complex/cinderEast",
+    "fee": 40,
+    "from": "cinderEast",
+    "good": "truss",
+    "id": "supply:v1/49619/395/complex/cinderEast/sale/truss/1/-",
+    "industrial": 1,
+    "kind": "sale",
+    "load": 99,
+    "qty": 1,
+    "rev": 396,
+    "target": "",
+    "to": "cinderWest",
+    "value": 1262
+  },
+  "checks": [
+    "charter",
+    "controller",
+    "acquisition",
+    "funds",
+    "warehouse",
+    "production",
+    "freight",
+    "export",
+    "restore"
+  ],
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "focused": [
+    "#port-mn-join",
+    "#pilot-accept",
+    "#port-ep-join",
+    "#pilot-accept",
+    "#port-epOffer",
+    "#port-epOffer",
+    "#port-epOffer",
+    "#port-epOffer",
+    "#port-ep-lease",
+    "#pilot-accept"
+  ],
+  "funds": 572,
+  "inputs": "Keyboard, pointer, synthetic standard gamepad and two clean profiles",
+  "journals": {
+    "assemble": "65c38fb12e6ab29cd304adef64683b13a981620a6f50a0a5347b1a4fe374060c",
+    "book": "39af59ab92c59d43bf7f4892a4fff28a9eff7c630a68a9ea3a3cdb38e4f214b4",
+    "cancel": "0eb7d8620f37f03e23f024b494cd457f35b8311dfff7e4ea12de61db0232933c",
+    "finish": "a5646905f7b553fa849653920bc67b71947504d6c07261884321565bb08035ba",
+    "fund": "b6003e7f0d5a033b8d825613d4afe8afec45777a2ae1b769ac5e7f348fd500eb",
+    "in": "b009935add9e8ea7ca030fd1b0db5b063e089b60febdb312cd45d7601482d6eb",
+    "join": "94792f817fbc17b8748a33f125fd13426991b39e44e8e1dc8172d45bf568ddb3",
+    "lease": "8151a282cc4cd8276ef31de99a0c00fac42c4ccd378f2558c5d2f8641aa2bfd0",
+    "merchant": "e49feec2ca46daeea8190a426e5307334abfa8a08282506576920628f435a9cb",
+    "rebook": "4fe3841b42f9e457f16a839ce457f7ca17a0d0afbd95f93540c49a255e1c17ff",
+    "refine": "83d25cfd100aba79133dba9b1ef71be9df0e391b782412d08ce8b1a8eae2b6af",
+    "steel": "f38ef38a1d4bc2ce4ccfa6f1f0c28a7bffa2bfed09493083198ab4f0cdd58006",
+    "truss": "502f6ef7f8a7a7d1f0ab6072fb36a4ed24420259cac1b844fb1ad4e8d206b144"
+  },
+  "offline": true,
+  "physical": "NOT RUN",
+  "quality": "retro",
+  "reconnectChecks": [
+    "#port-mn-join",
+    "#port-ep-join",
+    "#port-ep-lease"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "runtimeSha256": "e433554c193b10d244284bec58b863a48215e83592745895b6b7eddf518b1a97",
+  "screenshots": {
+    "accounts": "eff8dd7f4813012f951500b5863ab86352444837db16e1624ab153209c2fef20",
+    "dealer": "f33f656da844ed8045fa671d8b89f360a4e2bc74d8be1c29fe7947407478adcd",
+    "freight": "6c77e3e91f9ea73013b37907bf57cfca28afad6452ffb58a48fae378c54aeea5",
+    "overview": "8c8973eb614c8043a1d0ee50807f3dc74d16a120bbea90b04b695d13471a493c",
+    "production": "e69da4050267e964479e4b273a5344f68a82bcae7d44bab3a54584b436a1fc3c"
+  },
+  "serial": "works:v1/9e03231d327cff9a1ec8d74103d8c801/complex/cinderEast",
+  "source": "8e772096636647c9f9bf1d0e15414db501b11d630a39391fc24584e4c330e050",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "viewport": {
+    "height": 486,
+    "width": 864
+  },
+  "zipSha256": "bdef796c358cf721811730ccd89f299ff365b3353488a25ce8172f6bc5097474"
+}

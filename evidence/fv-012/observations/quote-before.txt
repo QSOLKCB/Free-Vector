@@ -1,0 +1,23 @@
+bun test v1.4.5 (a7733435c)
+
+tests/enterprise-transport.test.js:
+206 | test('recallable supplier lots cannot inflate the next bid before a real delivery',()=>{
+207 |   const h=shipmentPilot(80,east,west,'buy','crystal');
+208 |   const sell=qty=>h.next({type:'deliver',good:'crystal',qty});
+209 |   const initial=sell(2),price=industryDesk(initial,east).prices.crystal;
+210 |   const reserved=h.next(h.order(h.quote(2)));
+211 |   expect(industryDesk(reserved,east).prices.crystal).toBe(price);
+                                                           ^
+error: expect(received).toBe(expected)
+
+Expected: 445
+Received: 453
+
+      at <anonymous> (tests/enterprise-transport.test.js:211:54)
+(fail) recallable supplier lots cannot inflate the next bid before a real delivery [35.55ms]
+
+ 0 pass
+ 8 filtered out
+ 1 fail
+ 1 expect() calls
+Ran 1 test across 1 file. [102.00ms]

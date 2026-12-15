@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.0 candidate · FV-012 — The Industrial Empire
+
+- Buy or lease a private works at an established gate. Assign shelf space, start a recipe and see who paid for each operation.
+- Move a real lot between your warehouses or sell to a funded buyer on an existing paired station route. Protect a threatened shipment and compare the refund and salvage outcome.
+- Export the pre-activation career and the active v3 journal separately. See [operator instructions](docs/INDUSTRIAL-EMPIRE.md) and [candidate limits](RELEASE-NOTES-v1.2.0.md).
+
 ## v1.1.0 candidate · FV-011 — The Merchant Network
 
 - Compare regional quotes, inspect shortages, dispatch real stock and see balances change on the Traders desk.

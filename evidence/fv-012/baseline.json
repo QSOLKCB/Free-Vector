@@ -1,0 +1,15 @@
+{
+  "milestone": "FV-012",
+  "baseline": "FV-011",
+  "merged": "189d292dbcdfa6ad4ada344ce2bdf38f63e74d97",
+  "candidate": "2617af28484f8a6a73a80a2b8b9ed545a4e366e3",
+  "tree": "30921f11210af6b6bb630f29c49df51186254a66",
+  "zipSha256": "41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7",
+  "reviewSha256": "e5f7b95da2d49399b90bee89f77fb91cfb4f7f11de78efc37003cbe00596884d",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "scope": "PASS — authorise FV-012 from merged PR #23",
+  "releaseAtAudit": "Implementation authorisation only. No Generation I qualification or release boundary advanced.",
+  "humanPlaythrough": "Outstanding",
+  "hardware": {"gpu":"NOT RUN","peripherals":"NOT RUN","endurance":"NOT RUN"}
+}

@@ -1,6 +1,6 @@
 # Free-Vector roadmap
 
-**Current work · v1.1.0 candidate.** Trent authorised FV-011 — THE MERCHANT NETWORK for development from [merged PR #22](https://github.com/QSOLKCB/Free-Vector/pull/22). Follow a funded shipment from its supplier to the receiving market while keeping a separate independent career playable. The [foundation audit](docs/GENERATION-II-FOUNDATION.md) identifies the exact Generation I checkout, existing systems and remaining gaps.
+**Current work · v1.2.0 candidate.** Trent authorised the [exact merged Merchant Network](evidence/fv-012/baseline.json) for FV-012 implementation. The [Industrial Empire checkpoints](docs/INDUSTRIAL-EMPIRE-CHECKPOINTS.md) preserve the investigation and batch results. The draft awaits owner review. Generation I publication, dedicated GPU, physical input, endurance and human playthrough remain open. Preserve 120 Hz flight and require a separate decision before FV-013.
 
 **Earlier decisions** · Trent approved [FV-001](evidence/fv-002/baseline.json) and [FV-002](evidence/fv-003/baseline.json). He approved [FV-003](evidence/fv-004/baseline.json) against its reviewed ZIP. The owner authorised [FV-004](evidence/fv-004b/baseline.json) as the baseline for [FV-004B](docs/ATMOSPHERE.md), the atmospheric milestone. Trent then accepted the [exact FV-004B candidate and archive](evidence/fv-005/baseline.json) for [FV-005](docs/UNDERWORLD.md). He approved [The Underworld](evidence/fv-005b/baseline.json) following an independent rebuild and physical playthrough. PRs #7 through #9 are merged. The [v0.5.2 visual update](evidence/planetary-skies/README.md) gives Independent Pilot seven route-specific skies on the same terrain. Trent [accepted the merged Independent Pilot baseline](evidence/fv-005c/baseline.json). PR #10 merged. Trent [approved FV-005C for progression](evidence/fv-005d/baseline.json). Trent [accepted the Shipyard candidate from PR #11](evidence/fv-006/baseline.json). Trent [accepted Alien Horizons after PR #12](evidence/fv-006a/baseline.json). Trent [approved Ascension after PR #13](evidence/fv-006b/baseline.json). Trent [approved the exact Orbital Network candidate](evidence/fv-006c/baseline.json) after PR #14. Trent [accepted The Capital Fleet](evidence/fv-006d/baseline.json) after PR #15 for progression to [FV-006D](docs/PROSPECTOR-CHECKPOINTS.md). Trent [accepted The Prospector with Helmsman HF1](evidence/fv-006e/baseline.json) after PR #17 for FV-006E implementation. Following PR #18, Trent [accepted the exact Jump Gate archive](evidence/fv-007/baseline.json) for FV-007 implementation. After PR #19, Trent [accepted the exact Corporate Sovereignty candidate](evidence/fv-008/baseline.json) for FV-008 implementation. Trent [accepted The Spectacle](evidence/fv-009/baseline.json) following PR #20 for implementation of [The Flight Observatory](docs/FLIGHT-OBSERVATORY-CHECKPOINTS.md). PR #21 merged. Trent [accepted the corrected Observatory head](evidence/fv-010/baseline.json) for FV-010 implementation. PR #22 merged. The [v1.0.0 candidate](RELEASE-NOTES-v1.0.0.md) remains independently recoverable. [Development approval](evidence/fv-011/baseline.json) leaves the physical playthrough and release decisions with Trent. Physical controllers, endurance and GPU qualification remain separate. Flight handling is protected. Changes to the reference profile require a separate owner decision.
 
@@ -51,6 +51,19 @@ These concepts remain separate from the six playable chapters of Corporate Sover
 ## Generation II · The Living Frontier
 
 Keep short trips simple. A pilot can ignore the merchant board, fly the same routes, keep a local career and play without an account or connection.
+
+### v1.2.0 · FV-012 — THE INDUSTRIAL EMPIRE
+
+[Operator guide](docs/INDUSTRIAL-EMPIRE.md) · [Industrial voyage](docs/INDUSTRIAL-EMPIRE-VOYAGE.md) · [Candidate notes](RELEASE-NOTES-v1.2.0.md)
+
+| Batch | Change | Review evidence |
+|---|---|---|
+| A | Captain-bound concessions, title changes, working capital and recoverable activation | [9,000 admitted events](evidence/fv-012/enterprise-registry.json) |
+| B | Private custody, reserved inputs, output limits, shifts, condition and modules | [Recipe and warehouse histories](evidence/fv-012/enterprise-production.json) |
+| C | Visible sites, management, paired orbital freight, funded deliveries, recall and salvage | [Transport histories](evidence/fv-012/enterprise-transport.json) and [flight receipts](evidence/fv-012/enterprise-voyage.json) |
+| D | Compatibility, cost measurements, browser build and owner review | [Qualification](evidence/fv-012/qualification.json) and [limits](docs/PERFORMANCE.md) |
+
+Keep the seven existing planets, three systems and heavy-transit boundary. Autonomous fleets and additional routes require new approval. [Generation II scope](docs/GENERATION-II-ROADMAP.md) records which route and operator owns each operation.
 
 ### v1.1.0 · FV-011 — THE MERCHANT NETWORK
 
