@@ -46,6 +46,13 @@ async function replayThrough(saved,end){
   }
   return log;
 }
+export async function preEnterpriseJournal(log){
+  const e=log.player.enterprise;
+  if(!e)return null;
+  if(log.format!==SLOT||e.version!==1||e.owner!==log.id||
+    !Number.isSafeInteger(e.through)||e.through!==log.entries.findIndex(r=>r.action.type==='enterpriseCharter'))invalid();
+  return JSON.stringify(await replayThrough(log,e.through));
+}
 export async function generationOneJournal(log){
   const m=log.player.merchant;
   if(!m)return null;
