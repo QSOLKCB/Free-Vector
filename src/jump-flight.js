@@ -9,6 +9,8 @@ import {fitStats} from './fleet.js';
 import {HULLS} from './capital-hulls.js';
 import {limitsAt} from './atmosphere.js';
 import {heavyProfile} from './capital.js';
+import {merchantCarrier} from './merchant.js';
+import {CAPTAIN_ENVELOPES} from './fleet-geometry.js';
 import {SYSTEMS,mapFrame} from './stellar.js';
 import {TRANSIT,CLEAR,SCAN,INTERCEPT,returnFire,passageRoute,approachInfo,evaluateCrossing,forecast,obstruction} from './jump-verify.js';
 export {verifyPassage} from './jump-verify.js';
@@ -81,6 +83,18 @@ export function createPassage(p,{to,difficulty='peaceful',assist=true,site=SYSTE
     transitDuration:TRANSIT,transitTick:null,arrivalTick:null,convoy:null,raider:null,escort:false,
     known:p.jump.discoveries.slice(),discoveries:[],events:[],effects:[],notice:null,
     samples:{launch:{tick:0,pos:pos.slice()},discoveries:[]}};
+  if(p.merchant&&shipment){
+    // This service is already outbound at player launch. It uses a
+    // separated path through the same aperture and clears before even a
+    // theoretical 800 m/s crossing from the station. The far-side rendezvous
+    // uses the existing verified escort timeline in the arrival volume.
+    const row=p.jump.transit.find(s=>s.id===shipment);
+    const haul=gate.heavy?'longhaul':'titan';
+    const radius=gate.heavy?HULLS.longhaul.radius:CAPTAIN_ENVELOPES.titan.radius;
+    const start=add(scale(gate.normal,3200),[0,gate.heavy?145:82,0]);
+    b.manifest={...row,carrier:merchantCarrier(p,row),hull:haul,radius};
+    b.convoy=plotContact(shipment,haul,start,scale(gate.normal,320),60);
+  }
   if(difficulty==='frontier')b.samples.guard=[];
   if(site!==null&&!siteById(b,site))throw RangeError('Signal outside the selected system.');
   present(b);
@@ -210,7 +224,20 @@ function present(b){
     message,reason:error,ready:!reason&&b.phase!=='transit',eta:p.speed>0?range/p.speed:0};
 }
 
+function advanceConsignment(b){
+  const s=b.convoy,m=b.manifest;
+  if(!m||!s)return;
+  s.previous=s.pos;
+  s.pos=add(s.pos,s.vel,1/HZ);
+  if(evaluateCrossing(b.gate,s,m.radius,true)==='accepted'){
+    m.gate=point(b,s.pos);
+    m.exit={tick:b.tick+TRANSIT,...mapFrame(b.gate,s)};
+    b.convoy=null;
+  }
+}
+
 function depart(b){
+  advanceConsignment(b);
   const p=b.player,s=b.samples;
   if(!s.clear&&distance(p.pos,s.launch.pos)>=CLEAR)s.clear=point(b);
   for(const gate of SYSTEMS[b.system].gates){
@@ -230,6 +257,57 @@ function depart(b){
     reject(b,'launch',SYSTEMS[b.system].station);
 }
 
+// Merchant and pilot use independent gate admission and frame mapping.
+// Evaluate the unloaded approach from the merchant's own exit tick. A
+// slow pilot meets the carrier holding at the rendezvous. A fast pilot
+// sees the remainder of its approach. Neither changes the raid window.
+const mix=(a,z,f)=>add(a,sub(z,a),f);
+function receivingPlan(b){
+  const {exit}=b.manifest,{convoy:path,station:dock}=SYSTEMS[b.to];
+  const hold=exit.tick+1430,release=Math.max(hold,b.arrivalTick);
+  const turn=b.arrivalTick+2400; // end of the historical interception window
+  const join=mix(path.from,path.to,(turn-release)/(50*HZ));
+  const berth=add(dock.pos,[0,136,0]),marker=add(berth,dock.normal,750);
+  const final=turn+Math.ceil(distance(join,marker)*HZ/350);
+  const cross=final+Math.ceil(750*HZ/190);
+  return {exit,clear:add(exit.pos,exit.vel,150/HZ),hold,release,path,turn,join,
+    marker,final,cross,dock};
+}
+
+function receivingTrack(plan,tick){
+  const {exit,clear,hold,release,path,turn,join,marker,final,dock}=plan;
+  const elapsed=tick-exit.tick;
+  if(elapsed<=150)return add(exit.pos,exit.vel,elapsed/HZ);
+  if(tick<hold)return mix(clear,path.from,(elapsed-150)/(hold-exit.tick-150));
+  if(tick<=turn)return mix(path.from,path.to,Math.max(0,tick-release)/(50*HZ));
+  if(tick<=final)return mix(join,marker,(tick-turn)/(final-turn));
+  return add(marker,dock.normal,-(tick-final)*190/HZ);
+}
+
+function inbound(b){
+  const c=b.convoy;
+  if(c.retired)return;
+  c.previous=c.pos;
+  c.pos=receivingTrack(b.receiving,b.tick);
+  c.vel=scale(sub(c.pos,c.previous),HZ);
+  if(length(c.vel)>0)c.q=facing(c.vel).toArray();
+  if(b.tick===b.receiving.cross)handoff(b);
+}
+
+// Closing the day first can unload the final approach. Sample the same
+// crossing from its schedule without advancing or moving the pilot.
+function handoff(b){
+  const c=b.convoy,m=b.manifest;
+  const {cross,dock}=b.receiving;
+  const previous=receivingTrack(b.receiving,cross-1),pos=receivingTrack(b.receiving,cross);
+  const vel=scale(sub(pos,previous),HZ),sample={previous,pos,vel,q:facing(vel).toArray()};
+  if(evaluateCrossing(dock,sample,m.radius,true,true)!=='accepted')
+    return lose(b,'Merchant handoff interrupted · return to the last dock');
+  m.moored=cross;
+  m.unloaded=b.tick<cross;
+  c.retired=true;
+}
+
 function arrive(b){
   const p=b.player,s=b.samples;
   const transfer=mapFrame(b.gate,s.gate);
@@ -246,7 +324,12 @@ function arrive(b){
   emit(b,'arrive',b.exit);
   if(b.shipment===null)return;
   const path=SYSTEMS[b.to].convoy,vel=scale(sub(path.to,path.from),1/50);
-  b.convoy=plotContact(b.shipment,'longhaul',path.from.slice(),vel,60);
+  if(b.manifest){
+    if(!b.manifest.exit||b.manifest.exit.tick>b.tick)return lose(b,'Merchant passage interrupted · return to the last dock');
+    b.receiving=receivingPlan(b);
+    const pos=receivingTrack(b.receiving,b.tick);
+    b.convoy=plotContact(b.shipment,b.manifest.hull,pos,scale(sub(pos,receivingTrack(b.receiving,b.tick-1)),HZ),60);
+  }else b.convoy=plotContact(b.shipment,'longhaul',path.from.slice(),vel,60);
   if(b.difficulty!=='peaceful')b.raider=plotContact('raider/'+b.rev,'fighter',add(path.from,INTERCEPT),vel,3);
 }
 
@@ -258,8 +341,9 @@ function escort(b,input){
   const c=b.convoy,r=b.raider,p=b.player;
   if(!c)return;
   const age=b.tick-b.arrivalTick;
+  if(b.manifest&&c.hp)inbound(b);
   if(age<=50*HZ){
-    if(c.hp)c.pos=add(c.pos,c.vel,1/HZ);
+    if(c.hp&&!b.manifest)c.pos=add(c.pos,c.vel,1/HZ);
     if(r?.hp)r.pos=add(r.pos,r.vel,1/HZ);
   }
   if(!r?.hp||!c.hp)return;
@@ -314,6 +398,10 @@ function returnLeg(b,input){
   const result=evaluateCrossing(dock,p,p.radius,!!s.released,true);
   if(result==='miss')return;
   if(result!=='accepted')return reject(b,result,dock);
+  if(b.manifest&&b.convoy.hp&&!b.convoy.retired){
+    handoff(b);
+    if(b.status!=='flying')return;
+  }
   s.dock=sample(b);
   b.status='won';
   b.reason=(b.heavy?'External slip · ':'Docked · ')+dock.name;

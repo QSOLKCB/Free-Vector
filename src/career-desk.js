@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {capitalPort,activeCapital} from './capital-ledger.js';
-import { MAX_BYTES, galacticLog, SLOT, sourceJournal } from './galactic-log.js';
+import { MAX_BYTES, galacticLog, SLOT, sourceJournal, generationOneJournal } from './galactic-log.js';
 import { SLOT as FLEET } from './fleet-log.js';
 import { SLOT as PREVIOUS } from './pilot-log.js';
 import { showPort } from './port-ui.js';
@@ -25,13 +25,17 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
     stop=null;
     document.querySelector('#pilot-confirm[open]')?.close();
   }
-  function download(original=false){
-    if(log.raw===null)return;
-    const a=document.createElement('a'), p=log.snapshot?.player;
-    a.download=(original===true?'Free-Vector-Original-':'Free-Vector-Pilot-')+(p?p.seed+'-'+p.rev:'recovery')+'.json';
-    a.href=URL.createObjectURL(new Blob([original===true?sourceJournal(log.snapshot):log.raw],{type:'application/json'}));
+  function exportFile(label,raw,p,rev=p?.rev){
+    if(raw===null)return;
+    const a=document.createElement('a');
+    a.download='Free-Vector-'+label+'-'+(p?p.seed+'-'+rev:'recovery')+'.json';
+    a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  function download(original=false){
+    if(original===true)return exportFile('Original',sourceJournal(log.snapshot),log.snapshot.player);
+    exportFile('Pilot',log.raw,log.snapshot?.player);
   }
   function recovery(message,retry,landing=false){
     stop?.();
@@ -133,10 +137,13 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
     stop?.();
     const {player,entries}=log.snapshot, ticket=log.ticket, surfaceOnly=!log.canStage;
     const away=!!player.jump&&(player.jump.system!=='reach'||!!player.jump.contract);
+    const booking=player.merchant?.job;
+    const booked=()=>show('merchant',booking.to,'Deliver or cancel your Merchant Network booking first.');
     stop=showPort(root,{
       canCampaign:log.canCampaign,
       sortie(options){
         if(!active||busy||player!==log.snapshot.player)return;
+        if(!options.practice&&booking)return booked();
         if(!options.practice&&!log.canCampaign)
           return show('campaign',to,'Journal near capacity. Keep room to return safely.');
         boarding=options.practice?null:ticket;
@@ -146,6 +153,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       canJump:(to,booking)=>log.canJump(to,booking),
       jump(options){
         if(!active||busy||!player.jump)return;
+        if(booking)return booked();
         if(!log.canJump(options.to))return report('Logbook near capacity. Reserve room for a safe return.');
         boarding=ticket;
         try{launchJump(player,options);}
@@ -154,6 +162,8 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       player,key,portKey:portKey(),receipts:entries,tab,to,message,volatile:!storage,surfaceOnly,canBookOrbit:log.canBookOrbit,
       selectTab:show,leave:back,download,restore,reset,backup,recover,
       original:log.snapshot.expansion?()=>download(true):null,
+      generationOne:player.merchant?()=>change(()=>generationOneJournal(log.snapshot),
+        raw=>exportFile('Generation-I',raw,player,player.merchant.through),report):null,
       perform(action,next,destination){
         if(action.type==='flight'||action.type==='capitalFlight'||action.type==='jumpFlight'||action.type==='campaignFlight')return;
         change(()=>log.commit(ticket,action),r=>show(next,destination,r.text,action),reason=>show(tab,to,reason));
@@ -161,6 +171,7 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       patrol(scenario,difficulty){
         const ship=activeCapital(player);
         if(away||!active||busy||!capitalPort(player)||player.mission||!(ship?log.canBookOrbit:log.canStage))return;
+        if(booking)return booked();
         boarding=ticket;
         launchBattle({scenario,difficulty,career:player,seed:player.seed,world:player.world,hull:ship?.hull??'fighter'});
       },
@@ -168,6 +179,10 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
         if(away||activeCapital(player))return;
         if(!active||busy)return;
         if(!log.canDepart)return report('Logbook full. Export a copy before starting a new career.');
+        if(booking){
+          if(surfaceOnly)return show('merchant',booking.to,'Keep room for the return flight. Cancel your booking here.');
+          destination=booking.to;
+        }
         boarding=ticket;
         const ascension=player.version===3&&(!!player.berth||!surfaceOnly);
         launch('career',{player,to:destination,ascension,surfaceOnly,density,deposit,atmosphere:{handling,departure:'surface'}},player.seed);

@@ -1,0 +1,16 @@
+{
+  "run": 49569964810,
+  "job": 152632532062,
+  "jobName": "spectacle",
+  "commit": "3954ad9ab6e547ad514a469e9c52d56445ecd96d",
+  "tree": "f82364917cae626886cc3f6a86fcb612d60b843d",
+  "zipSha256": "41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7",
+  "conclusion": "failure",
+  "scope": "Hosted offline audio driver, before the polling correction",
+  "excerpt": [
+    "2026-12-15T15:01:19.5736728Z   File \"/home/runner/work/Free-Vector/Free-Vector/scripts/smoke_spectacle_audio.py\", line 270, in package",
+    "2026-12-15T15:01:19.5737052Z     page.wait_for_function(\"flightReport().tick>24&&spectacleSound().active\")",
+    "2026-12-15T15:01:19.5763271Z playwright._impl._errors.Error: Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'sha256-I3IFjXAkHd/SjIz6YcUs/zqoVJjDiLyth69D+AYsggI='\".",
+    "2026-12-15T15:01:19.5946972Z ##[error]Process completed with exit code 1."
+  ]
+}

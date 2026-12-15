@@ -1,6 +1,12 @@
 # The Universal Pilot · controller guide
 
-## First flight · v1.0.0 candidate
+## Merchant Network · v1.1.0
+
+From the first port tab use the shoulders to reach **Traders**. After joining, move focus to **Freight**, **Convoys**, **Compare**, **Supply** or **Receipts**. Confirm the selection. In a list move left or right to change the route or good. The confirmation shows the reserved value before you commit. Back out to leave the account alone. Centre the sticks and release held buttons after reconnecting.
+
+For an escort, bind thrust and boost to controls you can hold together. Apply both at launch, keep the outbound bearing through the two rings and dock. The [recorded run](MERCHANT-VOYAGE.md) gives the route. The [browser check](../evidence/fv-011/merchant-browser.json) uses synthetic standard-pad inputs, including reconnection during confirmation. Physical controllers still need a hands-on review.
+
+## First flight · v1.0.0
 
 From **Training academy**, move to **First flight guide** and confirm. Use the shoulders to change topic or move focus to a tab with the D-pad and confirm. Back returns to Training. During ordinary flight, pause and choose the same guide. Back returns to the paused flight. Choose **Resume** when ready. A career pause explains which checkpoint survives if you discard the flight.
 

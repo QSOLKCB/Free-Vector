@@ -20,6 +20,7 @@ import json
 from pathlib import Path
 
 from package_offline import ROOT, verify_archive
+from merchant_inputs import MERCHANT_MODULES
 from qualify_sovereignty import HARDWARE, fingerprint, reproduce
 from qualify_spectacle import (FOLDER as SPECTACLE, HISTORY as PREVIOUS_HISTORY,
                                MERGE as PARENT, PACKAGE as OLD_PACKAGE, REVIEW as PREVIOUS_REVIEW,
@@ -38,9 +39,9 @@ REPRODUCTION = '745f4dec377ac746537d394ead959e4ebf3f874eed1ed2c8f3a1276ec7642d7b
 HOSTED = 'cdac379eb11cc7c6c16c2af472ace02c2eda372b178063b2a04e00a406060b6c'
 BASELINE = '87c9c297a7a08d051bbbebb84247abcc17fe7e3f229819f234543eaa33b30820'
 HISTORY = '3175c0a7766996ef640dbcc38e0e42c6fe07260a3c8f340f96bbf7dc5ac22aa0'
-TOOLS = {'qualify_sovereignty.py', 'qualify_spectacle.py', 'verify_spectacle.py',
+TOOLS = {'smoke_spectacle_audio.py', 'qualify_sovereignty.py', 'qualify_spectacle.py', 'verify_spectacle.py',
          'package_offline.py', 'verify_evidence.py'}
-MODULES = {'main.js', 'view.js', 'capital-combat.js', 'capital-hulls.js', 'port-ui.js'}
+MODULES = MERCHANT_MODULES | {'main.js', 'view.js', 'capital-combat.js', 'capital-hulls.js', 'port-ui.js'}
 
 
 def check(ok, label):
@@ -104,7 +105,8 @@ def accepted_spectacle():
     check(sha(FOLDER/'baseline.json') == BASELINE and sha(foundation/'FV-008-Postmerge.json') == HOSTED,
           'changed decision or hosted observations')
     paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents
-             and ROOT/'evidence/fv-010' not in p.parents]
+             and ROOT/'evidence/fv-010' not in p.parents
+             and ROOT/'evidence/fv-011' not in p.parents]
     check(len(paths) == 1536 and fingerprint(paths) == HISTORY, 'changed historical evidence')
     review = read(foundation, 'FV-008-Review')
     replay = read(foundation, 'FV-008-Reproduction')

@@ -13,6 +13,7 @@ import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createDepthView } from './depth-view.js';
 import { orbitalView } from './orbit-view.js';
+import { merchantView } from './merchant-view.js';
 import { industryTrafficView } from './industry-traffic-view.js';
 import { prospectView } from './prospect-view.js';
 import { networkView } from './network-view.js';
@@ -164,7 +165,7 @@ export function createView(canvas) {
   let planet=PLANETS.pad,heading;
   const horizon=new T.Color(),skyTint=new T.Color();
   const sky=createSky(scene);
-  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation,network,prospect,industrial;
+  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation,network,prospect,industrial,merchants;
   const glow=glowMap();
   const deck=spectacleLayer(scene,renderer,glow,'surface',sun,fill);
   scene.add(ship.group);
@@ -312,6 +313,8 @@ export function createView(canvas) {
       outpost=station?orbitalView(scene,station,glow,planet):null;
       network?.dispose();
       network=station&&g.network?networkView(scene,g.network,glow,planet):null;
+      merchants?.dispose();
+      merchants=leg&&g.captain?.merchant&&g.network?merchantView(scene):null;
       industrial?.dispose();
       industrial=leg&&g.prospect?industryTrafficView(scene):null;
       prospect?.dispose();
@@ -421,6 +424,7 @@ export function createView(canvas) {
     port?.update(camera,flow);
     outpost?.update(camera,flow);
     network?.update(camera,flow,g);
+    merchants?.update(g,opts);
     industrial?.update(g);
     prospect?.update(camera,flow,opts,g);
     drones.forEach((m,i)=>{

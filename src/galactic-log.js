@@ -3,7 +3,7 @@
 // their own catalogue and reconstruct the state at each boundary before
 // interpreting any newer commands. No submitted checkpoint is trusted.
 import { SLOT as ORIGINAL, command, execute } from './pilot-log.js';
-import { SLOT as FLEET, journalSlot, reserve, reservedLandings, restoreFleet, fleetPrefix, sourceJournal as firstJournal } from './fleet-log.js';
+import { SLOT as FLEET, journalSlot, landingBytes, reservedLandings, restoreFleet, fleetPrefix, sourceJournal as firstJournal } from './fleet-log.js';
 import { newV3, promoteFleet } from './career.js';
 
 export const SLOT='fv.independent.v3';
@@ -33,21 +33,35 @@ export function sourceJournal(log){
   if(b.source===FLEET)return fleetPrefix(log,b.through);
   invalid();
 }
+// Both the active slot and the Generation I export replay the same v3 stream.
+// Rebuild the earlier checkpoint instead of deleting fields from today's pilot.
+async function replayThrough(saved,end){
+  const log=saved.expansion?await expand(sourceJournal(saved),saved.expansion.source):create(saved.id,saved.seed);
+  if(end<log.entries.length||end>saved.entries.length)invalid();
+  for(let i=log.entries.length;i<end;i++){
+    const {player,receipt}=execute(log,command(saved.entries[i].action));
+    if(JSON.stringify(receipt)!==JSON.stringify(saved.entries[i]))invalid();
+    log.entries.push(receipt);
+    log.player=player;
+  }
+  return log;
+}
+export async function generationOneJournal(log){
+  const m=log.player.merchant;
+  if(!m)return null;
+  if(log.format!==SLOT||m.version!==1||!Number.isSafeInteger(m.through)||
+     m.through!==log.entries.findIndex(e=>e.action.type==='merchantCharter'))invalid();
+  return JSON.stringify(await replayThrough(log,m.through));
+}
 export async function restoreGalactic(raw){
   if(typeof raw!=='string'||encoder.encode(raw).length>MAX_BYTES)invalid();
   try{
     const saved=JSON.parse(raw);
     if(saved.format===ORIGINAL||saved.format===FLEET)return await expand(raw,saved.format);
     if(saved.format!==SLOT||!Array.isArray(saved.entries)||saved.entries.length>MAX_ENTRIES)invalid();
-    const log=saved.expansion?await expand(sourceJournal(saved),saved.expansion.source):create(saved.id,saved.seed);
-    for(let i=log.entries.length;i<saved.entries.length;i++){
-      const {player,receipt}=execute(log,command(saved.entries[i].action));
-      if(JSON.stringify(receipt)!==JSON.stringify(saved.entries[i]))invalid();
-      log.entries.push(receipt);
-      log.player=player;
-    }
+    const log=await replayThrough(saved,saved.entries.length);
     const pending=reservedLandings(log.player);
-    if(pending&&(log.entries.length+pending>MAX_ENTRIES||encoder.encode(raw).length>MAX_BYTES-pending*reserve))invalid();
+    if(pending&&(log.entries.length+pending>MAX_ENTRIES||encoder.encode(raw).length>MAX_BYTES-pending*landingBytes(log.player)))invalid();
     if(JSON.stringify(log)!==raw)invalid();
     return log;
   }catch{invalid();}

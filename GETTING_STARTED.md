@@ -1,8 +1,8 @@
-# Free-Vector v1.0.0 · First flight
+# Free-Vector v1.1.0 · First flight
 
 ## Take off offline
 
-Extract **Free-Vector-v1.0.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v1.1.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
 
 ## Get airborne
 
@@ -12,6 +12,12 @@ Extract **Free-Vector-v1.0.0-Offline.zip** and open **Free-Vector/index.html** i
 4. For a persistent career choose **Independent Pilot**. Buy a unit of Machine Parts at Courier Deck, keep four spaces free and take Priority freight. Try Peaceful, launch and hold **W** straight through Meridian’s ring. Dock to bank the contract and sell your own unit at Market.
 
 **Save early.** Port transactions and successful docking write the log. A departure, waypoint or jump alone leaves the previous berth as your recovery point. Export through **Logbook** before moving the game or changing browsers. [The pilot’s guide](docs/PLAYER-GUIDE.md) covers upgrades, surveying, mining, transit and recovery. The [release checklist](docs/FINAL-QUALIFICATION.md) covers review and workstation tests.
+
+## Ride with a merchant
+
+In **Independent Pilot**, export your save, join the **Orbital Network** and open **Traders**. Choose **Join merchants** only on a career you want to extend. For a short trial with known cargo and prices, [start at Sawtooth Yards](docs/MERCHANT-VOYAGE.md) in a fresh profile.
+
+At a commercial station open **Freight**. Dispatch a convoy before booking your own load. Compare the destination shortage with the units already aboard. Fly **Peaceful** through both rings, dock, then open **Receipts** to see the receiving stock before and after each delivery. Conflicting jobs must be finished or cancelled before you book another. **Logbook → Export Generation I** saves the last checkpoint before you joined.
 
 ## Measure a flight
 
@@ -183,21 +189,24 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v1.0.0-Offline.zip
+ZIP=dist/Free-Vector-v1.1.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v1.0.0-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v1.0.0-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-010/Free-Vector-v1.0.0-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v1.1.0-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v1.1.0-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-011/Free-Vector-v1.1.0-Offline.zip.sha256)
 uv run --no-project python scripts/generation_history.py | cmp - evidence/fv-010/history.json
-uv run --no-project python scripts/release_audit.py "$ZIP" | cmp - evidence/fv-010/audit.json
+uv run --no-project python scripts/release_audit.py "$ZIP" | cmp - evidence/fv-011/audit.json
+for run in merchant-corpus merchant-actors merchant-migrations merchant-voyage; do
+  bun "scripts/$run.js" | cmp - "evidence/fv-011/$run.json"
+done
 bun scripts/release-professions.js | cmp - evidence/fv-010/professions.json
 bun scripts/grand-voyage.js --check evidence/fv-010/grand-voyage
 bun scripts/spectacle-traces.js > dist/spectacle-traces.json
 bun scripts/observatory-replay.js | cmp - evidence/fv-009/reference.json
 bun scripts/observatory-lifecycles.js | cmp - evidence/fv-009/lifecycles.json
-uv run --no-project python scripts/qualify_release.py "$ZIP" > dist/release-qualification.json
-cmp dist/release-qualification.json evidence/fv-010/qualification.json
+uv run --no-project python scripts/qualify_merchant.py "$ZIP" > dist/merchant-qualification.json
+cmp dist/merchant-qualification.json evidence/fv-011/qualification.json
 bun scripts/sovereign-migration.js > dist/migration.json
 cmp dist/migration.json evidence/fv-007/migration.json
 bun scripts/sovereign-flight-matrix.js > dist/tactical-flight.json
@@ -282,11 +291,11 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v1.0.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v1.1.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/qualify_release.py "$ZIP" --reproduce dist/FV-010-Reproduction.json
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-010-Review.json
+uv run --no-project python scripts/qualify_merchant.py "$ZIP" --reproduce dist/FV-011-Reproduction.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-011-Review.json
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
@@ -311,10 +320,11 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and legacy audio checks exercise source modules. The Spectacle audio check combines a browser mixer test with the packaged settings, mute and pause controls. Its optional WAV is a local stereo demonstration. The other smoke tests run the extracted game with browser networking disabled and SwiftShader rendering. Use fresh output paths for new measurements.
 
 ```bash
-ZIP=dist/Free-Vector-v1.0.0-Offline.zip
+ZIP=dist/Free-Vector-v1.1.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_merchant.py "$ZIP" --chromium "$CHROME" --out dist/checks/merchant-browser.json --screens dist/checks/desk
 "${pilot[@]}" scripts/smoke_first_flight.py "$ZIP" --chromium "$CHROME" --out dist/checks/first-flight.json
 "${pilot[@]}" scripts/smoke_release_profiles.py "$ZIP" --chromium "$CHROME" --out dist/checks/profiles.json
 "${pilot[@]}" scripts/smoke_observatory.py "$ZIP" --chromium "$CHROME" --out dist/checks/observatory

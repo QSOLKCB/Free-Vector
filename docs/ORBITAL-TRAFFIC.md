@@ -1,5 +1,9 @@
 # Traffic on the orbital network
 
+Choose the service you want to follow. [Bonded shipments](#bonded-shipments) carry reserved goods. The original passing services below remain available with or without the Merchant Network charter.
+
+## Generation I passing services
+
 On a chartered Independent Pilot flight, leave the relay for a commercial berth. Look just below the lane. Most crews fly about 320 m beneath it and 120 m to starboard of their route. If you follow the lane at speed, you'll overtake the haulers. To fly escort, leave the lane and match their 200 m/s cruise.
 
 **Listen for a mayday.** The Cutters fly rust-red, hooked Shrikes. A raider may go after a real passing ship while its wingman intercepts you. Skua escorts and customs patrols can fight without you. The Veil fly forked, violet Jackals. Look for them in the belt. Hauling three or more lots, including sealed cargo, draws more Veil intercepts on alternate combat dispatches. This affects the kind of encounter within the existing budget.
@@ -30,3 +34,32 @@ The [deterministic receipt](../evidence/fv-006b/traffic.json) records a new capt
 A separate branch from the saved Meridian berth flew for 72,000 simulation ticks, ten simulated minutes. It recorded 40 commercial crews, seven arrivals and two losses. At peak, four enemies and eight allies were active, including at most two merchants. The branch remained airborne and settled nothing.
 
 The [cost receipt](../evidence/fv-006b/traffic-cost.json) samples that branch every 7,200 ticks in Bun, without a renderer. The mean measured step was 0.203 ms. The harness also records step plus checks, retained JavaScript heap after forced collection, and process RSS. RSS ranged from 103.2 to 114.3 MB, including the independent observer retaining 117 actor references by the end. Timings and memory use depend on the host and concurrent workloads. This bounded run does not establish long-duration endurance, frame rate, human enjoyment or physical hardware qualification.
+
+## Bonded shipments
+
+**Optional since FV-011.** At a commercial orbital berth, open **Traders → Join merchants**. Use **Convoys** to match the shipment ID on your instruments to the cargo, carrier and destination. For a reproducible first trip see [Eight parts for Meridian](MERCHANT-VOYAGE.md).
+
+1. Choose an outbound packet. If none is scheduled, check **Freight → Dispatch local convoy**. The supplier needs actual stock and the buyer needs enough funds. A dispatch reserves both even if you stay at port.
+2. Under **Freight** book **Convoy escort** or **Emergency escort**. The latter faces a scheduled failure even in Peaceful. You can also follow without booking, but only a booked watch can prevent a loss or earn the escort fee.
+3. Launch towards the partner station. In the Kestrel or Excavator hold **W** and **Left Shift** straight ahead from launch. Fly through both lane rings in one uninterrupted run. Leave the throttle up through the exit. This watch requires formation flying, so ignore the earlier advice about slowing to 200 m/s.
+4. Look for **Escort confirmed** and fly through the receiving aperture. Docking at the destination earns your fee. A successful watch followed by a return to the origin protects the packet but forfeits the fee. Breaking formation can leave a threatened shipment lost even if you dock safely.
+5. Open **Traders → Receipts** at port. A mooring or a burst of debris in flight is provisional. Only a successful flight settlement changes the commercial day. Closing or abandoning the sortie retains the last successful checkpoint. A recoverable lot, when available, appears in a separate depot recovery offer.
+
+### What carries across a handoff
+
+The two commercial stations in each of seven orbital networks share an 11.2 km route. Up to two bonded packets can appear locally, one per direction. Each has two pilot drones that carry no stock. The packet follows a fixed path offset inside the lane. It reaches the entry at tick 428, the exit at 1,358 and the station service plane at 1,790. Its position can be reconstructed directly at any flight tick. Outside 7.2 km of the pilot or below 16 km pilot altitude the projection disappears. A return to scope draws the same shipment.
+
+The watch records the pilot's actual swept ring intersections, within 1 km of the packet at each ring and before the hazard at tick 1,516. The receipt checks the assigned shipment, station pair, ring geometry and reachable timing. These two samples cannot reconstruct every steering input. Live lane events detect an early release. A local packet is a projected service with a declared hazard. It adds no collision body, combat target or collectible wreck. Leaving the camera off, pausing or reloading a view cannot issue another payment.
+
+With the jump charter and a matching funded interstellar lot, watch for a Longhaul between Reach and Lyra or a regular Titan between Lyra and Veil. The service is already outbound at launch. It must cross its own authorised gate aperture. The stationary frame map carries its offset, velocity and attitude across the 180-tick transit. A fast pilot can see the carrier still approaching the rendezvous. A slow pilot meets it holding there. The existing arrival defence window and combat receipts still determine losses.
+
+A surviving carrier crosses the destination service plane on its scheduled approach. If the pilot docks first, the same final swept crossing is evaluated off screen at settlement. A cancelled approach or rejected pilot crossing cannot settle by itself. Remote deliveries use the commercial scheduler. No distant spacecraft is integrated continuously between visits.
+
+### Reproduce the merchant checks
+
+```sh
+bun test tests/merchant-traffic.test.js tests/merchant-voyage.test.js
+bun scripts/merchant-actors.js | cmp - evidence/fv-011/merchant-actors.json
+```
+
+The [actor receipt](../evidence/fv-011/merchant-actors.json) covers 1,000 projection and disposal histories, fourteen directed local routes and four directed gate passages. It compares pilot receipts with the same inputs without the extension. Times above use the 120 Hz simulation clock. They establish no wall-clock frame rate, physical controller result or hardware endurance claim.

@@ -6,9 +6,9 @@ cd "$(git rev-parse --show-toplevel)"
 if [ "$#" != 1 ]; then echo "Usage: bash scripts/qualify-workstation.sh NEW_OUTPUT_DIRECTORY" >&2; exit 2; fi
 candidate=$(git rev-parse HEAD)
 tree=$(git rev-parse 'HEAD^{tree}')
-baseline=76b28a68b0c6bb62738dfc26a977b7717ff7b161
+baseline=2c226188683303fa7d86080ca02f98daf197af2c
 test -z "$(git status --porcelain)" || { echo "Use a clean checkout" >&2; exit 2; }
-test "$(git rev-parse "$baseline^{tree}")" = 5c2c3716eab14a6c41c7c22cfc60788336797c58
+test "$(git rev-parse "$baseline^{tree}")" = da6140f86050fb8b841da8fa79d35d38532e934a
 test "$(bun --version)" = 1.4.5 || { echo "Use the reviewed Bun 1.4.5 build" >&2; exit 2; }
 browser=${CHROME:-$(command -v google-chrome || command -v chromium || command -v chromium-browser || true)}
 test -x "$browser" || { echo "Set CHROME to a desktop Chromium executable" >&2; exit 2; }
@@ -22,9 +22,9 @@ echo "INCOMPLETE" > "$out/STATUS"
 printf '%s %s\n' "$candidate" "$tree" | tee "$out/source.txt"
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
-archive=Free-Vector-v1.0.0-Offline.zip
+archive=Free-Vector-v1.1.0-Offline.zip
 game="$out/$archive"
-base="$tmp/dist/Free-Vector-v0.9.0-Offline.zip"
+base="$tmp/dist/Free-Vector-v1.0.0-Offline.zip"
 (
   "${py[@]}" scripts/verify_vendor.py
   bun test
@@ -32,14 +32,14 @@ base="$tmp/dist/Free-Vector-v0.9.0-Offline.zip"
   "${py[@]}" -m unittest discover -s tests -p 'test_*.py'
   "${py[@]}" scripts/package_offline.py --output "$out"
   "${py[@]}" scripts/package_offline.py --verify "$game"
-  cmp "evidence/fv-010/$archive.sha256" "$game.sha256"
+  cmp "evidence/fv-011/$archive.sha256" "$game.sha256"
   (cd "$out" && sha256sum -c "$archive.sha256")
-  "${py[@]}" scripts/qualify_release.py "$game" --reproduce "$out/FV-010-Reproduction.json"
-  "${py[@]}" scripts/verify_evidence.py "$game" --extended --receipt "$out/FV-010-Review.json"
+  "${py[@]}" scripts/qualify_merchant.py "$game" --reproduce "$out/FV-011-Reproduction.json"
+  "${py[@]}" scripts/verify_evidence.py "$game" --extended --receipt "$out/FV-011-Review.json"
   git archive "$baseline" -- src vendor/three scripts/package_offline.py scripts/verify_vendor.py \
     package.json index.html style.css LICENSE OFFLINE-GAMES-NOTICE.txt | tar -xf - -C "$tmp"
   (cd "$tmp" && "${py[@]}" scripts/package_offline.py)
-  printf '8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05  %s\n' "$base" | sha256sum -c -
+  printf '9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe  %s\n' "$base" | sha256sum -c -
   "${pilot[@]}" scripts/smoke_observatory.py "$game" --out "$out/smoke" --chromium "$browser"
   "${pilot[@]}" scripts/smoke_observatory_voyage.py "$game" --out "$out/voyage.json" --chromium "$browser"
   test "$(git rev-parse HEAD)" = "$candidate"
@@ -47,7 +47,7 @@ base="$tmp/dist/Free-Vector-v0.9.0-Offline.zip"
   "${pilot[@]}" scripts/observatory.py run "$game" --out "$out/measurements" \
     --chromium "$browser" --mode dedicated --expect-gpu "$model" --baseline "$base" --suite full
   "${py[@]}" scripts/verify_workstation.py "$out/measurements" --zip "$game" \
-    --expect-gpu "$model" --out "$out/FV-010-Workstation.json"
+    --expect-gpu "$model" --out "$out/FV-011-Workstation.json"
   (cd "$out/measurements" && sha256sum -c SHA256SUMS)
   test "$(git rev-parse HEAD)" = "$candidate"
   test -z "$(git status --porcelain)"

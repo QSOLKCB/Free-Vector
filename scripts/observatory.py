@@ -227,7 +227,7 @@ def start(options):
         check_job(job, host)
     if any(job["build"] == RELEASE.builds[0] for job in jobs):
         require(options.baseline and verify_archive(options.baseline) == BASELINE["zipSha256"],
-                "Provide exact FV-009 offline archive and sidecar with --baseline")
+                "Provide exact FV-010 offline archive and sidecar with --baseline")
     run = dict(schema=SCHEMA, source=source(options.zip, options.development), host=host,
                jobs=jobs, complete=False, started=datetime.now(timezone.utc).isoformat())
     folder = options.out

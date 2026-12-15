@@ -8,12 +8,18 @@ import { upgradePilot } from './fleet-ledger.js';
 export const SLOT='fv.independent.v2';
 export const MAX_BYTES=2400000, MAX_ENTRIES=7200;
 export const reserve=24000;
+// Room for a full 33-receipt day, manifests and caches as well as the
+// original landing record. Existing pre-charter journals retain their bound.
+export const landingBytes=p=>p.merchant?65536:reserve;
 // Keep room to board the retained fighter and descend, or settle a booked
 // delivery and descend. Capital command never overlaps a booked delivery.
 // An industrial pledge can overlap either activity. Its buyer's escrow
 // must still be releasable once regular port service becomes available.
 // A sealed chapter must retain a slot for its pending owner decision.
-const cancellation=p=>Number(!!p.industry?.contract)+Number(p.sovereignty?.evidence.at(-1)?.state==='sealed');
+// Even when the journal is almost full, a booked merchant can still unwind
+// the shipment without using another commercial day.
+const cancellation=p=>Number(!!p.industry?.contract)+Number(p.sovereignty?.evidence.at(-1)?.state==='sealed')+
+  Number(!!p.merchant?.job);
 // Preserve one free return per remaining gate, including Veil via Lyra.
 // Allow cancellation even if a booking was made on the final free entry.
 const returnLegs=id=>id==='veil'?2:id==='lyra'?1:0;
@@ -125,7 +131,7 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
   function write(log){
     const value=JSON.stringify(log);
     const pending=reservedLandings(log.player);
-    if(pending&&(log.entries.length+pending>MAX_ENTRIES||bytes(value)>MAX_BYTES-pending*reserve))
+    if(pending&&(log.entries.length+pending>MAX_ENTRIES||bytes(value)>MAX_BYTES-pending*landingBytes(log.player)))
       throw Error(log.player.industry?.contract?
         'Space reserved for docking and your supply contract. Return to port and settle or cancel the order.':
         'Space reserved for the final docking receipt. Land on the surface or export your logbook.');
@@ -139,19 +145,22 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
   }
   function hasRoom(receipts){
     const needed=receipts+cancellation(current.player);
-    return current.entries.length+needed<=MAX_ENTRIES&&bytes(raw)<=MAX_BYTES-needed*reserve;
+    return current.entries.length+needed<=MAX_ENTRIES&&bytes(raw)<=MAX_BYTES-needed*landingBytes(current.player);
   }
   return {
     get snapshot(){return current;},
     get raw(){return raw??legacy;},
     get canDepart(){return hasRoom(1);},
     // Reserve both the orbital arrival and a subsequent surface landing.
-    get canStage(){return hasRoom(2);},
+    // A booked flight always closes that booking, even on a return to
+    // origin. Its receipt uses the cancellation slot already in hasRoom.
+    // All independent obligations and the surface slot remain reserved.
+    get canStage(){return hasRoom(current.player.merchant?.job?1:2);},
     // A full analogue tape can encode 21,600 distinct ticks. Reserve that
     // proof, one follow-up decision and every outstanding route home.
     get canCampaign(){
       const needed=reservedLandings(current.player)+2;
-      return current.entries.length+needed<=MAX_ENTRIES&&bytes(raw)+310000+needed*reserve<=MAX_BYTES;
+      return current.entries.length+needed<=MAX_ENTRIES&&bytes(raw)+310000+needed*landingBytes(current.player)<=MAX_BYTES;
     },
     get canBookOrbit(){return hasRoom(3);},
     canJump(to,booking=false){

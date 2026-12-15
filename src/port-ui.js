@@ -6,6 +6,7 @@ import {capitalYard} from './capital-yard.js';
 import {SYSTEMS} from './stellar.js';
 import {campaignBoard} from './sovereign-board.js';
 import {jumpPanel,bindJump} from './jump-desk.js';
+import {merchantPanel, merchantNav, merchantBrief, merchantArrival} from './merchant-desk.js';
 import {industryPanel, industryCargo} from './industry-panel.js';
 import {HULLS as CAPITAL} from './capital-hulls.js';
 import { WORLDS } from './worlds.js';
@@ -250,7 +251,7 @@ function chart(p,to,systemWorld,surfaceOnly=false) {
 
 export function showPort(root,{
   player:p, tab='overview', to, message='', busy=false, volatile=false, surfaceOnly=false, canBookOrbit=true,
-  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N', key,
+  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, generationOne, restore, reset, backup, recover, receipts=[], portKey='N', key,
 }) {
   const world=WORLDS[p.world], relay=stationFor(world.id), orbit=!!p.berth;
   const layout=p.network&&networkFor(p.world,p.seed), from=departure(p), service=atRelay(p);
@@ -265,7 +266,8 @@ export function showPort(root,{
     ...(capitalPort(p)?duty:{}),
     ...(service?{}:{industry:['Industry','M3 19h18M4 16l1-9 6-4 8 3 2 8-6 2H4ZM5 7l8 3 6-4M13 10l2 6']})}:base;
   const dockTabs=transitOnly?{...atlas,log:TABS.log}:layout?{...local,...atlas}:local;
-  const tabs={...dockTabs,campaign:['Campaign','M4 3h16v18l-8-5-8 5ZM7 8h10M7 12h6']};
+  const traders=layout?{merchant:['Traders','M3 7h12v10H3zM15 10h4l3 4v3h-7M7 7v10M11 7v10']}:{};
+  const tabs={...dockTabs,...traders,campaign:['Campaign','M4 3h16v18l-8-5-8 5ZM7 8h10M7 12h6']};
   if(!Object.hasOwn(tabs,tab))tab=transitOnly?'jump':heavy?'fleet':'overview';
   const tradePorts=layout?exchanges(world.id):[];
   const ports=world.ports.map(id=>STATIONS[id]).concat(tradePorts);
@@ -275,7 +277,8 @@ export function showPort(root,{
   const destinations=markets.filter(s=>!surfaceOnly||!NETWORK_PORTS[s.id]);
   to??=orbit?(here.partner??tradePorts[0]?.id??world.hub):'outpost';
   const canRelay=!surfaceOnly&&!service&&!job;
-  to=job?.to??((canRelay&&to==='orbit')||destinations.some(s=>s.id===to)?to:destinations[0].id);
+  const booking=p.merchant?.job;
+  to=booking?.to??job?.to??((canRelay&&to==='orbit')||destinations.some(s=>s.id===to)?to:destinations[0].id);
   const climbing=to==='orbit'||!!NETWORK_PORTS[to];
   const prefs=preferences.get(root)??{density:'frontier',handling:'fv004',qty:'1'};
   // A survey marker belongs to one launch ticket. Replacing the captain
@@ -302,8 +305,8 @@ export function showPort(root,{
   function destination(){
     const choices=destinations.map(s=>[s.id,(NETWORK_PORTS[s.id]?'Orbit · ':'')+s.name+' · '+span(here,s)]);
     if(canRelay)choices.push(['orbit','Orbit · '+relay.name+' · '+span(here,relay)]);
-    return select('destination',job?'Contract destination':'First bearing · '+text(portKey)+' cycles ports in flight',
-      choices,to,!!job);
+    return select('destination',job||booking?'Contract destination':'First bearing · '+text(portKey)+' cycles ports in flight',
+      choices,to,!!(job||booking));
   }
 
   function services(){
@@ -336,6 +339,7 @@ export function showPort(root,{
     for(const [id,n] of Object.entries(p.cargo))if(n)cargo+=`<span>${COMMODITIES[id].name} × ${n}</span>`;
     if(p.industry)cargo+=industryCargo(p);
     if(job?.qty)cargo+=`<span class="pd-sun">${COMMODITIES[job.good].name} × ${job.qty} · sealed</span>`;
+    if(booking?.qty&&booking.kind!=='refinery')cargo+=`<span class="pd-sun">${COMMODITIES[booking.good].name} × ${booking.qty} · sealed</span>`;
     return `<div class="pd-overview">
       <div class="pd-plot">
         ${preview(world,orbit?'Orbital berth':'Launch world')}
@@ -351,7 +355,7 @@ export function showPort(root,{
           ${select('density','Encounters',[['peaceful','Peaceful'],['frontier','Frontier'],['hostile','Hostile'],['warzone','Warzone']],prefs.density)}
           ${select('handling','Handling',[['fv004','FV-004 · fixed'],['classic-v1','Classic Atmospheric']],prefs.handling)}
         </div>
-        ${service?services():job?`<div class="pd-call"><b class="pd-label">${job.kind} · booked · ${credits(job.reward)}</b>
+        ${booking?merchantBrief(booking,text,button,()=>selectTab('merchant',to)):service?services():job?`<div class="pd-call"><b class="pd-label">${job.kind} · booked · ${credits(job.reward)}</b>
           <strong>${job.name}</strong><p>${job.description} ${job.kind==='patrol'?'Includes a hostile even in Peaceful.':''}</p></div>`:
         NETWORK_PORTS[to]?`<div class="pd-call">
           <b class="pd-label">${next.family} · ${FACTIONS[next.faction].name}</b>
@@ -428,8 +432,11 @@ export function showPort(root,{
 
   function contracts() {
     const list=job?[job]:board;
-    if(!list.length)return '<p>No funded jobs here. Trade with the station or try another port.</p>';
-    return `<div class="pd-row pd-title"><strong>${job?'Active contract':'Local contracts'}</strong>
+    if(booking)return merchantBrief(booking,text,button,()=>selectTab('merchant',to));
+    const link=tabs.merchant?`<div class="pd-row"><p>Funded orbital freight and convoy protection</p>
+      ${button('traders','Traders →',()=>selectTab('merchant',to))}</div>`:'';
+    if(!list.length)return link+'<p>No funded jobs here. Trade with the station or try another port.</p>';
+    return `${link}<div class="pd-row pd-title"><strong>${job?'Active contract':'Local contracts'}</strong>
       <span>${job?'The route is reserved until delivery or cancellation.':'One assignment per flight. Payment follows docking.'}</span></div>
       <div class="pd-grid">${list.map((j,i)=>{
         const take={type:'accept',id:j.id}, reason=!job&&(orbit&&!canBookOrbit?
@@ -507,7 +514,7 @@ export function showPort(root,{
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
       ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
-      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
           <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Markets visited',p.visited.length+' / '+Object.keys(p.markets).length)}</div>
@@ -532,7 +539,8 @@ export function showPort(root,{
   const jumpSection=()=>jumpPanel({root,p,prefs,to,button,select,selectTab,perform,jump,canJump,
     canLaunch:!surfaceOnly,metric,text});
   const campaign=()=>campaignBoard({p,root,prefs,to,button,selectTab,perform,sortie,canCampaign,text,key,message,receipts});
-  const sections={campaign,jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
+  const merchant=()=>merchantPanel({p,prefs,root,to,button,select,selectTab,perform,text,metric,tabs,canBookOrbit,surfaceOnly});
+  const sections={merchant,campaign,jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
     orbit:()=>orbitPanel({p,prefs,to,button,select,selectTab,metric,surfaceOnly})};
   if(tab!=='campaign')delete prefs.caseView;
   if(tab!=='orbit')delete prefs.focus;
@@ -540,12 +548,14 @@ export function showPort(root,{
   if(tab!=='outfit')delete prefs.item;
   if(tab!=='intel')delete prefs.source;
   if(tab!=='market')delete prefs.compare;
+  if(tab!=='merchant')delete prefs.merchantLane;
   const byId=id=>root.querySelector('#port-'+id);
   const go=id=>!busy&&selectTab(tab,id);
   const scroll=root.scrollTop, rosterTop=byId('tab-'+tab)?.hasAttribute('aria-current')?byId('roster')?.scrollTop:0;
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
+    merchant:'Merchant Network · Dock to advance commercial time. Inspect funded routes, cargo and receipts.',
     campaign:'Optional campaign · Save each operation on extraction. Keep trading between assignments.',
     jump:'Plot a route • Fly through the gate • Dock at the far station to save.',
     industry:'Explore without a flight contract. Dock to record extraction and keep your haul. Loose ore is lost on landing.',
@@ -563,6 +573,7 @@ export function showPort(root,{
   if(!p.rev&&from==='pad')
     tips.overview='First job? Choose Contracts → Priority freight, or fly freely. Cross a service ring to save. Campaign is optional.';
   root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
+    ${tabs.merchant?merchantNav:''}
     <div class="pd-mast">
       <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${remote?current.name:FACTIONS[STATIONS[p.station].faction].name}</b><h2>${remote?current.station.name:here.name} <span>/ ${remote?current.body:world.name}</span></h2></div>
       <div class="pd-row pd-stats">
@@ -579,6 +590,7 @@ export function showPort(root,{
     </div>
     <div class="pd-body">
       <div role="status" id="port-message">${volatile?'<b class="pd-sun">Session only · Export a backup in Logbook. </b>':''}${text(message||tips[tab]||'')}${landing?' · '+landing:''}
+        ${p.merchant&&message===lastReceipt?.text?merchantArrival(p,lastReceipt,text):''}
         <span class="pd-controls">D-pad ↑ ↓ Focus · ← → Adjust · Shoulders switch tabs · Confirm once per order</span></div>
       ${sections[tab]()}
     </div>
@@ -602,7 +614,7 @@ export function showPort(root,{
       prefs.world=orb.dataset.destination;
       go(to);
     };
-    for(const key of ['density','handling','qty','source','world','focus','deposit','lots','buyer'])if(byId(key))byId(key).onchange=e=>{
+    for(const key of ['density','handling','qty','source','world','focus','deposit','lots','buyer','merchantLane','merchantGood','merchantWork'])if(byId(key))byId(key).onchange=e=>{
       prefs[key]=e.target.value;
       if(key!=='density'&&key!=='handling')go(to);
     };
@@ -617,7 +629,7 @@ export function showPort(root,{
     const focus=last&&!last.disabled&&(!last.dataset.tab||tab===last.dataset.tab)?last:byId('tab-'+tab);
     focus.focus({preventScroll:true});
     root.scrollTop=prev&&focus===last?scroll:0;
-    if((tab==='industry'||tab==='jump'||tab==='campaign')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
+    if((tab==='industry'||tab==='jump'||tab==='campaign'||tab==='merchant')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
   } else {
     for(const el of root.querySelectorAll('select'))el.disabled=true;
   }

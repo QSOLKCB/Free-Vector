@@ -10,6 +10,7 @@ import { capitalFields, capitalOrder, capitalWorth, checkCapital } from './capit
 import { checkIndustry, industrialDay, industrialWorth, industryFields, industryOrder, settleMining } from './industry.js';
 import {campaignFields,campaignOrder,observeCampaign} from './sovereignty.js';
 import { checkJump, jumpDay, jumpFields, jumpOrder } from './jump-ledger.js';
+import { merchantFields, merchantOrder, merchantGuard, merchantAdvance, merchantPassage, checkMerchant } from './merchant.js';
 import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { STATIONS, WORLDS } from './worlds.js';
@@ -63,6 +64,8 @@ const stock=p=>p.version>=2?KITS:GEAR;
 export const cargoUsed = p => Object.values(p.cargo).reduce((s, n) => s + n, 0) +
   (p.industry?Object.values(p.industry.hold).reduce((s,n)=>s+n,0):0) +
   (p.mission?.kind === 'courier' ? p.mission.qty : 0) +
+  // A refinery pledge reserves material already counted in the industrial hold.
+  (p.merchant?.job?.kind==='refinery' ? 0 : p.merchant?.job?.qty ?? 0) +
   (p.capital?.active ? 0 : p.jump?.contract?.qty ?? 0);
 export const cargoFree = p => (p.version>=2?fitStats(p):frame(p)).cargo - cargoUsed(p);
 export const equipmentValue = p => p.equipment.reduce((s, id) => s + stock(p)[id].price, 0);
@@ -163,6 +166,7 @@ function marketDay(p,convoyLoss=null) {
     dispatch(good,from,to,['freight:v1', p.seed, p.day, good].join('/'));
   }
   if(p.version===3)advanceNetwork(p,dispatch);
+  if(p.jump&&p.merchant)merchantPassage(p,convoyLoss);
   if(p.jump)jumpDay(p,convoyLoss);
 }
 
@@ -442,6 +446,7 @@ function charge(p, cost) {
 }
 
 function apply(p, action) {
+  if(validId(merchantFields,action.type))return merchantOrder(p,action,check);
   if(validId(jumpFields,action.type))return jumpOrder(p,action,check,marketDay);
   check(!p.jump?.deployment&&!p.jump?.contract,'Return to Sawtooth and close any interstellar booking first.');
   if(validId(capitalFields,action.type)){
@@ -519,18 +524,32 @@ export function transact(player, action) {
     const industrial=player.version===3&&validId(industryFields,action?.type);
     const jump=player.version===3&&validId(jumpFields,action?.type);
     const campaign=player.version===3&&validId(campaignFields,action?.type);
-    check(action && (order||capital||industrial||jump||campaign||validId(fields, action.type)), 'Unknown command.');
-    const keys = campaign?campaignFields[action.type]:order?['id']:capital?capitalFields[action.type]:
+    const merchant=player.version===3&&validId(merchantFields,action?.type);
+    check(action && (order||capital||industrial||jump||campaign||merchant||validId(fields, action.type)), 'Unknown command.');
+    const keys = merchant?merchantFields[action.type]:campaign?campaignFields[action.type]:order?['id']:capital?capitalFields[action.type]:
       industrial?industryFields[action.type]:jump?jumpFields[action.type]:fields[action.type].slice();
     if (action.type === 'flight') {
       if(player.industry&&Object.hasOwn(action,'mining'))keys.push('mining');
       if(player.version===3&&Object.hasOwn(action,'outpost'))keys.push('outpost');
+      if(player.merchant?.job?.kind==='escort'&&Object.hasOwn(action,'guard')){
+        const proof=action.guard;
+        check(proof&&typeof proof==='object'&&!Array.isArray(proof)&&Object.keys(proof).length===3&&
+          ['shipment','entry','exit'].every(k=>Object.hasOwn(proof,k)),'Invalid convoy evidence.');
+        keys.push('guard');
+      }
       for (const key of ['returned', 'events']) if (Object.hasOwn(action, key)) keys.push(key);
     }
     check(Object.keys(action).length === keys.length + 1 && Object.hasOwn(action, 'type') &&
       keys.every(key => Object.hasOwn(action, key)), 'Unexpected command fields.');
+    if(player.merchant)merchantGuard(player,action,check);
     const draft = structuredClone(player);
-    const text = campaign?campaignOrder(draft,action,check):apply(draft, action);
+    let text = campaign?campaignOrder(draft,action,check):apply(draft, action);
+    // Only the existing settlement clock can admit a new merchant day.
+    if(player.merchant&&draft.day===player.day+1){
+      const summary=merchantAdvance(player,draft,action,check);
+      if(summary)text+=' '+summary;
+    }
+    if(draft.merchant&&action.type==='jumpCharter')draft.merchant.jumpRev=player.rev+1;
     if(!campaign&&draft.sovereignty)observeCampaign(player,draft,action);
     draft.rev++;
     if(fleet){
@@ -538,6 +557,7 @@ export function transact(player, action) {
       if(draft.capital)checkCapital(draft,check);
       if(draft.industry)checkIndustry(draft,check);
       if(draft.jump)checkJump(draft,check);
+      if(draft.merchant)checkMerchant(draft,check);
       check(cargoFree(draft)>=0,'Not enough hold space for cargo and sealed freight.');
       draft.peakWorth=Math.max(player.peakWorth,netWorth(draft));
       check(count(draft.peakWorth),'Invalid career high-water mark.');

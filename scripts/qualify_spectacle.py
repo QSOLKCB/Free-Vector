@@ -41,7 +41,7 @@ RUNTIME = 'f872b7f8b288c292d78bec596093314c0f429900a3598d45c86e4acffaa37322'
 # live runtime input for FV-009 and authenticates the entire v18 manifest.
 SPECTACLE_RUNTIME = '7e94c9978cd0bbd400500a1fc999804b458edbc3092f79c6e4f43541b3030446'
 TOOLS = UPDATED | {'qualify_sovereignty.py'}
-VIEWS = {'career-desk.js', 'sovereign-view.js', 'port-ui.js'}
+VIEWS = {'career-desk.js', 'sovereign-view.js', 'port-ui.js', 'career.js', 'galactic-log.js'}
 
 
 def check(ok, label):
@@ -92,7 +92,8 @@ def accepted_campaign():
           'changed decision or hosted observations')
     paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents
              and ROOT/'evidence/fv-009' not in p.parents
-             and ROOT/'evidence/fv-010' not in p.parents]
+             and ROOT/'evidence/fv-010' not in p.parents
+             and ROOT/'evidence/fv-011' not in p.parents]
     check(len(paths) == 1438 and fingerprint(paths) == HISTORY, 'changed historical evidence')
 
     review = read(foundation, 'FV-007-Review')

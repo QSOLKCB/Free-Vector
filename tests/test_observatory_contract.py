@@ -17,7 +17,7 @@ import observatory
 from observatory_contract import (ENDURANCE, REPORTS, SEED, SIZE, TIERS, WORKLOADS, aggregates,
                                   case, check_host, check_job, check_renderer, config, dimensions,
                                   encode, metrics, schedule, sha, verify_trial, write)
-from observatory_contract import (ARCHIVE, BASELINE, RELEASE, ROOT, SPECTACLE, TAPES, edition, input_hash,
+from observatory_contract import (ARCHIVE, BASELINE, GENERATION_I, OBSERVATORY, RELEASE, ROOT, SPECTACLE, TAPES, edition, input_hash,
                                   verify_legacy, verify_trace)
 from observatory_controller import supports
 
@@ -77,11 +77,16 @@ class ObservatoryTest(unittest.TestCase):
         old = schedule(args, ARCHIVE)
         self.assertEqual([j["build"] for j in old[:8] if j["id"] == "living"],
                          ["FV-008", "FV-009", "FV-009", "FV-008"])
+        previous_jobs = schedule(args, GENERATION_I)
+        self.assertEqual([j["build"] for j in previous_jobs[:8] if j["id"] == "living"],
+                         ["FV-009", "FV-010", "FV-010", "FV-009"])
         jobs = schedule(args)
         self.assertEqual(len(jobs), 56 * 3 + 4 * 3 + 4)
         self.assertEqual([j["build"] for j in jobs[:8] if j["id"] == "living"],
-                         ["FV-009", "FV-010", "FV-010", "FV-009"])
-        for previous, current in zip(old, jobs, strict=True):
+                         ["FV-010", "FV-011", "FV-011", "FV-010"])
+        for previous, prior, current in zip(old, previous_jobs, jobs, strict=True):
+            check_job(prior, DEVICE, GENERATION_I)
+            self.assertEqual(dict(prior, build=current["build"]), current)
             check_job(previous, DEVICE, ARCHIVE)
             self.assertEqual(dict(previous, build=current["build"]), current)
         self.assertEqual([j["seconds"] for j in jobs[-4:]], [1200, 1800, 1800, 3600])
@@ -98,7 +103,7 @@ class ObservatoryTest(unittest.TestCase):
         records = ROOT / "evidence/fv-009/performance"
         run = observatory.load(records / "run.json")
         old = run["source"]
-        self.assertEqual(old["zipSha256"], BASELINE["zipSha256"])
+        self.assertEqual(old["zipSha256"], OBSERVATORY["zipSha256"])
         self.assertIs(edition(old), ARCHIVE)
         self.assertIs(edition(SOURCE), RELEASE)
         # FV-009 appears as both a previous candidate and the new reference.
@@ -107,6 +112,15 @@ class ObservatoryTest(unittest.TestCase):
         sample = observatory.load(records / "trials/0001.json")
         reference = case("comparison", "living", detail="legacy", build="FV-009")
         self.assertEqual(sample["job"], reference)
+        self.assertIs(edition(BASELINE), GENERATION_I)
+        self.assertEqual(verify_trial(reference, sample, host, BASELINE)["status"], "FAIL")
+        with self.assertRaises(ValueError):
+            verify_trial(reference, sample, host, SOURCE)
+        records = ROOT / "evidence/fv-010/performance"
+        host = observatory.load(records / "run.json")["host"]
+        sample = observatory.load(records / "trials/0001.json")
+        reference = case("comparison", "living", detail="legacy", build="FV-010")
+        self.assertEqual(sample["job"], reference)
         self.assertEqual(verify_trial(reference, sample, host, SOURCE)["status"], "FAIL")
         with self.assertRaisesRegex(ValueError, "binding"):
             verify_trial(reference, dict(sample, zipSha256=SOURCE["zipSha256"]), host, SOURCE)
@@ -114,6 +128,8 @@ class ObservatoryTest(unittest.TestCase):
             check_job(dict(reference, build="FV-008"), host)
         with self.assertRaises(ValueError):
             check_job(case("hardware", "fleet", build="FV-009"), host)
+        with self.assertRaises(ValueError):
+            check_job(case("hardware", "fleet", build="FV-010"), host)
         with self.assertRaises(ValueError):
             check_job(case("hardware", "fleet"), host, ARCHIVE)
 

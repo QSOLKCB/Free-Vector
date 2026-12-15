@@ -2,6 +2,55 @@
 
 See [the portable benchmark](#measure-the-portable-game) for FV-002 and FV-003 flight comparisons and the FV-003 combat trial.
 
+## FV-011 · The Merchant Network
+
+### What does a merchant cost?
+
+[Raw observations](../evidence/fv-011/merchant-cost.json) · [Replay source](../scripts/merchant-cost.js) · [Earlier measurements](../evidence/fv-011/preflight/merchant-cost.json)
+
+At `a47d2f2c0833968323d10cfc0d89c5f5f118fe78` (tree `bf3be078cea0883f69ff633237c879066d507957`) the 120 Hz station trace flew the same Peaceful, boosted Sawtooth–Meridian leg on Bun 1.4.5 on an Intel Xeon Platinum 8573C. One uncounted crossing per mode preceded three measured runs, with the starting mode rotated each round. Each flight ran 1,911 ticks. Each trial produced 956 observations, plus a separate settlement. The visible mode updates the instanced scene and reads a second traffic snapshot for the panel. It omits WebGL submission, text layout and browser compositing.
+
+| Pilot and view | Total loop time in run order (ms) | Median simulation (ms) | Median projection (ms) | Median settlement (ms) |
+| --- | --- | ---: | ---: | ---: |
+| Unextended | 92.772 / 83.342 / 84.008 | 83.955 | 0.055 | 0.450 |
+| Chartered escort without drawing | 74.226 / 85.292 / 86.396 | 85.160 | 0.054 | 0.927 |
+| Same escort with local merchants | 112.792 / 105.451 / 101.960 | 84.826 | 25.063 | 0.872 |
+
+The difference of visible and unloaded loop medians was +20.159 ms per crossing. Median projection time was about 26 microseconds per observation including the extra snapshot. This small sample cannot resolve the cost of the commercial rules alone. All nine flight receipts matched after excluding the new escort proof. The six chartered settlements matched exactly. Peak residency was two projected carriers, with no child left in the scene on disposal. The earlier package measured 19.228 ms median total projection and 0.803 ms median visible settlement. Individual timings can vary with scheduling and compilation. A future experiment could share the two position reads within a single render call and compare exact carrier traces before accepting a cache.
+
+### Same-host package comparison
+
+The [Observatory dashboard](../evidence/fv-011/performance/dashboard.html) contains raw links and per-run results. Open the saved HTML locally. We used Chrome for Testing 151.0.7922.34 with SwiftShader at 1920 × 1080 High and DPR 1. Each run used the historical Living World seed 49619 with two seconds of warm-up and fifteen measured seconds. The benchmark runs without a charter. It measures the default build. The separate crossing above measures an active escort.
+
+| Serial trial | FV-010 FPS | Corrected FV-011 FPS | Change (FPS) | Intervals (old / new) | Simulation ticks (old / new) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.716 | 0.480 | −0.236 | 13 / 8 | 211 / 146 |
+| 2, reverse order | 0.663 | 0.641 | −0.022 | 11 / 10 | 162 / 294 |
+| 3 | 0.437 | 0.455 | +0.018 | 9 / 7 | 216 / 126 |
+| Median | 0.663 | 0.480 | | | |
+
+**FAIL on all six observations.** The candidate was slower in two pairs. The worst individual frame took 11,949.4 ms on the candidate and 10,699.6 ms on the baseline. The [raw trials](../evidence/fv-011/performance/trials) have only 7–13 frame intervals per run. Each opening sample recorded 126 calls, 79 geometries, 15 textures and between 115,240 and 115,246 triangles. With the charter inactive, there are no funded merchant instances in this flight. Exposure to later terrain and effects differs because the two runs execute different tick counts in the wall-clock window. These trials establish a lower observed median here. They cannot isolate the cause or predict the result on the owner's GPU.
+
+Retest using the [existing workload and frame probes](OBSERVATORY-METRICS.md) on dedicated hardware. Compare submission and GPU times at the same ticks, then isolate terrain and the full-frame copy in a labelled diagnostic pass. Keep every effect enabled for the original acceptance run. The [performance comparison](../evidence/fv-011/performance/FV-011-Performance-Comparison.json) includes the exact driver identity, host, frame distributions and individual deltas where available. The comparison suite leaves other workloads and endurance explicitly unmeasured.
+
+The [original comparison](../evidence/fv-011/preflight/performance/FV-011-Performance-Comparison.json) preceded the last-slot correction. All twelve observations failed the same 60 FPS target. The three original baseline rates were 0.539, 0.128 and 0.539 FPS. The middle run captured just two intervals. The first merchant build returned 0.517, 0.595 and 0.432 FPS. Additional atmospheric runs measured 0.938, 1.086 and 0.818 FPS with minimal instrumentation and 0.625, 0.749 and 0.827 with full instrumentation. Those atmospheric probes belong only to that earlier package.
+
+Reproduce from a clean candidate worktree after [rebuilding the reference](GENERATION-II-FOUNDATION.md#recoverable-foundation). Set CHROME to the Chromium executable and run serially with no other performance workload.
+
+```bash
+set -eu
+uv run --no-project python scripts/package_offline.py
+(cd dist && sha256sum -c ../evidence/fv-011/*.zip.sha256)
+bun scripts/merchant-cost.js > dist/merchant-cost.json
+ZIP=dist/Free-Vector-v1.1.0-Offline.zip
+uv run --no-project --with playwright==1.62.0 python scripts/observatory.py run "$ZIP" \
+  --chromium "$CHROME" --mode swiftshader --out dist/merchant-timing \
+  --baseline ../fv-010-reference/dist/Free-Vector-v1.0.0-Offline.zip --suite reference --repetitions 3
+uv run --no-project python scripts/observatory.py verify dist/merchant-timing --zip "$ZIP"
+```
+
+The [physical procedure](OBSERVATORY-HARDWARE.md) remains separate. All earlier measurements below retain their original identities.
+
 ## FV-010 · Release candidate
 
 [Actual observations and per-trial links](../evidence/fv-010/MEASUREMENTS.md) · [Measurements](OBSERVATORY-METRICS.md) · [Reproduction and owner workstation](OBSERVATORY-HARDWARE.md)

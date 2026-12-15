@@ -72,7 +72,8 @@ def accepted_jump():
     paths = (p for p in (ROOT/'evidence').rglob('*') if p.is_file()
              and FOLDER not in p.parents and ROOT/'evidence/fv-008' not in p.parents
              and ROOT/'evidence/fv-009' not in p.parents
-             and ROOT/'evidence/fv-010' not in p.parents)
+             and ROOT/'evidence/fv-010' not in p.parents
+             and ROOT/'evidence/fv-011' not in p.parents)
     check(fingerprint(paths) == HISTORY, 'historical evidence changed')
     hosted = read(foundation, 'Hosted')
     check(hosted['candidate'] == HEAD and hosted['merge'] == MERGE and hosted['zipSha256'] == ARCHIVE
@@ -91,7 +92,7 @@ def accepted_jump():
     return ARCHIVE
 
 
-def verify_jump_tools(current, *, spectacle=False):
+def verify_jump_tools(current, *, spectacle=False, merchant=False):
     # The old review authenticates the old tools. The new record below pins
     # their replacements. Every other historical program and module must agree.
     prior = read(JUMP, 'qualification')
@@ -100,6 +101,8 @@ def verify_jump_tools(current, *, spectacle=False):
     modules = prior['modules']
     if spectacle:
         modules = {**modules, 'jump-view.js': sha(ROOT/'src/jump-view.js')}
+    if merchant:
+        modules = {**modules, **{k:sha(ROOT/'src'/k) for k in ('jump-flight.js','jump-hud.js')}}
     check(registered == {name: prior['tools'][name] for name in UPDATED}
           and current == dict(prior, tools={**prior['tools'], **updated}, modules=modules),
           'Jump Gate qualification or tool binding')

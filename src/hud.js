@@ -1,3 +1,5 @@
+import { merchantTraffic } from './merchant-traffic.js';
+import { COMMODITIES } from './network.js';
 import { prospectHud } from './prospect-hud.js';
 import { directedLane } from './orbital-layout.js';
 import { WORLDS } from './worlds.js';
@@ -376,6 +378,34 @@ export function instruments(canvas) {
     }
   }
 
+  function manifest(g,camera,opts){
+    const rows=merchantTraffic(g);
+    if(!rows.length)return;
+    const t=rows.find(t=>t.watch)||rows.find(t=>t.to===g.career.to)||rows[0];
+    const loss=t.phase==='lost';
+    const tint=loss?hostileColor:t.threat&&!t.protectedRun?amber:pickupColor;
+    const risk=t.threat&&!t.protectedRun;
+    const guidance=loss?'Convoy lost · dock to record the loss':
+      t.phase==='moored'?'Moored · dock to settle':
+      t.protectedRun?'Escort confirmed · dock at destination':
+      t.watch?(g.career.guard?'Stay in lane':'Boost straight through both rings')+' · '+(t.remaining/HZ).toFixed(1)+' s':
+      risk?'Route hazard · unprotected':t.phase+' · '+range(new Vector3(...g.pos).distanceTo(new Vector3(...t.pos)));
+    box(x-246,117,492,64);
+    text(('Merchant  '+t.qty+' × '+COMMODITIES[t.good].name+'  →  '+t.destination).toUpperCase(),x,131,14,tint,'center',468);
+    text(guidance.toUpperCase(),x,150,13,white,'center',464);
+    text(t.id,x,169,12,ice,'center',464);
+    if(opts.markers===false)return;
+    for(const row of rows){
+      const p=new Vector3(...row.pos).project(camera);
+      if(p.z<0||p.z>1)continue;
+      const u=x*(1+p.x),v=y*(1-p.y);
+      if(u<96||u>w-96||v<192||v>h-130||Math.hypot(u-x,v-y)<51)continue;
+      const colour=row.phase==='lost'?hostileColor:pickupColor;
+      trafficGlyph(path,u,v,8,false);
+      text((row.phase==='lost'?'LOSS  ':'BONDED  ')+row.qty+' × '+COMMODITIES[row.good].name,u,v-22,13,colour,'center',180);
+    }
+  }
+
   function identify(camera,target){
     const focal=y/Math.tan(camera.fov*Math.PI/360);
     for(const p of camera.userData.contacts??[]){
@@ -429,6 +459,7 @@ export function instruments(canvas) {
     }
     // Show the next live objective. Direction remains well defined on a return pass.
     if(g.living&&opts.markers!==false)identify(camera,target);
+    if(g.captain?.merchant)manifest(g,camera,opts);
     if(active){
       const point=new Vector3().fromArray(target.pos);
       const title=nav||combat?target.name.toUpperCase():'D'+pad(target.id);

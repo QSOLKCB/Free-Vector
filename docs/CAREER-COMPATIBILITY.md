@@ -1,5 +1,19 @@
 # Pilot logbook compatibility
 
+## Moving to v1.1.0 · optional merchant charter
+
+1. Dock and use **Logbook → Export save** in your current edition. Keep that JSON and your game together. Import the file into a separate profile in v1.1.0. Compare your funds, berth, open orders and fleet before extending it.
+2. With the Orbital Network active, confirm **Traders → Join merchants** once. This free, permanent entry creates merchant account version 1 within the existing v3 journal. No passenger, industrial or interstellar shipment changes custody on signing. The commercial day stays still. An inherited Atlas shipment has an unknown departure revision until a fresh consignment replaces it.
+3. For current play choose **Export save**. For the unextended career choose **Export Generation I**. That export replays the journal up to the entry immediately before the charter, including earlier transitions and campaigns. It cannot carry later earnings back. Open it in a different profile to avoid a same-captain revision conflict. Preserve the original v1/v2 export separately for those readers.
+
+### Durable boundary
+
+The reader validates and replays the original prefix and the new orders. It compares the receipts and the reconstructed whole journal. An unsigned career keeps its old rules. Opening the desk writes no activation, and no old deliveries are regenerated. Each booking reserves inventory and escrow together. Quitting in flight returns to the last successful checkpoint with those reservations intact. Cancel at the source to unwind them. A fresh key cannot close a completed job. A retried command with the original ticket returns the existing result.
+
+The v3 caps remain 8,800 entries and 3,000,000 UTF-8 bytes. The charter reserves 65,536 bytes per outstanding return, decision or cancellation slot, including an active merchant assignment. Earlier profiles retain the 24,000-byte budget. A near-full journal can refuse new work. Export it and use the reserved room for return or cancellation. Keep the prior copy if the browser cannot write a new checkpoint.
+
+[Migration test](../tests/merchant-log.test.js) · [1,000 migration histories](../evidence/fv-011/merchant-migrations.json) · [Offline two-profile check](../evidence/fv-011/merchant-browser.json)
+
 ## Moving to the v1.0.0 candidate
 
 1. In the old game, dock and choose **Independent Pilot → Logbook → Export save**. Keep the original JSON private and unchanged. A local backup lives inside the same browser storage and can disappear with it.

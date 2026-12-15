@@ -1,0 +1,16 @@
+{
+  "format": "free-vector.merchant-migrations.v1",
+  "status": "PASS",
+  "histories": 1000,
+  "sources": {
+    "v1": 250,
+    "v2": 250,
+    "v3": 500
+  },
+  "interrupted": 1000,
+  "duplicate": 1000,
+  "prefix": 1000,
+  "restored": 1000,
+  "conflicts": 1000,
+  "sha256": "f21d43a41452144b27b941cc4e213252e9a3fa55cef52513a6a91cc1968c2884"
+}
