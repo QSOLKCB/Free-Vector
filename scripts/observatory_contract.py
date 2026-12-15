@@ -143,17 +143,36 @@ def check_job(job, host):
     require(job == expected, "Changed trial parameters")
 
 
+def interval_total(intervals):
+    """Reproduce the sealed v1 reports' mixed integer and float reduction."""
+    # Python's sum changed across supported interpreters. The original reports
+    # used Neumaier compensation for floating intervals only. Whole milliseconds
+    # encoded as JSON integers were added directly, retaining prior compensation.
+    # A plain left fold changes trial 0021. Compensating integers changes 0062.
+    total = 0
+    correction = 0.0
+    for value in intervals:
+        updated = total + value
+        if type(value) is float:
+            if abs(total) >= abs(value):
+                correction += (total - updated) + value
+            else:
+                correction += (value - updated) + total
+        total = updated
+    return total + correction if correction else total
+
+
 def metrics(intervals, ticks):
     require(0 < len(intervals) <= 1_000_000 and all(type(t) in (float, int) and math.isfinite(t)
             and t > 0 for t in intervals), "Invalid intervals")
     count = len(intervals)
     require(type(ticks) is int and 0 < ticks <= 30 * count, "No tick progress or catch-up overflow")
     times = sorted(intervals)
-    total = sum(intervals)
+    total = interval_total(intervals)
 
     def low(fraction):
         n = math.ceil(count * fraction / 100)
-        return n * 1000 / sum(times[-n:])
+        return n * 1000 / interval_total(times[-n:])
 
     return dict(fps=count * 1000 / total, ticksPerSecond=ticks * 1000 / total,
                 meanMs=total / count, maxMs=times[-1], low1Fps=low(1), low01Fps=low(.1),
@@ -250,7 +269,7 @@ def verify_trial(job, result, host, source):
     data = result["data"]
     require(not data["errors"], "Trial has errors")
     intervals = data["intervalsMs"]
-    measured = sum(intervals)
+    measured = interval_total(intervals)
     values = metrics(intervals, data["ticks"])
     require(data["frames"] == len(intervals) and measured + 1e-6 >= job["seconds"] * 1000
             and result["wallMs"] + 100 >= measured + job["warmup"] * 1000,
@@ -274,6 +293,11 @@ def verify_trial(job, result, host, source):
                 and data["catchUps"] == sum(t > 250 for t in intervals), "Telemetry mismatch")
         require(not result["contextLosses"] and renderer["device"] == result["device"],
                 "Context loss or device change")
+        # The first, superseded, FV-009 diagnostic did not observe the mixer.
+        # Only its archived package may lack this field.
+        if result["zipSha256"] != "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf":
+            require(result.get("backgroundLimit") == dict(retro=6, classic=10, high=13, ultra=16)[job["quality"]],
+                    "Mixer differs from recorded quality")
         check_effects(data["config"])
         verify_trace(data, job["ids"])
         if job["group"] == "endurance":

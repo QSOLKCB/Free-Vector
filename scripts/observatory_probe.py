@@ -162,7 +162,10 @@ def observe(options, result, progress):
         samples = result["samples"]
         samples.append(resources(browser_cdp, page_cdp, start))
         begin = monotonic()
-        page.evaluate("async cfg=>{await window.flightObservatory.start(cfg)}", config(job))
+        result["backgroundLimit"] = page.evaluate("""cfg=>{
+            window.flightObservatory.start(cfg);
+            return window.spectacleSound().backgroundLimit;
+        }""", config(job))
         result["startMs"] = (monotonic() - begin) * 1000
         sample_at = monotonic() + (30 if job["group"] == "endurance" else 5)
         checkpoint = 0

@@ -51,7 +51,7 @@ def fixture(job, host=SOFTWARE):
                 warmupTicks=0, transitions=[], transitionCount=0,
                 workload=plan(name, ticks), metrics=metrics(intervals, ticks))
     return dict(capture="PASS", errors=[], job=deepcopy(job), data=data, chromium=host["browser"],
-                contextLosses=0, device=device,
+                contextLosses=0, device=device, backgroundLimit=[6,10,13,16][level],
                 wallMs=(job["seconds"] + job["warmup"]) * 1000, zipSha256=SOURCE["zipSha256"],
                 hostSha256=hashlib.sha256(encode(host)).hexdigest())
 
@@ -157,6 +157,15 @@ class ObservatoryTest(unittest.TestCase):
         summary = verify_trial(job, fixture(job), SOFTWARE, SOURCE)
         self.assertEqual(summary["status"], "INCOMPLETE")
         self.assertEqual(aggregates([summary]), [])
+
+    def test_recording_mixer_must_match_the_tier(self):
+        for tier in TIERS:
+            job = case("hardware", "atmosphere", quality=tier)
+            sample = fixture(job)
+            verify_trial(job, sample, SOFTWARE, SOURCE)
+            for bad in (None, 6 if tier != "retro" else 16):
+                with self.assertRaisesRegex(ValueError, "Mixer"):
+                    verify_trial(job, dict(sample, backgroundLimit=bad), SOFTWARE, SOURCE)
 
     def test_invalid_capture_negative_controls(self):
         job = case("hardware", "atmosphere")

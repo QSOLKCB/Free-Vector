@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import {test,expect} from 'bun:test';
-import {recordingOptions} from '../src/observatory-session.js';
+import {createObservatory,recordingOptions} from '../src/observatory-session.js';
+import {SpectacleAudio} from '../src/spectacle-audio.js';
 import {WORKLOADS} from '../src/observatory-workloads.js';
 import {TIERS} from '../src/presentation.js';
 
@@ -32,4 +33,49 @@ test('bad input cannot quietly select a less expensive recording',()=>{
     {seed:-1},{seed:2**32},{seconds:0},{seconds:3601},{warmup:31},{warmup:NaN},
     {detail:'off'},{quality:'highest'},{quality:'adaptive'},{audio:0},{particles:'yes'}])
     expect(()=>recordingOptions({id:'fleet',...override},owner,false)).toThrow();
+});
+
+// Exercise the real session, workload and mixer configuration without requiring
+// a physical display or Web Audio device. Replacement occurs in the warm-up.
+function mixerSession(){
+  const opts=Object.freeze({...owner,quality:'retro',engineVol:27,spatialAudio:false});
+  const audio=new SpectacleAudio(),caps=[];
+  const volume=(sound=opts)=>{
+    audio.configure(sound);
+    caps.push(audio.stats().backgroundLimit);
+  };
+  const noop=()=>{};
+  audio.start=audio.pause=audio.ship=audio.fleet=noop;
+  const canvas={getContext:()=>({drawingBufferWidth:1920,drawingBufferHeight:1080})};
+  const view={rendererForLab:()=>null,reset:noop,drawFleet:noop,stream:noop};
+  const root={querySelector:()=>({value:'fleet',focus:noop})};
+  const lab=createObservatory({opts,root,view,audio,canvas,volume,muted:()=>false});
+  lab.open();
+  return {lab,audio,caps};
+}
+test('each recording tier selects its background voice cap and restores the owner on stop or failure',()=>{
+  const {lab,audio}=mixerSession();
+  for(const [quality,backgroundLimit] of Object.entries({retro:6,classic:10,high:13,ultra:16})){
+    lab.api.start({id:'fleet',quality});
+    expect(audio.stats()).toMatchObject({backgroundLimit,engine:.27,spatial:false});
+    if(quality==='high')lab.fail('Recording lost focus');
+    else lab.api.stop();
+    expect(audio.stats().backgroundLimit).toBe(6);
+  }
+  lab.api.start({id:'fleet',quality:'ultra',audio:false});
+  expect(audio.stats().backgroundLimit).toBe(6);
+  lab.api.stop();
+});
+test('a second scene opens with the recorded mixer tier and an interrupted restart restores it',()=>{
+  const {lab,audio,caps}=mixerSession();
+  lab.api.start({id:'fleet',ids:['fleet','fighter'],quality:'ultra',detail:'minimal',warmup:30});
+  for(let i=0;i<=49;i++)lab.frame(i*250,()=>{});
+  expect(lab.api.status()).toMatchObject({phase:'warmup',transitionCount:1});
+  expect(caps).toEqual([16,16]);
+  lab.api.stop();
+  expect(caps).toEqual([16,16,6]);
+  audio.start=()=>{throw Error('Audio interrupted');};
+  expect(()=>lab.api.start({id:'fleet',quality:'classic'})).toThrow('Audio interrupted');
+  expect(lab.api.status().phase).toBe('failed');
+  expect(caps).toEqual([16,16,6,6]);
 });

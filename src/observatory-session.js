@@ -38,14 +38,24 @@ export function createObservatory({root,canvas,view,audio,channel,opts,muted,vol
   const status=()=>meter?.status()??{phase:'idle'};
   const live=()=>meter?.live();
   const report=()=>meter?{...meter.report(),setupMs}:null;
+  function startSound(){
+    if(!config.audio)return;
+    audio.foreground();
+    audio.start();
+    // Use the recorded tier even when the owner's normal flight tier differs.
+    volume({...config.effective.sound,quality:config.quality});
+  }
   function settle(){
     if(!running)return;
     running=false;
-    if(config.audio)audio.pause();
-    meter.dispose();
-    view.reset();
-    plan=null;
-    volume();
+    try{
+      if(config.audio)audio.pause();
+      meter.dispose();
+      view.reset();
+    }finally{
+      plan=null;
+      volume();
+    }
   }
   function stop(){meter?.stop();settle();return status();}
   function fail(reason){meter?.fail(reason);settle();}
@@ -62,7 +72,7 @@ export function createObservatory({root,canvas,view,audio,channel,opts,muted,vol
     meter=createTelemetry(config,canvas,view.rendererForLab());
     running=true;
     try{
-      if(config.audio){audio.foreground();audio.start();volume();}
+      startSound();
       setupMs=performance.now()-at;
     }catch(e){fail(e);throw e;}
     return status();
@@ -78,7 +88,7 @@ export function createObservatory({root,canvas,view,audio,channel,opts,muted,vol
     view.reset();
     index=(index+1)%config.ids.length;
     plan=createWorkload(config.ids[index],config.seed);
-    if(config.audio){audio.foreground();audio.start();volume();}
+    startSound();
     if(!meter.transition(plan.id,performance.now()-at,summary))throw Error('Invalid scene transition');
     meter.mark('transition');
   }

@@ -48,9 +48,9 @@ let game=createGame(opts.seed), last=0, timer=0, quiet=0, fps=0;
 const clock=createClock(), audio=new SpectacleAudio();
 const controls=inputs($('world'),opts,action);
 const hud=instruments($('hud'));
-const volume=()=>{
-  audio.configure(opts);
-  audio.volume(muted?0:opts.master/100,opts.effectsVol/100,opts.music/100,opts.radioVol/100,opts.environmentVol/100);
+const volume=(sound=opts)=>{
+  audio.configure(sound);
+  audio.volume(muted?0:sound.master/100,sound.effectsVol/100,sound.music/100,sound.radioVol/100,sound.environmentVol/100);
 };
 window.spectacleSound=()=>audio.stats();
 const settings=preferences(controls,volume,notice);
@@ -835,6 +835,7 @@ $('training').onclick=()=>briefing('training');
 $('free').onclick=()=>briefing('free');
 $('settings').onclick=configure;
 $('mute').onclick=()=>{
+  if(screen==='observatory')lab.fail('Sound preference changed during recording');
   muted=!muted;
   $('mute').classList.toggle('off',muted);
   $('mute').setAttribute('aria-pressed',String(muted));
