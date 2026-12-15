@@ -6,21 +6,28 @@
 
 # Free-Vector
 
-**FV-009 · The Flight Observatory · v0.9.0 candidate**
+**An offline spaceflight game · v1.0.0 release candidate**
 
-Open **Observatory** on the title screen and try **Fleet engagement**. Follow the frame-time graph as the carrier launches its fighters. Compare the same commands across Retro, Classic, High and Ultra, then export the results locally. The recorder uses temporary pilots, keeps the original 120 Hz clock and leaves your career and graphics preferences alone.
+Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to a freighter, work a seam on Cinder Reach, or take a fighter out with the carrier wing. You can fly from the surface into orbit, follow a trade lane, cross a jump gate and come home with a hold full of frontier goods.
 
-![Jump gate and live frame graphs from the offline game](evidence/fv-009/observatory/live.png)
+[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v1.0.0.md)
 
-[Fourteen flight plans](docs/OBSERVATORY-WORKLOADS.md) · [Read the instruments](docs/FLIGHT-OBSERVATORY.md) · [Owner hardware run](docs/OBSERVATORY-HARDWARE.md) · [Measurement definitions](docs/OBSERVATORY-METRICS.md)
+**Play the candidate offline.** Extract `Free-Vector-v1.0.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
 
-The [software-rendered results](docs/PERFORMANCE.md) include failures. Dedicated GPU, physical controls and endurance are still open. Generation I awaits owner qualification.
+![Cinder Reach and the choices on the v1 title screen](evidence/fv-010/menu.jpg)
 
-Launch **Showcase → First light** to skim the Great Rift at sunrise. Try **Night shift** to hear the engines change as you pass through the industrial works. On **The outer line**, follow the Dreadstar’s glowing vents as its hull breaks apart. All ten flights run locally from scripted controls. You need no purchases or saved captain, and nothing you collect goes into a career.
+| What do you feel like flying? | Start here |
+| --- | --- |
+| Learn by flying | **Training academy**. Take off immediately or open the optional **First flight guide**. |
+| Fly one quick sortie | **Instant combat**, **Arcade** or **Story**. Try **The Underworld** for industrial tunnels. |
+| Explore | **Free flight** or **Expeditions**. Follow the chart or fly off the route. |
+| Build a career | **Independent Pilot**. Choose Peaceful and try a [first delivery](docs/PLAYER-GUIDE.md#first-paid-flight). The campaign is optional. |
+| Command a heavy ship | **Fleet Academy**. Practise steering and recovery without buying a hull. |
+| Watch a flight | **Showcase**. Ten scenes from planetary sunrise to interstellar transit. |
 
-Extract `Free-Vector-v0.9.0-Offline.zip` and open `Free-Vector/index.html`. For a quieter first flight, turn on **Settings → Display → Reduce motion and flashes**. Under **Audio** you can lower engine noise independently of the radio or turn off the adaptive score. Press **Escape** to pause.
+**Settings → Display** offers Retro, Classic, High and Ultra. Use **Reduce motion and flashes** for a quieter ride. Under **Audio**, lower engine noise independently of the radio or turn off adaptive music. Choose **Observatory** to measure frame times in fourteen fixed flights without spending career credits.
 
-[Showcase flights](docs/SPECTACLE-SHOWCASE.md) · [Display and sound](docs/SPECTACLE.md) · [Candidate notes](docs/FV-009-RELEASE-NOTES.md) · [Verify the ZIP](GETTING_STARTED.md#verify-and-build) · [Performance](docs/PERFORMANCE.md) · [Implementation record](docs/FLIGHT-OBSERVATORY-CHECKPOINTS.md)
+[Display and sound](docs/SPECTACLE.md) · [Controller setup](docs/CONTROLLERS.md) · [Performance and known failures](docs/PERFORMANCE.md) · [Final checks](docs/FINAL-QUALIFICATION.md) · [Milestone matrix](docs/GENERATION-I-REPORT.md)
 
 ## Corporate Sovereignty
 
@@ -144,10 +151,10 @@ Fly the Kestrel 07 across **128 × 128 km** of Cinder Reach. Five regions, seven
 
 **Portable ZIP** · Extract the archive and open `Free-Vector/index.html` in a desktop browser with WebGL 2 and hardware acceleration. All game resources are local. No installation or account is required.
 
-**From source** · Run the following in the repository root, then visit [localhost on port 8000](http://localhost:8000/).
+**From source** · Run the following in the repository root, then visit [the local game](http://127.0.0.1:8000/).
 
 ```sh
-uv run --no-project python -m http.server 8000
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
 **Above the clouds** · Choose **Expeditions → Cloudbreak** for the nine-gate ascent and dive. For immediate high combat, choose **Free Flight → Upper air**. Keep the default FV-004 handling or pick **Classic Atmospheric** to trade high-altitude speed for faster valley runs. The expanded flight boundary is 12 km above sea level.

@@ -1,8 +1,17 @@
-# Free-Vector v0.9.0 · The Flight Observatory
+# Free-Vector v1.0.0 · First flight
 
 ## Take off offline
 
-Extract **Free-Vector-v0.9.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v1.0.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+## Get airborne
+
+1. Pick **Training academy**. Choose **Take off** to start, or browse **First flight guide**. You can reopen the guide while paused in ordinary flight.
+2. Point with your mouse or the arrow keys. **W** adds throttle, **S** reduces it, **A/D** roll, **Left Shift** boosts. Click to capture the mouse, then click again to fire. Try **V** for another view.
+3. Open **M** for the chart. **Esc** pauses. Your current bindings are in **Settings**. On a pad, press and release a button and centre the controls before flying.
+4. For a persistent career choose **Independent Pilot**. Buy a unit of Machine Parts at Courier Deck, keep four spaces free and take Priority freight. Try Peaceful, launch and hold **W** straight through Meridian’s ring. Dock to bank the contract and sell your own unit at Market.
+
+**Save early.** Port transactions and successful docking write the log. A departure, waypoint or jump alone leaves the previous berth as your recovery point. Export through **Logbook** before moving the game or changing browsers. [The pilot’s guide](docs/PLAYER-GUIDE.md) covers upgrades, surveying, mining, transit and recovery. The [release checklist](docs/FINAL-QUALIFICATION.md) covers review and workstation tests.
 
 ## Measure a flight
 
@@ -19,7 +28,7 @@ Choose **Showcase** on the title screen. Click a scene, focus it with Tab and pr
 3. Open **Settings → Display** and enable **Reduce motion and flashes**. Replay **Between stars** to check that the gate stays readable on approach and a static veil replaces the moving tunnel.
 4. To reduce the graphics load, try **Classic** or lower **Render scale**. For less engine noise, lower **Settings → Audio → Engines**. Leave **Radio and PA** high enough to hear calls.
 
-See the [ten scene timings](docs/SPECTACLE-SHOWCASE.md), [display and sound guide](docs/SPECTACLE.md) and [owner review checklist](docs/FV-009-RELEASE-NOTES.md). Pages serves the deployed main branch. Use the exact candidate ZIP for this review.
+See the [ten scene timings](docs/SPECTACLE-SHOWCASE.md), [display and sound guide](docs/SPECTACLE.md) and [owner review checklist](docs/FINAL-QUALIFICATION.md). Pages serves the deployed main branch. Use the exact candidate ZIP for this review.
 
 ## Open or decline the case
 
@@ -157,13 +166,13 @@ A click to capture the pointer leaves both triggers idle. If capture fails, use 
 
 ## Serve the source
 
-From the repository root, run the server and open [localhost:8000](http://localhost:8000/). Stop with Ctrl+C. Add `--bind 127.0.0.1` for loopback only.
+From the repository root, run the server and open [127.0.0.1:8000](http://127.0.0.1:8000/). The address is local to the machine. Stop with Ctrl+C.
 
 ```sh
-uv run --no-project python -m http.server 8000
+uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [diagnostics](http://localhost:8000/?stats=1) for live measurements or the [flight lab](http://localhost:8000/?lab=1) to tune and export a trial profile. See [flight comparisons](docs/FLIGHT-LAB.md). Serving the source requires only Python's standard library.
+Open [diagnostics](http://127.0.0.1:8000/?stats=1) for live measurements or the [flight lab](http://127.0.0.1:8000/?lab=1) to tune and export a trial profile. See [flight comparisons](docs/FLIGHT-LAB.md). Serving the source requires only Python's standard library.
 
 ## Verify and build
 
@@ -174,17 +183,21 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.9.0-Offline.zip
+ZIP=dist/Free-Vector-v1.0.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v0.9.0-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v0.9.0-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-009/Free-Vector-v0.9.0-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v1.0.0-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v1.0.0-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-010/Free-Vector-v1.0.0-Offline.zip.sha256)
+uv run --no-project python scripts/generation_history.py | cmp - evidence/fv-010/history.json
+uv run --no-project python scripts/release_audit.py "$ZIP" | cmp - evidence/fv-010/audit.json
+bun scripts/release-professions.js | cmp - evidence/fv-010/professions.json
+bun scripts/grand-voyage.js --check evidence/fv-010/grand-voyage
 bun scripts/spectacle-traces.js > dist/spectacle-traces.json
 bun scripts/observatory-replay.js | cmp - evidence/fv-009/reference.json
 bun scripts/observatory-lifecycles.js | cmp - evidence/fv-009/lifecycles.json
-uv run --no-project python scripts/qualify_observatory.py "$ZIP" > dist/observatory-qualification.json
-cmp dist/observatory-qualification.json evidence/fv-009/qualification.json
+uv run --no-project python scripts/qualify_release.py "$ZIP" > dist/release-qualification.json
+cmp dist/release-qualification.json evidence/fv-010/qualification.json
 bun scripts/sovereign-migration.js > dist/migration.json
 cmp dist/migration.json evidence/fv-007/migration.json
 bun scripts/sovereign-flight-matrix.js > dist/tactical-flight.json
@@ -269,11 +282,11 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.9.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v1.0.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/qualify_observatory.py "$ZIP" --reproduce dist/FV-009-Reproduction.json
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-009-Review.json
+uv run --no-project python scripts/qualify_release.py "$ZIP" --reproduce dist/FV-010-Reproduction.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-010-Review.json
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
@@ -298,10 +311,12 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and legacy audio checks exercise source modules. The Spectacle audio check combines a browser mixer test with the packaged settings, mute and pause controls. Its optional WAV is a local stereo demonstration. The other smoke tests run the extracted game with browser networking disabled and SwiftShader rendering. Use fresh output paths for new measurements.
 
 ```bash
-ZIP=dist/Free-Vector-v0.9.0-Offline.zip
+ZIP=dist/Free-Vector-v1.0.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_first_flight.py "$ZIP" --chromium "$CHROME" --out dist/checks/first-flight.json
+"${pilot[@]}" scripts/smoke_release_profiles.py "$ZIP" --chromium "$CHROME" --out dist/checks/profiles.json
 "${pilot[@]}" scripts/smoke_observatory.py "$ZIP" --chromium "$CHROME" --out dist/checks/observatory
 "${pilot[@]}" scripts/smoke_observatory_voyage.py "$ZIP" --chromium "$CHROME" --out dist/checks/voyage.json
 "${pilot[@]}" scripts/smoke_spectacle.py "$ZIP" --chromium "$CHROME" --out dist/checks/showcase.json
@@ -355,7 +370,7 @@ The atmosphere check crosses the cloud deck twice, observes live engagements and
 
 ## Owner benchmark and flight review
 
-Start with the [Observatory owner review](docs/FV-009-RELEASE-NOTES.md) and repeat the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Corporate Sovereignty SwiftShader run](evidence/fv-007/candidate-1080.json) measured 1.195 FPS at 1920 × 1080 High. It and the [earlier Orbital Network trial](evidence/fv-006b/candidate-1080.json) missed the 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
+Start with the [Observatory owner review](docs/FINAL-QUALIFICATION.md) and repeat the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Corporate Sovereignty SwiftShader run](evidence/fv-007/candidate-1080.json) measured 1.195 FPS at 1920 × 1080 High. It and the [earlier Orbital Network trial](evidence/fv-006b/candidate-1080.json) missed the 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
 
 In the same Bash session, run four trials in a visible Chromium window. Leave the controls untouched. The second trial holds Pulse in the 200 HP laboratory. The third samples live Warzone traffic for ten seconds. The last follows the new default Living World route.
 
