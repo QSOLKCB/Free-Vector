@@ -1,5 +1,6 @@
 """Link the reviewed ZIP to the career, flights and replay of each generation."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from itertools import combinations
 import json
@@ -20,6 +21,7 @@ SHIPYARD = ROOT / "evidence" / "fv-005d"
 HORIZONS = ROOT / "evidence" / "fv-006"
 NETWORK = ROOT / "evidence" / "fv-006b"
 CAPITAL = ROOT / "evidence" / "fv-006c"
+PROSPECTOR = ROOT / "evidence" / "fv-006d"
 ASCENSION = ROOT / "evidence" / "fv-006a"
 SKIES = ROOT / "evidence" / "planetary-skies"
 FRONTIER = ROOT / "evidence" / "fv-004b"
@@ -293,7 +295,7 @@ def verify_underworld(current, historic, extended):
             require(subprocess.check_output(["bun", f"scripts/{name}.js"], cwd=ROOT) ==
                     (UNDER / f"{name}.json").read_bytes(), f"Different {name} receipt")
 
-    audio = json.loads((CAPITAL / "depth-audio.json").read_bytes())
+    audio = json.loads((PROSPECTOR / "depth-audio.json").read_bytes())
     require(audio["status"] == "PASS" and audio["transitions"] >= 1000 and not audio["errors"]
             and audio["sourceSha256"] == sha(ROOT / "src/audio.js"), "Interior acoustics")
     browser = report("underworld")
@@ -700,7 +702,9 @@ def verify_orbital_network(digest, extended):
             "Commercial package or reference trace changed")
     trip = record["voyage"]
     source = record["runtimeSource"]
-    require(source["chartSha256"] == sha(ROOT / "src/chart.js") and
+    # This is the corrected FV-006B chart, also present at the accepted
+    # FV-006C tree. The active source and both live clicks are bound separately.
+    require(source["chartSha256"] == "1eda3d3d35f9ebb7a7d79f5887975bccf62c5945fb38f26971c2ee72d0dec71b" and
             source["manifestSha256"] == read("http")["sourceSha256"] and
             record["protected"] == {"freeFlightTicks": 57600, "ascensionLegs": 500, "syntheticInputs": 144},
             "Reviewed runtime or protected coverage")
@@ -765,8 +769,8 @@ def verify_orbital_network(digest, extended):
 
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (CAPITAL / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.6.3-Offline.zip" and
+    sidecar = (PROSPECTOR / (path.name + ".sha256")).read_text()
+    require(path.name == "Free-Vector-v0.6.4-Offline.zip" and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
@@ -782,9 +786,7 @@ def verify(path, extended=False):
                 upgrade["migration"]["sourceSha256"] == upgrade["priorLogSha256"] and
                 upgrade["migration"]["through"] == 2 and len(upgrade["migration"]["stateSha256"]) == 64,
                 f"Original v0.5.{index} logbook failed to reopen")
-    verify_shipyard(current, extended)
     verify_planets(current)
-    verify_pilot(current)
     # Pin both pre-merge and post-merge reviews. FV-006B-R1 still verifies
     # its original historical candidate, all screen captures and every replay.
     base = json.loads((CAPITAL / "baseline.json").read_bytes())
@@ -798,13 +800,29 @@ def verify(path, extended=False):
             base["zipSha256"] == network_zip and network_zip != digest and reviewed["extended"] and
             merged == dict(reviewed, commit=base["merged"]) and
             reviewed["evidence"] == evidence_manifest(NETWORK), "Orbital Network baseline")
-    ascension = verify_orbital_network(network_zip, extended)
-    verify_sidebar(json.loads((NETWORK / "FV-006B-5358eb1-Review.json").read_bytes())["zipSha256"],
-                   digest, CAPITAL)
+    from qualify_industry import baseline as accepted_fleet, qualification
+    capital_zip = accepted_fleet()
+    require(digest != capital_zip, "Unchanged Capital Fleet package")
+    old_zip = json.loads((NETWORK / "FV-006B-5358eb1-Review.json").read_bytes())["zipSha256"]
+    verify_sidebar(old_zip, capital_zip, CAPITAL)
+    verify_sidebar(old_zip, digest, PROSPECTOR)
     from verify_capital import verify_capital
-    verify_capital(CAPITAL, digest, extended)
-    alien = verify_ascension(ascension, extended)
-    verify_horizons(alien, (pilot, skies, universal, current), extended)
+    # These groups read immutable evidence and launch independent Bun
+    # processes. Join every group before publishing the detached receipt.
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        network = workers.submit(verify_orbital_network, network_zip, extended)
+        capital = workers.submit(verify_capital, CAPITAL, capital_zip, extended)
+        industry = workers.submit(qualification, digest, extended)
+        pilot_check = workers.submit(verify_pilot, current)
+        yard = workers.submit(verify_shipyard, current, extended)
+        ascension = network.result()
+        alien = verify_ascension(ascension, extended)
+        verify_horizons(alien, (pilot, skies, universal, current), extended)
+        capital.result()
+        require(industry.result() == json.loads((PROSPECTOR / "qualification.json").read_bytes()),
+                "Prospector qualification or tool binding")
+        pilot_check.result()
+        yard.result()
     newest = digest
     digest = (FRONTIER / "Free-Vector-v0.4.1-Offline.zip.sha256").read_text().split()[0]
     verify_underworld(underworld, digest, extended)
@@ -818,7 +836,7 @@ def verify(path, extended=False):
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
     for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, skies), (UNIVERSAL, universal),
-                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension), (NETWORK, network_zip), (CAPITAL, newest)):
+                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension), (NETWORK, network_zip), (CAPITAL, capital_zip), (PROSPECTOR, newest)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -831,7 +849,7 @@ def verify(path, extended=False):
                  "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
         folder = ARMOURY if name in ARCHIVED else EVIDENCE if name in HISTORICAL_BENCHMARKS else FRONTIER
         if name == "audio":
-            folder = CAPITAL
+            folder = PROSPECTOR
         r = reports[name] = json.loads((folder / f"{name}.json").read_bytes())
         require(r["status"] == "PASS" and not r["errors"], name)
         if name == "audio":
@@ -992,7 +1010,7 @@ def verify(path, extended=False):
     require(zone["warzone"] and zone["gpu"] == previous["gpu"] and
             all(0 < zone[k]["traffic"]["active"] <= 12 for k in ("first", "last")), "Live workload")
     old = json.loads((UNDER / "observatory.json").read_bytes())
-    obs = json.loads((CAPITAL / "observatory.json").read_bytes())
+    obs = json.loads((PROSPECTOR / "observatory.json").read_bytes())
     for run in (old, obs):
         require(run["status"] == "PASS" and run["baseline"] == "35c69cddd05e2dec0b7e6686991c66b824e6058f" and
                 [r["widthKm"] for r in run["commonRoute"]] == [18, 64, 128] and
@@ -1004,7 +1022,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((CAPITAL / "http.json").read_bytes())
+    http = json.loads((PROSPECTOR / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -1031,9 +1049,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v13", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v14", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(CAPITAL))
+                      evidence=evidence_manifest(PROSPECTOR))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

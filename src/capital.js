@@ -4,7 +4,7 @@
 import {Quaternion,Vector3} from '../vendor/three/three.core.min.js';
 import {steer,engines,HZ} from './sim.js';
 import {REFERENCE} from './lab.js';
-import {ENVELOPES} from './fleet-geometry.js';
+import {CAPTAIN_ENVELOPES} from './fleet-geometry.js';
 import {fitStats} from './fleet.js';
 import {networkChart} from './orbital-layout.js';
 import {tickOmega} from './frames.js';
@@ -35,7 +35,7 @@ const approach=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d));
 const live=s=>s.hp>0&&!s.retired;
 const enemy=s=>live(s)&&s.side==='hostile';
 const fighter=s=>s.hull==='fighter';
-const size=s=>ENVELOPES[s.airframe]?.radius??HULLS[s.hull].radius;
+const size=s=>CAPTAIN_ENVELOPES[s.airframe]?.radius??HULLS[s.hull].radius;
 const disabled=(s,id)=>s.systems?.[id]?.hp===0;
 const emit=(b,type,s,extra={})=>b.events.push({type,id:s.id,pos:s.pos.slice(),...extra});
 const find=(b,id)=>b.ships.find(s=>s.id===id&&live(s));

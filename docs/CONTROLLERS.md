@@ -1,5 +1,7 @@
 # The Universal Pilot · v0.5.4
 
+The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
+
 ## Shipyard controls
 
 At a port, switch tabs with the shoulders. Navigate the catalogue with up/down and select a model or kit with A/Cross. Activate the order separately. Confirmations open on Cancel. Release buttons, centre navigation axes, select the affirmative control and confirm once. After replacing a device, release held controls again. A configured stick or mixed rig uses the same menu bindings. Tab, Shift+Tab and Enter or a pointer can also operate each order. Dragging the preview only turns the model.

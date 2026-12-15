@@ -1,0 +1,169 @@
+{
+  "scope": "Read-only Git object study. Reference tests are separate from Free-Vector qualification.",
+  "sources": [
+    {
+      "repository": "QSOLKCB/INVARIANT",
+      "commit": "eeaffa40ff2243c8350b72304ec45f6e3d502802",
+      "tree": "75714e3566b85a49fdf26d57e7172024df664985",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "invariants/INV-007.md": {
+          "blob": "603633b1a12f64096383dab97f5f79a715622493",
+          "sha256": "da78d633ea5ca89774f8859f9c20acdaf659cd88813b1d7a1287bc31b61928ad"
+        },
+        "invariants/inv007.py": {
+          "blob": "e8161e0d092737f69321fe3bcbe523626b9dc486",
+          "sha256": "1fee375ce8c43ad05e19df66bc625f0538e5e637fcebbfa3fcb976ed26b36c2c"
+        },
+        "tests/test_inv007.py": {
+          "blob": "6a9796c79a01570dc8c257c07e33a90e2b9aaa0a",
+          "sha256": "6fdb71fc5564f3919862b762a613a2bd34298e2eea11c0f943043b2665aa005f"
+        },
+        "invariants/INV-012.md": {
+          "blob": "acff4c975fe331634382b036cb9a5bc1197bb6f8",
+          "sha256": "9df55431996602bd5b6533e9e8cda2cc83e5b2d48740ff991e5c8a486929a223"
+        },
+        "invariants/inv012.py": {
+          "blob": "58cca06ecb51ecfd75b55f2888dfe515e57dd4de",
+          "sha256": "ebdb0358f8eb9810a0ed92314995a028179765266715006ea83a0694353c5471"
+        },
+        "tests/test_inv012.py": {
+          "blob": "7083db8ad29e1421ce6f05eb2079e607ed6149bc",
+          "sha256": "3af0e87b8ae30756d9df0521416ce107f971144d5c1cd5e116297ab6dedf26f2"
+        },
+        "invariants/INV-013.md": {
+          "blob": "46d27556c1280a247df9d6fc0463757499c185ba",
+          "sha256": "e7fc830b1a3a061d875593009e971a858651925bee359af1da4a581bed7c9ea9"
+        },
+        "invariants/inv013.py": {
+          "blob": "e81b7b179046c16f863d2265f7d19cc9d14bd23c",
+          "sha256": "6854357a7e7e5a0119bf74d9f714bc8be05f895bccad67b46f3504551eb6a0ba"
+        },
+        "tests/test_inv013.py": {
+          "blob": "1c80491b3d9516022e4010b33ac4ec93cc009da2",
+          "sha256": "28075e5158c9b37b78a30d7e74e085f421aee0226d0cb7b9e869503890c3b159"
+        },
+        "invariants/INV-014.md": {
+          "blob": "27d4d05d217681735a90e6e1fcd024f8960cd5d8",
+          "sha256": "eb92021cde6e9a9c06b16505953993575c9f94e4c54c32d4ba2afcffd5028323"
+        },
+        "invariants/inv014.py": {
+          "blob": "2675b59bfd9fc72496f92acef0ff3275995a87c5",
+          "sha256": "6c4386dd73c42d9381af154b0f462958225f879eb5a89c8193b0b5ed690d5234"
+        },
+        "tests/test_inv014.py": {
+          "blob": "84044009d4193c4e7460e0c6674d3612a1f362ad",
+          "sha256": "c490f062401c36bfdcef09e79f5df303aa2f9866ba8d5eebb409fb7657e6ffe5"
+        },
+        "invariants/INV-015.md": {
+          "blob": "1178e1a414cb6e2fe94d98e1a13221969a02c264",
+          "sha256": "1a6cfbbe86bec58cd1074ab9d0f120b1d69caf44a5339eb098e997cc1833cf6f"
+        },
+        "invariants/inv015.py": {
+          "blob": "96f0ed1d0454411a3795749ab713f30d3ac7e6e2",
+          "sha256": "bb4a9921e21b058ee8690932e2f587c000e38dfeff8e9f92ddca85cbc3201adc"
+        },
+        "tests/test_inv015.py": {
+          "blob": "0c278155b1b2e871681055e2b2523b305a2bf2ee",
+          "sha256": "0daaa10c71fe193993392d94be328b9350aae5ed8884a294609f90b6c8e23a40"
+        },
+        "invariants/INV-016.md": {
+          "blob": "cd040bdc9a35beca064c2ac66c31127515a600cb",
+          "sha256": "7990f981f42d224ba5b6924df4406d60bab991ad1183253d66634bc8c5ebf1ad"
+        },
+        "invariants/inv016.py": {
+          "blob": "ebbae6b2865841e791a5e92077b7cef8f9d4973b",
+          "sha256": "a7cd6fb0dca8f992b4a1234e9afe551fa30b58821b91837ddd4e51f38086aac7"
+        },
+        "tests/test_inv016.py": {
+          "blob": "406d64502ef4d79fac096091ac90d554bb63fd28",
+          "sha256": "0300fd152d7ea5bb7cbe63ec875fbbddc24054320ad684649630b2f7f4f422fd"
+        },
+        "invariants/INV-017.md": {
+          "blob": "20637b51ef2093598890566812440996f266c405",
+          "sha256": "a7f00c36d03810da5d55ac578ec9208fe79894c21cb9e988fa9bb644c8cf34eb"
+        },
+        "invariants/inv017.py": {
+          "blob": "ba24a368eb28c299b21d3820c653797400959d08",
+          "sha256": "2d24d860df359f856031d9b05cd013f1bece3bba15871f545e78b3954ab4f344"
+        },
+        "tests/test_inv017.py": {
+          "blob": "ba8ccf8abe4ad8c00746f6363cce10b2997a5bb8",
+          "sha256": "cac9e399d5516a079db6c19d9fb3602462938ca158fe0a8b977b2a36e1cabe97"
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/4XGAMES",
+      "commit": "214827c22daa06b223386990ddd6885d9c22c342",
+      "tree": "5deeab88defeb1739ded4ffba846081b38cc851e",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "NOTICE": {
+          "blob": "5d4b25362bb685b0608ff62cb53179afc620b2c6",
+          "sha256": "278aaa9129de58992228626c14c1d2398958262c02c64db8edf3d0c1bbe6ddcd"
+        },
+        "docs/ARCHITECTURE.md": {
+          "blob": "a3e1245ad0e2b3e6ee8bfd03feac9930be1f104c",
+          "sha256": "efd404fd1e91839730f727f6749148a4737d403ba0635a058371d7a53e7e3c05"
+        },
+        "mods/emberwake/buildings.txt": {
+          "blob": "909a2148e27f8293b6841207c824e4d0378e163d",
+          "sha256": "df55f3f94f8c7564d67a8d09bc3b7c53f75b735956ab7f231d822fdc6d63ae1d"
+        },
+        "js/content.js": {
+          "blob": "afb0843a9abeb95afe778438c32933b4d06223f1",
+          "sha256": "6f12b9ac080b22b45360143e56b2c77bdbd3c4d5bb3294becc0eae282bef0f39"
+        },
+        "js/core.js": {
+          "blob": "f5d9b6ba992339b098dc54344e08b29f5630f4ee",
+          "sha256": "94fe731d038aabfd719bd9158126107a30144861536256285be440b597cfbab4"
+        },
+        "tests/core.test.mjs": {
+          "blob": "c05302141ffb155a29d14eb00c0b3e4772b9d558",
+          "sha256": "d22c744404a2c3752ecfe21ffcb4fbae2d0573c6ebc9e791587ece7cf1cb54dc"
+        }
+      }
+    }
+  ],
+  "referenceTests": [
+    "test_finite_equality_oracle (test_inv007.ReviewFreshnessTests.test_finite_equality_oracle)",
+    "test_missing_or_noncanonical_ids_refused (test_inv007.ReviewFreshnessTests.test_missing_or_noncanonical_ids_refused)",
+    "test_observed_revision_mismatch (test_inv007.ReviewFreshnessTests.test_observed_revision_mismatch)",
+    "test_same_abbreviated_prefix_is_not_identity (test_inv007.ReviewFreshnessTests.test_same_abbreviated_prefix_is_not_identity)",
+    "test_conservation_alone_is_insufficient (test_inv012.CommodityTransferTests.test_conservation_alone_is_insufficient)",
+    "test_finite_oracle (test_inv012.CommodityTransferTests.test_finite_oracle)",
+    "test_invalid_inputs (test_inv012.CommodityTransferTests.test_invalid_inputs)",
+    "test_large_exact_integers_and_example (test_inv012.CommodityTransferTests.test_large_exact_integers_and_example)",
+    "test_transit_refinement (test_inv012.CommodityTransferTests.test_transit_refinement)",
+    "test_exhaustive_tables_and_histories (test_inv013.InputEquivalenceTests.test_exhaustive_tables_and_histories)",
+    "test_invalid_domain (test_inv013.InputEquivalenceTests.test_invalid_domain)",
+    "test_other_input_and_rules_matter (test_inv013.InputEquivalenceTests.test_other_input_and_rules_matter)",
+    "test_sampling_counterexample (test_inv013.InputEquivalenceTests.test_sampling_counterexample)",
+    "test_constant_velocity_commutes (test_inv014.FrameEquivalenceTests.test_constant_velocity_commutes)",
+    "test_counterexamples (test_inv014.FrameEquivalenceTests.test_counterexamples)",
+    "test_invalid_domain (test_inv014.FrameEquivalenceTests.test_invalid_domain)",
+    "test_round_trip_and_forward_oracle (test_inv014.FrameEquivalenceTests.test_round_trip_and_forward_oracle)",
+    "test_all_short_histories_against_first_occurrence_oracle (test_inv015.SingleHitTests.test_all_short_histories_against_first_occurrence_oracle)",
+    "test_counterexamples_to_stronger_claims (test_inv015.SingleHitTests.test_counterexamples_to_stronger_claims)",
+    "test_distinct_attacks_and_targets_are_independent (test_inv015.SingleHitTests.test_distinct_attacks_and_targets_are_independent)",
+    "test_invalid_domain (test_inv015.SingleHitTests.test_invalid_domain)",
+    "test_rejection_does_not_consume_future_eligibility (test_inv015.SingleHitTests.test_rejection_does_not_consume_future_eligibility)",
+    "test_analytic_path_derivative (test_inv016.MovingFrameTests.test_analytic_path_derivative)",
+    "test_forward_oracle_and_inverse (test_inv016.MovingFrameTests.test_forward_oracle_and_inverse)",
+    "test_invalid_domain (test_inv016.MovingFrameTests.test_invalid_domain)",
+    "test_stationary_local_and_inverse_counterexamples (test_inv016.MovingFrameTests.test_stationary_local_and_inverse_counterexamples)",
+    "test_all_short_histories (test_inv017.ComplementTests.test_all_short_histories)",
+    "test_conservation_does_not_prove_event_freshness (test_inv017.ComplementTests.test_conservation_does_not_prove_event_freshness)",
+    "test_reinforcement_and_loss (test_inv017.ComplementTests.test_reinforcement_and_loss)",
+    "test_reject_invalid_partitions (test_inv017.ComplementTests.test_reject_invalid_partitions)"
+  ]
+}

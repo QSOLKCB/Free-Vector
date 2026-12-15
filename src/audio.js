@@ -203,6 +203,13 @@ function effects(context) {
     (.31*noise()+.32*Math.sin(TAU*(118*t+5*(1-Math.exp(-31*t))))) * Math.exp(-11*t));
   put('union-bolt', .23, t => .29 * Math.sin(TAU*(620*t+16*(1-Math.exp(-40*t)))) *
     (1+.45*Math.sin(TAU*157*t)) * Math.exp(-13*t));
+  // Instrument returns and the short cracking transient are separate from
+  // the bore motor. Keep the original effect and tracker sequences intact.
+  chime('assay', [71, 83, 90], .065, .25);
+  chime('oreCollect', [61, 69, 76, 85], .068, .26);
+  put('oreCut', .48, t =>
+    (.44*Math.sin(TAU*(86*t+5*(1-Math.exp(-53*t))))+.52*rumble())*Math.exp(-9*t)
+    +(.22*noise()+.21*Math.sin(TAU*642*t))*Math.exp(-24*t));
   return clips;
 }
 
@@ -781,6 +788,14 @@ export class FlightAudio {
       mix.rift+=.12*vacuum;
       mix.ash+=.13*vacuum;
     }
+    // The pilot hears the hull-mounted cutter, even in vacuum. No extra
+    // transport or unbounded queue of cue voices while holding a control.
+    const work=game?.prospect;
+    if(work?.mode==='cut'&&work.beam){
+      mix.iron+=.56;
+      pan.iron=0;
+    }else if(work?.mode==='scan')mix.glass+=.29;
+    else if(work?.mode==='collect')mix.iron+=.22;
     const rate=(frontiers[game?.worldId]?.rate??1)*(1-.31*vacuum);
     for (const name in this.layers) {
       const layer = this.layers[name];

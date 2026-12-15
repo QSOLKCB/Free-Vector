@@ -13,26 +13,30 @@ export const FLEET_ACTIONS = Object.freeze({
   wing:'Fleet · Wing command',shield:'Fleet · Shield allocation',battery:'Fleet · Battery',
   dock:'Fleet · Docking assist',assistFleet:'Fleet · Approach target',salvage:'Fleet · Collect salvage'
 });
+export const INDUSTRIAL_ACTIONS = Object.freeze({
+  scan:'Prospecting · Scan',mine:'Prospecting · Extract',collect:'Prospecting · Collect',
+  brake:'Prospecting · Hold position'
+});
 export const FLIGHT = {
   '':'Unassigned',fire:'Primary fire',secondary:'Secondary fire',boost:'Afterburner',
   camera:'Camera',map:'Tactical map',port:'Next service gate',pause:'Pause',photo:'Photo mode',hud:'Show / hide HUD',
   next:'Next primary',prev:'Previous primary',nextSecondary:'Next secondary',prevSecondary:'Previous secondary',
   up:'Pitch up',down:'Pitch down',left:'Yaw left',right:'Yaw right',bankLeft:'Roll left',bankRight:'Roll right',
-  faster:'Throttle up',slower:'Throttle down',...FLEET_ACTIONS,
+  faster:'Throttle up',slower:'Throttle down',...FLEET_ACTIONS,...INDUSTRIAL_ACTIONS,
   ...Object.fromEntries(Array.from({length:13},(_,n)=>['slot'+(n+1),'Primary slot '+(n+1)])),
   ...Object.fromEntries(Array.from({length:13},(_,n)=>['secondary'+(n+1),'Secondary slot '+(n+1)]))
 };
 export const MENU = {
   '':'Unassigned',use:'Confirm / mark',back:'Back',pause:'Pause / resume',map:'Close map',
   up:'Up',down:'Down',left:'Left',right:'Right',tabLeft:'Previous tab / zoom out',
-  tabRight:'Next tab / zoom in',port:'Next gate',clear:'Clear marker',layer:'Chart layer'
+  tabRight:'Next tab / zoom in',port:'Next gate',clear:'Clear marker',layer:'Chart layer',deposit:'Cycle mineral site'
 };
 export const unipolar=role=>['lever','pedalLeft','pedalRight'].includes(role);
 export const blankAxis=index=>({index,role:'',min:-1,center:0,max:1,dead:.15,curve:1,invert:false});
 const standardAxes=['yaw','pitch','roll','throttle'];
 const standardButtons=['fire','boost','secondary','camera','bankLeft','bankRight','boost','fire','map','pause',
   'port','photo','nextSecondary','prevSecondary','prev','next'];
-const standardMenu=['use','back','clear','layer','tabLeft','tabRight','','','map','pause','port','','up','down','left','right'];
+const standardMenu=['use','back','clear','layer','tabLeft','tabRight','','','map','pause','port','deposit','up','down','left','right'];
 
 export function defaultDevice(pad){
   const device={id:pad.id??'',index:pad.index??0,axes:[],buttons:[]};

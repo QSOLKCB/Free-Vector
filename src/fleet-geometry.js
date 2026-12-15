@@ -16,6 +16,10 @@ const ports={
   pathfinder:[...pair(1.96,-.55,-3.18)],
   corsair:[...pair(1.46,-.41,-1.8),[0,-.42,-7.31]],
   titan:[...pair(5.98,-.52,-6.48)],
+  seeker:[...pair(1.6,-.43,-3.32)],
+  excavator:[...pair(2.82,-.58,-7.82)],
+  mule:[...pair(5.38,-.75,-5.01),...pair(7.45,-.41,-1.92)],
+  harvester:[...pair(6.38,-.63,-9.32)],
   sovereign:[...pair(3,-1.18,-7.3),...pair(6.6,-.35,-4.8),...pair(9.2,-.39,-1.1)]
 };
 for(const sockets of Object.values(ports)){
@@ -130,6 +134,56 @@ export const FRAMES={
     tower:[1.35,7.37],
     crates:[[-8.9,-4.76],[-4.63,-.52],[-.4,3.72],[3.84,7.95]]
   },
+  // A narrow cabin on a gull wing, with swept outriggers carrying the
+  // scanner vanes clear of the intakes.
+  seeker:{
+    cutter:[9.71,-7.67,-4.96,.42],
+    body:[[-8.2,.22,.21,-.19],[-4.8,.91,.81,-.68],[-1.8,1.16,.88,-.59],[3.8,.84,.58,-.69],[5.8,.31,.28,-.19]],
+    cabin:[-6.9,-.51,.88,1.56],
+    wings:[
+      [[.65,-1.5,3.66,.22,-.23],[4.03,-3.4,1.5,.84,.44],[7.26,-4.62,-1.84,.79,.49],[10.4,-6.5,-5.13,.22,-.13]],
+      [[.77,2.42,4.37,.03,-.34],[3.76,4.41,6.2,-.15,-.46],[5.58,6.47,7,-.32,-.5]]],
+    engines:[[1.6,-3.16,7.09,.81]],
+    fin:[7.24,-4.6,-1.9,2.14,.58]
+  },
+  // Twin forward booms flank a raised operator's cab. The deep gap
+  // ahead of the cab remains traversable for small fragments.
+  excavator:{
+    cutter:[6.51,-10.87,-6.38,.65],
+    body:[[-5.6,1.17,.74,-.88],[-3.45,1.76,1.23,-1.16],[2.5,1.93,1.19,-1.21],[6.57,1.52,.69,-.71],[7.4,.97,.47,-.51]],
+    cabin:[-5.2,-.06,1.33,2.57],
+    wings:[
+      [[1.06,-2.07,3.68,.51,-.65],[3.3,-3.44,3.85,.61,-.7],[6.26,-8.81,.01,.33,-.41],[7.11,-8.24,-3.18,.23,-.37]],
+      [[1.24,3.14,5.66,.35,-.3],[5.68,2.69,4.35,.29,-.47],[7.72,1.5,2.65,.11,-.39]]],
+    engines:[[2.82,-7.65,8.63,1.21],[5.69,-5.15,5.32,.86]],
+    fin:[2.78,1.89,6.64,3.02,-.91]
+  },
+  // Compact armour around two pairs of recessed cargo bins, broad
+  // lateral drive banks and short clipped wings.
+  mule:{
+    cutter:[2.8,-6.85,-3.9,.44],
+    body:[[-8.48,1.18,.77,-1],[-6.66,1.97,1.22,-1.27],[-3,2.04,1.33,-1.44],[5.62,1.95,1.32,-1.32],[7.28,1.45,.91,-.77]],
+    cabin:[-8.17,-3.76,1.38,2.22],
+    wings:[
+      [[.92,-5.64,5.3,.9,-.93],[4.84,-4.77,5.7,1,-1],[7.46,-1.33,6.53,.48,-.46],[8.85,.81,5.29,.31,-.34]]],
+    engines:[[5.38,-4.84,9,1.26],[7.45,-1.76,7.15,.88]],
+    fin:[5.46,1.44,6.15,3.09,-1.24],
+    crates:[[-4.18,-.29],[-.12,3.76]]
+  },
+  // Long, widely separated intake rails overlap the main drive pods.
+  // The dorsal heat exchanger sits behind the loading spine.
+  harvester:{
+    cutter:[8.02,-10.1,-6.53,.7],
+    body:[[-10.66,.91,.54,-.84],[-9.17,1.74,.93,-1.02],[-6,1.93,1.24,-1.29],[7.51,1.85,1.36,-1.4],[10.5,1.14,.89,-.95]],
+    cabin:[-10.27,-5.49,1.46,2.54],
+    wings:[
+      [[1.26,-4.69,-1.81,.46,-.55],[5.5,-6.42,-2.39,.28,-.52],[7.51,-8.05,-4.49,.13,-.42],[8.53,-8.97,-6.48,.11,-.31]],
+      [[1.53,.91,7.28,.56,-.77],[5.59,.07,7.63,.49,-.55],[8.55,-1.86,5.88,.24,-.41],[10.22,-2.32,2.28,.07,-.34]]],
+    engines:[[2.64,4.52,10.68,1.37],[6.38,-9.16,9.12,1.32],[8.77,-2.32,6.17,.92]],
+    fin:[6.49,1.43,7.13,3.81,.71],
+    tower:[2.31,8.95],
+    crates:[[-6.95,-3.04],[-2.89,1.04],[1.19,5.12]]
+  },
   sovereign:{
     body:[[-9.8,.38,.31,-.37],[-6.6,1.76,1.33,-1.31],[-1.92,2.49,1.84,-1.58],[5.94,2.5,1.66,-1.48],[9.13,1.65,1.2,-1.03]],
     cabin:[-8,1.34,1.33,3.02],
@@ -172,6 +226,10 @@ function envelope(id,h) {
       part(s>0?X:-x,Math.min(b,c),Math.min(z,a),s>0?x:-X,Math.max(t,u)+.048,Math.max(Z,A));
     });
     for(const [x,z,Z,r] of h.engines)bay(s*x,r,-r,1.14*r,z,Z);
+    if(h.cutter){
+      const [x,z,Z,r]=h.cutter;
+      bay(s*x,r,-r,r,z,Z);
+    }
     if(h.fin){
       const [x,z,Z,t,c]=h.fin;
       bay(s*(x+.5*c),Math.abs(c)*.5+.12,.28,t,z,Z);
@@ -184,10 +242,17 @@ function envelope(id,h) {
     Math.hypot(...min.map((a,i)=>Math.max(Math.abs(a),Math.abs(max[i]))))));
   return Object.freeze({boxes:Object.freeze(boxes),radius});
 }
-export const ENVELOPES=Object.freeze(Object.fromEntries(
-  Object.entries(FRAMES).map(([id,h])=>[id,envelope(id,h)])));
+// Preserve the original carrier survey roster for FV-006C. Gameplay uses
+// the union, including the four new ships with integrated cutters.
+function shapes(industrial){
+  return Object.freeze(Object.fromEntries(Object.entries(FRAMES)
+    .filter(([,h])=>!!h.cutter===industrial).map(([id,h])=>[id,envelope(id,h)])));
+}
+export const ENVELOPES=shapes(false);
+export const INDUSTRIAL_ENVELOPES=shapes(true);
+export const CAPTAIN_ENVELOPES=Object.freeze({...ENVELOPES,...INDUSTRIAL_ENVELOPES});
 
 // Preserve the exact reference camera on all three legacy variants.
 export function chaseDistance(id, metres) {
-  return metres * Math.max(1,(ENVELOPES[id]?.radius??9.1)/9.1);
+  return metres * Math.max(1,(CAPTAIN_ENVELOPES[id]?.radius??9.1)/9.1);
 }

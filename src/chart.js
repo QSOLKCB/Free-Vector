@@ -1,3 +1,4 @@
+import {chartDeposits,depositPin,nextDeposit,assay,hexagon,seamTint} from './prospect-chart.js';
 import { orbitalSites, SPACE_NAMES } from './orbit.js';
 import { WORLDS } from './worlds.js';
 import { PLANETS } from './planets.js';
@@ -81,6 +82,18 @@ function orbitMarks(g){
 export function selectPoint(g,view,u,v,threshold) {
   const [x,z]=unproject(view,clamp(u,0,1),clamp(v,0,1));
   let nearest=null;
+  // Gate and discovery semantics remain distinct from a seam's surface
+  // normal. Give an exact tie to an existing gate or signal.
+  if(g.prospect)for(const site of chartDeposits(g)){
+    const [a,,b]=site.pos;
+    const d=Math.hypot(x-a,z-b);
+    const [u,v]=project(view,a,b);
+    if(d<=threshold&&u>=0&&u<=1&&v>=0&&v<=1){
+      nearest=site;
+      threshold=d;
+    }
+  }
+  const deposit=nearest;
   if(g.career&&!g.career.mission){
     for(const item of [...g.career.gates,g.career.signal,...orbitMarks(g)]){
       if(!item)continue;
@@ -92,13 +105,14 @@ export function selectPoint(g,view,u,v,threshold) {
         threshold=d;
       }
     }
-    if(nearest){
+    if(nearest&&nearest!==deposit){
       const pin={name:nearest.name,pos:nearest.pos.slice()};
       if(!nearest.normal)pin.discovery=nearest.id;
       else pin.port=nearest.port;
       return pin;
     }
   }
+  if(deposit)return depositPin(deposit);
   const symbols=combatSymbols(g,view,threshold/13);
   for(const site of [...(g.sites||[]),...symbols,...portalSymbols(g)]){
     const d=Math.hypot(site.x-x,site.z-z);
@@ -325,6 +339,19 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
       circle(x,y,r,'#071a26',5);
       circle(x,y,r,amber,2);
     }
+    const seams=g.prospect?chartDeposits(g):[];
+    for(const site of seams){
+      const [x,y]=projectTarget(site);
+      if(!visible(x,y))continue;
+      const tint=site.scanned?site.remaining?mint:faint:seamTint;
+      hexagon(path,x,y,wide?5:8,tint);
+      if(site.scanned&&!site.remaining)path([x-5,y+5,x+5,y-5],tint,2);
+      const d=hover?Math.hypot(x-hover.x,y-hover.y):Infinity;
+      if(d<=nearest){
+        tooltip={name:site.name+' · '+assay(site),x,y};
+        nearest=d;
+      }
+    }
     if(g.waypoint){
       const [x,y]=projectTarget(g.waypoint);
       diamond(x,y,10,ice);
@@ -382,12 +409,17 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
 
     rect(right,top,width,151,panel);
     const cx=right+16,color=g.waypoint?ice:amber;
-    text(g.waypoint?'WAYPOINT':objective?'NEXT OBJECTIVE':'WAYPOINT',cx,top+23,13,ice);
+    const seam=g.prospect?.sites.find(s=>s.id===g.waypoint?.deposit);
+    text(seam?'SEAM  /  '+assay(seam):g.waypoint?'WAYPOINT':objective?'NEXT OBJECTIVE':'WAYPOINT',
+      cx,top+23,13,seam?seamTint:ice,'left',width-32);
     if(target){
       const {bearing,distance}=course(g.pos,target.pos);
       const label=target.name||'Drone '+target.id;
       text(label.toUpperCase(),cx,top+51,Math.min(18,485/label.length),white);
-      text('BRG  '+bearing+'     '+distance,cx,top+78,16,color);
+      if(seam){
+        const face=seam.domain==='orbit'?(seam.normal[0]>0?'EAST':'WEST'):'TOP';
+        text(bearing+'   '+distance+'   '+face+' FACE   '+Math.round(seam.pos[1])+' M',cx,top+78,14,color,'left',width-32);
+      }else text('BRG  '+bearing+'     '+distance,cx,top+78,16,color);
     }else{
       text('Choose a destination',cx,top+54,18,white);
       text(traffic?'Select a ship, site or open ground':'Select a diamond or open ground',cx,top+80,14,faint);
@@ -450,13 +482,18 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     button('−',right+220,bottom-138,56,40,()=>{view=zoom(view,2);});
     button('+',right+282,bottom-138,56,40,()=>{view=zoom(view,.5);});
     text(cursor?'MOVE TO EDGE  Pan   LB/RB  Zoom':'DRAG  Pan    SCROLL  Zoom',right,bottom-71,14,white);
+    if(seams.length)button(cursor?'R3  NEXT DEPOSIT':'NEXT DEPOSIT',right,bottom-59,192,37,markNext,seamTint);
     if(g.under){
-      button('FACILITY MAP',right+203,bottom-59,135,37,()=>show(g.waypoint?.facility||g.under.near));
+      button(cursor&&seams.length?'Y  FACILITY MAP':'FACILITY MAP',right+203,bottom-59,135,37,()=>show(g.waypoint?.facility||g.under.near));
       const open=g.career&&!g.career.mission;
       const guide=open?'○ CHOOSE SERVICE GATE':'□ PORTAL  /  CLICK TO MARK';
-      text(cursor?'A  Mark   X  Clear'+(open?'   L3  Gate':''):guide,right,bottom-42,13,ice);
-    }else text(cursor?'A  Mark   X  Clear':'CLICK  Set waypoint',right,bottom-45,14,white);
-    text(cursor?(g.under?'Y  Facility    B  Back':'B  Back'):'ESC  Return to pause menu',right,bottom-11,14,ice);
+      if(!seams.length)text(cursor?'A  Mark   X  Clear'+(open?'   L3  Gate':''):guide,right,bottom-42,13,ice);
+    }else if(!seams.length)text(cursor?'A  Mark   X  Clear':'CLICK  Set waypoint',right,bottom-45,14,white);
+    if(seams.length){
+      hexagon(path,right+7,bottom-10,7,seamTint);
+      text(cursor?'A Mark  X Clear  L3 Gate  B Back':'Deposit   /   ESC  Return to menu',
+        right+24,bottom-10,13,ice);
+    }else text(cursor?(g.under?'Y  Facility    B  Back':'B  Back'):'ESC  Return to pause menu',right,bottom-11,14,ice);
 
     const legend=g.combat
       ? [['CORE',contactColor],['SUPPLY',pickupColor],['OBJECTIVE',amber],[traffic?'MARK':'PILOT / MARK',ice]]
@@ -509,6 +546,17 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     }
     drag=null;request();
   }
+  function markNext(){
+    const pin=nextDeposit(game);
+    if(!pin)return;
+    game.waypoint=pin;
+    const [x,,z]=pin.pos;
+    view=viewport(view.extent,x,z,8192);
+    if(cursor){
+      const [u,v]=project(view,x,z);
+      cursor={u,v};
+    }
+  }
   function mark({u,v}){
     const pin=selectPoint(game,view,u,v,13*view.span/layout.wMap);
     if(pin.port)cyclePort(game,pin.port);
@@ -559,6 +607,7 @@ export function tacticalChart(canvas,c,setup,text,path,circle) {
     }else if(pressed.size===1){
       const key=pressed.values().next().value;
       if(key==='clear')game.waypoint=null;
+      if(key==='deposit'&&!depth&&game.prospect)markNext();
       if(key==='port'&&cyclePort(game)){
         show(null);
         const [x,,z]=game.career.dock.pos;

@@ -5,6 +5,9 @@ import {Quaternion,Vector3} from '../vendor/three/three.core.min.js';
 import {directedLane} from './orbital-layout.js';
 
 export const LANE_RADIUS=180;
+// A rig can hold position without moving the throttle. The same brake
+// vetoes capture at the hoop and releases existing external thrust.
+const braking=(g,input)=>input.throttle<-.1||!!(g.prospect&&input.brake);
 const along=(p,l)=>l.normal.reduce((s,v,i)=>s+(p[i]-l.start[i])*v,0);
 function offset(p,l,d){
   return p.map((v,i)=>v-l.start[i]-d*l.normal[i]);
@@ -26,7 +29,7 @@ export function interrupt(g,reason){
 export function laneSteering(g,nose,input){
   const l=g.lane;
   if(!l)return;
-  if(input.throttle<-.1||Math.abs(input.yaw)>.1||Math.abs(input.pitch)>.1||
+  if(braking(g,input)||Math.abs(input.yaw)>.1||Math.abs(input.pitch)>.1||
      Math.abs(input.dx)>1e-4||Math.abs(input.dy)>1e-4||g.career.to!==l.to){
     interrupt(g,'Manual control');
     return;
@@ -50,7 +53,7 @@ export function lanePass(g,previous,nose,input){
       interrupt(g,'Outside lane');
     return;
   }
-  if(g.status!=='flying'||g.pos[1]<16000||!input.boost||input.throttle<-.1||
+  if(g.status!=='flying'||g.pos[1]<16000||!input.boost||braking(g,input)||
      !g.career.dock.orbital||!g.career.cleared)return;
   // A free pilot may enter from either neighbouring station even after
   // changing destination in mid-flight. Only the selected direction arms.

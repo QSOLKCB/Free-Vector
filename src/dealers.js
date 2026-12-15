@@ -4,7 +4,7 @@
 import { WORLDS, STATIONS as SURFACE } from './worlds.js';
 import { ALL_PORTS as STATIONS, NETWORK_PORTS } from './orbital-economy.js';
 import { SITES, sitesFor } from './signals.js';
-import { ALL_HULLS as FLEET, ALL_KITS as KITS, fitStats, hullsFor, kitsFor } from './fleet.js';
+import { INDUSTRIAL_HULLS, CAPTAIN_HULLS as FLEET, CAPTAIN_KITS as KITS, fitStats, hullsFor, kitsFor } from './fleet.js';
 import { checkLoadout, sellers } from './fleet-ledger.js';
 import { ALL_SITES } from './discoveries.js';
 import { equipmentPrice, hullQuote, levelOf, repairCost, resupplyCost, transact } from './career.js';
@@ -20,10 +20,12 @@ const label=(name,value)=>`<div><b class="pd-label">${name}</b><strong>${value}<
 const remaining=(title,n)=>n<0?label(title+' gap','<span class="pd-sun">'+money(-n)+'</span>'):label('After '+title,money(n));
 const points=n=>n+(n===1?' fit point':' fit points');
 const pad=n=>String(n).padStart(2,'0');
-const manifest=ship=>ship.equipment.map(id=>{
+const standard=ship=>Object.hasOwn(INDUSTRIAL_HULLS,ship.hull)&&!ship.equipment.includes('extractor')?
+  'Integrated cutter':'';
+const manifest=ship=>[standard(ship),...ship.equipment.map(id=>{
   const k=KITS[id];
   return k.name+(k.weapon?' × '+ship.ammo[k.weapon]:'');
-}).join(' · ')||'Built-in Pulse only';
+})].filter(Boolean).join(' · ')||'Built-in Pulse only';
 
 // Outposts and surface outfitters share prices and confirmation behaviour.
 export function serviceButtons({p,button,root,perform,tab,to}){
@@ -56,6 +58,10 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
     const list=available(item);
     const every=Object.keys(SURFACE).every(id=>list.includes(id));
     const orbit=list.filter(id=>NETWORK_PORTS[id]);
+    if(every&&orbit.length===Object.keys(NETWORK_PORTS).length)return 'Every surface and orbital market';
+    if(orbit.length===Object.keys(NETWORK_PORTS).length)
+      return list.filter(id=>SURFACE[id]).map(station).join(' · ')+' · All orbital markets';
+    if(orbit.length===7&&list.length===7&&orbit.every(id=>NETWORK_PORTS[id].family==='yard'))return 'All seven orbital shipyards';
     if(every&&orbit.length===7&&orbit.every(id=>NETWORK_PORTS[id].family==='yard'))
       return 'Every surface port and orbital shipyard';
     return [every?'Every surface port':'',...(every?orbit:list)
@@ -160,7 +166,7 @@ export function dealerPanel({p,tab,to,prefs,button,perform,selectTab,root,text})
           ' after a '+money(value)+' trade-in. Current cargo, fittings and ammunition transfer. Balance '+money(p.credits-net)+'.',
           'Trade in',exchange,'yd-action')}
         ${request(keep,'Keep both ships?',money(target.price)+' for a new '+target.name+
-          ' with Pulse only. '+handoff+' Balance '+money(p.credits-target.price)+'.','Keep both',purchase)}</div>`;
+          (Object.hasOwn(INDUSTRIAL_HULLS,pick)?' with Pulse and an integrated cutter. ':' with Pulse only. ')+handoff+' Balance '+money(p.credits-target.price)+'.','Keep both',purchase)}</div>`;
     }
     return `<div class="yd-main">
       <div class="yd-showroom">

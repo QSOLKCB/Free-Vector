@@ -1,5 +1,7 @@
 # Independent Pilot • Surface and orbital markets
 
+The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
+
 **Launch without a contract to fly wherever you want.** Every port on your current world accepts a freelance flight. Pick a heading and fly, pursue hostiles, look for wreckage, follow a local rumour or carry your own goods. The next successful dock settles that flight. A contract reserves a specific route and replaces freelance awards with the agreed fee. All these activities work from a new captain without playing Story.
 
 For a first trading run from Courier Deck, buy five Machine Parts, book **Priority freight** and launch for Meridian. Both loads fit in the starting Kestrel. The four sealed crates occupy space but belong to the dispatcher. Flying through Meridian's ring pays 1,880 credits and releases those crates. Sell the five personal units at the new day's price. The sale is a separate decision. The opening route also works without any speculative purchase.

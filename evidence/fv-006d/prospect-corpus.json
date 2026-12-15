@@ -1,0 +1,35 @@
+{
+  "format": "free-vector.prospecting.v1",
+  "series": "world i mod 7, seed uint32(i * 2654435761), i=0..1007",
+  "scope": "Generation and synthetic 120 Hz tool histories at exposed faces. No travel or settlement claim.",
+  "layouts": 1008,
+  "faces": 16128,
+  "histories": 2016,
+  "byWorld": {
+    "cinder": 144,
+    "iskra": 144,
+    "vesper": 144,
+    "aurelia": 144,
+    "pelagos": 144,
+    "brimstone": 144,
+    "noctis": 144
+  },
+  "byMineral": {
+    "iron": 5035,
+    "ice": 4051,
+    "cobalt": 4023,
+    "crystal": 3019
+  },
+  "ticks": 1421352,
+  "interruptions": 3200,
+  "occluded": 1600,
+  "blockedFull": 416,
+  "partial": 512,
+  "drone": 800,
+  "manual": 800,
+  "repeat": 2016,
+  "cut": 3600,
+  "taken": 2896,
+  "loose": 704,
+  "identityAndHistorySha256": "dc4fe077646f2980862ee5b1737f2f9fcad4582afa7286d11593fa43bfce1dd5"
+}

@@ -11,9 +11,11 @@ import { PULSE, HZ } from './sim.js';
 import { createCombatView } from './combat-view.js';
 import { createDepthView } from './depth-view.js';
 import { orbitalView } from './orbit-view.js';
+import { industryTrafficView } from './industry-traffic-view.js';
+import { prospectView } from './prospect-view.js';
 import { networkView } from './network-view.js';
 import { createPortView } from './port-view.js';
-import { ENVELOPES, chaseDistance } from './fleet-geometry.js';
+import { CAPTAIN_ENVELOPES, chaseDistance } from './fleet-geometry.js';
 import { createShip } from './ship.js';
 
 const V = T.Vector3;
@@ -159,7 +161,7 @@ export function createView(canvas) {
   let planet=PLANETS.pad,heading;
   const horizon=new T.Color(),skyTint=new T.Color();
   const sky=createSky(scene);
-  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation,network;
+  let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation,network,prospect,industrial;
   const glow=glowMap();
   scene.add(ship.group);
   const bursts=burstPool(scene,glow);
@@ -286,6 +288,10 @@ export function createView(canvas) {
       outpost=station?orbitalView(scene,station,glow,planet):null;
       network?.dispose();
       network=station&&g.network?networkView(scene,g.network,glow,planet):null;
+      industrial?.dispose();
+      industrial=leg&&g.prospect?industryTrafficView(scene):null;
+      prospect?.dispose();
+      prospect=leg&&g.prospect?prospectView(scene,g,glow):null;
       heading=leg?.departureNormal??leg?.gates.find(gate=>gate.port===leg.planet)?.normal;
       if(heading?.[1]){
         const h=Math.hypot(heading[0],heading[2]);
@@ -315,7 +321,7 @@ export function createView(canvas) {
       }
     }
     const model=ship.group;
-    const size=ENVELOPES[hull]?.radius??9.1;
+    const size=CAPTAIN_ENVELOPES[hull]?.radius??9.1;
     model.visible=menu||!!photo||!cockpit;
     const activeView=menu?'title':photo?'photo':cockpit?'cockpit':cinematic?'cinematic':'chase';
     if(activeView!==previousView) previousTime=undefined;
@@ -390,6 +396,8 @@ export function createView(canvas) {
     port?.update(camera,flow);
     outpost?.update(camera,flow);
     network?.update(camera,flow,g);
+    industrial?.update(g);
+    prospect?.update(camera,flow,opts,g);
     drones.forEach((m,i)=>{
       const target=g.targets[i];
       m.visible=!menu&&target?.hp>0;

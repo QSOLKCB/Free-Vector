@@ -1,5 +1,7 @@
 # The Shipyard · Independent Pilot
 
+The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
+
 **Pick a job for your next ship.** At every surface concourse you can inspect the regular airframes, compare your installed build to a bare airframe, and see where to buy it. No story chapter or contract unlocks the dealers.
 
 ## External moorings · Capital Fleet

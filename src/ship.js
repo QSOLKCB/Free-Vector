@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Kestrel 07 and the shipyard fleet. Sections run from the nose (-Z) towards the exhausts (+Z).
 // Batch all rigid panels by finish. No loaders or per-frame geometry churn.
-import { ALL_HULLS as FLEET } from './fleet.js';
+import { CAPTAIN_HULLS as FLEET } from './fleet.js';
 import { FRAMES, hardpoints } from './fleet-geometry.js';
 import * as T from '../vendor/three/three.module.min.js';
 
@@ -22,6 +22,10 @@ const liveries = {
   pathfinder:[0x35f4f9,0x067584,'48',0x5df6ff],
   corsair:[0xcfef2b,0x557413,'16',0xcaff58],
   titan:[0xfe6733,0x973922,'92',0xff9648],
+  seeker:[0x17f3bf,0x066964,'03',0x49ffea],
+  excavator:[0xffc219,0xba5912,'42',0x6bebff],
+  mule:[0xff4825,0x662316,'66',0xffa63a],
+  harvester:[0xcdfb42,0x618926,'84',0x90f9ff],
   sovereign:[0xfce482,0xad732d,'01',0xfff092]
 };
 
@@ -370,6 +374,7 @@ export function createShip(hull='kestrel') {
 function fleetPanels(id,h,{face,body,light,glass,decal,engine},blaze,deep,plasma){
   const armour={wraith:0x33455b,leviathan:0xadb5b2,vindicator:0x697786,
     starhawk:0x8995ae,pathfinder:0xffeecc,corsair:0x4c5862,titan:0x9cabb7,
+    seeker:0xc9ddeb,excavator:0x4d5c68,mule:0xa7a893,harvester:0x384558,
     sovereign:0x434356,nomad:0xfff2e0}[id]??white;
   const skin=[armour,armour,edge,graphite,graphite],rim=[blaze,blaze,deep,graphite,black];
   body(0,h.body,h.body.slice(1).map((_,i)=>i===0?rim:skin));
@@ -421,6 +426,22 @@ function fleetPanels(id,h,{face,body,light,glass,decal,engine},blaze,deep,plasma
       }
       if(j===wing.length-1)face(blaze,[[sign*b[0],b[3],b[1]],[sign*b[0],b[3],b[2]],
         [sign*b[0],b[4],b[2]],[sign*b[0],b[4],b[1]]]);
+    }
+    if(h.cutter){
+      // Paired optical heads with recessed lenses and ribbed ceramic jackets.
+      const [offset,z,Z,r]=h.cutter,x=sign*offset;
+      const ring=(t,w)=>[z+t*(Z-z),r*w,r*w,-r*w];
+      body(x,[ring(0,.87),ring(.08,1),ring(.26,.93),ring(.32,.87),ring(.85,.87),ring(1,.65)],
+        [edge,rim,black,skin,graphite]);
+      for(let i=0;i<6;i++){
+        const t=.33+i*.078;
+        body(x,[ring(t,.94),ring(t+.04,.94)],[i%2?black:blaze]);
+      }
+      for(let i=0;i<8;i++){
+        const point=(j,v)=>[x+r*v*Math.cos(j*Math.PI/4),r*v*Math.sin(j*Math.PI/4),z-.005];
+        face(plasma,[point(i,.6),point(i+1,.6),point(i+1,.41),point(i,.41)],light);
+        face(cyan,[point(i,.23),point(i+1,.23),[x,0,z-.005]],light);
+      }
     }
     if(h.fin){
       const [x,z,Z,height,cant]=h.fin;

@@ -1,0 +1,108 @@
+{
+  "status": "FAIL",
+  "zipSha256": "1942edaa7b330e0ec680a8c5e2be9a400627760ba4b20e51d8acdb030334906e",
+  "trialSha256": "7d5b0c4322e3ad930e331c842fe8192755cb3c3928dcf21b3cba3099abe098f8",
+  "flightResult": {
+    "orbital": {
+      "status": "won",
+      "tick": 13506,
+      "firstCommands": [
+        [
+          60,
+          "mouse",
+          -55,
+          -115
+        ],
+        [
+          60,
+          "KeyU",
+          true
+        ],
+        [
+          76,
+          "mouse",
+          -55,
+          -115
+        ],
+        [
+          78,
+          "KeyU",
+          false
+        ],
+        [
+          78,
+          "KeyW",
+          true
+        ],
+        [
+          78,
+          "ShiftLeft",
+          true
+        ]
+      ]
+    },
+    "surface": {
+      "status": "won",
+      "tick": 13987,
+      "firstCommands": [
+        [
+          54,
+          "mouse",
+          -11,
+          14
+        ],
+        [
+          54,
+          "KeyW",
+          true
+        ],
+        [
+          54,
+          "ShiftLeft",
+          true
+        ],
+        [
+          80,
+          "mouse",
+          -11,
+          14
+        ],
+        [
+          82,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6595,
+          "mouse",
+          -0.0,
+          -1
+        ]
+      ]
+    }
+  },
+  "failure": "Raw DOM replay with immediate mouse acceptance diverged at orbital tick 303.",
+  "observation": {
+    "tick": 303,
+    "pos": [
+      14544.435109457623,
+      2864.8276423398074,
+      -11472.989460780416
+    ],
+    "speed": 620,
+    "status": "flying",
+    "domain": "cloud",
+    "stage": "approach",
+    "scanned": false,
+    "range": 31694.784261984103,
+    "target": "rock:v1/cinder/49619/11/-1/-1",
+    "mode": null,
+    "notice": "Aim and hold scan",
+    "collected": 0,
+    "remaining": 24,
+    "loose": 0,
+    "free": 14
+  },
+  "resolution": "Record delivery of pointerlockchange before sending any steering. Replay every input from the new flight."
+}

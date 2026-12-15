@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Every quote is a dry run of the same command against the displayed revision.
 import {PRICES,UPGRADES,activeCapital,capacity,slots,repairQuote,escortQuote,SALVAGE_FEE} from './capital-ledger.js';
-import {ALL_HULLS} from './fleet.js';
+import {CAPTAIN_HULLS} from './fleet.js';
 import {HULLS} from './capital-hulls.js';
 import {NETWORK_PORTS} from './orbital-economy.js';
 import {transact} from './career.js';
@@ -14,7 +14,7 @@ const role={
 const missions=[['assault','Subsystem assault'],['escort','Convoy escort'],['intercept','Interception'],
   ['defence','Battleship defence'],['duel','Carrier duel'],['battle','Fleet battle']];
 export function capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch}){
-  const ship=activeCapital(p),regular=ALL_HULLS[p.hull],fleet=p.capital?.ships??[];
+  const ship=activeCapital(p),regular=CAPTAIN_HULLS[p.hull],fleet=p.capital?.ships??[];
   const local=fleet.filter(s=>s.station===p.station),remote=fleet.filter(s=>s.station!==p.station);
   const first=p.capital?'':'Export your previous save first. Older editions cannot open a fleet journal. ';
   function quote(key,title,action,summary){

@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "zipSha256": "d70c8ee86f6efdf82047e92f7c9cdafe012c29eba25557c1329f8b49f3295e4e",
+  "source": "cd9875e9598b74036d10b7c931c41e5658373f4cf0b8a22ed6cda5f47605fa8b",
+  "result": "8681138bd9553bb45e235982e036680da36b2d0c7c026ccf1fa58f72aa0060a9",
+  "berths": [
+    "cinderEast",
+    "pad"
+  ],
+  "revisions": [
+    377,
+    378
+  ],
+  "originalEntries": 377,
+  "ticks": 11909,
+  "domains": [
+    "orbit",
+    "near",
+    "upper",
+    "above",
+    "cloud",
+    "surface"
+  ],
+  "screens": 3,
+  "capital": {
+    "version": 1,
+    "through": 373,
+    "active": null,
+    "ships": [
+      {
+        "id": "capital:v1/374",
+        "hull": "shrike",
+        "station": "cinderEast",
+        "hp": 390,
+        "upgrades": [
+          "turret"
+        ]
+      }
+    ]
+  },
+  "credits": 242525,
+  "vessel": "airframe:v2/0",
+  "accounts": {
+    "cash": 35502500,
+    "water": 503,
+    "provisions": 569,
+    "rawore": 527,
+    "fuel": 568,
+    "alloys": 523,
+    "medgel": 523,
+    "machinery": 506,
+    "crystals": 227,
+    "cultures": 192,
+    "circuits": 241
+  }
+}

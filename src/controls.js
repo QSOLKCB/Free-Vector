@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import {PilotReader,getPads,FLEET_ACTIONS} from './pilot-devices.js';
+import {PilotReader,getPads,FLEET_ACTIONS,INDUSTRIAL_ACTIONS} from './pilot-devices.js';
 
 export const defaults = {
   up:'ArrowUp', down:'ArrowDown', left:'ArrowLeft', right:'ArrowRight',
@@ -9,6 +9,7 @@ export const defaults = {
   secondary:'KeyF', alternate:'KeyX', photo:'KeyP', hud:'KeyH',
   target:'KeyT',subsystem:'KeyR',turret:'KeyY',wing:'KeyG',shield:'KeyC',battery:'KeyB',
   dock:'KeyL',assistFleet:'KeyJ',salvage:'KeyZ',
+  scan:'KeyI',mine:'KeyK',collect:'KeyO',brake:'KeyU',
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Digit'+(i+1)]))
 };
 export const labels = {
@@ -17,7 +18,7 @@ export const labels = {
   fire:'Primary fire',boost:'Afterburner',camera:'Camera',map:'Map', port:'Next port (freelance)',
   prev:'Previous weapon',next:'Next weapon',
   secondary:'Secondary fire',alternate:'Assign secondary (hold)',photo:'Photo mode',hud:'Show / hide HUD',
-  ...FLEET_ACTIONS,
+  ...FLEET_ACTIONS,...INDUSTRIAL_ACTIONS,
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['slot'+(i+1),'Select slot '+(i+1)]))
 };
 export const shortKey = code => code.replace(/^Key|^Digit|^Arrow/,'').replace(/^ShiftLeft$/,'Shift').replace(/^BracketLeft$/,'[').replace(/^BracketRight$/,']');
@@ -33,6 +34,8 @@ export function padInput(pad) {
 
 // Existing pad bindings double as fleet orders only in a fleet flight.
 // Every action can also be assigned directly on a custom rig.
+const industrialKeys=Object.keys(INDUSTRIAL_ACTIONS);
+const industrialPad={nextSecondary:'scan',next:'mine',prev:'collect',boost:'brake'};
 const fleetKeys=Object.keys(FLEET_ACTIONS);
 const padOrders={next:'target',prev:'battery',nextSecondary:'subsystem',prevSecondary:'wing',
   port:'dock',photo:'assistFleet'};
@@ -44,12 +47,37 @@ export function inputs(canvas,opts,action) {
   const reader=new PilotReader();
   let sampled=null;
   const pending=[],orders=[];
-  let fleet=false;
+  let fleet=false,industrial=false,photoTap=false;
+  const suppressed=new Set();
+  // In a rig-equipped free leg R3 is a hold modifier. A clean tap still
+  // opens Photo. Release each chord member before returning to normal
+  // flight, so dropping the modifier first cannot turn braking into boost.
+  function tools(pad){
+    const held=new Set(pad.held), pressed=new Set(pad.pressed);
+    if(pressed.has('photo'))photoTap=true;
+    for(const [key,tool] of Object.entries(industrialPad)){
+      if(!held.has(key))suppressed.delete(key);
+      else if(held.has('photo')){
+        photoTap=false;
+        suppressed.add(key);
+        held.add(tool);
+      }
+      if(suppressed.has(key)){held.delete(key);pressed.delete(key);}
+    }
+    pressed.delete('photo');
+    if(!held.has('photo')&&photoTap){
+      photoTap=false;
+      pressed.add('photo');
+    }
+    return {...pad,pressed,held};
+  }
   function enqueueFleet(cmd){
     if(fleet&&playing&&cmd&&orders.length<32)orders.push(cmd);
   }
   function resetPad(){
     reader.reset();
+    photoTap=false;
+    suppressed.clear();
     sampled=null;
     pending.length=0;
   }
@@ -74,9 +102,10 @@ export function inputs(canvas,opts,action) {
       if(!canvas.requestPointerLock) action('unlocked');
     } catch { action('unlocked'); }
   }
-  function setPlaying(value,inFleet=false) {
+  function setPlaying(value,inFleet=false,inRig=false) {
     playing=value;
     fleet=value&&inFleet;
+    industrial=value&&inRig&&!fleet;
     clear();
     if(value && !document.body?.classList.contains('pad-active')) lock();
     else {
@@ -167,14 +196,17 @@ export function inputs(canvas,opts,action) {
       resetPad();
       return null;
     }
-    const pad=reader.sample(getPads(),context,now);
+    let pad=reader.sample(getPads(),context,now);
     if(!pad.armed){
+      photoTap=false;
+      suppressed.clear();
       sampled=null;
       pending.length=0;
       return null;
     }
     if(pad.held.size||playing&&Object.values(pad.axes).some(v=>v))document.body?.classList.add('pad-active');
     if(context!=='flight'||!playing)return pad;
+    if(industrial)pad=tools(pad);
     sampled=pad;
     const edges=pad.pressed;
     for(const name of ['pause','map','photo','camera','hud','port']){
@@ -227,6 +259,7 @@ export function inputs(canvas,opts,action) {
       boost:!!(key('boost')||edge.boost||active('boost')),
       level:opts.level,assist:opts.assist
     };
+    if(industrial)for(const name of industrialKeys)input[name]=!!(key(name)||active(name));
     if(fleet){
       // A command chosen on the map enters after the flight re-arms. Do
       // not flush keyboard orders when there is no connected controller.

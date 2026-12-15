@@ -142,7 +142,8 @@ export function advanceNetwork(p,dispatch){
 const bands={cinder:0, iskra:1, vesper:2, aurelia:3, pelagos:4, brimstone:5, noctis:6};
 export function fare(p,world){
   const distance=Math.abs(bands[world]-bands[p.world]);
-  return 100+10*Math.min(distance,7-distance)+2*Object.values(p.cargo).reduce((n,q)=>n+q,0);
+  const industry=p.industry?Object.values(p.industry.hold).reduce((n,q)=>n+q,0):0;
+  return 100+10*Math.min(distance,7-distance)+2*(Object.values(p.cargo).reduce((n,q)=>n+q,0)+industry);
 }
 export function transfer(p,world,charge,check){
   check(p.version===3 && typeof world==='string' && Object.hasOwn(WORLDS,world) &&
