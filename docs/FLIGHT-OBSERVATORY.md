@@ -1,8 +1,8 @@
 # The Flight Observatory · operating guide
 
-Open **Observatory** in the title bar of the extracted game. The desk runs locally on the same canvas and audio context as normal flight. Select **Fleet engagement**, **High**, **15 s** and **Live**. Watch frame times as the opposing carriers launch. Try **Compare four** on the same workload. Stop with Escape or Back. Before leaving, select **Export JSON**. The last eight summaries and the most recent complete or partial trace travel together. Open the review's `dashboard.html` from disk to compare files without a server.
+Open **Observatory** in the title bar of the extracted game. The v1.0.0 session export identifies this build as `FV-010`. The desk runs locally on the same canvas and audio context as normal flight. Select **Fleet engagement**, **High**, **15 s** and **Live**. Watch frame times as the opposing carriers launch. Try **Compare four** on the same workload. Stop with Escape or Back. Before leaving, select **Export JSON**. The last eight summaries and the most recent complete or partial trace travel together. Open the review's `dashboard.html` from disk to compare files without a server.
 
-![Quality comparison in the extracted game](../evidence/fv-009/observatory/comparison.png)
+![Quality comparison in the extracted game](../evidence/fv-010/observatory/comparison.png)
 
 ## What a result means
 
@@ -39,10 +39,10 @@ Full counters use a bounded set of WebGL query objects and detachable wrappers o
 
 Switching away, hiding the tab, changing the drawing buffer or interrupting active sound stops a measurement. Return to the desk, export the interrupted record and start again. If WebGL is lost, use **Reload Free-Vector** and restore the last saved berth. The lab cannot advance or repair career history. A sudden process exit may leave only the Python driver's last checkpoint. Preserve it in place and use a new output directory. If the renderer cannot initialise, check WebGL 2 support and graphics acceleration before reopening.
 
-![Recovery after a forced WebGL loss](../evidence/fv-009/observatory/recovery.png)
+![Recovery after a forced WebGL loss](../evidence/fv-010/observatory/recovery.png)
 
 ## Evidence paths
 
 - [Hardware laboratory](OBSERVATORY-HARDWARE.md) contains the serial reference, matrix, endurance and physical input commands. A visible desktop, identified NVIDIA adapter and matching unmasked WebGL renderer are needed for Trent’s dedicated run.
-- [Software comparison](PERFORMANCE.md) distinguishes original failures, new trials and hypotheses. [Raw reports](../evidence/fv-009/performance/) include a fully offline dashboard, trial records and checksums.
-- [Implementation checkpoints](FLIGHT-OBSERVATORY-CHECKPOINTS.md) record the accepted source, measurement commit and reproduction steps. Final detached receipts bind the candidate independently of the earlier measurement commit. A runtime change requires new captures.
+- [Software comparison](PERFORMANCE.md) distinguishes original failures, new trials and hypotheses. [Candidate reports](../evidence/fv-010/performance/) include a fully offline dashboard, trial records and checksums.
+- [Release checkpoints](FREE-VECTOR-RELEASE-CHECKPOINTS.md) record the accepted source, measurement commit and reproduction steps. Final detached receipts bind the candidate independently of the earlier measurement commit. A runtime change requires new captures.

@@ -56,6 +56,21 @@ h2{margin:.35em 0 .3em;text-transform:uppercase;font:italic 1000 clamp(24px,4.5v
 #fields{min-height:min(302px,40vh)}
 #guide div,#fields label,.binding{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #7897a329;min-height:41px;color:#d8e7ed}
 kbd,output{font:bold 14px monospace;color:var(--ice)}
+.panel:has(.pilot-guide){width:min(770px,94vw);padding:clamp(18px,3.7vh,38px)}
+.pilot-guide [role=group]{display:flex;flex-wrap:wrap;gap:5px;margin-top:17px}
+.pilot-guide button{flex:auto;min-height:38px;font-size:12px;padding:0 10px;color:#b9d6e1}
+.pilot-guide [aria-current]{background:#163f50;color:var(--ice);border-bottom:3px solid}
+#pilot-card h3{margin:1.2em 0 .55em;font-size:19px}
+#pilot-card ol{list-style:none;padding:0;margin:0;counter-reset:step}
+#pilot-card li{border-top:1px solid #87eeed36;position:relative;padding:11px 0 11px 39px;color:#d8e7ed;line-height:1.5}
+#pilot-card li::before{position:absolute;left:0;top:12px;counter-increment:step;content:counter(step,decimal-leading-zero);font:bold 15px monospace;color:var(--hot)}
+#pilot-card strong{color:var(--ice);margin-right:5px}
+.panel:has(.pilot-guide) #actions{margin-top:12px}
+@media(max-height:560px){
+  .pilot-guide [role=group]{margin-top:10px}
+  #pilot-card h3{margin:.6em 0 .4em}
+  #pilot-card li{padding-block:8px;font-size:14px}
+}
 input,select{accent-color:var(--hot);font:inherit}
 select,.binding button{background:#08141c;color:#fff;padding:6px 10px;border:1px solid #4b6272;min-width:94px;font:700 12px monospace;min-height:28px;text-transform:uppercase}
 input[type=checkbox]{width:19px;height:19px}
@@ -814,6 +829,23 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
   .features{grid-template-columns:repeat(2,minmax(0,1fr))}
   #academy,#showcase{grid-row:1;min-height:38px;justify-content:center;font-size:clamp(10px,2.6vw,13px)}
   #academy svg,#showcase svg,#showcase small{display:none}
+}
+/* Reserve a clear pointer path to Training and Settings at laptop sizes. */
+@media(min-width:731px) and (max-width:1199px) and (aspect-ratio>1/1){
+  .features{left:auto;bottom:13%;width:calc(88vw - max(315px,28vw) - 24px);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .features button{min-width:0}
+  .features :is(#career,#underworld) em{display:none}
+  .features :is(#career,#underworld,#academy,#showcase) small{font-size:10px;letter-spacing:.03em}
+}
+@media(min-width:731px) and (max-width:970px) and (aspect-ratio>1/1){
+  .features :is(#career,#underworld,#academy,#showcase) :is(small,svg){display:none}
+  .features :is(#career,#underworld,#academy,#showcase){justify-content:center;font-size:13px;min-height:48px}
+}
+@media(max-aspect-ratio:1/1),(max-width:730px){
+  #home{overflow:auto;display:flex;flex-direction:column;gap:14px;padding:14px var(--gutter)}
+  #home :is(header,main,.features){position:static;transform:none}
+  #home main{margin-top:auto}
+  #home nav{width:min(88vw,440px)}
 }
 
 #observatory {width:auto;gap:8px;padding:0 12px;font-size:13px;color:#a5f2ea;border-color:#4eaaa7}

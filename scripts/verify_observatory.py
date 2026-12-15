@@ -4,8 +4,9 @@ import math
 import re
 
 from observatory import dashboard, manifest, reports, result_path, runtime, seal
-from observatory_contract import (BASELINE, CAREER, ENDURANCE, REPORTS, SIZE, TAPES, TIERS, WORKLOADS,
-                                  case, encode, input_hash, load, sha, verify_trace)
+from observatory_contract import (SPECTACLE as BASELINE, CAREER, ENDURANCE, ARCHIVED_REPORTS as REPORTS,
+                                  SIZE, TAPES, TIERS, WORKLOADS,
+                                  archived_case as case, encode, input_hash, load, sha, verify_trace)
 from qualify_observatory import check
 from verify_capital import read
 from verify_observatory_cpu import verify_cpu
@@ -117,14 +118,15 @@ def valid_ms(ms):
     return type(ms) in (float,int) and math.isfinite(ms) and ms > 0
 
 
-def check_render(record, host, build=BUILD):
+def check_render(record, host, build=BUILD, *, pair=('FV-008','FV-009'), reference=BASELINE):
+    before, after = pair
     check(record['schema'] == 'free-vector.observatory.render.v1' and record['status'] == 'COMPLETE'
           and record['browserSha256'] == host['executableSha256']
-          and record['packages'] == {'FV-008':BASELINE['zipSha256'],'FV-009':build['zipSha256']}
+          and record['packages'] == {before:reference['zipSha256'], after:build['zipSha256']}
           and len(record['runs']) == 6, 'fixed-frame diagnostic binding')
     for i, run in enumerate(record['runs']):
         trial = i//2+1
-        check(run['trial'] == trial and run['build'] == ('FV-008' if i in (0,3,4) else 'FV-009')
+        check(run['trial'] == trial and run['build'] == (before if i in (0,3,4) else after)
               and run['chromium'] == host['browser'] and 'swiftshader' in run['renderer'].lower()
               and len(run['rows']) == 6 and valid_ms(run['wallMs']), 'diagnostic order or identity')
         for index, row in enumerate(run['rows']):
@@ -142,17 +144,14 @@ def check_render(record, host, build=BUILD):
                   'unsupported timer promoted')
 
 
-def check_stages(folder, run, build):
+def check_stages(folder, run, build, *, groups=('pairs', 'high', 'tiers', 'remaining')):
     # The original stage reports use local indices. Reconstruct every byte
     # from the combined folder rather than retaining duplicate trial payloads.
-    from contextlib import redirect_stdout
-    from io import StringIO
     from pathlib import Path
     from tempfile import TemporaryDirectory
     import shutil
 
     stages = folder.parent/'stages'
-    groups = ('pairs', 'high', 'tiers', 'remaining')
     offset = 0
     for session,name in zip(run['sessions'],groups,strict=True):
         stage = load(stages/(name+'.json'))
@@ -160,14 +159,16 @@ def check_stages(folder, run, build):
         check(stage['complete'] is True and stage['source'] == build and stage['host'] == run['host']
               and session == dict(started=stage['started'],ended=stage['ended'],manifest=sha(sums)),
               'stage provenance')
-        with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
+        with TemporaryDirectory() as tmp:
             directory = Path(tmp)
             (directory/'trials').mkdir()
             for j, job in enumerate(stage['jobs']):
                 check(job == run['jobs'][offset], 'substituted stage')
                 shutil.copyfile(folder/result_path(offset),directory/result_path(j))
                 offset += 1
-            seal(directory,stage)
+            # Historical and current verification can run in different threads.
+            # Never redirect process-wide stdout during a replay.
+            seal(directory,stage,quiet=True)
             check((directory/'SHA256SUMS').read_bytes() == sums.read_bytes(), 'independent stage seal')
     check(offset == len(run['jobs']), 'incomplete stage series')
 
@@ -242,8 +243,10 @@ def verify_first_run(folder):
     check_render(read(first,'render'), host, FIRST)
 
 
-def verify_observatory(folder,digest,extended=False):
-    check(BUILD['zipSha256'] == digest and runtime() == BUILD['runtimeSource'], 'measured package or runtime changed')
+def verify_observatory(folder,digest,extended=False, *, measured_runtime=None):
+    if measured_runtime is None:
+        measured_runtime = runtime()
+    check(BUILD['zipSha256'] == digest and measured_runtime == BUILD['runtimeSource'], 'measured package or runtime changed')
     verify_first_run(folder)
     verify_cpu(folder,extended)
     check_smoke(folder/'observatory',digest)

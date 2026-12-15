@@ -1,0 +1,18 @@
+{
+  "milestone": "FV-010",
+  "baseline": "FV-009",
+  "candidate": "76b28a68b0c6bb62738dfc26a977b7717ff7b161",
+  "tree": "5c2c3716eab14a6c41c7c22cfc60788336797c58",
+  "merged": "abf92a86c5c7c47817291d512cdc473445f75891",
+  "zipSha256": "8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05",
+  "reviewSha256": "2df7f6797167ed65eef8bcfdda6e5b5391d8bbf91af6d5f50cf1a85720ef8678",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "date": "2026-12-15",
+  "scope": "PASS \u2014 use the merged FV-009 candidate. Trent confirmed this candidate, tree and offline archive separately after PR #21 merged. FV-010 implementation only. Physical qualification, candidate acceptance, merge and publication remain separate.",
+  "hardware": {
+    "endurance": "NOT RUN",
+    "gpu": "NOT RUN",
+    "peripherals": "NOT RUN"
+  }
+}

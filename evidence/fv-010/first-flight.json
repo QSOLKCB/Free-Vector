@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "Compact title screen, unobstructed menu",
+    "Mouse selection, keyboard cycle, custom bindings and return to Training",
+    "Synthetic standard gamepad shoulder, D-pad and Back, paused tick unchanged",
+    "Isolated pilot, explicit discard, booked contract and exact journal retained"
+  ],
+  "chromium": "151.0.7922.34",
+  "errors": [],
+  "externalRequests": [],
+  "mode": "SwiftShader, Retro, isolated settings. UI checks only.",
+  "offline": true,
+  "physical": "NOT RUN",
+  "status": "pass",
+  "viewport": {
+    "height": 480,
+    "width": 840
+  },
+  "zipSha256": "9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe"
+}

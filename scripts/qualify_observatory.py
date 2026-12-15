@@ -40,7 +40,7 @@ BASELINE = '87c9c297a7a08d051bbbebb84247abcc17fe7e3f229819f234543eaa33b30820'
 HISTORY = '3175c0a7766996ef640dbcc38e0e42c6fe07260a3c8f340f96bbf7dc5ac22aa0'
 TOOLS = {'qualify_sovereignty.py', 'qualify_spectacle.py', 'verify_spectacle.py',
          'package_offline.py', 'verify_evidence.py'}
-MODULES = {'main.js', 'view.js', 'capital-combat.js', 'capital-hulls.js'}
+MODULES = {'main.js', 'view.js', 'capital-combat.js', 'capital-hulls.js', 'port-ui.js'}
 
 
 def check(ok, label):
@@ -103,7 +103,8 @@ def accepted_spectacle():
     verify_decision(read(FOLDER, 'baseline'))
     check(sha(FOLDER/'baseline.json') == BASELINE and sha(foundation/'FV-008-Postmerge.json') == HOSTED,
           'changed decision or hosted observations')
-    paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents]
+    paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents
+             and ROOT/'evidence/fv-010' not in p.parents]
     check(len(paths) == 1536 and fingerprint(paths) == HISTORY, 'changed historical evidence')
     review = read(foundation, 'FV-008-Review')
     replay = read(foundation, 'FV-008-Reproduction')
@@ -136,20 +137,23 @@ def verify_spectacle_tools(current):
           'Spectacle qualification or tool binding')
 
 
-def observatory_record(digest, extended=False):
+def observatory_record(digest, extended=False, *, historical=False):
     from verify_observatory import verify_observatory
 
     check(digest != ARCHIVE and (FOLDER/(PACKAGE+'.sha256')).read_bytes() == f'{digest}  {PACKAGE}\n'.encode(),
           'archive checksum or unchanged package')
-    runtime = runtime_hash()
+    prior = read(FOLDER, 'qualification') if historical else None
+    runtime = prior['runtimeSource'] if historical else runtime_hash()
+    tools = prior['tools'] if historical else [p.name for p in (ROOT/'scripts').iterdir()
+        if p.is_file() and p.suffix in ('.js', '.py', '.html', '.css', '.sh', '.json')]
+    modules = prior['modules'] if historical else [p.name for p in ROOT.glob('src/*.js')]
     check_http(read(FOLDER, 'http'), runtime)
-    verify_observatory(FOLDER, digest, extended)
+    verify_observatory(FOLDER, digest, extended, measured_runtime=runtime)
     return dict(format='free-vector.observatory-qualification.v1', package=PACKAGE, zipSha256=digest,
                 runtimeSource=runtime, owner='OWNER VALIDATION REQUIRED', hardware=HARDWARE,
                 historySha256=HISTORY, historyFiles=1536, baselineReviewSha256=REVIEW,
-                tools={p.name:sha(p) for p in (ROOT/'scripts').iterdir() if p.is_file()
-                       and p.suffix in ('.js', '.py', '.html', '.css', '.sh', '.json')},
-                modules={p.name:sha(p) for p in ROOT.glob('src/*.js')}, files=manifest(FOLDER))
+                tools={name:sha(ROOT/'scripts'/name) for name in tools},
+                modules={name:sha(ROOT/'src'/name) for name in modules}, files=manifest(FOLDER))
 
 
 if __name__ == '__main__':

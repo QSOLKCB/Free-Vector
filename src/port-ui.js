@@ -558,8 +558,10 @@ export function showPort(root,{
     outfit:'Select equipment to inspect. Store fittings and magazines in a local locker.',
     shipyard:'Inspect any ship. Trade in your hull or keep it here with its fittings.',
     system:'System chart · Any surface port can book an instant carrier transfer. Only your active ship and personal cargo travel.',
-    log:'Your highest net worth sets your level. Export your pilot before changing browser or device.',
+    log:'Export save before moving the game. Import file in the new copy. An older logbook cannot rewind the same active pilot.',
   };
+  if(!p.rev&&from==='pad')
+    tips.overview='First job? Choose Contracts → Priority freight, or fly freely. Cross a service ring to save. Campaign is optional.';
   root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
     <div class="pd-mast">
       <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${remote?current.name:FACTIONS[STATIONS[p.station].faction].name}</b><h2>${remote?current.station.name:here.name} <span>/ ${remote?current.body:world.name}</span></h2></div>
@@ -577,7 +579,7 @@ export function showPort(root,{
     </div>
     <div class="pd-body">
       <div role="status" id="port-message">${volatile?'<b class="pd-sun">Session only · Export a backup in Logbook. </b>':''}${text(message||tips[tab]||'')}${landing?' · '+landing:''}
-        <span class="pd-controls">↑ ↓ Focus · ← → Adjust · Shoulders switch tabs · Confirm once per order</span></div>
+        <span class="pd-controls">D-pad ↑ ↓ Focus · ← → Adjust · Shoulders switch tabs · Confirm once per order</span></div>
       ${sections[tab]()}
     </div>
   </div>`;

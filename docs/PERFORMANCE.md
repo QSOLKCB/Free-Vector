@@ -2,6 +2,30 @@
 
 See [the portable benchmark](#measure-the-portable-game) for FV-002 and FV-003 flight comparisons and the FV-003 combat trial.
 
+## FV-010 · Release candidate
+
+[Actual observations and per-trial links](../evidence/fv-010/MEASUREMENTS.md) · [Measurements](OBSERVATORY-METRICS.md) · [Reproduction and owner workstation](OBSERVATORY-HARDWARE.md)
+
+The 1920 × 1080 High target is mean 60 FPS for each required workload, with tail pacing assessed separately. The frozen game ZIP is `9863a4d55ecc1c6776da606fe411aa5778a28fb415c0720146b076f210608dfe`. The timed checkout is `0d7e450c41de560b8fa43332f33d7f508ad024f8`, tree `21e99916877073d92f143b3cddddefd63bf92529`. The final detached receipts check the same package, runtime and five members. A review-only change to quiet output during concurrent stage verification leaves the measured driver unchanged.
+
+### Observations
+
+All 32 SwiftShader captures passed the measurement integrity checks and failed the 60 FPS target. These include 12 comparison runs, 14 High workloads and six additional runs of atmosphere and fleet at Retro, Classic and Ultra. The remaining 36 software profile and workload combinations are **NOT RUN**.
+
+All fourteen High captures on Chromium 151.0.7922.34 with SwiftShader missed the goal. Mean rates ranged from 0.462 FPS in atmospheric flight to 2.169 FPS on the jump plan. P99 intervals ranged from 1.68 to 6.05 seconds. Samples were sparse. None completed its entire input sequence in the fixed window. For instance, the jump plan reached 922 measured ticks. Crossing occurs at tick 1,938. Never infer the cost of a complete transit from that prefix. The separate [controlled-clock run](../evidence/fv-010/cycles.json) reached all 42 transitions, including three crossings and arrivals, then repeated its opening atmosphere segment. Its 86,565 ticks have no delivered FPS verdict.
+
+The preserved Living World comparison uses a two-second warm-up and fifteen measured seconds. Three serial pairs gave median 0.561 FPS on the accepted Observatory and 0.431 on this edition, **23.2% slower** on this host. The three individual FV-009 results were 1.139, 0.407 and 0.561, compared with 0.426, 0.470 and 0.431. Reversing order changed the sign of the second pair. Full atmospheric instrumentation itself measured 0.659 FPS at the median versus 0.941 with minimal counters, a 29.9% penalty. The Living World comparison uses its unchanged legacy counter. Do not subtract the instrumentation difference from it.
+
+### Attribution and open work
+
+The source comparison against the final FV-009 tree shows three modified existing game modules covering menus, help, the port desk and Observatory version labels, plus a new guide. The simulation, terrain, audio mixer, scene renderer and shaders are unchanged. The adjusted compact layout is outside the 1920 × 1080 viewport. These facts narrow the code review. They do not explain the measured regression.
+
+The fleet plan recorded a 0.604 ms mean simulation stage, 8.153 ms mean host render stage and 2,483 ms P99 frame interval. One timer result was available for that flight, too few to characterise graphics cost. Atmosphere had no completed timer samples and a 762 ms mean host render stage. These observations are consistent with substantial rendering and queue waits on the software path. They cannot isolate driver scheduling, CPU contention, rasterisation, or a particular effect as the cause. CPU submission, elapsed queries and delivered intervals overlap.
+
+The [controlled readbacks](../evidence/fv-010/render.json) matched all 18 pairs at 1080p High, including colour buffer hashes, camera transforms, triangles, particles and resource counts. The six candidate medians for GPU timer queries on SwiftShader ranged from 1,286.605 to 1,850.803 ms before the colour copy and 4.909 to 10.507 ms for the copy. This points to investigating scene work before the copy first on this backend. These short, synchronised sunrise and destruction samples cannot establish the cause of the Living World difference.
+
+Retain the paired failures and the [independent upstream rerun](FLIGHT-OBSERVATORY-CHECKPOINTS.md#independent-software-rerun-and-verifier-follow-up). On the physical workstation, repeat the fixed plans first. For any failing plan compare identical camera and input samples with split timing around the framebuffer copy, stable scene submission and queue drain. Use matched readbacks before considering any reduction of redundant passes. Keep the unmodified High run as the acceptance reference. All four physical endurance runs, dedicated GPU and physical peripherals remain **NOT RUN**.
+
 ## FV-009 · The Flight Observatory
 
 [Run the lab](FLIGHT-OBSERVATORY.md) · [Definitions and limits](OBSERVATORY-METRICS.md) · [Workstation procedure](OBSERVATORY-HARDWARE.md) · [Trial table](../evidence/fv-009/MEASUREMENTS.md)

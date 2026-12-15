@@ -1,4 +1,5 @@
 import {createObservatory} from './observatory-session.js';
+import {showGuide,steeringKeys,weaponKeys} from './first-flight.js';
 import {screening,showcaseMenu} from './showcase-screen.js';
 import {campaignStatus} from './sovereignty.js';
 import {OPERATIONS as CASES} from './sovereign-story.js';
@@ -110,6 +111,7 @@ function setScreen(next) {
 }
 function inMenu(){
   return ['home','briefing','catalogue','operations','instant'].includes(screen)||
+    (screen==='handbook'&&modalFrom==='briefing')||
     (screen==='settings'&&modalFrom==='home');
 }
 function titleMusic(){
@@ -252,9 +254,10 @@ function dropDown(title,id,choices,value){
 }
 const densities=[['frontier','Frontier'],['hostile','Hostile'],['warzone','Warzone']];
 function weaponsGuide(){
+  const slots=weaponKeys(key);
   return [
     ['Primary / secondary','LMB or '+key('fire')+'  /  RMB or '+key('secondary')],
-    ['Select primary / secondary','1–7  /  '+key('alternate')+' + 1–7'],
+    ['Select primary / secondary',slots+'  /  '+key('alternate')+' + '+slots],
     ['Camera / photo mode',key('camera')+'  /  '+key('photo')],
     ['Tactical map / pause',key('map')+'  /  Esc']
   ];
@@ -613,10 +616,10 @@ function briefing(mode,from){
      ...(free?[['Ascension · Practice',()=>launch('career',{player:newV3(opts.seed),
        ascension:true,orbitPractice:true,to:'orbit',density:$('density').value,
        atmosphere:{handling:$('handling').value}}),'ascend']]:[]),
-     ...(training?[['Weapons lab',()=>briefing('lab',()=>briefing('training')),'academy-lab'],
+     ...(training?[guideOption(),['Weapons lab',()=>briefing('lab',()=>briefing('training')),'academy-lab'],
        ['FV-001 original range',()=>launch('legacy'),'legacy']]:[]),
      ['Back',from??(combat?operations:free||training?home:expeditions)]],combat||free?weaponsGuide():[
-      ['Steer','Mouse or arrows'],['Throttle / roll',key('faster')+' '+key('slower')+'  /  '+key('bankLeft')+' '+key('bankRight')],
+      ['Steer','Mouse or '+steeringKeys(key)],['Throttle / roll',key('faster')+' '+key('slower')+'  /  '+key('bankLeft')+' '+key('bankRight')],
       [training?'Pulse cannon':'Chart waypoint',training?'LMB or '+key('fire'):'Click map'],['Afterburner',key('boost')],
       ['View / map / pause',key('camera')+'  /  '+key('map')+'  /  Esc']
     ]);
@@ -645,6 +648,14 @@ function briefing(mode,from){
     };
   }
 }
+function guideOption(){
+  return ['First flight guide',()=>{
+    modalFrom=screen;
+    panel('handbook','Training academy','First flight guide','',
+      [[modalFrom==='pause'?'Back to pause':'Back to training',back,'guide-back']]);
+    showGuide($('options'),key);
+  },'first-flight'];
+}
 function configure(){
   modalFrom=screen;
   panel('settings','Flight deck','Settings','',[['Done',back,'done']]);
@@ -657,7 +668,8 @@ function configure(){
   }
 }
 function back(){
-  if(screen==='settings'&&modalFrom==='pause') pause();
+  if(screen==='handbook'&&modalFrom==='briefing') briefing('training');
+  else if((screen==='settings'||screen==='handbook')&&modalFrom==='pause') pause();
   else if(screen==='map') pause();
   else home();
 }
@@ -695,7 +707,8 @@ $('photo-save').onclick=()=>{
   },'image/png');
 };
 function returnOption(){
-  return game.career&&!game.orbit?.practice?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
+  return game.career&&!game.orbit?.practice?[[game.status==='flying'?'Discard flight · Return to port':'Return to port',
+    ()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
 }
 function pause(){
   if(demo)return panel('pause','Showcase   /   Playback paused',demo.scene.title,demo.scene.brief,
@@ -711,8 +724,10 @@ function pause(){
     [['Resume',fly,'resume'],['Tactical orders',fleetMap,'tactical'],['Settings',configure],
     sortie.career?['Discard sortie · Return to port',()=>{clearBattle();desk.enter('Last berth restored');},'return-port']:['Fleet Academy',academy],
     ['Main menu',home]]);
-  panel('pause',(PLANETS[game.career?.planet]??PLANETS.pad).name+'  /  '+game.seed,'Flight paused','',
-    [['Resume',fly,'resume'],...returnOption(),['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),['Settings',configure],['Main menu',home]]);
+  const warning=game.career&&!game.orbit?.practice?
+    'Dock to save. Leaving now discards this flight.'+(game.career.mission?' Your contract stays booked.':''):'';
+  panel('pause',(PLANETS[game.career?.planet]??PLANETS.pad).name+'  /  '+game.seed,'Flight paused',warning,
+    [['Resume',fly,'resume'],...returnOption(),['Restart',restart,'restart'],['Photo mode',openPhoto,'photo'],...saveOption(),...(tape?resumeOption():[]),guideOption(),['Settings',configure],['Main menu',home]]);
 }
 function result(){
   const won=game.status==='won',c=game.combat;
@@ -778,14 +793,14 @@ function action(name){
   if(campaign){
     if(name==='map'||name==='pause'||name==='escape')campaignPause();
     else if(name==='camera')cockpit=!cockpit;
-    else if(name==='unlocked')notice('Click to capture or use the arrow keys');
+    else if(name==='unlocked')notice('Click to capture or steer with '+steeringKeys(key));
     return;
   }
   if(battle||passage){
     if(name==='map')passage?jumpMap():fleetMap();
     else if(name==='camera')cockpit=!cockpit;
     else if(name==='pause'||name==='escape')pause();
-    else if(name==='unlocked')notice('Click to capture or steer with the arrow keys');
+    else if(name==='unlocked')notice('Click to capture or steer with '+steeringKeys(key));
     return;
   }
   switch(name){
@@ -813,7 +828,7 @@ function action(name){
       hud.map(game);
       if(document.body.classList.contains('pad-active'))hud.padMap({held:new Set(),pressed:new Set(['map'])});
       break;
-    case 'unlocked': notice('Mouse free · Click to capture or use the arrow keys');
+    case 'unlocked': notice('Mouse free · Click to capture or use '+steeringKeys(key));
   }
 }
 $('story').onclick=()=>narrative('story');

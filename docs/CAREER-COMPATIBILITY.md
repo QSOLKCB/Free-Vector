@@ -1,8 +1,17 @@
 # Pilot logbook compatibility
 
+## Moving to the v1.0.0 candidate
+
+1. In the old game, dock and choose **Independent Pilot → Logbook → Export save**. Keep the original JSON private and unchanged. A local backup lives inside the same browser storage and can disappear with it.
+2. Open the extracted game in a fresh browser profile for a trial migration. Choose **Independent Pilot → Logbook → Import file**, select your export and confirm **Restore**. This replaces the active pilot when the file passes verification. Export that slot first if it matters.
+3. Check the captain, vessel, credits, current location and open orders. A pilot away from Reach resumes at the remote mooring with **Atlas** and **Logbook** available. Use **Export save** to take the current v3 journal with you. **Export original**, when offered, gives you the original v1 or v2 prefix without subsequent work.
+4. Use one active game window per captain. The readers reject stale or conflicting copies of that captain. Keep alternative histories in separate profiles. A changed file path, browser or origin may show a fresh pilot. Import the saved file there. If a dock write fails, keep the arrival screen open, free storage and retry.
+
+The game version and save version are separate. This candidate keeps the v3 slot and its earlier readers. The [career qualification procedure](CAREER-QUALIFICATION.md) uses only public fixtures in temporary profiles.
+
 ## Corporate Sovereignty · optional case v1 inside the v3 journal
 
-Before joining, use **Independent Pilot → Logbook → Export**. Keep the file with the older game. Use **Logbook** in v0.7.0 to restore an exported pilot. v1 and v2 readers reconstruct their original eras and retain the historical prefix before the v3 expansion. A prior v3 pilot has no case until **Open case** is confirmed. Declining the offer adds no receipt. Use your original export to play an older build in a separate profile. Earlier builds cannot interpret a campaign command.
+Before joining, use **Independent Pilot → Logbook → Export save**. Keep the file with the older game. v1 and v2 readers reconstruct their original eras and retain the historical prefix before the v3 expansion. A prior v3 pilot has no case until **Open case** is confirmed. Declining the offer adds no receipt. Use your original export to play an older build in a separate profile. Earlier builds cannot interpret a campaign command.
 
 - The captain ID, seed, original cutovers, equipment by location, regular and heavy serials, pending custody, depleted reserves, current deployment and discoveries remain part of the same journal. The optional case never writes the earlier Story slot.
 - Each accepted offer can be stood down. Failure, closing the browser mid-flight and practice leave the last committed entry in place. A verified crossing writes one receipt for both the exhibit and payment. If that write fails, leave the arrival screen open and retry after freeing storage. Otherwise reopen at the previous berth and refly.

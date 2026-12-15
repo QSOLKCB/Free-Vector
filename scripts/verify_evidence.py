@@ -16,8 +16,11 @@ from qualify_sovereignty import (FOLDER as CAMPAIGN,
                                  accepted_jump, campaign_record, fingerprint, verify_jump_tools)
 from qualify_spectacle import (FOLDER as SPECTACLE,
                                accepted_campaign, spectacle_record, verify_campaign_tools)
-from qualify_observatory import (FOLDER as OBSERVATORY, HISTORY, PACKAGE, REVIEW,
+from qualify_observatory import (FOLDER as OBSERVATORY,
                                  accepted_spectacle, observatory_record, verify_spectacle_tools)
+
+from qualify_release import (FOLDER as RELEASE, HISTORY, PACKAGE, REVIEW, accepted_observatory,
+                             release_record, verify_observatory_tools)
 
 PREVIOUS = ROOT / "evidence" / "fv-002"
 ARMOURY = ROOT / "evidence" / "fv-003"
@@ -788,7 +791,7 @@ def verify_browser(folder, expected_zip):
 
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (OBSERVATORY / (path.name + ".sha256")).read_text()
+    sidecar = (RELEASE / (path.name + ".sha256")).read_text()
     require(path.name == PACKAGE and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
@@ -821,6 +824,8 @@ def verify(path, extended=False):
             reviewed["evidence"] == evidence_manifest(NETWORK), "Orbital Network baseline")
     from qualify_industry import baseline as accepted_fleet, qualification
     from qualify_helm import original, verify_industry_tools, helm_record
+    observatory_zip = accepted_observatory()
+    require(digest != observatory_zip, "Unchanged Flight Observatory package")
     spectacle_zip = accepted_spectacle()
     require(digest != spectacle_zip, "Unchanged Spectacle package")
     campaign_zip = accepted_campaign()
@@ -840,7 +845,8 @@ def verify(path, extended=False):
     verify_sidebar(old_zip, jump_zip, JUMP)
     verify_sidebar(old_zip, campaign_zip, CAMPAIGN)
     verify_sidebar(old_zip, spectacle_zip, SPECTACLE)
-    verify_sidebar(old_zip, digest, OBSERVATORY)
+    verify_sidebar(old_zip, observatory_zip, OBSERVATORY)
+    verify_sidebar(old_zip, digest, RELEASE)
     from verify_capital import verify_capital
     # These groups read immutable evidence and launch independent Bun
     # processes. Join every group before publishing the detached receipt.
@@ -852,7 +858,8 @@ def verify(path, extended=False):
         jump = workers.submit(jump_record, jump_zip, extended)
         campaign = workers.submit(campaign_record, campaign_zip, extended)
         spectacle = workers.submit(spectacle_record, spectacle_zip, extended, historical=True)
-        observatory = workers.submit(observatory_record, digest, extended)
+        observatory = workers.submit(observatory_record, observatory_zip, extended, historical=True)
+        release = workers.submit(release_record, path, extended)
         pilot_check = workers.submit(verify_pilot, current)
         yard = workers.submit(verify_shipyard, current, extended)
         ascension = network.result()
@@ -864,8 +871,9 @@ def verify(path, extended=False):
         verify_jump_tools(jump.result(), spectacle=True)
         verify_campaign_tools(campaign.result())
         verify_spectacle_tools(spectacle.result())
-        require(observatory.result() == json.loads((OBSERVATORY / "qualification.json").read_bytes()),
-                "Flight Observatory qualification or tool binding")
+        verify_observatory_tools(observatory.result())
+        require(release.result() == json.loads((RELEASE / "qualification.json").read_bytes()),
+                "The Free Vector qualification or tool binding")
         pilot_check.result()
         yard.result()
     newest = digest
@@ -884,7 +892,7 @@ def verify(path, extended=False):
                                  (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension),
                                  (NETWORK, network_zip), (CAPITAL, capital_zip), (PROSPECTOR, previous_zip),
                                  (HELM, helm_zip), (JUMP, jump_zip), (CAMPAIGN, campaign_zip),
-                                 (SPECTACLE, spectacle_zip), (OBSERVATORY, newest)):
+                                 (SPECTACLE, spectacle_zip), (OBSERVATORY, observatory_zip), (RELEASE, newest)):
         verify_browser(folder, expected_zip)
     reports = {}
     for name in ("mission", "regions", "expedition", "benchmark", "combat-benchmark", "warzone-benchmark", "cascade",
@@ -1064,7 +1072,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((OBSERVATORY / "http.json").read_bytes())
+    http = json.loads((RELEASE / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -1091,11 +1099,11 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v19", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v20", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
                       baselineReviewSha256=REVIEW, historySha256=HISTORY,
-                      evidenceSha256=fingerprint(p for p in OBSERVATORY.rglob("*") if p.is_file()),
-                      evidence=evidence_manifest(OBSERVATORY))
+                      evidenceSha256=fingerprint(p for p in RELEASE.rglob("*") if p.is_file()),
+                      evidence=evidence_manifest(RELEASE))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

@@ -36,7 +36,7 @@ function markup(){
     <div class="ob-bench">
       <div class="ob-title">
         <div>
-          <small>Free-Vector &nbsp; / &nbsp; FV–009</small>
+          <small>Free-Vector &nbsp; / &nbsp; FV–010</small>
           <h2>Flight observatory</h2>
         </div>
         <button id="obs-back">Main menu</button>
@@ -145,7 +145,7 @@ function summary(report){
   const {config,renderer,resources,frames,ticks,phase,status,metrics,elapsedMs,transitionCount,errors,warnings,gpu}=report;
   const probe=config.seconds<15||config.warmup<2;
   return {id:config.id,quality:config.quality,detail:config.detail,seconds:config.seconds,config,phase,
-    build:'FV-009',status:probe?'INCOMPLETE':status,metrics,frames,ticks,elapsedMs,transitionCount,resources,errors,warnings,gpu,
+    build:'FV-010',status:probe?'INCOMPLETE':status,metrics,frames,ticks,elapsedMs,transitionCount,resources,errors,warnings,gpu,
     reason:probe?'Diagnostic probe outside the reference protocol':undefined,
     renderer:renderer?.device,rendererInfo:renderer,tailMs:report.intervalsMs?.slice(-180)??[]};
 }

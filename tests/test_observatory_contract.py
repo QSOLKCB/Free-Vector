@@ -17,7 +17,8 @@ import observatory
 from observatory_contract import (ENDURANCE, REPORTS, SEED, SIZE, TIERS, WORKLOADS, aggregates,
                                   case, check_host, check_job, check_renderer, config, dimensions,
                                   encode, metrics, schedule, sha, verify_trial, write)
-from observatory_contract import BASELINE, ROOT, TAPES, input_hash, verify_legacy, verify_trace
+from observatory_contract import (ARCHIVE, BASELINE, RELEASE, ROOT, SPECTACLE, TAPES, edition, input_hash,
+                                  verify_legacy, verify_trace)
 from observatory_controller import supports
 
 SOURCE = dict(commit="a" * 40, tree="b" * 40, runtimeSource="c" * 64, zipSha256="d" * 64, development=False)
@@ -73,10 +74,16 @@ class ObservatoryTest(unittest.TestCase):
     def test_schedule_preserves_protocol_and_counterbalances_pairs(self):
         args = Namespace(suite="full", qualities=TIERS, repetitions=3, detail="full",
                          seconds=15, warmup=2, workloads=WORKLOADS, probe_other_tiers=None)
+        old = schedule(args, ARCHIVE)
+        self.assertEqual([j["build"] for j in old[:8] if j["id"] == "living"],
+                         ["FV-008", "FV-009", "FV-009", "FV-008"])
         jobs = schedule(args)
         self.assertEqual(len(jobs), 56 * 3 + 4 * 3 + 4)
         self.assertEqual([j["build"] for j in jobs[:8] if j["id"] == "living"],
-                         ["FV-008", "FV-009", "FV-009", "FV-008"])
+                         ["FV-009", "FV-010", "FV-010", "FV-009"])
+        for previous, current in zip(old, jobs, strict=True):
+            check_job(previous, DEVICE, ARCHIVE)
+            self.assertEqual(dict(previous, build=current["build"]), current)
         self.assertEqual([j["seconds"] for j in jobs[-4:]], [1200, 1800, 1800, 3600])
         for job in jobs:
             check_job(job, DEVICE)
@@ -86,6 +93,29 @@ class ObservatoryTest(unittest.TestCase):
         jobs = schedule(args)
         self.assertEqual(len(jobs), 56 + 12)
         self.assertEqual(sum(j["seconds"] == 1 for j in jobs), 42)
+
+    def test_wrong_generation_or_candidate_cannot_relabel_a_trial(self):
+        records = ROOT / "evidence/fv-009/performance"
+        run = observatory.load(records / "run.json")
+        old = run["source"]
+        self.assertEqual(old["zipSha256"], BASELINE["zipSha256"])
+        self.assertIs(edition(old), ARCHIVE)
+        self.assertIs(edition(SOURCE), RELEASE)
+        # FV-009 appears as both a previous candidate and the new reference.
+        # Only the reference flight may carry that build in a new series.
+        host = run["host"]
+        sample = observatory.load(records / "trials/0001.json")
+        reference = case("comparison", "living", detail="legacy", build="FV-009")
+        self.assertEqual(sample["job"], reference)
+        self.assertEqual(verify_trial(reference, sample, host, SOURCE)["status"], "FAIL")
+        with self.assertRaisesRegex(ValueError, "binding"):
+            verify_trial(reference, dict(sample, zipSha256=SOURCE["zipSha256"]), host, SOURCE)
+        with self.assertRaises(ValueError):
+            check_job(dict(reference, build="FV-008"), host)
+        with self.assertRaises(ValueError):
+            check_job(case("hardware", "fleet", build="FV-009"), host)
+        with self.assertRaises(ValueError):
+            check_job(case("hardware", "fleet"), host, ARCHIVE)
 
     def test_shortened_reference_or_soak_rejected(self):
         for original in (case("comparison", "living", detail="legacy"),
@@ -115,7 +145,7 @@ class ObservatoryTest(unittest.TestCase):
         archived = ROOT / "evidence/fv-008/performance/candidate-1080.json"
         data = json.loads(archived.read_bytes())
         host = dict(SOFTWARE, browser=data["chromium"], cpu=data["cpu"], kernel=data["os"])
-        verify_legacy(data, host, BASELINE)
+        verify_legacy(data, host, SPECTACLE)
         profile = metrics(data["intervalsMs"], data["ticks"])
         self.assertAlmostEqual(profile["fps"], data["fps"])
         self.assertEqual(round(profile["fps"], 3), .476)
@@ -123,7 +153,7 @@ class ObservatoryTest(unittest.TestCase):
         for mutation in (dict(warmupMs=0), dict(requestedSeconds=1), dict(zipSha256="0" * 64),
                          dict(drawingBuffer=[1280, 720]), dict(last=dict(data["last"], speed=100))):
             with self.assertRaises(ValueError):
-                verify_legacy(dict(data, **mutation), host, BASELINE)
+                verify_legacy(dict(data, **mutation), host, SPECTACLE)
 
     def test_interruption_cannot_promote_partial_checkpoint(self):
         job = case("endurance", "stream")

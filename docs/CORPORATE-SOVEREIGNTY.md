@@ -6,7 +6,7 @@
 
 ## Start or decline
 
-1. Extract **Free-Vector-v0.7.0-Offline.zip** after checking its [SHA-256 checksum](../evidence/fv-007/Free-Vector-v0.7.0-Offline.zip.sha256). Open **Free-Vector/index.html** and choose **Independent Pilot**. Export an existing captain from **Logbook** before opting in. Use a separate browser profile to try the [archived surface pilot](../evidence/fv-006d/studies/return/surface.json).
+1. Extract **Free-Vector-v1.0.0-Offline.zip** after checking its [SHA-256 checksum](../evidence/fv-010/Free-Vector-v1.0.0-Offline.zip.sha256). Open **Free-Vector/index.html** and choose **Independent Pilot**. Export an existing captain from **Logbook** before opting in. Use a separate browser profile to try the [archived surface pilot](../evidence/fv-006d/studies/return/surface.json).
 2. At a station, open **Campaign**. The tab can wrap onto a second line at a busy port. **Decline for now** leaves the pilot unchanged. **Open case** and confirm to register the inquiry. Earlier Story and Academy records are separate.
 3. A fresh pilot starts at Courier Deck. Choose **Take assignment** and **Launch sortie**. For the first attempt leave **Peaceful**, **Wing on** and **Guided** selected. There is no time limit between assignments. **Stand down** puts the same offer back on the board.
 4. Centre the controls. Fly by hand or let the copilot steer. Follow the named marks in order. A scan needs a continuous interval inside its envelope at or below the indicated speed. For an escort, form up, stay close through the crossing and keep the vessel alive. The last step is always a physical recovery through the carrier aperture or a compatible external slip.

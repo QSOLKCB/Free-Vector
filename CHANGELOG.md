@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.0.0 release candidate · FV-010 — The Free Vector
+
+- Open an optional **First flight guide** in Training or at pause. It uses the pilot’s remapped keys and explains a first trade, backups, industry, ships and gates.
+- Keep the title menu accessible at compact widths. Warn before discarding a flight with an active booking. Preserve flight controls, 120 Hz rules, settlement and v1–v3 logbooks.
+- Reproduce an independent [Grand Voyage](docs/GRAND-VOYAGE.md), a separate heavy deployment, eight career paths and all three campaign outcomes. Check eight offline profile transfers and reject edited balances or conflicting endings.
+- Extend the existing Observatory to compare the release archive with the accepted FV-009 build. Physical testing, owner playthrough and release decisions remain open. [Review checklist](docs/FINAL-QUALIFICATION.md).
+
 ## v0.9.0 candidate · FV-009 — The Flight Observatory
 
 - Run fourteen isolated flights from the title screen. Compare fixed tiers, inspect frame pacing, 120 Hz throughput, scene transitions, draw calls, effect pools and sound resources. Download local measurements and review them offline.

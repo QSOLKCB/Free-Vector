@@ -3,6 +3,7 @@
 """Record one human-operated input rig in an isolated, visible offline game."""
 import argparse
 from datetime import datetime, timezone
+import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -25,7 +26,13 @@ CHECKS = {
 }
 # Collect counts and device topology only. No character codes or raw key log.
 LISTEN = """() => {
-    const inputs = window.__fvPhysical = {events:{}, devices:{}, changes:[]};
+    // The event listeners keep this object across prompts, but each check
+    // starts empty. Previous movement cannot substantiate a later PASS.
+    const inputs = window.__fvPhysical = {};
+    window.__fvBeginCheck = () => {
+        Object.assign(inputs,{events:{}, devices:{}, changes:[]});
+    };
+    window.__fvBeginCheck();
     const count = key => inputs.events[key]=(inputs.events[key]||0)+1;
     for (const key of ['keydown','keyup','mousemove','mousedown','blur','focus',
                        'gamepadconnected','gamepaddisconnected']) {
@@ -33,7 +40,7 @@ LISTEN = """() => {
             if(!e.isTrusted)return;
             count(key);
             if (e.gamepad && inputs.changes.length<80) inputs.changes.push({
-                event:key,slot:e.gamepad.index,elapsedMs:performance.now()
+                event:key,slot:e.gamepad.index,model:e.gamepad.id,elapsedMs:performance.now()
             });
         },true);
     }
@@ -69,22 +76,40 @@ def supports(rig, observed):
     return bool(active)
 
 
+def confirmed(rig, check, observed):
+    if not supports(rig, observed):
+        return False
+    if check == "focus":
+        return bool(observed["events"].get("focus") and observed["events"].get("blur"))
+    if check == "reconnect" and rig != "keyboard-mouse":
+        removed = set()
+        for change in observed["changes"]:
+            if change["event"] == "gamepaddisconnected":
+                removed.add(change["model"])
+            elif change["event"] == "gamepadconnected" and change["model"] in removed:
+                return True
+        return False
+    return True
+
+
 def session(args):
     from benchmark import read_game
     from playwright.sync_api import sync_playwright
     require(args.chromium.is_file(), "Provide an installed desktop Chromium browser")
-    record = dict(schema="free-vector.observatory.controls.v1", source=source(args.zip, False),
+    record = dict(schema="free-vector.observatory.controls.v2", source=source(args.zip, False),
                   rig=args.rig, model=args.model, host=host_identity(args),
                   method="Human observations in a fresh desktop browser. No injected controls.",
                   started=datetime.now(timezone.utc).isoformat(), status="INCOMPLETE",
                   checks={name: dict(status="NOT RUN") for name in CHECKS}, errors=[])
     args.out.mkdir(parents=True, exist_ok=False)
-    output = args.out / "FV-009-Controller-Report.json"
+    output = args.out / "FV-010-Controller-Report.json"
     write(output, record)
     try:
         with TemporaryDirectory() as directory, sync_playwright() as pw:
             path = Path(directory) / "index.html"
-            path.write_bytes(read_game(args.zip.read_bytes()))
+            payload = args.zip.read_bytes()
+            require(hashlib.sha256(payload).hexdigest() == record["source"]["zipSha256"], "ZIP changed")
+            path.write_bytes(read_game(payload))
             browser = pw.chromium.launch(executable_path=str(args.chromium.resolve()), headless=False)
             page = browser.new_page(offline=True, no_viewport=True, service_workers="block")
             page.on("pageerror", lambda error: record["errors"].append(str(error)[:400]))
@@ -94,21 +119,16 @@ def session(args):
             page.evaluate(LISTEN)
             record["renderer"] = read_renderer(page)
             for key, prompt in CHECKS.items():
+                page.evaluate("window.__fvBeginCheck()")
                 print(prompt)
                 answer = input("After trying it, enter p for pass, f for fail, u for unavailable or Enter to skip > ")
                 status = {"p": "PASS", "f": "FAIL", "u": "UNAVAILABLE"}.get(answer.lower(), "NOT RUN")
                 observed = page.evaluate("window.__fvPhysical")
-                record["observed"] = observed
-                if status == "PASS" and not supports(args.rig, observed):
-                    print("Missing matching browser input observations. Keeping this check incomplete.")
+                if status == "PASS" and not confirmed(args.rig, key, observed):
+                    print("No matching activity during this check. Keeping it incomplete.")
                     status = "INCOMPLETE"
-                if status == "PASS" and key == "reconnect" and args.rig != "keyboard-mouse":
-                    events = [change["event"] for change in observed["changes"]]
-                    if "gamepaddisconnected" not in events or "gamepadconnected" not in events[
-                            events.index("gamepaddisconnected") + 1:]:
-                        status = "INCOMPLETE"
                 note = input("Observation, calibration values or reason > ")[:600]
-                record["checks"][key] = dict(status=status, observation=note,
+                record["checks"][key] = dict(status=status, observation=note, observed=observed,
                                              recorded=datetime.now(timezone.utc).isoformat())
                 write(output, record)
             browser.close()

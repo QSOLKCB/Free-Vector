@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Offline Observatory contracts. Verify from raw intervals without Chromium or Playwright."""
-from functools import lru_cache
+from functools import lru_cache, partial
+from typing import NamedTuple
 import hashlib
 import json
 import math
@@ -9,6 +10,11 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = {
+    "commit": "76b28a68b0c6bb62738dfc26a977b7717ff7b161",
+    "tree": "5c2c3716eab14a6c41c7c22cfc60788336797c58",
+    "zipSha256": "8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05",
+}
+SPECTACLE = {
     "commit": "17d2a3658069683da57e60bcd12f479d9563dda2",
     "tree": "dab52b0613a34706dccff5061fa84109ba594eac",
     "zipSha256": "62cb9cf131a4b6d1a629c5c2fd2aaac4af94f8e713bcb94b5f2a04251db35ae3",
@@ -23,12 +29,30 @@ ENDURANCE = {
     "battle": (1800, ["fleet", "carrier", "destruction"]),
     "soak": (3600, list(WORKLOADS)),
 }
-REPORTS = dict(hardware="FV-009-Hardware-Report.json", comparison="FV-009-Performance-Comparison.json",
-               endurance="FV-009-Endurance-Report.json")
+ARCHIVED_REPORTS = dict(hardware="FV-009-Hardware-Report.json", comparison="FV-009-Performance-Comparison.json",
+                        endurance="FV-009-Endurance-Report.json")
+REPORTS = {key: name.replace("FV-009", "FV-010") for key, name in ARCHIVED_REPORTS.items()}
 UNKNOWN = "UNAVAILABLE"
 SIZE = [1920, 1080]
 SOFTWARE = ("swiftshader", "llvmpipe", "lavapipe", "softpipe", "software", "basic render", "warp")
 CAREER = "df8bff56a0bdafe219c64df0894c0a2e490424d0eda5a04f4ec3ed6133a8a68c"
+
+
+class Edition(NamedTuple):
+    builds: tuple
+    reference: dict
+    filenames: dict
+
+
+ARCHIVE = Edition(("FV-008", "FV-009"), SPECTACLE, ARCHIVED_REPORTS)
+RELEASE = Edition(("FV-009", "FV-010"), BASELINE, REPORTS)
+FIRST_ZIP = "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf"
+
+
+def edition(source):
+    # Select the historical labels only from the *candidate* package.
+    # A trial name, reference ZIP or editable dashboard field cannot opt in.
+    return ARCHIVE if source["zipSha256"] in (FIRST_ZIP, BASELINE["zipSha256"]) else RELEASE
 
 
 def require(value, message):
@@ -56,7 +80,7 @@ def load(path):
     return data
 
 
-def case(suite, name, trial=1, quality="high", detail="full", build="FV-009", seconds=15, warmup=2):
+def case(suite, name, trial=1, quality="high", detail="full", build=RELEASE.builds[1], seconds=15, warmup=2):
     ids = [name]
     if suite == "endurance":
         seconds, ids = ENDURANCE[name]
@@ -64,7 +88,11 @@ def case(suite, name, trial=1, quality="high", detail="full", build="FV-009", se
                 seconds=seconds, warmup=warmup, trial=trial, ids=ids, seed=SEED)
 
 
-def schedule(options):
+archived_case = partial(case, build=ARCHIVE.builds[1])
+
+
+def schedule(options, protocol=RELEASE):
+    make = partial(case, build=protocol.builds[1])
     jobs = []
     suite = options.suite
     if suite in ("reference", "compare", "full", "software", "overhead"):
@@ -72,20 +100,20 @@ def schedule(options):
             # Alternate order so the second member of a pair does not always
             # benefit from driver caches or suffer a higher thermal load.
             if suite != "overhead":
-                for build in (["FV-008", "FV-009"] if n % 2 else ["FV-009", "FV-008"]):
-                    jobs.append(case("comparison", "living", n, detail="legacy", build=build))
+                for build in (protocol.builds if n % 2 else reversed(protocol.builds)):
+                    jobs.append(make("comparison", "living", n, detail="legacy", build=build))
             if suite != "reference":
                 for detail in (["minimal", "full"] if n % 2 else ["full", "minimal"]):
-                    jobs.append(case("comparison", "atmosphere", n, detail=detail))
+                    jobs.append(make("comparison", "atmosphere", n, detail=detail))
     if suite in ("matrix", "full", "software"):
         for n in range(1, (1 if suite == "software" else options.repetitions) + 1):
             for tier in options.qualities:
                 for name in options.workloads:
                     probe = options.probe_other_tiers if tier != "high" else None
-                    jobs.append(case("hardware", name, n, tier, options.detail,
+                    jobs.append(make("hardware", name, n, tier, options.detail,
                                      seconds=probe or options.seconds, warmup=0 if probe else options.warmup))
     if suite in ("endurance", "full"):
-        jobs.extend(case("endurance", name) for name in ENDURANCE)
+        jobs.extend(make("endurance", name) for name in ENDURANCE)
     return jobs
 
 
@@ -124,22 +152,23 @@ def dimensions(tier):
     return [math.floor(n * ratio) for n in SIZE]
 
 
-def check_job(job, host):
+def check_job(job, host, protocol=RELEASE):
+    make = partial(case, build=protocol.builds[1])
     name = job["id"]
     require(type(job["trial"]) is int and job["trial"] >= 1, "Invalid trial")
     if job["group"] == "hardware":
         require(name in WORKLOADS and job["quality"] in TIERS and job["detail"] in ("full", "minimal")
                 and 1 <= job["seconds"] <= 3600 and 0 <= job["warmup"] <= 30, "Invalid workload")
-        expected = case("hardware", name, job["trial"], job["quality"], job["detail"],
+        expected = make("hardware", name, job["trial"], job["quality"], job["detail"],
                         seconds=job["seconds"], warmup=job["warmup"])
     elif job["group"] == "comparison":
-        legacy = name == "living" and job["detail"] == "legacy" and job["build"] in ("FV-008", "FV-009")
+        legacy = name == "living" and job["detail"] == "legacy" and job["build"] in protocol.builds
         require(legacy or (name == "atmosphere" and job["detail"] in ("full", "minimal")
-                           and job["build"] == "FV-009"), "Invalid reference")
-        expected = case("comparison", name, job["trial"], detail=job["detail"], build=job["build"])
+                           and job["build"] == protocol.builds[1]), "Invalid reference")
+        expected = make("comparison", name, job["trial"], detail=job["detail"], build=job["build"])
     else:
         require(host["mode"] == "dedicated" and name in ENDURANCE, "Hardware endurance only")
-        expected = case("endurance", name)
+        expected = make("endurance", name)
     require(job == expected, "Changed trial parameters")
 
 
@@ -261,9 +290,10 @@ def check_effects(settings):
 
 def verify_trial(job, result, host, source):
     """An early stop is never promoted to a completed trial by a high FPS value."""
-    check_job(job, host)
+    protocol = edition(source)
+    check_job(job, host, protocol)
     legacy = job["detail"] == "legacy"
-    package = BASELINE if job["build"] == "FV-008" else source
+    package = protocol.reference if job["build"] == protocol.builds[0] else source
     require(result["job"] == job and result["zipSha256"] == package["zipSha256"]
             and result["hostSha256"] == hashlib.sha256(encode(host)).hexdigest(),
             "Package, workload or host binding mismatch")
@@ -299,7 +329,7 @@ def verify_trial(job, result, host, source):
                 "Context loss or device change")
         # The first, superseded, FV-009 diagnostic did not observe the mixer.
         # Only its archived package may lack this field.
-        if result["zipSha256"] != "509efc6f63088f729ef2f56ab5433fa805d4985770ced94d62fd9fa053701edf":
+        if result["zipSha256"] != FIRST_ZIP:
             require(result.get("backgroundLimit") == dict(retro=6, classic=10, high=13, ultra=16)[job["quality"]],
                     "Mixer differs from recorded quality")
         check_effects(data["config"])
@@ -335,9 +365,9 @@ def aggregates(rows):
             for k, v in sorted(groups.items())]
 
 
-def differences(rows):
+def differences(rows, protocol=RELEASE):
     matched = []
-    for name, field, before, after in [("living", "build", "FV-008", "FV-009"),
+    for name, field, before, after in [("living", "build", *protocol.builds),
                                        ("atmosphere", "detail", "minimal", "full")]:
         group = [row for row in rows if row["id"] == name]
         for trial in sorted({row["trial"] for row in group}):
