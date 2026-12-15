@@ -1,0 +1,31 @@
+{
+  "archive": "Free-Vector-v0.7.0-Offline.zip",
+  "bun": "1.4.5",
+  "byteIdentical": true,
+  "bytes": 2149754,
+  "commit": "9946cb27596a0f461e364d7a5a90b6169e60a4ff",
+  "evidenceSha256": "23d16fd01056b34302465b9d4ed85c88532e9c9061a62bdebf38430c79139f9c",
+  "format": "free-vector.reproduction.v1",
+  "inputs": [
+    "src",
+    "vendor/three",
+    "scripts/package_offline.py",
+    "scripts/verify_vendor.py",
+    "package.json",
+    "index.html",
+    "style.css",
+    "LICENSE",
+    "OFFLINE-GAMES-NOTICE.txt"
+  ],
+  "members": {
+    "Free-Vector/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "Free-Vector/SHA256SUMS": "059fa1271b16ac8dbc3a20d28e0aaebae3797b263f64270557fd41435d69a370",
+    "Free-Vector/START-HERE.txt": "e3de38ff248be3390efb2c21d9620f9b36376887c056a0f6508afde9199459af",
+    "Free-Vector/index.html": "440b2b5360e34bfe03416862758512238005598e4b8af14f7d4dae432de580de",
+    "Free-Vector/vendor/three/LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+  },
+  "python": "3.12.16",
+  "tree": "ab522273601d19d5a21eebdd4d2065ed5895408a",
+  "vendorLockSha256": "7e76c480431e7ca4509f78c88b63050711c87f181ef69bed4a6b2248a8f382fa",
+  "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12"
+}

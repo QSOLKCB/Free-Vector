@@ -1,0 +1,1532 @@
+{
+  "format": "free-vector.preflight.v1",
+  "candidate": "9946cb27596a0f461e364d7a5a90b6169e60a4ff",
+  "merge": "f088f9fd1d4b9cadd5f44cdbd767056d4b641006",
+  "tree": "ab522273601d19d5a21eebdd4d2065ed5895408a",
+  "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+  "reviewSha256": "2077c059bf38e9b95972dedc76f380767fc93b84b2e7562a5731706881d558f4",
+  "pullRequest": {
+    "run": {
+      "id": 49483518835,
+      "name": "Flight checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 44,
+      "jobs_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/runs/49483518835/jobs",
+      "logs_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/runs/49483518835/logs",
+      "workflow_id": 452766754
+    },
+    "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835",
+    "jobs": [
+      {
+        "name": "alien-horizons",
+        "id": 152332583242,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583242",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Visit seven worlds and carry a pilot through a clean offline restore",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:01:54.1020608Z PASS []",
+          "2026-12-15T07:05:00.1004834Z PASS []"
+        ]
+      },
+      {
+        "name": "armoury",
+        "id": 152332583037,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583037",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly the packaged arsenal, engagements and combat sorties",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:27.5101890Z PASS []",
+          "2026-12-15T06:59:25.9246215Z PASS []",
+          "2026-12-15T07:00:00.1887580Z PASS []",
+          "2026-12-15T07:01:54.5943027Z PASS []",
+          "2026-12-15T07:02:10.5925214Z PASS []"
+        ]
+      },
+      {
+        "name": "ascension",
+        "id": 152332582450,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332582450",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly from a v3 save to Beacon Nine, restore and return to port",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:59.4608970Z PASS []",
+          "2026-12-15T07:00:39.3920328Z PASS []"
+        ]
+      },
+      {
+        "name": "atmospheric-frontier",
+        "id": 152332583155,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583155",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Cross the cloud deck, engage patrols and clear the enclosed flight trial",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:03:19.9972364Z PASS []"
+        ]
+      },
+      {
+        "name": "capital-fleet",
+        "id": 152332583042,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583042",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly a carrier sortie and a funded captain, dock and restore heavy command",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:45.8948344Z PASS []"
+        ]
+      },
+      {
+        "name": "corporate-sovereignty",
+        "id": 152332583197,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583197",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Check the optional campaign and all archived endings in installed Chrome",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:31.7907058Z PASS [] 94.709"
+        ]
+      },
+      {
+        "name": "exploration",
+        "id": 152332583047,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583047",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Exercise the chart, regional departures and expeditions",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:27.5863215Z PASS []",
+          "2026-12-15T07:01:22.5371854Z PASS []"
+        ]
+      },
+      {
+        "name": "flight",
+        "id": 152332582947,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332582947",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Test flight, terrain and replay",
+            "success"
+          ],
+          [
+            "Build and independently verify the portable archive",
+            "success"
+          ],
+          [
+            "Exercise the packaged flight with installed Chrome",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": true,
+        "replay": true,
+        "observations": [
+          "2026-12-15T06:58:18.8476255Z  624 pass",
+          "2026-12-15T06:58:18.8476505Z  0 fail",
+          "2026-12-15T06:58:18.8477015Z Ran 624 tests across 100 files. [83.52s]",
+          "2026-12-15T06:58:21.1942629Z Ran 34 tests in 2.074s",
+          "2026-12-15T07:00:41.6300534Z PASS mutual 161349 simulation ticks 5297 elapsed ms de4146961ce4cfbb99a347d4aa8007cec292aef8d66932db302afa30d5e315b4",
+          "2026-12-15T07:00:45.8005470Z PASS office 161975 simulation ticks 4171 elapsed ms 8b455e9c1fcb9c783eed110139c58cef0808083799a82e17fb6689ebbab42fc3",
+          "2026-12-15T07:00:50.3481062Z PASS bond 159600 simulation ticks 4545 elapsed ms ff43f5157df4de27bc30130ca68f770099b1dba73e48cbfbe599e59191be0d76",
+          "2026-12-15T07:01:03.6361465Z PASS 1008 1008 3318534 7ba0b5fbd21c21d310bef1cc224a306204be2307a987bf69e8ead3e0e5e15149",
+          "2026-12-15T07:02:57.0866641Z verified 1000",
+          "2026-12-15T07:09:30.4702560Z PASS  evidence, replay and rebuild match 2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+          "2026-12-15T07:10:36.5322269Z PASS []"
+        ]
+      },
+      {
+        "name": "helmsman",
+        "id": 152332583206,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583206",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Check out merged PR 16 for the same input experiments",
+            "success"
+          ],
+          [
+            "Reproduce the original steering and docking failures",
+            "success"
+          ],
+          [
+            "Fly the corrected Shrike, Longhaul and Resolute through the slip",
+            "success"
+          ],
+          [
+            "Post Check out merged PR 16 for the same input experiments",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:41.8484696Z PASS []"
+        ]
+      },
+      {
+        "name": "independent-pilot",
+        "id": 152332582891,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332582891",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Freelance, trade, fly contracts and verify persistence offline",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:17.5874876Z PASS []",
+          "2026-12-15T06:58:56.0339732Z PASS []",
+          "2026-12-15T06:59:03.3263961Z PASS []",
+          "2026-12-15T07:01:03.4593085Z PASS []",
+          "2026-12-15T07:02:44.3105365Z PASS []",
+          "2026-12-15T07:03:07.2963782Z PASS []",
+          "2026-12-15T07:06:28.6993260Z PASS []"
+        ]
+      },
+      {
+        "name": "interstellar",
+        "id": 152332583075,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583075",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly surface to Lyra and back, restore the journal and replay gate receipts",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:02:37.2039774Z PASS []"
+        ]
+      },
+      {
+        "name": "living-world",
+        "id": 152332582860,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332582860",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly the Story rescue, Arcade, Free Flight and Instant Combat",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:04:07.5149783Z PASS []"
+        ]
+      },
+      {
+        "name": "orbital-network",
+        "id": 152332582778,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332582778",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Charter a v3 pilot, fly two lanes, trade, deliver, restore and descend",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:01:38.5564205Z PASS []",
+          "2026-12-15T07:01:56.6636940Z PASS [] []"
+        ]
+      },
+      {
+        "name": "prospector",
+        "id": 152332583156,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583156",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly both mining routes from the accepted Capital Fleet return",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:03:09.9718205Z PASS []"
+        ]
+      },
+      {
+        "name": "underworld",
+        "id": 152332583256,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49483518835/job/152332583256",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Check interior acoustics and fly a continuous industrial assault",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T06:58:40.1856658Z PASS []"
+        ]
+      }
+    ]
+  },
+  "pages": {
+    "run": {
+      "id": 49490712079,
+      "name": "Free-Vector Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 21,
+      "jobs_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/runs/49490712079/jobs",
+      "logs_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/runs/49490712079/logs",
+      "workflow_id": 452790117
+    },
+    "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490712079",
+    "jobs": [
+      {
+        "name": "build",
+        "id": 152356434035,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490712079/job/152356434035",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Rebuild reviewed edition",
+            "success"
+          ],
+          [
+            "Run regression tests",
+            "success"
+          ],
+          [
+            "Run actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": true,
+        "observations": [
+          "2026-12-15T07:46:02.5926568Z PASS  evidence, replay and rebuild match 2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+          "2026-12-15T07:47:28.1212581Z  624 pass",
+          "2026-12-15T07:47:28.1212765Z  0 fail",
+          "2026-12-15T07:47:28.1213377Z Ran 624 tests across 100 files. [85.46s]"
+        ]
+      },
+      {
+        "name": "deploy",
+        "id": 152357961090,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490712079/job/152357961090",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": false,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:47:46.2117311Z Evaluated environment url: https://qsolkcb.github.io/Free-Vector/"
+        ]
+      }
+    ],
+    "artifact": {
+      "id": 16854878800,
+      "name": "github-pages",
+      "size_in_bytes": 587198,
+      "url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/artifacts/16854878800",
+      "archive_download_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/artifacts/16854878800/zip",
+      "expired": false,
+      "created_at": "2026-12-15T07:47:29Z",
+      "expires_at": "2026-12-16T07:47:28Z",
+      "updated_at": "2026-12-15T07:47:29Z",
+      "digest": "sha256:105f6a3be310bd029d51ff48def663536f1dc510452c4606288b02af69c34da1",
+      "workflow_run": {
+        "id": 49490712079,
+        "repository_id": 1495557879,
+        "head_repository_id": 1495557879,
+        "head_branch": "main",
+        "head_sha": "f088f9fd1d4b9cadd5f44cdbd767056d4b641006"
+      }
+    },
+    "indexSha256": "440b2b5360e34bfe03416862758512238005598e4b8af14f7d4dae432de580de"
+  },
+  "postMerge": {
+    "run": {
+      "id": 49490711880,
+      "name": "Flight checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 45,
+      "jobs_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/runs/49490711880/jobs",
+      "logs_url": "https://api.github.com/repos/QSOLKCB/Free-Vector/actions/runs/49490711880/logs",
+      "workflow_id": 452766754
+    },
+    "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880",
+    "jobs": [
+      {
+        "name": "alien-horizons",
+        "id": 152356434328,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434328",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Visit seven worlds and carry a pilot through a clean offline restore",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:48:58.4751119Z PASS []",
+          "2026-12-15T07:51:43.3782043Z PASS []"
+        ]
+      },
+      {
+        "name": "armoury",
+        "id": 152356433804,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356433804",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly the packaged arsenal, engagements and combat sorties",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:46:25.3846063Z PASS []",
+          "2026-12-15T07:47:18.2153628Z PASS []",
+          "2026-12-15T07:47:50.4283178Z PASS []",
+          "2026-12-15T07:49:40.1962804Z PASS []",
+          "2026-12-15T07:49:56.3979512Z PASS []"
+        ]
+      },
+      {
+        "name": "ascension",
+        "id": 152356434195,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434195",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly from a v3 save to Beacon Nine, restore and return to port",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:47:03.1553565Z PASS []",
+          "2026-12-15T07:48:39.5932798Z PASS []"
+        ]
+      },
+      {
+        "name": "atmospheric-frontier",
+        "id": 152356434208,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434208",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Cross the cloud deck, engage patrols and clear the enclosed flight trial",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:49:37.8679108Z PASS []"
+        ]
+      },
+      {
+        "name": "capital-fleet",
+        "id": 152356434349,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434349",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly a carrier sortie and a funded captain, dock and restore heavy command",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:46:50.1623349Z PASS []"
+        ]
+      },
+      {
+        "name": "corporate-sovereignty",
+        "id": 152356434050,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434050",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Check the optional campaign and all archived endings in installed Chrome",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:46:29.3783476Z PASS [] 85.475"
+        ]
+      },
+      {
+        "name": "exploration",
+        "id": 152356434279,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434279",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Exercise the chart, regional departures and expeditions",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:46:17.4520601Z PASS []",
+          "2026-12-15T07:48:56.8782647Z PASS []"
+        ]
+      },
+      {
+        "name": "flight",
+        "id": 152356434553,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434553",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Test flight, terrain and replay",
+            "success"
+          ],
+          [
+            "Build and independently verify the portable archive",
+            "success"
+          ],
+          [
+            "Exercise the packaged flight with installed Chrome",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": true,
+        "replay": true,
+        "observations": [
+          "2026-12-15T07:46:37.5206757Z  624 pass",
+          "2026-12-15T07:46:37.5206915Z  0 fail",
+          "2026-12-15T07:46:37.5207499Z Ran 624 tests across 100 files. [94.80s]",
+          "2026-12-15T07:46:40.0814018Z Ran 34 tests in 2.328s",
+          "2026-12-15T07:49:28.2148794Z PASS mutual 161349 simulation ticks 7618 elapsed ms de4146961ce4cfbb99a347d4aa8007cec292aef8d66932db302afa30d5e315b4",
+          "2026-12-15T07:49:34.5562066Z PASS office 161975 simulation ticks 6342 elapsed ms 8b455e9c1fcb9c783eed110139c58cef0808083799a82e17fb6689ebbab42fc3",
+          "2026-12-15T07:49:39.4221426Z PASS bond 159600 simulation ticks 4866 elapsed ms ff43f5157df4de27bc30130ca68f770099b1dba73e48cbfbe599e59191be0d76",
+          "2026-12-15T07:49:56.5274043Z PASS 1008 1008 3318534 7ba0b5fbd21c21d310bef1cc224a306204be2307a987bf69e8ead3e0e5e15149",
+          "2026-12-15T07:51:56.0299644Z verified 1000",
+          "2026-12-15T07:59:11.1476488Z PASS  evidence, replay and rebuild match 2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+          "2026-12-15T08:00:26.2244531Z PASS []"
+        ]
+      },
+      {
+        "name": "helmsman",
+        "id": 152356434426,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434426",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Check out merged PR 16 for the same input experiments",
+            "success"
+          ],
+          [
+            "Reproduce the original steering and docking failures",
+            "success"
+          ],
+          [
+            "Fly the corrected Shrike, Longhaul and Resolute through the slip",
+            "success"
+          ],
+          [
+            "Post Check out merged PR 16 for the same input experiments",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:47:07.6524234Z PASS []"
+        ]
+      },
+      {
+        "name": "independent-pilot",
+        "id": 152356434224,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434224",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Freelance, trade, fly contracts and verify persistence offline",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:46:01.9487306Z PASS []",
+          "2026-12-15T07:46:32.8580198Z PASS []",
+          "2026-12-15T07:46:39.5193576Z PASS []",
+          "2026-12-15T07:48:26.2524140Z PASS []",
+          "2026-12-15T07:49:52.4989103Z PASS []",
+          "2026-12-15T07:50:10.7566621Z PASS []",
+          "2026-12-15T07:53:07.3100251Z PASS []"
+        ]
+      },
+      {
+        "name": "interstellar",
+        "id": 152356434153,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434153",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly surface to Lyra and back, restore the journal and replay gate receipts",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:50:50.8573463Z PASS []"
+        ]
+      },
+      {
+        "name": "living-world",
+        "id": 152356434106,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434106",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly the Story rescue, Arcade, Free Flight and Instant Combat",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:49:39.3087991Z PASS []"
+        ]
+      },
+      {
+        "name": "orbital-network",
+        "id": 152356434271,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434271",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Charter a v3 pilot, fly two lanes, trade, deliver, restore and descend",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:50:00.7158663Z PASS []",
+          "2026-12-15T07:50:23.5769030Z PASS [] []"
+        ]
+      },
+      {
+        "name": "prospector",
+        "id": 152356434092,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434092",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Fly both mining routes from the accepted Capital Fleet return",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:50:43.5662209Z PASS []"
+        ]
+      },
+      {
+        "name": "underworld",
+        "id": 152356434303,
+        "conclusion": "success",
+        "url": "https://github.com/QSOLKCB/Free-Vector/actions/runs/49490711880/job/152356434303",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Check interior acoustics and fly a continuous industrial assault",
+            "success"
+          ],
+          [
+            "Post Run oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "commit": true,
+        "package": true,
+        "tree": false,
+        "replay": false,
+        "observations": [
+          "2026-12-15T07:46:45.2228900Z PASS []"
+        ]
+      }
+    ]
+  }
+}

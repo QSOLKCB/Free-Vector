@@ -1,0 +1,18 @@
+{
+  "milestone": "FV-008",
+  "baseline": "FV-007",
+  "candidate": "9946cb27596a0f461e364d7a5a90b6169e60a4ff",
+  "tree": "ab522273601d19d5a21eebdd4d2065ed5895408a",
+  "merged": "f088f9fd1d4b9cadd5f44cdbd767056d4b641006",
+  "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+  "reviewSha256": "2077c059bf38e9b95972dedc76f380767fc93b84b2e7562a5731706881d558f4",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "date": "2026-12-15",
+  "scope": "PASS \u2014 authorise FV-008 implementation. Explicit reply for the exact candidate, tree and archive. Draft review only. No hardware certification, merge, release, tag or FV-009 authorisation.",
+  "hardware": {
+    "endurance": "NOT RUN",
+    "gpu": "NOT RUN",
+    "peripherals": "NOT RUN"
+  }
+}
