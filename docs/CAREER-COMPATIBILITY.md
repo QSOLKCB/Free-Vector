@@ -1,5 +1,16 @@
 # Pilot logbook compatibility
 
+## Corporate Sovereignty · optional case v1 inside the v3 journal
+
+Before joining, use **Independent Pilot → Logbook → Export**. Keep the file with the older game. Use **Logbook** in v0.7.0 to restore an exported pilot. v1 and v2 readers reconstruct their original eras and retain the historical prefix before the v3 expansion. A prior v3 pilot has no case until **Open case** is confirmed. Declining the offer adds no receipt. Use your original export to play an older build in a separate profile. Earlier builds cannot interpret a campaign command.
+
+- The captain ID, seed, original cutovers, equipment by location, regular and heavy serials, pending custody, depleted reserves, current deployment and discoveries remain part of the same journal. The optional case never writes the earlier Story slot.
+- Each accepted offer can be stood down. Failure, closing the browser mid-flight and practice leave the last committed entry in place. A verified crossing writes one receipt for both the exhibit and payment. If that write fails, leave the arrival screen open and retry after freeing storage. Otherwise reopen at the previous berth and refly.
+- Every third extraction leaves the last exhibit sealed until a separate confirmed decision. A duplicate ticket returns its prior receipt. A different action at that revision or an older or divergent same-captain export fails. Separate offline copies are separate timelines. No online deduplication or tamper-proof signing is claimed.
+- The v3 limits remain 8,800 entries and 3,000,000 UTF-8 bytes. A campaign launch budgets up to 310,000 bytes for manual input plus two 24,000-byte entries and the original return obligations. A sealed decision reserves one entry until filed. This reservation covers one flight. A nearly full log may have insufficient room for another sortie. Exporting preserves history and does not free entries.
+
+[Archived migration results](../evidence/fv-007/migration.json) · [Journal and flight checks](../evidence/fv-007/README.md)
+
 The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
 
 ## Jump Gate · optional charter v1 inside the v3 journal

@@ -1,5 +1,11 @@
 # Finding your way across Cinder Reach
 
+## Campaign bearings
+
+The **Campaign → Frontier** chart marks the case destination and the restrictions in effect at each terminal. **Briefing** shows the required local berth and the next available travel control. Change bearing through the ordinary charts. A case offer grants no passage. Reach surface work starts from Cinder ports, orbital work from Sawtooth Yards. Spindle and Vault require actual [jump crossings](JUMP-GATE.md) with a regular ship for the last link to Veil.
+
+The yellow case marks belong to the local dispatch. Read their limits and let the dwell indicator finish, or keep formation during a convoy watch. The final marker points to a recovery aperture. It cannot be used for interstellar travel. [All 18 assignments](CORPORATE-SOVEREIGNTY.md#route-and-assignments)
+
 ## Violet apertures and gold signals
 
 In an [Atlas passage](JUMP-GATE.md), **M / View** pauses the corridor and opens the tactical chart. Selecting a signal changes the bearing. Docking, survey contact and gate admission have different geometry. A site can never be used as a departure gate. The charts below serve local planetary flights.

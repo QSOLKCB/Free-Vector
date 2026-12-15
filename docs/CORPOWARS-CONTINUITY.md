@@ -1,5 +1,7 @@
 # CorpoWars continuity · the Cinder Reach record
 
+For the later D41 inquiry, see [Corporate Sovereignty’s evidence map](CORPORATE-SOVEREIGNTY-CONTINUITY.md). The three endings apply to the pilot’s new file only. The earlier Glasswing decision stays in its original Story checkpoint.
+
 A voice on the Union frequency reports your transponder on a raid list. A freight archive explains how a name reached that list. These are Free-Vector's stories. The link to CorpoWars runs through the documents the pilot finds.
 
 ## What the games establish
