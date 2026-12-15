@@ -146,5 +146,6 @@ export function deckLight(renderer,scene,key,fill,kind){
     shadow=enabled;
   }
   function dispose(){reset();follow.removeFromParent();}
-  return {draw,dispose,reset,stats:()=>({region,shadow,shadowSize:shadow?512:0})};
+  function baseTint(){kc.copy(key.color);fc.copy(fill.color);}
+  return {draw,dispose,reset,baseTint,stats:()=>({region,shadow,shadowSize:shadow?512:0})};
 }

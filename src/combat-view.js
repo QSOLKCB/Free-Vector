@@ -140,7 +140,7 @@ export function createCombatView(scene,glow){
   let disposed=false;
   const temp=new T.Object3D(), offset=new T.Vector3(), anchor=new T.Vector3();
   const direction=new T.Vector3(), rotation=new T.Quaternion(), rgb=new T.Color();
-  let attitude=identity, lens, fx, tick, time;
+  let attitude=identity, lens, fx, flashes, dust, tick, time;
   function origin(pos,q=identity){
     anchor.fromArray(pos);
     attitude=q;
@@ -404,7 +404,7 @@ export function createCombatView(scene,glow){
     if(t<1){
       const expansion=1-(1-t)**3;
       const s=scale*(1-t), radius=scale*expansion;
-      if(fx&&t<.46){
+      if(fx&&flashes&&t<.46){
         const power=(big?38000:2600)*(1-t/.46);
         if(light.intensity<power){
           light.intensity=power;
@@ -421,7 +421,7 @@ export function createCombatView(scene,glow){
         if(e.weapon===6||e.weapon===12||energy)facingRing(white,outer+1);
         if(big)part(wave,c,0,0,0,radius*1.8+1,radius*1.8+1,1,1.3);
       }
-      if(!fx||e.type==='pickup')return;
+      if(!fx||!dust||e.type==='pickup')return;
       // The hot centre disperses into overlapping flame sheets, while
       // individual panels separate, tumble and fall on ballistic arcs.
       if(big){
@@ -448,7 +448,7 @@ export function createCombatView(scene,glow){
         }
       }
     }
-    if(!dead||!fx)return;
+    if(!dead||!fx||!dust)return;
     // Re-evaluate long-lived plumes directly from flight time. Fast forward,
     // frame skipping and a stationary photo frame all give the same result.
     const lifetime=(fuel?27:energy?16:20);
@@ -520,6 +520,8 @@ export function createCombatView(scene,glow){
     lens=camera.quaternion;
     cameraPos.copy(camera.position);
     fx=opts.effects;
+    flashes=opts.flashes!==false;
+    dust=opts.particles!==false;
     root.visible=true;
     light.intensity=0;
     for(const mesh of batches)mesh.count=0;
@@ -591,7 +593,7 @@ export function createCombatView(scene,glow){
       detonate(e,drop);
     }
     for(const e of impacts)detonate(e);
-    if(fx&&g.under?.inside&&opts.motion&&['high','ultra'].includes(opts.quality))vents(g.under);
+    if(fx&&dust&&g.under?.inside&&opts.motion&&['high','ultra'].includes(opts.quality))vents(g.under);
     flush();
   }
   function reset(){

@@ -348,10 +348,10 @@ export function createCapitalView(renderer,camera,glow){
     for(const e of b.effects){
       const age=(b.tick-e.start)/(e.until-e.start),p=new V(...e.pos);
       const radius=e.type==='hit'?42:e.type==='disabled'?95:255;
-      spark(p,radius*(.4+age),e.color,2.7*(1-age));
+      spark(p,radius*(.4+age),e.color,(opts.flashes?2.7:.22)*(1-age));
       const r=radius*Math.max(.01,age*.54);
       bands.add(p,camera.quaternion,r,r,r,e.color,1-age);
-      if(opts.effects&&e.type!=='hit')for(let j=0;j<9;j++){
+      if(opts.particles&&e.type!=='hit')for(let j=0;j<9;j++){
         const dir=new V(Math.sin(57*j),Math.cos(37*j),Math.sin(21*j)).normalize();
         const q=orient(dir);
         signal.add(p.clone().addScaledVector(dir,r),q,1,1,11*(1-age),e.color);
@@ -390,5 +390,5 @@ export function createCapitalView(renderer,camera,glow){
     const {memory,render}=renderer.info;
     return {...memory,actors:actors.size,...deck.stats()};
   }
-  return {draw,dispose,stats};
+  return {draw,event:deck.event,dispose,stats};
 }

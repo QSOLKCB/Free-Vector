@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+import {createEnvironment} from './spectacle-environment.js';
+import {createSpectacleFx} from './spectacle-fx.js';
 import {deckLight,finishPass} from './spectacle-light.js';
 import {createShipDetail} from './spectacle-ships.js';
 
@@ -8,11 +10,21 @@ export function spectacleLayer(scene,renderer,glow,kind,key,fill){
   const light=deckLight(renderer,scene,key,fill,kind);
   const finish=finishPass(renderer);
   const ships=createShipDetail(scene,glow);
+  const environment=createEnvironment(scene,glow);
+  const fx=createSpectacleFx(scene,glow);
   let disposed=false;
+  function event(e,tick,g,opts){fx.event(e,tick,g,kind,opts);}
   function draw(g,camera,opts,time,models,menu=false){
     if(disposed)return;
     light.draw(g,opts,models);
     ships.draw(menu?{menu:true}:g,camera,opts,kind,time,models);
+    if(menu){
+      environment.reset();
+      fx.reset();
+    }else{
+      environment.draw(g,camera,opts,kind,time);
+      fx.draw(g,camera,opts);
+    }
     renderer.render(scene,camera);
     finish.draw(opts,light.stats().region);
   }
@@ -20,16 +32,16 @@ export function spectacleLayer(scene,renderer,glow,kind,key,fill){
     const post=finish.stats();
     return {calls:renderer.info.render.calls+post.baseCalls,
       triangles:renderer.info.render.triangles+post.baseTriangles,
-      presentation:{post,lighting:light.stats(),ships:ships.stats()}};
+      presentation:{post,lighting:light.stats(),ships:ships.stats(),environment:environment.stats(),fx:fx.stats()}};
   }
   function reset(){
     if(disposed)return;
-    ships.reset();light.reset();finish.dispose();
+    fx.reset();environment.reset();ships.reset();light.reset();finish.dispose();
   }
   function dispose(){
     if(disposed)return;
     disposed=true;
-    ships.dispose();light.dispose();finish.dispose();
+    fx.dispose();environment.dispose();ships.dispose();light.dispose();finish.dispose();
   }
-  return {draw,stats,reset,dispose};
+  return {draw,event,baseTint:light.baseTint,stats,reset,dispose};
 }

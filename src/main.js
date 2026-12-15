@@ -451,6 +451,7 @@ function campaignFrame(dt){
   clock.advance(dt,()=>{
     if(s.status!=='flying')return;
     sortieTick(s,controls.read(ship.throttle));
+    view.stream({...s.battle,assignment:{surface:s.surface,system:operation.system}},'fleet',opts);
     channel.sound(audio,s,operation);
   });
   if(s.status!=='flying')return finishCampaign();
@@ -499,6 +500,7 @@ function jumpFrame(dt){
     if(input.fleet?.includes('dock'))input.dock=true;
     if(chartOrder){Object.assign(input,chartOrder);chartOrder=null;}
     passageTick(b,input);
+    view.stream(b,'jump',opts);
     jumpSound(audio,b);
   });
   const ship=b.player;
@@ -873,7 +875,7 @@ function tick(){
   for(const e of game.events){
     if(game.orbit&&['domain','laneEnter','laneExit','discover','assay','oreCut','oreCollect','hit','destroy','pickup','won','lost','impact'].includes(e.type))logAscent(e);
     audio.cue(e.type,e,game);
-    view.event(e,game.tick,game);
+    view.event(e,game.tick,game,opts);
     hud.event(e,game.tick);
   }
 }
@@ -922,6 +924,7 @@ function fleetFrame(dt){
   clock.advance(dt,()=>{
     if(b.status!=='flying')return;
     battleTick(b,controls.read(ship.throttle));
+    view.stream(b,'fleet',opts);
     for(const e of b.events){
       if(e.type==='fire'&&e.id!==ship.id)continue;
       audio.cue(e.type==='destroyed'?'destroy':e.type==='salvage'?'pickup':e.type==='disabled'?'impact':e.type,e);

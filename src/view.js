@@ -119,7 +119,7 @@ function burstPool(scene, glow) {
       b.group.visible=true;
     },
     clear() { for(const b of bursts) b.group.visible=false; cursor=0; },
-    update(tick,camera,effects) {
+    update(tick,camera,particles,flashes) {
       for(const {group,flash,wave,debris,big,tick:start} of bursts) {
         if(!group.visible) continue;
         const t=(tick-start)/(big?112:43);
@@ -127,11 +127,11 @@ function burstPool(scene, glow) {
         const radius=big?142:43;
         const r=radius*(1-(1-t)**2);
         flash.scale.setScalar(radius*(1.9+t));
-        flash.material.opacity=(1-t)**3;
+        flash.material.opacity=(1-t)**3*(flashes?1:.1);
         wave.quaternion.copy(camera.quaternion);
         wave.scale.setScalar(r+.01);
         wave.material.opacity=(1-t)*.7;
-        debris.count=effects ? (big?32:10) : 0;
+        debris.count=particles ? (big?32:10) : 0;
         for(let i=0;i<debris.count;i++){
           const angle=i*2.39996;
           const d=(.43+.56*Math.sin(2*i)**2)*r;
@@ -253,7 +253,14 @@ export function createView(canvas) {
     flashAt=impactAt=-100;
     light.intensity=0;
   }
-  function event(e,tick,g){
+  function stream(b,kind,opts){
+    if(!b.events?.length)return;
+    const target=kind==='jump'?(passage??=createJumpView(renderer,camera,glow)):
+      (fleet??=createCapitalView(renderer,camera,glow));
+    for(const e of b.events)target.event(e,b.tick,b,opts);
+  }
+  function event(e,tick,g,opts={}){
+    deck.event(e,tick,g,opts);
     if(e.type==='impact') impactAt=tick;
     if(g.combat){
       arm().event(e,tick);
@@ -329,6 +336,7 @@ export function createView(canvas) {
         fill.color.lerp(tint.set(planet.sky),.55);
         sun.color.lerp(tint.set(planet.cloud),.53);
       }
+      deck.baseTint();
       const next=leg?.hull??'kestrel';
       if(hull!==next){
         ship.dispose();
@@ -437,10 +445,10 @@ export function createView(canvas) {
       if(travel<=8) m.visible=false;
       if(!model.visible&&dist<70) m.visible=false;
     });
-    light.intensity=effects?Math.max(0,950-(g.tick-flashAt)*33):0;
+    light.intensity=opts.lights&&opts.flashes?Math.max(0,950-(g.tick-flashAt)*33):0;
     if(menu)arm().flyby(camera,opts,flow);
     else if(g.combat)arm().draw(g,camera,opts);
-    else bursts.update(g.tick,camera,effects);
+    else bursts.update(g.tick,camera,opts.particles,opts.flashes);
     gates.forEach(({group,rim,field,beacon},i)=>{
       const mark=g.under&&!g.career&&i===0?g.living?.mark:null;
       const gate=mark?.pos&&mark.hp===undefined&&mark.radius ? mark : g.route?.[g.progress+i];
@@ -490,5 +498,5 @@ export function createView(canvas) {
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };
   }
-  return { draw, camera, reset, event, stats, drawPassage, passageStats:()=>passage?.stats(), drawFleet, fleetStats:()=>fleet?.stats() };
+  return { draw, camera, reset, event, stream, stats, drawPassage, passageStats:()=>passage?.stats(), drawFleet, fleetStats:()=>fleet?.stats() };
 }

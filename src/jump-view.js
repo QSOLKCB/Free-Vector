@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // A local passage is a separate scene. The planets and distant lights are a
 // directional backdrop and never participate in queries in patch metres.
+import {rockSurface} from './spectacle-environment.js';
 import {spectacleLayer} from './spectacle-layer.js';
 import {viewPreferences} from './presentation.js';
 import * as T from '../vendor/three/three.module.min.js';
@@ -248,8 +249,8 @@ export function createJumpView(renderer,camera,glow){
   const glint=batchFor(new T.PlaneGeometry(),new T.MeshBasicMaterial({
     transparent:true,map:glow,blending:T.AdditiveBlending,depthWrite:false
   }),320);
-  const rock=batchFor(new T.IcosahedronGeometry(1,1),
-    new T.MeshPhongMaterial({flatShading:true,shininess:8}),128);
+  const rock=batchFor(rockSurface(new T.IcosahedronGeometry(1,1)),
+    new T.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:8}),128);
   const guide=batchFor(new T.TorusGeometry(1,.017,4,64),new T.MeshBasicMaterial(),64);
   const light=(p,r,c,k=1)=>glint(p,camera.quaternion,r,r,1,c,k);
   const shell=casting(),rings=[];
@@ -459,7 +460,7 @@ export function createJumpView(renderer,camera,glow){
           if(len>0)bar(at.clone().addScaledVector(v,.5),new Q().setFromUnitVectors(front,v.normalize()),
             1.9,1.9,len,0xff6861,Math.max(.1,1-age));
         }
-        if(opts.effects)light(at,e.type==='burst'?260:55,gold,Math.max(0,1-age));
+        if(opts.flashes)light(at,e.type==='burst'?260:55,gold,Math.max(0,1-age));
       }
     }
     for(const pool of pools)pool.finish();
@@ -481,5 +482,5 @@ export function createJumpView(renderer,camera,glow){
     const {memory,render}=renderer.info;
     return {...memory,...deck.stats(),actors:hulls.size};
   }
-  return {draw,dispose,stats};
+  return {draw,event:deck.event,dispose,stats};
 }
