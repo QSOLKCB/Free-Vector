@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
 import io
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -16,7 +17,7 @@ import observatory
 from observatory_contract import (ENDURANCE, REPORTS, SEED, SIZE, TIERS, WORKLOADS, aggregates,
                                   case, check_host, check_job, check_renderer, config, dimensions,
                                   encode, metrics, schedule, sha, verify_trial, write)
-from observatory_contract import TAPES, input_hash, verify_trace
+from observatory_contract import BASELINE, ROOT, TAPES, input_hash, verify_legacy, verify_trace
 from observatory_controller import supports
 
 SOURCE = dict(commit="a" * 40, tree="b" * 40, runtimeSource="c" * 64, zipSha256="d" * 64, development=False)
@@ -109,6 +110,31 @@ class ObservatoryTest(unittest.TestCase):
             check_renderer(SOFTWARE, GPU)
         with self.assertRaises(ValueError):
             check_renderer(DEVICE, "NVIDIA GeForce GTX 1060")
+
+    def test_archived_spectacle_observer_and_failure_remain_comparable(self):
+        archived = ROOT / "evidence/fv-008/performance/candidate-1080.json"
+        data = json.loads(archived.read_bytes())
+        host = dict(SOFTWARE, browser=data["chromium"], cpu=data["cpu"], kernel=data["os"])
+        verify_legacy(data, host, BASELINE)
+        profile = metrics(data["intervalsMs"], data["ticks"])
+        self.assertAlmostEqual(profile["fps"], data["fps"])
+        self.assertEqual(round(profile["fps"], 3), .476)
+        self.assertEqual(data["mean60Fps"], "FAIL")
+        for mutation in (dict(warmupMs=0), dict(requestedSeconds=1), dict(zipSha256="0" * 64),
+                         dict(drawingBuffer=[1280, 720]), dict(last=dict(data["last"], speed=100))):
+            with self.assertRaises(ValueError):
+                verify_legacy(dict(data, **mutation), host, BASELINE)
+
+    def test_interruption_cannot_promote_partial_checkpoint(self):
+        job = case("endurance", "stream")
+        partial = dict(job=job, zipSha256=SOURCE["zipSha256"], capture="INCOMPLETE",
+                       reason="Browser interrupted", progress=dict(elapsedMs=850000, frames=51000),
+                       hostSha256=hashlib.sha256(encode(DEVICE)).hexdigest())
+        observed = verify_trial(job, partial, DEVICE, SOURCE)
+        self.assertEqual(observed["status"], "INCOMPLETE")
+        self.assertEqual(aggregates([observed]), [])
+        with self.assertRaises(ValueError):
+            verify_trial(job, dict(partial, reason=""), DEVICE, SOURCE)
 
     def test_low_fps_is_inverse_mean_of_worst_frame_times(self):
         result = metrics([10] * 998 + [30, 70], 1200)

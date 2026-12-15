@@ -1,0 +1,119 @@
+# Flight Observatory · physical qualification
+
+Use the exact candidate checkout, an installed desktop Chromium browser and a quiet, mains-powered workstation. The known Ubuntu 26.04.1, Ryzen 9 5950X, RTX 5060 Ti 16 GB, 30 GB RAM, 1920 × 1080 and Bun 1.4.5 details are a planning reference. Read the actual identity from the receipt. Physical hardware remains **NOT RUN** until a real rig supplies its own evidence.
+
+## Prepare the rig
+
+Use a native Linux desktop with the display awake, no other benchmarks running, the same power settings throughout, and a visible browser window. Record the physical display mode, refresh rate, compositor, scaling, driver settings and any thermal or background-load anomalies in the accompanying notes. Avoid moving the window, resizing or changing tabs. The browser uses a fixed 1920 × 1080 CSS viewport at DPR 1. A viewport does not establish physical panel resolution, scanout or input latency. XRandR may describe a virtual screen under Wayland.
+
+The strict dedicated route targets the nominated NVIDIA workstation. It needs a working `nvidia-smi` and one matching installed card. Supply a distinctive model string containing a number. Chromium must independently expose that card through WebGL. Missing driver data, a masked or different renderer, ambiguous cards or a software fallback block the claim. Other driver families need an independently checked inventory adapter. No switch permits treating SwiftShader as a physical GPU.
+
+Install Git, Bun 1.4.5, uv, a desktop Chromium-compatible browser and normal GPU drivers. The Python driver uses the same pinned Playwright package as the browser checks. Prime the uv package cache before going offline. The game loads directly from the supplied ZIP into a disposable profile. No personal logbook, browser extension or retained graphics settings are used. The historical script and candidate runs launch fresh browsers serially.
+
+## Owner run
+
+Copy the exact 40-character candidate from the review into `CANDIDATE`. Use a new clone or clean worktree. Compare the printed tree with the review before launching. The shell driver runs the regressions, builds the archives, collects identity and trial evidence, and checks the resulting reports. Set `CHROME` to the browser path to override desktop browser discovery and `GPU_NAME` to override the expected RTX 5060 Ti model.
+
+```bash
+set -eu
+git clone https://github.com/QSOLKCB/Free-Vector.git FV-009-lab
+cd FV-009-lab
+git fetch origin fv-009/the-flight-observatory
+read -r -p 'Exact reviewed candidate SHA > ' CANDIDATE
+git switch --detach "$CANDIDATE"
+test "$(git rev-parse HEAD)" = "$CANDIDATE"
+git rev-parse 'HEAD^{tree}'
+bash scripts/qualify-workstation.sh "$HOME/FV-009-owner"
+```
+
+Allow at least 140 minutes of endurance observations plus the matrix, comparisons, browser startup and regressions. Endurance and controller measurements have independent receipts. A completed script can legitimately report performance failures.
+
+## Detailed laboratory commands
+
+For separate sessions run from the exact checkout. Use a fresh output path each time. `BASE` must identify the pristine Spectacle offline archive. These commands reproduce it from the accepted candidate and check the digest before use.
+
+```bash
+set -eu
+LAB="$HOME/FV-009-separate"
+mkdir "$LAB"
+CHROME="$(command -v google-chrome || command -v chromium)"
+git worktree add --detach "$LAB/spectacle" 17d2a3658069683da57e60bcd12f479d9563dda2
+(cd "$LAB/spectacle" && uv run --no-project python scripts/package_offline.py)
+BASE="$LAB/spectacle/dist/Free-Vector-v0.8.0-Offline.zip"
+printf '62cb9cf131a4b6d1a629c5c2fd2aaac4af94f8e713bcb94b5f2a04251db35ae3  %s\n' "$BASE" | sha256sum -c -
+uv run --no-project python scripts/package_offline.py
+ZIP=dist/Free-Vector-v0.9.0-Offline.zip
+observe() { uv run --no-project --with playwright==1.62.0 python scripts/observatory.py "$@"; }
+observe run "$ZIP" --chromium "$CHROME" --mode dedicated --expect-gpu 'RTX 5060 Ti' \
+  --suite compare --baseline "$BASE" --out "$LAB/pairs"
+observe run "$ZIP" --chromium "$CHROME" --mode dedicated --expect-gpu 'RTX 5060 Ti' \
+  --suite matrix --out "$LAB/matrix"
+observe run "$ZIP" --chromium "$CHROME" --mode dedicated --expect-gpu 'RTX 5060 Ti' \
+  --suite endurance --out "$LAB/soaks"
+observe combine "$LAB/results" "$LAB/pairs" "$LAB/matrix" "$LAB/soaks" --zip "$ZIP"
+observe verify "$LAB/results" --zip "$ZIP"
+(cd "$LAB/results" && sha256sum --check SHA256SUMS)
+```
+
+The same run can be obtained in one invocation with `--suite full --baseline "$BASE"`. For a serial software diagnostic choose `--mode swiftshader --suite software --baseline "$BASE" --probe-other-tiers 1` and omit `--expect-gpu`. That configuration performs three reference pairs and three instrumentation pairs, all fourteen High recordings and short diagnostics at the remaining tiers. Short diagnostics carry **INCOMPLETE** performance status. Reducing a warm-up below two seconds or measurement below fifteen always excludes that sample from acceptance. A committed package and the matching `.zip.sha256` are mandatory for an owner run. `--development` visibly labels local probes. Never use one for acceptance.
+
+## What to compare
+
+The [workload guide](OBSERVATORY-WORKLOADS.md) specifies the fourteen traces. Every recording starts from seed 49619. Run-length encoded commands, versioned workload identity, ruleset, admitted tick count and a cumulative input fingerprint are in the raw trial. The verifier checks the admitted prefix of each tape and matches it to warm-up plus measured ticks, including transitions. A slow browser can observe only the start of a long operation. Check `scriptsCompleted` and individual scene events before saying that the benchmark reached a particular event. The separate full-tape regressions establish end-to-end simulation outcomes.
+
+| Suite | Work and timing |
+|---|---|
+| `reference` | Unchanged `scripts/benchmark.py --living` on both packages, alternating order by repetition. Great Rift Frontier, High chase view at 155 m/s, no steering, ruleset 5, 2 s warm-up, 15 s measurement. |
+| `overhead` | Same candidate atmospheric plan with minimal then full probes, reversing order on the next pair. Both include interval recording. |
+| `compare` | Both paired experiments. Report every trial, mean, median, minimum, maximum and sample standard deviation. |
+| `matrix` | Fourteen workloads × four fixed tiers × three repetitions by default. `--qualities high --workloads station,fleet --seconds 60` selects longer diagnostic runs. |
+| `endurance` | Dedicated only. No shortening, accelerated clock or stitching of partial runs. |
+
+The mean target is 60 RAF intervals per second for **each** High workload at 1920 × 1080. Other tiers retain their own rendering caps. Retro uses 568 × 320 and Classic 1280 × 720 with this viewport. High and Ultra use the full buffer. Raw FPS and tail latency remain separate. Use [metric definitions](OBSERVATORY-METRICS.md) for the percentile, low-FPS, GPU query and submission details. Frame delivery to JavaScript cannot prove monitor presentation timing. Check elapsed time rather than assuming an exact cutoff. The observation ends on the first frame reaching the requested duration. Slow frames can overshoot substantially. Browser startup, shader warm-up and reporting also contribute to process wall time.
+
+## Endurance, memory and interruptions
+
+| Record | Minimum observed RAF and measurement wall duration | Repeated plan |
+|---|---:|---|
+| `stream` | 20 minutes | Low terrain flight and streaming |
+| `commerce` | 30 minutes | Orbital traffic and docking, trade and return, jump and extraction |
+| `battle` | 30 minutes | Fleet engagement, launch and recovery, destruction |
+| `soak` | 60 minutes | All fourteen plans in declared order |
+
+All endurance sessions use the High profile in dedicated mode. The first game frame after a completed plan enters the next ordinary simulation. An endurance run requires a full traversal of the declared list as well as the requested real duration. Each browser must also show an empty lab career slot and then restore the pinned historical surface-v3 fixture through the ordinary file chooser. The downloaded export must match the imported bytes. Career recovery occurs outside the timing interval. No endurance run is shortened to fit a wall-clock budget.
+
+- `wallMs` covers child process work from trial setup through browser shutdown. `measurementWallMs` spans the measurement driver from the start request through detection of its end. `elapsedMs` is RAF time after warm-up. `simulationSeconds` is measured ticks divided by 120. Startup, menu and driver latencies have separate fields. The preserved legacy observer reports its own interval clock.
+- The full driver samples before and after recording and periodically during it, aiming for five-second spacing on short runs and thirty seconds for endurance. Samples include available V8 heap data and individual browser, renderer and helper CPU times and RSS from CDP and Linux procfs. Shared memory can appear in several processes. Sampling and page scheduling can delay an observation.
+- Device utilisation, temperature and free and used memory are whole-device NVIDIA readings. Other applications and the compositor contribute. Resource-specific byte counts are estimates. Driver-private memory and exact application VRAM usage remain **UNAVAILABLE**. A null field or empty sensor list means the source supplied no reading.
+- Compare the same point of successive loops after warm-up. Inspect rising live counts, RSS, heap and effects together with disposal counters. Inspect console warnings and audio state. A live reusable pool or one pre-GC heap peak alone does not establish a leak.
+- The parent writes the schedule before launch. Each child writes its trial with an **INCOMPLETE** marker and atomically replaces progress approximately every ten seconds, including sampled resources and recent counters. A separate watchdog stops a child after 180 seconds without progress or after a 240-second overrun. Context loss, a hidden tab, invalid rendering, failed checks, an interrupted browser or a crash must not produce a qualification pass.
+- Preserve an interrupted directory intact, including `run.json` and `trials/` even if a hard power loss prevented seal creation. Start the affected protocol again in a fresh directory. The verifier rejects unfinished sessions. Never join short intervals into a completed endurance run.
+
+## Human controller record
+
+Use the [controller reference](CONTROLLERS.md) for bindings, presets and neutral re-arming. Run this separately from frame timing. Choose one connected physical rig per new directory. Press and release a button so the browser can expose each device. A keyboard and pointer are useful for OS file pickers even when qualifying a different flight rig.
+
+```bash
+uv run --no-project --with playwright==1.62.0 python scripts/observatory_controller.py \
+  "$ZIP" --chromium "$CHROME" --out "$LAB/gamepad" --rig gamepad \
+  --model 'Replace with actual device model, driver and wired or wireless transport'
+(cd "$LAB/gamepad" && sha256sum --check SHA256SUMS)
+```
+
+Use `keyboard-mouse`, `gamepad`, `stick`, `throttle`, `pedals` and `mixed` for separate observations. Operate the game in the visible browser. Return to the terminal after each requested task. Report the observed result or skip the task if the required equipment or pilot is unavailable. Switching to the terminal itself creates focus changes. For the gate check, import a copy of an eligible test pilot into the isolated browser using the ordinary logbook, or record the test as outstanding. Do not rely on changes made inside the temporary profile surviving closure.
+
+1. In Settings → Controllers, record the browser mapping, axis endpoints, centres, inversion, dead zones and drift at rest. Compare small, large and opposing inputs. Verify neutral steering after release.
+2. Try idle, midpoint and full throttle. Distinguish a lever from spring-centred rate control. Try the rudder pedals singly and together. Compare each device with the mixed rig.
+3. Use Free Flight and Fleet Academy. Note steering lag, heavy precision mode, controlled braking, approach guidance, deliberate takeover and physical slip recovery. Check Atlas selection, approach, admission and arrival in an eligible ship.
+4. Pause with input held. Change focus, release and refocus. Disconnect and reconnect under load. Confirm no stale command fires, neutral re-arms the controls and one new input produces one intended action.
+5. Navigate the campaign board, inspect a briefing and cancel without purchase or commitment. Record lost focus, unexpected repeats or simultaneous confirmation as defects.
+
+The helper records device names, axis ranges, trusted event counts and connection events. It records no typed characters. It checks the presence of matching browser activity but cannot certify physical identity or response time automatically. Human observations remain distinct from synthetic regression inputs. The gamepad category requires a standard mapping. A specialist device relying on emulation must be identified in the notes. Review identifiers and diagnostic messages before sharing.
+
+## Return and verification
+
+For the owner script keep the complete output, including `STATUS`, `source.txt`, `qualification.log`, the review and reproduction receipts, `SHA256SUMS` and `measurements/`. To verify the timing bundle use `verify "$HOME/FV-009-owner/measurements" --zip "$HOME/FV-009-owner/Free-Vector-v0.9.0-Offline.zip"` with the driver above.
+
+Return the complete measured output directory, including `run.json`, `trials/*.json`, `FV-009-Hardware-Report.json`, `FV-009-Performance-Comparison.json`, `FV-009-Endurance-Report.json`, `dashboard.html` and `SHA256SUMS`. Include the verified ZIP digest, candidate commit and tree, display and setup notes, any partial or failed sessions, and one `FV-009-Controller-Report.json` plus checksum file per physical rig. Keep separate runs in separate directories. Report unavailable rigs as **NOT RUN**.
+
+Record the printed digest of each `SHA256SUMS` separately. To check a returned directory, supply that digest via `verify RESULTS --zip "$ZIP" --manifest-sha256 DIGEST`. Checksums protect the recorded bytes. They cannot authenticate the physical operator or sensor provenance by themselves. Verification recomputes metrics, validates input traces and profile geometry, checks source, host and ZIP bindings and reconstructs the three reports. An integrity PASS leaves the individual FPS failures, missing equipment and unfinished tasks visible. Open `dashboard.html` locally for review even without a network connection.

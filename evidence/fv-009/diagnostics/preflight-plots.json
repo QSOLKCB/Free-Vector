@@ -1,0 +1,42 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [
+    "Empty live plots"
+  ],
+  "exportSha256": "7a851c908f88416a6556408169086ce8ec9e2ad7d7f5b836c463e6a62641caae",
+  "exported": true,
+  "external": [],
+  "purpose": "UI probes only. Excluded from performance qualification.",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "screenshots": {
+    "comparison.png": "e3e68b86baf1a29e7acd00145c261944e15733f166b523c14865cee4aaac7d2c"
+  },
+  "status": "fail",
+  "tiers": [
+    "retro",
+    "classic",
+    "high",
+    "ultra"
+  ],
+  "viewport": {
+    "height": 800,
+    "width": 1280
+  },
+  "workloadIds": [
+    "atmosphere",
+    "terrain",
+    "speed",
+    "tunnel",
+    "fighter",
+    "fleet",
+    "destruction",
+    "carrier",
+    "station",
+    "surface-mining",
+    "mining",
+    "jump",
+    "campaign",
+    "transitions"
+  ],
+  "zipSha256": "00f9b9bde3579e0b54090e44d531137d97d05cbfd8079cdbece15fcb4c8ded27"
+}
