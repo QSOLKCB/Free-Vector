@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.4 candidate · FV-006D — The Prospector
+
+- Start prospecting in a regular ship or buy one of four industrial hulls. Survey 28 ground seams and 84 mineral-bearing asteroids across seven worlds.
+- Hold position, identify a face, cut a finite batch and recover it manually or by drone. A partial pickup retains its remainder. Docking records unrecovered units as losses.
+- Compare bids, book a supply order, refine four raw materials and manufacture four products in local bins. Export and restore the career with the original fleet and cumulative depletion intact.
+- Use the [industrial controls and recipes](docs/PROSPECTOR.md). The [owner decision](evidence/fv-006d/baseline.json) accepts FV-006C for progression only. GPU, physical controls, endurance and this candidate’s owner review remain outstanding.
+
 ## v0.6.3 candidate · FV-006C — The Capital Fleet
 
 - Launch from Dawn Ark or a heavy slip. Fly nine standalone exercises or volunteer for duty at an eastern orbital yard.

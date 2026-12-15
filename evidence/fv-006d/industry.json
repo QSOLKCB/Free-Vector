@@ -1,0 +1,35 @@
+{
+  "seeds": 1000,
+  "kind": "synthetic journal receipts",
+  "worlds": {
+    "cinder": 143,
+    "iskra": 143,
+    "vesper": 143,
+    "aurelia": 143,
+    "pelagos": 143,
+    "brimstone": 143,
+    "noctis": 142
+  },
+  "products": {
+    "truss": 427,
+    "pump": 72,
+    "cell": 357,
+    "array": 144
+  },
+  "extractionHistories": 1000,
+  "productionHistories": 1000,
+  "economicHistories": 1000,
+  "partial": 250,
+  "writtenOff": 1750,
+  "interruptions": {
+    "flight": 1000,
+    "process": 3000,
+    "collect": 3000,
+    "fulfil": 1000,
+    "deliver": 1000
+  },
+  "retries": 15000,
+  "refusals": 19500,
+  "restored": 1000,
+  "traceSha256": "dca433af3e1fa1f24b2132eddb6610c8ceb3a4c378d20fa0928fd474871c728a"
+}

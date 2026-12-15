@@ -1,8 +1,12 @@
-# Free-Vector v0.6.3 · The Capital Fleet
+# Free-Vector v0.6.4 · The Prospector
 
 ## Take off offline
 
-Extract **Free-Vector-v0.6.3-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.6.4-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+## Mine your first seam
+
+Back up your logbook. Join the Orbital Network in Independent Pilot and sign the free charter in Industry. Fit the field cutter in Outfitter for 400 CR. Under Survey mark a nearby seam, choose Peaceful and launch without a flight contract. Face the seam, hold U to brake and hold I to scan. Within 900 m and at or below 90 m/s hold K to drill, then O to collect. Dock to save. Loose fragments count as a loss at docking. [Belt route, ships and recipes](docs/PROSPECTOR.md)
 
 ## Fly with the fleet
 
@@ -24,7 +28,7 @@ Extract **Free-Vector-v0.6.3-Offline.zip** and open **Free-Vector/index.html** i
 
 **Continue a career** · Before replacing the old game, use **Logbook → Export save**. Start Independent Pilot. If your previous checkpoint is missing, use **Logbook → Import file**. Verify your credits, equipment and any dispatches. **Export original** gives you the original checkpoint. New purchases and dockings are in **Export save**. See [compatibility and recovery](docs/CAREER-COMPATIBILITY.md).
 
-**Visit the Shipyard** · Inspect ordinary models, even at a remote dealership. The fourteen regular craft use the Shipyard. The three heavy designs use the Fleet desk. **Keep both** parks your old ship here. **Trade in** applies the hull's value and requires all your equipment to fit. Try **Outfitter → Store** before changing tiers. The [fleet guide](docs/SHIPYARD.md) lists stockists. For a free test of all six new systems, open **Training Academy → Weapons lab** and choose a Shipyard preset. Cycle with the wheel or bracket keys. Hold **X** while cycling for the secondary.
+**Visit the Shipyard** · Inspect ordinary models, even at a remote dealership. The Shipyard lists fourteen ordinary craft and four additional industrial ships after chartering. The three heavy designs use the Fleet desk. **Keep both** parks your old ship here. **Trade in** applies the hull's value and requires all your equipment to fit. Try **Outfitter → Store** before changing tiers. The [fleet guide](docs/SHIPYARD.md) lists stockists. For a free test of all six new systems, open **Training Academy → Weapons lab** and choose a Shipyard preset. Cycle with the wheel or bracket keys. Hold **X** while cycling for the secondary.
 
 **Try a controller** · Press a button, let go and centre the sticks. Use the D-pad to focus Independent Pilot, A/Cross to select and the shoulders to reach Contracts. On a booked flight, accelerate with the right stick forward and fly through the service gate. Use **Settings → Controllers** for calibration and mixed devices. [Compatibility and layout](docs/CONTROLLERS.md)
 
@@ -110,6 +114,9 @@ The table covers ordinary flight. In a fleet sortie, **V** switches chase and co
 | Toggle instruments | H | — |
 | Photo mode | P | Right stick click |
 | Cycle unbooked service gates | N | Left stick click |
+| Industrial brake | U | Hold R3 + left trigger |
+| Scan / cut / collect | I / K / O | Hold R3 + D-pad up / right / left |
+| Select a deposit | M and click a hexagon | R3 on the chart |
 
 A click to capture the pointer leaves both triggers idle. If capture fails, use the arrows and keyboard triggers or click the flight scene again. Escape releases the pointer. On a gamepad, release fire and boost after connecting or resuming. Use D-pad up/down to move, left/right to change values, A/Cross to activate and B/Circle to go back. Map controls and local backup are in the [controller guide](docs/CONTROLLERS.md).
 
@@ -136,12 +143,16 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.6.3-Offline.zip
+ZIP=dist/Free-Vector-v0.6.4-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v0.6.3-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v0.6.3-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-006c/Free-Vector-v0.6.3-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v0.6.4-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v0.6.4-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-006d/Free-Vector-v0.6.4-Offline.zip.sha256)
+bun scripts/prospect-corpus.js | cmp - evidence/fv-006d/prospect-corpus.json
+bun scripts/industry-corpus.js | cmp - evidence/fv-006d/industry.json
+bun scripts/industrial-flight.js | cmp - evidence/fv-006d/industrial-flight.json
+bun scripts/prospector-replay.js evidence/fv-006d/voyage
 bun scripts/capital-geometry.js | cmp - evidence/fv-006c/geometry.json
 bun scripts/turret-corpus.js | cmp - evidence/fv-006c/turret.json
 bun scripts/carrier-corpus.js | cmp - evidence/fv-006c/carrier.json
@@ -205,10 +216,10 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.3-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.4-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006C-Review.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006D-Review.json
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
@@ -233,10 +244,11 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.6.3-Offline.zip
+ZIP=dist/Free-Vector-v0.6.4-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_prospector.py "$ZIP" --chromium "$CHROME" --out dist/checks/industry
 "${pilot[@]}" scripts/smoke_capital.py "$ZIP" --chromium "$CHROME" --out dist/checks/fleet
 "${pilot[@]}" scripts/smoke_network.py "$ZIP" --chromium "$CHROME" --out dist/checks/network
 "${pilot[@]}" scripts/smoke_orbital_sidebar.py "$ZIP" --chromium "$CHROME" --out dist/checks/sidebar

@@ -6,7 +6,17 @@
 
 # Free-Vector
 
-**FV-006C · The Capital Fleet · v0.6.3 candidate**
+**FV-006D · The Prospector · v0.6.4 candidate**
+
+![Working a mineral face in the Knifepoint belt](evidence/fv-006d/voyage/orbital-cut.jpg)
+
+**Bring home your first load.** Back up your save in **Independent Pilot → Logbook**. Join the Orbital Network, then sign the free charter under **Industry**. Fit the 400 CR field cutter to your Kestrel and mark a nearby seam in **Survey**. Launch without an ordinary contract. Hold **U** to brake, **I** to scan, **K** to cut and **O** to collect. Cross a service ring to save your cargo and the new reserve.
+
+**Run a workshop.** Sell raw lots or queue a batch at the works. Turn iron into steel, deliver a supply order or build a dock truss for a better buyer. The Seeker, Excavator, Mule and Harvester come with mining tools. Each of the seven worlds has four surface seams and twelve ore-bearing asteroids.
+
+[Offline start](GETTING_STARTED.md) · [Pilot guide and recipes](docs/PROSPECTOR.md) · [Qualification](evidence/fv-006d/README.md) · [Owner flight review](docs/PROSPECTOR.md#owner-review)
+
+## The Capital Fleet
 
 ![A frigate in the Fleet Academy exercise The outer line](evidence/fv-006c/voyages/battle.jpg)
 
