@@ -9,6 +9,7 @@ MERCHANT_MODULES = {
     'hud.js', 'jump-flight.js', 'jump-hud.js', 'jump-view.js', 'port-ui.js', 'view.js',
 }
 MERCHANT_TOOLS = {
+    'smoke_spectacle_audio.py', 'smoke_first_flight.py',
     'generation_history.py', 'observatory.py', 'observatory_contract.py',
     'observatory_controller.py', 'package_offline.py', 'qualify-workstation.sh',
     'qualify_observatory.py', 'qualify_release.py', 'qualify_sovereignty.py',

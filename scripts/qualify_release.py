@@ -34,7 +34,7 @@ MEASURED = dict(commit='0d7e450c41de560b8fa43332f33d7f508ad024f8',
                 development=False)
 LAB = 'a9ae54c94533f71875ccf9724859be00f8807f6bb5bce36f6c4985bb37ddca77'
 HOSTED = '1b692563cb950a7fb88d3985286a8773c3b1a88e8817524b360e1850855573f9'
-UPDATED = {'qualify_observatory.py', 'qualify_spectacle.py', 'qualify_sovereignty.py',
+UPDATED = {'smoke_spectacle_audio.py', 'qualify_observatory.py', 'qualify_spectacle.py', 'qualify_sovereignty.py',
            'package_offline.py', 'verify_evidence.py', 'verify_observatory.py',
            'observatory.py', 'observatory_controller.py', 'observatory_contract.py',
            'observatory_render.py', 'observatory_summary.py', 'observatory-dashboard.html',

@@ -19,6 +19,7 @@ from qualify_sovereignty import HARDWARE, fingerprint, reproduce
 from qualify_spectacle import check_http, runtime_hash
 from release_audit import ARCHIVE as PACKAGE, audit
 from verify_capital import manifest, read, sha
+from verify_spectacle import check_sound
 
 FOLDER = ROOT/'evidence/fv-011'
 MERGE = 'e4f76e84d465eea8d5f46e7ebd9a7d2bdbff64af'
@@ -293,6 +294,7 @@ def merchant_record(path, extended=False):
           and guide['errors'] == guide['externalRequests'] == [], 'pilot orientation')
     index = receipt['members']['Free-Vector/index.html']
     check_profiles(read(FOLDER,'profiles'),digest,index)
+    check_sound(FOLDER, digest)
     check_browser(read(FOLDER,'merchant-browser'),digest,index)
     desktop = read(FOLDER/'desk', 'desktop')
     check_browser(desktop,digest,index)

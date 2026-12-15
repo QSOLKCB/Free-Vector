@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from playwright.sync_api import sync_playwright
 from benchmark import LIMIT, read_game
-from smoke_explore import require
+from smoke_explore import require, wait
 from smoke_underworld import FLAGS
 from smoke_universal import DRIVER
 
@@ -19,7 +19,7 @@ def exercise(page, checks):
         page.locator(selector).press("Enter")
 
     def screen(name):
-        page.wait_for_function("name => window.flightReport?.().screen === name", arg=name)
+        wait(page, "window.flightReport?.().screen === " + json.dumps(name), seconds=30)
 
     def topic(name):
         require(page.locator(".pilot-guide [aria-current=page]").get_attribute("data-tab") == "pilot-" + name,
@@ -60,7 +60,7 @@ def exercise(page, checks):
     checks.append("Mouse selection, keyboard cycle, custom bindings and return to Training")
 
     enter("#launch")
-    page.wait_for_function("() => flightReport().screen==='flying' && flightReport().tick>0")
+    wait(page, "flightReport().screen==='flying' && flightReport().tick>0", seconds=30)
     page.keyboard.press("Escape")
     screen("pause")
     tick = page.evaluate("flightReport().tick")
@@ -83,13 +83,13 @@ def exercise(page, checks):
     enter("#career")
     enter("#port-tab-contracts")
     enter("#port-accept-0")
-    page.wait_for_function("() => flightReport().player?.mission?.to==='outpost' && !document.querySelector('#port').inert")
+    wait(page, "flightReport().player?.mission?.to==='outpost' && !document.querySelector('#port').inert", seconds=30)
     read = "localStorage.getItem('fv.independent.v3')"
     booked = page.evaluate(read)
     require(booked, "Booking did not persist")
     page.select_option("#port-density", "peaceful")
     enter("#port-depart")
-    page.wait_for_function("() => flightReport().screen==='flying' && flightReport().tick>0")
+    wait(page, "flightReport().screen==='flying' && flightReport().tick>0", seconds=30)
     page.keyboard.press("Escape")
     screen("pause")
     require("contract stays booked" in page.inner_text("#brief"), "Missing checkpoint warning")

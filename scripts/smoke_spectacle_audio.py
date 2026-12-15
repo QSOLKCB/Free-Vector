@@ -13,6 +13,7 @@ import wave
 from playwright.sync_api import sync_playwright
 
 from benchmark import read_game
+from smoke_explore import wait
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = ['audio.js', 'jump-sound.js', 'spectacle-audio.js', 'spectacle-audio-bank.js']
@@ -238,11 +239,13 @@ def package(page, path, directory):
     index = directory / 'index.html'
     index.write_bytes(read_game(raw))
     page.goto(index.as_uri())
-    page.wait_for_function("typeof spectacleSound==='function'&&flightReport().screen==='home'")
+    # The sealed game forbids eval. Ask the driver for each sample instead
+    # of installing a page-side string predicate across animation frames.
+    wait(page, "typeof spectacleSound==='function'&&flightReport().screen==='home'", seconds=30)
     if page.evaluate("spectacleSound().state") != 'inactive':
         raise AssertionError('Started the context before a gesture')
     page.locator('#settings').press('Enter')
-    page.wait_for_function("spectacleSound().state==='running'")
+    wait(page, "spectacleSound().state==='running'", seconds=30)
     page.locator('[data-tab="display"]').press('Enter')
     page.select_option('#opt-quality', 'retro')
     page.locator('[data-tab="sound"]').press('Enter')
@@ -267,16 +270,16 @@ def package(page, path, directory):
     page.locator('#done').press('Enter')
     page.locator('#training').press('Enter')
     page.locator('#launch').press('Enter')
-    page.wait_for_function("flightReport().tick>24&&spectacleSound().active")
+    wait(page, "flightReport().tick>24&&spectacleSound().active", seconds=30)
     live = page.evaluate("spectacleSound()")
     if live['musicScene'] != 'original' or live['backgroundLimit'] != 6:
         raise AssertionError('Retro tier or fixed arrangement ignored')
     if live['engine'] != .23 or live['adaptive'] or live['reverb'] or live['spatial']:
         raise AssertionError('Stored preferences failed to reach the mixer')
     page.keyboard.press('Escape')
-    page.wait_for_function("flightReport().screen==='pause'&&!spectacleSound().active")
+    wait(page, "flightReport().screen==='pause'&&!spectacleSound().active", seconds=30)
     page.locator('#resume').press('Enter')
-    page.wait_for_function("flightReport().screen==='flying'&&spectacleSound().active")
+    wait(page, "flightReport().screen==='flying'&&spectacleSound().active", seconds=30)
     return dict(zipSha256=hashlib.sha256(raw).hexdigest(), defaults=saved, mute=True,
                 reloaded=True, fixed=live, resumed=page.evaluate("spectacleSound()"))
 
