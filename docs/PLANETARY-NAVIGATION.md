@@ -1,5 +1,11 @@
 # Alien Horizons · Planetary navigation
 
+## Interstellar connections
+
+The seven worlds form **Reach**. After joining the Orbital Network use **Atlas** to preview other systems. Set a bearing for Sawtooth Yards in Cinder Reach to sign the charter. The carrier on the existing System page still serves the established worlds. Within Atlas, **Galactic** quotes a route, **System** lists bodies and the active terminal, and **Local orbit** charts the next physical leg. At each station, confirm the next leg separately. The [owner flight card](JUMP-GATE.md) covers fees and hull limits.
+
+## Local travel
+
 **Concourse** sets your departure bearing. **Orbit** charts local lanes and orbital markets after you join the network. **System** books interplanetary carrier passage at a surface port. The station name and planet at the top of the screen always identify your actual berth.
 
 ## A first trip from Cinder Reach

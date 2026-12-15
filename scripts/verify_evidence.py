@@ -10,6 +10,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from package_offline import ROOT, build, verify_archive
+from qualify_jump import (FOLDER as JUMP, PACKAGE, accepted_helm, jump_record,
+                          verify_helm_tools)
 
 PREVIOUS = ROOT / "evidence" / "fv-002"
 ARMOURY = ROOT / "evidence" / "fv-003"
@@ -770,8 +772,8 @@ def verify_orbital_network(digest, extended):
 
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (HELM / (path.name + ".sha256")).read_text()
-    require(path.name == "Free-Vector-v0.6.4-HF1-Offline.zip" and
+    sidecar = (JUMP / (path.name + ".sha256")).read_text()
+    require(path.name == PACKAGE and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
         require(sha(build(Path(folder))) == digest, "Source does not reproduce ZIP")
@@ -803,6 +805,8 @@ def verify(path, extended=False):
             reviewed["evidence"] == evidence_manifest(NETWORK), "Orbital Network baseline")
     from qualify_industry import baseline as accepted_fleet, qualification
     from qualify_helm import original, verify_industry_tools, helm_record
+    helm_zip = accepted_helm()
+    require(digest != helm_zip, "Unchanged Helmsman package")
     previous_zip = original()
     require(digest != previous_zip, "Unchanged Prospector package")
     capital_zip = accepted_fleet()
@@ -810,7 +814,8 @@ def verify(path, extended=False):
     old_zip = json.loads((NETWORK / "FV-006B-5358eb1-Review.json").read_bytes())["zipSha256"]
     verify_sidebar(old_zip, capital_zip, CAPITAL)
     verify_sidebar(old_zip, previous_zip, PROSPECTOR)
-    verify_sidebar(old_zip, digest, HELM)
+    verify_sidebar(old_zip, helm_zip, HELM)
+    verify_sidebar(old_zip, digest, JUMP)
     from verify_capital import verify_capital
     # These groups read immutable evidence and launch independent Bun
     # processes. Join every group before publishing the detached receipt.
@@ -818,7 +823,8 @@ def verify(path, extended=False):
         network = workers.submit(verify_orbital_network, network_zip, extended)
         capital = workers.submit(verify_capital, CAPITAL, capital_zip, extended)
         industry = workers.submit(qualification, previous_zip, extended)
-        helm = workers.submit(helm_record, digest, extended)
+        helm = workers.submit(helm_record, helm_zip, extended)
+        jump = workers.submit(jump_record, digest, extended)
         pilot_check = workers.submit(verify_pilot, current)
         yard = workers.submit(verify_shipyard, current, extended)
         ascension = network.result()
@@ -826,8 +832,9 @@ def verify(path, extended=False):
         verify_horizons(alien, (pilot, skies, universal, current), extended)
         capital.result()
         verify_industry_tools(industry.result())
-        require(helm.result() == json.loads((HELM / "qualification.json").read_bytes()),
-                "Helmsman qualification or tool binding")
+        verify_helm_tools(helm.result())
+        require(jump.result() == json.loads((JUMP / "qualification.json").read_bytes()),
+                "Jump Gate qualification or tool binding")
         pilot_check.result()
         yard.result()
     newest = digest
@@ -843,7 +850,9 @@ def verify(path, extended=False):
     historic = (EVIDENCE / "Free-Vector-v0.4.0-Offline.zip.sha256").read_text().split()[0]
     verify_atmosphere(historic, extended)
     for folder, expected_zip in ((UNDER, underworld), (PILOT, pilot), (SKIES, skies), (UNIVERSAL, universal),
-                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension), (NETWORK, network_zip), (CAPITAL, capital_zip), (PROSPECTOR, previous_zip), (HELM, newest)):
+                                 (SHIPYARD, current), (HORIZONS, alien), (ASCENSION, ascension),
+                                 (NETWORK, network_zip), (CAPITAL, capital_zip), (PROSPECTOR, previous_zip),
+                                 (HELM, helm_zip), (JUMP, newest)):
         r = json.loads((folder / "browser.json").read_bytes())
         require(r["status"] == "PASS" and r["zipSha256"] == expected_zip and r["offline"] and
                 not r["errors"] and not r["externalRequests"] and
@@ -1029,7 +1038,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((HELM / "http.json").read_bytes())
+    http = json.loads((JUMP / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -1056,9 +1065,9 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v15", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v16", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
-                      evidence=evidence_manifest(HELM))
+                      evidence=evidence_manifest(JUMP))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

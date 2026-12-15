@@ -1,0 +1,138 @@
+{
+  "OFFLINE-GAMES": {
+    "repository": "QSOLKCB/OFFLINE-GAMES",
+    "revision": "2ccc87108316327ff19b622d62952114d555aee7",
+    "tree": "e3544b662557b9178989aeb1570866b515a21469",
+    "licence": "Apache-2.0",
+    "files": {
+      "HOW_TO_MAKE_OFFLINE_GAMES.md": {
+        "sha256": "f2b5efb3e2410e6909725c8872dd19773efbf0c481cf07bfa652810b89b27210",
+        "gitBlob": "2634a3c881eb1666446011b5feecdbd141a52646"
+      },
+      "IRONWAKE/NOTICE.md": {
+        "sha256": "72286adcbf7ad2fe71e88df17e0c6923c862ddeaad6d77ddc8a1e7a624aceaaa",
+        "gitBlob": "9c585edadb5778c840aae879bba25e97ec29bd46"
+      },
+      "IRONWAKE/js/sim/ai.js": {
+        "sha256": "87f6a18fcbb9ce8bb74dfe4e696020b70f41981dd4e0416339fdcb6f02fa45f5",
+        "gitBlob": "1ca1b30e4d302080e790ca57f649bb9621846b42"
+      },
+      "IRONWAKE/js/sim/data.js": {
+        "sha256": "579d35330c39915e27338c34f3051a6b36e5951f58bb7a885a3a6dd48d90981e",
+        "gitBlob": "3bdbf5b43eb6668f1641ca747ab722c9bb4c414d"
+      },
+      "IRONWAKE/js/sim/encounters.js": {
+        "sha256": "feb66cf67b3a5dcf317c5b43ece00af788d43eb79df8397d3bb4377158ae1b3b",
+        "gitBlob": "a9d7ea1604e6f1f8dffd5c4d151e7ee192cab8d0"
+      },
+      "IRONWAKE/js/sim/missions.js": {
+        "sha256": "6bd50fe1e1c2a25be19634ae49f7505dd7f407130785175c716959bc8455fee6",
+        "gitBlob": "ec450248955361c771c8cbc19dc50fba935379a5"
+      },
+      "IRONWAKE/js/sim/models.js": {
+        "sha256": "dd39f67d67ff844c21ac11b819d74cbaa8b08ccb98668cdef6a96671c8ddd35e",
+        "gitBlob": "f413b20c25292ca1c6c251d65a781e7e6ad4faef"
+      },
+      "IRONWAKE/js/sim/player.js": {
+        "sha256": "a7018dda3b8432225b60e86b4d7f572828e35b8b35e3051ee2232c715866871c",
+        "gitBlob": "cb96b0c4ade7025c1c9245c35628800a1e34dc53"
+      },
+      "IRONWAKE/js/sim/world.js": {
+        "sha256": "3fd5f872fa17c34cd89dd50c18d5a4a958667f2137ab2a403900412e493aec94",
+        "gitBlob": "6b59a198f000735c9ca68720bcaeeae3d6318fa1"
+      },
+      "IRONWAKE/tests/sim.test.js": {
+        "sha256": "c618726e4f80eb0c95727515a0c24a39ecb54deb75e4856ecd3b4f96571be88c",
+        "gitBlob": "252d8c9d717a49b11cc9a57b94c194e9f64c8604"
+      },
+      "LICENSE": {
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      "NOTICE": {
+        "sha256": "7f250e9ec867345f08c68dd47bf7f997bd1d49e09e1d1701297f9dfbe75b1de8",
+        "gitBlob": "f923e851dc9a0439ccabde43fcebfb2af4a5c708"
+      },
+      "VAGRANT_STARS/NOTICE.md": {
+        "sha256": "595fbb7ae74feed6e48346460563e7ac3df46c38977f615d73f3990f203a3d0e",
+        "gitBlob": "b911a769e700932150ff908504eb77d5e6bff980"
+      },
+      "VAGRANT_STARS/js/sim/ai.js": {
+        "sha256": "aa1571785a0bb0ae052a9e77d541920434906f14ca4003ff4db978c3afb2388b",
+        "gitBlob": "094582cd37d2574adeef2ea0dccf6fb35aad3e9a"
+      },
+      "VAGRANT_STARS/js/sim/data.js": {
+        "sha256": "5780a07595109182fe5ac04ff0593b5e7fff65e63f822009888d1f66ef832c6e",
+        "gitBlob": "8c1f0e4713dfa876815e01a3ca983ffa5cb8456b"
+      },
+      "VAGRANT_STARS/js/sim/encounters.js": {
+        "sha256": "e81ccf99c75f2de212ecc9b177f0e8d047b86abece8dd7ec63e0780747550376",
+        "gitBlob": "8493b5017c1e234dc3a6133d70fdf007ce86ecc4"
+      },
+      "VAGRANT_STARS/js/sim/missions.js": {
+        "sha256": "f95a1169b88f67e9fbdccb0c874a503cf89a989b5b090a026a17fab2e648a06d",
+        "gitBlob": "1e4f955d7d66e3218f44ec8b8650764facbe707b"
+      },
+      "VAGRANT_STARS/js/sim/models.js": {
+        "sha256": "7ec8d7c970d73ec9b0fe146f514c08e6959715cf95382d4aa1dec2ac4f62e82d",
+        "gitBlob": "f0fc90df1c5dc2a2de70149c3c744eae55804f55"
+      },
+      "VAGRANT_STARS/js/sim/player.js": {
+        "sha256": "067de39ab76d9d832730aa5d3e528ea3ea58d7575513612cf8d5723788c3b5e4",
+        "gitBlob": "8887c7768182a926c56849439f9b06f7b602fcef"
+      },
+      "VAGRANT_STARS/js/sim/world.js": {
+        "sha256": "3ec07bd4816fad78bd3cdfa159f58cc0406418677bd65dc6a37579cb3f87bebb",
+        "gitBlob": "9bc48b143c44d0aace9d4d4754c4a3e250831ae5"
+      },
+      "VAGRANT_STARS/tests/sim.test.js": {
+        "sha256": "756547ce8b50ab20738df3735e3325601d5530e67db8dd0e4d007f2bf2784df4",
+        "gitBlob": "6a9f649ede048f95b6712dbab0e62894d1dd6cba"
+      }
+    }
+  },
+  "INVARIANT": {
+    "repository": "QSOLKCB/INVARIANT",
+    "revision": "eeaffa40ff2243c8350b72304ec45f6e3d502802",
+    "tree": "75714e3566b85a49fdf26d57e7172024df664985",
+    "licence": "Apache-2.0",
+    "files": {
+      "LICENSE": {
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "gitBlob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      "docs/CARRIER-PRESERVATION.md": {
+        "sha256": "d1106f0eb55df9efe0406c7ad19cafc3bc9b0596218493c242e2fb7ec05eb6a0",
+        "gitBlob": "8e6dd8c0e42aa507e6cfca1eeb30d3a872ad34a6"
+      },
+      "evidence/INV-016-017-observation.json": {
+        "sha256": "3558a2f788a16c288e280c464d60a13c6a01ce34173e7a621d80bf577435879d",
+        "gitBlob": "4553211cf6b647c5cbc4459f63e649042961f4e8"
+      },
+      "invariants/INV-016.md": {
+        "sha256": "7990f981f42d224ba5b6924df4406d60bab991ad1183253d66634bc8c5ebf1ad",
+        "gitBlob": "cd040bdc9a35beca064c2ac66c31127515a600cb"
+      },
+      "invariants/INV-017.md": {
+        "sha256": "a7f00c36d03810da5d55ac578ec9208fe79894c21cb9e988fa9bb644c8cf34eb",
+        "gitBlob": "20637b51ef2093598890566812440996f266c405"
+      },
+      "invariants/inv016.py": {
+        "sha256": "a7cd6fb0dca8f992b4a1234e9afe551fa30b58821b91837ddd4e51f38086aac7",
+        "gitBlob": "ebbae6b2865841e791a5e92077b7cef8f9d4973b"
+      },
+      "invariants/inv017.py": {
+        "sha256": "2d24d860df359f856031d9b05cd013f1bece3bba15871f545e78b3954ab4f344",
+        "gitBlob": "ba24a368eb28c299b21d3820c653797400959d08"
+      },
+      "tests/test_inv016.py": {
+        "sha256": "0300fd152d7ea5bb7cbe63ec875fbbddc24054320ad684649630b2f7f4f422fd",
+        "gitBlob": "406d64502ef4d79fac096091ac90d554bb63fd28"
+      },
+      "tests/test_inv017.py": {
+        "sha256": "cac9e399d5516a079db6c19d9fb3602462938ca158fe0a8b977b2a36e1cabe97",
+        "gitBlob": "ba8ccf8abe4ad8c00746f6363cce10b2997a5bb8"
+      }
+    }
+  }
+}

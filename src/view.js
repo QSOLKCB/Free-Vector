@@ -145,6 +145,7 @@ function burstPool(scene, glow) {
   };
 }
 
+import {createJumpView} from './jump-view.js';
 import {createCapitalView} from './capital-view.js';
 
 export function createView(canvas) {
@@ -216,13 +217,24 @@ export function createView(canvas) {
     return depth?Math.max(1,camera.near*Math.hypot(1,
       Math.tan(camera.fov*Math.PI/360)*Math.hypot(1,camera.aspect))):1;
   }
-  let fleet;
+  let fleet,passage;
+  function drawPassage(b,opts,cockpit){
+    resize(opts.quality);
+    passage??=createJumpView(renderer,camera,glow);
+    passage.draw(b,opts,cockpit);
+  }
   function drawFleet(b,opts,cockpit){
     resize(opts.quality);
     fleet??=createCapitalView(renderer,camera,glow);
     fleet.draw(b,opts,cockpit);
   }
   function reset(){
+    if(passage){
+      passage.dispose();
+      passage=null;
+      camera.near=.45;
+      camera.far=18000;
+    }
     if(fleet){
       fleet.dispose();
       fleet=null;
@@ -472,5 +484,5 @@ export function createView(canvas) {
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };
   }
-  return { draw, camera, reset, event, stats, drawFleet, fleetStats:()=>fleet?.stats() };
+  return { draw, camera, reset, event, stats, drawPassage, passageStats:()=>passage?.stats(), drawFleet, fleetStats:()=>fleet?.stats() };
 }

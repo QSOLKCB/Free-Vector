@@ -234,7 +234,9 @@ export function checkIndustry(p,check){
   const i=p.industry;
   check(p.version===3&&p.network?.version===1&&i.version===1&&
     count(i.through)&&i.through>p.network.through&&i.through<p.rev&&count(i.day),'Invalid industrial epoch.');
-  const bins=[i.mined,i.made,i.hold,i.lost,i.used,i.consumed,...Object.values(i.stock)];
+  const inventory=Object.values(i.stock);
+  if(p.jump)for(const market of Object.values(p.jump.markets))inventory.push(market.materials);
+  const bins=[i.mined,i.made,i.hold,i.lost,i.used,i.consumed,...inventory];
   for(const bin of bins)for(const [good,n] of Object.entries(bin)){
     check(valid(MATERIALS,good)&&count(n)&&n>0,'Invalid material account.');
   }
@@ -244,7 +246,7 @@ export function checkIndustry(p,check){
   }
   for(const {good,qty} of i.transit)add(moving,good,qty);
   for(const id of goods){
-    const stock=Object.values(i.stock).reduce((total,bin)=>total+amount(bin,id),0);
+    const stock=inventory.reduce((total,bin)=>total+amount(bin,id),0);
     const accounted=stock+amount(inWork,id)+amount(moving,id)+amount(i.hold,id)+
       amount(i.lost,id)+amount(i.used,id)+amount(i.consumed,id);
     check(accounted===amount(i.mined,id)+amount(i.made,id),'Unbalanced industrial account.');

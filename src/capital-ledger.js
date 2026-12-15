@@ -15,8 +15,9 @@ export const UPGRADES=Object.freeze({
 export const SALVAGE_FEE=2400;
 const valid=(table,key)=>typeof key==='string'&&Object.hasOwn(table,key);
 const yard=id=>valid(NETWORK_PORTS,id)&&NETWORK_PORTS[id].family==='yard';
-export const capitalPort=p=>p?.version===3&&p.network?.version===1&&yard(p.station)&&
+const yardAnchor=p=>p?.version===3&&p.network?.version===1&&yard(p.station)&&
   p.berth?.domain==='orbit'&&p.berth.id===p.station&&NETWORK_PORTS[p.station].world===p.world;
+export const capitalPort=p=>yardAnchor(p)&&!p.jump?.deployment&&!p.jump?.contract;
 export const activeCapital=p=>p.capital?.ships.find(s=>s.id===p.capital.active)??null;
 export const slots=s=>s.hull==='resolute'?3:2;
 export const capacity=s=>Math.floor(HULLS[s.hull].cargo*(s.upgrades.includes('hold')?1.5:1));
@@ -38,8 +39,13 @@ export function checkCapital(p,check){
     'Unrecognised capital charter.');
   const ids=new Set(),berths=new Set();
   for(const ship of fleet.ships){
-    check(valid(PRICES,ship.hull)&&yard(ship.station),'Invalid capital berth.');
-    const key=ship.station+'/'+ship.hull;
+    // A deployed serial occupies only the receiving mooring. The home
+    // registry still reserves the yard's hull slot for its eventual return.
+    const deployment=ship.id===fleet.active?p.jump?.deployment:null;
+    const registry=deployment?deployment.home:ship.station;
+    check(valid(PRICES,ship.hull)&&yard(registry)&&(!deployment||ship.station===deployment.mooring),
+      'Invalid capital berth.');
+    const key=registry+'/'+ship.hull;
     check(!ids.has(ship.id)&&!berths.has(key),'Duplicate capital vessel.');
     ids.add(ship.id);
     berths.add(key);
@@ -48,7 +54,7 @@ export function checkCapital(p,check){
       'Unknown or duplicate heavy fitting.');
     check(ship.upgrades.length<=slots(ship),'No free heavy fitting sockets.');
   }
-  check(fleet.active===null||capitalPort(p)&&!p.mission&&activeCapital(p)?.station===p.station,
+  check(fleet.active===null||yardAnchor(p)&&!p.mission&&activeCapital(p)?.station===(p.jump?.deployment?.mooring??p.station),
     'Board only at the vessel’s home yard.');
 }
 

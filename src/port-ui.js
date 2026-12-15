@@ -3,6 +3,8 @@
 // or depart(). Nothing in this module edits the captain, even for previews.
 import {capitalPort,activeCapital,capacity} from './capital-ledger.js';
 import {capitalYard} from './capital-yard.js';
+import {SYSTEMS} from './stellar.js';
+import {jumpPanel,bindJump} from './jump-desk.js';
 import {industryPanel, industryCargo} from './industry-panel.js';
 import {HULLS as CAPITAL} from './capital-hulls.js';
 import { WORLDS } from './worlds.js';
@@ -247,17 +249,22 @@ function chart(p,to,systemWorld,surfaceOnly=false) {
 
 export function showPort(root,{
   player:p, tab='overview', to, message='', busy=false, volatile=false, surfaceOnly=false, canBookOrbit=true,
-  perform, patrol, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N', key,
+  perform, patrol, jump, canJump, depart, leave, selectTab, download, original, restore, reset, backup, recover, receipts=[], portKey='N', key,
 }) {
   const world=WORLDS[p.world], relay=stationFor(world.id), orbit=!!p.berth;
   const layout=p.network&&networkFor(p.world,p.seed), from=departure(p), service=atRelay(p);
   const base=service?{overview:TABS.overview,log:TABS.log}:TABS;
   const heavy=activeCapital(p);
   const duty={fleet:['Fleet','M2 19 12 3l10 16-10-4Z M3 7h3M18 7h3']};
-  const tabs=heavy?{...duty,log:TABS.log}:layout?{overview:TABS.overview,orbit:ORBIT_TAB,...base,
+  const current=p.jump&&SYSTEMS[p.jump.system];
+  const remote=current&&current.id!=='reach';
+  const transitOnly=remote||!!p.jump?.contract;
+  const atlas={jump:['Atlas','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z']};
+  const local=heavy?{...duty,log:TABS.log}:layout?{overview:TABS.overview,orbit:ORBIT_TAB,...base,
     ...(capitalPort(p)?duty:{}),
     ...(service?{}:{industry:['Industry','M3 19h18M4 16l1-9 6-4 8 3 2 8-6 2H4ZM5 7l8 3 6-4M13 10l2 6']})}:base;
-  if(!Object.hasOwn(tabs,tab))tab=heavy?'fleet':'overview';
+  const tabs=transitOnly?{...atlas,log:TABS.log}:layout?{...local,...atlas}:local;
+  if(!Object.hasOwn(tabs,tab))tab=transitOnly?'jump':heavy?'fleet':'overview';
   const tradePorts=layout?exchanges(world.id):[];
   const ports=world.ports.map(id=>STATIONS[id]).concat(tradePorts);
   const sites=localSites(world.id).concat(layout?.sites??[]);
@@ -520,7 +527,9 @@ export function showPort(root,{
 
   const system=()=>systemPanel({p,to,prefs,root,button,select,selectTab,perform,preview,chart,metric,text});
   const industry=()=>industryPanel({p,key,to,prefs,root,button,select,selectTab,perform,metric,text,markets,surfaceOnly});
-  const sections={industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
+  const jumpSection=()=>jumpPanel({root,p,prefs,to,button,select,selectTab,perform,jump,canJump,
+    canLaunch:!surfaceOnly,metric,text});
+  const sections={jump:jumpSection,industry,fleet:()=>capitalYard({root,p,button,select,perform,patrol,prefs,canLaunch:heavy?canBookOrbit:!surfaceOnly}),overview,intel,contracts,market,shipyard:dealer,outfit:dealer,log,system,
     orbit:()=>orbitPanel({p,prefs,to,button,select,selectTab,metric,surfaceOnly})};
   if(tab!=='orbit')delete prefs.focus;
   if(tab!=='shipyard')delete prefs.inspect;
@@ -533,9 +542,10 @@ export function showPort(root,{
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
+    jump:'Plot a route • Fly through the gate • Dock at the far station to save.',
     industry:'Explore without a flight contract. Dock to record extraction and keep your haul. Loose ore is lost on landing.',
     fleet:'Choose your ship. Press Map during the sortie for tactical orders and recovery guidance.',
-    overview:capitalPort(p)&&!job?'Fleet · Take a carrier assignment or inspect heavy ships at the external mooring.':job?'Check the contract and follow your assigned bearing.':orbit?'Orbital berth · Choose a surface approach or launch to explore local space.':'Choose a first bearing, then fly anywhere. Dock to save your earnings.',
+    overview:capitalPort(p)&&!job?(p.station==='cinderEast'?'Atlas · Plot a jump to Lyra. Fleet · Board a heavy ship or fly for the carrier.':'Fleet · Take a carrier assignment or inspect heavy ships at the external mooring.'):job?'Check the contract and follow your assigned bearing.':orbit?'Orbital berth · Choose a surface approach or launch to explore local space.':'Choose a first bearing, then fly anywhere. Dock to save your earnings.',
     orbit:'Inspect a station, compare services and set a bearing. Keep flying after lane exit until you cross the docking ring.',
     intel:'Check rumours from any port for survey leads and equipment caches.',
     contracts:'Choose an optional job or launch from Concourse for freelance work.',
@@ -547,7 +557,7 @@ export function showPort(root,{
   };
   root.innerHTML=`<div class="pd-deck${sections[tab]===dealer?' yd-deck':''}">
     <div class="pd-mast">
-      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${FACTIONS[STATIONS[p.station].faction].name}</b><h2>${here.name} <span>/ ${world.name}</span></h2></div>
+      <div><b class="pd-label">Independent Pilot · Day ${p.day} · ${remote?current.name:FACTIONS[STATIONS[p.station].faction].name}</b><h2>${remote?current.station.name:here.name} <span>/ ${remote?current.body:world.name}</span></h2></div>
       <div class="pd-row pd-stats">
         ${metric('Level '+levelOf(p),heavy?CAPITAL[heavy.hull].name:hull.name)}
         ${metric('Hull',heavy?heavy.hp+' / '+CAPITAL[heavy.hull].hp:p.hp+' / '+hull.hp)}
@@ -556,7 +566,7 @@ export function showPort(root,{
       </div>
       ${button('exit','Menu',leave)}
     </div>
-    <div role="navigation" aria-label="Port services" class="pd-tabs${tabs.industry?' in-tabs':''}${heavy?' fy-active':capitalPort(p)?' fy-tabs':layout?' oc-tabs':''}" ${service?'style="grid-template-columns:repeat('+Object.keys(tabs).length+',1fr)"':''}>
+    <div role="navigation" aria-label="Port services" class="pd-tabs${tabs.jump?' jump-tabs':''}${tabs.industry?' in-tabs':''}${heavy?' fy-active':capitalPort(p)?' fy-tabs':layout?' oc-tabs':''}" ${service||transitOnly||heavy?'style="grid-template-columns:repeat('+Object.keys(tabs).length+',1fr)"':''}>
       ${Object.entries(tabs).map(([id,[name,path]])=>`<button data-tab="${id}" id="port-tab-${id}" ${tab===id?'aria-current="page"':''} ${busy?'disabled':''}>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>${name}</button>`).join('')}
     </div>
@@ -567,6 +577,7 @@ export function showPort(root,{
     </div>
   </div>`;
   if(!busy) {
+    if(tab==='jump')bindJump(root,prefs,()=>go(to));
     for(const [id,fn] of actions)byId(id).onclick=fn;
     for(const id of Object.keys(tabs))byId('tab-'+id).onclick=()=>selectTab(id,to);
     for(const marker of root.querySelectorAll('[data-stop]'))marker.onclick=()=>go(marker.dataset.stop);
@@ -599,7 +610,7 @@ export function showPort(root,{
     const focus=last&&!last.disabled&&(!last.dataset.tab||tab===last.dataset.tab)?last:byId('tab-'+tab);
     focus.focus({preventScroll:true});
     root.scrollTop=prev&&focus===last?scroll:0;
-    if(tab==='industry'&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
+    if((tab==='industry'||tab==='jump')&&focus===last)focus.scrollIntoView({block:'nearest',inline:'nearest'});
   } else {
     for(const el of root.querySelectorAll('select'))el.disabled=true;
   }

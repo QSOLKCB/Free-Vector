@@ -1,10 +1,14 @@
-# Free-Vector v0.6.4 HF1 · The Helmsman
+# Free-Vector v0.6.5 · The Jump Gate
 
 ## Take off offline
 
-Extract **Free-Vector-v0.6.4-HF1-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.6.5-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
 
-## Check the correction
+## Take your first jump
+
+Follow the [owner flight card](docs/JUMP-GATE.md). Export the pilot, join the Orbital Network, fly to Sawtooth Yards and take a first cargo of Hull Alloys to Lyra. Sign the charter under Atlas. Choose Auto, Peaceful and the Rime sounder. A physical dock at Spindle saves the trip. Use Atlas for the exchange and the free trip back. Choose Display → Reduce jump effects if desired.
+
+## Check the external slip
 
 Start with **Fleet Academy → Peaceful**. Fly **Knife range** in a Shrike. Clear the launch ring by 400 m and use **L** or a left stick click for a guided return. For a manual pass, give yourself room to turn. Hold **U** or both shoulders to slow down, then fly through the green slip from the outer marker. [Repeat the playtest in Longhaul and Resolute](docs/HELMSMAN.md). The Academy leaves your save untouched.
 
@@ -147,12 +151,18 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.6.4-HF1-Offline.zip
+ZIP=dist/Free-Vector-v0.6.5-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v0.6.4-HF1-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v0.6.4-HF1-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-006d-hf1/Free-Vector-v0.6.4-HF1-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v0.6.5-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v0.6.5-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-006e/Free-Vector-v0.6.5-Offline.zip.sha256)
+for study in stellar jump-flight jump-ledger; do
+  bun "scripts/$study-corpus.js" > "dist/$study.json" && cmp "dist/$study.json" "evidence/fv-006e/$study.json" || exit 1
+done
+for voyage in jump repeat; do
+  bun scripts/jump-replay.js "evidence/fv-006e/$voyage" || exit 1
+done
 bun scripts/helm-turns.js | cmp - evidence/fv-006d-hf1/turns-after.json
 bun scripts/helm-courses.js | cmp - evidence/fv-006d-hf1/courses-after.json
 bun scripts/slip-sweep.js | cmp - evidence/fv-006d-hf1/slip-sweep.json
@@ -223,10 +233,11 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.4-HF1-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.6.5-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006D-HF1-Review.json
+uv run --no-project python scripts/qualify_jump.py "$ZIP" --reproduce dist/FV-006E-Reproduction.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-006E-Review.json
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
@@ -251,10 +262,13 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
 
 ```bash
-ZIP=dist/Free-Vector-v0.6.4-HF1-Offline.zip
+ZIP=dist/Free-Vector-v0.6.5-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_jump.py "$ZIP" --chromium "$CHROME" --out dist/checks/jump
+"${pilot[@]}" scripts/smoke_jump.py "$ZIP" --chromium "$CHROME" --out dist/checks/repeat --compare dist/checks/jump
+"${pilot[@]}" scripts/smoke_jump_controls.py "$ZIP" --chromium "$CHROME" --out dist/checks/heavy
 "${pilot[@]}" scripts/smoke_helmsman.py "$ZIP" --chromium "$CHROME" --out dist/checks/helm
 "${pilot[@]}" scripts/smoke_prospector.py "$ZIP" --chromium "$CHROME" --out dist/checks/industry
 "${pilot[@]}" scripts/smoke_capital.py "$ZIP" --chromium "$CHROME" --out dist/checks/fleet

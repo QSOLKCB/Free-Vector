@@ -57,7 +57,7 @@ const handling={
   longhaul:[185,332,53,83,123,.62,.55,.78,2.8,.96],
   resolute:[219,380,70,94,164,.82,.68,.97,3.4,1.18]
 };
-function heavyProfile(hull){
+export function heavyProfile(hull){
   const [max,boost,acceleration,braking,ignition,pitchRate,yawRate,rollRate,ramp,helmRate]=handling[hull];
   return {...REFERENCE,min:0,max,boost,acceleration,braking,ignition,pitchRate,yawRate,rollRate,helmRate,
     pitchRamp:ramp,yawRamp:ramp,rollRamp:ramp};

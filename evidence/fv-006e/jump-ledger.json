@@ -1,0 +1,17 @@
+{
+  "format": "free-vector.jump-ledger.v1",
+  "status": "PASS",
+  "economicHistories": 1000,
+  "restorationHistories": 1000,
+  "shipments": 16000,
+  "losses": 337,
+  "escorts": 333,
+  "freight": 1170,
+  "courier": 830,
+  "cancellations": 500,
+  "refused": 10000,
+  "legacy": 662,
+  "writes": 7662,
+  "reopened": 4000,
+  "sha256": "79fbdcd9448a6084764ec02583a58ded0a56fe71cc3d22aa69bc1096eb7dfab2"
+}

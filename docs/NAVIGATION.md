@@ -1,5 +1,11 @@
 # Finding your way across Cinder Reach
 
+## Violet apertures and gold signals
+
+In an [Atlas passage](JUMP-GATE.md), **M / View** pauses the corridor and opens the tactical chart. Selecting a signal changes the bearing. Docking, survey contact and gate admission have different geometry. A site can never be used as a departure gate. The charts below serve local planetary flights.
+
+## Local charts
+
 ## Fly to a landmark
 
 1. Start Free Flight and press **M**. The tactical map pauses the flight and releases the pointer. North is up. The cyan aircraft points along your current heading.

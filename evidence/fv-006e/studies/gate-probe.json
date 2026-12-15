@@ -1,0 +1,53 @@
+[
+  {
+    "distance": 559,
+    "gate": "g-kessa",
+    "source": "meridian",
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "target": "kessa",
+    "initialJump": true,
+    "assisted": false,
+    "inputs": 1,
+    "priorFlightTicks": 0,
+    "ticks": 103,
+    "arrival": "kessa",
+    "arrivalSpeed": 70.00000000000001
+  },
+  {
+    "distance": 560,
+    "gate": "g-kessa",
+    "source": "meridian",
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "target": "kessa",
+    "initialJump": true,
+    "assisted": false,
+    "inputs": 1,
+    "priorFlightTicks": 0,
+    "ticks": 103,
+    "arrival": "kessa",
+    "arrivalSpeed": 70.00000000000001
+  },
+  {
+    "distance": 561,
+    "gate": "g-kessa",
+    "source": "meridian",
+    "velocity": [
+      0,
+      0,
+      0
+    ],
+    "target": "kessa",
+    "initialJump": false,
+    "assisted": true,
+    "inputs": 1,
+    "priorFlightTicks": 0
+  }
+]
