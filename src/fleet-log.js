@@ -152,7 +152,10 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
     get raw(){return raw??legacy;},
     get canDepart(){return hasRoom(1);},
     // Reserve both the orbital arrival and a subsequent surface landing.
-    get canStage(){return hasRoom(2);},
+    // A booked flight always closes that booking, even on a return to
+    // origin. Its receipt uses the cancellation slot already in hasRoom.
+    // All independent obligations and the surface slot remain reserved.
+    get canStage(){return hasRoom(current.player.merchant?.job?1:2);},
     // A full analogue tape can encode 21,600 distinct ticks. Reserve that
     // proof, one follow-up decision and every outstanding route home.
     get canCampaign(){

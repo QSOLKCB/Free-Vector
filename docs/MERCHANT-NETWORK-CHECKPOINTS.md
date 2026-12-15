@@ -6,7 +6,7 @@ Work only on `fv-011/the-merchant-network`. The GitHub identities below name the
 
 The owner authorised Generation II from [merged PR #22](https://github.com/QSOLKCB/Free-Vector/pull/22) at `e4f76e84d465eea8d5f46e7ebd9a7d2bdbff64af`. Both the merge and `2c226188683303fa7d86080ca02f98daf197af2c` have tree `da6140f86050fb8b841da8fa79d35d38532e934a`. The independent Bun 1.4.5 rebuild matched the [baseline](../evidence/fv-011/baseline.json) ZIP and all five members. [Main Flight checks](https://github.com/QSOLKCB/Free-Vector/actions/runs/49558501325) passed 18/18, [Pages](https://github.com/QSOLKCB/Free-Vector/actions/runs/49558501163) 2/2. The GitHub releases page was empty and the v1.0.0 ref absent at inspection. Keep the 1,861 prior evidence files and the unreleased v1 candidate intact. Its software failures, physical qualification and human review remain separate.
 
-Read [the foundation](GENERATION-II-FOUNDATION.md). The v3 charter, export boundary and funded local accounts use the old dock clock. Local buyer and feeder escrow are separate from Atlas freight. Supplier stock, delivery, loss, recovery and cancellation have one settlement point. The signed ledger keeps the latest 33 statements and reserves 65,536 bytes per outstanding landing after activation.
+Read [the foundation](GENERATION-II-FOUNDATION.md). The v3 charter, export boundary and funded local accounts use the old dock clock. Local buyer and feeder escrow are separate from Atlas freight. Supplier stock, delivery, loss, recovery and cancellation have one settlement point. The journal keeps the latest 33 statements and reserves 65,536 bytes per outstanding landing after activation.
 
 - `bun test tests/merchant.test.js tests/merchant-log.test.js` passed 13 tests, 1,176 assertions.
 - `bun scripts/merchant-corpus.js | cmp - evidence/fv-011/merchant-corpus.json` matched 1,000 histories each of conservation, representation and booking, 7,500 admitted commands, 30,691 closures and a separate 4,096-day stress history.
@@ -43,6 +43,20 @@ Batch C source `f2ef5849d39fe746c52c4fb01c92cac7e743c243`, tree `fb733f6a1298437
 
 ## D · Qualification protocol
 
-Freeze game SHA-256 `ae8887c198bfa894282b577a1e810a38a18e99b28381d9314bf96657dcb276ed`. Compare the preserved v1.0.0 game on the same software renderer with three independent trials, two seconds of warm-up and fifteen seconds of wall time. Separately compare identical orbit inputs with charter off, active and unloaded via `bun scripts/merchant-cost.js`. Keep all trials. Run these serially in an isolated checkout. Verify the timing source and archive before importing measurements.
+Initial measurement freeze, game SHA-256 `ae8887c198bfa894282b577a1e810a38a18e99b28381d9314bf96657dcb276ed`. Compare the preserved v1.0.0 game on the same software renderer with three independent trials, two seconds of warm-up and fifteen seconds of wall time. Separately compare identical orbit inputs with charter off, active and unloaded via `bun scripts/merchant-cost.js`. Keep all trials. Run these serially in an isolated checkout. Verify the timing source and archive before importing measurements.
 
 The runtime freeze includes version metadata and packaging. Qualification tools retain the historical bindings and add a current edition. Reproduce with `uv run --no-project python scripts/package_offline.py` and check against the tracked FV-011 checksum from dist. The timing commit follows this entry. Measurements, full regression, hosted checks, independent reproduction and owner playtest remain to be reconciled.
+
+### Preflight measurements
+
+GitHub source `6c47b365e21dc25049d2f102741707d3fe1890bd`, tree `0cc6c28423a6de4092572bb683e8768e061d67ec`. The package built in a second worktree matched the original. The offline merchant run and all eight historical save transfers passed. The preflight directory preserves their initial receipts, the CPU experiment and the original wall-clock trials.
+
+A separate inspection of the journal limit found a possible double reservation between booking and launch. Check this before final qualification with `bun test tests/merchant-log.test.js -t 'last three slots'`. Retain superseded measurements under their own identity. Any change to a runtime module needs a fresh package, offline checks and new comparisons.
+
+### Return-space correction
+
+The [failing regression](../evidence/fv-011/preflight/logbook-before.txt) reproduced the double reservation. The [same test](../evidence/fv-011/preflight/logbook-after.txt) then passed all 36 assertions on delivery, return and cancellation through descent and reload. Source paths in the initial log are relative. The booked flight consumes the existing cancellation slot. Independent obligations retain their reserves. No historical receipt changed. The targeted eight-file run passed 60 tests and 2,719 assertions with `bun test tests/merchant*.test.js tests/orbital-{berth,ledger}.test.js tests/industry.test.js`.
+
+The preflight Observatory checksums verified all twelve trials. All twelve missed the 60 FPS target on SwiftShader. Retain the trial with two intervals. After rebuilding, a preliminary Python run while Chromium was still flying rejected the old browser digest against the new archive as intended (104 of 105 passed). Repeat only with the new receipt in place.
+
+New package SHA-256 `41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7`. Rebuild this correction from the following commit for the final CPU crossing and three serial comparison pairs. Use `--suite reference --repetitions 3` with the same v1.0.0 package and renderer. The four-profile hardware matrix, physical controls, endurance and owner playthrough remain open.

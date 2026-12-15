@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "offline": true,
+  "quality": "retro",
+  "errors": [],
+  "unexpectedRequests": [],
+  "screenshots": {},
+  "transfers": [
+    {
+      "fixture": "legacy-prefix",
+      "sourceFormat": "fv.independent.v1",
+      "inputSha256": "dc6468547114d7bf62010dc14f0c35bd2b3dbba5468b7be070dad0cf9212e965",
+      "exportSha256": "045c4420a9523b2b226a51b178a87360a721beef74d646562c05ced8e3c48082",
+      "secondSha256": "045c4420a9523b2b226a51b178a87360a721beef74d646562c05ced8e3c48082",
+      "revision": 21,
+      "credits": 37180,
+      "vessel": "airframe:v2/21",
+      "station": "ruin",
+      "system": "reach",
+      "ending": null,
+      "charters": []
+    },
+    {
+      "fixture": "tests/fixtures/shipyard-v2.json",
+      "sourceFormat": "fv.independent.v2",
+      "inputSha256": "2f5c36ae0294eff11aa74d3f2bd490771563a9a073daee5ee14f282bc0209d70",
+      "exportSha256": "db4048539d20825c99c1b3c9f435f6de0449644f48cbcc355917534e3ef20720",
+      "secondSha256": "db4048539d20825c99c1b3c9f435f6de0449644f48cbcc355917534e3ef20720",
+      "revision": 25,
+      "credits": 9480,
+      "vessel": "airframe:v2/22",
+      "station": "ruin",
+      "system": "reach",
+      "ending": null,
+      "charters": []
+    },
+    {
+      "fixture": "evidence/fv-006a/voyage/surface-v3.json",
+      "sourceFormat": "fv.independent.v3",
+      "inputSha256": "df8bff56a0bdafe219c64df0894c0a2e490424d0eda5a04f4ec3ed6133a8a68c",
+      "exportSha256": "df8bff56a0bdafe219c64df0894c0a2e490424d0eda5a04f4ec3ed6133a8a68c",
+      "secondSha256": "df8bff56a0bdafe219c64df0894c0a2e490424d0eda5a04f4ec3ed6133a8a68c",
+      "revision": 1,
+      "credits": 2397,
+      "vessel": "airframe:v2/0",
+      "station": "pad",
+      "system": "reach",
+      "ending": null,
+      "charters": []
+    },
+    {
+      "fixture": "evidence/fv-006d/voyage/orbital.json",
+      "sourceFormat": "fv.independent.v3",
+      "inputSha256": "8e772096636647c9f9bf1d0e15414db501b11d630a39391fc24584e4c330e050",
+      "exportSha256": "8e772096636647c9f9bf1d0e15414db501b11d630a39391fc24584e4c330e050",
+      "secondSha256": "8e772096636647c9f9bf1d0e15414db501b11d630a39391fc24584e4c330e050",
+      "revision": 383,
+      "credits": 238875,
+      "vessel": "airframe:v2/0",
+      "station": "cinderEast",
+      "system": "reach",
+      "ending": null,
+      "charters": [
+        "network",
+        "capital",
+        "industry"
+      ]
+    },
+    {
+      "fixture": "evidence/fv-006e/jump/abroad.json",
+      "sourceFormat": "fv.independent.v3",
+      "inputSha256": "73e47cd4cf61b8a6acc7f933006e8a197d2783efe5b86a6147c1ef743446a0be",
+      "exportSha256": "73e47cd4cf61b8a6acc7f933006e8a197d2783efe5b86a6147c1ef743446a0be",
+      "secondSha256": "73e47cd4cf61b8a6acc7f933006e8a197d2783efe5b86a6147c1ef743446a0be",
+      "revision": 407,
+      "credits": 201508,
+      "vessel": "airframe:v2/398",
+      "station": "cinderEast",
+      "system": "lyra",
+      "ending": null,
+      "charters": [
+        "network",
+        "capital",
+        "industry",
+        "jump"
+      ]
+    },
+    {
+      "fixture": "mutual",
+      "sourceFormat": "fv.independent.v3",
+      "inputSha256": "de4146961ce4cfbb99a347d4aa8007cec292aef8d66932db302afa30d5e315b4",
+      "exportSha256": "de4146961ce4cfbb99a347d4aa8007cec292aef8d66932db302afa30d5e315b4",
+      "secondSha256": "de4146961ce4cfbb99a347d4aa8007cec292aef8d66932db302afa30d5e315b4",
+      "revision": 463,
+      "credits": 210996,
+      "vessel": "airframe:v2/416",
+      "station": "cinderEast",
+      "system": "reach",
+      "ending": "mutual",
+      "charters": [
+        "network",
+        "capital",
+        "industry",
+        "jump",
+        "sovereignty"
+      ]
+    },
+    {
+      "fixture": "office",
+      "sourceFormat": "fv.independent.v3",
+      "inputSha256": "8b455e9c1fcb9c783eed110139c58cef0808083799a82e17fb6689ebbab42fc3",
+      "exportSha256": "8b455e9c1fcb9c783eed110139c58cef0808083799a82e17fb6689ebbab42fc3",
+      "secondSha256": "8b455e9c1fcb9c783eed110139c58cef0808083799a82e17fb6689ebbab42fc3",
+      "revision": 461,
+      "credits": 210996,
+      "vessel": "airframe:v2/416",
+      "station": "cinderEast",
+      "system": "reach",
+      "ending": "office",
+      "charters": [
+        "network",
+        "capital",
+        "industry",
+        "jump",
+        "sovereignty"
+      ]
+    },
+    {
+      "fixture": "bond",
+      "sourceFormat": "fv.independent.v3",
+      "inputSha256": "ff43f5157df4de27bc30130ca68f770099b1dba73e48cbfbe599e59191be0d76",
+      "exportSha256": "ff43f5157df4de27bc30130ca68f770099b1dba73e48cbfbe599e59191be0d76",
+      "secondSha256": "ff43f5157df4de27bc30130ca68f770099b1dba73e48cbfbe599e59191be0d76",
+      "revision": 461,
+      "credits": 210996,
+      "vessel": "airframe:v2/416",
+      "station": "cinderEast",
+      "system": "reach",
+      "ending": "bond",
+      "charters": [
+        "network",
+        "capital",
+        "industry",
+        "jump",
+        "sovereignty"
+      ]
+    }
+  ],
+  "rejected": [
+    "inflated balance",
+    "conflicting ending"
+  ],
+  "scope": "Two fresh Chromium profiles. Confirmed reset between public fixtures. Native file picker and downloads. Synthetic input.",
+  "zipSha256": "ae8887c198bfa894282b577a1e810a38a18e99b28381d9314bf96657dcb276ed",
+  "runtimeSha256": "77cd9ac09c7ca513b0f88f6478ffd2e8ad9676650a9e931fd1f8dbefd642672d",
+  "chromium": "151.0.7922.34",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

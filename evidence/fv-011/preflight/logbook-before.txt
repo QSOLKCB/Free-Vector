@@ -1,0 +1,22 @@
+bun test v1.4.5 (a7733435c)
+
+tests/merchant-log.test.js:
+131 |     await send(log,charter);
+132 |     expect(log.canBookOrbit).toBeTrue();
+133 |     const order=merchantDesk(p()).offers.find(o=>o.kind==='freight');
+134 |     await send(log,{type:'merchantBook',id:order.id});
+135 |     const checkpoint=log.raw;
+136 |     expect(log.canStage).toBeTrue();
+                               ^
+error: expect(received).toBeTrue()
+
+Received: false
+
+      at <anonymous> (tests/merchant-log.test.js:136:26)
+(fail) A booking in the last three slots can still fly or cancel, then descend [11.00ms]
+
+ 0 pass
+ 8 filtered out
+ 1 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [245.00ms]

@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 import {expect,test} from 'bun:test';
 import {cargoFree,cargoUsed,newPlayer,newV2,newV3,transact} from '../src/career.js';
-import {reservedLandings} from '../src/fleet-log.js';
+import {journalSlot,reservedLandings} from '../src/fleet-log.js';
 import {galacticLog,generationOneJournal,restoreGalactic,sourceJournal,SLOT} from '../src/galactic-log.js';
 import {campaignStatus} from '../src/sovereignty.js';
 import {beginProspecting} from '../src/prospect-flight.js';
+import {merchantDesk} from '../src/merchant.js';
+import {crossing} from '../scripts/merchant-corpus.js';
 import {migrationCorpus} from '../scripts/merchant-migrations.js';
 
 const read=name=>Bun.file(new URL('../'+name,import.meta.url)).text();
@@ -112,5 +114,38 @@ test('One reserved cancellation entry and no second hold charge for an industria
     const g={captain:pilot,network:{},orbit:{},worldId:pilot.world,seed:p.seed};
     beginProspecting(g);
     expect(g.prospect.free).toBe(free-extra);
+  }
+});
+
+test('A booking in the last three slots can still fly or cancel, then descend',async()=>{
+  // Same reader, writer and transactions as the production v3 slot. Lower
+  // only the test entry cap to reach the boundary in six real receipts.
+  for(const outcome of ['deliver','return','cancel']){
+    const log=journalSlot(null,null,{SLOT,MAX_ENTRIES:6,MAX_BYTES:3000000,
+      create:(id,seed)=>({format:SLOT,id,seed,migration:null,expansion:null,entries:[],player:newV3(seed)}),
+      restore:restoreGalactic,previous:[]});
+    const p=()=>log.snapshot.player;
+    await log.open(49619);
+    await send(log,{type:'charter'});
+    await send(log,{...crossing(p(),'cinderEast'),ticks:18000});
+    await send(log,charter);
+    expect(log.canBookOrbit).toBeTrue();
+    const order=merchantDesk(p()).offers.find(o=>o.kind==='freight');
+    await send(log,{type:'merchantBook',id:order.id});
+    const checkpoint=log.raw;
+    expect(log.canStage).toBeTrue();
+    expect(log.canBookOrbit).toBeFalse();
+    await expect(send(log,{type:'repair'})).rejects.toThrow();
+    expect(log.raw).toBe(checkpoint);
+    if(outcome==='cancel')await send(log,{type:'merchantCancel'});
+    else await send(log,crossing(p(),outcome==='deliver'?order.to:order.from));
+    expect(p().merchant.job).toBeNull();
+    expect(p().merchant.recent.find(s=>s.id===order.id).fee).toBe(outcome==='deliver'?order.reward:0);
+    expect(log.canStage).toBeFalse();
+    expect(log.canDepart).toBeTrue();
+    await send(log,{type:'flight',to:'pad',ticks:30000,kills:0,hp:p().hp,ammo:p().ammo.slice(),lost:false,proof:null});
+    expect(p().berth).toBeFalsy();
+    expect(log.canDepart).toBeFalse();
+    expect((await restoreGalactic(log.raw)).player).toEqual(p());
   }
 });
