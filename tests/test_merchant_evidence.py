@@ -6,6 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+from enterprise_inputs import SHARED_MODULES
 from merchant_inputs import MERCHANT_MODULES, MERCHANT_TOOLS
 from qualify_merchant import (BASELINE, FOLDER, PRIOR, ROOT, accepted_release, check_browser, check_decision,
                               check_cost, check_histories, check_voyage, read, sha)
@@ -25,12 +26,12 @@ class MerchantEvidence(unittest.TestCase):
     def test_replacements_still_bind_exact_files_and_the_frozen_record(self):
         old = read(PRIOR,'qualification')
         current = deepcopy(old)
-        for key,folder,changes in [('modules','src',MERCHANT_MODULES | {'observatory-ui.js'}),
+        for key,folder,changes in [('modules','src',SHARED_MODULES | MERCHANT_MODULES | {'observatory-ui.js'}),
                                   ('tools','scripts',MERCHANT_TOOLS)]:
             current[key] = {k:sha(ROOT/folder/k) for k in old[key]}
             self.assertEqual({k for k in old[key] if old[key][k] != current[key][k]},changes)
         verify_release_tools(current)
-        for key,names in [('modules',MERCHANT_MODULES | {'sovereignty.js','observatory-ui.js'}),
+        for key,names in [('modules',SHARED_MODULES | MERCHANT_MODULES | {'sovereignty.js','observatory-ui.js'}),
                           ('tools',MERCHANT_TOOLS | {'release-professions.js'}),
                           ('files',{'grand-voyage/voyage.json','performance/SHA256SUMS'})]:
             for name in names:

@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Flight Observatory • Free-Vector</title>
+<style>
+:root{color-scheme:dark;--ink:#f1f8fa;--dim:#abc3d4;--ice:#89eeed;--hot:#ff642c;--rule:#aee9ff30;--plate:#0d2232;--mono:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font:15px/1.5 Arial,sans-serif;color:var(--ink);background:#05101b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:auto;max-width:1300px;padding:clamp(16px,4vw,52px)}
+header,.strip,.buttons,.picker{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{padding-left:18px;border-left:4px solid var(--hot)}
+h1,h2,h3,p{margin:0}
+h1{font:italic 1000 clamp(26px,5vw,48px)/1 Arial;letter-spacing:-.055em;text-transform:uppercase}
+h2{font-size:18px;letter-spacing:.025em}
+h3,small,label,th,.caps,.tag{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.055em;color:var(--dim)}
+h3,small{color:var(--ice);display:block;margin-bottom:6px}
+button,select{background:#081827;border:1px solid #b1dffc4d;border-radius:0;color:var(--ink);font:700 14px Arial;padding:10px 13px;cursor:pointer;min-height:40px;max-width:100%}
+button:is(:hover,:focus-visible),select:is(:hover,:focus-visible){background:#153649;border-color:var(--ice)}
+:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#import{background:var(--hot);color:#07101a;text-transform:uppercase;font-size:13px;letter-spacing:.05em;padding:14px 22px}
+#import:hover{background:#ffa581}
+p{font-size:14px;color:var(--dim)}
+#help{margin:20px 0}
+#error{color:#ff9a78}
+#picker{flex:1}
+select{display:block;width:100%;margin-top:5px}
+.picker{border-top:1px solid var(--rule);padding-top:16px;align-items:end}
+.picker label{flex:1;min-width:min(180px,100%)}
+#origin{flex:2}
+#origin select{border-color:var(--ice);color:var(--ice)}
+.buttons{margin:16px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.buttons button,.panel{background:linear-gradient(125deg,#112937,#071723);border:1px solid var(--rule)}
+.buttons button{display:grid;gap:5px;justify-items:start;text-align:left;border-bottom:2px solid var(--rule)}
+.buttons [aria-pressed=true]{border-bottom-color:var(--ice);background:#133549}
+.buttons b{font:700 25px/1.2 var(--mono)}
+[data-status="PASS"]{--mark:var(--ice)}
+[data-status="FAIL"]{--mark:#ff9572}
+[data-status="INCOMPLETE"]{--mark:#ffd293}
+.tag,.buttons b{color:var(--mark,var(--ink))}
+.panel{padding:18px;min-width:0}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,30%);gap:12px;align-items:start}
+#inspect{border-top:2px solid var(--hot)}
+#inspect .strip{gap:6px}
+#inspect h2{overflow-wrap:anywhere}
+#meta{margin-top:14px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:700;color:var(--ice)}
+dl{margin:14px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:12px;text-align:right}
+dt,dd{margin:0;padding:6px 0;border-top:1px solid var(--rule);font:13px/1.4 var(--mono);overflow-wrap:anywhere}
+dt{text-align:left;color:var(--dim)}
+#identity dd{text-align:left}
+.scale{margin:12px 0;border-left:3px solid var(--mark,var(--ice));background:#061421;padding:12px}
+.scale strong{font:700 30px/1.2 var(--mono);letter-spacing:-.05em}
+.scale p{margin:4px 0}
+.notes{margin-top:14px;overflow-wrap:anywhere}
+.scroll{overflow:auto;max-height:660px;margin-top:12px}
+table{border-collapse:separate;border-spacing:0;font:13px var(--mono);width:100%;white-space:nowrap}
+th,td{padding:9px 8px;text-align:right}
+th{background:#091b29;position:sticky;top:0;z-index:1}
+td{border-bottom:1px solid var(--rule)}
+tr :is(td,th):first-child{text-align:left}
+tr button{display:block;background:transparent;border:0;min-height:unset;text-align:left;font:700 14px Arial;padding:5px 0;white-space:normal}
+tr small{font-size:11px;margin:2px 0;color:var(--dim)}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr:focus-within{background:#1c3f54}
+tbody tr.active{background:#174056}
+tr.active td:first-child{border-left:3px solid var(--ice)}
+meter{display:block;appearance:none;margin:4px 0 0 auto;width:70px;height:5px;border:0;background:#284151}
+meter::-webkit-meter-bar{background:#284151;border:0;border-radius:0}
+meter::-webkit-meter-optimum-value{background:var(--mark,var(--ice))}
+meter::-moz-meter-bar{background:var(--mark,var(--ice))}
+#empty{padding:24px 0;color:var(--ice)}
+@media(max-width:990px){
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  .scroll{max-height:420px}
+  .buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .buttons button{gap:2px}
+  dl{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+}
+@media(max-width:550px){
+  .buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .buttons button{display:flex;align-items:center;justify-content:space-between;padding:8px 10px}
+  .buttons b{font-size:18px}
+  .buttons .caps{font-size:11px}
+  .panel{padding:12px}
+  #origin{flex-basis:100%}
+  .picker label{min-width:0}
+  tbody small{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div><small>Free-Vector &nbsp; / &nbsp; Offline review</small><h1>Flight observatory</h1></div>
+  <button id="import">Open JSON reports</button>
+  <input type="file" multiple id="files" accept=".json,application/json" hidden>
+</header>
+<p id="help">Each report stays separate. Compare trials within the same protocol. The viewer runs offline. Use the workstation verifier to check file integrity.</p>
+<p id="error" role="alert"></p>
+<div id="welcome" class="panel">
+  <h2>Choose a flight record</h2>
+  <p>Open a hardware matrix, performance comparison, endurance report or in-game Observatory export.</p>
+</div>
+<main hidden>
+  <div class="picker">
+    <label id="origin">Report<select id="report"></select></label>
+    <label>Workload<select id="workload"></select></label>
+    <label>Quality<select id="quality"></select></label>
+  </div>
+  <div class="buttons" role="group" aria-label="Filter trials by result"></div>
+  <div class="workspace">
+    <section class="panel">
+      <div class="strip"><h2 id="heading">Recorded trials</h2><span id="count" class="caps"></span></div>
+      <p id="notice"></p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Trial table">
+        <table>
+          <thead><tr><th>Workload</th><th>Build</th><th>Trial</th><th>FPS</th><th>P95 ms</th><th>P99 ms</th><th>Result</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p hidden id="empty">No matching trials. Change the workload, tier or result filter.</p>
+      <p class="notes">Bars fill at 60 mean FPS. Read tail latency separately. A 60 Hz display has 16.67 ms per frame. A dash means no reading.</p>
+    </section>
+    <aside id="inspect" class="panel" aria-label="Selected trial" tabindex="-1"></aside>
+  </div>
+  <details class="panel" id="meta" open><summary>Package and host identity</summary><dl id="identity"></dl></details>
+</main>
+<script id="records" type="application/json">[{"aggregate":[],"controllerQualification":"Separate physical record","driverAllocations":"UNAVAILABLE","host":{"adaptive":false,"browser":"151.0.7922.34","browserVersion":"Google Chrome for Testing 151.0.7922.34","bun":"1.4.5","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","display":"UNAVAILABLE","dpr":1,"executable":"chrome-headless-shell","executableSha256":"e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f","expectGpu":"","gpu":[],"kernel":"Linux-6.18.64-x86_64-with-glibc2.41","mode":"swiftshader","os":"Debian GNU/Linux 13 (trixie)","playwright":"1.62.0","python":"3.12.16","ramBytes":10451398656,"threads":9,"uv":"uv 0.13.15 (x86_64-unknown-linux-gnu)","viewport":[1920,1080]},"physical":"NOT RUN","rows":[{"build":"FV-012","detail":"full","group":"hardware","id":"atmosphere","ids":["atmosphere"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"terrain","ids":["terrain"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"speed","ids":["speed"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"tunnel","ids":["tunnel"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fighter","ids":["fighter"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fleet","ids":["fleet"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"destruction","ids":["destruction"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"carrier","ids":["carrier"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"station","ids":["station"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"surface-mining","ids":["surface-mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"mining","ids":["mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"jump","ids":["jump"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"campaign","ids":["campaign"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"transitions","ids":["transitions"],"metrics":null,"mode":"swiftshader","path":null,"quality":"retro","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"atmosphere","ids":["atmosphere"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"terrain","ids":["terrain"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"speed","ids":["speed"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"tunnel","ids":["tunnel"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fighter","ids":["fighter"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fleet","ids":["fleet"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"destruction","ids":["destruction"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"carrier","ids":["carrier"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"station","ids":["station"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"surface-mining","ids":["surface-mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"mining","ids":["mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"jump","ids":["jump"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"campaign","ids":["campaign"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"transitions","ids":["transitions"],"metrics":null,"mode":"swiftshader","path":null,"quality":"classic","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"atmosphere","ids":["atmosphere"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"terrain","ids":["terrain"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"speed","ids":["speed"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"tunnel","ids":["tunnel"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fighter","ids":["fighter"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fleet","ids":["fleet"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"destruction","ids":["destruction"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"carrier","ids":["carrier"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"station","ids":["station"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"surface-mining","ids":["surface-mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"mining","ids":["mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"jump","ids":["jump"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"campaign","ids":["campaign"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"transitions","ids":["transitions"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"atmosphere","ids":["atmosphere"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"terrain","ids":["terrain"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"speed","ids":["speed"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"tunnel","ids":["tunnel"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fighter","ids":["fighter"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"fleet","ids":["fleet"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"destruction","ids":["destruction"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"carrier","ids":["carrier"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"station","ids":["station"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"surface-mining","ids":["surface-mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"mining","ids":["mining"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"jump","ids":["jump"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"campaign","ids":["campaign"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"hardware","id":"transitions","ids":["transitions"],"metrics":null,"mode":"swiftshader","path":null,"quality":"ultra","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2}],"schema":"free-vector.observatory.hardware.v1","source":{"commit":"a7bd7d60beab73460d2049fb28c14c87607b2cac","development":false,"runtimeSource":"94732763a10c02d3b63a676e9359989cabc86bed868547024a2c8b78010a78c9","tree":"78f0c1f6e91dc5ab9ec666b564aaff7dba781bb8","zipSha256":"bfe25fb7b1db9893a25c7bada1d9905b14c2762d1a7ed1a2a2992bd979c9ad86"},"target":"60 mean RAF FPS per workload, 1920x1080 High reference"},{"aggregate":[{"build":"FV-011","detail":"legacy","id":"living","individualFps":[1.0492216087190314,0.397368286604715,0.5567239886180874],"maxFps":1.0492216087190314,"meanFps":0.6677712946472779,"medianFps":0.5567239886180874,"minFps":0.397368286604715,"quality":"high","repetitions":3,"seconds":15,"stdevFps":0.3398187995389943,"warmup":2},{"build":"FV-012","detail":"legacy","id":"living","individualFps":[0.40817992571125356,0.5850728415687754,0.44740949900078536],"maxFps":0.5850728415687754,"meanFps":0.4802207554269381,"medianFps":0.44740949900078536,"minFps":0.40817992571125356,"quality":"high","repetitions":3,"seconds":15,"stdevFps":0.0928989226597442,"warmup":2}],"baseline":{"commit":"2617af28484f8a6a73a80a2b8b9ed545a4e366e3","tree":"30921f11210af6b6bb630f29c49df51186254a66","zipSha256":"41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7"},"controllerQualification":"Separate physical record","driverAllocations":"UNAVAILABLE","host":{"adaptive":false,"browser":"151.0.7922.34","browserVersion":"Google Chrome for Testing 151.0.7922.34","bun":"1.4.5","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","display":"UNAVAILABLE","dpr":1,"executable":"chrome-headless-shell","executableSha256":"e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f","expectGpu":"","gpu":[],"kernel":"Linux-6.18.64-x86_64-with-glibc2.41","mode":"swiftshader","os":"Debian GNU/Linux 13 (trixie)","playwright":"1.62.0","python":"3.12.16","ramBytes":10451398656,"threads":9,"uv":"uv 0.13.15 (x86_64-unknown-linux-gnu)","viewport":[1920,1080]},"pairs":[{"after":"FV-012","before":"FV-011","deltaFps":-0.6410416830077779,"deltaMeanMs":1496.8124999999995,"id":"living","trial":1},{"after":"FV-012","before":"FV-011","deltaFps":0.18770455496406036,"deltaMeanMs":-807.3682539682541,"id":"living","trial":2},{"after":"FV-012","before":"FV-011","deltaFps":-0.109314489617302,"deltaMeanMs":438.86666666666724,"id":"living","trial":3}],"physical":"NOT RUN","rows":[{"build":"FV-011","catchUps":6,"completed":true,"detail":"legacy","elapsedMs":15249.400000000001,"frames":16,"group":"comparison","id":"living","ids":["living"],"metrics":{"fps":1.0492216087190314,"low01Fps":0.14599179526110634,"low1Fps":0.14599179526110634,"maxMs":6849.699999999999,"meanMs":953.0875000000001,"p50Ms":50,"p95Ms":6849.699999999999,"p99Ms":6849.699999999999,"ticksPerSecond":14.557949820976562},"mode":"swiftshader","p99Above33Ms":true,"path":"trials/0000.json","quality":"high","reason":"Mean below 60 FPS","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","rendererInfo":{"buffer":[1920,1080],"device":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","dpr":1,"viewport":[1920,1080]},"resources":null,"scriptsCompleted":null,"seconds":15,"seed":49619,"sha256":"74582d2297b83b79d521bf2a6d40531b9568eb55b5bf8fc89dfa92051ce4f5fe","simulationSeconds":1.85,"status":"FAIL","ticks":222,"transitionCount":null,"trial":1,"wallMs":58943.62228599857,"warmup":2},{"build":"FV-012","catchUps":6,"completed":true,"detail":"legacy","elapsedMs":22049.1,"frames":9,"group":"comparison","id":"living","ids":["living"],"metrics":{"fps":0.40817992571125356,"low01Fps":0.10753150673147234,"low1Fps":0.10753150673147234,"maxMs":9299.599999999999,"meanMs":2449.8999999999996,"p50Ms":1516.7000000000007,"p95Ms":9299.599999999999,"p99Ms":9299.599999999999,"ticksPerSecond":9.116018340884663},"mode":"swiftshader","p99Above33Ms":true,"path":"trials/0001.json","quality":"high","reason":"Mean below 60 FPS","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","rendererInfo":{"buffer":[1920,1080],"device":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","dpr":1,"viewport":[1920,1080]},"resources":null,"scriptsCompleted":null,"seconds":15,"seed":49619,"sha256":"642efd1a09115ce8fa772b908248ef4c3c62ee1fe809a06dc812d1745b46e2e5","simulationSeconds":1.675,"status":"FAIL","ticks":201,"transitionCount":null,"trial":1,"wallMs":65761.28767300179,"warmup":2},{"build":"FV-012","catchUps":2,"completed":true,"detail":"legacy","elapsedMs":15382.699999999999,"frames":9,"group":"comparison","id":"living","ids":["living"],"metrics":{"fps":0.5850728415687754,"low01Fps":0.07151694594034057,"low1Fps":0.07151694594034057,"maxMs":13982.699999999999,"meanMs":1709.1888888888889,"p50Ms":16.700000000000728,"p95Ms":13982.699999999999,"p99Ms":13982.699999999999,"ticksPerSecond":4.810598919565487},"mode":"swiftshader","p99Above33Ms":true,"path":"trials/0002.json","quality":"high","reason":"Mean below 60 FPS","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","rendererInfo":{"buffer":[1920,1080],"device":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","dpr":1,"viewport":[1920,1080]},"resources":null,"scriptsCompleted":null,"seconds":15,"seed":49619,"sha256":"e872a1f91573650b6ebb35f565a48d041b2495fe0f72fb735675edfb9eefe920","simulationSeconds":0.6166666666666667,"status":"FAIL","ticks":74,"transitionCount":null,"trial":2,"wallMs":57703.932723001344,"warmup":2},{"build":"FV-011","catchUps":6,"completed":true,"detail":"legacy","elapsedMs":17615.9,"frames":7,"group":"comparison","id":"living","ids":["living"],"metrics":{"fps":0.397368286604715,"low01Fps":0.11811674659233187,"low1Fps":0.11811674659233187,"maxMs":8466.199999999999,"meanMs":2516.557142857143,"p50Ms":1283.4000000000015,"p95Ms":8466.199999999999,"p99Ms":8466.199999999999,"ticksPerSecond":10.274808553636202},"mode":"swiftshader","p99Above33Ms":true,"path":"trials/0003.json","quality":"high","reason":"Mean below 60 FPS","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","rendererInfo":{"buffer":[1920,1080],"device":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","dpr":1,"viewport":[1920,1080]},"resources":null,"scriptsCompleted":null,"seconds":15,"seed":49619,"sha256":"028a418ffe606c3a75ee3f35d5969811ce3237c63c3f3903cc41d1e0fe5da7ab","simulationSeconds":1.5083333333333333,"status":"FAIL","ticks":181,"transitionCount":null,"trial":2,"wallMs":62420.95596699801,"warmup":2},{"build":"FV-011","catchUps":3,"completed":true,"detail":"legacy","elapsedMs":16166.0,"frames":9,"group":"comparison","id":"living","ids":["living"],"metrics":{"fps":0.5567239886180874,"low01Fps":0.0865838347980432,"low1Fps":0.0865838347980432,"maxMs":11549.5,"meanMs":1796.2222222222222,"p50Ms":33.39999999999782,"p95Ms":11549.5,"p99Ms":11549.5,"ticksPerSecond":7.546702956822962},"mode":"swiftshader","p99Above33Ms":true,"path":"trials/0004.json","quality":"high","reason":"Mean below 60 FPS","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","rendererInfo":{"buffer":[1920,1080],"device":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","dpr":1,"viewport":[1920,1080]},"resources":null,"scriptsCompleted":null,"seconds":15,"seed":49619,"sha256":"d0ce77c9044f11796483be7560998c9e99bc927fe62df6baa39248f9c918308a","simulationSeconds":1.0166666666666666,"status":"FAIL","ticks":122,"transitionCount":null,"trial":3,"wallMs":54735.434509002516,"warmup":2},{"build":"FV-012","catchUps":6,"completed":true,"detail":"legacy","elapsedMs":20115.800000000003,"frames":9,"group":"comparison","id":"living","ids":["living"],"metrics":{"fps":0.44740949900078536,"low01Fps":0.13699193117525377,"low1Fps":0.13699193117525377,"maxMs":7299.700000000001,"meanMs":2235.0888888888894,"p50Ms":1249.9000000000015,"p95Ms":7299.700000000001,"p99Ms":7299.700000000001,"ticksPerSecond":10.340130643573707},"mode":"swiftshader","p99Above33Ms":true,"path":"trials/0005.json","quality":"high","reason":"Mean below 60 FPS","renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","rendererInfo":{"buffer":[1920,1080],"device":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","dpr":1,"viewport":[1920,1080]},"resources":null,"scriptsCompleted":null,"seconds":15,"seed":49619,"sha256":"5b67d6b5fc0e4f679d308566fae12a731fdf5c8007d38ddc9bfd9e7ff9f279b5","simulationSeconds":1.7333333333333334,"status":"FAIL","ticks":208,"transitionCount":null,"trial":3,"wallMs":63130.98212600016,"warmup":2},{"build":"FV-012","detail":"minimal","group":"comparison","id":"atmosphere","ids":["atmosphere"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"comparison","id":"atmosphere","ids":["atmosphere"],"metrics":null,"mode":"swiftshader","path":null,"quality":"high","reason":"Outside this schedule","seconds":15,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2}],"schema":"free-vector.observatory.comparison.v1","source":{"commit":"a7bd7d60beab73460d2049fb28c14c87607b2cac","development":false,"runtimeSource":"94732763a10c02d3b63a676e9359989cabc86bed868547024a2c8b78010a78c9","tree":"78f0c1f6e91dc5ab9ec666b564aaff7dba781bb8","zipSha256":"bfe25fb7b1db9893a25c7bada1d9905b14c2762d1a7ed1a2a2992bd979c9ad86"},"target":"60 mean RAF FPS per workload, 1920x1080 High reference"},{"aggregate":[],"controllerQualification":"Separate physical record","driverAllocations":"UNAVAILABLE","host":{"adaptive":false,"browser":"151.0.7922.34","browserVersion":"Google Chrome for Testing 151.0.7922.34","bun":"1.4.5","cpu":"INTEL(R) XEON(R) PLATINUM 8573C","display":"UNAVAILABLE","dpr":1,"executable":"chrome-headless-shell","executableSha256":"e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f","expectGpu":"","gpu":[],"kernel":"Linux-6.18.64-x86_64-with-glibc2.41","mode":"swiftshader","os":"Debian GNU/Linux 13 (trixie)","playwright":"1.62.0","python":"3.12.16","ramBytes":10451398656,"threads":9,"uv":"uv 0.13.15 (x86_64-unknown-linux-gnu)","viewport":[1920,1080]},"physical":"NOT RUN","rows":[{"build":"FV-012","detail":"full","group":"endurance","id":"stream","ids":["terrain"],"metrics":null,"mode":"dedicated","path":null,"quality":"high","reason":"Requires dedicated GPU","seconds":1200,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"endurance","id":"commerce","ids":["station","transitions","jump","mining"],"metrics":null,"mode":"dedicated","path":null,"quality":"high","reason":"Requires dedicated GPU","seconds":1800,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"endurance","id":"battle","ids":["fleet","carrier","destruction"],"metrics":null,"mode":"dedicated","path":null,"quality":"high","reason":"Requires dedicated GPU","seconds":1800,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2},{"build":"FV-012","detail":"full","group":"endurance","id":"soak","ids":["atmosphere","terrain","speed","tunnel","fighter","fleet","destruction","carrier","station","surface-mining","mining","jump","campaign","transitions"],"metrics":null,"mode":"dedicated","path":null,"quality":"high","reason":"Requires dedicated GPU","seconds":3600,"seed":49619,"status":"NOT RUN","trial":1,"warmup":2}],"schema":"free-vector.observatory.endurance.v1","source":{"commit":"a7bd7d60beab73460d2049fb28c14c87607b2cac","development":false,"runtimeSource":"94732763a10c02d3b63a676e9359989cabc86bed868547024a2c8b78010a78c9","tree":"78f0c1f6e91dc5ab9ec666b564aaff7dba781bb8","zipSha256":"bfe25fb7b1db9893a25c7bada1d9905b14c2762d1a7ed1a2a2992bd979c9ad86"},"target":"60 mean RAF FPS per workload, 1920x1080 High reference"}]</script>
+<script>
+'use strict';
+const find=selector=>document.querySelector(selector);
+const node=(tag,value,style)=>{
+  const el=document.createElement(tag);
+  if(value!=null)el.textContent=value;
+  if(style)el.className=style;
+  return el;
+};
+const fmt=(n,d=0)=>Number.isFinite(n)?n.toFixed(d):'—';
+const fps=n=>fmt(n,3);
+const area=b=>Array.isArray(b)?b.join('×'):'—';
+const bytes=n=>Number.isFinite(n)?fmt(n/1048576,1)+' MiB':'—';
+const seconds=n=>Number.isFinite(n)?fmt(n/1000,2)+' s':'—';
+const labels={hardware:'Hardware matrix',comparison:'Paired comparisons',endurance:'Endurance',session:'In-game session',telemetry:'Telemetry'};
+const valid=['PASS','FAIL','INCOMPLETE','NOT RUN','UNAVAILABLE'];
+const reports=[];
+let current,filter='All';
+function normalise(data){
+  const kind=/^free-vector\.observatory\.(hardware|comparison|endurance|session|telemetry)\.v1$/.exec(data?.schema)?.[1];
+  if(!kind)throw Error('Unknown report format');
+  const rows=kind==='telemetry'?[{...data,...data.config,rendererInfo:data.renderer,renderer:data.renderer?.device}]:data.rows;
+  if(!Array.isArray(rows)||!rows.length||rows.length>4096)throw Error('Missing or oversized trial list');
+  for(const r of rows){
+    if(typeof r?.id!=='string'||typeof r.quality!=='string'||!valid.includes(r.status))throw Error('Malformed trial');
+    if(['PASS','FAIL'].includes(r.status)&&(!Number.isFinite(r.metrics?.fps)||r.metrics.fps<=0||
+      (r.status==='PASS')!==(r.metrics.fps>=60)))throw Error('Mean rate and outcome disagree');
+    if((kind==='session'||kind==='telemetry')&&(r.seconds<15||(r.config?.warmup??0)<2)){
+      r.status='INCOMPLETE';
+      r.reason='Diagnostic probe outside the reference protocol';
+    }
+  }
+  return {...data,rows,kind};
+}
+function append(input){
+  const batch=(Array.isArray(input)?input:[input]).map(normalise);
+  if(reports.length+batch.length>32)throw Error('Open at most 32 reports in one window');
+  for(const report of batch){
+    const index=reports.push(report)-1;
+    const label=[String(index+1).padStart(2,'0'),labels[report.kind],report.host?.mode,report.source?.commit?.slice(0,8)].filter(Boolean);
+    find('#report').add(new Option(label.join(' · '),String(index)));
+  }
+}
+function choose(index){
+  if(!reports.length)return;
+  current=reports[index];
+  filter='All';
+  find('#report').selectedIndex=index;
+  find('#welcome').hidden=true;
+  find('main').hidden=false;
+  const {kind,host={},source={},baseline,rows}=current;
+  for(const [key,label] of [['workload','All workloads'],['quality','All tiers']]){
+    const values=rows.map(r=>key==='quality'?r.quality:r.id);
+    find('#'+key).replaceChildren(new Option(label,''),...[...new Set(values)].map(v=>new Option(v,v)));
+  }
+  find('#heading').textContent=labels[kind];
+  const notice=host.mode==='swiftshader'?'Software rendering · dedicated GPU qualification remains open.':
+    host.mode==='dedicated'?'Dedicated renderer requested · results apply to individual trials.':
+    'Local diagnostic session · hardware identity unverified.';
+  find('#notice').textContent=(source.development?'Development build. ':'')+notice;
+  const ids=find('#identity');
+  ids.replaceChildren();
+  const device=Array.isArray(host.gpu)?host.gpu.map(g=>[g.name,g.driver,g.vramMiB+' MiB'].join(' · ')).join(' / '):null;
+  if(source.commit)facts(ids,{'Commit':source.commit,'Git tree':source.tree,'Offline SHA-256':source.zipSha256});
+  if(baseline)facts(ids,{'Reference commit':baseline.commit,'Reference tree':baseline.tree,'Reference SHA-256':baseline.zipSha256});
+  if(host.mode)facts(ids,{'Host':host.os,'CPU':host.cpu,'System RAM':bytes(host.ramBytes),
+    'Browser':host.browserVersion||host.browser,'Viewport':area(host.viewport),'GPU inventory':device||'UNAVAILABLE',
+    'Driver allocations':current.driverAllocations,'Physical qualification':current.physical});
+  else facts(ids,{'Source':'Unbound in-game export','Renderer':rows.at(-1)?.renderer});
+  refresh();
+}
+function facts(el,pairs){
+  for(const [label,value] of Object.entries(pairs))el.append(node('dt',label),node('dd',value??'—'));
+}
+function inspect(row){
+  const panel=find('#inspect');
+  panel.hidden=!row;
+  if(!row)return;
+  const m=row.metrics??{};
+  const info=row.rendererInfo;
+  const resources=row.resources?.peak;
+  const strip=node('div',null,'strip');
+  strip.append(node('h2',row.id),node('span',row.status,'tag'));
+  panel.dataset.status=row.status;
+  const summary=node('div',null,'scale');
+  summary.append(node('strong',fps(m.fps)+' FPS'),node('p',[row.quality,row.detail,row.mode,row.build].filter(Boolean).join(' · ')));
+  if(row.reason)summary.append(node('p',row.reason,'notes'));
+  if(m.p99Ms>1000/30)summary.append(node('p','P99 exceeds two 60 Hz frame budgets.'));
+  const details=node('dl');
+  const pair=current.pairs?.find(p=>p.trial===row.trial&&p.id===row.id);
+  if(pair)facts(details,{'Pair':pair.before+' → '+pair.after,'Δ FPS':fps(pair.deltaFps),'Δ mean ms':fmt(pair.deltaMeanMs,3)});
+  const aggregate=current.aggregate?.find(a=>['id','quality','build','detail','warmup','seconds'].every(k=>a[k]===row[k]));
+  if(aggregate?.repetitions>1)facts(details,{'Complete trials':aggregate.repetitions,'Group mean FPS':fps(aggregate.meanFps),
+    'Median FPS':fps(aggregate.medianFps),'Std dev FPS':fps(aggregate.stdevFps)});
+  facts(details,{'Target length':fmt(row.seconds)+' s','Warm-up':fmt(row.warmup??row.config?.warmup)+' s','Seed':row.seed??row.config?.seed,
+    'Buffer':area(info?.buffer),'DPR':info?.dpr,'Mean ms':fmt(m.meanMs,2),'Median ms':fmt(m.p50Ms,2),
+    'P95 ms':fmt(m.p95Ms,2),'P99 ms':fmt(m.p99Ms,2),'Worst ms':fmt(m.maxMs,2),
+    '1% low FPS':fps(m.low1Fps),'0.1% low FPS':fps(m.low01Fps),
+    'Intervals':row.frames,'Ticks / s':fmt(m.ticksPerSecond,2),'Ticks':row.ticks,
+    'Catch-ups':row.catchUps,'Transitions':row.transitionCount,'Recorded':seconds(row.elapsedMs),
+    'Simulated':Number.isFinite(row.ticks)?fmt(row.ticks/120,2)+' s':'—','Wall time':seconds(row.wallMs)});
+  if(resources&&Object.keys(resources).length)facts(details,{'Peak draws':resources.calls,'Peak triangles':resources.triangles,
+    'Peak voices':resources.voices,'Peak particles':resources.particles,'Peak JS heap':bytes(resources.heapBytes),
+    'Est. textures':bytes(resources.textureBytes)});
+  panel.replaceChildren(strip,summary,details,node('p',row.renderer||'Renderer unavailable','notes'));
+  if(row.path)panel.append(node('p',row.path,'notes'),node('p',row.sha256,'notes'));
+  for(const text of [row.errors,row.warnings])if(Array.isArray(text)&&text.length)panel.append(node('p',text.join(' · '),'notes'));
+}
+function refresh(){
+  const workload=find('#workload').value,quality=find('#quality').value;
+  const rows=current.rows.filter(r=>(!workload||workload===r.id)&&(!quality||quality===r.quality));
+  const subset=key=>key==='All'?rows:rows.filter(r=>r.status===key);
+  const selected=subset(filter);
+  find('.buttons').replaceChildren(...['All',...valid].map(key=>{
+    const button=node('button');
+    button.dataset.status=key;
+    button.setAttribute('aria-pressed',String(key===filter));
+    button.append(node('span',key,'caps'),node('b',subset(key).length));
+    button.onclick=()=>{
+      filter=key;
+      refresh();
+      find('[aria-pressed="true"]').focus({preventScroll:true});
+    };
+    return button;
+  }));
+  const body=find('tbody');
+  const first=selected.find(r=>r.metrics?.fps)??selected[0];
+  body.replaceChildren();
+  function select(tr,row){
+    const previous=body.querySelector('.active');
+    previous?.classList.remove('active');
+    previous?.querySelector('button').removeAttribute('aria-current');
+    tr.classList.add('active');
+    tr.querySelector('button').setAttribute('aria-current','true');
+    inspect(row);
+  }
+  for(const row of selected){
+    const tr=node('tr');
+    tr.dataset.status=row.status;
+    const name=node('td'),button=node('button',row.id);
+    button.setAttribute('aria-label',[row.id,row.quality,row.detail,row.build,'trial',row.trial].filter(Boolean).join(' '));
+    button.append(node('small',[row.quality,row.detail].filter(Boolean).join(' · ')));
+    name.append(button);
+    const m=row.metrics??{};
+    const bar=node('td',fps(m.fps));
+    if(Number.isFinite(m.fps)){
+      const meter=node('meter');
+      meter.max=60;
+      meter.value=Math.min(m.fps,60);
+      meter.setAttribute('aria-hidden','true');
+      bar.append(meter);
+    }
+    tr.append(name,node('td',row.build??'—'),node('td',row.trial??'—'),bar,
+      node('td',fmt(m.p95Ms,2)),node('td',fmt(m.p99Ms,2)),node('td',row.status,'tag'));
+    body.append(tr);
+    tr.onclick=()=>{
+      select(tr,row);
+      if(matchMedia('(max-width:990px)').matches)find('#inspect').focus();
+    };
+    if(row===first)select(tr,row);
+  }
+  if(!first)inspect(null);
+  find('.scroll').scrollTop=0;
+  find('#empty').hidden=!!selected.length;
+  find('#count').textContent=selected.length+' of '+current.rows.length+' trials';
+}
+find('#report').onchange=e=>choose(e.target.selectedIndex);
+find('#workload').onchange=find('#quality').onchange=refresh;
+find('#import').onclick=()=>find('#files').click();
+find('#files').onchange=async e=>{
+  const errors=[],start=reports.length;
+  for(const file of e.target.files){
+    try{
+      if(file.size>64*1024*1024)throw Error('File exceeds 64 MiB');
+      append(JSON.parse(await file.text()));
+    }catch(error){errors.push(file.name+' · '+error.message);}
+  }
+  if(reports.length>start)choose(start);
+  find('#error').textContent=errors.join(' / ');
+  e.target.value='';
+};
+try{
+  append(JSON.parse(find('#records').textContent));
+  const first=reports.findIndex(report=>report.rows.some(row=>row.metrics?.fps));
+  choose(first<0?0:first);
+}catch(error){find('#error').textContent=error.message;}
+</script>
+</body>
+</html>

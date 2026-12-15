@@ -21,12 +21,12 @@ class WorkstationAcceptance(unittest.TestCase):
                         started="2026-01-01T00:00:00+00:00", ended="2026-01-01T04:00:00+00:00")
 
     def test_owner_commands_bind_the_observatory_commit_tree_and_package(self):
-        baseline = json.loads((ROOT/"evidence/fv-011/baseline.json").read_bytes())
+        baseline = json.loads((ROOT/"evidence/fv-012/baseline.json").read_bytes())
         self.assertEqual(BASELINE, dict(commit=baseline["candidate"], tree=baseline["tree"],
                                         zipSha256=baseline["zipSha256"]))
         script = ROOT/"scripts/qualify-workstation.sh"
         procedure = script.read_text()
-        for name in [*BASELINE.values(), "Free-Vector-v1.0.0-Offline.zip", "Free-Vector-v1.1.0-Offline.zip",
+        for name in [*BASELINE.values(), "Free-Vector-v1.1.0-Offline.zip", "Free-Vector-v1.2.0-Offline.zip",
                      "scripts/verify_workstation.py", "--suite full"]:
             self.assertIn(name, procedure)
         subprocess.run(["bash", "-n", script], check=True)

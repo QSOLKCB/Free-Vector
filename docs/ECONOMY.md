@@ -1,5 +1,13 @@
 # Independent Pilot • Surface and orbital markets
 
+## Enterprise v1 · receipts and counterparties
+
+A deed moves actual cash between the pilot and the local port. Funding the operating float transfers personal credits, with the reverse transfer for withdrawal. A processing fee, shift, upgrade or repair credits the servicing port. The account records local product sales separately from deliveries to a remote buyer. Every posting appears on the corresponding journal revision. The price on a shelf never enters revenue.
+
+A sale reserves industrial demand and debits the buyer's treasury. Procurement sets aside enterprise cash and withdraws real material from the supplier. Recallable supplier units remain in its price basis so cancelling a reservation cannot improve a later bid. A private transfer has zero purchase price. All three reserve transport cost, pay it once at loading and use the same timed packet as Traders. Releasing a deposit and posting the actual purchase are offsetting entries against the original reservation. Only a delivered packet can recognise sale proceeds. The supplier receives the input payment on successful procurement. The source port receives transport charges. A recall after loading leaves those charges paid.
+
+See [clock and warehouse rules](INDUSTRIAL-EMPIRE.md), [independent recipe accounting](INDUSTRIAL-EMPIRE-FOUNDATION.md) and the [funded voyage](INDUSTRIAL-EMPIRE-VOYAGE.md). The reference business settled 2,524 CR, paid 911 CR to lease, process, move and expedite, then accounted for 2,100 CR in title purchases and 240 CR in extra shelving. The first transaction cycle had a 1,613 CR operating surplus and a 727 CR total cash shortfall. One remaining iron lot was valued at 145 CR. The separate personal escort award and equipment purchases stay outside the enterprise result.
+
 ## Merchant Network · follow one lot
 
 The optional **Traders** charter extends a v3 career after the Orbital Network opens. At Sawtooth Yards with eight Machine Parts and an empty Meridian Exchange, dispatch two first. The supplier now has six, the packet has two and Meridian has yet to receive any. The board offers at most six more. A full-size booking removes these from Sawtooth and reserves the price plus your 1,170 CR fee from Meridian. [Fly both receipts](MERCHANT-VOYAGE.md) and compare the stock transitions 0 → 2 → 8.

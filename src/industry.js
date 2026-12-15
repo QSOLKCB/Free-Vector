@@ -32,7 +32,7 @@ const goods=Object.keys(MATERIALS), ports=Object.keys(ALL_PORTS);
 const valid=(table,key)=>typeof key==='string'&&Object.hasOwn(table,key);
 const count=n=>Number.isSafeInteger(n)&&n>=0;
 const amount=(bin,key)=>bin[key]??0;
-function add(bin,key,n){
+export function add(bin,key,n){
   const next=amount(bin,key)+n;
   if(next)bin[key]=next;
   else delete bin[key];
@@ -45,6 +45,15 @@ export function industrialWorth(p){
   return Object.entries(p.industry.hold).reduce((n,[id,q])=>n+MATERIALS[id].price*q,0);
 }
 
+// Merchant packets keep title to industrial lots until settlement. A sale
+// reserves demand at the buyer. A purchase reserves space for a possible
+// refund at the supplier. Stranded cargo has no pending market delivery.
+function materialPackets(p){
+  const packets=p.merchant.transit.filter(s=>s.industrial);
+  if(p.enterprise.agreement)packets.push(p.enterprise.agreement);
+  return packets;
+}
+
 // A pending order owns its inputs until pickup. Its recipe runs atomically
 // when all output fits, so a full ship can leave a finished batch in the bin.
 export function industryDesk(p,station=p.station){
@@ -52,14 +61,21 @@ export function industryDesk(p,station=p.station){
   const capacity=valid(NETWORK_PORTS,station)?4:2;
   const prices={}, demand={}, offers=[], contract=i.contract;
   const stock=i.stock[station]??{};
+  const reserved={},recallable={};
+  if(p.enterprise)for(const s of materialPackets(p)){
+    // Until the purchase settles the operator can put this stock back.
+    // Booking and cancelling it cannot make the supplier bid more.
+    if(s.kind==='buy'&&s.from===station)add(recallable,s.good,s.qty);
+    if((s.kind==='sale'&&s.to===station)||(s.kind==='buy'&&s.from===station))add(reserved,s.good,s.qty);
+  }
   const focus=station==='pad'||station==='cinderEast'?0:index%4;
   for(const [n,good] of goods.entries()){
     const local=amount(stock,good);
     const held=contract?.station===station&&contract.good===good?contract.qty:0;
     const ceiling=n<4?24:n<8?12:6;
-    demand[good]=ceiling-local-held;
+    demand[good]=ceiling-local-held-amount(reserved,good);
     const premium=n%4===focus?25:0;
-    const percent=90+hash(p.seed,index*goods.length+n)%21+premium-Math.floor(24*local/ceiling);
+    const percent=90+hash(p.seed,index*goods.length+n)%21+premium-Math.floor(24*(local+amount(recallable,good))/ceiling);
     prices[good]=Math.floor(MATERIALS[good].price*percent/100);
     const qty=n<4?3:1, pay=Math.floor(prices[good]*qty*13/10);
     if(!contract&&n%4===focus&&demand[good]>=qty&&p.markets[station].credits>=pay){
@@ -70,7 +86,7 @@ export function industryDesk(p,station=p.station){
   return {capacity,used:jobs.length,jobs,prices,demand,offers,contract};
 }
 
-function progress(i,good,qty){
+export function progress(i,good,qty){
   const c=i.contract;
   if(c?.good===good)c.made=Math.min(c.qty,c.made+qty);
 }
@@ -130,13 +146,18 @@ export function industryOrder(p,a,charge,check,adjustRep){
     }
     charge(p,rule.fee);
     const id=['batch:v1',p.seed,p.rev,station,good].join('/');
-    i.jobs.push({id,station,good,qty:rule.qty,ready:i.day+rule.days});
+    i.jobs.push({id,station,good,qty:rule.qty,ready:i.day+rule.days,...(p.enterprise?{protected:true}:{})});
     return 'Started '+MATERIALS[good].name+' · '+rule.fee+' cr.';
   }
   if(a.type==='collect'){
     const job=jobs.find(j=>j.id===a.id);
     check(job,'Unknown local batch.');
     check(job.ready<=i.day,'Batch still in production.');
+    if(job.returned){
+      for(const [id,n] of Object.entries(RECIPES[job.good].input))add(i.hold,id,n);
+      i.jobs.splice(i.jobs.indexOf(job),1);
+      return 'Reclaimed inputs from '+job.id+'.';
+    }
     for(const [id,n] of Object.entries(RECIPES[job.good].input))add(i.used,id,n);
     add(i.made,job.good,job.qty);
     add(i.hold,job.good,job.qty);
@@ -236,6 +257,17 @@ export function checkIndustry(p,check){
     count(i.through)&&i.through>p.network.through&&i.through<p.rev&&count(i.day),'Invalid industrial epoch.');
   const inventory=Object.values(i.stock);
   if(p.jump)for(const market of Object.values(p.jump.markets))inventory.push(market.materials);
+  if(p.enterprise){
+    // Empty shelf reservations are not goods. An active batch owns its
+    // input vector until the output and consumption settle together.
+    for(const f of Object.values(p.enterprise.facilities)){
+      inventory.push(f.stock);
+      for(const batch of f.work)inventory.push(batch.input);
+    }
+    for(const s of [...materialPackets(p),...p.merchant.salvage.filter(s=>s.industrial)]){
+      inventory.push({[s.good]:s.qty});
+    }
+  }
   const bins=[i.mined,i.made,i.hold,i.lost,i.used,i.consumed,...inventory];
   for(const bin of bins)for(const [good,n] of Object.entries(bin)){
     check(valid(MATERIALS,good)&&count(n)&&n>0,'Invalid material account.');

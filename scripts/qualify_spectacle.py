@@ -93,7 +93,8 @@ def accepted_campaign():
     paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents
              and ROOT/'evidence/fv-009' not in p.parents
              and ROOT/'evidence/fv-010' not in p.parents
-             and ROOT/'evidence/fv-011' not in p.parents]
+             and ROOT/'evidence/fv-011' not in p.parents
+             and ROOT/'evidence/fv-012' not in p.parents]
     check(len(paths) == 1438 and fingerprint(paths) == HISTORY, 'changed historical evidence')
 
     review = read(foundation, 'FV-007-Review')

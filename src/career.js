@@ -23,6 +23,7 @@ import { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES, hash, trade
 export { MAX_EVENTS, EVENT_PAY, GOODS, FACTIONS, HULLS, GEAR, LANES } from './career-data.js';
 export { priceAt, marketEvent, promoteFleet } from './network.js';
 
+import {enterpriseFields,enterpriseOrder,enterpriseAdvance,checkEnterprise} from './enterprise.js';
 const ports = Object.keys(PORTS);
 const goods = Object.keys(GOODS);
 const accounts = (keys, value) => Object.fromEntries(keys.map(key => [key, value(key)]));
@@ -445,7 +446,8 @@ function charge(p, cost) {
   market.credits += cost;
 }
 
-function apply(p, action) {
+function apply(p, action, actor) {
+  if(action.type==='releaseEnterprise')return enterpriseOrder(p,action,check,actor);
   if(validId(merchantFields,action.type))return merchantOrder(p,action,check);
   if(validId(jumpFields,action.type))return jumpOrder(p,action,check,marketDay);
   check(!p.jump?.deployment&&!p.jump?.contract,'Return to Sawtooth and close any interstellar booking first.');
@@ -464,6 +466,7 @@ function apply(p, action) {
       p.station===WORLDS[p.world].hub&&!p.mission,'Invalid orbital checkpoint.');
     check(['flight','repair','resupply','charter'].includes(action.type),'Surface service only. Descend to a local port.');
   }
+  if(validId(enterpriseFields,action.type))return enterpriseOrder(p,action,check,actor);
   if(validId(industryFields,action.type))return industryOrder(p,action,charge,check,adjustRep);
   if(p.version>=2 && fleetOrders.includes(action.type))
     return fleetOrder(p,action,levelOf(p),charge,check);
@@ -515,7 +518,9 @@ function check(ok, message) { if (!ok) throw new Refusal(message); }
 
 // Inputs are generated from newPlayer and prior admitted commands, never
 // from an imported snapshot. Failed commands expose no draft mutations.
-export function transact(player, action) {
+// The journal supplies its captain ID. Stateless desk previews keep that ID
+// once registered and otherwise use a deterministic, non-published owner.
+export function transact(player, action, actor=player.enterprise?.owner??'preview-'+player.seed) {
   try {
     const fleet=player.version>=2;
     const order=fleet&&fleetOrders.includes(action?.type) ||
@@ -525,8 +530,9 @@ export function transact(player, action) {
     const jump=player.version===3&&validId(jumpFields,action?.type);
     const campaign=player.version===3&&validId(campaignFields,action?.type);
     const merchant=player.version===3&&validId(merchantFields,action?.type);
-    check(action && (order||capital||industrial||jump||campaign||merchant||validId(fields, action.type)), 'Unknown command.');
-    const keys = merchant?merchantFields[action.type]:campaign?campaignFields[action.type]:order?['id']:capital?capitalFields[action.type]:
+    const enterprise=player.version===3&&validId(enterpriseFields,action?.type);
+    check(action && (enterprise||order||capital||industrial||jump||campaign||merchant||validId(fields, action.type)), 'Unknown command.');
+    const keys = enterprise?enterpriseFields[action.type]:merchant?merchantFields[action.type]:campaign?campaignFields[action.type]:order?['id']:capital?capitalFields[action.type]:
       industrial?industryFields[action.type]:jump?jumpFields[action.type]:fields[action.type].slice();
     if (action.type === 'flight') {
       if(player.industry&&Object.hasOwn(action,'mining'))keys.push('mining');
@@ -543,7 +549,11 @@ export function transact(player, action) {
       keys.every(key => Object.hasOwn(action, key)), 'Unexpected command fields.');
     if(player.merchant)merchantGuard(player,action,check);
     const draft = structuredClone(player);
-    let text = campaign?campaignOrder(draft,action,check):apply(draft, action);
+    if(draft.enterprise){
+      draft.enterprise.history.length=Math.min(24,draft.enterprise.history.length);
+      draft.enterprise.changes.length=Math.min(24,draft.enterprise.changes.length);
+    }
+    let text = campaign?campaignOrder(draft,action,check):apply(draft,action,actor);
     // Only the existing settlement clock can admit a new merchant day.
     if(player.merchant&&draft.day===player.day+1){
       const summary=merchantAdvance(player,draft,action,check);
@@ -551,7 +561,9 @@ export function transact(player, action) {
     }
     if(draft.merchant&&action.type==='jumpCharter')draft.merchant.jumpRev=player.rev+1;
     if(!campaign&&draft.sovereignty)observeCampaign(player,draft,action);
+    if(draft.enterprise)enterpriseAdvance(player,draft,check);
     draft.rev++;
+    if(draft.enterprise)checkEnterprise(draft,check,actor);
     if(fleet){
       checkFleet(draft,check);
       if(draft.capital)checkCapital(draft,check);

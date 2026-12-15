@@ -21,8 +21,10 @@ from qualify_observatory import (FOLDER as OBSERVATORY,
 
 from qualify_release import (FOLDER as RELEASE, accepted_observatory, release_record,
                              verify_observatory_tools, verify_release_tools)
-from qualify_merchant import (FOLDER as MERCHANT, HISTORY, PACKAGE, REVIEW, accepted_release,
-                              merchant_record)
+from qualify_merchant import (FOLDER as MERCHANT, accepted_release, merchant_record,
+                              verify_merchant_tools)
+from qualify_enterprise import (FOLDER as ENTERPRISE, HISTORY, PACKAGE, REVIEW, accepted_merchant,
+                                enterprise_record)
 
 PREVIOUS = ROOT / "evidence" / "fv-002"
 ARMOURY = ROOT / "evidence" / "fv-003"
@@ -793,7 +795,7 @@ def verify_browser(folder, expected_zip):
 
 def verify(path, extended=False):
     digest = verify_archive(path)
-    sidecar = (MERCHANT / (path.name + ".sha256")).read_text()
+    sidecar = (ENTERPRISE / (path.name + ".sha256")).read_text()
     require(path.name == PACKAGE and
             sidecar == f"{digest}  {path.name}\n", "Reviewed package mismatch")
     with TemporaryDirectory() as folder:
@@ -826,6 +828,8 @@ def verify(path, extended=False):
             reviewed["evidence"] == evidence_manifest(NETWORK), "Orbital Network baseline")
     from qualify_industry import baseline as accepted_fleet, qualification
     from qualify_helm import original, verify_industry_tools, helm_record
+    merchant_zip = accepted_merchant()
+    require(digest != merchant_zip, "Unchanged Merchant Network package")
     release_zip = accepted_release()
     require(digest != release_zip, "Unchanged Generation I package")
     observatory_zip = accepted_observatory()
@@ -851,7 +855,8 @@ def verify(path, extended=False):
     verify_sidebar(old_zip, spectacle_zip, SPECTACLE)
     verify_sidebar(old_zip, observatory_zip, OBSERVATORY)
     verify_sidebar(old_zip, release_zip, RELEASE)
-    verify_sidebar(old_zip, digest, MERCHANT)
+    verify_sidebar(old_zip, merchant_zip, MERCHANT)
+    verify_sidebar(old_zip, digest, ENTERPRISE)
     from verify_capital import verify_capital
     # These groups read immutable evidence and launch independent Bun
     # processes. Join every group before publishing the detached receipt.
@@ -865,7 +870,8 @@ def verify(path, extended=False):
         spectacle = workers.submit(spectacle_record, spectacle_zip, extended, historical=True)
         observatory = workers.submit(observatory_record, observatory_zip, extended, historical=True)
         release = workers.submit(release_record, None, extended)
-        merchant = workers.submit(merchant_record, path, extended)
+        merchant = workers.submit(merchant_record, None, extended)
+        enterprise = workers.submit(enterprise_record, path, extended)
         pilot_check = workers.submit(verify_pilot, current)
         yard = workers.submit(verify_shipyard, current, extended)
         ascension = network.result()
@@ -879,8 +885,9 @@ def verify(path, extended=False):
         verify_spectacle_tools(spectacle.result())
         verify_observatory_tools(observatory.result())
         verify_release_tools(release.result())
-        require(merchant.result() == json.loads((MERCHANT / "qualification.json").read_bytes()),
-                "The Merchant Network qualification or tool binding")
+        verify_merchant_tools(merchant.result())
+        require(enterprise.result() == json.loads((ENTERPRISE / "qualification.json").read_bytes()),
+                "Industrial Empire qualification or tool binding")
         pilot_check.result()
         yard.result()
     newest = digest
@@ -900,8 +907,9 @@ def verify(path, extended=False):
                                  (NETWORK, network_zip), (CAPITAL, capital_zip), (PROSPECTOR, previous_zip),
                                  (HELM, helm_zip), (JUMP, jump_zip), (CAMPAIGN, campaign_zip),
                                  (SPECTACLE, spectacle_zip), (OBSERVATORY, observatory_zip),
-                                 (RELEASE, release_zip), (MERCHANT, newest)):
+                                 (RELEASE, release_zip), (MERCHANT, merchant_zip)):
         verify_browser(folder, expected_zip)
+    verify_browser(ENTERPRISE, newest)
     reports = {}
     for name in ("mission", "regions", "expedition", "benchmark", "combat-benchmark", "warzone-benchmark", "cascade",
                  "audio", "armoury", "sorties", "hostile", "frontier-benchmark", "living", "atmosphere"):
@@ -1080,7 +1088,7 @@ def verify(path, extended=False):
     require(old["sourceSha256"].keys() == obs["sourceSha256"].keys(), "Observatory source coverage")
     for name, expected in obs["sourceSha256"].items():
         require(sha(ROOT / name) == expected, f"Benchmark source changed in {name}")
-    http = json.loads((MERCHANT / "http.json").read_bytes())
+    http = json.loads((ENTERPRISE / "http.json").read_bytes())
     runtime = sorted([ROOT / "index.html", ROOT / "style.css", *ROOT.glob("src/*.js"),
                       *ROOT.glob("vendor/three/*.js")])
     manifest = "".join(f"{sha(p)}  {p.relative_to(ROOT).as_posix()}\n" for p in runtime)
@@ -1107,11 +1115,11 @@ def main():
     if args.receipt:
         require(not git("status", "--porcelain") and git("rev-parse", "HEAD") == commit,
                 "Checkout changed during verification")
-        result = dict(format="free-vector.review.v21", commit=commit, tree=tree, extended=args.extended,
+        result = dict(format="free-vector.review.v22", commit=commit, tree=tree, extended=args.extended,
                       archive=args.zip.name, zipSha256=digest, owner="OWNER VALIDATION REQUIRED",
                       baselineReviewSha256=REVIEW, historySha256=HISTORY,
-                      evidenceSha256=fingerprint(p for p in MERCHANT.rglob("*") if p.is_file()),
-                      evidence=evidence_manifest(MERCHANT))
+                      evidenceSha256=fingerprint(p for p in ENTERPRISE.rglob("*") if p.is_file()),
+                      evidence=evidence_manifest(ENTERPRISE))
         with args.receipt.open("x", encoding="utf-8") as f:
             f.write(json.dumps(result, indent=2, sort_keys=True) + "\n")
     print("PASS  evidence, replay and rebuild match", digest)

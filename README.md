@@ -6,15 +6,15 @@
 
 # Free-Vector
 
-**An offline spaceflight game · v1.1.0 candidate · The Merchant Network**
+**An offline spaceflight game · v1.2.0 candidate · The Industrial Empire**
 
 Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to a freighter, work a seam on Cinder Reach, or take a fighter out with the carrier wing. You can fly from the surface into orbit, follow a trade lane, cross a jump gate and come home with a hold full of frontier goods.
 
-[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v1.1.0.md)
+[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v1.2.0.md)
 
-**Play the candidate offline.** Extract `Free-Vector-v1.1.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
+**Play the candidate offline.** Extract `Free-Vector-v1.2.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
 
-![Cinder Reach and the choices on the v1.1 title screen](evidence/fv-011/menu.jpg)
+![Cinder Reach and the choices on the v1.2 title screen](evidence/fv-012/menu.jpg)
 
 | What do you feel like flying? | Start here |
 | --- | --- |
@@ -22,6 +22,7 @@ Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to
 | Fly one quick sortie | **Instant combat**, **Arcade** or **Story**. Try **The Underworld** for industrial tunnels. |
 | Explore | **Free flight** or **Expeditions**. Follow the chart or fly off the route. |
 | Build a career | **Independent Pilot**. Choose Peaceful and try a [first delivery](docs/PLAYER-GUIDE.md#first-paid-flight). The campaign is optional. |
+| Run a business | **Independent Pilot → Enterprise**. [Lease a works](docs/INDUSTRIAL-EMPIRE.md), refine ore and sell the output. |
 | Follow a shipment | **Independent Pilot → Traders**. Try the [Meridian run](docs/MERCHANT-VOYAGE.md) with a separate review pilot. |
 | Command a heavy ship | **Fleet Academy**. Practise steering and recovery without buying a hull. |
 | Watch a flight | **Showcase**. Ten scenes from planetary sunrise to interstellar transit. |
@@ -29,6 +30,14 @@ Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to
 **Settings → Display** offers Retro, Classic, High and Ultra. Use **Reduce motion and flashes** for a quieter ride. Under **Audio**, lower engine noise independently of the radio or turn off adaptive music. Choose **Observatory** to measure frame times in fourteen fixed flights without spending career credits.
 
 [Display and sound](docs/SPECTACLE.md) · [Controller setup](docs/CONTROLLERS.md) · [Performance and known failures](docs/PERFORMANCE.md) · [Generation I checks](docs/FINAL-QUALIFICATION.md) · [Milestone matrix](docs/GENERATION-I-REPORT.md)
+
+## The Industrial Empire
+
+**Will the next shipment pay for a bigger warehouse?** Start with a 120 CR lease at Courier Deck. Recover real ore, keep enough space for the finished batch and choose whether to sell locally or take the goods into orbit. Through Enterprise you can run six kinds of facility, sign a funded supply agreement and fly alongside your own cargo. An idle factory pays nothing.
+
+![Three registered works beside the original Courier Deck approach](evidence/fv-012/geometry/works-1150.jpg)
+
+[Run your first batch](docs/INDUSTRIAL-EMPIRE.md) · [Escort two dock trusses](docs/INDUSTRIAL-EMPIRE-VOYAGE.md) · [Audit the receipts](docs/INDUSTRIAL-EMPIRE-FOUNDATION.md) · [Resume FV-012](docs/INDUSTRIAL-EMPIRE-CHECKPOINTS.md)
 
 ## The Merchant Network
 

@@ -1,0 +1,14 @@
+{
+  "format": "fv.enterprise.registry.v1",
+  "status": "PASS",
+  "ownership": 1000,
+  "finance": 1000,
+  "migration": 1000,
+  "transitions": 9000,
+  "sources": {
+    "v1": 250,
+    "v2": 250,
+    "v3": 500
+  },
+  "sha256": "8f3b756847e8ef3a021f9645c8526e00436ff1a3fb2532b3382d38253f7cd709"
+}

@@ -3,6 +3,8 @@
 // order. Rebuilding never runs a flight, consults the clock or rolls a die.
 import { newPlayer, transact } from './career.js';
 
+import {enterpriseReceipt} from './enterprise-registry.js';
+
 export const SLOT='fv.independent.v1';
 export const MAX_BYTES=2_000_000, MAX_ENTRIES=6000;
 // Leave space for scheduled freight and the arrival receipt, even if
@@ -22,9 +24,10 @@ function command(action){
   return Object.fromEntries(Object.entries(structuredClone(action)).sort(([a],[b])=>a<b?-1:a>b?1:0));
 }
 function execute(log,action){
-  const {player,ok,text}=transact(log.player,action);
+  const {player,ok,text}=transact(log.player,action,log.id);
   if(!ok)throw Error(text);
   const receipt={id:log.id+'/'+player.rev,action,text,delta:player.credits-log.player.credits};
+  if(player.enterprise)receipt.enterprise=enterpriseReceipt(player);
   return {player,receipt};
 }
 export function restoreLog(raw){

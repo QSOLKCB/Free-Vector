@@ -1,5 +1,9 @@
 # The Prospector · independent pilot guide
 
+## Private processing and storage in v1.2.0
+
+The original public works and mining rules below still operate. The optional [Enterprise register](INDUSTRIAL-EMPIRE.md) adds private production near these same service gates. Move industrial lots from your personal hold through Warehouse. A paid shift advances both public and private work. It leaves the market day where it was. A new public order after registration can be interrupted from Enterprise → Accounts. Its inputs stay at the original works for collection. [All eight recipes and fees](INDUSTRIAL-EMPIRE-FOUNDATION.md#transformation-contract) are shared.
+
 A new captain can mine without a Story mission, fleet purchase or flight contract. The **400 CR field cutter** fits the opening Kestrel. It includes a scanner and a manual tractor. A drone is optional.
 
 ![Cutting the exposed face of Knifepoint vein 9](../evidence/fv-006d/voyage/orbital-cut.jpg)

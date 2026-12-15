@@ -53,7 +53,7 @@ def inventory(folder):
     for path in folder.rglob('*'):
         rel = path.relative_to(folder)
         require(not path.is_symlink(), f'symbolic link in evidence {rel}')
-        if rel.parts[0] not in {'fv-010', 'fv-011'} and path.is_file():
+        if rel.parts[0] not in {'fv-010', 'fv-011', 'fv-012'} and path.is_file():
             files[rel] = sha256(path.read_bytes()).hexdigest()
     digest = fingerprint(files)
     match = [label for label, ref in OBSERVATORY.items() if ref['history'] == digest]

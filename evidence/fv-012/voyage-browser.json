@@ -1,0 +1,162 @@
+{
+  "accounts": {
+    "ALL COSTS": "3,251 cr",
+    "IN ESCROW": "0 cr",
+    "NET AFTER ASSET TRADES": "-727 cr",
+    "OPERATING BALANCE": "2,513 cr",
+    "OPERATING RESULT": "1,613 cr",
+    "REVENUE": "2,524 cr",
+    "RUNNING COSTS": "911 cr"
+  },
+  "allPlayerFieldsEqual": true,
+  "arrival": {
+    "action": {
+      "ammo": [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "guard": {
+        "entry": [
+          537,
+          17640,
+          23500,
+          -54200
+        ],
+        "exit": [
+          1467,
+          11440,
+          23500,
+          -54200
+        ],
+        "shipment": "merchant:v1/49619/400/cinderEast/cinderWest/truss"
+      },
+      "hp": 100,
+      "kills": 0,
+      "lost": false,
+      "outpost": "cinderWest",
+      "proof": null,
+      "ticks": 1958,
+      "to": "cinderWest",
+      "type": "flight"
+    },
+    "delta": 1150,
+    "enterprise": {
+      "funds": 2753,
+      "postings": [
+        {
+          "category": "contracts",
+          "delta": 2524,
+          "ref": "merchant:v1/49619/400/cinderEast/cinderWest/truss",
+          "rev": 402,
+          "station": null
+        }
+      ],
+      "shipments": [
+        {
+          "carrier": "carrier:v1/packet/merchant:v1/49619/400/cinderEast/cinderWest/truss",
+          "day": 100,
+          "delivered": 2,
+          "departure": 400,
+          "fee": 0,
+          "from": "cinderEast",
+          "good": "truss",
+          "id": "merchant:v1/49619/400/cinderEast/cinderWest/truss",
+          "kind": "sale",
+          "lost": 0,
+          "paid": 2524,
+          "parent": "supply:v1/49619/398/workshop/cinderEast/sale/truss/2/-",
+          "qty": 2,
+          "receipt": 402,
+          "recovered": 0,
+          "refund": 0,
+          "returned": 0,
+          "salvage": 0,
+          "stockAfter": 2,
+          "stockBefore": 0,
+          "to": "cinderWest",
+          "transport": 75
+        }
+      ]
+    },
+    "id": "9e03231d327cff9a1ec8d74103d8c801/402",
+    "text": "Docked at Meridian Exchange. Assignment delivered \u00b7 +1150 cr. Convoy delivered 2 Dock truss."
+  },
+  "bookedSha256": "4598254f2302697464937c39dec8798be6607ee50ae3331e36036e07ca558ff3",
+  "bun": "1.4.5",
+  "chromium": "151.0.7922.34",
+  "cleanRestores": [
+    {
+      "bytes": 125497,
+      "rev": 400,
+      "sha256": "358d52b6b756fe69943734f16220bd6df5a5b9af33fcbf5cac1fead2374f0f03"
+    },
+    {
+      "bytes": 131957,
+      "rev": 403,
+      "sha256": "f12109c5c376c712ff9ce0692bc8cbcdc6bc4d14861d04b888426b6bb35f5893"
+    }
+  ],
+  "comparison": "Compare every player field with the reference. Interactive flight timing can differ.",
+  "errors": [],
+  "exportRestoredByteForByte": true,
+  "inputs": "Keyboard W + left Shift from launch, Peaceful, no steering. Menus via Playwright.",
+  "interactiveSha256": "f12109c5c376c712ff9ce0692bc8cbcdc6bc4d14861d04b888426b6bb35f5893",
+  "offline": true,
+  "playerSha256": "d19900dc7ac6e6189dd25c06998ab7d8e4ce813d1b72ad78eb0643116d2c78e6",
+  "playwright": "1.62.0",
+  "python": "3.12.16",
+  "reference": {
+    "400": "358d52b6b756fe69943734f16220bd6df5a5b9af33fcbf5cac1fead2374f0f03",
+    "401": "4598254f2302697464937c39dec8798be6607ee50ae3331e36036e07ca558ff3",
+    "403": "9f6874c2cbd5b5a579ba7b38aa872f04092e338415a2f811bee5ac7cfd8111f2"
+  },
+  "runtimeSha256": "5c65450c51c707739ca215f26f80ef1486df6bfce598340d71d1e313a2bd9c4f",
+  "scope": "Software Chromium, Retro, two clean profiles. No hardware or human qualification.",
+  "scriptSha256": "80dd6f9c15bd9c9186ee00d3519fd42f0d81da30baf3f329ec95cfd2e9efdedb",
+  "serial": "works:v1/9e03231d327cff9a1ec8d74103d8c801/refinery/cinderEast",
+  "sidecarMatched": true,
+  "sourceCommit": "a7bd7d60beab73460d2049fb28c14c87607b2cac",
+  "sourceTree": "78f0c1f6e91dc5ab9ec666b564aaff7dba781bb8",
+  "status": "PASS",
+  "unexpectedRequests": [],
+  "upgrade": {
+    "action": {
+      "id": "refinery/cinderEast",
+      "module": "storage",
+      "type": "upgradeWorks"
+    },
+    "delta": 0,
+    "enterprise": {
+      "funds": 2513,
+      "postings": [
+        {
+          "category": "upgrades",
+          "delta": -240,
+          "ref": "refinery/cinderEast",
+          "rev": 403,
+          "station": "cinderEast"
+        }
+      ]
+    },
+    "id": "9e03231d327cff9a1ec8d74103d8c801/403",
+    "text": "refinery/cinderEast \u00b7 Storage expansion \u00b7 +12 lots \u00b7 240 cr."
+  },
+  "viewport": {
+    "height": 486,
+    "width": 864
+  },
+  "voyageSha256": "7fca0291a3315d53b79fefcff004aae148bb106e7148e4dedb8ee2fc05a46e34",
+  "zipSha256": "bfe25fb7b1db9893a25c7bada1d9905b14c2762d1a7ed1a2a2992bd979c9ad86"
+}

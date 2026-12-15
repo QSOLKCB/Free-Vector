@@ -1,5 +1,9 @@
 # Free-Vector · Pilot’s guide
 
+## Optional industrial career
+
+A first Kestrel can afford the 400 CR field cutter and a 120 CR processing lease at Courier Deck. With the network, Industry and Traders charters open, confirm **Enterprise**. Review shelf space, deposit credits in Accounts and use Warehouse to land your ore. [Run the first batch](INDUSTRIAL-EMPIRE.md) or [try an escorted delivery](INDUSTRIAL-EMPIRE-VOYAGE.md). Leave Enterprise unsigned to keep your earlier career rules.
+
 Extract the whole ZIP and open **Free-Vector/index.html** in a desktop browser with WebGL 2. You can fly offline. Click or press a key to start the sound.
 
 **For your first flight**, choose **Training academy → Take off**. Follow the amber arrow to five orange drones. Each takes three hits. The first click can capture the mouse, so click again and hold to fire. For a quiet flight without a timer, choose **Free flight → Peaceful**.

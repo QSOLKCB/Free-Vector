@@ -1,5 +1,6 @@
 import { merchantTraffic } from './merchant-traffic.js';
 import { COMMODITIES } from './network.js';
+import { MATERIALS } from './industry.js';
 import { prospectHud } from './prospect-hud.js';
 import { directedLane } from './orbital-layout.js';
 import { WORLDS } from './worlds.js';
@@ -391,7 +392,7 @@ export function instruments(canvas) {
       t.watch?(g.career.guard?'Stay in lane':'Boost straight through both rings')+' · '+(t.remaining/HZ).toFixed(1)+' s':
       risk?'Route hazard · unprotected':t.phase+' · '+range(new Vector3(...g.pos).distanceTo(new Vector3(...t.pos)));
     box(x-246,117,492,64);
-    text(('Merchant  '+t.qty+' × '+COMMODITIES[t.good].name+'  →  '+t.destination).toUpperCase(),x,131,14,tint,'center',468);
+    text(('Merchant  '+t.qty+' × '+(COMMODITIES[t.good]??MATERIALS[t.good]).name+'  →  '+t.destination).toUpperCase(),x,131,14,tint,'center',468);
     text(guidance.toUpperCase(),x,150,13,white,'center',464);
     text(t.id,x,169,12,ice,'center',464);
     if(opts.markers===false)return;
@@ -402,7 +403,7 @@ export function instruments(canvas) {
       if(u<96||u>w-96||v<192||v>h-130||Math.hypot(u-x,v-y)<51)continue;
       const colour=row.phase==='lost'?hostileColor:pickupColor;
       trafficGlyph(path,u,v,8,false);
-      text((row.phase==='lost'?'LOSS  ':'BONDED  ')+row.qty+' × '+COMMODITIES[row.good].name,u,v-22,13,colour,'center',180);
+      text((row.phase==='lost'?'LOSS  ':'BONDED  ')+row.qty+' × '+(COMMODITIES[row.good]??MATERIALS[row.good]).name,u,v-22,13,colour,'center',180);
     }
   }
 
