@@ -1,5 +1,45 @@
 # Independent Pilot • Surface and orbital markets
 
+## Merchant Network · follow one lot
+
+The optional **Traders** charter extends a v3 career after the Orbital Network opens. At Sawtooth Yards with eight Machine Parts and an empty Meridian Exchange, dispatch two first. The supplier now has six, the packet has two and Meridian has yet to receive any. The board offers at most six more. A full-size booking removes these from Sawtooth and reserves the price plus your 1,170 CR fee from Meridian. [Fly both receipts](MERCHANT-VOYAGE.md) and compare the stock transitions 0 → 2 → 8.
+
+### Clock and supply
+
+A successful regular, capital or jump flight settlement advances the commercial day once. Wall time, departure, charts, paid carrier relocation, industrial shifts and cancellations leave that clock alone. The original market, industrial and jump clocks retain their own rules. The extra settlement runs inside the same journal transaction, after the existing daily updates. Earlier consumption can change opening stock before your delivery.
+
+- Each of seven Reach worlds has a yard and an exchange. Each direction targets eight units of the partner's requested import. Subtract current stock and committed incoming lots, floor the remainder at zero, then cap an automatic packet at two units, available stock and affordable whole units at catalogue price. One departure per direction can be live. A pilot may dispatch it early at the source. The established market pricing rules still determine bids.
+- The buyer escrows value at departure. Cargo goes into transit immediately. On the next commercial day the scheduler closes inbound depot lifts, then local packets, then the pilot booking. It can dispatch the next packets and schedule the next depot lifts. When the depot has at most three lots, a designated producing surface port can send up to two from real surplus above twelve. The depot must be able to pay. The supplier selection prefers the same world. Lifts are off-screen and have no physical escort. Selling to an empty depot can restart trade.
+- The existing Atlas ledger owns up to four funded interstellar consignments. The Traders desk reads its receipts before the next cycle. A Longhaul uses Reach–Lyra and a regular Titan uses Lyra–Veil. Wreckage, campaign craft, player cargo, works shipments and passing traffic keep their own authorities. See [the physical handoff](ORBITAL-TRAFFIC.md#bonded-shipments).
+
+### Who accepts the risk?
+
+Offers are keyed to captain, revision, route, work and good. The listed destination faction issues the order. The buyer reserves the full sum at booking. An unaffordable offer cannot be booked. Fly a regular ship with no conflicting assignment. Your available hold determines freight size. Repair and resupply remain available. The next completed leg closes the booking, or cancel it at the source without advancing time.
+
+| Work | What travels | Pilot payment on success |
+| --- | --- | --- |
+| Emergency supply | Sealed lots against a shortage of at least five | 180 + 165 CR per lot |
+| Priority freight | Sealed lots for smaller shortages | 180 + 110 CR per lot |
+| Convoy escort | Two formation crossings for the specified packet and docking at the buyer | 480 CR, or 1,150 CR on an emergency watch |
+| Recovery | A stranded lot held at the source, subject to remaining demand | 390 + 90 CR per lot |
+| Refinery supply | Up to six held units against the receiving works' real demand | Quoted material price times units, plus 260 CR |
+| Long-distance freight | Atlas contracts and routes | Existing [Atlas terms](JUMP-GATE.md) |
+
+On west depot departures a mechanical incident is due when elapsed charter days modulo three equal one. On east departures it is due at remainder three modulo four. This risk is disclosed and works in Peaceful. Formation through both swept rings before tick 1,516 can prevent it. A watch returning to the source can save the packet but earns no fee. Observation alone cannot protect a shipment. A due failure wins over arrival. It refunds the buyer, pays no supplier and writes off the cargo except for one possible stranded unit from a two-unit load. Only one pending or assigned recovery per direction is allowed. A later recovery has its own escrow and links to the original consignment.
+
+### Reconcile a commercial day
+
+For the local charter, including lifts and pilot freight, the cumulative counters obey
+
+```text
+loaded = packets + lifts + sealed lots + stranded + delivered + returned + lost
+reserved credits = open escrow + supplier payments + pilot fees + refunds
+```
+
+Recovery moves an existing stranded unit into sealed custody. Recovered units are a subset of delivered units. An escort carries zero separate units. Refinery inputs remain in the industrial hold until delivered to the buyer's works stock. A cancelled freight booking restores the supplier, a cancelled recovery restores its cache and a cancelled supply pledge unlocks the material. Each refunds escrow. The jump accounts remain separate. The latest 33 statements fit one maximum day of 14 packets, 14 lifts, four Atlas consignments and one booking. Earlier events remain in the replayable journal.
+
+[Implementation](../src/merchant.js) · [Independent checks](../scripts/merchant-corpus.js) · [Limits and prior research](GENERATION-II-FOUNDATION.md)
+
 ## The investigation trust
 
 A single optional case has a declared endowment of 12,000 cr. Basic grants across all eighteen operations total 6,585 cr. An admitted supporting record can add 15 cr once per operation. A trusted counterparty can contribute a 25 cr supplement through the same finite account. The player receives exactly the amount deducted from that account. Mandates pay nothing. Restrictions on sponsorship expire after three recovered operations. They do not freeze independent trade.

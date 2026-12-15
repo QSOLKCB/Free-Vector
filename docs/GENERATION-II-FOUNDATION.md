@@ -45,6 +45,10 @@ Start with Cinder Reach's two chartered orbital markets. Meridian Exchange produ
 
 Qualify that pair before extending the design to Iskra, Vesper, Aurelia, Pelagos, Brimstone and Noctis. The [orbital catalogue](../src/orbital-economy.js) identifies the partner and requested import for each market. Retain the four funded jump routes, with Hull Alloys from Reach to Lyra, Fuel Cells from Lyra to either neighbour and Quantum Circuits from Veil to Lyra. A current quote can change before the pilot arrives.
 
+### FV-011 implementation result
+
+The [custody study](../evidence/fv-011/merchant-corpus.json) and [physical replay](../evidence/fv-011/merchant-actors.json) exercise the pilot route, then all fourteen directed orbital routes and all four funded gate directions. Each materialised carrier derives its position from the departure and admitted tick. Regional lifts remain scheduled, and commercial custody never depends on a mesh existing. [Settlement rules](ECONOMY.md) distinguish source inventory, escrow, a reported incident, recovery and the next departure.
+
 ## Which clock owns a delivery?
 
 The inspected code below is pinned to the merged game. A commercial day starts on one committed flight settlement. Browsing markets, paying for a planetary carrier transfer, changing cameras, pausing or reopening a pilot months later cannot advance it.

@@ -23,6 +23,12 @@ This is the exact revision 409 checkpoint from [The Grand Voyage](GRAND-VOYAGE.m
 6. Under **Industry → Works** start one Vacuum steel batch, advance one paid industrial shift and collect it. Buy one Hull Alloys lot at **Market**. In **Atlas** select **Lyra**, **Direct to berth**, **Auto** and **Peaceful**. Launch and centre controls until you dock.
 7. At Spindle Refinery use **Atlas → Exchange** to sell one alloy under **Trade goods** and one steel under **Industrial lots**. Export the career and import it into another fresh profile. The reference pilot keeps the same Excavator, two iron, one steel and 207,301 CR.
 
+## The same shortage with a different pilot
+
+The browser comparison uses the earlier public Kestrel pilot at day 5 with 19,438 CR. That captain cancels, rebooks, docks and restores the day 6 balance of 20,608 CR. The following images show that isolated browser flight. The Excavator reference below has a different journal and the same delivery split.
+
+[Shortage](../evidence/fv-011/desk/shortage.jpg) · [Convoy](../evidence/fv-011/desk/convoys.jpg) · [Regional quotes](../evidence/fv-011/desk/quotes.jpg) · [Two receipts](../evidence/fv-011/desk/receipts.jpg)
+
 ## Recorded transactions
 
 The [recording](../evidence/fv-011/merchant-voyage.json) covers three flights at 120 Hz, 9,964 ticks in total, approximately 83.03 seconds of simulated flight. Port decisions take no simulated flight ticks. This run measures neither human playtime nor delivered frame rate.

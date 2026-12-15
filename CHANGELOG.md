@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 candidate · FV-011 — The Merchant Network
+
+- Compare regional quotes, inspect shortages, dispatch real stock and see balances change on the Traders desk.
+- Carry sealed freight, protect a named packet, recover stranded goods or commit minerals to a refinery order. Each booking reserves buyer funds.
+- Follow the same manifest through local lanes and the existing funded gate network. Keep the original pilot journal through the optional charter boundary.
+- See [playtest instructions](docs/MERCHANT-VOYAGE.md), [scope and limits](RELEASE-NOTES-v1.1.0.md) and [measurement notes](docs/PERFORMANCE.md).
+
 ## v1.0.0 release candidate · FV-010 — The Free Vector
 
 - Open an optional **First flight guide** in Training or at pause. It uses the pilot’s remapped keys and explains a first trade, backups, industry, ships and gates.

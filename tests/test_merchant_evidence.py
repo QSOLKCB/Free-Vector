@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from merchant_inputs import MERCHANT_MODULES, MERCHANT_TOOLS
 from qualify_merchant import (BASELINE, FOLDER, PRIOR, ROOT, accepted_release, check_browser, check_decision,
-                              check_histories, check_voyage, read, sha)
+                              check_cost, check_histories, check_voyage, read, sha)
 from qualify_release import verify_release_tools
 
 
@@ -86,3 +86,17 @@ class MerchantEvidence(unittest.TestCase):
         data['legs']['delivery']['premature'] = True
         with self.assertRaisesRegex(ValueError,'crossing'):
             check_browser(data,*expected)
+
+    def test_projection_cost_rejects_missing_or_divergent_replays(self):
+        source = read(FOLDER,'merchant-cost')
+        check_cost(source)
+        for field,value in [('ticks',1912), ('mode','ordinary'), ('peak',0), ('settled','0'*64),
+                            ('receipt','1'*64), ('totalMs',float('inf')), ('settlementMs',1000)]:
+            record = deepcopy(source)
+            for t in record['trials']:
+                if t['mode'] == 'visible':
+                    t[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                check_cost(record)
+        with self.assertRaises(ValueError):
+            check_cost(dict(source,trials=source['trials'][:-1]))

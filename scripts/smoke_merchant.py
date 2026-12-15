@@ -30,6 +30,22 @@ def layout(page):
 
 
 def fly(page, args, report):
+    def photograph(name):
+        if args.screens is None:
+            return
+        args.screens.mkdir(parents=True,exist_ok=True)
+        # Take an additional desk view at desktop scale. Restore the small
+        # flight viewport before exercising the rest of the controls.
+        page.set_viewport_size(dict(width=1440,height=900))
+        try:
+            layout(page)
+            data = page.screenshot(type='jpeg',quality=93)
+            (args.screens/(name+'.jpg')).write_bytes(data)
+            report['screenshots'][name] = dict(width=1440,height=900,sha256=sha256(data).hexdigest())
+        finally:
+            page.set_viewport_size(report['viewport'])
+        layout(page)
+
     source = (ROOT/'evidence/fv-006b/voyage/traded.json').read_bytes()
     require(sha256(source).hexdigest() == SOURCE, 'Changed starting pilot')
     report['source'] = SOURCE
@@ -52,10 +68,12 @@ def fly(page, args, report):
     require(page.locator('.mn-sites article').count() == 3 and 'Veil' in page.text_content('.mn-sites'),
             'Missing system comparison')
     layout(page)
+    photograph('quotes')
     for view in ('works', 'history', 'board'):
         enter(page, '#port-mn-'+view)
         layout(page)
     require(journal(page).encode() == old, 'Preview changed the pilot')
+    photograph('shortage')
     page.click('#port-mn-dispatch')
     accept_order(page, 'Dispatch')
     dispatched = pilot.record('dispatch', old)
@@ -64,6 +82,7 @@ def fly(page, args, report):
     enter(page, '#port-mn-convoys')
     require(shipment['id'] in page.inner_text('.mn'), 'Carrier missing from manifest')
     layout(page)
+    photograph('convoys')
     enter(page, '#port-mn-board')
     report['checks'].append('comparison')
 
@@ -104,6 +123,7 @@ def fly(page, args, report):
     enter(page, '#port-mn-history')
     layout(page)
     require(all(ref['id'] in page.inner_text('.mn') for ref in (job, shipment)), 'Missing receipt')
+    photograph('receipts')
     report['settled']=[receipts[x['id']] for x in (shipment, job)]
     require(export(page)==delivered, 'Active export mismatch')
     with page.expect_download() as download:
@@ -119,6 +139,7 @@ def main():
     parser.add_argument('zip', type=Path)
     parser.add_argument('--chromium', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--screens', type=Path, help='Optional additional 1440×900 Traders captures')
     args=parser.parse_args()
     output=args.out
     output.parent.mkdir(parents=True,exist_ok=True)

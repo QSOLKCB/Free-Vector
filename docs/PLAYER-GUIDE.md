@@ -34,6 +34,18 @@ For independent exploration, leave the next job unbooked. Choose **First bearing
 
 **Outfitter** lets you fit or store equipment. In **Shipyard**, check the dealer, rank, capacity and cost. Look for the Swift at Meridian. **Trade in** exchanges the old hull and requires a compatible load. **Keep both** parks the old ship here with its fittings and ammunition. Visit that port to board it again. [Dealer and equipment guide](SHIPYARD.md)
 
+## Run a merchant route
+
+**Try it without touching your main pilot.** The [Meridian run](MERCHANT-VOYAGE.md) starts with a public pilot and takes you from a shortage in Reach to the refinery in Lyra. Use a new browser profile. On your own captain, start with **Logbook → Export save**, then join the Orbital Network. **Traders → Join merchants** permanently extends that captain. It costs nothing. Ordinary trade, exploration and the campaign stay available if you skip it.
+
+1. **Choose the work.** Dock a regular ship at an exchange or yard in Reach. **Traders → Freight** shows what the partner needs after inbound orders. You book at your actual berth. Plotting a different lane just sets a bearing. A trader with a large empty hold can carry the entire shortfall. A miner with material in the hold can book a refinery supply order instead.
+2. **Follow the goods.** Dispatch a packet if stock, demand and buyer funds allow. This order carries no pilot fee. **Convoys** lists its ID, carrier, cargo and due day. The named ship in flight is the same consignment. Passing patrols and ordinary scheduled traffic have separate jobs.
+3. **Book one assignment.** Freight occupies sealed space. A refinery order locks your own material. For a watch, book the named escort, hold **W + Left Shift** from launch and fly straight through both rings within 1 km of your packet. Clear the second ring within 12.625 simulation seconds and dock at the buyer. In Peaceful there are no raiders, but a marked packet still needs help to avoid a breakdown.
+4. **Check the result.** Look in **Receipts** for the stock change and fee or refund. If an incident stranded a lot, return to the original depot and look for recovery work. A written-off lot is gone for good. To change plans choose **Cancel booking** at the source. Closing a flight restores your last dock and keeps the order open.
+5. **Go farther.** **Compare** shows today's local and frontier quotes. Treat the gross margin as an estimate. Another delivery or a day of consumption can change the bid. Use **Supply** for works inputs, and the Atlas for long-distance contracts and route costs. Only the Reach–Lyra gate pair admits heavy vessels.
+
+Use the same tab and confirm controls as other port desks. Back out of a confirmation to keep the current order. Chart selection, pause and ordinary browsing never advance the commercial day.
+
 ## Keep your pilot
 
 **Confirmed port orders save immediately. Dock to save a flight.** Discarding an unfinished flight returns you to the last saved berth. A booked job stays booked. Cancelling the contract is a separate decision.

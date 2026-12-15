@@ -6,15 +6,15 @@
 
 # Free-Vector
 
-**An offline spaceflight game · v1.0.0 release candidate**
+**An offline spaceflight game · v1.1.0 candidate · The Merchant Network**
 
 Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to a freighter, work a seam on Cinder Reach, or take a fighter out with the carrier wing. You can fly from the surface into orbit, follow a trade lane, cross a jump gate and come home with a hold full of frontier goods.
 
-[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v1.0.0.md)
+[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v1.1.0.md)
 
-**Play the candidate offline.** Extract `Free-Vector-v1.0.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
+**Play the candidate offline.** Extract `Free-Vector-v1.1.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
 
-![Cinder Reach and the choices on the v1 title screen](evidence/fv-010/menu.jpg)
+![Cinder Reach and the choices on the v1.1 title screen](evidence/fv-011/menu.jpg)
 
 | What do you feel like flying? | Start here |
 | --- | --- |
@@ -22,12 +22,23 @@ Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to
 | Fly one quick sortie | **Instant combat**, **Arcade** or **Story**. Try **The Underworld** for industrial tunnels. |
 | Explore | **Free flight** or **Expeditions**. Follow the chart or fly off the route. |
 | Build a career | **Independent Pilot**. Choose Peaceful and try a [first delivery](docs/PLAYER-GUIDE.md#first-paid-flight). The campaign is optional. |
+| Follow a shipment | **Independent Pilot → Traders**. Try the [Meridian run](docs/MERCHANT-VOYAGE.md) with a separate review pilot. |
 | Command a heavy ship | **Fleet Academy**. Practise steering and recovery without buying a hull. |
 | Watch a flight | **Showcase**. Ten scenes from planetary sunrise to interstellar transit. |
 
 **Settings → Display** offers Retro, Classic, High and Ultra. Use **Reduce motion and flashes** for a quieter ride. Under **Audio**, lower engine noise independently of the radio or turn off adaptive music. Choose **Observatory** to measure frame times in fourteen fixed flights without spending career credits.
 
-[Display and sound](docs/SPECTACLE.md) · [Controller setup](docs/CONTROLLERS.md) · [Performance and known failures](docs/PERFORMANCE.md) · [Final checks](docs/FINAL-QUALIFICATION.md) · [Milestone matrix](docs/GENERATION-I-REPORT.md)
+[Display and sound](docs/SPECTACLE.md) · [Controller setup](docs/CONTROLLERS.md) · [Performance and known failures](docs/PERFORMANCE.md) · [Generation I checks](docs/FINAL-QUALIFICATION.md) · [Milestone matrix](docs/GENERATION-I-REPORT.md)
+
+## The Merchant Network
+
+**Meridian needs eight machine parts. How many will you carry?** Dispatch a packet from Sawtooth Yards, load six sealed lots and accompany the other two through the rings. Dock and compare the two delivery slips with the receiving market. On the return run, a disabled hauler can leave part of a shipment stranded. Fly its watch or pick up a recovery contract.
+
+Back up in **Logbook** first. Join the Orbital Network, then choose **Traders → Join merchants**. You can leave the charter unsigned and keep flying under Generation I rules. The commercial day advances when you complete a flight. You can set the game aside for months and return to exactly the same shortage.
+
+![A Kestrel pilot at Meridian Exchange can see which carrier supplied each of eight parts](evidence/fv-011/desk/receipts.jpg)
+
+[Fly the recorded voyage](docs/MERCHANT-VOYAGE.md) · [Follow the accounts](docs/ECONOMY.md) · [Recover a pre-charter pilot](docs/CAREER-COMPATIBILITY.md) · [Generation II audit](docs/GENERATION-II-FOUNDATION.md)
 
 ## Corporate Sovereignty
 

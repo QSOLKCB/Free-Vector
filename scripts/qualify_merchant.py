@@ -3,11 +3,14 @@
 """Bind the optional merchant charter, sealed v1.0.0 history and v1.1.0 package."""
 import argparse
 import json
+from math import isclose, isfinite
 from pathlib import Path
+from statistics import median
 import re
 import subprocess
 
-from observatory_contract import BASELINE
+from observatory import verify as verify_performance
+from observatory_contract import BASELINE, schedule
 from package_offline import ROOT
 from qualify_release import (FOLDER as PRIOR, HISTORY as PRIOR_HISTORY, MEASURED,
                              PACKAGE as PRIOR_PACKAGE, REVIEW as PRIOR_REVIEW,
@@ -23,6 +26,18 @@ REVIEW = '9f3bf795369ac4ada53e2dd6254a4b8aa026e3ef8ce417cf95175fba94f84827'
 REPRODUCTION = '4a4f0080fe71e93c9c84eab40e92befcab0fe8aeda0064dae4eaeadfd8dfca6a'
 HISTORY = '245561ab8d40f9210665e2f3dffa2a60c97fd62bde328fabf15b9fcb7f4158bc'
 DECISION = 'a0e2e24a91de9aee2d842b3c18d8b70138c30006f47ddee055906c6cc470b6c3'
+PREFLIGHT = dict(commit='6c47b365e21dc25049d2f102741707d3fe1890bd', tree='0cc6c28423a6de4092572bb683e8768e061d67ec',
+             zipSha256='ae8887c198bfa894282b577a1e810a38a18e99b28381d9314bf96657dcb276ed',
+             runtimeSource='c41239cd95bc3f570286c3ab1fa6c56fdeab77ff1f72a4caf1ef6bec00993ebd',
+             development=False)
+FIRST_CPU = '09a1e5404aa8ce84d547860a6db7c9971fb8054f1b6f384547ed0ed34a481f06'
+FIRST_MANIFEST = '244a6dc20e553f333a50aaefc5361f174b0f953929a9ba59ecfd25ff00a167bd'
+TIMED = dict(commit='a47d2f2c0833968323d10cfc0d89c5f5f118fe78', tree='bf3be078cea0883f69ff633237c879066d507957',
+             zipSha256='41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7',
+             runtimeSource='e992f52931168d56f96353b47d904f9a20bbad499f6e128f8c891bf917413581',
+             development=False)
+CPU = '4ee3b5c0d1ecf78aab14c44247bbb4ba3275631c32c06996f17d13c6cbfc94dc'
+PERFORMANCE = '0098728fb0568ec1c850cea0d482b5c77b29e8bee3384511b354900efd1f6636'
 CORPORA = ('merchant-corpus', 'merchant-actors', 'merchant-migrations', 'merchant-voyage')
 
 
@@ -201,6 +216,67 @@ def check_browser(record, digest, index):
           'offline commercial crossing or inventory')
 
 
+def check_cost(record):
+    phases = ('ordinary', 'unloaded', 'visible')
+    trials = record['trials']
+    check(record['format'] == 'fv.merchant.cost.v1' and record['hz'] == 120
+          and record['reference'] == 'station' and record['seed'] == 49619
+          and record['input'] == dict(throttle=1, boost=True) and record['bun'] == '1.4.5'
+          and record['density'] == 'peaceful'
+          and [t['mode'] for t in trials] == [phases[(i+j)%3] for i in range(3) for j in range(3)],
+          'merchant cost protocol')
+    fields = ('totalMs', 'projectionMs', 'simulationMs', 'settlementMs')
+    for t in trials:
+        check(t['ticks'] == 1911 and t['samples'] == 956
+              and t['peak'] == (2 if t['mode'] == 'visible' else 0)
+              and all(isfinite(t[k]) and t[k] >= 0 for k in fields)
+              and isclose(t['totalMs'], t['projectionMs'] + t['simulationMs'])
+              and valid_hash(t['receipt']) and valid_hash(t['settled']), 'merchant cost trial')
+    check(len({t['receipt'] for t in trials}) == 1
+          and len({t['settled'] for t in trials if t['mode'] != 'ordinary'}) == 1
+          and len({t['settled'] for t in trials}) == 2, 'merchant timing replay')
+    check(record['medians'] == {m:{k:median(t[k] for t in trials if t['mode'] == m)
+                                   for k in fields} for m in phases}, 'merchant timing medians')
+
+
+def preflight():
+    # Reconstruct the earlier observations solely against their recorded
+    # source and package identities. Never substitute the corrected archive.
+    from observatory import dashboard, manifest as lab_manifest, reports, result_path
+    from observatory_contract import encode, load, RELEASE
+    prior = FOLDER/'preflight'
+    directory = prior/'performance'
+    check(sha(prior/'merchant-cost.json') == FIRST_CPU
+          and sha(directory/'SHA256SUMS') == FIRST_MANIFEST
+          and (directory/'SHA256SUMS').read_bytes() == lab_manifest(directory),
+          'preflight seal')
+    check_cost(read(prior, 'merchant-cost'))
+    run = load(directory/'run.json')
+    check(run['source'] == PREFLIGHT and run['complete'] and run['host']['mode'] == 'swiftshader'
+          and run['jobs'] == schedule(argparse.Namespace(suite='compare', repetitions=3))
+          and all(load(directory/result_path(i))['capture'] == 'PASS' for i in range(len(run['jobs']))),
+          'preflight comparison source or schedule')
+    outputs = reports(directory, run)
+    check(all((directory/RELEASE.filenames[k]).read_bytes() == encode(v) for k,v in outputs.items())
+          and (directory/'dashboard.html').read_bytes() == dashboard(outputs), 'preflight reports')
+    audit_record = read(prior, 'audit')
+    check(audit_record['zipSha256'] == PREFLIGHT['zipSha256']
+          and audit_record['runtimeSource'] == PREFLIGHT['runtimeSource'], 'preflight audit')
+    check_browser(read(prior,'merchant-browser'), PREFLIGHT['zipSha256'],
+                  audit_record['members']['Free-Vector/index.html'])
+
+
+def check_measurements(path, digest, runtime):
+    preflight()
+    check(digest == TIMED['zipSha256'] and runtime == TIMED['runtimeSource']
+          and sha(FOLDER/'merchant-cost.json') == CPU, 'merchant timing source')
+    check_cost(read(FOLDER, 'merchant-cost'))
+    run = verify_performance(FOLDER/'performance', path, PERFORMANCE, pinned=TIMED)
+    expected = schedule(argparse.Namespace(suite='reference', repetitions=3))
+    check(run['jobs'] == expected and run['host']['mode'] == 'swiftshader',
+          'incomplete merchant comparison or different renderer')
+
+
 def merchant_record(path, extended=False):
     receipt = audit(path)
     digest = receipt['zipSha256']
@@ -209,6 +285,7 @@ def merchant_record(path, extended=False):
           and runtime == receipt['runtimeSource'] and runtime != MEASURED['runtimeSource']
           and (FOLDER/(PACKAGE+'.sha256')).read_bytes() == f'{digest}  {PACKAGE}\n'.encode(),
           'merchant package or audit')
+    check_measurements(path, digest, runtime)
     check_http(read(FOLDER,'http'),runtime)
     guide = read(FOLDER,'first-flight')
     check(guide['zipSha256'] == digest and guide['offline'] is True and guide['status'] == 'pass'
@@ -217,6 +294,12 @@ def merchant_record(path, extended=False):
     index = receipt['members']['Free-Vector/index.html']
     check_profiles(read(FOLDER,'profiles'),digest,index)
     check_browser(read(FOLDER,'merchant-browser'),digest,index)
+    desktop = read(FOLDER/'desk', 'desktop')
+    check_browser(desktop,digest,index)
+    check(desktop['screenshots'] == {
+        name: dict(width=1440, height=900, sha256=sha(FOLDER/'desk'/(name+'.jpg')))
+        for name in ('shortage','convoys','quotes','receipts')
+    }, 'merchant desktop capture')
     check_histories(*(read(FOLDER,key) for key in CORPORA[:3]))
     check_voyage(read(FOLDER,'merchant-voyage'))
     if extended:

@@ -60,3 +60,18 @@ The [failing regression](../evidence/fv-011/preflight/logbook-before.txt) reprod
 The preflight Observatory checksums verified all twelve trials. All twelve missed the 60 FPS target on SwiftShader. Retain the trial with two intervals. After rebuilding, a preliminary Python run while Chromium was still flying rejected the old browser digest against the new archive as intended (104 of 105 passed). Repeat only with the new receipt in place.
 
 New package SHA-256 `41cc029f30d21e6e6cf303d09be28939528616d7b55d7156da2eaa8f5141d4a7`. Rebuild this correction from the following commit for the final CPU crossing and three serial comparison pairs. Use `--suite reference --repetitions 3` with the same v1.0.0 package and renderer. The four-profile hardware matrix, physical controls, endurance and owner playthrough remain open.
+
+### Corrected measurement source
+
+Commit `a47d2f2c0833968323d10cfc0d89c5f5f118fe78`, tree `bf3be078cea0883f69ff633237c879066d507957`. A clean GitHub checkout reproduced all five package members. The sole runtime change since preflight is in src/fleet-log.js. The complete commercial, charter and protected industry selection passed. The next Python run passed 105/105. The corrected browser run matched dispatch, cancellation, rebooking, physical delivery and re-import, plus the eight cross-profile transfers including all three endings. The desktop screenshots show the actual Kestrel browser run. The separate Grand Voyage continuation uses an Excavator.
+
+- `bash scripts/merchant-regression.sh` runs the full regression and detached rebuild from a clean full clone. Use a fresh output directory for each attempt. It compares the original evidence tree with the accepted PR #22, verifies the runtime, replays the commercial experiments and checks all generations with the extended verifier.
+- [Browser commands](../GETTING_STARTED.md) use fresh Chromium profiles. The offline tests drive the package. The HTTP test covers the separate loopback source path.
+- [Timing commands](PERFORMANCE.md) reproduce the matched trial design. Run serially. Elapsed times are observations. Compare tick counts, custody and receipts independently.
+- Collect the completed workflow and job summaries as `dist/merchant-review/FV-011-Hosted.json`. Run `uv run --no-project python scripts/review_merchant.py assemble` and verify the resulting bundle with `uv run --no-project python scripts/review_merchant.py verify dist/merchant-review/FV-011-Review.zip DIGEST`. Supply the detached digest from the PR. Keep the exact review head and tree in the external receipts.
+
+### Batch D observations
+
+The new qualification tools check the preflight seal and both timing protocols. The corrected run verified six captures against the frozen source. All six failed the per-workload 60 FPS target. Median SwiftShader FPS fell from 0.663 to 0.480 in this small sample. The isolated active charter measurement retained identical flight receipts and matched visible and unloaded settlements. See [all measured costs](PERFORMANCE.md) before interpreting the difference.
+
+The release preparation adds documentation, version metadata, a pinned nineteenth Flight Checks job, independent offline reproduction, detached review tooling and a separate owner playtest. It preserves GitHub Pages deployment permissions and leaves all prior evidence unmodified. The Kestrel desktop captures are under evidence/fv-011/desk. The small-viewport test is separate. Both delivered the same two consignments. A single available item can still display the plural label “1 funded offers” on the board. This is a text defect only.
