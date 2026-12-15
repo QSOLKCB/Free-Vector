@@ -18,3 +18,9 @@ Work on `fv-006d-hf1/the-helmsman` only. The base is [merged PR #16](../evidence
 ## 03 · Packaged flight
 
 - Compare [PR #16 cancellations](../evidence/fv-006d-hf1/helm-before/helm.json) with [HF1 recoveries](../evidence/fv-006d-hf1/helm/helm.json). Keyboard, mouse and simulated gamepad run separately in the real browser. The Academy captures are at `4059f9200f8c93fdd3d13a667fff463d035a7e39`. The [fleet voyages](../evidence/fv-006d-hf1/voyages/) are at `15466e645596e6101fc434bbded70d62440901ee`. Retain the original Prospector and all earlier files in place.
+
+## 04 · Independent review
+
+- The [merged verification](../evidence/fv-006d-hf1/FV-006D-Merge.json) matched PR #16. The [new industrial voyage](../evidence/fv-006d-hf1/voyage/voyage.json) includes 23 transactions and 27,585 replayed ticks. The old industry files and permanent counterexamples remain unchanged. Local regression results were 562 Bun tests with 409,646 assertions and 18 Python tests. The [performance record](../evidence/fv-006d-hf1/README.md#performance-and-scope) retains the 60 FPS failure.
+- To resume, fetch the feature ref, compare its head and tree to the detached review and inspect **Flight checks** for that exact head. Expect 13 read-only jobs including **helmsman**. If an observation or program changes, repeat the affected flights, regenerate the record with `scripts/qualify_helm.py` and run [the complete verification](../evidence/fv-006d-hf1/README.md#reproduce) from a clean checkout. Check that the historical evidence and roadmap remain unchanged since PR #16.
+- Keep the final head, tree, hosted run and receipt outside this commit to avoid self-reference. Do not infer physical controls, GPU qualification, advancement or a release decision from automated success.
