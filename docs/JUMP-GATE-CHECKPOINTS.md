@@ -68,3 +68,9 @@ Run the tests in [Getting started](../GETTING_STARTED.md) on the recorded merge.
 
 - Qualification tools and guide commit `f0f3e6a076de1f2ac2bc9b52957c39f187846839`, tree `524498899c9bcd3e06440ceeb9f60dbc02db85f6`. The package hash remains unchanged. The archived 120 Hz replay matched `bun src/replay.js` byte for byte.
 - The new package passed `smoke_capital.py --quality retro` and `smoke_browser.py` with offline Chromium. Independent `verify_voyages` and corpus checks passed. No errors in either finished browser run. Retain these results, then check the full Prospector, Helmsman and Orbital Network replays against the identical archive. See [browser reproduction](../GETTING_STARTED.md#exercise-the-packaged-game).
+
+## 006E-13 / 14 · From Courier Deck to Spindle and back
+
+- Earlier fleet and control results are at `1b6abcfff3666389fe7a860860a3de2214b701a6`. The new package passed the original Prospector and Helmsman browser flights. `verify_prospector` and `verify_helmsman` accepted both. Three successful guided slip crossings occurred at ticks 1,599, 1,832 and 1,762 respectively for Shrike, Longhaul and Resolute. These browser samples vary with rendering cadence.
+- `smoke_jump.py` passed in two isolated offline profiles. `bun scripts/jump-replay.js evidence/fv-006e/jump` and the Python plane and inventory checks matched the climb (12,610 ticks), outbound flight (4,958), return (6,036) and descent (12,690). Actual final credits 201,508. Final journal SHA-256 `8b86ff62ddf660317ed3400b8bd26fe2b80a267ca8582b323facab4961bc9853`. No new errors in those flights.
+- Next complete the independent second packaged run with `--compare`, check cancellation and the heavy route in a separate profile, finish the network rerun and record isolated software performance.

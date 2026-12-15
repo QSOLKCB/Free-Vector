@@ -1,0 +1,8267 @@
+{
+  "status": "PASS",
+  "offline": true,
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "quality": "retro",
+  "errors": [],
+  "unexpectedRequests": [],
+  "screenshots": {
+    "orbital-plan.jpg": "dbe33a19dda3f5c0dc01d42a9f6f4237c931727936b421c8a1ecc013f665b952",
+    "orbital-approach.jpg": "90d31e82e1a40f8167d1a6acfbb24fd331c9db146f5424ba2dc87acb4c870e49",
+    "orbital-cut.jpg": "43dcf706dc8d77b91419c94191a3d98ca4448045bd660bc98b34ec7b3416a94c",
+    "orbital-loaded.jpg": "57c3641bf2d344cf4eae90764f0bd17d67328b5a73ef196c5f25c66a7b1bc2c1",
+    "orbital-arrival.jpg": "b209949a9c7c02e5ea47d9337acf34c66ab7001acc88db694903afad7336fca8",
+    "refinery.jpg": "20b78ee660a66051364599af963cb805faee23b68d980e0b7b00095282986014",
+    "contract.jpg": "c48be9407ba6a083deb9f461e4fe5a7c779ba63fe03c8b95e1b82ba03aa7690a",
+    "sold.jpg": "b444c5c5c98939e301031ea21ee2a2966d007b94b19f47d1e1f4309eaa606077",
+    "seeker.jpg": "d7cd43108dc46c54043c5e7ee7b86e52f69f1d4936d2afab7dfa82898b43dd9e",
+    "mule.jpg": "d0dd38f0b69bf294636e17ee8b50fd7ccb19b56e76bad4577cc63d3ff4bb7db6",
+    "harvester.jpg": "ab4526c8d71e81ace8a4990fd042ae6d9c2ffe889e1d1c5937a2c0aec01209f7",
+    "excavator.jpg": "fe95112c399e3822b5387397ee591b506566582949f5095e3560905ab1dad9b8",
+    "restored.jpg": "ca8f127c5d2125dc1717fa98befbab930afdfab0b01b66377548e92a53e3ea5e",
+    "surface-plan.jpg": "754a6ed7bda0984076f36a3a9c3c40c642af02d86fa733243e8151a2b8630247",
+    "surface-approach.jpg": "1bd3751e7920158dc1313b76b410a47966a1f69d208cce228d21bbcc1511e8f8",
+    "surface-cut.jpg": "71b0358f1c49fd4cb4f336fd0d320716e7f37a42078e0e7c5692692e4625eb8d",
+    "surface-loaded.jpg": "4b8ee3cf43dff2670de14a6bbc81377c17b39ea5986731a3ff6a64e4a55b2dd8",
+    "surface-arrival.jpg": "4eaf182019645614e7d369fc9f87f96bfdbb887ca494795de8f70f60339254b3"
+  },
+  "journals": {
+    "orbital": "2b8c787c6892d7f927242efe8eeeb1690f6388bcc3f0c030b713e65ebdcea1d6",
+    "industrial": "7f8d81f43be8dd8ecd98f254ab585e5c5b0ec7561dcace0152282371693a3116",
+    "surface": "f3f73f636cb69fd35683fe2acf824425d809e66aef0bf39ed16b3cc1a85a2e63"
+  },
+  "legs": {
+    "orbital": {
+      "route": [
+        {
+          "tick": 0,
+          "pos": [
+            14540,
+            2270,
+            -10700
+          ],
+          "speed": 155,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "approach",
+          "scanned": false,
+          "range": 32669.549434450426,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Select a seam or aim at a vein",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 60,
+          "pos": [
+            14548.906761822036,
+            2303.7661702647074,
+            -10769.186453439215
+          ],
+          "speed": 155,
+          "status": "flying",
+          "domain": "cloud",
+          "stage": "approach",
+          "scanned": false,
+          "range": 32594.705791295997,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 324,
+          "pos": [
+            14546.237417174769,
+            2918.2233388044383,
+            -11546.483896696012
+          ],
+          "speed": 620,
+          "status": "flying",
+          "domain": "cloud",
+          "stage": "approach",
+          "scanned": false,
+          "range": 31604.12194176236,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 525,
+          "pos": [
+            14538.477996669482,
+            3569.214108885812,
+            -12355.577870633648
+          ],
+          "speed": 620,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 30565.760918815442,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 793,
+          "pos": [
+            14528.731982679357,
+            4384.90309427544,
+            -13368.558293333761
+          ],
+          "speed": 422.2083333333321,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 29265.343197800554,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 1039,
+          "pos": [
+            14523.50895951704,
+            4820.577463776594,
+            -13909.005222564776
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 28571.243280771818,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 1215,
+          "pos": [
+            14517.904308568503,
+            5288.063652297899,
+            -14488.90534756908
+          ],
+          "speed": 620,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 27826.47475539938,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 1471,
+          "pos": [
+            14511.186696428616,
+            5847.645083605031,
+            -15182.741073901425
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 26935.232182195443,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 1731,
+          "pos": [
+            14504.051440520581,
+            6443.316893014287,
+            -15921.86511950612
+          ],
+          "speed": 620,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 25986.10093244764,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 1973,
+          "pos": [
+            14497.427963534265,
+            6995.356765995335,
+            -16606.474294042975
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 25106.795418934096,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 2217,
+          "pos": [
+            14491.34853023068,
+            7501.521896176063,
+            -17233.97215201359
+          ],
+          "speed": 620,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 24300.742564355798,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 2483,
+          "pos": [
+            14483.492998802336,
+            8157.025616606414,
+            -18047.21347766386
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 23256.41805997971,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 2723,
+          "pos": [
+            14477.885150459733,
+            8624.505918153061,
+            -18626.99342960049
+          ],
+          "speed": 601.3333333333334,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 22511.8088654338,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 2985,
+          "pos": [
+            14469.732488246631,
+            9304.762242445106,
+            -19470.926570248907
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 21428.104906051252,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 3249,
+          "pos": [
+            14463.639315194938,
+            9812.325150333452,
+            -20100.262561975567
+          ],
+          "speed": 597.6666666666667,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 20619.80887680183,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 3493,
+          "pos": [
+            14455.84147105529,
+            10462.943350354693,
+            -20907.413012783738
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 19583.384795343176,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 3761,
+          "pos": [
+            14449.903767572581,
+            10958.275962055392,
+            -21521.88312879275
+          ],
+          "speed": 542.6666666666673,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 18794.379295684823,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 4009,
+          "pos": [
+            14441.782683809894,
+            11634.962894051721,
+            -22361.001227274104
+          ],
+          "speed": 330,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 17716.790712775823,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 4231,
+          "pos": [
+            14437.183783768744,
+            12018.199702518876,
+            -22836.24419342258
+          ],
+          "speed": 333.67315474403534,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 17106.518069078764,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 4487,
+          "pos": [
+            14428.58124243004,
+            12735.684600829774,
+            -23726.235489597526
+          ],
+          "speed": 416.5337873622096,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 15963.838063217054,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 4755,
+          "pos": [
+            14421.689830751502,
+            13239.348955747211,
+            -24351.16477513446
+          ],
+          "speed": 366.46325889604793,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 15161.57556908471,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 5001,
+          "pos": [
+            14411.49631888935,
+            13983.808703800323,
+            -25274.528028151155
+          ],
+          "speed": 484.50987611958004,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 13976.106721865066,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 5263,
+          "pos": [
+            14403.527854443406,
+            14574.976168446301,
+            -26007.942356469797
+          ],
+          "speed": 443.4206012691218,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 13034.690086594024,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 5511,
+          "pos": [
+            14392.335196529595,
+            15398.445945262565,
+            -27029.421838663264
+          ],
+          "speed": 576.7934055026329,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 11723.605139627583,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 5743,
+          "pos": [
+            14384.10821257959,
+            16000.700202431472,
+            -27776.535036188612
+          ],
+          "speed": 489.99989634825965,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 10764.851830013822,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 5999,
+          "pos": [
+            14372.672021274237,
+            16851.525382425556,
+            -28831.742069823467
+          ],
+          "speed": 667.5416666666653,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 9410.922306214117,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 6265,
+          "pos": [
+            14362.668867281205,
+            17574.679626682304,
+            -29729.065604141397
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 8260.199838749055,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 6505,
+          "pos": [
+            14351.935444779992,
+            18362.72299022276,
+            -30706.657886062443
+          ],
+          "speed": 708.6666666666661,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 7007.091347675487,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 6745,
+          "pos": [
+            14342.82492185376,
+            19041.12407808474,
+            -31548.00759397267
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 5929.401871258221,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 7005,
+          "pos": [
+            14331.84568439235,
+            19846.50252789176,
+            -32547.121671894027
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 4651.647117220494,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 7263,
+          "pos": [
+            14321.51692308963,
+            20604.825283952596,
+            -33487.84487472872
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 3452.356360557473,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 7505,
+          "pos": [
+            14311.727113839876,
+            21328.84739884938,
+            -34385.89077545075
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 2316.232785691934,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 7745,
+          "pos": [
+            14301.745203766395,
+            22065.935057132578,
+            -35300.169777037205
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 1194.5012915514662,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 7877,
+          "pos": [
+            14297.205782550956,
+            22403.44410584734,
+            -35718.758928947114
+          ],
+          "speed": 466.5000000000002,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "braking",
+          "scanned": false,
+          "range": 737.8657834245332,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 8123,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "braking",
+          "scanned": false,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 8153,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": false,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 8399,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "cut",
+          "notice": "Cutting vein",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 8651,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "collect",
+          "notice": "Collector in flight",
+          "collected": 0,
+          "remaining": 21,
+          "loose": 3,
+          "free": 14
+        },
+        {
+          "tick": 8905,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "cut",
+          "notice": "Cutting vein",
+          "collected": 3,
+          "remaining": 21,
+          "loose": 0,
+          "free": 11
+        },
+        {
+          "tick": 9145,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "cut",
+          "notice": "Cutting vein",
+          "collected": 6,
+          "remaining": 18,
+          "loose": 0,
+          "free": 8
+        },
+        {
+          "tick": 9317,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 9559,
+          "pos": [
+            14308.488750958326,
+            22661.249314800338,
+            -36839.07045368922
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 863.1984654718412,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 9799,
+          "pos": [
+            14337.789913654158,
+            22600.486959825033,
+            -38317.53155450455
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 2242.2967506374252,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 10067,
+          "pos": [
+            14367.551025752937,
+            22538.707511797937,
+            -39825.57804968481
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 3729.5205056638965,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 10317,
+          "pos": [
+            14388.60113658482,
+            22497.60291311627,
+            -40846.00757882166
+          ],
+          "speed": 512.0000000000001,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 4743.963080104106,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 10569,
+          "pos": [
+            14417.378892604778,
+            22440.73006933732,
+            -42246.13737716089
+          ],
+          "speed": 530.4583333333293,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 6139.68685015683,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 10823,
+          "pos": [
+            14438.795691547466,
+            22398.748468828733,
+            -43285.55107077081
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 7177.298999646813,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 11065,
+          "pos": [
+            14466.45045335391,
+            22344.56424687831,
+            -44627.520907063874
+          ],
+          "speed": 591.1666666666638,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 8517.97779280242,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 11313,
+          "pos": [
+            14487.689594264995,
+            22302.642865546837,
+            -45660.474328587436
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 9550.454949427016,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 11553,
+          "pos": [
+            14514.233506325698,
+            22250.526129800935,
+            -46949.35747024327
+          ],
+          "speed": 667.5416666666653,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "gap",
+          "scanned": true,
+          "range": 10839.150853854679,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 11787,
+          "pos": [
+            14571.56640950176,
+            22210.199095553096,
+            -47956.7848593209
+          ],
+          "speed": 439.0833333333338,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 11848.961132357612,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 12029,
+          "pos": [
+            15343.327200410178,
+            22386.854565434343,
+            -48825.68129852118
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 12779.027012657385,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 12293,
+          "pos": [
+            16158.657684378233,
+            22575.59396222172,
+            -49739.46183288144
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 13798.197403614417,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 12545,
+          "pos": [
+            16962.186982187162,
+            22762.07406588214,
+            -50640.38764482461
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 14835.771366079996,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 12809,
+          "pos": [
+            17792.418048760257,
+            22954.63332942193,
+            -51571.15926291416
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 15935.148171262857,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 13067,
+          "pos": [
+            18605.21787676751,
+            23143.251756960668,
+            -52482.46896068888
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 17033.379186179973,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 13309,
+          "pos": [
+            19383.891983448622,
+            23324.22868790705,
+            -53353.943055194
+          ],
+          "speed": 490,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 18100.631218495044,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 13551,
+          "pos": [
+            20095.45628974779,
+            23489.68896031794,
+            -54150.293020672114
+          ],
+          "speed": 740,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 19087.783069720757,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        },
+        {
+          "tick": 13562,
+          "pos": [
+            20140.04837075809,
+            23500.09907589287,
+            -54200.3383692672
+          ],
+          "speed": 740,
+          "status": "won",
+          "domain": "orbit",
+          "stage": "dock",
+          "scanned": true,
+          "range": 19150.11543564533,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        }
+      ],
+      "phases": [
+        "surface",
+        "cloud",
+        "above",
+        "upper",
+        "near",
+        "orbit"
+      ],
+      "samples": 631,
+      "maxTicks": 30,
+      "inputs": [
+        [
+          90,
+          "mouse",
+          -55,
+          -115
+        ],
+        [
+          90,
+          "KeyU",
+          true
+        ],
+        [
+          92,
+          "KeyU",
+          false
+        ],
+        [
+          92,
+          "KeyW",
+          true
+        ],
+        [
+          92,
+          "ShiftLeft",
+          true
+        ],
+        [
+          703,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          733,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          763,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          793,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          803,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          817,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          847,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          889,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          919,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          949,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          979,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1009,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1039,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1069,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1099,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1129,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1157,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1185,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1215,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1253,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1283,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1305,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1335,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1361,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1381,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1411,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1441,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1471,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1511,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1541,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1563,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1593,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1623,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1651,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1681,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1701,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1731,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1761,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1791,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1837,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1867,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1897,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1927,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1943,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          1973,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          1995,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2021,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2051,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2069,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2095,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2119,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2145,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2175,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2217,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2245,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2275,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2333,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2393,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2453,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2483,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2513,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2543,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2573,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2603,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2633,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2663,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2693,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2723,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2753,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2779,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2805,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2835,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2865,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2895,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2925,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          2955,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          2985,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3025,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3045,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3075,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3101,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3125,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3153,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3183,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3221,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3249,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3279,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3309,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3321,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3351,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3397,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3427,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3457,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3473,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3493,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3519,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3549,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3579,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3607,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3653,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3683,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3713,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3761,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3791,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3799,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3803,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3825,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3849,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3873,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3895,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          3925,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          3983,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4029,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4051,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4075,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4099,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4127,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4151,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4163,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4185,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4201,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4231,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4275,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4317,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4347,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4377,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4401,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4403,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4405,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4407,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4421,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4435,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          4457,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          4487,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          4509,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          4539,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4569,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4599,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4635,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4665,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4695,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4725,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4755,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4785,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4805,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4821,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4851,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4881,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4911,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          4941,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          4971,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5001,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5031,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5065,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5095,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5125,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5155,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5185,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5203,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5233,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5263,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5293,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5323,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5353,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5383,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5405,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5435,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5465,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5495,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          5541,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          5571,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          5601,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5631,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5653,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5683,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5713,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5743,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5773,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5803,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5833,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5857,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5887,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5917,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5947,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          5977,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          5999,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6013,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          6043,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          6103,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          6133,
+          "mouse",
+          1,
+          0
+        ],
+        [
+          6163,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6211,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6235,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6265,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6295,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6325,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6355,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6385,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6415,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6445,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6475,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6505,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6535,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6565,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6595,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6625,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6653,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6665,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6679,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6691,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6701,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6709,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6715,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6723,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6735,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6745,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6755,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6767,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6785,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6807,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6837,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6867,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6897,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6927,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6943,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6951,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          6975,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7005,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7035,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7079,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7109,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7139,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7169,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7199,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7233,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7263,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7287,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7311,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7357,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7387,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7417,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7447,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7477,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7505,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7535,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7535,
+          "ShiftLeft",
+          false
+        ],
+        [
+          7565,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7595,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7625,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7655,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7685,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7715,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7745,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7775,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7805,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7835,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7865,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7865,
+          "KeyU",
+          true
+        ],
+        [
+          7865,
+          "KeyW",
+          false
+        ],
+        [
+          7877,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7907,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7935,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          7965,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          7995,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          8015,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          8063,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          8123,
+          "mouse",
+          -160,
+          -27
+        ],
+        [
+          8153,
+          "mouse",
+          -160,
+          -14
+        ],
+        [
+          8183,
+          "mouse",
+          -160,
+          -4
+        ],
+        [
+          8213,
+          "mouse",
+          -160,
+          -0.0
+        ],
+        [
+          8243,
+          "mouse",
+          -52,
+          -0.0
+        ],
+        [
+          8273,
+          "KeyI",
+          true
+        ],
+        [
+          8363,
+          "KeyI",
+          false
+        ],
+        [
+          8363,
+          "KeyK",
+          true
+        ],
+        [
+          8605,
+          "KeyK",
+          false
+        ],
+        [
+          8605,
+          "KeyO",
+          true
+        ],
+        [
+          8681,
+          "KeyK",
+          true
+        ],
+        [
+          8681,
+          "KeyO",
+          false
+        ],
+        [
+          8935,
+          "KeyK",
+          false
+        ],
+        [
+          8935,
+          "KeyO",
+          true
+        ],
+        [
+          8995,
+          "KeyK",
+          true
+        ],
+        [
+          8995,
+          "KeyO",
+          false
+        ],
+        [
+          9243,
+          "KeyK",
+          false
+        ],
+        [
+          9243,
+          "KeyO",
+          true
+        ],
+        [
+          9309,
+          "mouse",
+          160,
+          160
+        ],
+        [
+          9309,
+          "KeyO",
+          false
+        ],
+        [
+          9317,
+          "mouse",
+          160,
+          160
+        ],
+        [
+          9325,
+          "mouse",
+          160,
+          160
+        ],
+        [
+          9331,
+          "mouse",
+          67,
+          9
+        ],
+        [
+          9335,
+          "KeyU",
+          false
+        ],
+        [
+          9335,
+          "KeyW",
+          true
+        ],
+        [
+          9335,
+          "ShiftLeft",
+          true
+        ],
+        [
+          9529,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9559,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9599,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9623,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9641,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9671,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9701,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9731,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9779,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9827,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9863,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9883,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9913,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9943,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          9973,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          10007,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          10013,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          10037,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          10067,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10089,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10109,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10139,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10169,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10199,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10229,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10259,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10289,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10317,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10347,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10365,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10395,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10425,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10451,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10479,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10497,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10527,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10569,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10599,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10623,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10647,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10677,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10699,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10729,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10759,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10777,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10803,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10823,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10837,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10855,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10867,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10891,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10915,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10931,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10947,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          10965,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          10995,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11017,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11047,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11083,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11119,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11173,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11207,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11225,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11237,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11253,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11283,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11313,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11331,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11351,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11383,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11399,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11417,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11447,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11477,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11501,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11527,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11553,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11583,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11613,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11633,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11649,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11671,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11701,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11715,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          11745,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          11761,
+          "mouse",
+          160,
+          97
+        ],
+        [
+          11761,
+          "KeyU",
+          true
+        ],
+        [
+          11761,
+          "KeyW",
+          false
+        ],
+        [
+          11761,
+          "ShiftLeft",
+          false
+        ],
+        [
+          11787,
+          "mouse",
+          160,
+          7
+        ],
+        [
+          11803,
+          "mouse",
+          31,
+          -0.0
+        ],
+        [
+          11803,
+          "KeyU",
+          false
+        ],
+        [
+          11803,
+          "KeyW",
+          true
+        ],
+        [
+          11803,
+          "ShiftLeft",
+          true
+        ],
+        [
+          12141,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12177,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12207,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12239,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12263,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12293,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12323,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12353,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12375,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12403,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12433,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12447,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12477,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12503,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12515,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12545,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12569,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12599,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12637,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12665,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12695,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12715,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12735,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12757,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12779,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12809,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12833,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12845,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12869,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12891,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12917,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12957,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12979,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12997,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          13027,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          13067,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13085,
+          "mouse",
+          -1,
+          -0.0
+        ],
+        [
+          13105,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          13115,
+          "mouse",
+          -1,
+          0
+        ],
+        [
+          13141,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13177,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13195,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13223,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13257,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13279,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13309,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13331,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13351,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13391,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13425,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13443,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13457,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13489,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13523,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13537,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13562,
+          "KeyW",
+          false
+        ],
+        [
+          13562,
+          "ShiftLeft",
+          false
+        ]
+      ],
+      "transfers": [
+        {
+          "tick": 8363,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Survey complete \u00b7 iron G1",
+          "collected": 0,
+          "remaining": 24,
+          "loose": 0,
+          "free": 14
+        },
+        {
+          "tick": 8605,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "collect",
+          "notice": "Collector in flight",
+          "collected": 0,
+          "remaining": 21,
+          "loose": 3,
+          "free": 14
+        },
+        {
+          "tick": 8681,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 3,
+          "remaining": 21,
+          "loose": 0,
+          "free": 11
+        },
+        {
+          "tick": 8935,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "collect",
+          "notice": "Collector in flight",
+          "collected": 3,
+          "remaining": 18,
+          "loose": 3,
+          "free": 11
+        },
+        {
+          "tick": 8995,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 6,
+          "remaining": 18,
+          "loose": 0,
+          "free": 8
+        },
+        {
+          "tick": 9243,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": "collect",
+          "notice": "Collector in flight",
+          "collected": 6,
+          "remaining": 15,
+          "loose": 3,
+          "free": 8
+        },
+        {
+          "tick": 9309,
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "working",
+          "scanned": true,
+          "range": 498.28976667193876,
+          "target": "rock:v1/cinder/49619/11/-1/-1",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 9,
+          "remaining": 15,
+          "loose": 0,
+          "free": 5
+        }
+      ],
+      "premature": false,
+      "discontinuities": 0,
+      "done": true,
+      "stage": "dock",
+      "siteId": "rock:v1/cinder/49619/11/-1/-1",
+      "quantity": 9,
+      "last": {
+        "tick": 13562,
+        "pos": [
+          20140.04837075809,
+          23500.09907589287,
+          -54200.3383692672
+        ],
+        "speed": 740,
+        "status": "won",
+        "domain": "orbit",
+        "stage": "dock",
+        "scanned": true,
+        "range": 19150.11543564533,
+        "target": "rock:v1/cinder/49619/11/-1/-1",
+        "mode": null,
+        "notice": "Hold cutter within 900 m",
+        "collected": 9,
+        "remaining": 15,
+        "loose": 0,
+        "free": 5
+      },
+      "first": {
+        "tick": 0,
+        "pos": [
+          14540,
+          2270,
+          -10700
+        ],
+        "speed": 155,
+        "status": "flying",
+        "domain": "surface",
+        "stage": "approach",
+        "scanned": false,
+        "range": 32669.549434450426,
+        "target": "rock:v1/cinder/49619/11/-1/-1",
+        "mode": null,
+        "notice": "Select a seam or aim at a vein",
+        "collected": 0,
+        "remaining": 24,
+        "loose": 0,
+        "free": 14
+      },
+      "site": {
+        "id": "rock:v1/cinder/49619/11/-1/-1",
+        "world": "cinder",
+        "seed": 49619,
+        "name": "Knifepoint \u00b7 vein 9",
+        "domain": "orbit",
+        "mineral": "iron",
+        "initial": 24,
+        "grade": 1,
+        "pos": [
+          13802.5,
+          22747,
+          -36145
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "scanned": false,
+        "remaining": 24
+      },
+      "brake": 1,
+      "halt": [
+        14292.5,
+        22747,
+        -36145
+      ],
+      "departure": {
+        "name": "Knifepoint \u00b7 vein 9",
+        "pos": [
+          13802.5,
+          22747,
+          -36145
+        ],
+        "deposit": "rock:v1/cinder/49619/11/-1/-1"
+      },
+      "surveyed": [],
+      "lockTick": 60,
+      "tender": {
+        "tick": 8387,
+        "pos": [
+          13892.702536408719,
+          22747,
+          -36087
+        ],
+        "target": [
+          13802.5,
+          22747,
+          -36145
+        ]
+      },
+      "drone": {
+        "tick": 8605,
+        "pos": [
+          14266.979658576623,
+          22695.797695927537,
+          -36081.47142107647
+        ],
+        "fragment": {
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/3",
+          "mineral": "iron",
+          "qty": 3,
+          "pos": [
+            13820.5,
+            22747,
+            -36145
+          ]
+        }
+      },
+      "reason": "Docked at Sawtooth Yards",
+      "log": [
+        {
+          "type": "launch",
+          "tick": 0,
+          "domain": "surface",
+          "pos": [
+            14540,
+            2270,
+            -10700
+          ],
+          "eventPos": null,
+          "id": null,
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 155
+        },
+        {
+          "type": "domain",
+          "tick": 54,
+          "domain": "cloud",
+          "pos": [
+            14548.016085639832,
+            2300.3895532382367,
+            -10762.267808095294
+          ],
+          "eventPos": [
+            14548.016085639832,
+            2300.3895532382367,
+            -10762.267808095294
+          ],
+          "id": null,
+          "from": "surface",
+          "to": "cloud",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 155
+        },
+        {
+          "type": "domain",
+          "tick": 504,
+          "domain": "above",
+          "pos": [
+            14539.288682393915,
+            3501.200147832534,
+            -12271.045664401357
+          ],
+          "eventPos": [
+            14539.288682393915,
+            3501.200147832534,
+            -12271.045664401357
+          ],
+          "id": null,
+          "from": "cloud",
+          "to": "above",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 620
+        },
+        {
+          "type": "domain",
+          "tick": 1188,
+          "domain": "upper",
+          "pos": [
+            14518.94661878563,
+            5200.617130943685,
+            -14380.221082413278
+          ],
+          "eventPos": [
+            14518.94661878563,
+            5200.617130943685,
+            -14380.221082413278
+          ],
+          "id": null,
+          "from": "above",
+          "to": "upper",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 620
+        },
+        {
+          "type": "domain",
+          "tick": 4221,
+          "domain": "near",
+          "pos": [
+            14437.39253635632,
+            12000.899054263245,
+            -22814.829514686007
+          ],
+          "eventPos": [
+            14437.39253635632,
+            12000.899054263245,
+            -22814.829514686007
+          ],
+          "id": null,
+          "from": "upper",
+          "to": "near",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 330
+        },
+        {
+          "type": "domain",
+          "tick": 5743,
+          "domain": "orbit",
+          "pos": [
+            14384.10821257959,
+            16000.700202431472,
+            -27776.535036188612
+          ],
+          "eventPos": [
+            14384.10821257959,
+            16000.700202431472,
+            -27776.535036188612
+          ],
+          "id": null,
+          "from": "near",
+          "to": "orbit",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 489.99989634825965
+        },
+        {
+          "type": "assay",
+          "tick": 8363,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCut",
+          "tick": 8603,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/3",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCollect",
+          "tick": 8675,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/3",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCut",
+          "tick": 8921,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/6",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCollect",
+          "tick": 8993,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/6",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCut",
+          "tick": 9235,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/9",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCollect",
+          "tick": 9307,
+          "domain": "orbit",
+          "pos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "eventPos": [
+            14293.24316790466,
+            22692.785795687978,
+            -36077.73444584568
+          ],
+          "id": "rock:v1/cinder/49619/11/-1/-1/382/9",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "won",
+          "tick": 13562,
+          "domain": "orbit",
+          "pos": [
+            20140.04837075809,
+            23500.09907589287,
+            -54200.3383692672
+          ],
+          "eventPos": [
+            20140.04837075809,
+            23500.09907589287,
+            -54200.3383692672
+          ],
+          "id": null,
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 100,
+          "kills": 0,
+          "speed": 740
+        }
+      ],
+      "action": {
+        "type": "flight",
+        "to": "cinderEast",
+        "ticks": 13562,
+        "hp": 100,
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          30,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kills": 0,
+        "proof": null,
+        "lost": false,
+        "outpost": "cinderEast",
+        "mining": {
+          "rev": 382,
+          "vessel": "airframe:v2/0",
+          "lots": [
+            {
+              "id": "rock:v1/cinder/49619/11/-1/-1",
+              "cut": 9,
+              "taken": 9
+            }
+          ]
+        }
+      },
+      "world": "cinder",
+      "density": "peaceful",
+      "seed": 49619,
+      "quality": "retro"
+    },
+    "surface": {
+      "route": [
+        {
+          "tick": 0,
+          "pos": [
+            20140,
+            23500,
+            -54200
+          ],
+          "speed": 155,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 49243.43752219679,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Select a seam or aim at a vein",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 241,
+          "pos": [
+            20062.74648514577,
+            23123.022869215194,
+            -53471.987064382614
+          ],
+          "speed": 710.4,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 48420.03129165091,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 497,
+          "pos": [
+            19924.95968316403,
+            22424.689820779335,
+            -52134.02345461454
+          ],
+          "speed": 710.4,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 46904.56070496539,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 755,
+          "pos": [
+            19793.459341895945,
+            21758.217902806857,
+            -50857.103831267385
+          ],
+          "speed": 501.40666666666846,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 45458.23585313783,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 995,
+          "pos": [
+            19708.613915866365,
+            21328.203096216082,
+            -50033.22163899827
+          ],
+          "speed": 465.5,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 44525.05332845751,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 1235,
+          "pos": [
+            19596.253750656084,
+            20758.73769339482,
+            -48942.1605934079
+          ],
+          "speed": 608.1750000000009,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 43289.2489329032,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 1475,
+          "pos": [
+            19508.269193119148,
+            20312.813095420133,
+            -48087.79620935576
+          ],
+          "speed": 465.5,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 42321.54400621604,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 1735,
+          "pos": [
+            19392.378092609997,
+            19725.45215561268,
+            -46962.44840429114
+          ],
+          "speed": 669.5100000000003,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 41046.909633775234,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 1991,
+          "pos": [
+            19295.22788642926,
+            19233.074085561904,
+            -46019.08199559698
+          ],
+          "speed": 465.5,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 39978.40064431716,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 2251,
+          "pos": [
+            19181.131681692288,
+            18654.810062281904,
+            -44911.16332882409
+          ],
+          "speed": 694.4983333333334,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 38723.51406078678,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 2511,
+          "pos": [
+            19080.775848190187,
+            18146.185185807866,
+            -43936.6690280475
+          ],
+          "speed": 465.5,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 37619.75419754521,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 2751,
+          "pos": [
+            18978.69487385823,
+            17628.816925806444,
+            -42945.422936685885
+          ],
+          "speed": 710.4,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 36497.02391956565,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 2993,
+          "pos": [
+            18879.725759668378,
+            17127.220240064013,
+            -41984.39422150965
+          ],
+          "speed": 465.5,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 35408.52287872338,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 3235,
+          "pos": [
+            18784.91793230345,
+            16646.7138479642,
+            -41063.77322508092
+          ],
+          "speed": 710.4,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 34365.79300430832,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 3493,
+          "pos": [
+            18672.327379175233,
+            16076.08078978918,
+            -39970.475022913655
+          ],
+          "speed": 465.5,
+          "status": "flying",
+          "domain": "orbit",
+          "stage": "approach",
+          "scanned": false,
+          "range": 33127.48763858822,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 3543,
+          "pos": [
+            18654.693242434107,
+            15986.707204730143,
+            -39799.24067455892
+          ],
+          "speed": 465.4962346098371,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 32933.542553821746,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 3793,
+          "pos": [
+            18551.615276883964,
+            15464.285979519827,
+            -38798.313409455805
+          ],
+          "speed": 704.8086353513222,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 31799.86595801244,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 4043,
+          "pos": [
+            18450.177677165568,
+            14950.178479973818,
+            -37813.31473662729
+          ],
+          "speed": 439.6598177872158,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 30684.23628876765,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 4311,
+          "pos": [
+            18349.107831538062,
+            14437.934836992255,
+            -36831.887099514
+          ],
+          "speed": 671.5224423697516,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 29572.65760182391,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 4557,
+          "pos": [
+            18254.981884237,
+            13960.88435922375,
+            -35917.88742456447
+          ],
+          "speed": 387.3554436478345,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 28537.455125151842,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 4807,
+          "pos": [
+            18175.573619550058,
+            13558.426251827344,
+            -35146.80219043622
+          ],
+          "speed": 631.0386830826103,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 27664.12383939464,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 5075,
+          "pos": [
+            18076.944230541052,
+            13058.551366124842,
+            -34189.072339321254
+          ],
+          "speed": 339.858896724647,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 26579.406320830636,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 5331,
+          "pos": [
+            18005.01227173681,
+            12693.984779563601,
+            -33490.58495246622
+          ],
+          "speed": 578.3683103892147,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 25788.310634534173,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 5573,
+          "pos": [
+            17917.48027908468,
+            12250.35387743665,
+            -32640.615150028727
+          ],
+          "speed": 315.2279906037005,
+          "status": "flying",
+          "domain": "near",
+          "stage": "approach",
+          "scanned": false,
+          "range": 24825.655725964865,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 5791,
+          "pos": [
+            17865.49817952563,
+            11986.89745398368,
+            -32135.848680606534
+          ],
+          "speed": 342.8699999999999,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 24253.973812294586,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 6049,
+          "pos": [
+            17768.128571252782,
+            11493.407407098744,
+            -31190.351791988935
+          ],
+          "speed": 331.6866666666689,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 23183.144443408517,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 6309,
+          "pos": [
+            17706.32480595538,
+            11180.172676311917,
+            -30590.213115970044
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 22503.4599914665,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 6559,
+          "pos": [
+            17611.105745280187,
+            10699.750696339688,
+            -29665.79798597967
+          ],
+          "speed": 370.3050000000019,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 21457.51140456301,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 6809,
+          "pos": [
+            17551.136817074937,
+            10397.280227822244,
+            -29083.610788101545
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 20798.838651682578,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 7057,
+          "pos": [
+            17458.334833356028,
+            9929.206838235343,
+            -28182.675445816007
+          ],
+          "speed": 436.18333333333464,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 19779.55944563342,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 7307,
+          "pos": [
+            17396.480129026164,
+            9615.93683682409,
+            -27582.062596338197
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 19099.479547543284,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 7563,
+          "pos": [
+            17304.202876510546,
+            9148.255940514933,
+            -26686.014469091322
+          ],
+          "speed": 483.88833333333423,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 18084.74346841199,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 7829,
+          "pos": [
+            17236.24541104632,
+            8803.832938174592,
+            -26026.120963362442
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 17337.459094302587,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 8081,
+          "pos": [
+            17146.042217510552,
+            8348.693227121777,
+            -25150.39907852119
+          ],
+          "speed": 504.33333333333405,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 16346.71807502508,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 8341,
+          "pos": [
+            17078.204561755785,
+            8006.53457707799,
+            -24491.821113289614
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 15601.726914785599,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 8609,
+          "pos": [
+            16984.114614967973,
+            7530.548442679071,
+            -23578.251983383092
+          ],
+          "speed": 502.0616666666674,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 14567.678739110781,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 8859,
+          "pos": [
+            16918.876547967637,
+            7199.907934684124,
+            -22944.764897810463
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 13850.399541898349,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 9099,
+          "pos": [
+            16839.38262104729,
+            6790.316748749528,
+            -22158.034085346146
+          ],
+          "speed": 586.1133333333333,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 12960.296843662421,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 9361,
+          "pos": [
+            16766.304539692355,
+            6414.01498762728,
+            -21433.54336811199
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 12141.111862517902,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 9615,
+          "pos": [
+            16684.453252018266,
+            5999.2307185772315,
+            -20637.370299261795
+          ],
+          "speed": 595.1999999999999,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 11240.192238256586,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 9861,
+          "pos": [
+            16611.646762511762,
+            5628.9968838413415,
+            -19927.9937608616
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 10437.249213221567,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 10101,
+          "pos": [
+            16543.1252225501,
+            5275.98321424333,
+            -19248.658532505506
+          ],
+          "speed": 595.1999999999999,
+          "status": "flying",
+          "domain": "upper",
+          "stage": "approach",
+          "scanned": false,
+          "range": 9669.27491062697,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 10161,
+          "pos": [
+            16516.72362921283,
+            5140.033207998602,
+            -18986.915090238766
+          ],
+          "speed": 567.9400000000002,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 9373.440323764857,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 10413,
+          "pos": [
+            16446.390407682153,
+            4782.864651224,
+            -18301.558927668604
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 8598.19874177057,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 10655,
+          "pos": [
+            16370.68867612704,
+            4397.472063693128,
+            -17562.14877141818
+          ],
+          "speed": 595.1999999999999,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 7761.981633610111,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 10895,
+          "pos": [
+            16297.527937575067,
+            4020.5697338084356,
+            -16836.82089391013
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 6942.627695734526,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 11153,
+          "pos": [
+            16223.796664942645,
+            3646.8838055935666,
+            -16120.861414531197
+          ],
+          "speed": 595.1999999999999,
+          "status": "flying",
+          "domain": "above",
+          "stage": "approach",
+          "scanned": false,
+          "range": 6133.197994377236,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 11243,
+          "pos": [
+            16185.102665840357,
+            3449.065686193718,
+            -15740.039200138615
+          ],
+          "speed": 504.33333333333405,
+          "status": "flying",
+          "domain": "cloud",
+          "stage": "approach",
+          "scanned": false,
+          "range": 5703.383296713359,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 11483,
+          "pos": [
+            16123.057779286133,
+            3130.383066180456,
+            -15127.795919519489
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "cloud",
+          "stage": "approach",
+          "scanned": false,
+          "range": 5012.428473431884,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 11751,
+          "pos": [
+            16032.958401479988,
+            2670.8422430100554,
+            -14244.90527972022
+          ],
+          "speed": 547.4950000000003,
+          "status": "flying",
+          "domain": "cloud",
+          "stage": "approach",
+          "scanned": false,
+          "range": 4017.2167956738613,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 11991,
+          "pos": [
+            15967.34420271423,
+            2336.3197126213554,
+            -13603.40416475426
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "cloud",
+          "stage": "approach",
+          "scanned": false,
+          "range": 3295.324575710877,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 12051,
+          "pos": [
+            15953.222285745214,
+            2264.3544030703497,
+            -13464.868586393271
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "approach",
+          "scanned": false,
+          "range": 3139.867096658195,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 12291,
+          "pos": [
+            15869.858793565138,
+            1838.2728255661004,
+            -12646.39767084029
+          ],
+          "speed": 458.9000000000011,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "approach",
+          "scanned": false,
+          "range": 2224.575966119374,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 12531,
+          "pos": [
+            15810.002191176196,
+            1532.3637698040206,
+            -12058.78498848205
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "approach",
+          "scanned": false,
+          "range": 1575.542198130606,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 12771,
+          "pos": [
+            15753.548813433541,
+            1243.9792281259738,
+            -11504.911647793135
+          ],
+          "speed": 313.5,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "approach",
+          "scanned": false,
+          "range": 983.6773373013983,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 12947,
+          "pos": [
+            15712.879387975698,
+            1035.5404691289511,
+            -11104.600855945198
+          ],
+          "speed": 254.43666666666715,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "braking",
+          "scanned": false,
+          "range": 601.9723985181274,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 13117,
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "working",
+          "scanned": false,
+          "range": 521.9287466831181,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Aim and hold scan",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 13357,
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "working",
+          "scanned": true,
+          "range": 521.9287466831181,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": "cut",
+          "notice": "Drilling seam",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 13553,
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "dock",
+          "scanned": true,
+          "range": 521.9287466831181,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 3,
+          "remaining": 27,
+          "loose": 0,
+          "free": 36
+        },
+        {
+          "tick": 13809,
+          "pos": [
+            15535.141201637227,
+            1166.8489903806328,
+            -10957.179340264154
+          ],
+          "speed": 443.81333333333225,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "dock",
+          "scanned": true,
+          "range": 697.2676433736846,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 3,
+          "remaining": 27,
+          "loose": 0,
+          "free": 36
+        },
+        {
+          "tick": 14049,
+          "pos": [
+            14768.315547578673,
+            2016.7547808231097,
+            -10758.846474299742
+          ],
+          "speed": 595.1999999999999,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "dock",
+          "scanned": true,
+          "range": 1763.6258016727945,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 3,
+          "remaining": 27,
+          "loose": 0,
+          "free": 36
+        },
+        {
+          "tick": 14120,
+          "pos": [
+            14535.807569886754,
+            2274.3604750526874,
+            -10698.881498616376
+          ],
+          "speed": 595.1999999999999,
+          "status": "won",
+          "domain": "surface",
+          "stage": "dock",
+          "scanned": true,
+          "range": 2106.886977208124,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 3,
+          "remaining": 27,
+          "loose": 0,
+          "free": 36
+        }
+      ],
+      "phases": [
+        "orbit",
+        "near",
+        "upper",
+        "above",
+        "cloud",
+        "surface"
+      ],
+      "samples": 661,
+      "maxTicks": 30,
+      "inputs": [
+        [
+          63,
+          "mouse",
+          -11,
+          14
+        ],
+        [
+          63,
+          "KeyW",
+          true
+        ],
+        [
+          63,
+          "ShiftLeft",
+          true
+        ],
+        [
+          65,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          6333,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          7087,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          7859,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          8475,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          8889,
+          "mouse",
+          -1,
+          -0.0
+        ],
+        [
+          9009,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          9391,
+          "mouse",
+          1,
+          0
+        ],
+        [
+          9495,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          9811,
+          "mouse",
+          -1,
+          -0.0
+        ],
+        [
+          9891,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          10191,
+          "mouse",
+          1,
+          0
+        ],
+        [
+          10221,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          10607,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          10865,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          10895,
+          "mouse",
+          1,
+          -0.0
+        ],
+        [
+          11153,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          11183,
+          "mouse",
+          -1,
+          0
+        ],
+        [
+          11363,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          11423,
+          "mouse",
+          1,
+          -0.0
+        ],
+        [
+          11631,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          11661,
+          "mouse",
+          -1,
+          0
+        ],
+        [
+          11781,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          11811,
+          "mouse",
+          1,
+          -0.0
+        ],
+        [
+          11991,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          12021,
+          "mouse",
+          -1,
+          0
+        ],
+        [
+          12171,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          12231,
+          "ShiftLeft",
+          false
+        ],
+        [
+          12261,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          12351,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          12381,
+          "mouse",
+          1,
+          -0.0
+        ],
+        [
+          12471,
+          "mouse",
+          -0.0,
+          -1
+        ],
+        [
+          12501,
+          "mouse",
+          -1,
+          0
+        ],
+        [
+          12591,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          12651,
+          "mouse",
+          -1,
+          -0.0
+        ],
+        [
+          12681,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12711,
+          "mouse",
+          1,
+          0
+        ],
+        [
+          12741,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          12771,
+          "mouse",
+          -1,
+          -0.0
+        ],
+        [
+          12801,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12831,
+          "mouse",
+          1,
+          0
+        ],
+        [
+          12861,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          12891,
+          "mouse",
+          -1,
+          -0.0
+        ],
+        [
+          12921,
+          "mouse",
+          0,
+          -1
+        ],
+        [
+          12921,
+          "KeyU",
+          true
+        ],
+        [
+          12921,
+          "KeyW",
+          false
+        ],
+        [
+          12947,
+          "mouse",
+          1,
+          0
+        ],
+        [
+          12969,
+          "mouse",
+          -0.0,
+          1
+        ],
+        [
+          12987,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          13087,
+          "mouse",
+          127,
+          160
+        ],
+        [
+          13117,
+          "mouse",
+          6,
+          160
+        ],
+        [
+          13147,
+          "mouse",
+          0,
+          138
+        ],
+        [
+          13177,
+          "mouse",
+          0,
+          8
+        ],
+        [
+          13177,
+          "KeyI",
+          true
+        ],
+        [
+          13267,
+          "KeyI",
+          false
+        ],
+        [
+          13267,
+          "KeyK",
+          true
+        ],
+        [
+          13433,
+          "KeyK",
+          false
+        ],
+        [
+          13433,
+          "KeyO",
+          true
+        ],
+        [
+          13523,
+          "mouse",
+          160,
+          -160
+        ],
+        [
+          13523,
+          "KeyO",
+          false
+        ],
+        [
+          13553,
+          "mouse",
+          160,
+          -160
+        ],
+        [
+          13583,
+          "mouse",
+          160,
+          -160
+        ],
+        [
+          13613,
+          "mouse",
+          160,
+          -160
+        ],
+        [
+          13641,
+          "mouse",
+          160,
+          -71
+        ],
+        [
+          13671,
+          "mouse",
+          106,
+          -5
+        ],
+        [
+          13673,
+          "mouse",
+          6,
+          -1
+        ],
+        [
+          13673,
+          "KeyU",
+          false
+        ],
+        [
+          13673,
+          "KeyW",
+          true
+        ],
+        [
+          13673,
+          "ShiftLeft",
+          true
+        ],
+        [
+          13929,
+          "mouse",
+          1,
+          1
+        ],
+        [
+          13989,
+          "mouse",
+          -1,
+          -1
+        ],
+        [
+          14019,
+          "mouse",
+          0,
+          1
+        ],
+        [
+          14049,
+          "mouse",
+          1,
+          -1
+        ],
+        [
+          14079,
+          "mouse",
+          -1,
+          1
+        ],
+        [
+          14120,
+          "KeyW",
+          false
+        ],
+        [
+          14120,
+          "ShiftLeft",
+          false
+        ]
+      ],
+      "transfers": [
+        {
+          "tick": 13267,
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "working",
+          "scanned": true,
+          "range": 521.9287466831181,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Survey complete \u00b7 iron G2",
+          "collected": 0,
+          "remaining": 30,
+          "loose": 0,
+          "free": 39
+        },
+        {
+          "tick": 13433,
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "working",
+          "scanned": true,
+          "range": 521.9287466831181,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": "collect",
+          "notice": "Collector in flight",
+          "collected": 0,
+          "remaining": 27,
+          "loose": 3,
+          "free": 39
+        },
+        {
+          "tick": 13523,
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "speed": 0,
+          "status": "flying",
+          "domain": "surface",
+          "stage": "working",
+          "scanned": true,
+          "range": 521.9287466831181,
+          "target": "seam:v1/cinder/49619/0",
+          "mode": null,
+          "notice": "Hold cutter within 900 m",
+          "collected": 3,
+          "remaining": 27,
+          "loose": 0,
+          "free": 36
+        }
+      ],
+      "premature": false,
+      "discontinuities": 0,
+      "done": true,
+      "stage": "dock",
+      "siteId": "seam:v1/cinder/49619/0",
+      "quantity": 3,
+      "last": {
+        "tick": 14120,
+        "pos": [
+          14535.807569886754,
+          2274.3604750526874,
+          -10698.881498616376
+        ],
+        "speed": 595.1999999999999,
+        "status": "won",
+        "domain": "surface",
+        "stage": "dock",
+        "scanned": true,
+        "range": 2106.886977208124,
+        "target": "seam:v1/cinder/49619/0",
+        "mode": null,
+        "notice": "Hold cutter within 900 m",
+        "collected": 3,
+        "remaining": 27,
+        "loose": 0,
+        "free": 36
+      },
+      "first": {
+        "tick": 0,
+        "pos": [
+          20140,
+          23500,
+          -54200
+        ],
+        "speed": 155,
+        "status": "flying",
+        "domain": "orbit",
+        "stage": "approach",
+        "scanned": false,
+        "range": 49243.43752219679,
+        "target": "seam:v1/cinder/49619/0",
+        "mode": null,
+        "notice": "Select a seam or aim at a vein",
+        "collected": 0,
+        "remaining": 30,
+        "loose": 0,
+        "free": 39
+      },
+      "site": {
+        "id": "seam:v1/cinder/49619/0",
+        "world": "cinder",
+        "seed": 49619,
+        "name": "Courier Deck \u00b7 seam 1",
+        "domain": "surface",
+        "mineral": "iron",
+        "initial": 30,
+        "grade": 2,
+        "pos": [
+          15613.333333333332,
+          475.82321166992193,
+          -10906.666666666668
+        ],
+        "normal": [
+          0.1714125317131792,
+          0.9807444117558907,
+          -0.09358494954462644
+        ],
+        "scanned": false,
+        "remaining": 30
+      },
+      "brake": 1.16,
+      "halt": [
+        15697.32547387279,
+        956.3879734303084,
+        -10952.523291943535
+      ],
+      "departure": {
+        "name": "Courier Deck \u00b7 seam 1",
+        "pos": [
+          15613.333333333332,
+          475.82321166992193,
+          -10906.666666666668
+        ],
+        "deposit": "seam:v1/cinder/49619/0"
+      },
+      "surveyed": [
+        [
+          "rock:v1/cinder/49619/11/-1/-1",
+          15
+        ]
+      ],
+      "lockTick": 60,
+      "tender": {
+        "tick": 13297,
+        "pos": [
+          15644.326683433626,
+          653.1530405258403,
+          -10865.58789801636
+        ],
+        "target": [
+          15613.333333333332,
+          475.82321166992193,
+          -10906.666666666668
+        ]
+      },
+      "drone": {
+        "tick": 13433,
+        "pos": [
+          15687.953696744844,
+          900.1342551344512,
+          -10985.241436314926
+        ],
+        "fragment": {
+          "id": "seam:v1/cinder/49619/0/400/3",
+          "mineral": "iron",
+          "qty": 3,
+          "pos": [
+            15616.418758904168,
+            493.47661108152795,
+            -10908.35119575847
+          ]
+        }
+      },
+      "reason": "Docked at Courier Deck",
+      "log": [
+        {
+          "type": "launch",
+          "tick": 0,
+          "domain": "orbit",
+          "pos": [
+            20140,
+            23500,
+            -54200
+          ],
+          "eventPos": null,
+          "id": null,
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 155
+        },
+        {
+          "type": "domain",
+          "tick": 3536,
+          "domain": "near",
+          "pos": [
+            18657.162015021488,
+            15999.219473409312,
+            -39823.21341966366
+          ],
+          "eventPos": [
+            18657.162015021488,
+            15999.219473409312,
+            -39823.21341966366
+          ],
+          "id": null,
+          "from": "orbit",
+          "to": "near",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 465.5
+        },
+        {
+          "type": "domain",
+          "tick": 5781,
+          "domain": "upper",
+          "pos": [
+            17867.984650704304,
+            11999.499422917379,
+            -32159.993285938453
+          ],
+          "eventPos": [
+            17867.984650704304,
+            11999.499422917379,
+            -32159.993285938453
+          ],
+          "id": null,
+          "from": "near",
+          "to": "upper",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 313.50001409256106
+        },
+        {
+          "type": "domain",
+          "tick": 10135,
+          "domain": "above",
+          "pos": [
+            16528.08971893976,
+            5198.560735091951,
+            -19099.5976625455
+          ],
+          "eventPos": [
+            16528.08971893976,
+            5198.560735091951,
+            -19099.5976625455
+          ],
+          "id": null,
+          "from": "upper",
+          "to": "above",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 595.1999999999999
+        },
+        {
+          "type": "domain",
+          "tick": 11218,
+          "domain": "cloud",
+          "pos": [
+            16194.97672384676,
+            3499.910278430411,
+            -15837.92988039885
+          ],
+          "eventPos": [
+            16194.97672384676,
+            3499.910278430411,
+            -15837.92988039885
+          ],
+          "id": null,
+          "from": "above",
+          "to": "cloud",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 561.1250000000002
+        },
+        {
+          "type": "domain",
+          "tick": 12022,
+          "domain": "surface",
+          "pos": [
+            15959.977072586584,
+            2299.1369021880646,
+            -13531.835048268655
+          ],
+          "eventPos": [
+            15959.977072586584,
+            2299.1369021880646,
+            -13531.835048268655
+          ],
+          "id": null,
+          "from": "cloud",
+          "to": "surface",
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 313.5
+        },
+        {
+          "type": "assay",
+          "tick": 13267,
+          "domain": "surface",
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "eventPos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "id": "seam:v1/cinder/49619/0",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCut",
+          "tick": 13427,
+          "domain": "surface",
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "eventPos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "id": "seam:v1/cinder/49619/0/400/3",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "oreCollect",
+          "tick": 13499,
+          "domain": "surface",
+          "pos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "eventPos": [
+            15702.26068431298,
+            981.4657839450359,
+            -11000.619484426217
+          ],
+          "id": "seam:v1/cinder/49619/0/400/3",
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 0
+        },
+        {
+          "type": "discover",
+          "tick": 13885,
+          "domain": "surface",
+          "pos": [
+            15305.36615969185,
+            1421.7350955354482,
+            -10897.452845261076
+          ],
+          "eventPos": [
+            14540,
+            900,
+            -10700
+          ],
+          "id": null,
+          "from": null,
+          "to": null,
+          "name": "Courier Deck",
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 595.1999999999999
+        },
+        {
+          "type": "won",
+          "tick": 14120,
+          "domain": "surface",
+          "pos": [
+            14535.807569886754,
+            2274.3604750526874,
+            -10698.881498616376
+          ],
+          "eventPos": [
+            14535.807569886754,
+            2274.3604750526874,
+            -10698.881498616376
+          ],
+          "id": null,
+          "from": null,
+          "to": null,
+          "name": null,
+          "amount": null,
+          "bounty": null,
+          "weapon": null,
+          "wreck": null,
+          "shield": 100,
+          "hull": 166,
+          "kills": 0,
+          "speed": 595.1999999999999
+        }
+      ],
+      "action": {
+        "type": "flight",
+        "to": "pad",
+        "ticks": 14120,
+        "hp": 166,
+        "ammo": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kills": 0,
+        "proof": null,
+        "lost": false,
+        "mining": {
+          "rev": 400,
+          "vessel": "airframe:v2/398",
+          "lots": [
+            {
+              "id": "seam:v1/cinder/49619/0",
+              "cut": 3,
+              "taken": 3
+            }
+          ]
+        }
+      },
+      "world": "cinder",
+      "density": "peaceful",
+      "seed": 49619,
+      "quality": "retro"
+    }
+  },
+  "receipts": [
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/379",
+        "action": {
+          "type": "industry"
+        },
+        "text": "Industrial charter v1 \u00b7 seven worlds and seven belts open for prospecting.",
+        "delta": 0
+      },
+      "sha256": "8c71db63384f07a372fc92304ba028f7a4e126fff23fdee6dfaacf1560f044c3",
+      "credits": 242525,
+      "station": "pad",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 0,
+        "spent": {},
+        "mined": {},
+        "lost": {},
+        "hold": {},
+        "jobs": [],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 985306
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/380",
+        "action": {
+          "id": "cutter",
+          "type": "equip"
+        },
+        "text": "Field cutter installed.",
+        "delta": -400
+      },
+      "sha256": "4314fb47f9f4f121a6e3333860685aa90134942cccaaa0b69dd7cecc1b9bdf7f",
+      "credits": 242125,
+      "station": "pad",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 0,
+        "spent": {},
+        "mined": {},
+        "lost": {},
+        "hold": {},
+        "jobs": [],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 985706
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/381",
+        "action": {
+          "id": "analyser",
+          "type": "equip"
+        },
+        "text": "Assay lens installed.",
+        "delta": -950
+      },
+      "sha256": "f1f5036011cde50d404a23ce33872bffba2ef2a77777e58ca9cb67dc3def49e8",
+      "credits": 241175,
+      "station": "pad",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 0,
+        "spent": {},
+        "mined": {},
+        "lost": {},
+        "hold": {},
+        "jobs": [],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 986656
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/382",
+        "action": {
+          "id": "collector",
+          "type": "equip"
+        },
+        "text": "Collector drone installed.",
+        "delta": -2300
+      },
+      "sha256": "3111c4a175c922878a02f68e55fb0022fca3ddc7406c6a6b160379d5ac368de9",
+      "credits": 238875,
+      "station": "pad",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 0,
+        "spent": {},
+        "mined": {},
+        "lost": {},
+        "hold": {},
+        "jobs": [],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 988956
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/383",
+        "action": {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            30,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 100,
+          "kills": 0,
+          "lost": false,
+          "mining": {
+            "rev": 382,
+            "vessel": "airframe:v2/0",
+            "lots": [
+              {
+                "id": "rock:v1/cinder/49619/11/-1/-1",
+                "cut": 9,
+                "taken": 9
+              }
+            ]
+          },
+          "outpost": "cinderEast",
+          "proof": null,
+          "ticks": 13562,
+          "to": "cinderEast",
+          "type": "flight"
+        },
+        "text": "Docked at Sawtooth Yards. Recovered 9 units \u00b7 0 left in the field.",
+        "delta": 0
+      },
+      "sha256": "2b8c787c6892d7f927242efe8eeeb1690f6388bcc3f0c030b713e65ebdcea1d6",
+      "credits": 238875,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 1,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 9
+        },
+        "jobs": [],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 735969
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/384",
+        "action": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "type": "pledge"
+        },
+        "text": "Reserved 751 cr for 1 Vacuum steel.",
+        "delta": 0
+      },
+      "sha256": "e90ba01082979bf8ec67ac84981d01448a3dae21b2b9fc27539478ef93c74a1b",
+      "credits": 238875,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 1,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 9
+        },
+        "jobs": [],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 0
+        }
+      },
+      "market": 735218
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/385",
+        "action": {
+          "good": "steel",
+          "type": "process"
+        },
+        "text": "Started Vacuum steel \u00b7 64 cr.",
+        "delta": -64
+      },
+      "sha256": "9bf7788159e747f384196f41ff6540636bddfc6cb5cbd3ffef7cc5d4697032b1",
+      "credits": 238811,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 1,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 7
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/384/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          }
+        ],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 0
+        }
+      },
+      "market": 735282
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/386",
+        "action": {
+          "good": "steel",
+          "type": "process"
+        },
+        "text": "Started Vacuum steel \u00b7 64 cr.",
+        "delta": -64
+      },
+      "sha256": "ed142f7bc7c12c872bba673bd2cf2046c005b6c2d97d2b8bee5edffbc0ab155a",
+      "credits": 238747,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 1,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 5
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/384/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          },
+          {
+            "id": "batch:v1/49619/385/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          }
+        ],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 0
+        }
+      },
+      "market": 735346
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/387",
+        "action": {
+          "good": "steel",
+          "type": "process"
+        },
+        "text": "Started Vacuum steel \u00b7 64 cr.",
+        "delta": -64
+      },
+      "sha256": "28589021791f35014eabeabdea9a659b7d25fcf522da0f10b8db36d2cb654a82",
+      "credits": 238683,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 1,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/384/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          },
+          {
+            "id": "batch:v1/49619/385/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          },
+          {
+            "id": "batch:v1/49619/386/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          }
+        ],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 0
+        }
+      },
+      "market": 735410
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/388",
+        "action": {
+          "type": "shift"
+        },
+        "text": "Expedited shift \u00b7 40 cr \u00b7 industrial day 2.",
+        "delta": -40
+      },
+      "sha256": "d165c3d2863fc012a6b135ef8f031810d7514a6cb543f1700e8b8dccfec9eecd",
+      "credits": 238643,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 2,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/384/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          },
+          {
+            "id": "batch:v1/49619/385/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          },
+          {
+            "id": "batch:v1/49619/386/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          }
+        ],
+        "used": {},
+        "made": {},
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 0
+        }
+      },
+      "market": 735450
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/389",
+        "action": {
+          "id": "batch:v1/49619/384/cinderEast/steel",
+          "type": "collect"
+        },
+        "text": "Collected 1 Vacuum steel.",
+        "delta": 0
+      },
+      "sha256": "a2ef7ea138e85cf902a343d1d186c182729aedf29beaeffc563e3f5ed2b2a515",
+      "credits": 238643,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 2,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3,
+          "steel": 1
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/385/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          },
+          {
+            "id": "batch:v1/49619/386/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          }
+        ],
+        "used": {
+          "iron": 2
+        },
+        "made": {
+          "steel": 1
+        },
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 1
+        }
+      },
+      "market": 735450
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/390",
+        "action": {
+          "id": "batch:v1/49619/385/cinderEast/steel",
+          "type": "collect"
+        },
+        "text": "Collected 1 Vacuum steel.",
+        "delta": 0
+      },
+      "sha256": "9cd7429d4024a26e189cd96ffe1417d422106e88619813f503c5a8c52a405a76",
+      "credits": 238643,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 2,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3,
+          "steel": 2
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/386/cinderEast/steel",
+            "station": "cinderEast",
+            "good": "steel",
+            "qty": 1,
+            "ready": 2
+          }
+        ],
+        "used": {
+          "iron": 4
+        },
+        "made": {
+          "steel": 2
+        },
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 1
+        }
+      },
+      "market": 735450
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/391",
+        "action": {
+          "id": "batch:v1/49619/386/cinderEast/steel",
+          "type": "collect"
+        },
+        "text": "Collected 1 Vacuum steel.",
+        "delta": 0
+      },
+      "sha256": "2efc7e34b5f459372bc5093b1fc3d5e725a4e115d5221085229e54729e7271e8",
+      "credits": 238643,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 2,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3,
+          "steel": 3
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6
+        },
+        "made": {
+          "steel": 3
+        },
+        "stock": {},
+        "transit": [],
+        "consumed": {},
+        "contract": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "station": "cinderEast",
+          "good": "steel",
+          "qty": 1,
+          "pay": 751,
+          "expires": 6,
+          "made": 1
+        }
+      },
+      "market": 735450
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/392",
+        "action": {
+          "id": "pledge:v1/49619/383/cinderEast/steel",
+          "type": "fulfil"
+        },
+        "text": "Industrial contract complete \u00b7 +751 cr.",
+        "delta": 751
+      },
+      "sha256": "5cecf3911f4f9a2bd3a2c0382d4470422a749858d56f9ce3f5f975918d96074f",
+      "credits": 239394,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 2,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3,
+          "steel": 2
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6
+        },
+        "made": {
+          "steel": 3
+        },
+        "stock": {
+          "cinderEast": {
+            "steel": 1
+          }
+        },
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 735450
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/393",
+        "action": {
+          "good": "truss",
+          "type": "process"
+        },
+        "text": "Started Dock truss \u00b7 140 cr.",
+        "delta": -140
+      },
+      "sha256": "b8b8c3acfa28523c3934306f01e682dd0be9a781405d14a1a19dcefeaf334a48",
+      "credits": 239254,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 2,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/392/cinderEast/truss",
+            "station": "cinderEast",
+            "good": "truss",
+            "qty": 1,
+            "ready": 4
+          }
+        ],
+        "used": {
+          "iron": 6
+        },
+        "made": {
+          "steel": 3
+        },
+        "stock": {
+          "cinderEast": {
+            "steel": 1
+          }
+        },
+        "transit": [],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 735590
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/394",
+        "action": {
+          "type": "shift"
+        },
+        "text": "Expedited shift \u00b7 40 cr \u00b7 industrial day 3.",
+        "delta": -40
+      },
+      "sha256": "8cb46689dadd895bbb62b4cc1150c142f2434c9f507aa06877ec255661c56b0d",
+      "credits": 239214,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 3,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/392/cinderEast/truss",
+            "station": "cinderEast",
+            "good": "truss",
+            "qty": 1,
+            "ready": 4
+          }
+        ],
+        "used": {
+          "iron": 6
+        },
+        "made": {
+          "steel": 3
+        },
+        "stock": {},
+        "transit": [
+          {
+            "id": "works:v1/49619/3/cinderEast/cinderWest/steel",
+            "from": "cinderEast",
+            "to": "cinderWest",
+            "good": "steel",
+            "qty": 1
+          }
+        ],
+        "consumed": {},
+        "contract": null
+      },
+      "market": 735630
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/395",
+        "action": {
+          "type": "shift"
+        },
+        "text": "Expedited shift \u00b7 40 cr \u00b7 industrial day 4.",
+        "delta": -40
+      },
+      "sha256": "9703766d7fe0321d444e2783cc802d3c8f1683cb8792ed30aa3d429af793bdfa",
+      "credits": 239174,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 4,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [
+          {
+            "id": "batch:v1/49619/392/cinderEast/truss",
+            "station": "cinderEast",
+            "good": "truss",
+            "qty": 1,
+            "ready": 4
+          }
+        ],
+        "used": {
+          "iron": 6
+        },
+        "made": {
+          "steel": 3
+        },
+        "stock": {},
+        "transit": [],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 735670
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/396",
+        "action": {
+          "id": "batch:v1/49619/392/cinderEast/truss",
+          "type": "collect"
+        },
+        "text": "Collected 1 Dock truss.",
+        "delta": 0
+      },
+      "sha256": "2485dc8b6ac05950f7c08debe25023f2fc35ae6df8b5e1afa7a85b3b2b4e3414",
+      "credits": 239174,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 4,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3,
+          "truss": 1
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6,
+          "steel": 2
+        },
+        "made": {
+          "steel": 3,
+          "truss": 1
+        },
+        "stock": {},
+        "transit": [],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 735670
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/397",
+        "action": {
+          "good": "truss",
+          "qty": 1,
+          "type": "deliver"
+        },
+        "text": "Sold 1 Dock truss \u00b7 +1662 cr.",
+        "delta": 1662
+      },
+      "sha256": "4339eb4e3bd97fc2b85b76debb5f9e7419310672daff24c0f4c585df1a77681d",
+      "credits": 240836,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/0",
+      "hull": "kestrel",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 4,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6,
+          "steel": 2
+        },
+        "made": {
+          "steel": 3,
+          "truss": 1
+        },
+        "stock": {
+          "cinderEast": {
+            "truss": 1
+          }
+        },
+        "transit": [],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 734008
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/398",
+        "action": {
+          "id": "excavator",
+          "type": "buyShip"
+        },
+        "text": "Purchased and boarded Excavator.",
+        "delta": -37000
+      },
+      "sha256": "8a624fb1623511ec81542bae770ee97789623e600ebf39fedc30845a9b813268",
+      "credits": 203836,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/398",
+      "hull": "excavator",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 4,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6,
+          "steel": 2
+        },
+        "made": {
+          "steel": 3,
+          "truss": 1
+        },
+        "stock": {
+          "cinderEast": {
+            "truss": 1
+          }
+        },
+        "transit": [],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 771008
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/399",
+        "action": {
+          "id": "analyser",
+          "type": "equip"
+        },
+        "text": "Assay lens installed.",
+        "delta": -950
+      },
+      "sha256": "f2de9c82dec93cdd1ec2258e8b59c35c7ed8bbe64ecad202899a575f545c8897",
+      "credits": 202886,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/398",
+      "hull": "excavator",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 4,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6,
+          "steel": 2
+        },
+        "made": {
+          "steel": 3,
+          "truss": 1
+        },
+        "stock": {
+          "cinderEast": {
+            "truss": 1
+          }
+        },
+        "transit": [],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 771958
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/400",
+        "action": {
+          "id": "collector",
+          "type": "equip"
+        },
+        "text": "Collector drone installed.",
+        "delta": -2300
+      },
+      "sha256": "7f8d81f43be8dd8ecd98f254ab585e5c5b0ec7561dcace0152282371693a3116",
+      "credits": 200586,
+      "station": "cinderEast",
+      "vessel": "airframe:v2/398",
+      "hull": "excavator",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 4,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9
+        },
+        "mined": {
+          "iron": 9
+        },
+        "lost": {},
+        "hold": {
+          "iron": 3
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6,
+          "steel": 2
+        },
+        "made": {
+          "steel": 3,
+          "truss": 1
+        },
+        "stock": {
+          "cinderEast": {
+            "truss": 1
+          }
+        },
+        "transit": [],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 774258
+    },
+    {
+      "entry": {
+        "id": "9e03231d327cff9a1ec8d74103d8c801/401",
+        "action": {
+          "ammo": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "hp": 166,
+          "kills": 0,
+          "lost": false,
+          "mining": {
+            "rev": 400,
+            "vessel": "airframe:v2/398",
+            "lots": [
+              {
+                "id": "seam:v1/cinder/49619/0",
+                "cut": 3,
+                "taken": 3
+              }
+            ]
+          },
+          "proof": null,
+          "ticks": 14120,
+          "to": "pad",
+          "type": "flight"
+        },
+        "text": "Docked at Courier Deck. Recovered 3 units \u00b7 0 left in the field.",
+        "delta": 0
+      },
+      "sha256": "f3f73f636cb69fd35683fe2acf824425d809e66aef0bf39ed16b3cc1a85a2e63",
+      "credits": 200586,
+      "station": "pad",
+      "vessel": "airframe:v2/398",
+      "hull": "excavator",
+      "industry": {
+        "version": 1,
+        "through": 378,
+        "day": 5,
+        "spent": {
+          "rock:v1/cinder/49619/11/-1/-1": 9,
+          "seam:v1/cinder/49619/0": 3
+        },
+        "mined": {
+          "iron": 12
+        },
+        "lost": {},
+        "hold": {
+          "iron": 6
+        },
+        "jobs": [],
+        "used": {
+          "iron": 6,
+          "steel": 2
+        },
+        "made": {
+          "steel": 3,
+          "truss": 1
+        },
+        "stock": {},
+        "transit": [
+          {
+            "id": "works:v1/49619/5/cinderEast/cinderWest/truss",
+            "from": "cinderEast",
+            "to": "cinderWest",
+            "good": "truss",
+            "qty": 1
+          }
+        ],
+        "consumed": {
+          "steel": 1
+        },
+        "contract": null
+      },
+      "market": 988956
+    }
+  ],
+  "focused": [
+    "#port-industry",
+    "#pilot-accept",
+    "#port-item-cutter",
+    "#port-equip-cutter",
+    "#pilot-accept",
+    "#port-item-analyser",
+    "#port-equip-analyser",
+    "#pilot-accept",
+    "#port-item-collector",
+    "#port-equip-collector",
+    "#pilot-accept",
+    "#port-survey",
+    "#port-plot-deposit",
+    "#port-pledges",
+    "#port-pledge-1",
+    "#port-works",
+    "#port-process-steel",
+    "#port-process-steel",
+    "#port-process-steel",
+    "#port-shift",
+    "#port-collect-0",
+    "#port-collect-0",
+    "#port-collect-0",
+    "#port-pledges",
+    "#port-fulfil",
+    "#port-works",
+    "#port-process-truss",
+    "#port-shift",
+    "#port-shift",
+    "#port-collect-0",
+    "#port-exchange",
+    "#port-deliver-truss",
+    "#port-inspect-seeker",
+    "#port-inspect-mule",
+    "#port-inspect-harvester",
+    "#port-inspect-excavator",
+    "#port-buyShip-excavator",
+    "#pilot-accept",
+    "#port-item-analyser",
+    "#port-equip-analyser",
+    "#pilot-accept",
+    "#port-item-collector",
+    "#port-equip-collector",
+    "#pilot-accept",
+    "#port-export",
+    "#port-survey",
+    "#port-survey",
+    "#port-plot-deposit",
+    "#port-export"
+  ],
+  "reconnectChecks": [
+    "#port-industry",
+    "#port-equip-cutter",
+    "#port-equip-analyser",
+    "#port-equip-collector",
+    "#port-buyShip-excavator",
+    "#port-equip-analyser",
+    "#port-equip-collector"
+  ],
+  "requestedHardware": false,
+  "controls": "Synthetic standard Gamepad API, keyboard and relative mouse. Physical devices NOT RUN.",
+  "scope": "Ordinary RAF, 120 Hz simulation. Capture and instrumentation included. Human gameplay NOT RUN.",
+  "source": "8681138bd9553bb45e235982e036680da36b2d0c7c026ccf1fa58f72aa0060a9",
+  "zipSha256": "d61ae62a95b07cbf201d985514a17c233e6fa895aa8207d91b5cd58f32302c84",
+  "chromium": "151.0.7922.34",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "previews": {
+    "seeker": {
+      "hull": "seeker",
+      "width": 484,
+      "height": 192,
+      "opaque": 9882
+    },
+    "mule": {
+      "hull": "mule",
+      "width": 484,
+      "height": 192,
+      "opaque": 20357
+    },
+    "harvester": {
+      "hull": "harvester",
+      "width": 484,
+      "height": 192,
+      "opaque": 20519
+    },
+    "excavator": {
+      "hull": "excavator",
+      "width": 484,
+      "height": 192,
+      "opaque": 15807
+    }
+  },
+  "reopened": "7f8d81f43be8dd8ecd98f254ab585e5c5b0ec7561dcace0152282371693a3116"
+}
