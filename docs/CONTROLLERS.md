@@ -1,5 +1,20 @@
 # The Universal Pilot · v0.5.4
 
+## Corporate Sovereignty · v0.7.0
+
+Open **Independent Pilot → Campaign**. At the first tab, the previous-tab shoulder wraps to Campaign. Use the D-pad, arrows or mouse to move, A or Enter to select and B or Escape to back out. Confirmations start on the safe choice. Centre sticks and release held buttons after reconnecting. Rebinding uses the same controller profiles as the flight deck. **Chapters** selects an operation for inspection or unpaid practice after recovery.
+
+| During a case sortie | Standard pad | Default keyboard or mouse |
+| --- | --- | --- |
+| Toggle guidance | R3 | J |
+| Request final recovery | L3 | L |
+| Pitch and yaw | Left stick | Mouse or arrows |
+| Change throttle | Right stick vertically | W and S |
+| Camera | Y | V |
+| Orders and pause | View or Menu | M or Escape |
+
+The orders menu includes wing commands, targeting and subsystem selection. Heavy pilots also have shields, batteries and turret orders. The assigned controls take precedence. For a guided run, centre the controls. Deliberate steering resumes manual flight. Hold within the displayed range and speed until the progress bar fills. Crossing the recovery plane before completing the objectives cannot bank the file. [Practice flight](CORPORATE-SOVEREIGNTY.md) · [Synthetic control checks](../evidence/fv-007/campaign/browser.json). Physical device results remain outstanding.
+
 ## Jump Gate
 
 Use the existing configured port controls to open Atlas. Move between fields with the D-pad, change a selection left or right and confirm with A. A booked job fixes the next leg. Centre the controls before launching with Auto. A deliberate steering input takes over. A newly connected pad must return to neutral before sending fresh commands.

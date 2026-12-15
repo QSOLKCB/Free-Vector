@@ -1,0 +1,37 @@
+{
+  "format": "free-vector.sovereignty.corpus.v1",
+  "seed": 7341989,
+  "progression": 1000,
+  "economic": 1000,
+  "failed": 1000,
+  "restored": 1000,
+  "branches": 729,
+  "endings": {
+    "mutual": 243,
+    "office": 243,
+    "bond": 243
+  },
+  "overridden": 246,
+  "rewards": 18000,
+  "duplicateRefusals": 36000,
+  "awards": {
+    "min": 6765,
+    "max": 6990
+  },
+  "interrupted": {
+    "campaignFlight": 386,
+    "campaignAccept": 181,
+    "campaignDecline": 206,
+    "campaignStart": 227
+  },
+  "profiles": [
+    323,
+    327,
+    350
+  ],
+  "distinctPathsWithCrew": 1000,
+  "closedJournalChain": "0905337d8dc7673cbb2e6dac75f94108d3571c9ace8d6f26c3403e9f78281cc9",
+  "interruptionChain": "059f00601ef5fbc5b4a9479f5afe1b0695dcb0815682082f8c7c807a2dd594b8",
+  "decisionChain": "49e06ce37c6400ac5a2f690f168fcfc1136ee0f23bba6fbd17d7d2c32f60835b",
+  "status": "PASS"
+}

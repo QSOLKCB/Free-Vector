@@ -1,5 +1,11 @@
 # Independent Pilot • Surface and orbital markets
 
+## The investigation trust
+
+A single optional case has a declared endowment of 12,000 cr. Basic grants across all eighteen operations total 6,585 cr. An admitted supporting record can add 15 cr once per operation. A trusted counterparty can contribute a 25 cr supplement through the same finite account. The player receives exactly the amount deducted from that account. Mandates pay nothing. Restrictions on sponsorship expire after three recovered operations. They do not freeze independent trade.
+
+An audit of a disputed furnace booking creates documentary evidence. The separate Prospector system owns every actual batch, ore unit and stock change. Actual interstellar shipments use Jump Gate custody and destination settlement. Escorted tactical vessels have no second saleable stock. [Recorded freight and industrial route](../evidence/fv-007/playthroughs/README.md)
+
 The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
 
 **Launch without a contract to fly wherever you want.** Every port on your current world accepts a freelance flight. Pick a heading and fly, pursue hostiles, look for wreckage, follow a local rumour or carry your own goods. The next successful dock settles that flight. A contract reserves a specific route and replaces freelance awards with the agreed fee. All these activities work from a new captain without playing Story.

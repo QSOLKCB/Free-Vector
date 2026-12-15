@@ -1,5 +1,9 @@
 # Shared definitions and distinct universes
 
+## The second manifest
+
+[The continuity review](CORPORATE-SOVEREIGNTY-CONTINUITY.md) separates published material, in-world testimony, new fiction and unresolved questions. The Free-Vector hearing concerns a new dispatch, D41. A reused district name or signature cannot establish an earlier squad’s success, the identity of a corporation or a crew member’s fate. Open Keel, the Passage Office and Kiln & Spur are new counterparties with local standing. No reputation or item travels between games.
+
 FV-005B can reuse the idea of a freight provider, cargo unit, hull class, equipment slot or dock across five games. Each game still decides what a unit means, how a ship flies, who owns a station and which events happened. This is a proposal for future content exchange. Independent Pilot runs offline with local data and requires no other game, shared database or save conversion.
 
 ## What the games actually share

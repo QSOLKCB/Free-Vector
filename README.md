@@ -6,7 +6,19 @@
 
 # Free-Vector
 
-**FV-006E · The Jump Gate · v0.6.5 candidate**
+**FV-007 · Corporate Sovereignty · v0.7.0 candidate**
+
+![The freight offer at Courier Deck](evidence/fv-007/campaign/offer.jpg)
+
+**Who signed away a crew?** Take a routine steel order from a shift checker on Cinder Reach. Follow a disputed signature through the refinery queue, the last call of a missing convoy and a hearing at the far end of the gate network. By the time you return, three parties will want custody of your evidence.
+
+Open **Independent Pilot → Logbook** and export a backup. Choose **Campaign → Open case → Take assignment**. The starter ship can finish all six chapters. Fly manually or use the copilot, bring a wing or set off alone, and choose Peaceful for a civilian route. Work the markets between assignments. **Decline for now** keeps the whole sandbox available.
+
+Every one of the 18 operations ends with a physical recovery. A previous choice can outweigh your last vote. Read the three resolutions in the [pilot’s guide](docs/CORPORATE-SOVEREIGNTY.md#outcomes--spoilers) or discover one yourself. Your career stays open after the hearing.
+
+[Owner trial and route](docs/CORPORATE-SOVEREIGNTY.md) · [Save compatibility](docs/CAREER-COMPATIBILITY.md) · [Offline verification](GETTING_STARTED.md#verify-and-build) · [Three recorded journeys](evidence/fv-007/playthroughs/README.md) · [Implementation record](docs/CORPORATE-SOVEREIGNTY-CHECKPOINTS.md)
+
+## The Jump Gate
 
 ![Leaving Sawtooth Yards for Lyra](evidence/fv-006e/jump/outbound-gate.jpg)
 
@@ -14,7 +26,7 @@
 
 **L / L3** toggles guidance. **M / View** opens the tactical chart. The destination dock saves your journey. A trip home costs no gate toll. The two new systems have orbital exploration, trade and service stations. Capitals have an external mooring at Spindle. Take a regular ship to Veil.
 
-[Fly the full loop](docs/JUMP-GATE.md) · [Verify the offline ZIP](GETTING_STARTED.md#verify-and-build) · [Inspect the recorded voyage](evidence/fv-006e/README.md) · [Resume work](docs/JUMP-GATE-CHECKPOINTS.md)
+[Fly the full loop](docs/JUMP-GATE.md) · [Verify the offline ZIP](GETTING_STARTED.md#verify-and-build) · [Inspect the recorded voyage](evidence/fv-006e/README.md) · [Jump Gate history](docs/JUMP-GATE-CHECKPOINTS.md)
 
 ## The Helmsman
 

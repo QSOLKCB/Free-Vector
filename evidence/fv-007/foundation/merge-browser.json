@@ -1,0 +1,180 @@
+{
+  "commit": "02da1c8bf4cb995db6d0abc456459e9f1c96cb10",
+  "tree": "980a12089a8f2cfc8569e9f8bf38a7024d63b894",
+  "zipSha256": "d61ae62a95b07cbf201d985514a17c233e6fa895aa8207d91b5cd58f32302c84",
+  "scope": "Packaged offline Chromium replay. Synthetic controls and software renderer. No hardware claim.",
+  "jump": {
+    "status": "PASS",
+    "chromium": "151.0.7922.34",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "quality": "retro",
+    "browserErrors": [],
+    "unexpectedRequests": [],
+    "receiptSha256": "6541f37d130f151d31d509f8ae3710b625c58defb75048865596ea49d9a43710",
+    "profiles": [
+      "b5ee1fbd5d1320f69aafe869835367a8",
+      "58d64ac2c881279425a8ee25fe50f076"
+    ],
+    "commands": 51,
+    "transactions": [
+      {
+        "revision": 402,
+        "credits": 200586,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "ce193c2ce84581bb191f77f2b40cc8d55b06647c3932737a9b614baefc375361"
+      },
+      {
+        "revision": 403,
+        "credits": 200534,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "d4344b2038672a676b91c271f62cdb34d5eadd3377757c5e0ca2b166c767a1e7"
+      },
+      {
+        "revision": 404,
+        "credits": 200534,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "2f6ca523293e73ed15f5397d565c162b9142ce1cbb14a0b7d57cd07dff2022fb"
+      },
+      {
+        "revision": 405,
+        "credits": 200534,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "73a95042778290c8feb313bfee12096d5e7fdbdb9ee743ffe054ae6413e685e8"
+      },
+      {
+        "revision": 406,
+        "credits": 201239,
+        "system": "lyra",
+        "station": "cinderEast",
+        "sha256": "e2440d4b2e2a4d333bbb9098060fb9b54b4c2d776ffa8e69213a521c51534f05"
+      },
+      {
+        "revision": 407,
+        "credits": 201508,
+        "system": "lyra",
+        "station": "cinderEast",
+        "sha256": "73e47cd4cf61b8a6acc7f933006e8a197d2783efe5b86a6147c1ef743446a0be"
+      },
+      {
+        "revision": 408,
+        "credits": 201508,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "5d063f4f547c97a1da37978ce8b80af6e55c20af9bb657e4110b5f7695b4ae50"
+      },
+      {
+        "revision": 409,
+        "credits": 201508,
+        "system": "reach",
+        "station": "pad",
+        "sha256": "8b86ff62ddf660317ed3400b8bd26fe2b80a267ca8582b323facab4961bc9853"
+      }
+    ],
+    "screenshots": {
+      "climb.jpg": "6fc44960d4fcb07153f1e10fb7261fe785cf791b8dfdf3958109454699f955ad",
+      "bought.jpg": "bbc709f29ea344b70d90a5700e5d089def4f26995a1b0250636d62ad4c9d2dc9",
+      "outbound-atlas.jpg": "5c81787973ab6e2d08daeb156afe97fcaebbbc66acd9dea91c36506f8d776b2d",
+      "outbound-gate.jpg": "839009a109ea5d06aa4370c95ac404b97b5ed18e5905407c438d4158faace809",
+      "outbound-transit.jpg": "2d29b55bcf99cb036394e18bc7b0439842b61afaae2fd24e82402d4689543ef5",
+      "discovery.jpg": "bc705df2b5e2d7694e120b2106c8b565b8500e25721857580c51e8725631c402",
+      "outbound-arrival.jpg": "4931e9d41cec3636d4c78b84026377e1bd3a9436e4128cb4b52907a0b33e6396",
+      "sold.jpg": "49568d76bb5df6a7e3358e1d6da410a664c34bd53d3db6b1dc92893001c897d3",
+      "restored.jpg": "7453a6b01f9c195bd133f91d97bf47985fed5338f9951a4cd52d121f3f0f21fd",
+      "return-atlas.jpg": "87a5eb80a925a6402c63f00048e924bbe7e05acd565d4c4141888bcfbf17677b",
+      "return-gate.jpg": "0d737de7b2900d9d273444c45f07bddfbd993281ca01f3b884e2448cc5d91100",
+      "return-transit.jpg": "7912b06079520b3edb987843e4cee26c178952d23e77b35a33ec20aa9e822631",
+      "return-arrival.jpg": "10bdd414b3ef6e4577d86f461dfd97c2b019962b2c01bf111a27aec2c698a93c",
+      "descent.jpg": "d29938566c509e09f32c0c5fb1e9b04542f09d6574a1d391125f66073e9cd679",
+      "home.jpg": "eb438d4bc86ce676d97d4d2246f0ece74e9fe901fd403743dda4b0a716113f0d"
+    },
+    "journals": {
+      "climb": "ce193c2ce84581bb191f77f2b40cc8d55b06647c3932737a9b614baefc375361",
+      "abroad": "73e47cd4cf61b8a6acc7f933006e8a197d2783efe5b86a6147c1ef743446a0be",
+      "return": "5d063f4f547c97a1da37978ce8b80af6e55c20af9bb657e4110b5f7695b4ae50",
+      "home": "8b86ff62ddf660317ed3400b8bd26fe2b80a267ca8582b323facab4961bc9853"
+    }
+  },
+  "heavy": {
+    "status": "PASS",
+    "chromium": "151.0.7922.34",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "quality": "retro",
+    "browserErrors": [],
+    "unexpectedRequests": [],
+    "receiptSha256": "bedbabb001df1180abaf5158d300936a632bdfa68ce574baff1ac7175fb0adfa",
+    "profiles": [
+      "f8c4eba1a48a2dfa2f543f7da8505834"
+    ],
+    "commands": 32,
+    "transactions": [
+      {
+        "revision": 376,
+        "credits": 237725,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "3217ef1cb38993285291a2063ba3330c9f2972d632cf933180ce206ea8e98054"
+      },
+      {
+        "revision": 377,
+        "credits": 237685,
+        "system": "lyra",
+        "station": "cinderEast",
+        "sha256": "6a71f567c9d593ba8d8079c5bfb5e76e994c3bf028909053d2de1d70d755234f"
+      },
+      {
+        "revision": 378,
+        "credits": 237685,
+        "system": "reach",
+        "station": "cinderEast",
+        "sha256": "53abab35e0abf23d321eca2c4e75a946496d01fe4f3b8667610fe8d12dfefaa8"
+      }
+    ],
+    "screenshots": {
+      "shrike.jpg": "5b0a8b5710b2e51621b17ea7073dba59b253f9098e8efae09772351946bb6e76",
+      "chart.jpg": "c309ee6416f40fc5b615ec5db2c743198f24a444fa9d35358c55a61e950a7018",
+      "denial.jpg": "fd8594d48e92df6543e125fbfa831498cf5e7a7e6a871723f1ebe2622b424380"
+    },
+    "aborts": {
+      "departure": {
+        "tick": 431,
+        "sha256": "3217ef1cb38993285291a2063ba3330c9f2972d632cf933180ce206ea8e98054"
+      },
+      "transit": {
+        "tick": 2198,
+        "sha256": "3217ef1cb38993285291a2063ba3330c9f2972d632cf933180ce206ea8e98054"
+      }
+    },
+    "moorings": [
+      {
+        "id": "capital:v1/374",
+        "hull": "shrike",
+        "station": "lyraSpindle",
+        "hp": 390,
+        "upgrades": [
+          "turret"
+        ]
+      },
+      {
+        "id": "capital:v1/374",
+        "hull": "shrike",
+        "station": "cinderEast",
+        "hp": 390,
+        "upgrades": [
+          "turret"
+        ]
+      }
+    ]
+  }
+}

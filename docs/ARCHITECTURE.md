@@ -1,5 +1,11 @@
 # Architecture · v0.5.4
 
+## Optional case v1
+
+The Campaign desk projects authenticated career state into briefings and evidence views. It dispatches intent through the same ticket and single-slot writer as trade. The chapter catalogue lives in sovereign-story.js with the inquiry and charter files. sovereign-case.js selects the next operation and validates authority. sovereignty.js validates the local berth, attaches evidence, transfers the award and applies confirmed mandates. Ordinary trade, mining and jump orders can add bounded cross-references after their own validators succeed.
+
+sovereign-flight.js advances the existing fleet simulation at 120 Hz inside a bounded assignment area. sovereign-view.js and sovereign-sector.js present that state using the existing renderer and audio buses. Only quantised commands cross into the journal. The reader executes those commands to regenerate field events and the extraction. A small in-memory cache stores verified results for short identical recordings. The pilot revision, assigned vessel and location are checked on every order. No background conflicts run between dispatches.
+
 ## Shipyard
 
 A verified v1 prefix runs under [pilot-log.js](../src/pilot-log.js). [Fleet-log](../src/fleet-log.js) records a deterministic boundary and checks both generations. The dock previews and submits the same pure transaction on a private copy. [Fleet orders](../src/fleet-ledger.js) own storage and exchange. The [catalogue](../src/fleet.js) computes the final fit once per launch. V2 careers use flight ruleset 8. The legacy career path and ordinary Free Flight remain separate.

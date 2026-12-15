@@ -8,6 +8,7 @@ import { CAPTAIN_HULLS as FLEET, CAPTAIN_KITS as KITS, fitStats } from './fleet.
 import { checkFleet, fleetOrder, fleetOrders, fleetWorth, upgradePilot } from './fleet-ledger.js';
 import { capitalFields, capitalOrder, capitalWorth, checkCapital } from './capital-ledger.js';
 import { checkIndustry, industrialDay, industrialWorth, industryFields, industryOrder, settleMining } from './industry.js';
+import {campaignFields,campaignOrder,observeCampaign} from './sovereignty.js';
 import { checkJump, jumpDay, jumpFields, jumpOrder } from './jump-ledger.js';
 import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
@@ -517,8 +518,9 @@ export function transact(player, action) {
     const capital=player.version===3&&validId(capitalFields,action?.type);
     const industrial=player.version===3&&validId(industryFields,action?.type);
     const jump=player.version===3&&validId(jumpFields,action?.type);
-    check(action && (order||capital||industrial||jump||validId(fields, action.type)), 'Unknown command.');
-    const keys = order?['id']:capital?capitalFields[action.type]:
+    const campaign=player.version===3&&validId(campaignFields,action?.type);
+    check(action && (order||capital||industrial||jump||campaign||validId(fields, action.type)), 'Unknown command.');
+    const keys = campaign?campaignFields[action.type]:order?['id']:capital?capitalFields[action.type]:
       industrial?industryFields[action.type]:jump?jumpFields[action.type]:fields[action.type].slice();
     if (action.type === 'flight') {
       if(player.industry&&Object.hasOwn(action,'mining'))keys.push('mining');
@@ -528,7 +530,8 @@ export function transact(player, action) {
     check(Object.keys(action).length === keys.length + 1 && Object.hasOwn(action, 'type') &&
       keys.every(key => Object.hasOwn(action, key)), 'Unexpected command fields.');
     const draft = structuredClone(player);
-    const text = apply(draft, action);
+    const text = campaign?campaignOrder(draft,action,check):apply(draft, action);
+    if(!campaign&&draft.sovereignty)observeCampaign(player,draft,action);
     draft.rev++;
     if(fleet){
       checkFleet(draft,check);

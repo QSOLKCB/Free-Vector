@@ -54,11 +54,31 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE JUMP GATE   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   CORPORATE SOVEREIGNTY   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+CORPORATE SOVEREIGNTY   /   Optional campaign
+Open Independent Pilot. If you have a captain already, use Logbook to
+export a backup first. At the station, open Campaign. New pilots start
+at Courier Deck on Cinder Reach, close to the first job. Open the case,
+read the briefing and take the assignment. You can trade, explore or
+change ships between operations. Leave the case unopened to fly freely.
+
+Use the Campaign desk to launch a sortie. Choose Peaceful to avoid
+hostile encounters. J toggles guidance. Fly through the indicated
+approach and slow to read or recover the objective. Follow the return
+instructions and cross the service aperture to extract. Esc pauses the
+sortie. Discarding it returns to the last saved checkpoint. Retry from
+the briefing. Report back at the desk to review the evidence and make
+decisions. Archive practice pays no credits.
+
+Some assignments require a different berth. Use your normal flights
+and the Atlas to travel there. The Reach to Lyra gate accepts heavy
+ships. Switch to a regular ship for Veil. Rime and Ione offer orbital
+service only. Keep the game and your exported career backups together.
 
 THE JUMP GATE   /   First interstellar voyage
 Back up your existing pilot under Independent Pilot / Logbook.

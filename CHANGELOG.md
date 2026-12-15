@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.7.0 candidate · FV-007 — Corporate Sovereignty
+
+- Add an optional case to Independent Pilot. Eighteen physical operations carry a disputed freight record from Cinder Reach through Lyra and Veil and back. Six decisions determine which settlement takes effect.
+- Open a briefing board, examine documents and competing interpretations, check faction responses and review the campaign ledger. Refly recovered assignments with a temporary fighter in unpaid practice.
+- Fly with a wing, protect supply traffic or inspect signals in Peaceful. Use the existing fleet and flight controls. Active heavies return through slips and cannot reach Veil or launch surface work.
+- Add a finite investigation trust, local sponsorship restrictions, signed-off chapter decisions and evidence linked to defended or civilian recoveries. Validate quantised flight inputs through the final crossing. Old pilots retain the original journal prefix.
+- Preserve the earlier Story, software performance failures and all pre-campaign receipts. Physical GPU, controller and endurance checks remain open. [Playtest](docs/CORPORATE-SOVEREIGNTY.md) · [Audit](evidence/fv-007/README.md).
+
+Draft for owner assessment. No release or tag has been issued.
+
 ## v0.6.5 candidate · FV-006E — The Jump Gate
 
 - Launch from Sawtooth Yards, navigate four directed links across three systems and return via a free homeward route. Each gate requires a physical crossing. A separate mooring completes the leg.

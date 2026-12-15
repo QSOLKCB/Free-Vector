@@ -12,7 +12,8 @@ export const reserve=24000;
 // delivery and descend. Capital command never overlaps a booked delivery.
 // An industrial pledge can overlap either activity. Its buyer's escrow
 // must still be releasable once regular port service becomes available.
-const cancellation=p=>Number(!!p.industry?.contract);
+// A sealed chapter must retain a slot for its pending owner decision.
+const cancellation=p=>Number(!!p.industry?.contract)+Number(p.sovereignty?.evidence.at(-1)?.state==='sealed');
 // Preserve one free return per remaining gate, including Veil via Lyra.
 // Allow cancellation even if a booking was made on the final free entry.
 const returnLegs=id=>id==='veil'?2:id==='lyra'?1:0;
@@ -146,6 +147,12 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
     get canDepart(){return hasRoom(1);},
     // Reserve both the orbital arrival and a subsequent surface landing.
     get canStage(){return hasRoom(2);},
+    // A full analogue tape can encode 21,600 distinct ticks. Reserve that
+    // proof, one follow-up decision and every outstanding route home.
+    get canCampaign(){
+      const needed=reservedLandings(current.player)+2;
+      return current.entries.length+needed<=MAX_ENTRIES&&bytes(raw)+310000+needed*reserve<=MAX_BYTES;
+    },
     get canBookOrbit(){return hasRoom(3);},
     canJump(to,booking=false){
       // A booking must allow either cancellation at the source or delivery

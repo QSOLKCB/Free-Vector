@@ -1,0 +1,285 @@
+{
+  "format": "free-vector.continuity.v1",
+  "observedDate": "2026-12-15",
+  "scope": "Public source review. Branches are point-in-time observations. No mission completion, identity or ownership inferred. No donor source imported.",
+  "sources": [
+    {
+      "repository": "QSOLKCB/CorpoWars",
+      "commit": "289ba406e56fbc983b27613005bc12fedfeb6752",
+      "observedHead": "refs/heads/main",
+      "scope": "CorpoWars main",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "NOTICE": {
+          "blob": "fd1ef33aca94d10d1dd1195842ba24d9f89e6f29",
+          "sha256": "45fd7a42b88ce2ce76efafeeffdd14b032dce1b733ff3dba20d4edbd2003007c",
+          "bytes": 1698
+        },
+        "src/campaign.js": {
+          "blob": "c5b687e9903da2153db32b1dcffedb60abfafc00",
+          "sha256": "c1e0e2ef7091867cee1e85f9fc05d68a727cae53009f4e5259cba63754d58193",
+          "bytes": 13193
+        },
+        "src/simulation.js": {
+          "blob": "63ff44b7b4336a228c5d7c1431b11a98d24a7c72",
+          "sha256": "c570283119c3474e77b94be115d819dae2469e42986dae3bf744433eac3cbb1c",
+          "bytes": 29597
+        },
+        "README.md": {
+          "blob": "b630a902536232636e226aceda759ee85d9b8de9",
+          "sha256": "8159fb87571bed712c2a550bb043378c8b5eea9b0b8eb18939a36b83a7a69bab",
+          "bytes": 7360
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/CorpoWars",
+      "commit": "815b609cd6c2eb5c789a78ebe3e91d0438807b79",
+      "scope": "Original revision credited in CorpoWars3d NOTICE",
+      "licence": "Apache-2.0",
+      "files": {
+        "NOTICE": {
+          "blob": "acf72583c0843eb29b8b4a91fbaa8e0d3a6fb422",
+          "sha256": "f8eba1e0f6dc8e6f4e746063e29cf79e2ca6bed667d1f6bd45d389d21a211862",
+          "bytes": 1164
+        },
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "src/campaign.js": {
+          "blob": "06761a9241e9d2c965f03560d63bcc440fee6a83",
+          "sha256": "40612ae6dd46f7b66c97b14b4e657aa995cc47cc9464b20aeca13f939444cc25",
+          "bytes": 11782
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/CorpoWars3d",
+      "commit": "5701949e4ef7047b715db808b777450c3bf49d53",
+      "observedHead": "refs/heads/main",
+      "scope": "CorpoWars3d main",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "NOTICE": {
+          "blob": "ce494846eb366493b7a7eb7fb14fff562bf8608f",
+          "sha256": "09c90c53813895c6b1ea3e6859ca0d827491a80d31d839dd3967ef17b0760093",
+          "bytes": 2259
+        },
+        "src/campaign.js": {
+          "blob": "025c6cae95ea15ccd27dcd6169d2a648a105b1d5",
+          "sha256": "e1fc99a29413c234a8388a12efa3565b0c0465e0cd239224abe4dc2750a2fea3",
+          "bytes": 15675
+        },
+        "README.md": {
+          "blob": "23a251192e0f6046d1de923cccf6c63e2dae53fb",
+          "sha256": "e447728d083b5042f825376044b5d2ec89a3ec75f701758e3a8fbbbfe1acf7fa",
+          "bytes": 17015
+        },
+        "docs/PREMIUM_RELEASE.md": {
+          "blob": "5779badfb283c12d48a93caff954b1a26f638568",
+          "sha256": "563b0f34769066a12af841d27559fdacd1b7a12a8b2963d61e4f0e70abcf43ac",
+          "bytes": 9816
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/CorpoWars3d",
+      "commit": "a4adacc664847da2a5f1f823b49f5dc9218bc91b",
+      "observedHead": "refs/heads/storyboard/negative-equity-handoff-2026-11-05",
+      "scope": "Public proposal only",
+      "licence": "Apache-2.0",
+      "files": {
+        "NOTICE": {
+          "blob": "ce494846eb366493b7a7eb7fb14fff562bf8608f",
+          "sha256": "09c90c53813895c6b1ea3e6859ca0d827491a80d31d839dd3967ef17b0760093",
+          "bytes": 2259
+        },
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "docs/storyboards/CORPOWARS_NEGATIVE_EQUITY_ASCII.md": {
+          "blob": "2b84b8883afdc669a1bc91733a985371d19eefc2",
+          "sha256": "2dd8cc13311ced8ae19753a1137bd8efee6d375a30e973dd3271ebfe9858ae07",
+          "bytes": 14167
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/Free-Vector",
+      "commit": "02da1c8bf4cb995db6d0abc456459e9f1c96cb10",
+      "observedHead": "refs/heads/main",
+      "scope": "Merged Jump Gate baseline",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "OFFLINE-GAMES-NOTICE.txt": {
+          "blob": "f923e851dc9a0439ccabde43fcebfb2af4a5c708",
+          "sha256": "7f250e9ec867345f08c68dd47bf7f997bd1d49e09e1d1701297f9dfbe75b1de8",
+          "bytes": 620
+        },
+        "README.md": {
+          "blob": "904d7f43c0a769fa06b54a541a98fab4664a8868",
+          "sha256": "fe7cd4613555222c14ca8be8eac9af43977373fbf356d02178ce11667c550d3e",
+          "bytes": 19832
+        },
+        "ROADMAP.md": {
+          "blob": "fd7828365d86314283142b7c25800af202c0154f",
+          "sha256": "4587bc8a4943ef354d2939b0871892b4743ed0d2f8ca4f6880da583c38754d7c",
+          "bytes": 13637
+        },
+        "docs/CORPOWARS-CONTINUITY.md": {
+          "blob": "3682867400662f963a4bdc0cd23c035bed8d9099",
+          "sha256": "e580711006cac959f24ecd53e68e8434581f5c7f73a456fc9980db28f1972df7",
+          "bytes": 5083
+        },
+        "docs/LIVING-WORLD.md": {
+          "blob": "6d737b7874dfc4710e835d080986b539c9809af7",
+          "sha256": "6b31addf1d841c08c745e237e369145b2de52d63b00006d6cc56eb7ad75fca76",
+          "bytes": 6844
+        },
+        "docs/STORY.md": {
+          "blob": "da5f8060fb58492c0b0bb1713acbfb6f690008bf",
+          "sha256": "b6dfab6b2adac09899c002d02d1a2a363f78788f78c64a0a32d801f0192a4845",
+          "bytes": 7229
+        },
+        "docs/SHARED-UNIVERSE.md": {
+          "blob": "7bbc056f6f284e793a03c18627bebaa42055e584",
+          "sha256": "54046576fe277551b6cf4673f947244f5581fe33a2bde71725336cccb0344964",
+          "bytes": 11735
+        },
+        "docs/JUMP-GATE.md": {
+          "blob": "4632bcf01231c4cd5fd03c847c452a0fdefaad21",
+          "sha256": "4c2e37f0492ffc797cddf5f311c63cb75fe89e0e5a811b1263b6c7bbb2be1617",
+          "bytes": 7056
+        },
+        "src/atlas.js": {
+          "blob": "d588ac1b552713c7208f77a0344eb779d97dcbc7",
+          "sha256": "6eb3387f52e4e18440be4e6626b151bb76311451c65e61810e5e79e9e985711b",
+          "bytes": 4119
+        },
+        "src/ports.js": {
+          "blob": "06828375333c0f5e0b09e2e96ed451604b9199cf",
+          "sha256": "3b5efd5d479f7ad4c027d1abba1b27de75e2191242f7faa9ce646829b270a4e1",
+          "bytes": 815
+        },
+        "src/stellar.js": {
+          "blob": "f6c1e37dd5f0b66dc4a27355e4d45f57f09ebda9",
+          "sha256": "76ef541b2cb5dfd5e6e77e8cc94c56f97876fbfde9fb39f2c39d8eb67374195d",
+          "bytes": 5348
+        },
+        "src/living.js": {
+          "blob": "f8cabe468d53e6906047105ce61df414640e37fe",
+          "sha256": "5631a4b4eb165447ed6c9a59e62c0c7795331079c3da4de88b9058574a4bd483",
+          "bytes": 18752
+        },
+        "src/squadron.js": {
+          "blob": "ffac87d420c2b3bf87ceb8be87e124f9f05e5a4d",
+          "sha256": "22d477e6780114df83f5ba841da1fdf5927cb34e7b65afbe281f01ade61a9e82",
+          "bytes": 17382
+        },
+        "src/under-missions.js": {
+          "blob": "66aefd1c2b81cad728524d0f02efb2ce173e182a",
+          "sha256": "64389a073f2ae90ff7f09af23d42412c54c11c0ec959ba358f361a917e4c00eb",
+          "bytes": 29594
+        },
+        "src/depths.js": {
+          "blob": "a2cd7925d4d802edbec718df92400095216be530",
+          "sha256": "76935e7fb0bf72d89bf58c467c7711a442a1567ead846e66aa69de7314910371",
+          "bytes": 13647
+        },
+        "src/career-data.js": {
+          "blob": "ac5378a9d90555fa4180b23958aa35536c97a554",
+          "sha256": "ab5ab25c6c5a42c8bb27e67f1eb1c5e8482777cb60e523371a579e7984290955",
+          "bytes": 3969
+        },
+        "src/jump-flight.js": {
+          "blob": "f2bf34f7ba204985551923c8d7179bc2608bc88b",
+          "sha256": "6b00c34998de7cb8f18d77d14a0de0f6a331dabf493db28ad18501313fcdfd5f",
+          "bytes": 13802
+        },
+        "src/jump-ledger.js": {
+          "blob": "f279755a2a36b0ac99c69566ebc0dab6b5115fe6",
+          "sha256": "0dfccf32d734e3c4c84d2bd5c5b37f105692221d62a2f86d7ac2ac075782ff98",
+          "bytes": 15037
+        }
+      },
+      "tree": "980a12089a8f2cfc8569e9f8bf38a7024d63b894"
+    },
+    {
+      "repository": "QSOLKCB/Free-Vector",
+      "commit": "5a186c54e6371411f45827d7203e647fa2a36512",
+      "scope": "Earlier opening cited by the original continuity study",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "src/living.js": {
+          "blob": "9f04534a8005c23cf04aebb0f41db89d58231163",
+          "sha256": "311f7e5e92e7fdba462653f3997df57909625036a5096c52c7b6e2ab5d5b00c7",
+          "bytes": 18533
+        }
+      },
+      "tree": "70d0823299795093e9a173a3ca2b41aa2e719ee5"
+    },
+    {
+      "repository": "QSOLKCB/OFFLINE-GAMES",
+      "commit": "2ccc87108316327ff19b622d62952114d555aee7",
+      "scope": "Local vocabulary comparison only",
+      "licence": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "bytes": 11357
+        },
+        "NOTICE": {
+          "blob": "f923e851dc9a0439ccabde43fcebfb2af4a5c708",
+          "sha256": "7f250e9ec867345f08c68dd47bf7f997bd1d49e09e1d1701297f9dfbe75b1de8",
+          "bytes": 620
+        },
+        "IRONWAKE/NOTICE.md": {
+          "blob": "9c585edadb5778c840aae879bba25e97ec29bd46",
+          "sha256": "72286adcbf7ad2fe71e88df17e0c6923c862ddeaad6d77ddc8a1e7a624aceaaa",
+          "bytes": 1660
+        },
+        "VAGRANT_STARS/NOTICE.md": {
+          "blob": "b911a769e700932150ff908504eb77d5e6bff980",
+          "sha256": "595fbb7ae74feed6e48346460563e7ac3df46c38977f615d73f3990f203a3d0e",
+          "bytes": 1795
+        },
+        "IRONWAKE/js/sim/campaign.js": {
+          "blob": "717249ce82962c9f7da269c0436b5a6c56e9b3fd",
+          "sha256": "9200211bc8b8abf94b3daec7fdd6aa04a3ad82d1cef948df1347ec9daf622782",
+          "bytes": 5170
+        },
+        "VAGRANT_STARS/js/sim/data.js": {
+          "blob": "8c1f0e4713dfa876815e01a3ca983ffa5cb8456b",
+          "sha256": "5780a07595109182fe5ac04ff0593b5e7fff65e63f822009888d1f66ef832c6e",
+          "bytes": 21158
+        }
+      },
+      "tree": "e3544b662557b9178989aeb1570866b515a21469"
+    }
+  ]
+}

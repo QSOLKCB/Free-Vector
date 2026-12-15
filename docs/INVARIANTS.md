@@ -1,5 +1,9 @@
 # Invariants and evidence · FV-005D
 
+## Corporate Sovereignty
+
+For a fixed opening journal and ordered admitted commands the next state is a deterministic reduction. The assignment, custody and vote are separate events. The last sample must come from physical extraction. Chapter decisions consume the matching sealed file once. The sum of paid grants and the investigation balance stays at 12,000 credits. Unsuccessful flights never submit a payment. An interrupted write never publishes the new state. [Replay and counterexamples](../evidence/fv-007/README.md) provide executable tests. A formal theorem and external identity authentication remain outside this test.
+
 ## FV-005D · The Shipyard
 
 - Journal reconstruction binds the exact v1 byte prefix, upgraded state, receipt IDs and revision boundary independently of balance conservation. [Interrupted writes and replay](../tests/fleet-log.test.js) exercise refusal and idempotence.

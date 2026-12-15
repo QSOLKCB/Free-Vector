@@ -1,3 +1,7 @@
+import {campaignStatus} from './sovereignty.js';
+import {OPERATIONS as CASES} from './sovereign-story.js';
+import {createSortie,sortieTick,sortieProof} from './sovereign-flight.js';
+import {campaignDisplay,flightTelemetry} from './sovereign-view.js';
 import {createPassage,passageTick,passageReceipt} from './jump-flight.js';
 import {jumpHud} from './jump-hud.js';
 import {jumpSound} from './jump-sound.js';
@@ -47,6 +51,8 @@ const settings=preferences(controls,volume,notice);
 const key=name=>shortKey(opts.keys[name]);
 let view,battle=null,sortie=null,lastSortie=null;
 let passage=null,lastPassage=null,chartOrder=null;
+let campaign=null,lastCampaign=null;
+const channel=campaignDisplay($('hud'),opts);
 const starMap=jumpHud($('hud'),opts,order=>{
   if(screen!=='map'||!passage)return;
   fly();
@@ -64,7 +70,7 @@ catch(e) {
 }
 const diagnostics=createDiagnostics();
 const photo=photoControls($('world'),opts,()=>{photoPending=true;},leavePhoto);
-const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,launchJump,seed:()=>opts.seed,key,portKey:()=>key('port')});
+const desk=createDesk($('port'),{setScreen,home,launch,launchBattle,launchJump,launchSovereign,seed:()=>opts.seed,key,portKey:()=>key('port')});
 function notice(message){
   clearTimeout(timer);
   $('notice').hidden=!message;
@@ -90,7 +96,7 @@ function setScreen(next) {
   $('overlay').hidden=['port','home','flying','photo'].includes(next);
   $('config').hidden=next!=='settings';
   $('hud').hidden=next==='flying'?hudHidden:next!=='map';
-  controls.setPlaying(next==='flying',!!(battle||passage),!passage&&!battle&&!!game.prospect);
+  controls.setPlaying(next==='flying',!!(battle||passage||campaign),!campaign&&!passage&&!battle&&!!game.prospect);
   if(!inMenu()){
     titleActive=false;
     if(next!=='flying'&&next!=='result')audio.pause();
@@ -382,7 +388,8 @@ function customBattle(){
   dropDown('Victory','victory',[['clear','Clear all hostiles'],['survive','Survive the timer'],['score','3 team kills or all if fewer']]);
 }
 function clearBattle(){
-  if(battle||passage)view.reset();
+  if(battle||passage||campaign)view.reset();
+  campaign=null;
   passage=chartOrder=null;
   battle=sortie=null;
 }
@@ -401,6 +408,68 @@ function academy(){
     brief.textContent=c.brief;
     $('academy-'+c.id).append(brief);
   }
+}
+// A mission has the same physical clock, input reader, audio buses and
+// renderer as the fleet. Its log can be settled only after extraction.
+function launchSovereign(player,options){
+  const practice=options.practice;
+  const {op,block,accepted}=campaignStatus(player);
+  const operation=practice?CASES.find(o=>o.id===practice):op;
+  if(!operation||(practice?!player.sovereignty?.receipts.some(r=>r.op===practice):!accepted||block))
+    throw Error(block||'Choose an accepted dispatch or a completed archive entry.');
+  const flight=createSortie(player,operation,options);
+  clearBattle();
+  view.reset();
+  hud.reset();
+  campaign={flight,operation,practice:!!practice,rev:player.rev};
+  lastCampaign=null;
+  cockpit=opts.camera==='cockpit';
+  cinematic=hudHidden=false;
+  tape=null;
+  fly();
+}
+function drawCampaign(){
+  const {flight:s,operation,practice}=campaign;
+  view.drawFleet({...s.battle,assignment:{goal:s.goal,hold:s.hold,surface:s.surface,system:operation.system}},opts,cockpit);
+  channel.draw(s,operation,view.camera,practice);
+}
+function finishCampaign(discard=false){
+  const {flight:s,operation,practice,rev}=campaign;
+  const op=operation.id,status=discard?'discarded':s.status;
+  const proof=!practice&&status==='won'?sortieProof(s):null;
+  const reason=discard?'Sortie discarded':s.reason;
+  lastCampaign=structuredClone({op,status,reason,practice,tick:s.tick,events:s.events,proof});
+  audio.pause();
+  clearBattle();
+  if(proof)return desk.arrived({type:'campaignFlight',op,rev,proof});
+  const note=practice?'Archive practice · No awards':'Last berth retained · Retry available';
+  desk.enter(reason+' · '+note,'campaign');
+}
+function campaignFrame(dt){
+  const {flight:s,operation}=campaign;
+  const ship=s.battle.player;
+  clock.advance(dt,()=>{
+    if(s.status!=='flying')return;
+    sortieTick(s,controls.read(ship.throttle));
+    channel.sound(audio,s,operation);
+  });
+  if(s.status!=='flying')return finishCampaign();
+  audio.update(ship.speed,ship.boosting,ship.pos[1],{orbit:!s.surface,pos:ship.pos,worldId:s.battle.world});
+  drawCampaign();
+}
+function campaignPause(){
+  const {flight:s,operation,practice}=campaign;
+  const order=key=>()=>{fly();controls.enqueueFleet(key);};
+  const heavy=s.battle.player.hull!=='fighter';
+  panel('pause',(practice?'Archive':'Corporate Sovereignty')+' / '+operation.title,
+    'Dispatch paused',s.objective,
+    [['Resume',fly,'resume'],[s.guide?'Take manual control':'Engage guidance',order('assistFleet'),'cs-guide'],
+     ['Next target',order('target')],['Subsystem',order('subsystem')],...(s.wing?[['Wing order',order('wing')]]:[]),
+     ...(heavy?[['Shift shields',order('shield')],['Cycle battery',order('battery')],['Turret order',order('turret')]]:[]),
+     ['Settings',configure],['Discard sortie · Return to board',()=>finishCampaign(true),'return-port']],
+    [['Guidance',key('assistFleet')+' / R3'],['Recovery',key('dock')+' / L3'],
+     ['Steer','Mouse · Left stick · '+key('left')+' / '+key('right')],['Throttle',key('faster')+' / '+key('slower')+' · Right stick'],
+     ['Fire',key('fire')+' / RT'],['Confirm objective','Stay within limits']]);
 }
 function launchJump(player,options){
   const next=createPassage(player,options);
@@ -603,6 +672,7 @@ function returnOption(){
   return game.career&&!game.orbit?.practice?[['Return to port',()=>desk.enter('Last dock restored · Flight discarded'),'return-port']]:[];
 }
 function pause(){
+  if(campaign)return campaignPause();
   if(passage)return panel('pause','Galactic atlas  /  '+SYSTEMS[passage.system].name,'Passage paused',
     'Bound for '+SYSTEMS[passage.to].station.name+'. Your previous dock remains saved until a successful arrival.',
     [['Resume',fly,'resume'],['Tactical chart',jumpMap,'tactical'],['Settings',configure],
@@ -663,6 +733,12 @@ function action(name){
   if(screen==='map'&&(name==='escape'||name==='pause'||name==='map')) return pause();
   if(screen!=='flying'){
     if(name==='escape'&&screen!=='home'&&screen!=='pause') back();
+    return;
+  }
+  if(campaign){
+    if(name==='map'||name==='pause'||name==='escape')campaignPause();
+    else if(name==='camera')cockpit=!cockpit;
+    else if(name==='unlocked')notice('Click to capture or use the arrow keys');
     return;
   }
   if(battle||passage){
@@ -762,7 +838,10 @@ window.jumpDebrief=()=>structuredClone(lastPassage);
 window.jumpReport=()=>passage?structuredClone({...passage,screen,cockpit,stats:view.passageStats(),quality:opts.quality}):null;
 window.fleetDebrief=()=>structuredClone(lastSortie);
 window.fleetReport=()=>battle?structuredClone({...battle,docking:dockingInfo(battle),screen,cockpit,stats:view.fleetStats(),quality:opts.quality}):null;
-window.flightReport=()=>passage?{screen,mode:'jump',tick:passage.tick,status:passage.status,
+window.campaignDebrief=()=>structuredClone(lastCampaign);
+window.campaignReport=()=>campaign?structuredClone({...flightTelemetry(campaign),screen,cockpit,
+  stats:view.fleetStats(),quality:opts.quality,player:desk.player()}):null;
+window.flightReport=()=>campaign?window.campaignReport():passage?{screen,mode:'jump',tick:passage.tick,status:passage.status,
   player:structuredClone(desk.player()),pos:[...passage.player.pos],q:[...passage.player.q],speed:passage.player.speed}:battle?{screen,mode:'fleet',tick:battle.tick,status:battle.status,player:structuredClone(desk.player()),
   pos:[...battle.player.pos],q:[...battle.player.q],speed:battle.player.speed,stats:view.fleetStats()}:({
   prospect:structuredClone(game.prospect??null),
@@ -863,7 +942,8 @@ function frame(now) {
   // A menu press may just have launched, paused, or resumed the flight.
   // Never simulate the elapsed menu time against a new input context.
   if(prior!==screen){requestAnimationFrame(frame);return;}
-  if(screen==='flying'&&passage)jumpFrame(dt);
+  if(screen==='flying'&&campaign)campaignFrame(dt);
+  else if(screen==='flying'&&passage)jumpFrame(dt);
   else if(screen==='flying'&&battle)fleetFrame(dt);
   else if(screen==='flying') {
     const start=performance.now(),before=game.tick;
@@ -889,6 +969,10 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 window.addEventListener('resize',()=>{
+  if(campaign){
+    if(screen==='pause')drawCampaign();
+    return;
+  }
   if(passage){
     if(screen==='map')starMap.map(passage);
     if(['pause','result','map'].includes(screen))view.drawPassage(passage,opts,cockpit);
