@@ -74,3 +74,9 @@ Run the tests in [Getting started](../GETTING_STARTED.md) on the recorded merge.
 - Earlier fleet and control results are at `1b6abcfff3666389fe7a860860a3de2214b701a6`. The new package passed the original Prospector and Helmsman browser flights. `verify_prospector` and `verify_helmsman` accepted both. Three successful guided slip crossings occurred at ticks 1,599, 1,832 and 1,762 respectively for Shrike, Longhaul and Resolute. These browser samples vary with rendering cadence.
 - `smoke_jump.py` passed in two isolated offline profiles. `bun scripts/jump-replay.js evidence/fv-006e/jump` and the Python plane and inventory checks matched the climb (12,610 ticks), outbound flight (4,958), return (6,036) and descent (12,690). Actual final credits 201,508. Final journal SHA-256 `8b86ff62ddf660317ed3400b8bd26fe2b80a267ca8582b323facab4961bc9853`. No new errors in those flights.
 - Next complete the independent second packaged run with `--compare`, check cancellation and the heavy route in a separate profile, finish the network rerun and record isolated software performance.
+
+## Network and complete local regressions
+
+- Commit `140cfa72344c5bb0a67a3169198680d2fa80d4c2` records both latest historical flight replays and the first packaged loop. Run `bun test` in the repository and Python discovery as above. Results at the frozen runtime were 597 Bun passes, no failures, 411,674 assertions, 24 Python passes. Historical evidence still has an empty diff against PR #17.
+- The restarted packaged network voyage, both discovery sidebar checks and HTTP smoke passed. `verify_sidebar` and `verify_network` accepted the fresh results. The previous concurrent timeout remains recorded. No change to the network harness or runtime was required.
+- Remaining checks are heavy controls, the second voyage, software frame rates and the clean final review. Compare both journal sets and run `scripts/qualify_jump.py` on the ZIP before submitting a draft.
