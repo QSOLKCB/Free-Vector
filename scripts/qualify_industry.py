@@ -75,13 +75,14 @@ def qualification(digest, extended=False):
     verify_prospector(FOLDER/'voyage', digest)
     verify_voyages(FOLDER/'voyages', digest)
     verify_network(FOLDER/'network', digest)
-    high = read(FOLDER, 'candidate-1080')
-    check(high['status'] == 'PASS' and high['zipSha256'] == digest and high['offline']
-          and high['softwareRequested'] and high['living'] and not high['errors']
-          and 'SwiftShader' in high['gpu'] and high['drawingBuffer'] == [1920,1080]
-          and high['requestedSeconds'] == 15 and high['first']['quality'] == high['last']['quality'] == 'high'
-          and math.isclose(high['fps'], high['frames']/high['seconds'])
-          and high['mean60Fps'] == ('PASS' if high['fps'] >= 60 else 'FAIL'), 'HIGH measurement')
+    for observation in ('candidate-1080', 'studies/shared-1080'):
+        high = read(FOLDER, observation)
+        check(high['status'] == 'PASS' and high['zipSha256'] == digest and high['offline']
+              and high['softwareRequested'] and high['living'] and not high['errors']
+              and 'SwiftShader' in high['gpu'] and high['drawingBuffer'] == [1920,1080]
+              and high['requestedSeconds'] == 15 and high['first']['quality'] == high['last']['quality'] == 'high'
+              and math.isclose(high['fps'], high['frames']/high['seconds'])
+              and high['mean60Fps'] == ('PASS' if high['fps'] >= 60 else 'FAIL'), 'HIGH measurement '+observation)
     verify_workloads(read(FOLDER, 'fleet-performance'), digest)
     if extended:
         for stem, script in PROGRAMS.items():
