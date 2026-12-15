@@ -1,0 +1,18 @@
+{
+  "milestone": "FV-006C",
+  "owner": "Trent Slade",
+  "decision": "PASS",
+  "scope": "Progression to FV-006D only. No hardware certification or authority to merge, tag or publish.",
+  "dateAdelaide": "2026-12-15",
+  "candidate": "e1f38de7762e1cf6a079adace9ddac354b5ee73e",
+  "tree": "61b5bdcc3353a85323b80c5e76b39a462450cfb7",
+  "merged": "5d49b5a3ee13584a3e6307265ea16c21460c0c9e",
+  "zipSha256": "d70c8ee86f6efdf82047e92f7c9cdafe012c29eba25557c1329f8b49f3295e4e",
+  "reviewSha256": "35ff32a33fdc3f8a89db9329ba08250b4b527bd2e16f594f7ccb901d60dd2b99",
+  "preflightSha256": "3ca5596666aaf5e094fee63e09b2fe1ba130e05d1611f5b0328506573c1aca1b",
+  "software60FPS": "FAIL",
+  "swiftShader1080HighFPS": 0.979,
+  "dedicatedGPU": "NOT RUN",
+  "physicalPeripherals": "NOT RUN",
+  "hardwareEndurance": "NOT RUN"
+}

@@ -1,0 +1,159 @@
+{
+  "format": "free-vector.industrial.geometry.study.v1",
+  "scope": "Pre-implementation read-only inspection. Design and test references only. No imported assets or code.",
+  "sources": [
+    {
+      "repository": "QSOLKCB/FOUNDRY",
+      "commit": "366eeb755ec2dfcaad4fa8af287f48352a447064",
+      "tree": "015edbcb3c06ab736c0fbb940e5660d6e431a6d9",
+      "rootLicense": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "af002/geometry.py": {
+          "blob": "e83909092bb13e9bbcec35577a75c7088683c2e1",
+          "sha256": "9f0fba6568cca87f0c15b7a3cd08656664bf5fdf49b4cf32c278184bbb3f25c2"
+        },
+        "af006/engine.py": {
+          "blob": "07fb58333068e96a14a0cbd1ad1d144668d0d3e8",
+          "sha256": "b47eadd9fffc0f1b55f0b0fead46a7e3a36bb92fec644ef80ca0658c0ab9dc02"
+        },
+        "docs/AF-006-STATUS.md": {
+          "blob": "d94abc9d9693ca11e0dea734011030aa392dd667",
+          "sha256": "5fb2b56d2bfe1a898020b3aa21cfb943ff766614758e472ca9952abbaec3ec45"
+        },
+        "af010/lifecycle.py": {
+          "blob": "163bb2d8b3e5623435944d4e98035b4075d0feef",
+          "sha256": "1d348776e6ca59f4d97062a64ba5b712cdc01a4a425d6919fbbf8be86ffee595"
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/GALAXY",
+      "commit": "f219bb427b3a9b0c93900169d903f48f410ae67a",
+      "tree": "83742145ee6f79a5d14a83c07113904b3cc3399f",
+      "rootLicense": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "NOTICE.md": {
+          "blob": "025398b9df686875092bff17d2c9eb173fe04d0c",
+          "sha256": "bbaa05d2856a6e8d1bb8083330aa3b60ece514a1221e947b5e72d97f7191c4c9"
+        },
+        "LICENSES/MPL-2.0.txt": {
+          "blob": "d0a1fa1482eea82e19510e7920cbe3a03e41f691",
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        },
+        "renderer.js": {
+          "blob": "4832d10e45c4039d22ed0a0c77a0213899c0bd34",
+          "sha256": "ad41a3829c709efba51fa529c3f01275f62c7a7b1d0a7ac18e1789924297feda",
+          "fileLicense": "MPL-2.0"
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/OPT",
+      "commit": "90ac117a0cf9473b48f8a045bdb02fffce5941c8",
+      "tree": "77ea8215cdcd650ec45a0363ca5379f155ee5c79",
+      "rootLicense": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "CATALOG.md": {
+          "blob": "dc950a19e820e0701a83289b06aa74b31f7a2f72",
+          "sha256": "95cdf28ef86c9a66823b4e41d899c28a1d385f2dd8cdbfcb3122d78974387f79"
+        },
+        "optimizations/OPT-ID-001-semantic-identity-before-reuse.md": {
+          "blob": "8446b27f266685ade0f5b044a23a10ace8b8e971",
+          "sha256": "244c7ddabf8ad644e445da9890a5b1fef3efb6ee98c131e9044e0c9a67d889db"
+        },
+        "optimizations/OPT-FAN-001-shared-materialization-fanout.md": {
+          "blob": "b464d17be411ea899151f76213c1499da7cb17e6",
+          "sha256": "be2ffcbe8f1d7e69ee8df9c0f24970c395d4b5a4e605fbb6d369b87b410c7e36"
+        },
+        "optimizations/OPT-REDUCE-001-early-working-set-reduction.md": {
+          "blob": "4be8dcac5f80f6850c2e12d8ae4612c2dfb9d1d9",
+          "sha256": "6f8ebc3bd9d9b2e84c7fd03f002fea47657f8ee8cf431c267c75dc521899d3dc"
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "commit": "a44fba969df9af058d778e92fea87824ffb574f8",
+      "tree": "832c24c605705f5c3f74cf8f305e2e9ef2431f6a",
+      "rootLicense": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "NOTICE": {
+          "blob": "ced2dc6add646224f2ba4b353963dc24476aa02a",
+          "sha256": "3e00b198d9b7e8cf9aba1b6095caf815dd276bd7cff6c3e517927bf690c2c302"
+        },
+        "modules/render-packing/index.js": {
+          "blob": "7d00bf28320632cf9224b24e19e54cc49f12c164",
+          "sha256": "c42239a5be626feb53f11243dddaa034821daaa7ca667741495420dca8558733"
+        },
+        "modules/world-vis/index.js": {
+          "blob": "0b8a887b9732be99b473bac7f11ce0084f37d8bf",
+          "sha256": "bcc25a4cda72b4743c0d5a9a741b2bc3428a66eb6d783ae059e7f6fceccb9cd5"
+        },
+        "modules/terrain/index.js": {
+          "blob": "bf717a82272c69e16f58875d009da7b6567edbd2",
+          "sha256": "500756acf093f44e2e6c7e993a4b8f3f6f720abaf32db99fe0189d9b65fdc186"
+        }
+      }
+    },
+    {
+      "repository": "QSOLKCB/Free-Vector",
+      "commit": "5d49b5a3ee13584a3e6307265ea16c21460c0c9e",
+      "tree": "61b5bdcc3353a85323b80c5e76b39a462450cfb7",
+      "rootLicense": "Apache-2.0",
+      "files": {
+        "LICENSE": {
+          "blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        "src/fleet-geometry.js": {
+          "blob": "3d6a739680a663c94aeab236341df41de17401f8",
+          "sha256": "0a758f8daf2cc1b6b6d2ce07666ba01d28740c42236d091d8160be8c4169687e"
+        },
+        "src/ship.js": {
+          "blob": "7fb85c3ba4725613678348a6fbe2b045d386c112",
+          "sha256": "1af529fe18e5c3b9e576dd52195aa8de9453cbc5a16dbad3d193eeed42adeff1"
+        },
+        "src/terrain.js": {
+          "blob": "49e5562e27b97bd20127b694f22b0965dd6efa42",
+          "sha256": "d471ea965acfb2150fc9617b3391c9f1d9d7e1e15d6f2fc0333794313fad1051"
+        },
+        "src/orbital-layout.js": {
+          "blob": "09dded4ce12e1b76ecb51d74d0e3de45c4cd66a3",
+          "sha256": "0349c8c18a1ef35f50040791176bb32105a510773894b43864f6ea7c7c341660"
+        },
+        "src/network-view.js": {
+          "blob": "c32beb55c32d3edb73c0f2746f50ae1f9d93acff",
+          "sha256": "36feb7ce2a0a2dcf91726a9174354b6ace82b2382633450e81cec3ff231aa4c0"
+        },
+        "src/view.js": {
+          "blob": "145cc6207f02510e25fab1d1ce13d454ef082baa",
+          "sha256": "16d5af86a74efa80c1f79066356194974b9de38fc4f6530603708d00ff501ed3"
+        },
+        "scripts/capital-geometry.js": {
+          "blob": "9ef3ee8e02b53083cb2941a29660cc12dbba8f01",
+          "sha256": "7f11567551ad06070687a26e7879932c22897624953b8fe7588c12ec938f61ef"
+        },
+        "scripts/orbital-survey.js": {
+          "blob": "e44b43b6fc66a837cde748cfa6ab84139036aef8",
+          "sha256": "5b373bdb082d1abfec77a897a017c62c94aecd53e766ba31522fccda9873afd7"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "format": "free-vector.belt-preflight.v1",
+  "scope": "Capital Fleet only. Mineral is a visual role. X distances measure existing rock box bounds from the central plane, excluding station structures and wrecks. No deposit or approach qualification.",
+  "series": "uint32(i * 2654435761), i=0..1007, world index i mod 7",
+  "bodies": 64512,
+  "mineral": 12096,
+  "boxes": 322560,
+  "rocksSha256": "fc55a9c3cc7e306ec7f72299b04b6b278f76abf62d5ed2e940ce21af9ed31a13",
+  "byWorld": {
+    "cinder": {
+      "name": "Cinder Reach",
+      "field": "Knifepoint",
+      "layouts": 144,
+      "bandMarginM": 626.5,
+      "nearestMineralM": 648
+    },
+    "iskra": {
+      "name": "Iskra",
+      "field": "Blue Moraine",
+      "layouts": 144,
+      "bandMarginM": 634.5,
+      "nearestMineralM": 634.5
+    },
+    "vesper": {
+      "name": "Vesper",
+      "field": "Prism Drift",
+      "layouts": 144,
+      "bandMarginM": 628,
+      "nearestMineralM": 638
+    },
+    "aurelia": {
+      "name": "Aurelia",
+      "field": "Daybreak Shoals",
+      "layouts": 144,
+      "bandMarginM": 632.5,
+      "nearestMineralM": 645
+    },
+    "pelagos": {
+      "name": "Pelagos",
+      "field": "Tidal Reach",
+      "layouts": 144,
+      "bandMarginM": 627,
+      "nearestMineralM": 640.5
+    },
+    "brimstone": {
+      "name": "Brimstone",
+      "field": "Ashfall",
+      "layouts": 144,
+      "bandMarginM": 629.5,
+      "nearestMineralM": 629.5
+    },
+    "noctis": {
+      "name": "Noctis",
+      "field": "Black Mirror",
+      "layouts": 144,
+      "bandMarginM": 628.5,
+      "nearestMineralM": 628.5
+    }
+  },
+  "start": {
+    "seed": 49619,
+    "credits": 2500,
+    "station": "pad",
+    "hull": "kestrel",
+    "free": 14,
+    "offers": [
+      {
+        "kind": "courier",
+        "reward": 1880,
+        "qty": 4
+      },
+      {
+        "kind": "survey",
+        "reward": 2150
+      },
+      {
+        "kind": "salvage",
+        "reward": 2350
+      },
+      {
+        "kind": "patrol",
+        "reward": 2550
+      }
+    ],
+    "marketsBefore": 25,
+    "marketsAfter": 39,
+    "creditsAfter": 2500,
+    "legacyOre": {
+      "name": "Raw Ore",
+      "price": 60
+    },
+    "airframes": [
+      {
+        "id": "kestrel",
+        "name": "Kestrel 07",
+        "cargo": 14,
+        "price": 5500
+      },
+      {
+        "id": "swift",
+        "name": "Swift",
+        "cargo": 24,
+        "price": 8000
+      },
+      {
+        "id": "atlas",
+        "name": "Atlas",
+        "cargo": 40,
+        "price": 16000
+      },
+      {
+        "id": "peregrine",
+        "name": "Peregrine",
+        "cargo": 10,
+        "price": 23000
+      },
+      {
+        "id": "nomad",
+        "name": "Nomad",
+        "cargo": 32,
+        "price": 34000
+      },
+      {
+        "id": "vindicator",
+        "name": "Vindicator",
+        "cargo": 16,
+        "price": 52000
+      },
+      {
+        "id": "spectre",
+        "name": "Spectre",
+        "cargo": 20,
+        "price": 74000
+      },
+      {
+        "id": "leviathan",
+        "name": "Leviathan",
+        "cargo": 76,
+        "price": 105000
+      },
+      {
+        "id": "wraith",
+        "name": "Wraith",
+        "cargo": 12,
+        "price": 158000
+      },
+      {
+        "id": "sovereign",
+        "name": "Sovereign",
+        "cargo": 26,
+        "price": 250000
+      },
+      {
+        "id": "starhawk",
+        "name": "Starhawk",
+        "cargo": 13,
+        "price": 31500
+      },
+      {
+        "id": "pathfinder",
+        "name": "Pathfinder",
+        "cargo": 25,
+        "price": 19500
+      },
+      {
+        "id": "corsair",
+        "name": "Corsair",
+        "cargo": 8,
+        "price": 11600
+      },
+      {
+        "id": "titan",
+        "name": "Titan Hauler",
+        "cargo": 92,
+        "price": 126000
+      }
+    ],
+    "localOnly": {
+      "hull": "longhaul",
+      "price": 200000,
+      "convoyCapacity": 168
+    }
+  }
+}
