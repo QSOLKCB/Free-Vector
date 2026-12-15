@@ -1,0 +1,33 @@
+{
+  "format": "free-vector.jump-flight.v1",
+  "hz": 120,
+  "scope": "Seeded synthetic aperture poses plus 120 Hz pilot input histories in bounded local frames. Physical hardware NOT RUN.",
+  "approaches": 1024,
+  "histories": 1008,
+  "routes": {
+    "reach>lyra": 252,
+    "lyra>reach": 252,
+    "lyra>veil": 252,
+    "veil>lyra": 252
+  },
+  "crossings": {
+    "accepted": 256,
+    "direction": 128,
+    "speed": 128,
+    "angle": 128,
+    "alignment": 128,
+    "clearance": 128,
+    "duplicate": 128
+  },
+  "arrivals": 1008,
+  "receipts": 1008,
+  "heavy": 252,
+  "peaceful": 408,
+  "ticks": 6220005,
+  "discoveries": 840,
+  "escorts": 153,
+  "convoyLosses": 447,
+  "maxExitError": 9.09494810193139e-13,
+  "largestReceipt": 1947,
+  "sha256": "f4d94333517c2db40e67de205add8c8004e696d92db0c948d8a977cc2ba2e96b"
+}

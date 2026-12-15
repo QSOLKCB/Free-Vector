@@ -1,5 +1,17 @@
 # Ascension · coordinate frames
 
+## Jump Gate · stationary corridors v1
+
+Each jump corridor has its own local origin at the service station. Units are metres, metres per second and 120 Hz ticks. Axes are east, up and south. Local forward is −Z. A station and its gate are 5,000 m apart. These bounded orbital environments are fictional compressed traffic corridors. A star chart gives connectivity, with no physical distance between systems defined by the coordinates.
+
+With source and exit anchors $a_s,a_d$ and outward normals $n_s,n_d$, the right-handed yaw $R$ maps $n_s$ to $-n_d$ and leaves up unchanged. At the sampled crossing the transfer is
+
+$$p_d=a_d+R(p_s-a_s),\qquad v_d=R v_s,\qquad q_d=\operatorname{normalize}(q_R q_s).$$
+
+Retain the fraction of a tick beyond the plane and the full transverse offset. Use the gate's inward side on arrival. No speed reset occurs. Admission bounds speed at 350 m/s. During the fictional 180-tick passage the motion sample is frozen. Afterwards ordinary input and guidance can accelerate or brake. Neither the 600 m exit clearance nor the mooring is a displacement applied by the transition.
+
+All anchors are stationary. INV-016 relates instantaneous frames and includes the angular velocity cross product for a rotating basis. It does not supply a rotating swept-contact algorithm. INV-014 alone is insufficient. No moving frame is admitted here. See [source study](JUMP-GATE-SOURCES.md) and the [independent projection check](../scripts/stellar-corpus.js).
+
 ## Contract and scope
 
 `survey:v1/<world>` labels a **planet-fixed representation of one playable patch**. All flight, collisions, damage, ammunition and settlement stay on one 120 Hz simulation in patch coordinates, even in space. Changing altitude changes the environment label. The game never respawns the pilot or reconstructs authoritative positions from displayed values.

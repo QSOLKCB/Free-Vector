@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.6.5 candidate · FV-006E — The Jump Gate
+
+- Launch from Sawtooth Yards, navigate four directed links across three systems and return via a free homeward route. Each gate requires a physical crossing. A separate mooring completes the leg.
+- Compare bids, accept a funded courier or freight order, escort a convoy or survey 15 local signals in the new corridors. Keep the existing seven worlds and paid carrier.
+- Deploy a heavy ship to Lyra and return for your regular ship. An optional charter extends the existing v3 log. Export before joining.
+- Try the [offline owner flight](docs/JUMP-GATE.md) with reduced jump effects or regular presentation. Review [the two independent runs](evidence/fv-006e/README.md). Physical qualification remains open.
+
 ## v0.6.4 HF1 playtest · FV-006D-HF1 — The Helmsman
 
 - Follow the green assigned ring. Docking guidance can now brake and steer around stationary obstructions. The approach panel reports clearance, direction, sideways drift, centring and closing speed.

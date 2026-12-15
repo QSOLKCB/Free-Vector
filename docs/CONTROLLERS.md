@@ -1,5 +1,20 @@
 # The Universal Pilot · v0.5.4
 
+## Jump Gate
+
+Use the existing configured port controls to open Atlas. Move between fields with the D-pad, change a selection left or right and confirm with A. A booked job fixes the next leg. Centre the controls before launching with Auto. A deliberate steering input takes over. A newly connected pad must return to neutral before sending fresh commands.
+
+| During passage | Default pad | Keyboard or mouse |
+| --- | --- | --- |
+| Request or cancel guidance | L3 | L |
+| Pause and chart the corridor | View | M |
+| Choose a signal or berth on arrival | D-pad and A | Arrows and Enter, or click a marker |
+| Fine approach | Hold both shoulders | Hold U |
+| Camera | Y | V |
+| Pause or abandon | Menu | Escape |
+
+Use **Display → Reduce jump effects** for less motion. A map order does not move the vessel. [Fly and test](JUMP-GATE.md) with the same profile used for the Helmsman. Device fixtures cannot establish physical controller compatibility.
+
 The optional [Prospector charter](PROSPECTOR.md) adds an industrial career to v3. Export the current logbook before joining. Older readers cannot open the new receipts.
 
 ## Shipyard controls

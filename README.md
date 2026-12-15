@@ -6,7 +6,17 @@
 
 # Free-Vector
 
-**FV-006D-HF1 · The Helmsman · v0.6.4 playtest**
+**FV-006E · The Jump Gate · v0.6.5 candidate**
+
+![Leaving Sawtooth Yards for Lyra](evidence/fv-006e/jump/outbound-gate.jpg)
+
+**Fly beyond Cinder Reach.** Export your pilot in Logbook, join the Orbital Network and fly to **Sawtooth Yards**. Buy Hull Alloys. In **Atlas**, sign the free charter, plot Lyra and select the Rime sounder. Launch with Auto and centre the controls. Watch the violet aperture, survey Rime, dock at Spindle Refinery and sell your cargo. Fuel Cells are in demand one jump farther out at Vault Array.
+
+**L / L3** toggles guidance. **M / View** opens the tactical chart. The destination dock saves your journey. A trip home costs no gate toll. The two new systems have orbital exploration, trade and service stations. Capitals have an external mooring at Spindle. Take a regular ship to Veil.
+
+[Fly the full loop](docs/JUMP-GATE.md) · [Verify the offline ZIP](GETTING_STARTED.md#verify-and-build) · [Inspect the recorded voyage](evidence/fv-006e/README.md) · [Resume work](docs/JUMP-GATE-CHECKPOINTS.md)
+
+## The Helmsman
 
 **Try the external slip.** Choose **Fleet Academy → Peaceful → Knife range**. Fly out 400 m. Turn with the mouse, **Q / E** or the left stick. Press **L** or click the left stick to request guidance to the green ring. For a manual return, hold **U** or both shoulders to slow down and fine-tune the approach. The panel explains a missed crossing. [Playtest all three ships](docs/HELMSMAN.md) · [Before and after](evidence/fv-006d-hf1/README.md) · [Resume work](docs/HELMSMAN-CHECKPOINTS.md)
 
@@ -26,7 +36,7 @@
 
 **Fly from Dawn Ark.** Choose **Fleet Academy → Cadet → Cut the drive**. Press **G** for an escort and **J** to close on the picket. Hold **Space** to fire. When the corvette comes into view, select it with **T** if necessary and press **R** to target its engines. Recover its wreck with **Z** and follow **L** back through the carrier mouth. Open **M** for wing orders and a paused view of the battle.
 
-**Command your own ship.** Back up the pilot in Logbook, finish any current job and dock at an eastern orbital yard. Open **Fleet** at Sawtooth Yards to fly for the carrier or buy a Shrike, Longhaul or Resolute. Try all three without spending credits in the Academy. Heavy vessels use local external moorings. Board the fighter you kept at that yard to resume normal trade, lane travel and atmospheric flight.
+**Command your own ship.** Back up the pilot in Logbook, finish any current job and dock at an eastern orbital yard. Open **Fleet** at Sawtooth Yards to fly for the carrier or buy a Shrike, Longhaul or Resolute. Try all three without spending credits in the Academy. Heavy vessels use external moorings, including the new Lyra route from Sawtooth Yards. Board the fighter you kept at that yard to resume normal trade, lane travel and atmospheric flight.
 
 [Offline guide](GETTING_STARTED.md) · [Fleet Academy and owner checklist](docs/CAPITAL-FLEET.md) · [Ship prices](docs/SHIPYARD.md) · [Carrier operations](docs/CARRIER-OPERATIONS.md) · [Wing commands](docs/SQUADRON-COMMANDS.md) · [Evidence](evidence/fv-006c/README.md)
 
