@@ -133,7 +133,7 @@ def main():
                 row = measure(pw,name,paths[name],args.chromium)
                 record["runs"].append(dict(trial=trial,wallMs=(monotonic()-start)*1000,**row))
                 write(args.out, record)
-                print(trial,name,row["wallMs"],flush=True)
+                print(trial,name,record["runs"][-1]["wallMs"],flush=True)
     record["status"]="COMPLETE"
     write(args.out, record)
 
