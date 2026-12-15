@@ -162,7 +162,8 @@ def interval_total(intervals):
     return total + correction if correction else total
 
 
-def metrics(intervals, ticks):
+def _measure(intervals, ticks):
+    """Validate once and use the same binary64 total for elapsed time and rates."""
     require(0 < len(intervals) <= 1_000_000 and all(type(t) in (float, int) and math.isfinite(t)
             and t > 0 for t in intervals), "Invalid intervals")
     count = len(intervals)
@@ -174,9 +175,13 @@ def metrics(intervals, ticks):
         n = math.ceil(count * fraction / 100)
         return n * 1000 / interval_total(times[-n:])
 
-    return dict(fps=count * 1000 / total, ticksPerSecond=ticks * 1000 / total,
-                meanMs=total / count, maxMs=times[-1], low1Fps=low(1), low01Fps=low(.1),
-                **{f"p{p}Ms": times[math.ceil(count * p / 100) - 1] for p in (50, 95, 99)})
+    return total, dict(fps=count * 1000 / total, ticksPerSecond=ticks * 1000 / total,
+                       meanMs=total / count, maxMs=times[-1], low1Fps=low(1), low01Fps=low(.1),
+                       **{f"p{p}Ms": times[math.ceil(count * p / 100) - 1] for p in (50, 95, 99)})
+
+
+def metrics(intervals, ticks):
+    return _measure(intervals, ticks)[1]
 
 
 def close(a, b):
@@ -269,8 +274,7 @@ def verify_trial(job, result, host, source):
     data = result["data"]
     require(not data["errors"], "Trial has errors")
     intervals = data["intervalsMs"]
-    measured = interval_total(intervals)
-    values = metrics(intervals, data["ticks"])
+    measured, values = _measure(intervals, data["ticks"])
     require(data["frames"] == len(intervals) and measured + 1e-6 >= job["seconds"] * 1000
             and result["wallMs"] + 100 >= measured + job["warmup"] * 1000,
             "Early termination or incorrect frame count")

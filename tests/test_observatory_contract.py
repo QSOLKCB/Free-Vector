@@ -158,6 +158,13 @@ class ObservatoryTest(unittest.TestCase):
         self.assertEqual(summary["status"], "INCOMPLETE")
         self.assertEqual(aggregates([summary]), [])
 
+    def test_invalid_interval_is_rejected_before_summing_the_report(self):
+        job = case("hardware", "atmosphere")
+        sample = fixture(job)
+        sample["data"]["intervalsMs"][0] = None
+        with self.assertRaisesRegex(ValueError, "Invalid intervals"):
+            verify_trial(job, sample, SOFTWARE, SOURCE)
+
     def test_recording_mixer_must_match_the_tier(self):
         for tier in TIERS:
             job = case("hardware", "atmosphere", quality=tier)
