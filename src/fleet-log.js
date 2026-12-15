@@ -13,8 +13,12 @@ export const reserve=24000;
 // An industrial pledge can overlap either activity. Its buyer's escrow
 // must still be releasable once regular port service becomes available.
 const cancellation=p=>Number(!!p.industry?.contract);
+// Preserve one free return per remaining gate, including Veil via Lyra.
+// Allow cancellation even if a booking was made on the final free entry.
+const returnLegs=id=>id==='veil'?2:id==='lyra'?1:0;
 export function reservedLandings(p){
-  return Number(!!p.berth)+Number(!!p.mission)+Number(!!p.capital?.active)+cancellation(p);
+  return Number(!!p.berth)+Number(!!p.mission)+Number(!!p.capital?.active)+cancellation(p)+
+    returnLegs(p.jump?.system)+Number(!!p.jump?.contract);
 }
 const encoder=new TextEncoder();
 const bytes=s=>encoder.encode(s).length;
@@ -143,6 +147,13 @@ export function journalSlot(storage,locks,{SLOT,MAX_BYTES,MAX_ENTRIES,create,res
     // Reserve both the orbital arrival and a subsequent surface landing.
     get canStage(){return hasRoom(2);},
     get canBookOrbit(){return hasRoom(3);},
+    canJump(to,booking=false){
+      // A booking must allow either cancellation at the source or delivery
+      // at the destination, then all gates home, reboarding and descent.
+      const p=current.player;
+      const legs=Math.max(returnLegs(to),booking?returnLegs(p.jump?.system):0);
+      return hasRoom(2+Number(booking)+legs+Number(!!p.capital?.active));
+    },
     get ticket(){return {id:current.id,rev:current.player.rev};},
     open(seed){
       return locked(async()=>{

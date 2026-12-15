@@ -36,7 +36,7 @@ test('overshoot stays on the exit side and does not snap to the centre',()=>{
   expect(out.pos[0]).toBeCloseTo(-50,10);
   expect(out.pos[1]).toBe(25);
   expect(out.vel[2]).toBeCloseTo(230,10);
-  for(const bad of [{q:[0,0,0,0]},{pos:[1,2,NaN]},{vel:[0,Infinity,0]}])
+  for(const bad of [{q:[0,0,0,0]},{pos:[1,2,NaN]},{vel:[0,Infinity,0]},{vel:Array(3)},{pos:[0,,0]}])
     expect(()=>mapFrame(g,{...pose,...bad})).toThrow();
   expect(()=>mapFrame({...g,id:'forged'},pose)).toThrow();
 });

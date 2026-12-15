@@ -93,7 +93,7 @@ export function planRoute(from,to,heavy=false){
 // No origin drift, rotation rate, coordinate scaling or exit speed override.
 export function mapFrame(gate,{pos,vel,q}){
   const g=gateFor(gate?.from,gate?.to),h=gateFor(gate?.to,gate?.from);
-  const valid=(v,n)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
+  const valid=(v,n)=>Array.isArray(v)&&v.length===n&&Array.from(v).every(Number.isFinite);
   if(!g||g.id!==gate.id||g.arrivalId!==h?.id||!valid(pos,3)||!valid(vel,3)||
       !valid(q,4)||Math.abs(Math.hypot(...q)-1)>1e-6)throw RangeError('Invalid gate frame.');
   const a=g.normal,b=h.normal;

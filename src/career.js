@@ -8,6 +8,7 @@ import { CAPTAIN_HULLS as FLEET, CAPTAIN_KITS as KITS, fitStats } from './fleet.
 import { checkFleet, fleetOrder, fleetOrders, fleetWorth, upgradePilot } from './fleet-ledger.js';
 import { capitalFields, capitalOrder, capitalWorth, checkCapital } from './capital-ledger.js';
 import { checkIndustry, industrialDay, industrialWorth, industryFields, industryOrder, settleMining } from './industry.js';
+import { checkJump, jumpDay, jumpFields, jumpOrder } from './jump-ledger.js';
 import { DISCOVERIES, ALL_SITES } from './discoveries.js';
 import { PORTS } from './ports.js';
 import { STATIONS, WORLDS } from './worlds.js';
@@ -60,7 +61,8 @@ const stock=p=>p.version>=2?KITS:GEAR;
 // Contract freight occupies space but is never personal property.
 export const cargoUsed = p => Object.values(p.cargo).reduce((s, n) => s + n, 0) +
   (p.industry?Object.values(p.industry.hold).reduce((s,n)=>s+n,0):0) +
-  (p.mission?.kind === 'courier' ? p.mission.qty : 0);
+  (p.mission?.kind === 'courier' ? p.mission.qty : 0) +
+  (p.capital?.active ? 0 : p.jump?.contract?.qty ?? 0);
 export const cargoFree = p => (p.version>=2?fitStats(p):frame(p)).cargo - cargoUsed(p);
 export const equipmentValue = p => p.equipment.reduce((s, id) => s + stock(p)[id].price, 0);
 export function netWorth(p) {
@@ -136,7 +138,7 @@ export function offers(p) {
 
 // Each flight advances one commercial day, regardless of flight duration.
 // A delivered lot is removed before that lane may dispatch its successor.
-function marketDay(p) {
+function marketDay(p,convoyLoss=null) {
   p.day++;
   if(p.industry)industrialDay(p);
   for (const {to, good, qty} of p.transit) p.markets[to].stock[good] += qty;
@@ -160,6 +162,7 @@ function marketDay(p) {
     dispatch(good,from,to,['freight:v1', p.seed, p.day, good].join('/'));
   }
   if(p.version===3)advanceNetwork(p,dispatch);
+  if(p.jump)jumpDay(p,convoyLoss);
 }
 
 export function maxBuy(p, good) {
@@ -438,6 +441,8 @@ function charge(p, cost) {
 }
 
 function apply(p, action) {
+  if(validId(jumpFields,action.type))return jumpOrder(p,action,check,marketDay);
+  check(!p.jump?.deployment&&!p.jump?.contract,'Return to Sawtooth and close any interstellar booking first.');
   if(validId(capitalFields,action.type)){
     const text=capitalOrder(p,action,charge,check);
     if(action.type==='capitalFlight')marketDay(p);
@@ -511,9 +516,10 @@ export function transact(player, action) {
       player.version===3&&action?.type==='transfer';
     const capital=player.version===3&&validId(capitalFields,action?.type);
     const industrial=player.version===3&&validId(industryFields,action?.type);
-    check(action && (order||capital||industrial||validId(fields, action.type)), 'Unknown command.');
+    const jump=player.version===3&&validId(jumpFields,action?.type);
+    check(action && (order||capital||industrial||jump||validId(fields, action.type)), 'Unknown command.');
     const keys = order?['id']:capital?capitalFields[action.type]:
-      industrial?industryFields[action.type]:fields[action.type].slice();
+      industrial?industryFields[action.type]:jump?jumpFields[action.type]:fields[action.type].slice();
     if (action.type === 'flight') {
       if(player.industry&&Object.hasOwn(action,'mining'))keys.push('mining');
       if(player.version===3&&Object.hasOwn(action,'outpost'))keys.push('outpost');
@@ -528,6 +534,7 @@ export function transact(player, action) {
       checkFleet(draft,check);
       if(draft.capital)checkCapital(draft,check);
       if(draft.industry)checkIndustry(draft,check);
+      if(draft.jump)checkJump(draft,check);
       check(cargoFree(draft)>=0,'Not enough hold space for cargo and sealed freight.');
       draft.peakWorth=Math.max(player.peakWorth,netWorth(draft));
       check(count(draft.peakWorth),'Invalid career high-water mark.');
