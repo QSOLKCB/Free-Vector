@@ -1,0 +1,10 @@
+# The Flight Observatory · resumption log
+
+## Foundation · 15 December 2026
+
+Trent replied **PASS — authorise FV-009 implementation** for the [exact committed baseline](../evidence/fv-009/baseline.json). This authorises work on `fv-009/the-flight-observatory` and one draft for review. Owner hardware, final acceptance, merge, tag, release, Generation I readiness and FV-010 remain open.
+
+- [PR #20](https://github.com/QSOLKCB/Free-Vector/pull/20) was opened in draft and merged externally. Merge `30d637434d4ea8e9b6859a41015b54f0118ce0ac` has second parent `17d2a3658069683da57e60bcd12f479d9563dda2`. Both have tree `dab52b0613a34706dccff5061fa84109ba594eac`. `git diff --exit-code 17d2a36 30d6374` returned no difference.
+- Candidate and merge checks both completed **16/16** with the exact package and extended verification. Both Pages jobs passed. The [post-merge receipt](../evidence/fv-009/foundation/FV-008-Postmerge.json) binds the runs. The deployed index was identical to the packaged one. The detached clean candidate replay produced [this v18 receipt](../evidence/fv-009/foundation/FV-008-Review.json). Its SHA-256 is `e7ab0ee84a7ba6188c1398be613d55879a6e0143a0cb47deaa694c67a9a7f644`. Rechecked every member of the 218-file review bundle. The 1,536 historical evidence files have digest `3175c0a7766996ef640dbcc38e0e42c6fe07260a3c8f340f96bbf7dc5ac22aa0` in Path component order.
+- A detached merge checkout passed vendor verification and rebuilt the original ZIP byte-for-byte. Run `uv run --no-project python scripts/package_offline.py` with Bun 1.4.5 there. Expected SHA-256 `62cb9cf131a4b6d1a629c5c2fd2aaac4af94f8e713bcb94b5f2a04251db35ae3`. Re-read the 665 Bun and 43 Python results, three campaign endings, 1,000 presentation histories and 34 shot pairs. The 1.195, 1.242, 0.714 and 0.476 FPS High observations and seven 3.323–8.889 FPS Retro failures remain recorded.
+- This executor exposes neither a dedicated GPU nor physical controls. Hardware trials and four real-time endurance protocols remain NOT RUN. Next instrument opt-in views, audit OPT and measure reference work before changing any execution path.
