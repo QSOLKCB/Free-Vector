@@ -36,3 +36,9 @@ Review the [navigation directory](https://github.com/QSOLKCB/Free-Vector/tree/78
 
 ### Resume after the baseline
 Run the tests in [Getting started](../GETTING_STARTED.md) on the recorded merge. Compare the extended receipt with [the merge replay](../evidence/fv-006e/FV-006D-HF1-Merge.json). The [preflight log](../evidence/fv-006e/Hosted.json) binds the hosted checks to the baseline. Next implement a bounded atlas and stationary mappings, then physical travel, trade, journals, UI, qualification and packaging. Keep the historical files byte-identical.
+
+## 006E-02 · Stellar atlas and frame anchors
+
+- [Foundation commit](https://github.com/QSOLKCB/Free-Vector/commit/3de34e4d4a24138031a668ba93fdb27fbac76d65) publishes the owner decision and read-only preflight. This section describes the following change. Look up its exact commit with `git log -1 -- src/stellar.js`.
+- The three-system registry retains all seven original world IDs. The first connection permits capitals and the second admits regular ships only. Each system has one bounded departure frame. The destination frame rotates position offsets, velocity and attitude. Prices and gate order come from the registry.
+- `bun test tests/stellar.test.js` passed 3 tests and 261 assertions. `bun scripts/stellar-corpus.js | cmp - evidence/fv-006e/stellar.json` covers 4,000 frame anchors and 1,000 route histories. No failures in this scope. These results cover coordinates and planning. Physical crossings, settlements and packaged voyages remain to be tested.
