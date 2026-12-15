@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Never promote an interrupted or unlike flight into a verified comparison."""
+from copy import deepcopy
+import json
+from pathlib import Path
+import shutil
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
+from qualify_observatory import FOLDER
+from verify_observatory import (BUILD, check_measurements, check_render, check_smoke,
+                                 check_voyage, read, runtime)
+
+
+class PackageObservatory(unittest.TestCase):
+    def test_recorded_identity_and_series_boundary(self):
+        self.assertEqual(runtime(), BUILD['runtimeSource'])
+        original = FOLDER/'performance'
+        check_measurements(original)
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)/'copy'
+            shutil.copytree(original,folder)
+            row = folder/'trials/0000.json'
+            row.write_bytes(row.read_bytes().replace(b'"FV-008"',b'"FV-009"'))
+            with self.assertRaisesRegex(ValueError,'manifest'):
+                check_measurements(folder)
+
+    def test_identical_work_and_valid_timer_scopes(self):
+        record = read(FOLDER,'render')
+        host = read(FOLDER/'performance','run')['host']
+        check_render(record,host)
+        for key,value in [('tick',0),('copies',0),('buffer',[1280,720]),('timer','pending'),
+                          ('splitMs',[-1,2,3]),('rgba','0'*64),('calls',0),('pos',[0,0,0])]:
+            test = deepcopy(record)
+            test['runs'][0]['rows'][0][key]=value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check_render(test,host)
+
+    def test_early_quit_cannot_qualify_and_repeat_cannot_pay(self):
+        record = read(FOLDER,'voyage')
+        check_voyage(record,BUILD['zipSha256'])
+        for key,value in [('performance','PASS'),('clock','real'),('contextLosses',1),('careerAfter','0'*64)]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check_voyage(dict(record, **{key:value}), BUILD['zipSha256'])
+        falsified = deepcopy(record)
+        legs = falsified['data']['transitions']
+        payment = next(t['summary']['settlement'] for t in legs if t['summary']['id']=='station')
+        payment['credits']+=payment['sale']
+        with self.assertRaisesRegex(ValueError,'custody'):
+            check_voyage(falsified, BUILD['zipSha256'])
+
+    def test_warm_resources_are_reused(self):
+        baseline = read(FOLDER,'cycles')
+        check_voyage(baseline,BUILD['zipSha256'],3)
+        for key in ('createBuffer','deleteTexture','loops','geometries','terrainCacheBytes'):
+            test = deepcopy(baseline)
+            test['checkpoints'][28]['draw'][key] += 1
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError,'resource growth'):
+                check_voyage(test,BUILD['zipSha256'],3)
+
+    def test_one_second_probe_has_no_authority(self):
+        path = FOLDER/'observatory'
+        check_smoke(path, BUILD['zipSha256'])
+        with TemporaryDirectory() as tmp:
+            copy = Path(tmp)/'archive'
+            shutil.copytree(path,copy)
+            data = read(copy,'session')
+            data['rows'][0]['status']='PASS'
+            file = copy/'session.json'
+            file.write_text(json.dumps(data))
+            from hashlib import sha256
+            report = read(copy,'report')
+            report['exportSha256']=sha256(file.read_bytes()).hexdigest()
+            (copy/'report.json').write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError,'probe improperly qualified'):
+                check_smoke(copy,BUILD['zipSha256'])

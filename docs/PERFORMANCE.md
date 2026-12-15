@@ -24,13 +24,41 @@ Three more High atmosphere pairs compared the same FV-009 flight with **Minimal*
 
 The ordinary Living benchmark never opens the Observatory, so the added full probes cannot explain its regression. Changes to angular padding and endpoint allocation operate in capital combat. This comparison flies the original atmospheric rules. It preserves High's full 8,294,400-byte RGBA8 image, presentation features, 169 terrain chunks and existing shader source. Wall-time-locked sampling does not guarantee identical rendered ticks. See the [controlled frame comparison](../evidence/fv-009/render.json) for equal-work diagnostics. Its extra readback deliberately drains queued rendering work. Never combine that timing with the RAF observations.
 
+### Matched scene costs
+
+All 18 pairs at ticks 30, 60 and 90 yielded identical full-buffer RGBA digests, poses, draw calls, submitted triangles and particle counts. Each cell below pools nine frames across three launches. Times are medians in milliseconds. The three query columns cover consecutive GL command ranges. The serial column uses the host clock and includes controlled stepping and readback. The two clocks measure different scopes.
+
+| Scene | Build | Before copy | Copy | After copy | Serial |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Sunrise | FV-008 | 1,361.757 | 9.761 | 85.132 | 1,505.2 |
+| Sunrise | FV-009 | 1,355.750 | 8.506 | 80.617 | 1,474.2 |
+| Destruction | FV-008 | 1,392.427 | 5.322 | 90.408 | 1,639.3 |
+| Destruction | FV-009 | 1,369.763 | 4.825 | 84.563 | 1,575.6 |
+
+SwiftShader spent most of each measured command interval on work submitted **before** copying the frame. This weakens the hypothesis that removing the copy alone will resolve the slowdown. The controlled experiment used different scenes and a synchronising readback. At tick 30 both FV-009 median serial times were worse. The results neither explain nor cancel the recorded Living World regression. The [raw table](../evidence/fv-009/MEASUREMENTS.md) keeps each tick and sample count.
+
+The fixed High fleet trial delivered 21 intervals at 1.365 FPS, P99 3,049.8 ms, 32.63 ticks per wall second and 14 debt clamps. Peak submissions reached 99 draws and 64,290 triangles. Mean simulation time was 0.534 ms per tick, audio update 0.040 ms and host draw stage 5.890 ms. Four valid elapsed queries averaged 925.44 ms and eight remained pending. Slow driver or rendering work is a stronger suspect here than collision CPU time. This run did not reach the end of its flight plan. A live native sample and the separate complete controlled flight are both needed for context.
+
+### Repeated flight and recovery
+
+The [three-circuit controlled voyage](../evidence/fv-009/cycles.json) ran the exact package for 86,565 admitted ticks, 42 plan changes and 21 late-event markers. The final atmospheric leg is a fourth visit to the same checkpoint. Three carrier recoveries, gate arrivals, underground entries and asteroid extractions completed. Both funded sales settled identically in each circuit. The sandbox journal stayed empty and the original exported career restored byte-for-byte. No context was lost. The separate [UI recovery test](../evidence/fv-009/observatory/report.json) deliberately lost the WebGL context and reloaded the checkpoint. See [how to repeat the tests](OBSERVATORY-HARDWARE.md#reproduce-the-software-observations).
+
+| Atmospheric checkpoint | Tick | Geometries | Textures | Net buffers | Net textures | Terrain cache bytes | Audio loops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Initial | 2,400 | 68 | 14 | 67 | 6 | 1,859,584 | 17 |
+| Return 1 | 30,455 | 75 | 14 | 103 | 6 | 3,153,920 | 21 |
+| Return 2 | 58,510 | 75 | 14 | 103 | 6 | 3,153,920 | 21 |
+| Return 3 | 86,565 | 75 | 14 | 103 | 6 | 3,153,920 | 21 |
+
+The net columns are GL creations less deletions observed since instrumentation began. Each warm circuit created and deleted 3,173 buffers and 111 textures. That churn warrants investigating terrain buffer reuse. The active geometry estimate stayed at 1,688,376 bytes on each return. The audio bank stayed at 4,084,480 bytes. Underground acoustics initialise on first use. Peak voices reached 23 of 24. The mixer dropped 8,599 cues over the accelerated flight. Feeding up to 30 simulation ticks per draw while audio runs in real time stresses priority limits. Check audible losses under native pacing separately. Repeated coarse JS heap samples of 53,500,000 bytes do not exclude leaks. These are bounded observations for three circuits only. All four hardware endurance sessions remain **NOT RUN**.
+
 ### CPU work
 
 The [Bun profile](../evidence/fv-009/cpu-audit/README.md) used the admitted source version of the collision optimisation. Summed median elapsed time across nine cases fell by 6.29%. The first destruction comparison regressed 2.34%. Six further alternating pairs found a 12.01% reduction in the median repeat mean and inconsistent cold starts. The reference and optimised [1,000 exact chains](../evidence/fv-009/reference.json) agree for 38,048 ticks and 108,000 extra contact sweeps. These measurements cannot establish browser speedup. [Provenance and rejected techniques](OBSERVATORY-OPT-PROVENANCE.md) explain what was changed.
 
 ### Unresolved performance work
 
-Keep the 60 FPS threshold per workload. Reproduce on the nominated GPU with the [dedicated procedure](OBSERVATORY-HARDWARE.md). The next candidate experiment should compare identical post-processed frames with the existing copy and a reused render target at equivalent sampling and antialiasing. Accept changes only after matching the image, silhouettes, depth, HUD order, disposal and authoritative trace. Compare draw and material counts before subdividing large instance batches. Preserve all profiles, clip distances, mission logic, visual effects and the 120 Hz tick. If elapsed queries are absent, distinguish pending commands, host submission stalls and process CPU time. Obtain a hardware trace before attributing a slowdown to GPU saturation.
+Keep the 60 FPS threshold per workload. Reproduce on the nominated GPU with the [dedicated procedure](OBSERVATORY-HARDWARE.md). First split pre-copy timing around opaque terrain or hulls, lighting, clouds and transparent effects at identical ticks. Test whether reducing overdraw or redundant submissions helps. Then compare the existing copy and a reused render target at equivalent sampling and antialiasing. Accept changes only after matching the image, silhouettes, depth, HUD order, disposal and authoritative trace. Compare draw and material counts before subdividing large instance batches. Preserve all profiles, clip distances, mission logic, visual effects and the 120 Hz tick. If elapsed queries are absent, distinguish pending commands, host submission stalls and process CPU time. Obtain a hardware trace before attributing a slowdown to GPU saturation.
 
 ## FV-008 · The Spectacle
 

@@ -37,6 +37,9 @@ HISTORY = '4a4d216b49491264029e5d3f2031b0a81a23fc57cb9ddae2e213985e58219c92'
 BASELINE = 'c8b0f0118a029dbcd2f1c3c25e77d4b6bab02db262c6d82342098e7ec9991dd7'
 HOSTED = '25f7cb4d6a4ddd0bd77992d08fbc44f026c10d01de1d742a992fda960c282f52'
 RUNTIME = 'f872b7f8b288c292d78bec596093314c0f429900a3598d45c86e4acffaa37322'
+# The deployed FV-008 runtime. The v19 verifier separately fingerprints every
+# live runtime input for FV-009 and authenticates the entire v18 manifest.
+SPECTACLE_RUNTIME = '7e94c9978cd0bbd400500a1fc999804b458edbc3092f79c6e4f43541b3030446'
 TOOLS = UPDATED | {'qualify_sovereignty.py'}
 VIEWS = {'career-desk.js', 'sovereign-view.js'}
 
@@ -87,7 +90,8 @@ def accepted_campaign():
     verify_decision(read(FOLDER, 'baseline'))
     check(sha(FOLDER/'baseline.json') == BASELINE and sha(foundation/'Hosted.json') == HOSTED,
           'changed decision or hosted observations')
-    paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents]
+    paths = [p for p in (ROOT/'evidence').rglob('*') if p.is_file() and FOLDER not in p.parents
+             and ROOT/'evidence/fv-009' not in p.parents]
     check(len(paths) == 1438 and fingerprint(paths) == HISTORY, 'changed historical evidence')
 
     review = read(foundation, 'FV-007-Review')
@@ -140,22 +144,26 @@ def runtime_hash():
                         *ROOT.glob('vendor/three/*.js')])
 
 
-def spectacle_record(digest, extended=False):
+def spectacle_record(digest, extended=False, *, historical=False):
     from verify_spectacle import verify_presentation
 
     check(digest != ARCHIVE and (FOLDER/(PACKAGE+'.sha256')).read_bytes() == f'{digest}  {PACKAGE}\n'.encode(),
           'archive checksum or unchanged package')
-    runtime = runtime_hash()
+    runtime = SPECTACLE_RUNTIME if historical else runtime_hash()
     check_http(read(FOLDER, 'http'), runtime)
     verify_presentation(FOLDER, digest, extended)
     scripts = ROOT/'scripts'
     programs = TOOLS | {'verify_vendor.py', 'smoke_orbital_sidebar.py', 'smoke_http.py', 'smoke_browser.py'}
     programs.update(p.name for p in scripts.glob('*spectacle*') if p.is_file())
+    modules = ROOT.glob('src/*.js')
+    if historical:
+        # Re-evaluate every file named by the reviewed FV-008 qualification.
+        modules = (ROOT/'src'/name for name in read(FOLDER, 'qualification')['modules'])
     return dict(format='free-vector.spectacle-qualification.v1', package=PACKAGE, zipSha256=digest,
                 runtimeSource=runtime, owner='OWNER VALIDATION REQUIRED', hardware=HARDWARE,
                 historySha256=HISTORY, historyFiles=1438, baselineReviewSha256=REVIEW,
                 tools={name: sha(scripts/name) for name in programs},
-                modules={p.name:sha(p) for p in ROOT.glob('src/*.js')}, files=manifest(FOLDER))
+                modules={p.name:sha(p) for p in modules}, files=manifest(FOLDER))
 
 
 if __name__ == '__main__':

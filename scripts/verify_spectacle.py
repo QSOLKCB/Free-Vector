@@ -12,7 +12,7 @@ import sys
 import wave
 
 from qualify_jump import check_performance
-from qualify_spectacle import ARCHIVE, CAMPAIGN, FOLDER, MERGE, ROOT, RUNTIME, TREE, check, runtime_hash
+from qualify_spectacle import ARCHIVE, CAMPAIGN, FOLDER, MERGE, ROOT, RUNTIME, SPECTACLE_RUNTIME, TREE, check
 from verify_capital import read, sha, verify_workloads
 
 TIERS = ('retro', 'classic', 'high', 'ultra')
@@ -203,7 +203,7 @@ def check_captures(folder):
           and report['viewport'] == dict(width=1152, height=648) and report['renderer']['device']
           and report['chromium'] and report['viewerSha256'] == sha(folder/'index.html'), 'capture gallery')
     check(sources['before'] == dict(commit=MERGE, tree=TREE, sourceSha256=RUNTIME)
-          and sources['after']['sourceSha256'] == runtime_hash()
+          and sources['after']['sourceSha256'] == SPECTACLE_RUNTIME
           and sources['shared'] == dict(driverSha256=sha(ROOT/'scripts/capture_spectacle.py'),
               rigSha256=sha(ROOT/'scripts/spectacle-captures.js'), showcaseSha256=sha(ROOT/'src/showcase.js')),
           'capture input binding')

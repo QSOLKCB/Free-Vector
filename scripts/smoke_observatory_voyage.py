@@ -74,10 +74,10 @@ def sample(page, name, tick, total):
                 events=plan["events"], hash=plan["hash"], draw=draw, audio=snap["audio"])
 
 
-def verify_endpoints(data):
+def verify_endpoints(data, sequence=SEQUENCE):
     plans = [item["summary"] for item in data["transitions"]] + [data["workload"]]
-    require(len(plans) == len(SEQUENCE) and plans[0] == plans[-1], "Atmosphere repeat diverged")
-    for name, plan in zip(SEQUENCE, plans, strict=True):
+    require(len(plans) == len(sequence) and plans[0] == plans[-1], "Atmosphere repeat diverged")
+    for name, plan in zip(sequence, plans, strict=True):
         require(plan["done"] and plan["id"] == name and plan["tick"] == TAPES[name]["limit"],
                 f"Missing terminal tick for {name}")
         for event in EVENTS.get(name, ()):
@@ -93,16 +93,18 @@ def verify_endpoints(data):
             require(plan["settlement"] is None, f"Unexpected sale during {name}")
 
 
-def exercise(page, report):
+def exercise(page, report, cycles=1):
+    sequence = (*(WORKLOADS*cycles), WORKLOADS[0])
+    config = dict(CONFIG,seconds=300*cycles)
     page.locator("#observatory").press("Enter")
     require(page.evaluate("flightObservatory.workloads().map(w=>w.id)") == list(WORKLOADS),
             "Packaged workload registry changed")
     require(journal(page) is None, "Inherited career")
     report["renderer"] = read_renderer(page)
     require("swiftshader" in report["renderer"].lower(), "Unexpected software renderer")
-    page.evaluate("c=>{flightObservatory.start(c); observe(0)}", CONFIG)
+    page.evaluate("c=>{flightObservatory.start(c); observe(0)}", config)
     total = 0
-    for index, name in enumerate(SEQUENCE):
+    for index, name in enumerate(sequence):
         position = 0
         for target in [*MARKERS.get(name, {}), TAPES[name]["limit"]]:
             while position < target:
@@ -123,11 +125,11 @@ def exercise(page, report):
     page.evaluate("flightObservatory.stop()")
     data = page.evaluate("flightObservatory.report()")
     verify_trace(data, WORKLOADS)
-    verify_endpoints(data)
+    verify_endpoints(data, sequence)
     require(data["phase"] == "stopped" and data["status"] == "INCOMPLETE" and not data["errors"],
             "Controlled run must stop explicitly")
-    require(CYCLE == 28055 and total == data["ticks"] == 30455 and data["warmupTicks"] == 0
-            and data["transitionCount"] == 14 and data["config"]["hz"] == 120
+    require(CYCLE == 28055 and total == data["ticks"] == CYCLE*cycles+2400 and data["warmupTicks"] == 0
+            and data["transitionCount"] == 14*cycles and data["config"]["hz"] == 120
             and data["config"]["audio"] and data["config"]["particles"]
             and data["config"]["quality"] == "retro" and data["renderer"]["buffer"] == [384, 320],
             "Wrong recording configuration or duration")
@@ -135,11 +137,11 @@ def exercise(page, report):
             and data["resources"]["peak"]["peakVoices"] <= 24
             and data["resources"]["peak"]["particles"] <= 32, "Missing samples or unbounded resources")
     # Retain all terminal tapes, the synthetic frame sequence, lifetime peaks
-    # and a reduced set of resource fields for each one-second sample. Drop
+    # and a reduced set of fields every one or three synthetic seconds. Drop
     # artificial timing aggregates entirely. No FPS is reported.
     record = subset(data, ("config", "renderer", "ticks", "frames", "warmupTicks", "phase", "status",
                            "transitionCount", "transitions", "workload", "intervalsMs", "warnings", "errors"))
-    record["history"] = [subset(s, ("ticks", "transitionCount", *COUNTERS)) for s in data["history"]]
+    record["history"] = [subset(s, ("ticks", "transitionCount", *COUNTERS)) for s in data["history"][::cycles]]
     record["resources"] = {k: subset(data["resources"][k], COUNTERS) for k in ("first", "last", "peak")}
     record["resources"]["samples"] = data["resources"]["samples"]
     report["data"] = record
@@ -157,6 +159,7 @@ def main():
     parser.add_argument("zip", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--chromium", required=True)
+    parser.add_argument("--cycles", type=int, default=1, choices=[1,3])
     args = parser.parse_args()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     require(args.zip.stat().st_size <= LIMIT, "Oversized game ZIP")
@@ -190,7 +193,7 @@ def main():
               document.addEventListener('webglcontextlost',()=>window.__voyageLosses++,true);
               if(performance.getEntriesByType('navigation')[0]?.type!=='reload'){""" + DRIVER + "}")
             page.goto(path.as_uri())
-            exercise(page, result)
+            exercise(page, result, args.cycles)
             browser.close()
             require(not result["errors"] and not result["external"], "Browser diagnostics")
             require(len(encode(result)) < 500000, "Oversized voyage record")

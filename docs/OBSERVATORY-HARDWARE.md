@@ -57,6 +57,31 @@ observe verify "$LAB/results" --zip "$ZIP"
 
 The same run can be obtained in one invocation with `--suite full --baseline "$BASE"`. For a serial software diagnostic choose `--mode swiftshader --suite software --baseline "$BASE" --probe-other-tiers 1` and omit `--expect-gpu`. That configuration performs three reference pairs and three instrumentation pairs, all fourteen High recordings and short diagnostics at the remaining tiers. Short diagnostics carry **INCOMPLETE** performance status. Reducing a warm-up below two seconds or measurement below fifteen always excludes that sample from acceptance. A committed package and the matching `.zip.sha256` are mandatory for an owner run. `--development` visibly labels local probes. Never use one for acceptance.
 
+## Reproduce the software observations
+
+For the exact 68-capture schedule use the setup through the definition of `observe` above on a fresh output path. The archived four groups ran on the clean measurement checkout `82406aaa1ff4aa83b16fe71b368ff2cb154acc38`. The final checkout includes the same runtime and ZIP plus the diagnostic and verification scripts. Use the actual checkout identity in every new record. A matching schedule cannot reproduce host timings exactly.
+
+```bash
+capture_series() {
+  local group=$1
+  shift
+  observe run "$ZIP" --chromium "$CHROME" --mode swiftshader --baseline "$BASE" --out "$LAB/$group" "$@"
+  observe verify "$LAB/$group" --zip "$ZIP"
+}
+capture_series pairs --suite compare --repetitions 3
+capture_series high --suite matrix --repetitions 1 --qualities high
+capture_series tiers --suite matrix --repetitions 1 --qualities retro,classic,ultra --workloads atmosphere,fleet
+capture_series remaining --suite matrix --repetitions 1 --qualities retro,classic,ultra --workloads terrain,speed,tunnel,fighter,destruction,carrier,station,surface-mining,mining,jump,campaign,transitions
+observe combine "$LAB/software" "$LAB/pairs" "$LAB/high" "$LAB/tiers" "$LAB/remaining" --zip "$ZIP"
+observe verify "$LAB/software" --zip "$ZIP"
+(cd "$LAB/software" && sha256sum --check SHA256SUMS)
+pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/observatory_render.py "$ZIP" --baseline "$BASE" --out "$LAB/matched.json" --chromium "$CHROME"
+"${pilot[@]}" scripts/smoke_observatory_voyage.py "$ZIP" --cycles 3 --out "$LAB/cycles.json" --chromium "$CHROME"
+```
+
+Keep other performance jobs idle during these commands. The last two tests use externally controlled clocks. The first drains each frame with a colour readback and the second replays complete flight plans at Retro. They answer different questions from the wall-clock benchmark. See [matched frames and pacing](../evidence/fv-009/MEASUREMENTS.md).
+
 ## What to compare
 
 The [workload guide](OBSERVATORY-WORKLOADS.md) specifies the fourteen traces. Every recording starts from seed 49619. Run-length encoded commands, versioned workload identity, ruleset, admitted tick count and a cumulative input fingerprint are in the raw trial. The verifier checks the admitted prefix of each tape and matches it to warm-up plus measured ticks, including transitions. A slow browser can observe only the start of a long operation. Check `scriptsCompleted` and individual scene events before saying that the benchmark reached a particular event. The separate full-tape regressions establish end-to-end simulation outcomes.
