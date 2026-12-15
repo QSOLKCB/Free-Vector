@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.9.0 candidate · FV-009 — The Flight Observatory
+
+- Run fourteen isolated flights from the title screen. Compare fixed tiers, inspect frame pacing, 120 Hz throughput, scene transitions, draw calls, effect pools and sound resources. Download local measurements and review them offline.
+- Attribute exact-package trials to a browser, workload, source, device and driver. Keep partial, fallback and physical qualification separate. [Workstation procedure](docs/OBSERVATORY-HARDWARE.md).
+- Reuse per-sweep angular bounds and allocate fewer temporary vectors. The [CPU audit](evidence/fv-009/cpu-audit/README.md) retains the first-flight regression. One thousand exact replay histories test the change.
+- Stop recordings on interruptions and provide a clear restart after display loss. No change to handling, save formats or awards. [Review notes](docs/FV-009-RELEASE-NOTES.md).
+
 ## v0.8.0 candidate · FV-008 — The Spectacle
 
 - Watch ten [scripted flights](docs/SPECTACLE-SHOWCASE.md) from the title screen. The temporary pilots cannot write to your career.

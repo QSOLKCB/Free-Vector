@@ -54,11 +54,18 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE SPECTACLE   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE FLIGHT OBSERVATORY   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. A local server, internet
 connection and installed developer tools are unnecessary.
+
+THE FLIGHT OBSERVATORY   /   Fourteen fixed plans
+Use Observatory on the title screen. Select a flight, quality and length,
+then Run flight. Export JSON saves your latest measurements locally.
+Esc stops a run or leaves the desk. No pilot purchases or saves are made.
+Short probes are diagnostic only. Hardware qualification uses the exact
+package and the repository runner. See docs/OBSERVATORY-HARDWARE.md.
 
 THE SPECTACLE   /   Ten automated flights
 Open Showcase and select a scene. V changes camera, H hides the overlay

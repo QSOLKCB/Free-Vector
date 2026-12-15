@@ -301,27 +301,32 @@ function traverse(b,s,actors,t){
 
 // Resolve nearest physical contact before removing any shot. Stable IDs
 // break coincident ship ties and a static wall wins an exact tie.
-function firstContact(b,from,to,owner,moving){
+function firstContact(b,from,to,owner,pads){
   const wall=b.boxes?.length?boxSweep(b.boxes,from,to):null;
   let first=wall===null?null:{t:wall,ship:null};
-  for(const ship of b.ships){
-    if(!live(ship)||ship.id===owner&&(!moving||fighter(ship)))continue;
+  for(let i=0;i<b.ships.length;i++){
+    const ship=b.ships[i];
+    if(!live(ship)||ship.id===owner&&(!pads||fighter(ship)))continue;
     // Sweep against translation, bounding rotation by the arc travelled
     // by the furthest vertex. A capital can turn into its own departing ray.
-    const pad=fighter(ship)?2:moving&&ship.omega?HULLS[ship.hull].radius*length(ship.omega)/120:0;
-    const hit=segmentHit(ship,from,to,pad,moving?ship.previous:ship.pos);
+    const pad=pads?pads[i]:fighter(ship)?2:0;
+    const hit=segmentHit(ship,from,to,pad,pads?ship.previous:ship.pos);
     if(hit&&(!first||hit.t<first.t||hit.t===first.t&&first.ship&&ship.id<first.ship.id))
       first={t:hit.t,ship,system:hit.system};
   }
   return first;
 }
 function advanceBolts(b){
+  if(!b.shots.length)return;
+  // An impact can kill a ship but cannot change its angular velocity,
+  // hull or position in this sweep. Recheck live(ship) for every contact.
+  const pads=b.ships.map(s=>fighter(s)?2:live(s)&&s.omega?HULLS[s.hull].radius*length(s.omega)/120:0);
   let count=0;
   for(const shot of b.shots){
     const speed=BATTERIES[shot.weapon].speed;
     const distance=Math.min(shot.remaining,speed/120);
     const end=add(shot.pos,shot.vel,distance/speed);
-    const hit=firstContact(b,shot.pos,end,shot.owner,true);
+    const hit=firstContact(b,shot.pos,end,shot.owner,pads);
     if(hit){
       const pos=add(shot.pos,sub(end,shot.pos),hit.t);
       if(hit.ship&&hit.ship.side!==shot.side)impact(b,hit.ship,shot,hit.system,pos);

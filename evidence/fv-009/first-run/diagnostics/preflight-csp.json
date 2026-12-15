@@ -1,0 +1,32 @@
+{
+  "chromium": "151.0.7922.34",
+  "errors": [
+    "Page.wait_for_function: EvalError: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'sha256-l/xA5/19DM4Wgu+VZ0WsTIY5c92u5IeZXnVnY2RMdRc='\".\n\n    at eval (<anonymous>)\n    at predicate (eval at evaluate (:311:30), <anonymous>:4:60)\n    at next (eval at evaluate (:311:30), <anonymous>:29:33)"
+  ],
+  "external": [],
+  "purpose": "UI probes only. Excluded from performance qualification.",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "screenshots": {},
+  "status": "fail",
+  "viewport": {
+    "height": 800,
+    "width": 1280
+  },
+  "workloadIds": [
+    "atmosphere",
+    "terrain",
+    "speed",
+    "tunnel",
+    "fighter",
+    "fleet",
+    "destruction",
+    "carrier",
+    "station",
+    "surface-mining",
+    "mining",
+    "jump",
+    "campaign",
+    "transitions"
+  ],
+  "zipSha256": "00f9b9bde3579e0b54090e44d531137d97d05cbfd8079cdbece15fcb4c8ded27"
+}

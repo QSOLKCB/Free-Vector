@@ -18,13 +18,15 @@ function bounds(ship){
 // over a tick. A positive pad expands each face in local metres.
 export function segmentHit(ship,from,to,pad=0,previous=ship.pos){
   const {boxes,radius}=bounds(ship);
-  let a=diff(from,previous),b=diff(to,ship.pos);
   // A rotated pad cube can add its half-diagonal along a world axis.
   const limit=radius+Math.sqrt(3)*pad+1e-8;
-  for(let i=0;i<3;i++)if(Math.min(a[i],b[i])>limit||Math.max(a[i],b[i])< -limit)return null;
+  for(let i=0;i<3;i++){
+    const lo=from[i]-previous[i],hi=to[i]-ship.pos[i];
+    if(Math.min(lo,hi)>limit||Math.max(lo,hi)< -limit)return null;
+  }
   const inverse=new Quaternion().fromArray(ship.q).conjugate();
-  a=rotate(a,inverse);
-  b=rotate(b,inverse);
+  const a=rotate(diff(from,previous),inverse);
+  const b=rotate(diff(to,ship.pos),inverse);
   const d=diff(b,a);
   let hit=null;
   // Closed faces, including a stationary segment. Equal times use plan order.

@@ -1,0 +1,554 @@
+{
+  "schema": "FV-009-cpu-destruction-1",
+  "source": {
+    "reference": {
+      "commit": "17d2a3658069683da57e60bcd12f479d9563dda2",
+      "tree": "dab52b0613a34706dccff5061fa84109ba594eac"
+    },
+    "candidate": {
+      "commit": "98790d07adc388324d0de7d382f2bea7b77c355c",
+      "tree": "6bff83db1323ca6151d110da47e159b9f2e8d487"
+    }
+  },
+  "seed": 49619,
+  "os": [
+    "linux",
+    "6.18.64"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "bun": "1.4.5",
+  "script": "// SPDX-License-Identifier: Apache-2.0\n// bun cold.js path/to/reference path/to/candidate > cold.json\nimport {strict as assert} from 'node:assert';\nimport {resolve,join} from 'node:path';\nimport {pathToFileURL} from 'node:url';\nimport {cpus,platform,release} from 'node:os';\nimport {readFileSync} from 'node:fs';\nconst seed=49619, sha=data=>new Bun.CryptoHasher('sha256').update(data).digest('hex');\nif(process.argv[2]==='--worker'){\n  const load=file=>import(pathToFileURL(join(process.argv[3],file+'.js')).href);\n  const {createShowcase}=await load('src/showcase');\n  for(const dep of ['src/terrain','src/landscape','src/pilot-devices','src/career','src/sovereign-story',\n    'src/spectacle-layer','vendor/three/three.module.min'])await load(dep);\n  const rows=[];\n  for(const id of ['sunrise','destruction','destruction','destruction']){\n    const cpu=process.cpuUsage(),t=performance.now(),f=createShowcase(id,seed),g=f.state;\n    const ticks=id==='sunrise'?1680:1080;\n    for(let i=0;i<ticks&&!f.done;i++)f.step();\n    assert.ok(f.done&&g.tick===ticks);\n    if(id==='destruction')assert.equal(g.combatStats.fired,608);\n    const wallMs=performance.now()-t,{user,system}=process.cpuUsage(cpu);\n    rows.push({id,wallMs,userMs:user/1000,systemMs:system/1000,ticks,sha256:sha(JSON.stringify(g))});\n  }\n  console.log(JSON.stringify(rows));\n}else{\n  const roots={reference:resolve(process.argv[2]),candidate:resolve(process.argv[3])};\n  const sources=()=>Object.fromEntries(Object.entries(roots).map(([arm,root])=>{\n    const git=(...args)=>{\n      const p=Bun.spawnSync(['git','-C',root,...args]);\n      assert.equal(p.exitCode,0);\n      return p.stdout.toString().trim();\n    };\n    assert.equal(git('status','--porcelain','--','src','vendor'),'');\n    return [arm,{commit:git('rev-parse','HEAD'),tree:git('rev-parse','HEAD^{tree}')}];\n  }));\n  const script=readFileSync(import.meta.path,'utf8');\n  const report={schema:'FV-009-cpu-destruction-1',source:sources(),seed,os:[platform(),release()],cpu:cpus()[0]?.model,\n    bun:Bun.version,script,runnerSHA256:sha(script),rounds:6,trials:[],status:'INCOMPLETE'};\n  const median=a=>{const b=a.toSorted((a,b)=>a-b);return (b[Math.floor((b.length-1)/2)]+b[Math.floor(b.length/2)])/2;};\n  let expected;\n  try{\n    for(let i=0;i<report.rounds;i++)for(const arm of i%2?['candidate','reference']:['reference','candidate']){\n      const t={arm,round:i+1,status:'INCOMPLETE'};\n      report.trials.push(t);\n      const p=Bun.spawnSync([process.execPath,import.meta.path,'--worker',roots[arm]]);\n      t.exit=p.exitCode;\n      assert.equal(p.exitCode,0);\n      t.rows=JSON.parse(p.stdout.toString());\n      assert.equal(t.rows.length,4);\n      const hashes=t.rows.map(r=>r.sha256);\n      assert.equal(new Set(hashes.slice(1)).size,1);\n      expected??=hashes;\n      assert.deepEqual(hashes,expected);\n      t.status='PASS';\n    }\n    assert.deepEqual(sources(),report.source);\n    report.summary={};\n    for(const arm of Object.keys(roots)){\n      const armRows=report.trials.filter(t=>t.arm===arm).map(t=>t.rows);\n      report.summary[arm]={};\n      for(const name of ['wallMs','userMs','systemMs']){\n        const at=i=>median(armRows.map(rows=>rows[i][name]));\n        report.summary[arm][name]={sunrise:at(0),first:at(1),second:at(2),third:at(3),\n          warmPairMean:median(armRows.map(rows=>(rows[2][name]+rows[3][name])/2))};\n      }\n    }\n    report.status='PASS';\n  }catch(e){report.status='FAIL';report.reason=e.message;process.exitCode=1;}\n  finally{console.log(JSON.stringify(report,null,2));}\n}\n",
+  "runnerSHA256": "a9c924d81bf6034e6c4c010ead29e59267c2748fac053fadbe656d474a208635",
+  "rounds": 6,
+  "trials": [
+    {
+      "arm": "reference",
+      "round": 1,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 82.718933,
+          "userMs": 100.211,
+          "systemMs": 77.755,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 569.581655,
+          "userMs": 838.634,
+          "systemMs": 122.833,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 424.658854,
+          "userMs": 495.163,
+          "systemMs": 67.264,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 447.040473,
+          "userMs": 463.961,
+          "systemMs": 26.369,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "round": 1,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 53.722717,
+          "userMs": 91.216,
+          "systemMs": 16.96,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 484.206237,
+          "userMs": 770.999,
+          "systemMs": 50.572,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 423.9168770000001,
+          "userMs": 514.119,
+          "systemMs": 58.981,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 388.8479530000002,
+          "userMs": 441.968,
+          "systemMs": 11.615,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "round": 2,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 63.52017400000001,
+          "userMs": 116.305,
+          "systemMs": 22.128,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 561.478358,
+          "userMs": 882.765,
+          "systemMs": 80.959,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 401.3443970000001,
+          "userMs": 517.669,
+          "systemMs": 27.75,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 415.5610519999998,
+          "userMs": 432.345,
+          "systemMs": 46.231,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "reference",
+      "round": 2,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 63.564741,
+          "userMs": 90.372,
+          "systemMs": 41.643,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 588.849826,
+          "userMs": 857.572,
+          "systemMs": 100.496,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 483.70531300000005,
+          "userMs": 606.231,
+          "systemMs": 34.969,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 540.8560299999999,
+          "userMs": 586.991,
+          "systemMs": 13.878,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "reference",
+      "round": 3,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 64.84850899999999,
+          "userMs": 111.409,
+          "systemMs": 24.879,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 644.450667,
+          "userMs": 940.852,
+          "systemMs": 77.257,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 565.853007,
+          "userMs": 656.005,
+          "systemMs": 36.799,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 579.2768430000001,
+          "userMs": 617.921,
+          "systemMs": 20.178,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "round": 3,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 83.853365,
+          "userMs": 118.743,
+          "systemMs": 36.548,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 642.721512,
+          "userMs": 924.198,
+          "systemMs": 81.14,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 496.7142050000001,
+          "userMs": 627.761,
+          "systemMs": 39.338,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 432.744901,
+          "userMs": 462.953,
+          "systemMs": 16.797,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "round": 4,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 83.24395,
+          "userMs": 123.526,
+          "systemMs": 36.404,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 534.392424,
+          "userMs": 837.88,
+          "systemMs": 16.375,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 404.53495599999997,
+          "userMs": 500.636,
+          "systemMs": 18.602,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 396.87933799999996,
+          "userMs": 423.833,
+          "systemMs": 28.534,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "reference",
+      "round": 4,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 56.003958999999995,
+          "userMs": 89.311,
+          "systemMs": 25.546,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 522.123653,
+          "userMs": 797.25,
+          "systemMs": 54.273,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 477.170481,
+          "userMs": 581.049,
+          "systemMs": 33.62,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 427.6289790000001,
+          "userMs": 453.134,
+          "systemMs": 27.707,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "reference",
+      "round": 5,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 67.65997,
+          "userMs": 132.141,
+          "systemMs": 8.28,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 662.2138030000001,
+          "userMs": 1001.478,
+          "systemMs": 62.345,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 522.2474069999998,
+          "userMs": 624.865,
+          "systemMs": 69.278,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 425.03567,
+          "userMs": 456.199,
+          "systemMs": 20.528,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "round": 5,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 64.660737,
+          "userMs": 122.193,
+          "systemMs": 13.594,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 570.258597,
+          "userMs": 845.956,
+          "systemMs": 42.824,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 473.210472,
+          "userMs": 578.466,
+          "systemMs": 23.438,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 414.4157329999998,
+          "userMs": 457.445,
+          "systemMs": 0.482,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "round": 6,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 54.184543000000005,
+          "userMs": 120.777,
+          "systemMs": 0.137,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 483.833552,
+          "userMs": 789.489,
+          "systemMs": 48.969,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 408.19551,
+          "userMs": 512.514,
+          "systemMs": 28.629,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 374.983109,
+          "userMs": 419.057,
+          "systemMs": 9.021,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    },
+    {
+      "arm": "reference",
+      "round": 6,
+      "status": "PASS",
+      "exit": 0,
+      "rows": [
+        {
+          "id": "sunrise",
+          "wallMs": 63.44093000000001,
+          "userMs": 123.808,
+          "systemMs": 7.747,
+          "ticks": 1680,
+          "sha256": "c2273fd229f470be24483f21999d9922c44c90830b79686881ce61282b509657"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 621.8653919999999,
+          "userMs": 929.152,
+          "systemMs": 56.599,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 445.6368580000001,
+          "userMs": 545.423,
+          "systemMs": 31.175,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        },
+        {
+          "id": "destruction",
+          "wallMs": 424.82368399999996,
+          "userMs": 452.686,
+          "systemMs": 24.762,
+          "ticks": 1080,
+          "sha256": "0d572976896b85b54625567d0a0f1fc43dcd7b6201b6383d3b09bebad38d0ba7"
+        }
+      ]
+    }
+  ],
+  "status": "PASS",
+  "summary": {
+    "reference": {
+      "wallMs": {
+        "sunrise": 64.206625,
+        "first": 605.3576089999999,
+        "second": 480.437897,
+        "third": 437.33472600000005,
+        "warmPairMean": 463.02063424999994
+      },
+      "userMs": {
+        "sunrise": 105.81,
+        "first": 893.3620000000001,
+        "second": 593.64,
+        "third": 460.08000000000004,
+        "warmPairMean": 528.8117500000001
+      },
+      "systemMs": {
+        "sunrise": 25.2125,
+        "first": 69.801,
+        "second": 35.884,
+        "third": 22.645,
+        "warmPairMean": 29.576
+      }
+    },
+    "candidate": {
+      "wallMs": {
+        "sunrise": 64.0904555,
+        "first": 547.935391,
+        "second": 416.05619350000006,
+        "third": 405.6475354999999,
+        "warmPairMean": 407.41756975000004
+      },
+      "userMs": {
+        "sunrise": 119.75999999999999,
+        "first": 841.918,
+        "second": 515.894,
+        "third": 437.15650000000005,
+        "warmPairMean": 476.52525
+      },
+      "systemMs": {
+        "sunrise": 19.544,
+        "first": 49.7705,
+        "second": 28.189500000000002,
+        "third": 14.206,
+        "warmPairMean": 25.81775
+      }
+    }
+  }
+}

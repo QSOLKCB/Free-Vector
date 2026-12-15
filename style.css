@@ -815,3 +815,90 @@ body.pad-active .pd-controls{display:block;color:var(--ice);font:600 11px/1.5 mo
   #academy,#showcase{grid-row:1;min-height:38px;justify-content:center;font-size:clamp(10px,2.6vw,13px)}
   #academy svg,#showcase svg,#showcase small{display:none}
 }
+
+#observatory {width:auto;gap:8px;padding:0 12px;font-size:13px;color:#a5f2ea;border-color:#4eaaa7}
+#display-recovery {position:fixed;inset:0;z-index:500;background:#071420ee;place-items:center}
+#display-recovery:not([hidden]) {display:grid}
+#display-recovery>div {padding:2rem;width:min(92vw,520px);background:#122842;border:1px solid #769397}
+#display-recovery p {line-height:1.5;color:#b3cde0;margin:16px 0}
+@media(max-width:570px){#observatory{font-size:11px;padding:0 6px}#observatory svg{display:none}.tools{gap:6px}}
+
+/* FV-009 · isolated instrument panel. Live overlays never change the drawing buffer. */
+#observatory-ui{position:fixed;inset:0;overflow:auto;z-index:3;--rule:#9ddff633;--muted:#b1c8d5;--console:clamp(14px,2.1vh,26px);background:linear-gradient(125deg,#081621ee,#041121c9),linear-gradient(0deg,#02102298,transparent)}
+.ob-bench{max-width:1200px;margin:auto;padding:clamp(16px,4vh,52px) clamp(12px,3vw,40px)}
+.ob-title,.ob-band,.ob-toggles{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ob-title{margin-bottom:var(--console);border-left:4px solid var(--hot);padding-left:16px}
+.ob-title h2{margin:0;font-size:clamp(24px,min(4.8vh,5vw),46px)}
+.ob-title button{flex-shrink:0}
+.ob-columns{display:grid;gap:14px;grid-template-columns:minmax(320px,34%) 1fr}
+.ob-plan,.ob-data,.ob-history,.ob-scope{min-width:0;background:linear-gradient(130deg,#112937f7,#06121cf7);border:1px solid var(--rule);padding:var(--console)}
+.ob-plan,.ob-data{display:flex;flex-direction:column;gap:12px}
+.ob-band{font:700 12px monospace;letter-spacing:.085em;color:var(--ice);text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.ob-band b{font:900 14px Arial;color:white;letter-spacing:.09em}
+.ob-band span{white-space:nowrap}
+#observatory-ui p{font-size:13px;line-height:1.4;margin:0;color:var(--muted)}
+#observatory-ui p:empty{display:none}
+#observatory-ui button{min-height:40px;padding:0 14px;font-size:12px;letter-spacing:.08em}
+#observatory-ui button:disabled{cursor:default}
+.ob-plan label,.ob-counters span{font:700 12px monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.055em}
+.ob-plan select{display:block;appearance:auto;width:100%;height:37px;margin-top:5px;border:1px solid #aee4ff54;background:#04111c;color:#effcff;padding:0 6px;font:700 14px Arial}
+.ob-plan select:disabled{opacity:.5}
+#obs-quality{text-transform:capitalize}
+.ob-pair,.ob-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ob-toggles{justify-content:start;gap:20px}
+.ob-toggles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.ob-toggles input{width:18px;height:18px;margin:0;accent-color:var(--ice)}
+#obs-run{width:100%;margin-top:auto;min-height:43px}
+#observatory-ui :is(#obs-error,[data-status="FAIL"] .ob-state,button[data-status="FAIL"] span:last-child){color:#ff9576}
+#observatory-ui :is([data-status="INCOMPLETE"] .ob-state,button[data-status="INCOMPLETE"] span:last-child){color:#ffd39e}
+.ob-graph{--ink:var(--ice);background:#06131f;border:1px solid var(--rule)}
+.ob-graph:last-child{--ink:#ffa16c}
+.ob-graph div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:10px}
+.ob-graph span,.ob-graph small{font:700 11px monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0}
+.ob-graph small{grid-column:1/-1;color:var(--ink)}
+.ob-graph b{font:700 clamp(15px,1.5vw,22px)/1 monospace;color:var(--ink)}
+.ob-graph svg{display:block;width:100%;height:clamp(48px,9vh,114px)}
+.ob-graph path{fill:none;stroke:var(--ink);vector-effect:non-scaling-stroke}
+.ob-graph .ob-floor{fill:var(--ink);opacity:.12;stroke:none}
+.ob-graph .ob-grid{stroke:var(--rule)}
+.ob-graph .ob-line{stroke-width:1.6}
+.ob-graph .ob-ref{stroke-dasharray:5 5;opacity:.8}
+.ob-counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px;border-top:1px solid var(--rule);padding-top:12px}
+.ob-counters b{display:block;margin-top:4px;color:white;font:700 clamp(14px,1.24vw,18px)/1.15 monospace;letter-spacing:-.04em;text-transform:none}
+.ob-source{margin-top:auto;background:#06131fc4;padding:10px 14px;border-left:2px solid var(--ice);font:12px/1.4 monospace;overflow-wrap:anywhere;color:#cde1eb;user-select:text}
+.ob-source small{font-size:11px;letter-spacing:.08em;margin-bottom:3px}
+.ob-source div{color:var(--muted)}
+.ob-history{margin-top:14px}
+.ob-history .ob-band{border:none;padding:0 0 5px}
+#obs-records button{display:grid;grid-template-columns:2.2fr .7fr 1fr 1fr;width:100%;margin-top:8px;font:700 13px monospace;letter-spacing:0}
+#obs-records span:last-child{text-align:right;color:var(--ice)}
+#observatory-ui.ob-flying{pointer-events:none;background:none;overflow:hidden}
+.ob-running{width:min(450px,100%);margin-left:auto;padding:12px;--console:12px}
+.ob-running button{margin:8px 0 0 auto;pointer-events:auto}
+.ob-scope{border-top:2px solid var(--hot)}
+.ob-scope [data-obs="elapsed"]{display:block;font:700 12px monospace;color:#cce9fd;margin-top:8px}
+.ob-scope progress{width:100%;height:6px;accent-color:var(--ice);display:block;margin:5px 0 10px}
+.ob-scope .ob-graph div{display:flex;flex-wrap:wrap;justify-content:space-between}
+.ob-scope .ob-graph b{font-size:15px}
+.ob-scope .ob-graph svg{height:54px}
+.ob-scope .ob-counters{margin:10px 0;border:0;padding:0}
+.ob-scope .ob-counters span{font-size:11px}
+.ob-scope .ob-counters b{font-size:14px}
+@media(max-width:900px){
+  .ob-columns{grid-template-columns:minmax(0,1fr)}
+  .ob-title small{font-size:10px;letter-spacing:.1em}
+}
+@media(max-width:525px){
+  #observatory-ui button{font-size:11px;padding:0 8px}
+  .ob-bench .ob-counters,#obs-records button{grid-template-columns:repeat(2,1fr)}
+  .ob-graph div{display:flex;flex-direction:column;align-items:start;padding:7px}
+  .ob-band b{font-size:12px}
+  #obs-records button{padding:8px;gap:5px}
+  #obs-records span:nth-child(2){text-align:right}
+}
+@media(max-width:390px),(max-height:430px){
+  .ob-scope .ob-counters,.ob-scope .ob-graph small,.ob-scope p{display:none}
+  .ob-scope .ob-graph svg{height:35px}
+  .ob-running{padding:7px}
+  .ob-scope .ob-graph div{flex-direction:row}
+}

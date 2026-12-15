@@ -498,5 +498,5 @@ export function createView(canvas) {
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };
   }
-  return { draw, camera, reset, event, stream, stats, drawPassage, passageStats:()=>passage?.stats(), drawFleet, fleetStats:()=>fleet?.stats() };
+  return { rendererForLab:()=>renderer, draw, camera, reset, event, stream, stats, drawPassage, passageStats:()=>passage?.stats(), drawFleet, fleetStats:()=>fleet?.stats() };
 }

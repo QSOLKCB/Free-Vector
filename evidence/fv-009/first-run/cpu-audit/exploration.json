@@ -1,0 +1,236 @@
+{
+  "scope": "Disposable source experiments, unpaced Bun, no browser. The clock for all-tick checks includes JSON work. Only check=false rows are timing samples.",
+  "host": {
+    "bun": "1.4.5",
+    "os": [
+      "linux",
+      "6.18.64"
+    ],
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "arch": "x64"
+  },
+  "reference": {
+    "commit": "30d637434d4ea8e9b6859a41015b54f0118ce0ac",
+    "tree": "dab52b0613a34706dccff5061fa84109ba594eac"
+  },
+  "profile": {
+    "file": "discovery.cpuprofile",
+    "method": "Bun --cpu-prof interval 1000 us. Only file URL prefixes shortened to relative paths.",
+    "originalSHA256": "93fb75463a6b25e1035baeffaf377b810bf9984454734ed142d164d23da1a21b",
+    "program": "import {createShowcase} from \"../nine-baseline/src/showcase.js\"; for(let round=0;round<3;round++)for(const id of [\"sunrise\",\"destruction\",\"campaign\",\"combat\",\"jump\"]){const s=createShowcase(id);const st=performance.now();while(!s.done)s.step();console.log(round,id,s.state.tick,performance.now()-st,s.state.combatStats??\"\")}",
+    "stdout": "0 sunrise 1680 89.13683599999999 \n0 destruction 1080 909.1113660000001 {\n  fired: 608,\n  peak: 51,\n  visits: 4843,\n  scans: 302,\n  sightChecks: 984,\n  obstructed: 376,\n}\n0 campaign 2977 159.58231 {\n  fired: 0,\n  peak: 0,\n  visits: 639,\n  scans: 161,\n  sightChecks: 0,\n  obstructed: 0,\n}\n0 combat 1200 113.14138400000002 {\n  fired: 92,\n  peak: 17,\n  visits: 982,\n  scans: 130,\n  sightChecks: 218,\n  obstructed: 126,\n}\n0 jump 2350 94.67606599999999 \n1 sunrise 1680 20.446304000000055 \n1 destruction 1080 583.9697480000002 {\n  fired: 608,\n  peak: 51,\n  visits: 4843,\n  scans: 302,\n  sightChecks: 984,\n  obstructed: 376,\n}\n1 campaign 2977 81.29328499999974 {\n  fired: 0,\n  peak: 0,\n  visits: 639,\n  scans: 161,\n  sightChecks: 0,\n  obstructed: 0,\n}\n1 combat 1200 78.42154699999992 {\n  fired: 92,\n  peak: 17,\n  visits: 982,\n  scans: 130,\n  sightChecks: 218,\n  obstructed: 126,\n}\n1 jump 2350 46.77115499999991 \n2 sunrise 1680 12.250457000000097 \n2 destruction 1080 489.914315 {\n  fired: 608,\n  peak: 51,\n  visits: 4843,\n  scans: 302,\n  sightChecks: 984,\n  obstructed: 376,\n}\n2 campaign 2977 42.826586000000134 {\n  fired: 0,\n  peak: 0,\n  visits: 639,\n  scans: 161,\n  sightChecks: 0,\n  obstructed: 0,\n}\n2 combat 1200 51.92273000000023 {\n  fired: 92,\n  peak: 17,\n  visits: 982,\n  scans: 130,\n  sightChecks: 218,\n  obstructed: 126,\n}\n2 jump 2350 65.66402700000026 \n"
+  },
+  "reconstruction": "Create a temporary work/experiment directory alongside an existing nine-baseline tree. Place scalar and combined inside experiment, each initially containing copies of src and vendor from nine-baseline. Apply the first patch from scalar and combined at strip level 1 using the new filename. Apply the second from combined only at strip level 1. From the experiment directory run each script with Bun. The two programs below record paired costs in milliseconds and SHA-256 of concatenated tick or endpoint JSON.",
+  "exploration": [
+    {
+      "name": "scalar",
+      "patch": "--- ../../nine-baseline/src/capital-hulls.js\t2026-12-15 19:24:54.236736843 +1030\n+++ scalar/src/capital-hulls.js\t2026-12-15 19:29:35.628544535 +1030\n@@ -18,13 +18,15 @@\n // over a tick. A positive pad expands each face in local metres.\n export function segmentHit(ship,from,to,pad=0,previous=ship.pos){\n   const {boxes,radius}=bounds(ship);\n-  let a=diff(from,previous),b=diff(to,ship.pos);\n   // A rotated pad cube can add its half-diagonal along a world axis.\n   const limit=radius+Math.sqrt(3)*pad+1e-8;\n-  for(let i=0;i<3;i++)if(Math.min(a[i],b[i])>limit||Math.max(a[i],b[i])< -limit)return null;\n+  for(let i=0;i<3;i++){\n+    const lo=from[i]-previous[i],hi=to[i]-ship.pos[i];\n+    if(Math.min(lo,hi)>limit||Math.max(lo,hi)< -limit)return null;\n+  }\n   const inverse=new Quaternion().fromArray(ship.q).conjugate();\n-  a=rotate(a,inverse);\n-  b=rotate(b,inverse);\n+  const a=rotate(diff(from,previous),inverse);\n+  const b=rotate(diff(to,ship.pos),inverse);\n   const d=diff(b,a);\n   let hit=null;\n   // Closed faces, including a stationary segment. Equal times use plan order.\n",
+      "script": "const base='../../nine-baseline';\nif(process.argv[2]){\n  const variant=process.argv[2];\n  const {createShowcase}=await import(variant+'/src/showcase.js');\n  const check=process.argv[3]==='check',hasher=new Bun.CryptoHasher('sha256');\n  const work=[];\n  for(let round=0;round<(check?1:5);round++){\n    const s=createShowcase('destruction',49619);\n    const start=performance.now();\n    while(!s.done){\n      s.step();\n      if(check)hasher.update(JSON.stringify(s.state));\n    }\n    work.push(performance.now()-start);\n    if(!check)hasher.update(JSON.stringify(s.state));\n    if(s.state.tick!==1080||s.state.combatStats.fired!==608)throw Error('Short simulation');\n  }\n  console.log(JSON.stringify({variant,check,work,hash:hasher.digest('hex')}));\n}else{\n  let hash={};\n  for(let i=-1;i<3;i++)for(const variant of i%2?['./scalar',base]:[base,'./scalar']){\n    const arm=i===-1?'check':'cost';\n    const r=Bun.spawnSync([process.execPath,import.meta.path,variant,arm]);\n    if(r.exitCode)throw Error(r.stderr.toString());\n    const row=JSON.parse(r.stdout.toString());\n    console.log(JSON.stringify({i,...row}));\n    hash[arm]??=row.hash;\n    if(hash[arm]!==row.hash)throw Error('Divergence');\n  }\n}\n",
+      "attempts": [
+        {
+          "i": -1,
+          "variant": "./scalar",
+          "check": true,
+          "work": [
+            1167.037112
+          ],
+          "hash": "a8aef27a2992d4b4f12e9a5a28965b97db1048bbefa149066b2d4caa946b217d"
+        },
+        {
+          "i": -1,
+          "variant": "../../nine-baseline",
+          "check": true,
+          "work": [
+            1193.709537
+          ],
+          "hash": "a8aef27a2992d4b4f12e9a5a28965b97db1048bbefa149066b2d4caa946b217d"
+        },
+        {
+          "i": 0,
+          "variant": "../../nine-baseline",
+          "check": false,
+          "work": [
+            541.76126,
+            463.50700499999994,
+            458.9675169999998,
+            426.1412620000001,
+            430.06104700000014
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 0,
+          "variant": "./scalar",
+          "check": false,
+          "work": [
+            552.0579,
+            441.201152,
+            426.327667,
+            400.0321920000001,
+            399.2462720000001
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 1,
+          "variant": "./scalar",
+          "check": false,
+          "work": [
+            646.6433010000001,
+            474.64112999999986,
+            415.3707240000001,
+            404.2055899999998,
+            396.8653740000002
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 1,
+          "variant": "../../nine-baseline",
+          "check": false,
+          "work": [
+            663.3038670000001,
+            488.28726300000005,
+            452.1088299999999,
+            448.8252399999999,
+            529.6634220000001
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 2,
+          "variant": "../../nine-baseline",
+          "check": false,
+          "work": [
+            556.598555,
+            464.9754979999999,
+            439.480685,
+            469.36403500000006,
+            469.97674800000004
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 2,
+          "variant": "./scalar",
+          "check": false,
+          "work": [
+            488.455014,
+            409.600497,
+            404.14874699999996,
+            425.3772869999998,
+            453.50821199999973
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        }
+      ]
+    },
+    {
+      "name": "pads",
+      "patch": "--- scalar/src/capital-combat.js\t2026-12-15 19:29:35.595707596 +1030\n+++ combined/src/capital-combat.js\t2026-12-15 19:30:09.923322646 +1030\n@@ -301,27 +301,30 @@\n \n // Resolve nearest physical contact before removing any shot. Stable IDs\n // break coincident ship ties and a static wall wins an exact tie.\n-function firstContact(b,from,to,owner,moving){\n+function firstContact(b,from,to,owner,pads){\n   const wall=b.boxes?.length?boxSweep(b.boxes,from,to):null;\n   let first=wall===null?null:{t:wall,ship:null};\n-  for(const ship of b.ships){\n-    if(!live(ship)||ship.id===owner&&(!moving||fighter(ship)))continue;\n+  for(let i=0;i<b.ships.length;i++){\n+    const ship=b.ships[i];\n+    if(!live(ship)||ship.id===owner&&(!pads||fighter(ship)))continue;\n     // Sweep against translation, bounding rotation by the arc travelled\n     // by the furthest vertex. A capital can turn into its own departing ray.\n-    const pad=fighter(ship)?2:moving&&ship.omega?HULLS[ship.hull].radius*length(ship.omega)/120:0;\n-    const hit=segmentHit(ship,from,to,pad,moving?ship.previous:ship.pos);\n+    const pad=pads?pads[i]:fighter(ship)?2:0;\n+    const hit=segmentHit(ship,from,to,pad,pads?ship.previous:ship.pos);\n     if(hit&&(!first||hit.t<first.t||hit.t===first.t&&first.ship&&ship.id<first.ship.id))\n       first={t:hit.t,ship,system:hit.system};\n   }\n   return first;\n }\n function advanceBolts(b){\n+  if(!b.shots.length)return;\n+  const pads=b.ships.map(s=>fighter(s)?2:live(s)&&s.omega?HULLS[s.hull].radius*length(s.omega)/120:0);\n   let count=0;\n   for(const shot of b.shots){\n     const speed=BATTERIES[shot.weapon].speed;\n     const distance=Math.min(shot.remaining,speed/120);\n     const end=add(shot.pos,shot.vel,distance/speed);\n-    const hit=firstContact(b,shot.pos,end,shot.owner,true);\n+    const hit=firstContact(b,shot.pos,end,shot.owner,pads);\n     if(hit){\n       const pos=add(shot.pos,sub(end,shot.pos),hit.t);\n       if(hit.ship&&hit.ship.side!==shot.side)impact(b,hit.ship,shot,hit.system,pos);\n",
+      "script": "const base='./scalar';\nif(process.argv[2]){\n  const variant=process.argv[2];\n  const {createShowcase}=await import(variant+'/src/showcase.js');\n  const check=process.argv[3]==='check',hasher=new Bun.CryptoHasher('sha256');\n  const work=[];\n  for(let round=0;round<(check?1:5);round++){\n    const s=createShowcase('destruction',49619);\n    const start=performance.now();\n    while(!s.done){\n      s.step();\n      if(check)hasher.update(JSON.stringify(s.state));\n    }\n    work.push(performance.now()-start);\n    if(!check)hasher.update(JSON.stringify(s.state));\n    if(s.state.tick!==1080||s.state.combatStats.fired!==608)throw Error('Short simulation');\n  }\n  console.log(JSON.stringify({variant,check,work,hash:hasher.digest('hex')}));\n}else{\n  let hash={};\n  for(let i=-1;i<3;i++)for(const variant of i%2?['./combined',base]:[base,'./combined']){\n    const arm=i===-1?'check':'cost';\n    const r=Bun.spawnSync([process.execPath,import.meta.path,variant,arm]);\n    if(r.exitCode)throw Error(r.stderr.toString());\n    const row=JSON.parse(r.stdout.toString());\n    console.log(JSON.stringify({i,...row}));\n    hash[arm]??=row.hash;\n    if(hash[arm]!==row.hash)throw Error('Divergence');\n  }\n}\n",
+      "attempts": [
+        {
+          "i": -1,
+          "variant": "./combined",
+          "check": true,
+          "work": [
+            1294.695045
+          ],
+          "hash": "a8aef27a2992d4b4f12e9a5a28965b97db1048bbefa149066b2d4caa946b217d"
+        },
+        {
+          "i": -1,
+          "variant": "./scalar",
+          "check": true,
+          "work": [
+            1324.5175040000001
+          ],
+          "hash": "a8aef27a2992d4b4f12e9a5a28965b97db1048bbefa149066b2d4caa946b217d"
+        },
+        {
+          "i": 0,
+          "variant": "./scalar",
+          "check": false,
+          "work": [
+            630.628873,
+            480.86224000000004,
+            427.34722799999986,
+            458.74355200000014,
+            395.1938689999997
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 0,
+          "variant": "./combined",
+          "check": false,
+          "work": [
+            525.380815,
+            413.222207,
+            415.91689399999996,
+            384.031559,
+            384.2863520000001
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 1,
+          "variant": "./combined",
+          "check": false,
+          "work": [
+            484.593916,
+            398.6128349999999,
+            416.312459,
+            394.01744299999996,
+            398.4663129999999
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 1,
+          "variant": "./scalar",
+          "check": false,
+          "work": [
+            556.132682,
+            422.5375399999999,
+            470.887201,
+            436.92312100000004,
+            458.34454500000015
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 2,
+          "variant": "./scalar",
+          "check": false,
+          "work": [
+            494.734751,
+            462.87881200000004,
+            397.0903440000001,
+            397.398054,
+            464.37390800000003
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        },
+        {
+          "i": 2,
+          "variant": "./combined",
+          "check": false,
+          "work": [
+            525.164578,
+            396.05811200000005,
+            383.309249,
+            378.60893399999986,
+            383.5353480000001
+          ],
+          "hash": "861a1270bbe309a9727371e10c2d43af4c68a9366b29fda326501b09416dae35"
+        }
+      ]
+    }
+  ],
+  "preflight": {
+    "status": "FAIL",
+    "reason": "Uncommitted src/observatory-probes.js and src/observatory-ui.js. Initial dirty source check correctly aborted before spawning either trial but produced empty stdout. Moved identity validation inside the exception capture to preserve the refusal as JSON."
+  }
+}
