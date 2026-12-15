@@ -96,3 +96,9 @@ uv run --no-project python "$audit/check-continuity.py" --Free-Vector . \
 Trent answered **PASS** to the exact candidate, tree and ZIP in the foundation review. [The decision](../evidence/fv-007/baseline.json) supersedes the pending status above. The last private preflight commit was `6766594e1d36db0b29e56a80946118ad568c0837`, tree `6f90ab061b6ed94691ee63f244d8a32a99939e75`. Its Git bundle was restored into a repository containing only the merged history and the independent audit passed there. The authorisation covers implementation and draft PR review. Dedicated hardware qualification is still outstanding.
 
 Next implement the opt-in case ledger in the v3 command stream. Preserve legacy prefixes and protect reserved entries for cancellation, docking and return.
+
+## Batch A · foundation, continuity and command authority
+
+Source `be60c61df916ece37f641862077e9f084258e72f`, tree `47dec22196aa0d949e867fbdecfddc1882c3cd58`, follows the recorded PASS at `36054ebebdb939c5834a8831b55b9106eb708418`. Files added since preflight include the baseline decision, AGENTS instructions, src/sovereign-case.js and tests/sovereign-case.test.js. The case state has a single active assignment, ordered evidence and chapter decisions, bounded regional accounts and a finite 12,000 credit investigation trust. Ordinary market balances remain separate.
+
+Executed `bun test tests/sovereign-case.test.js` with Bun 1.4.5. Two tests passed, 17 assertions and no failures. This phase exercises admission and ledger invariants only. The flight verifier, authored chapters, migration and interface are being integrated separately. Next attach the charter to the v3 pilot command stream, validate actual extraction and record relevant industrial and jump evidence. No candidate or physical qualification yet.
