@@ -6,7 +6,11 @@
 
 # Free-Vector
 
-**FV-006D · The Prospector · v0.6.4 candidate**
+**FV-006D-HF1 · The Helmsman · v0.6.4 playtest**
+
+**Try the external slip.** Choose **Fleet Academy → Peaceful → Knife range**. Fly out 400 m. Turn with the mouse, **Q / E** or the left stick. Press **L** or click the left stick to request guidance to the green ring. For a manual return, hold **U** or both shoulders to slow down and fine-tune the approach. The panel explains a missed crossing. [Playtest all three ships](docs/HELMSMAN.md) · [Before and after](evidence/fv-006d-hf1/README.md) · [Resume work](docs/HELMSMAN-CHECKPOINTS.md)
+
+## The Prospector
 
 ![Working a mineral face in the Knifepoint belt](evidence/fv-006d/voyage/orbital-cut.jpg)
 

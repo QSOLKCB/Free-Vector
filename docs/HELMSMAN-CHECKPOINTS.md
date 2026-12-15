@@ -8,3 +8,13 @@ Work on `fv-006d-hf1/the-helmsman` only. The base is [merged PR #16](../evidence
 - A single 12-pixel mouse sample or 0.04 yaw input cancels a guided departure. The two visually active gates accept different assignments. A broadside return 1,800 m to port can hit Dawn Ark. Quiet straight-in approaches work. Preserve the launch clearance, true plane crossing, radial allowance, velocity envelope, collision priority and single journal settlement.
 - A heavy pilot receives the accumulated mouse delta once per render packet. The old clamp discards the part above one simulation tick of rotation. At 30 packets per second a Longhaul requires 22.84 seconds for a half turn. Industrial and commercial aircraft use a different path. Preserve their reference inputs and the fighter controls.
 - Reproduce the before measurements against a separate checkout of the exact merge. Keep the two hotfix scripts and new test results independent of the old receipt. Refresh all affected screenshots and run the full extended verifier on the final committed tree.
+
+## 02 · Flight correction
+
+- Runtime commit `604bdb3a0551b38b07b4647f9a618e0872274656` on GitHub produced [the HF1 ZIP](../evidence/fv-006d-hf1/Free-Vector-v0.6.4-HF1-Offline.zip.sha256). The rate limiter in `src/helm.js` now retains bounded mouse travel across simulation ticks. Power beyond the central quarter of stick travel adds hull-specific yaw. A held precision control selects the original rate and limits commanded throttle. Keep `steer`, ordinary engines and the 120 Hz clock shared.
+- Keep the advisory panel separate from admission. The external slip navigator brakes, checks stationary solids, steers via an outer marker and crosses under power. An impossible route reports blocked. Contact with a solid still wins. Do not widen the opening or settle an approach by range.
+- The [matched trials](../evidence/fv-006d-hf1/courses-after.json) and [wide approach sweep](../evidence/fv-006d-hf1/slip-sweep.json) are at `6346af22987c41a9a1d43f3d7041af9c23df2a8f`. The old carrier and fleet corpora reproduced exactly. See the [flight guide](HELMSMAN.md) for the input comparisons.
+
+## 03 · Packaged flight
+
+- Compare [PR #16 cancellations](../evidence/fv-006d-hf1/helm-before/helm.json) with [HF1 recoveries](../evidence/fv-006d-hf1/helm/helm.json). Keyboard, mouse and simulated gamepad run separately in the real browser. The Academy captures are at `4059f9200f8c93fdd3d13a667fff463d035a7e39`. The [fleet voyages](../evidence/fv-006d-hf1/voyages/) are at `15466e645596e6101fc434bbded70d62440901ee`. Retain the original Prospector and all earlier files in place.
