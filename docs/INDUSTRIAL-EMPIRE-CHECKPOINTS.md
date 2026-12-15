@@ -14,3 +14,16 @@ bun scripts/enterprise-registry.js | cmp - evidence/fv-012/enterprise-registry.j
 ```
 
 Next connect warehouse custody and industrial work to the signed public ledger. Reserve a terminal exit before accepting private work.
+
+A source `7ad5f19fefb17d59f402bb498aeb3c044cc2c2d7`, tree `f2703b7e691a3731d85ee37cdfc0c6c39cd53d93`. The [merge checks](https://github.com/QSOLKCB/Free-Vector/actions/runs/49573414722) finished with 19 successful jobs.
+
+## B · Production and storage
+
+An isolated checkout of the staged B tree passed 22 tests and 1,051 assertions. The synthetic study matched all output bytes with 1,000 production and 1,000 warehouse histories. Across 25,607 events the independent table checked 3,000 batches in all eight recipes. The 4,096-shift run retired 60 iron for 30 steel, 1,920 CR in processing and 200 CR in maintenance. No batch completed on menu time. A full shelf waited, suspended work retained its inputs, and recovery at the entry and byte caps returned unfinished inputs in one receipt. No geological or mass conversion assumptions were added.
+
+```bash
+bun test tests/{enterprise-production,enterprise-registry,industry}.test.js
+bun scripts/enterprise-production.js | cmp - evidence/fv-012/enterprise-production.json
+```
+
+Next reserve a packet on an existing commercial lane, verify loss, refund and recovery, and keep a path to close both cargo and work at the journal limit.

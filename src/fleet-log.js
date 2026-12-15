@@ -5,12 +5,14 @@ import { SLOT as PREVIOUS, restoreLog, command, execute, nonce, MAX_ENTRIES as O
 import { newPlayer, newV2 } from './career.js';
 import { upgradePilot } from './fleet-ledger.js';
 
+import {enterpriseReserve} from './enterprise.js';
+
 export const SLOT='fv.independent.v2';
 export const MAX_BYTES=2400000, MAX_ENTRIES=7200;
 export const reserve=24000;
 // Room for a full 33-receipt day, manifests and caches as well as the
 // original landing record. Existing pre-charter journals retain their bound.
-export const landingBytes=p=>p.merchant?65536:reserve;
+export const landingBytes=p=>p.enterprise?131072:p.merchant?65536:reserve;
 // Keep room to board the retained fighter and descend, or settle a booked
 // delivery and descend. Capital command never overlaps a booked delivery.
 // An industrial pledge can overlap either activity. Its buyer's escrow
@@ -19,7 +21,7 @@ export const landingBytes=p=>p.merchant?65536:reserve;
 // Even when the journal is almost full, a booked merchant can still unwind
 // the shipment without using another commercial day.
 const cancellation=p=>Number(!!p.industry?.contract)+Number(p.sovereignty?.evidence.at(-1)?.state==='sealed')+
-  Number(!!p.merchant?.job);
+  Number(!!p.merchant?.job)+enterpriseReserve(p);
 // Preserve one free return per remaining gate, including Veil via Lyra.
 // Allow cancellation even if a booking was made on the final free entry.
 const returnLegs=id=>id==='veil'?2:id==='lyra'?1:0;

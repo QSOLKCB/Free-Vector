@@ -447,6 +447,7 @@ function charge(p, cost) {
 }
 
 function apply(p, action, actor) {
+  if(action.type==='releaseEnterprise')return enterpriseOrder(p,action,check,actor);
   if(validId(merchantFields,action.type))return merchantOrder(p,action,check);
   if(validId(jumpFields,action.type))return jumpOrder(p,action,check,marketDay);
   check(!p.jump?.deployment&&!p.jump?.contract,'Return to Sawtooth and close any interstellar booking first.');

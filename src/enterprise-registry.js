@@ -148,5 +148,7 @@ export function enterpriseReceipt(p){
   const e=p.enterprise,rev=p.rev;
   const postings=e.history.filter(x=>x.rev===rev).reverse();
   const change=e.changes[0]?.rev===rev?e.changes[0]:null;
-  return {funds:e.funds,postings,...(change?{change}:{})};
+  const batches=Object.values(e.facilities).flatMap(f=>(f.recent??[]).filter(w=>w.end===rev)
+    .map(w=>({id:w.id,good:w.good,result:w.result})));
+  return {funds:e.funds,postings,...(change?{change}:{}),...(batches.length?{batches}:{})};
 }

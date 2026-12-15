@@ -1,0 +1,30 @@
+{
+  "format": "fv.enterprise.production.v1",
+  "kind": "synthetic journal receipts",
+  "productionHistories": 1000,
+  "warehouseHistories": 1000,
+  "events": 25607,
+  "verifiedOperations": 14750,
+  "transfers": 7750,
+  "batches": {
+    "steel": 750,
+    "coolant": 500,
+    "cathode": 500,
+    "lens": 250,
+    "truss": 250,
+    "pump": 250,
+    "cell": 250,
+    "array": 250
+  },
+  "traceSha256": "87181133898544ebabf2c02b7bf25c26849d45f0b92daaba24f4c2d017549c69",
+  "longRun": {
+    "shifts": 4096,
+    "events": 4122,
+    "seed": 49619,
+    "iron": 60,
+    "steel": 30,
+    "fees": 1920,
+    "maintenance": 200,
+    "checkpointSha256": "7134c651dda7f8bf0209b91413b8d05fccccfca3979d7d96f26362ef597f0777"
+  }
+}
