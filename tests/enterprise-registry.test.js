@@ -56,3 +56,11 @@ test('six compatible concessions, relay and frontier sites have no dealerships',
   expect(new Set([...catalogue('pad'),...catalogue('cinderEast')].map(l=>l.type)).size).toBe(6);
   for(const id of ['lyra','veil','__proto__','constructor',''])expect(catalogue(id)).toEqual([]);
 });
+test('an empty account displays zero without a debit sign',async()=>{
+  const log=await register();
+  const account=statement(log.snapshot.player);
+  for(const key of ['expenses','escrow','costs','operatingResult','profit']){
+    expect(Object.is(account[key],0)).toBeTrue();
+    expect(account[key].toLocaleString('en-AU')).toBe('0');
+  }
+});

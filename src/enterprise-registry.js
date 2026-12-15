@@ -69,12 +69,12 @@ export function post(p,category,delta,station,check,ref){
 export function statement(p){
   const {accounts:a,funds,facilities}=p.enterprise;
   const revenue=a.sales+a.contracts;
-  const expenses=-(a.processing+a.shift+a.maintenance+a.transport+a.purchases+a.lease);
+  const expenses=0-(a.processing+a.shift+a.maintenance+a.transport+a.purchases+a.lease);
   const costs=expenses-a.acquisition-a.upgrades;
   const inventory=Object.values(facilities).reduce((value,f)=>value+
     Object.entries(f.stock).reduce((n,[key,q])=>n+MATERIALS[key].price*q,0),0);
   return {revenue,expenses,costs,funds,inventory,profit:revenue+a.resale-costs,
-    escrow:-(a.reserve+a.refunds),operatingResult:revenue-expenses};
+    escrow:0-(a.reserve+a.refunds),operatingResult:revenue-expenses};
 }
 export function registryOrder(p,a,check,actor){
   if(a.type==='enterpriseCharter'){
