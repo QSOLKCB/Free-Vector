@@ -1,5 +1,13 @@
 # The Universal Pilot · controller guide
 
+## The Flight Observatory · v0.9.0
+
+Use the same menu controls to reach **Observatory** on the title screen. Move up or down between fields and left or right to change a selection. Confirm toggles a checkbox or presses a button. Keyboard users can use Tab, arrows and Enter. Back stops a recording or returns to the title. Export before leaving. The selected test tape owns the aircraft. Live steering cannot perturb the recording.
+
+After a disconnect, reconnect with all buttons released, sticks centred and levers safe. Test a fresh menu command before launch. If the browser loses focus the recording ends early. Return to the game, check the device panel and start another run.
+
+For physical calibration, mixed-device and recovery observations use the [hardware checklist](OBSERVATORY-HARDWARE.md). The keyboard/mouse, standard pad, stick, throttle, pedal and mixed sessions have separate receipts. Automatic reconnect tests use synthetic device input. They do not certify a specific physical device or input latency. No bindings or response profiles changed.
+
 ## The Spectacle · v0.8.0
 
 Open **Showcase** from the title screen. The ten scenes use the normal menu controls. Each flight runs a script with its own temporary pilot. Keep your sticks centred while watching.

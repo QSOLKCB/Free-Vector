@@ -2,6 +2,36 @@
 
 See [the portable benchmark](#measure-the-portable-game) for FV-002 and FV-003 flight comparisons and the FV-003 combat trial.
 
+## FV-009 · The Flight Observatory
+
+[Run the lab](FLIGHT-OBSERVATORY.md) · [Definitions and limits](OBSERVATORY-METRICS.md) · [Workstation procedure](OBSERVATORY-HARDWARE.md) · [Trial table](../evidence/fv-009/MEASUREMENTS.md)
+
+### Historical failures and new observations
+
+Keep the pre-existing 1.195, 1.242, 0.714 and 0.476 FPS records below and all seven Retro fleet failures. None established a dedicated-GPU rate. A new comparison used the same local Intel Xeon Platinum 8573C host, Debian, Chrome for Testing 151.0.7922.34, explicit SwiftShader, 1920 × 1080 at DPR 1, High, Great Rift, seed 49619, hands-off Frontier traffic and the original two-second warm-up and fifteen-second request. Both builds ran from the reviewed offline ZIPs. Trial 2 reversed the order. No two performance trials ran concurrently.
+
+| Trial | FV-008 FPS | FV-009 FPS | FV-008 tick range | FV-009 tick range | Slower build |
+| --- | ---: | ---: | --- | --- | --- |
+| 1 | 1.362 | 0.383 | 150–501 | 195–379 | FV-009 |
+| 2 | 0.470 | 0.654 | 162–377 | 184–338 | FV-008 |
+| 3 | 1.000 | 0.634 | 240–493 | 177–477 | FV-009 |
+
+The median of the three rates dropped by about 36.6%. Retain this **regression**. Frame deliveries were exceptionally irregular. The first FV-008 trial contained eleven intervals below 20 ms in a 22-interval trace. The first FV-009 trial recorded seven intervals, including one lasting almost seven seconds. Even the better FV-009 result in trial 2 contained a single 10.866-second stall. A short burst of callbacks can raise an average without delivering smooth flight. See the [individual records](../evidence/fv-009/performance/FV-009-Performance-Comparison.json).
+
+### Counter overhead and attribution
+
+Three more High atmosphere pairs compared the same FV-009 flight with **Minimal** versus **Live** counters. Median FPS was 0.796 versus 0.646. Full instrumentation increased mean interval by 463.79 and 699.27 ms in the first two pairs and decreased it by 402.76 ms in the third. These observations include driver waits, the graphs and additional polling. They do not yield a constant correction to apply to a score. All three full comparisons had eight pending timer queries at cutoff and no valid sample. The copy's host submission cost cannot establish its execution time.
+
+The ordinary Living benchmark never opens the Observatory, so the added full probes cannot explain its regression. Changes to angular padding and endpoint allocation operate in capital combat. This comparison flies the original atmospheric rules. It preserves High's full 8,294,400-byte RGBA8 image, presentation features, 169 terrain chunks and existing shader source. Wall-time-locked sampling does not guarantee identical rendered ticks. See the [controlled frame comparison](../evidence/fv-009/render.json) for equal-work diagnostics. Its extra readback deliberately drains queued rendering work. Never combine that timing with the RAF observations.
+
+### CPU work
+
+The [Bun profile](../evidence/fv-009/cpu-audit/README.md) used the admitted source version of the collision optimisation. Summed median elapsed time across nine cases fell by 6.29%. The first destruction comparison regressed 2.34%. Six further alternating pairs found a 12.01% reduction in the median repeat mean and inconsistent cold starts. The reference and optimised [1,000 exact chains](../evidence/fv-009/reference.json) agree for 38,048 ticks and 108,000 extra contact sweeps. These measurements cannot establish browser speedup. [Provenance and rejected techniques](OBSERVATORY-OPT-PROVENANCE.md) explain what was changed.
+
+### Unresolved performance work
+
+Keep the 60 FPS threshold per workload. Reproduce on the nominated GPU with the [dedicated procedure](OBSERVATORY-HARDWARE.md). The next candidate experiment should compare identical post-processed frames with the existing copy and a reused render target at equivalent sampling and antialiasing. Accept changes only after matching the image, silhouettes, depth, HUD order, disposal and authoritative trace. Compare draw and material counts before subdividing large instance batches. Preserve all profiles, clip distances, mission logic, visual effects and the 120 Hz tick. If elapsed queries are absent, distinguish pending commands, host submission stalls and process CPU time. Obtain a hardware trace before attributing a slowdown to GPU saturation.
+
 ## FV-008 · The Spectacle
 
 **Keep the historical failure.** Corporate Sovereignty delivered [19 frames in 15.8994 seconds](../evidence/fv-007/candidate-1080.json) on SwiftShader. That is 1.195 FPS at 1920 × 1080 High against a 60 FPS goal. The [seven Retro fleet observations](CORPORATE-SOVEREIGNTY-CHECKPOINTS.md) also missed the target. Earlier results stand independently of subsequent replays. Hardware endurance, dedicated GPU and physical controller measurements remain outstanding.

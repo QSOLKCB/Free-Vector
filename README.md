@@ -6,13 +6,21 @@
 
 # Free-Vector
 
-**FV-008 · The Spectacle · v0.8.0 candidate**
+**FV-009 · The Flight Observatory · v0.9.0 candidate**
+
+Open **Observatory** on the title screen and try **Fleet engagement**. Follow the frame-time graph as the carrier launches its fighters. Compare the same commands across Retro, Classic, High and Ultra, then export the results locally. The recorder uses temporary pilots, keeps the original 120 Hz clock and leaves your career and graphics preferences alone.
+
+![Jump gate and live frame graphs from the offline game](evidence/fv-009/observatory/live.png)
+
+[Fourteen flight plans](docs/OBSERVATORY-WORKLOADS.md) · [Read the instruments](docs/FLIGHT-OBSERVATORY.md) · [Owner hardware run](docs/OBSERVATORY-HARDWARE.md) · [Measurement definitions](docs/OBSERVATORY-METRICS.md)
+
+The [software-rendered results](docs/PERFORMANCE.md) include failures. Dedicated GPU, physical controls and endurance are still open. Generation I awaits owner qualification.
 
 Launch **Showcase → First light** to skim the Great Rift at sunrise. Try **Night shift** to hear the engines change as you pass through the industrial works. On **The outer line**, follow the Dreadstar’s glowing vents as its hull breaks apart. All ten flights run locally from scripted controls. You need no purchases or saved captain, and nothing you collect goes into a career.
 
-Extract `Free-Vector-v0.8.0-Offline.zip` and open `Free-Vector/index.html`. For a quieter first flight, turn on **Settings → Display → Reduce motion and flashes**. Under **Audio** you can lower engine noise independently of the radio or turn off the adaptive score. Press **Escape** to pause.
+Extract `Free-Vector-v0.9.0-Offline.zip` and open `Free-Vector/index.html`. For a quieter first flight, turn on **Settings → Display → Reduce motion and flashes**. Under **Audio** you can lower engine noise independently of the radio or turn off the adaptive score. Press **Escape** to pause.
 
-[Showcase flights](docs/SPECTACLE-SHOWCASE.md) · [Display and sound](docs/SPECTACLE.md) · [Candidate notes](docs/FV-008-RELEASE-NOTES.md) · [Verify the ZIP](GETTING_STARTED.md#verify-and-build) · [Performance](docs/PERFORMANCE.md) · [Implementation record](docs/SPECTACLE-CHECKPOINTS.md)
+[Showcase flights](docs/SPECTACLE-SHOWCASE.md) · [Display and sound](docs/SPECTACLE.md) · [Candidate notes](docs/FV-009-RELEASE-NOTES.md) · [Verify the ZIP](GETTING_STARTED.md#verify-and-build) · [Performance](docs/PERFORMANCE.md) · [Implementation record](docs/FLIGHT-OBSERVATORY-CHECKPOINTS.md)
 
 ## Corporate Sovereignty
 

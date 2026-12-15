@@ -1,8 +1,14 @@
-# Free-Vector v0.8.0 · The Spectacle
+# Free-Vector v0.9.0 · The Flight Observatory
 
 ## Take off offline
 
-Extract **Free-Vector-v0.8.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.9.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+## Measure a flight
+
+From the title screen open **Observatory**, select **Atmospheric free flight**, **High**, a single 15-second flight and live counters. Leave the tab visible. After the two-second warm-up the right panel counts measured time. Try **Compare four** with the same plan. **Export JSON** keeps the latest raw run and up to eight summaries. Escape stops the recording, then exits. Download the report before leaving.
+
+The desk uses fixed presets at full render scale. Your saved display settings remain in place for normal flight. An interrupted flight stays INCOMPLETE. A one-second probe can check the dashboard but cannot qualify a preset. The [workstation procedure](docs/OBSERVATORY-HARDWARE.md) builds and checks both exact ZIPs, records actual hardware and enforces dedicated rendering. The [measurement guide](docs/FLIGHT-OBSERVATORY.md) explains the distinction between UI checks and accepted measurements.
 
 ## Watch a flight
 
@@ -13,7 +19,7 @@ Choose **Showcase** on the title screen. Click a scene, focus it with Tab and pr
 3. Open **Settings → Display** and enable **Reduce motion and flashes**. Replay **Between stars** to check that the gate stays readable on approach and a static veil replaces the moving tunnel.
 4. To reduce the graphics load, try **Classic** or lower **Render scale**. For less engine noise, lower **Settings → Audio → Engines**. Leave **Radio and PA** high enough to hear calls.
 
-See the [ten scene timings](docs/SPECTACLE-SHOWCASE.md), [display and sound guide](docs/SPECTACLE.md) and [owner review checklist](docs/FV-008-RELEASE-NOTES.md). Pages serves the deployed main branch. Use the exact candidate ZIP for this review.
+See the [ten scene timings](docs/SPECTACLE-SHOWCASE.md), [display and sound guide](docs/SPECTACLE.md) and [owner review checklist](docs/FV-009-RELEASE-NOTES.md). Pages serves the deployed main branch. Use the exact candidate ZIP for this review.
 
 ## Open or decline the case
 
@@ -168,15 +174,17 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.8.0-Offline.zip
+ZIP=dist/Free-Vector-v0.9.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v0.8.0-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v0.8.0-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-008/Free-Vector-v0.8.0-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v0.9.0-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v0.9.0-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-009/Free-Vector-v0.9.0-Offline.zip.sha256)
 bun scripts/spectacle-traces.js > dist/spectacle-traces.json
-uv run --no-project python scripts/qualify_spectacle.py "$ZIP" > dist/spectacle-qualification.json
-cmp dist/spectacle-qualification.json evidence/fv-008/qualification.json
+bun scripts/observatory-replay.js | cmp - evidence/fv-009/reference.json
+bun scripts/observatory-lifecycles.js | cmp - evidence/fv-009/lifecycles.json
+uv run --no-project python scripts/qualify_observatory.py "$ZIP" > dist/observatory-qualification.json
+cmp dist/observatory-qualification.json evidence/fv-009/qualification.json
 bun scripts/sovereign-migration.js > dist/migration.json
 cmp dist/migration.json evidence/fv-007/migration.json
 bun scripts/sovereign-flight-matrix.js > dist/tactical-flight.json
@@ -261,11 +269,11 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.8.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.9.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/qualify_spectacle.py "$ZIP" --reproduce dist/FV-008-Reproduction.json
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-008-Review.json
+uv run --no-project python scripts/qualify_observatory.py "$ZIP" --reproduce dist/FV-009-Reproduction.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-009-Review.json
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
@@ -290,10 +298,12 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and legacy audio checks exercise source modules. The Spectacle audio check combines a browser mixer test with the packaged settings, mute and pause controls. Its optional WAV is a local stereo demonstration. The other smoke tests run the extracted game with browser networking disabled and SwiftShader rendering. Use fresh output paths for new measurements.
 
 ```bash
-ZIP=dist/Free-Vector-v0.8.0-Offline.zip
+ZIP=dist/Free-Vector-v0.9.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_observatory.py "$ZIP" --chromium "$CHROME" --out dist/checks/observatory
+"${pilot[@]}" scripts/smoke_observatory_voyage.py "$ZIP" --chromium "$CHROME" --out dist/checks/voyage.json
 "${pilot[@]}" scripts/smoke_spectacle.py "$ZIP" --chromium "$CHROME" --out dist/checks/showcase.json
 "${pilot[@]}" scripts/smoke_spectacle_audio.py "$ZIP" --chromium "$CHROME" \
   --out dist/checks/spectacle-audio.json --demo dist/checks/spectacle.wav
@@ -345,7 +355,7 @@ The atmosphere check crosses the cloud deck twice, observes live engagements and
 
 ## Owner benchmark and flight review
 
-Start with the [Spectacle owner review](docs/FV-008-RELEASE-NOTES.md) and repeat the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Corporate Sovereignty SwiftShader run](evidence/fv-007/candidate-1080.json) measured 1.195 FPS at 1920 × 1080 High. It and the [earlier Orbital Network trial](evidence/fv-006b/candidate-1080.json) missed the 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
+Start with the [Observatory owner review](docs/FV-009-RELEASE-NOTES.md) and repeat the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Corporate Sovereignty SwiftShader run](evidence/fv-007/candidate-1080.json) measured 1.195 FPS at 1920 × 1080 High. It and the [earlier Orbital Network trial](evidence/fv-006b/candidate-1080.json) missed the 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
 
 In the same Bash session, run four trials in a visible Chromium window. Leave the controls untouched. The second trial holds Pulse in the 200 HP laboratory. The third samples live Warzone traffic for ten seconds. The last follows the new default Living World route.
 
