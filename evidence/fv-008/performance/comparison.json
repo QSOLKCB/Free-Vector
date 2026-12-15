@@ -1,0 +1,627 @@
+{
+  "status": "PASS",
+  "scope": "Collection and verification only. Each 60 FPS comparison retains its own verdict.",
+  "software": true,
+  "hardware": {
+    "dedicatedGpu": "NOT RUN",
+    "physicalController": "NOT RUN",
+    "hardwareEndurance": "NOT RUN"
+  },
+  "protocol": "Serial runs using the unchanged 007 drivers and fresh offline contexts. RAF includes submission, scheduling and software rendering costs. The snapshots are first and last observations in real time. Tick values may differ. Texture sizes estimate declared RGBA storage. JS heap values include uncollected objects. Null means an unreported counter.",
+  "tools": {
+    "drivers": {
+      "benchmark.py": "104ac61729d55233eed1a0eaf9183fb1c308482bcd19c9a06a3e29284af60821",
+      "benchmark_capital.py": "b85760bfe2afbe2a840fbaac6f94d01368a7890471601bef71eda9e960f3c0b3"
+    },
+    "chromeSha256": "e11fc9ce65c96313476f7ee9844b6fb6a9220fb048693cfe9eee00acf4170a9f",
+    "playwright": "1.62.0",
+    "python": "3.12.16",
+    "uv": "uv 0.13.15 (x86_64-unknown-linux-gnu)"
+  },
+  "files": [
+    {
+      "name": "baseline-1080.json",
+      "sha256": "5337bbf5def22e6e171c42158bee593c92f7ce83656f9df094d696e6973bdd47",
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "python",
+        "-B",
+        "scripts/benchmark.py",
+        "../eight-baseline/dist/Free-Vector-v0.7.0-Offline.zip",
+        "--chromium",
+        "../chrome/chrome-headless-shell",
+        "--software",
+        "--living",
+        "--seconds",
+        "15",
+        "--output",
+        "../eight-work/performance/baseline-1080.json"
+      ],
+      "elapsedSeconds": 51.732297743000345
+    },
+    {
+      "name": "candidate-1080.json",
+      "sha256": "14a91b57e71178f5fd091c1ab2fe8611fec59020eb69837ef9f207c7d15584c3",
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "python",
+        "-B",
+        "scripts/benchmark.py",
+        "dist/rc8/Free-Vector-v0.8.0-Offline.zip",
+        "--chromium",
+        "../chrome/chrome-headless-shell",
+        "--software",
+        "--living",
+        "--seconds",
+        "15",
+        "--output",
+        "../eight-work/performance/candidate-1080.json"
+      ],
+      "elapsedSeconds": 53.01660415599963
+    },
+    {
+      "name": "fleet-performance.json",
+      "sha256": "c6746d9a0d2b5461b7bf1713f60d3ebc284b32aaabfb2f6a1b58d6eaf94c4d59",
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "python",
+        "-B",
+        "scripts/benchmark_capital.py",
+        "dist/rc8/Free-Vector-v0.8.0-Offline.zip",
+        "--chromium",
+        "../chrome/chrome-headless-shell",
+        "--quality",
+        "retro",
+        "--out",
+        "../eight-work/performance/fleet-performance.json"
+      ],
+      "elapsedSeconds": 72.53263348799919
+    },
+    {
+      "name": "baseline-1080-repeat.json",
+      "sha256": "4fd5ed2dee65ae16c230c199346906f924168f3851c8b69e0ef44c6e4c08cbc7",
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "python",
+        "-B",
+        "scripts/benchmark.py",
+        "../eight-baseline/dist/Free-Vector-v0.7.0-Offline.zip",
+        "--chromium",
+        "../chrome/chrome-headless-shell",
+        "--software",
+        "--living",
+        "--seconds",
+        "15",
+        "--output",
+        "../eight-work/performance/baseline-1080-repeat.json"
+      ],
+      "elapsedSeconds": 50.850658284999554
+    }
+  ],
+  "prior007": {
+    "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "chromium": "151.0.7922.34",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 19,
+    "seconds": 15.8994,
+    "fps": 1.1950136483137728,
+    "frameMs": {
+      "p50": 750,
+      "p95": 3749.8999999999996,
+      "p99": 3749.8999999999996
+    },
+    "maxFrameMs": 3749.8999999999996,
+    "ticks": 466,
+    "ticksPerSecond": 29.30928211127464,
+    "mean60Fps": "FAIL",
+    "meanMs": 836.8105263157895,
+    "snapshots": {
+      "first": {
+        "tick": 199,
+        "calls": 121,
+        "triangles": 114997,
+        "textures": 12,
+        "geometries": 74,
+        "textureBytes": 7223556,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": null,
+        "shipLamps": null,
+        "ambientLights": null,
+        "destructionLights": null,
+        "destructionParticles": null,
+        "fragments": null,
+        "ambientParticles": null,
+        "audioVoices": null,
+        "peakAudioVoices": null,
+        "audioLoops": null,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 39,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 12,
+          "Shields": 1,
+          "Smoke": 0,
+          "Trails": 10,
+          "Waves": 1
+        }
+      },
+      "last": {
+        "tick": 665,
+        "calls": 127,
+        "triangles": 117215,
+        "textures": 13,
+        "geometries": 88,
+        "textureBytes": 7223556,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": null,
+        "shipLamps": null,
+        "ambientLights": null,
+        "destructionLights": null,
+        "destructionParticles": null,
+        "fragments": null,
+        "ambientParticles": null,
+        "audioVoices": null,
+        "peakAudioVoices": null,
+        "audioLoops": null,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 41,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 14,
+          "Shields": 1,
+          "Smoke": 7,
+          "Trails": 12,
+          "Waves": 1
+        }
+      }
+    }
+  },
+  "baseline": {
+    "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "chromium": "151.0.7922.34",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 20,
+    "seconds": 16.099400000000003,
+    "fps": 1.2422823210802885,
+    "frameMs": {
+      "p50": 16.700000000000728,
+      "p95": 2499.9000000000015,
+      "p99": 3133.300000000003
+    },
+    "maxFrameMs": 3133.300000000003,
+    "ticks": 320,
+    "ticksPerSecond": 19.876517137284615,
+    "mean60Fps": "FAIL",
+    "meanMs": 804.97,
+    "snapshots": {
+      "first": {
+        "tick": 180,
+        "calls": 121,
+        "triangles": 114997,
+        "textures": 12,
+        "geometries": 74,
+        "textureBytes": 7223556,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": null,
+        "shipLamps": null,
+        "ambientLights": null,
+        "destructionLights": null,
+        "destructionParticles": null,
+        "fragments": null,
+        "ambientParticles": null,
+        "audioVoices": null,
+        "peakAudioVoices": null,
+        "audioLoops": null,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 39,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 12,
+          "Shields": 1,
+          "Smoke": 0,
+          "Trails": 10,
+          "Waves": 1
+        }
+      },
+      "last": {
+        "tick": 500,
+        "calls": 136,
+        "triangles": 135571,
+        "textures": 13,
+        "geometries": 88,
+        "textureBytes": 7223556,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": null,
+        "shipLamps": null,
+        "ambientLights": null,
+        "destructionLights": null,
+        "destructionParticles": null,
+        "fragments": null,
+        "ambientParticles": null,
+        "audioVoices": null,
+        "peakAudioVoices": null,
+        "audioLoops": null,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 39,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 12,
+          "Shields": 1,
+          "Smoke": 7,
+          "Trails": 10,
+          "Waves": 1
+        }
+      }
+    }
+  },
+  "candidate": {
+    "zipSha256": "62cb9cf131a4b6d1a629c5c2fd2aaac4af94f8e713bcb94b5f2a04251db35ae3",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "chromium": "151.0.7922.34",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 8,
+    "seconds": 16.799400000000002,
+    "fps": 0.4762074836006047,
+    "frameMs": {
+      "p50": 1316.6000000000022,
+      "p95": 5749.699999999999,
+      "p99": 5749.699999999999
+    },
+    "maxFrameMs": 5749.699999999999,
+    "ticks": 184,
+    "ticksPerSecond": 10.952772122813908,
+    "mean60Fps": "FAIL",
+    "meanMs": 2099.925,
+    "snapshots": {
+      "first": {
+        "tick": 161,
+        "calls": 126,
+        "triangles": 115244,
+        "textures": 15,
+        "geometries": 79,
+        "textureBytes": 15845636,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": 8294400,
+        "shipLamps": 8,
+        "ambientLights": 1,
+        "destructionLights": 0,
+        "destructionParticles": 0,
+        "fragments": 0,
+        "ambientParticles": 101,
+        "audioVoices": 0,
+        "peakAudioVoices": 2,
+        "audioLoops": 17,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 39,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 12,
+          "Shields": 1,
+          "Smoke": 0,
+          "Trails": 10,
+          "Waves": 1
+        }
+      },
+      "last": {
+        "tick": 345,
+        "calls": 129,
+        "triangles": 116694,
+        "textures": 15,
+        "geometries": 82,
+        "textureBytes": 15845636,
+        "terrainGeometryBytes": 6430800,
+        "postRgbaBytes": 8294400,
+        "shipLamps": 8,
+        "ambientLights": 1,
+        "destructionLights": 1,
+        "destructionParticles": 20,
+        "fragments": 0,
+        "ambientParticles": 103,
+        "audioVoices": 5,
+        "peakAudioVoices": 5,
+        "audioLoops": 17,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 45,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 25,
+          "Shields": 2,
+          "Smoke": 0,
+          "Trails": 14,
+          "Waves": 2
+        }
+      }
+    }
+  },
+  "candidateMinusBaseline": {
+    "fps": -0.7660748374796837,
+    "meanMs": 1294.9550000000002,
+    "ticksPerSecond": -8.923745014470708,
+    "first": {
+      "calls": 5,
+      "triangles": 247,
+      "textures": 3,
+      "geometries": 5,
+      "textureBytes": 8622080,
+      "terrainGeometryBytes": 0
+    },
+    "last": {
+      "calls": -7,
+      "triangles": -18877,
+      "textures": 2,
+      "geometries": -6,
+      "textureBytes": 8622080,
+      "terrainGeometryBytes": 387360
+    }
+  },
+  "fleet": [
+    {
+      "workload": "fighter patrol",
+      "seconds": 16.5493,
+      "frames": 55,
+      "fps": 3.3234034067906197,
+      "observed60Fps": "FAIL",
+      "p95Ms": 1983.2,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": 4200440
+      }
+    },
+    {
+      "workload": "corvette encounter",
+      "seconds": 4.0498,
+      "frames": 27,
+      "fps": 6.666995901032149,
+      "observed60Fps": "FAIL",
+      "p95Ms": 650,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": 5759404
+      }
+    },
+    {
+      "workload": "frigate engagement",
+      "seconds": 4.0998,
+      "frames": 21,
+      "fps": 5.122201082979657,
+      "observed60Fps": "FAIL",
+      "p95Ms": 600,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": 3632228
+      }
+    },
+    {
+      "workload": "carrier launch",
+      "seconds": 4.0833,
+      "frames": 24,
+      "fps": 5.8775990008081695,
+      "observed60Fps": "FAIL",
+      "p95Ms": 666.6,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": -10944988
+      }
+    },
+    {
+      "workload": "small fleet",
+      "seconds": 4.0499,
+      "frames": 36,
+      "fps": 8.889108373046248,
+      "observed60Fps": "FAIL",
+      "p95Ms": 533.3,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": 9626800
+      }
+    },
+    {
+      "workload": "large fleet",
+      "seconds": 4.499899999999999,
+      "frames": 21,
+      "fps": 4.666770372674949,
+      "observed60Fps": "FAIL",
+      "p95Ms": 683.3,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": -11131876
+      }
+    },
+    {
+      "workload": "bounded endurance",
+      "seconds": 20.0825,
+      "frames": 178,
+      "fps": 8.863438316942611,
+      "observed60Fps": "FAIL",
+      "p95Ms": 266.7,
+      "residentDelta": {
+        "textures": 0,
+        "geometries": 0,
+        "jsHeapUsedBytes": 10368700
+      }
+    }
+  ],
+  "baselineRepeat": {
+    "zipSha256": "2f7ac60217ea92a1d3a762d0897a8c82cea5177cafccf31396661a5ab7df6b12",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "chromium": "151.0.7922.34",
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "frames": 11,
+    "seconds": 15.4161,
+    "fps": 0.7135397409202068,
+    "frameMs": {
+      "p50": 516.7000000000007,
+      "p95": 6016.4,
+      "p99": 6016.4
+    },
+    "maxFrameMs": 6016.4,
+    "ticks": 233,
+    "ticksPerSecond": 15.114069057673472,
+    "mean60Fps": "FAIL",
+    "meanMs": 1401.4636363636364,
+    "snapshots": {
+      "first": {
+        "tick": 213,
+        "calls": 121,
+        "triangles": 114997,
+        "textures": 12,
+        "geometries": 74,
+        "textureBytes": 7223556,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": null,
+        "shipLamps": null,
+        "ambientLights": null,
+        "destructionLights": null,
+        "destructionParticles": null,
+        "fragments": null,
+        "ambientParticles": null,
+        "audioVoices": null,
+        "peakAudioVoices": null,
+        "audioLoops": null,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 39,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 12,
+          "Shields": 1,
+          "Smoke": 0,
+          "Trails": 10,
+          "Waves": 1
+        }
+      },
+      "last": {
+        "tick": 446,
+        "calls": 136,
+        "triangles": 135647,
+        "textures": 13,
+        "geometries": 88,
+        "textureBytes": 7223556,
+        "terrainGeometryBytes": 6043440,
+        "postRgbaBytes": null,
+        "shipLamps": null,
+        "ambientLights": null,
+        "destructionLights": null,
+        "destructionParticles": null,
+        "fragments": null,
+        "ambientParticles": null,
+        "audioVoices": null,
+        "peakAudioVoices": null,
+        "audioLoops": null,
+        "combatInstances": {
+          "Bands": 4,
+          "Fire": 0,
+          "Glow": 41,
+          "Hull/cargo": 1,
+          "Hull/escort": 2,
+          "Hull/interceptor": 1,
+          "Hull/scout": 2,
+          "Neon": 45,
+          "Panels": 20,
+          "Prisms": 21,
+          "Shields": 1,
+          "Smoke": 7,
+          "Trails": 10,
+          "Waves": 1
+        }
+      }
+    }
+  },
+  "candidateMinusBaselineRepeat": {
+    "fps": -0.23733225731960206,
+    "meanMs": 698.4613636363638,
+    "ticksPerSecond": -4.161296934859564,
+    "first": {
+      "calls": 5,
+      "triangles": 247,
+      "textures": 3,
+      "geometries": 5,
+      "textureBytes": 8622080,
+      "terrainGeometryBytes": 0
+    },
+    "last": {
+      "calls": -7,
+      "triangles": -18953,
+      "textures": 2,
+      "geometries": -6,
+      "textureBytes": 8622080,
+      "terrainGeometryBytes": 387360
+    }
+  },
+  "baselineOverlap": {
+    "date": "2026-12-15",
+    "timezone": "Australia/Adelaide",
+    "utcOffset": "+10:30",
+    "basis": "Outer command log creation and last write. The original benchmark records RAF intervals without an absolute timestamp for the first interval.",
+    "firstBaselineProcess": [
+      "18:50:42.514",
+      "18:51:34.196"
+    ],
+    "possibleConcurrentStaticGalleryDecode": [
+      "18:51:05",
+      "18:51:10"
+    ],
+    "scope": "A possible static gallery decode overlaps the first baseline process. Its presence during the sampled RAF interval is unknown. Both runs are retained. Use baselineRepeat and candidateMinusBaselineRepeat for the comparison without this potential overlap."
+  }
+}

@@ -1,18 +1,29 @@
-# Free-Vector v0.7.0 · Corporate Sovereignty
+# Free-Vector v0.8.0 · The Spectacle
 
 ## Take off offline
 
-Extract **Free-Vector-v0.7.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v0.8.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+
+## Watch a flight
+
+Choose **Showcase** on the title screen. Click a scene, focus it with Tab and press Enter, or use the D-pad and A/Cross. Each flight starts with a temporary pilot and scripted controls. Press **Escape** or the controller’s **Menu** button to pause. Nothing carries over to your career.
+
+1. Watch **First light** on Cinder Reach. Try **Night shift** next and listen for the change in reflections as the pilot enters the works.
+2. Follow the carrier launch in **Deck watch**. Compare a fighter breaking apart in **First contact** with the battleship in **The outer line**.
+3. Open **Settings → Display** and enable **Reduce motion and flashes**. Replay **Between stars** to check that the gate stays readable on approach and a static veil replaces the moving tunnel.
+4. To reduce the graphics load, try **Classic** or lower **Render scale**. For less engine noise, lower **Settings → Audio → Engines**. Leave **Radio and PA** high enough to hear calls.
+
+See the [ten scene timings](docs/SPECTACLE-SHOWCASE.md), [display and sound guide](docs/SPECTACLE.md) and [owner review checklist](docs/FV-008-RELEASE-NOTES.md). Pages serves the deployed main branch. Use the exact candidate ZIP for this review.
 
 ## Open or decline the case
 
 In **Independent Pilot**, export a copy under **Logbook** before joining. Open the final **Campaign** tab and read the offer. Choose **Decline for now** to continue trading without registering. To play, choose **Open case**, confirm, then **Take assignment → Launch sortie**. A new captain at Courier Deck can fly immediately. Leave Guided and Peaceful on for the first recovery. Press **J** to take control and **Esc** for orders. The board saves your report after recovery. You can stand down, move ships, visit other ports or trade between operations.
 
-Use the [owner trial](docs/CORPORATE-SOVEREIGNTY.md#owner-trial) for the failure, restoration and disclosure checks. For an earlier career, see [migration](docs/CAREER-COMPATIBILITY.md) first. Pages serves the deployed main branch. Verify the candidate ZIP to test this draft.
+Use the [owner trial](docs/CORPORATE-SOVEREIGNTY.md#owner-trial) for the failure, restoration and disclosure checks. For an earlier career, see [migration](docs/CAREER-COMPATIBILITY.md) first.
 
 ## Take your first jump
 
-Follow the [owner flight card](docs/JUMP-GATE.md). Export the pilot, join the Orbital Network, fly to Sawtooth Yards and take a first cargo of Hull Alloys to Lyra. Sign the charter under Atlas. Choose Auto, Peaceful and the Rime sounder. A physical dock at Spindle saves the trip. Use Atlas for the exchange and the free trip back. Choose Display → Reduce jump effects if desired.
+Follow the [owner flight card](docs/JUMP-GATE.md). Export the pilot, join the Orbital Network, fly to Sawtooth Yards and take a first cargo of Hull Alloys to Lyra. Sign the charter under Atlas. Choose Auto, Peaceful and the Rime sounder. A physical dock at Spindle saves the trip. Use Atlas for the exchange and the free trip back. Choose **Display → Reduce motion and flashes** for a gentler transition.
 
 ## Check the external slip
 
@@ -136,7 +147,7 @@ A click to capture the pointer leaves both triggers idle. If capture fails, use 
 
 **M** pauses flight on the [tactical map](docs/NAVIGATION.md). Pick a region, scroll to zoom, drag to pan and click a symbol or terrain to set a waypoint. In combat, look for amber objectives, coral contacts and mint supply crosses. **Clear waypoint** restores course guidance. Press **M** or **Escape**, then **Resume**.
 
-**Settings** includes key bindings, sensitivity, inversion, roll and aim assistance, [camera options](docs/CAMERA.md), markers, the secondary indicator and separate volume controls. The seed and starting camera apply to new flights. Preferences stay local. Try High at 1080p. Retro, Classic, High and Ultra cap scene height at 320, 720, 1080 and 1800 pixels respectively. The HUD stays at display resolution.
+**Settings** includes key bindings, sensitivity, inversion, roll and aim assistance, [camera options](docs/CAMERA.md), markers, the secondary indicator and separate volume controls. The seed and starting camera apply to new flights. Preferences stay local. Retro, Classic, High and Ultra cap scene height at 320, 720, 1080 and 1800 pixels respectively at full render scale. The HUD stays at display resolution. Under **Audio**, set Music to zero for silence from the score or disable **Adaptive score** for a fixed arrangement.
 
 ## Serve the source
 
@@ -157,12 +168,15 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v0.7.0-Offline.zip
+ZIP=dist/Free-Vector-v0.8.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v0.7.0-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v0.7.0-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-007/Free-Vector-v0.7.0-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v0.8.0-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v0.8.0-Offline.zip.sha256)
+(cd dist && sha256sum -c ../evidence/fv-008/Free-Vector-v0.8.0-Offline.zip.sha256)
+bun scripts/spectacle-traces.js > dist/spectacle-traces.json
+uv run --no-project python scripts/qualify_spectacle.py "$ZIP" > dist/spectacle-qualification.json
+cmp dist/spectacle-qualification.json evidence/fv-008/qualification.json
 bun scripts/sovereign-migration.js > dist/migration.json
 cmp dist/migration.json evidence/fv-007/migration.json
 bun scripts/sovereign-flight-matrix.js > dist/tactical-flight.json
@@ -247,16 +261,16 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.7.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v0.8.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/qualify_sovereignty.py "$ZIP" --reproduce dist/FV-007-Reproduction.json
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-007-Review.json
+uv run --no-project python scripts/qualify_spectacle.py "$ZIP" --reproduce dist/FV-008-Reproduction.json
+uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-008-Review.json
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
 
-The detached receipt requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
+Compare the commit, tree, archive SHA-256 and evidence digest in both detached receipts. Each requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
 
 ### Compare Free Flight with the accepted source
 
@@ -273,13 +287,16 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 
 ## Exercise the packaged game
 
-Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and audio checks exercise source modules. The remaining smoke tests run the extracted game with browser networking disabled and SwiftShader rendering.
+Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and legacy audio checks exercise source modules. The Spectacle audio check combines a browser mixer test with the packaged settings, mute and pause controls. Its optional WAV is a local stereo demonstration. The other smoke tests run the extracted game with browser networking disabled and SwiftShader rendering. Use fresh output paths for new measurements.
 
 ```bash
-ZIP=dist/Free-Vector-v0.7.0-Offline.zip
+ZIP=dist/Free-Vector-v0.8.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)
+"${pilot[@]}" scripts/smoke_spectacle.py "$ZIP" --chromium "$CHROME" --out dist/checks/showcase.json
+"${pilot[@]}" scripts/smoke_spectacle_audio.py "$ZIP" --chromium "$CHROME" \
+  --out dist/checks/spectacle-audio.json --demo dist/checks/spectacle.wav
 "${pilot[@]}" scripts/smoke_sovereign.py "$ZIP" --chromium "$CHROME" --out dist/checks/campaign
 bun scripts/sovereign-browser.js dist/checks/campaign
 "${pilot[@]}" scripts/smoke_jump.py "$ZIP" --chromium "$CHROME" --out dist/checks/jump
@@ -320,13 +337,15 @@ done
 "${pilot[@]}" scripts/smoke_hostile.py "$ZIP" --chromium "$CHROME" --out dist/checks/hostile
 ```
 
+To reproduce the matched screenshots separately, run `"${pilot[@]}" scripts/capture_spectacle.py --chromium "$CHROME" --output dist/checks/frames`. The checkout must contain the PR #19 merge. This compares local source views using one flight plan for both renderers. See [performance notes](docs/PERFORMANCE.md) for the separate full-resolution timing procedure.
+
 The fleet check imports a historical Orbital Network save, flies from the carrier and returns. A separate [funded fixture](scripts/capital-fixture.js) uses synthetic commerce receipts to reach the purchase balance. The browser pilot buys and equips a Shrike, flies a sortie, exports the career, reopens the game and boards the retained fighter. The exercise includes Academy and chart checks. Inspect `dist/checks/fleet/voyages.json` alongside the screenshots and exported checkpoints. The funding shortcut measures neither ordinary acquisition time nor human progression.
 
 The atmosphere check crosses the cloud deck twice, observes live engagements and finishes both trial routes. The Living World check uses archived airspace for Free Flight and Custom Battle and completes five linked stages, the rescue chapter and five quick battles. It checks the final roster for surviving defenders in all six corrected missions. It also observes a fleet battle and live patrol. The Armoury check captures all seven projectiles, tests photo mode and verifies damage after resuming. The expedition and sortie checks use keyboard input and synthetic relative steering under pointer lock. The `--full` option covers all four exploration courses. The hostile check exercises a patrol, a ground defence, a cargo flight and Warzone traffic.
 
 ## Owner benchmark and flight review
 
-Start with the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Orbital Network software measurement](evidence/fv-006b/candidate-1080.json) missed the High 1080p 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
+Start with the [Spectacle owner review](docs/FV-008-RELEASE-NOTES.md) and repeat the [Capital Fleet owner flight checklist](docs/CAPITAL-FLEET.md#owner-flight-review). Keep a separate owner decision for this exact build. The following historical workload comparisons test different parts of the game. The [Corporate Sovereignty SwiftShader run](evidence/fv-007/candidate-1080.json) measured 1.195 FPS at 1920 × 1080 High. It and the [earlier Orbital Network trial](evidence/fv-006b/candidate-1080.json) missed the 60 FPS goal. Dedicated GPU, physical controller and hardware endurance checks require their own measurements.
 
 In the same Bash session, run four trials in a visible Chromium window. Leave the controls untouched. The second trial holds Pulse in the 200 HP laboratory. The third samples live Warzone traffic for ten seconds. The last follows the new default Living World route.
 

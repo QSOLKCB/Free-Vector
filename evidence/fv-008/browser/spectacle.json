@@ -1,0 +1,1295 @@
+{
+  "camera": true,
+  "careerMutations": 0,
+  "chromium": "151.0.7922.34",
+  "clock": "controlled RAF",
+  "copyFallback": {
+    "baseCalls": 0,
+    "baseTriangles": 0,
+    "fallback": true,
+    "passes": 0,
+    "rgbaBytes": 0
+  },
+  "errors": [],
+  "external": [],
+  "hud": true,
+  "quality": [
+    "retro",
+    "classic",
+    "high",
+    "ultra"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "restarts": 18,
+  "scenes": [
+    {
+      "audioVoices": 1,
+      "id": "sunrise",
+      "memory": [
+        [
+          67,
+          15
+        ],
+        [
+          67,
+          15
+        ]
+      ],
+      "pos": [
+        0,
+        215,
+        3055.5989583333335
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "seed": 49619,
+      "stats": {
+        "calls": 113,
+        "clouds": {
+          "bufferBytes": 3504384,
+          "height": 351,
+          "noiseBytes": 524288,
+          "steps": 34,
+          "visible": true,
+          "width": 624
+        },
+        "combat": null,
+        "geometries": 67,
+        "network": null,
+        "orbital": null,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 103,
+            "lights": 0,
+            "particles": 103,
+            "profile": "Cinder Reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 111,
+            "baseTriangles": 108577,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 4,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 4
+          }
+        },
+        "structures": {
+          "siteTriangles": 2016,
+          "sites": 2,
+          "structureBoxes": 7682
+        },
+        "surveyBytes": 0,
+        "terrain": {
+          "buildMs": 0,
+          "builds": 196,
+          "cache": {
+            "cacheBytes": 1908736,
+            "cacheChunks": 466,
+            "capacity": 1024,
+            "evicted": 158,
+            "hitRate": 0.8151389815017743,
+            "hits": 874045,
+            "misses": 198220
+          },
+          "chunks": 169,
+          "disposed": 27,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 0,
+          "predictChunks": 0,
+          "transitionMs": 0
+        },
+        "textureBytes": 9537456,
+        "textures": 15,
+        "triangles": 108580,
+        "under": null
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 1,
+      "id": "storm",
+      "memory": [
+        [
+          59,
+          15
+        ],
+        [
+          59,
+          15
+        ]
+      ],
+      "pos": [
+        -13920,
+        2900,
+        -12794.401041666668
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "seed": 49619,
+      "stats": {
+        "calls": 108,
+        "clouds": {
+          "bufferBytes": 3504384,
+          "height": 351,
+          "noiseBytes": 524288,
+          "steps": 34,
+          "visible": true,
+          "width": 624
+        },
+        "combat": null,
+        "geometries": 59,
+        "network": null,
+        "orbital": null,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 176,
+            "lights": 0,
+            "particles": 176,
+            "profile": "Cinder Reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 106,
+            "baseTriangles": 75210,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 4,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 4
+          }
+        },
+        "structures": {
+          "siteTriangles": 5168,
+          "sites": 5,
+          "structureBoxes": 7682
+        },
+        "surveyBytes": 0,
+        "terrain": {
+          "buildMs": 0,
+          "builds": 365,
+          "cache": {
+            "cacheBytes": 2531328,
+            "cacheChunks": 618,
+            "capacity": 1024,
+            "evicted": 209,
+            "hitRate": 0.8127159073851137,
+            "hits": 1635069,
+            "misses": 376789
+          },
+          "chunks": 169,
+          "disposed": 194,
+          "geometryBytes": 6172560,
+          "lodChunks": 120,
+          "maxTransitionMs": 0,
+          "predictChunks": 2,
+          "transitionMs": 0
+        },
+        "textureBytes": 9537456,
+        "textures": 15,
+        "triangles": 75213,
+        "under": null
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 5,
+      "id": "tunnel",
+      "memory": [
+        [
+          86,
+          16
+        ],
+        [
+          86,
+          16
+        ]
+      ],
+      "pos": [
+        7600,
+        560,
+        -2964.4010416666665
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "seed": 49619,
+      "stats": {
+        "calls": 110,
+        "clouds": {
+          "bufferBytes": 3504384,
+          "height": 351,
+          "noiseBytes": 524288,
+          "steps": 34,
+          "visible": true,
+          "width": 624
+        },
+        "combat": {
+          "impacts": 0,
+          "inFrame": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          },
+          "instances": {
+            "Bands": 4,
+            "Fire": 0,
+            "Glow": 8,
+            "Neon": 37,
+            "Panels": 28,
+            "Prisms": 5,
+            "Shields": 1,
+            "Smoke": 0,
+            "Trails": 6,
+            "Waves": 4
+          },
+          "marks": 0,
+          "wrecks": 0
+        },
+        "geometries": 86,
+        "network": null,
+        "orbital": null,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 104,
+            "lights": 0,
+            "particles": 104,
+            "profile": "Cinder Reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 108,
+            "baseTriangles": 88760,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 4,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 4
+          }
+        },
+        "structures": {
+          "siteTriangles": 388,
+          "sites": 1,
+          "structureBoxes": 10414
+        },
+        "surveyBytes": 0,
+        "terrain": {
+          "buildMs": 0,
+          "builds": 169,
+          "cache": {
+            "cacheBytes": 2891776,
+            "cacheChunks": 706,
+            "capacity": 1024,
+            "evicted": 242,
+            "hitRate": 0.8360260242871395,
+            "hits": 2488133,
+            "misses": 488010
+          },
+          "chunks": 169,
+          "disposed": 0,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 0,
+          "predictChunks": 0,
+          "transitionMs": 0
+        },
+        "textureBytes": 15217240,
+        "textures": 16,
+        "triangles": 88763,
+        "under": {
+          "closed": false,
+          "parts": 5,
+          "resident": 1,
+          "triangles": 4220,
+          "visible": 1
+        }
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 1,
+      "id": "mining",
+      "memory": [
+        [
+          39,
+          17
+        ],
+        [
+          39,
+          17
+        ]
+      ],
+      "pos": [
+        15560.5,
+        21930,
+        -45846
+      ],
+      "q": [
+        0,
+        -0.7071067811865476,
+        0,
+        0.7071067811865476
+      ],
+      "seed": 49619,
+      "stats": {
+        "calls": 59,
+        "clouds": {
+          "bufferBytes": 3504384,
+          "height": 351,
+          "noiseBytes": 524288,
+          "steps": 34,
+          "visible": false,
+          "width": 624
+        },
+        "combat": {
+          "impacts": 0,
+          "inFrame": {
+            "cargo": 2,
+            "dominion": 0,
+            "union": 0
+          },
+          "instances": {
+            "Bands": 0,
+            "Fire": 0,
+            "Glow": 40,
+            "Hull/cargo": 2,
+            "Hull/survey": 3,
+            "Hull/tug": 1,
+            "Neon": 28,
+            "Panels": 0,
+            "Prisms": 12,
+            "Shields": 0,
+            "Smoke": 0,
+            "Trails": 12,
+            "Waves": 0
+          },
+          "marks": 0,
+          "wrecks": 0
+        },
+        "geometries": 39,
+        "network": {
+          "batches": 8,
+          "laneTriangles": 4632,
+          "lights": 35,
+          "rocks": 64,
+          "solids": 420,
+          "visible": true
+        },
+        "orbital": {
+          "lights": 12,
+          "solids": 17,
+          "visible": false
+        },
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 176,
+            "lights": 176,
+            "particles": 0,
+            "profile": "Cinder Reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 58,
+            "baseTriangles": 15524,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 14,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 12
+          }
+        },
+        "structures": {
+          "siteTriangles": 0,
+          "sites": 0,
+          "structureBoxes": 10850
+        },
+        "surveyBytes": 262144,
+        "terrain": {
+          "buildMs": 0,
+          "builds": 169,
+          "cache": {
+            "cacheBytes": 2904064,
+            "cacheChunks": 709,
+            "capacity": 1024,
+            "evicted": 251,
+            "hitRate": 0.8362848446574457,
+            "hits": 2496189,
+            "misses": 488666
+          },
+          "chunks": 0,
+          "disposed": 169,
+          "geometryBytes": 0,
+          "lodChunks": 0,
+          "maxTransitionMs": 0,
+          "predictChunks": 0,
+          "transitionMs": 0
+        },
+        "textureBytes": 29897048,
+        "textures": 17,
+        "triangles": 15526,
+        "under": {
+          "closed": false,
+          "parts": 0,
+          "resident": 1,
+          "triangles": 0,
+          "visible": 0
+        }
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 1,
+      "id": "launch",
+      "memory": [
+        [
+          52,
+          22
+        ],
+        [
+          52,
+          22
+        ]
+      ],
+      "pos": [
+        26840,
+        23500,
+        -54156.55208333333
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "seed": 49619,
+      "stats": {
+        "actors": 3,
+        "calls": 14,
+        "geometries": 52,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 0,
+            "lights": 0,
+            "particles": 0,
+            "profile": "reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 13,
+            "baseTriangles": 9204,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 2,
+            "bearings": 2,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 9,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 123
+          }
+        },
+        "textures": 22,
+        "triangles": 9206
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 9,
+      "id": "combat",
+      "memory": [
+        [
+          64,
+          30
+        ],
+        [
+          64,
+          30
+        ]
+      ],
+      "pos": [
+        26840.253103107116,
+        23500.44261332956,
+        -54162.9974230537
+      ],
+      "q": [
+        0.014204455311378962,
+        -0.008122646865737326,
+        0,
+        0.9998661190665487
+      ],
+      "seed": 49619,
+      "stats": {
+        "actors": 6,
+        "calls": 52,
+        "geometries": 64,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 0,
+            "lights": 0,
+            "particles": 0,
+            "profile": "reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 51,
+            "baseTriangles": 17108,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 2,
+            "bearings": 2,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 9,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 123
+          }
+        },
+        "textures": 30,
+        "triangles": 17110
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 14,
+      "id": "destruction",
+      "memory": [
+        [
+          74,
+          30
+        ],
+        [
+          74,
+          30
+        ]
+      ],
+      "pos": [
+        26840.11782156397,
+        23499.908320000184,
+        -54159.068997453476
+      ],
+      "q": [
+        -0.004118969015492873,
+        -0.005293448651656118,
+        -0.0,
+        0.9999775064948321
+      ],
+      "seed": 49619,
+      "stats": {
+        "actors": 12,
+        "calls": 62,
+        "geometries": 74,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 0,
+            "lights": 0,
+            "particles": 0,
+            "profile": "reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 61,
+            "baseTriangles": 48668,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 8,
+            "bearings": 40,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 71,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 416
+          }
+        },
+        "textures": 30,
+        "triangles": 48670
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 2,
+      "id": "station",
+      "memory": [
+        [
+          28,
+          17
+        ],
+        [
+          28,
+          17
+        ]
+      ],
+      "pos": [
+        14540,
+        2315.7044068207106,
+        -10726.752425434182
+      ],
+      "q": [
+        0.49741336817912063,
+        0,
+        0,
+        0.8675136547378967
+      ],
+      "seed": 49619,
+      "stats": {
+        "calls": 38,
+        "clouds": {
+          "bufferBytes": 3504384,
+          "height": 351,
+          "noiseBytes": 524288,
+          "steps": 34,
+          "visible": true,
+          "width": 624
+        },
+        "combat": {
+          "impacts": 0,
+          "inFrame": {
+            "cargo": 0,
+            "dominion": 0,
+            "union": 0
+          },
+          "instances": {
+            "Bands": 12,
+            "Fire": 0,
+            "Glow": 8,
+            "Hull/cargo": 0,
+            "Hull/survey": 0,
+            "Hull/tug": 0,
+            "Neon": 52,
+            "Panels": 64,
+            "Prisms": 8,
+            "Shields": 4,
+            "Smoke": 0,
+            "Trails": 0,
+            "Waves": 4
+          },
+          "marks": 0,
+          "wrecks": 0
+        },
+        "geometries": 28,
+        "network": null,
+        "orbital": {
+          "lights": 12,
+          "solids": 17,
+          "visible": false
+        },
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": false,
+            "geometries": 3,
+            "instances": 103,
+            "lights": 0,
+            "particles": 103,
+            "profile": "Cinder Reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "cinder",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 36,
+            "baseTriangles": 10832,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 4,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 4
+          }
+        },
+        "structures": {
+          "siteTriangles": 10284,
+          "sites": 10,
+          "structureBoxes": 10430
+        },
+        "surveyBytes": 262144,
+        "terrain": {
+          "buildMs": 0,
+          "builds": 338,
+          "cache": {
+            "cacheBytes": 3112960,
+            "cacheChunks": 760,
+            "capacity": 1024,
+            "evicted": 339,
+            "hitRate": 0.84234734439187,
+            "hits": 3295187,
+            "misses": 616723
+          },
+          "chunks": 169,
+          "disposed": 169,
+          "geometryBytes": 6043440,
+          "lodChunks": 120,
+          "maxTransitionMs": 0,
+          "predictChunks": 0,
+          "transitionMs": 0
+        },
+        "textureBytes": 28149472,
+        "textures": 17,
+        "triangles": 10835,
+        "under": {
+          "closed": false,
+          "parts": 3,
+          "resident": 1,
+          "triangles": 0,
+          "visible": 0
+        }
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 2,
+      "id": "jump",
+      "memory": [
+        [
+          46,
+          24
+        ],
+        [
+          46,
+          24
+        ]
+      ],
+      "pos": [
+        0,
+        0,
+        -71.8263888888889
+      ],
+      "q": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "seed": 49619,
+      "stats": {
+        "actors": 1,
+        "calls": 32,
+        "geometries": 46,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": true,
+            "geometries": 3,
+            "instances": 0,
+            "lights": 0,
+            "particles": 0,
+            "profile": "reach",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "reach",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 31,
+            "baseTriangles": 14663,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 4,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 4
+          }
+        },
+        "textures": 24,
+        "triangles": 14665
+      },
+      "status": "flying",
+      "tick": 30
+    },
+    {
+      "audioVoices": 2,
+      "id": "frontier",
+      "memory": [
+        [
+          46,
+          24
+        ],
+        [
+          46,
+          24
+        ]
+      ],
+      "pos": [
+        57.46111111111105,
+        0,
+        -43.09583333333331
+      ],
+      "q": [
+        0,
+        -0.4472135954999581,
+        0,
+        0.894427190999916
+      ],
+      "seed": 49619,
+      "stats": {
+        "actors": 1,
+        "calls": 32,
+        "geometries": 46,
+        "presentation": {
+          "environment": {
+            "capacity": 176,
+            "entry": 0,
+            "gate": true,
+            "geometries": 3,
+            "instances": 0,
+            "lights": 0,
+            "particles": 0,
+            "profile": "lyra",
+            "sky": true,
+            "textureBytes": 65536,
+            "textures": 1
+          },
+          "fx": {
+            "batches": 0,
+            "disposed": false,
+            "events": 0,
+            "fragments": 0,
+            "kinds": {},
+            "lights": 0,
+            "particles": 0,
+            "rings": 0,
+            "smoke": 0,
+            "sparks": 0,
+            "sprites": 0
+          },
+          "lighting": {
+            "region": "lyra",
+            "shadow": false,
+            "shadowSize": 0
+          },
+          "post": {
+            "baseCalls": 31,
+            "baseTriangles": 17987,
+            "fallback": false,
+            "passes": 1,
+            "rgbaBytes": 2073600
+          },
+          "ships": {
+            "actors": 1,
+            "bearings": 0,
+            "calls": 2,
+            "damaged": 0,
+            "lampLimit": 128,
+            "lamps": 4,
+            "materials": 1,
+            "plateLimit": 768,
+            "plates": 4
+          }
+        },
+        "textures": 24,
+        "triangles": 17989
+      },
+      "status": "flying",
+      "tick": 30
+    }
+  ],
+  "status": "pass",
+  "switches": [
+    {
+      "memory": [
+        41,
+        21
+      ],
+      "post": {
+        "baseCalls": 0,
+        "baseTriangles": 0,
+        "fallback": false,
+        "passes": 0,
+        "rgbaBytes": 0
+      },
+      "tier": "retro"
+    },
+    {
+      "memory": [
+        45,
+        23
+      ],
+      "post": {
+        "baseCalls": 0,
+        "baseTriangles": 0,
+        "fallback": false,
+        "passes": 0,
+        "rgbaBytes": 0
+      },
+      "tier": "classic"
+    },
+    {
+      "memory": [
+        46,
+        24
+      ],
+      "post": {
+        "baseCalls": 31,
+        "baseTriangles": 17987,
+        "fallback": false,
+        "passes": 1,
+        "rgbaBytes": 2073600
+      },
+      "tier": "high"
+    },
+    {
+      "memory": [
+        46,
+        25
+      ],
+      "post": {
+        "baseCalls": 31,
+        "baseTriangles": 17987,
+        "fallback": false,
+        "passes": 1,
+        "rgbaBytes": 2073600
+      },
+      "tier": "ultra"
+    },
+    {
+      "memory": [
+        46,
+        25
+      ],
+      "post": {
+        "baseCalls": 31,
+        "baseTriangles": 17987,
+        "fallback": false,
+        "passes": 1,
+        "rgbaBytes": 2073600
+      },
+      "tier": "ultra"
+    },
+    {
+      "memory": [
+        46,
+        24
+      ],
+      "post": {
+        "baseCalls": 31,
+        "baseTriangles": 17987,
+        "fallback": false,
+        "passes": 1,
+        "rgbaBytes": 2073600
+      },
+      "tier": "high"
+    },
+    {
+      "memory": [
+        45,
+        23
+      ],
+      "post": {
+        "baseCalls": 0,
+        "baseTriangles": 0,
+        "fallback": false,
+        "passes": 0,
+        "rgbaBytes": 0
+      },
+      "tier": "classic"
+    },
+    {
+      "memory": [
+        41,
+        21
+      ],
+      "post": {
+        "baseCalls": 0,
+        "baseTriangles": 0,
+        "fallback": false,
+        "passes": 0,
+        "rgbaBytes": 0
+      },
+      "tier": "retro"
+    }
+  ],
+  "syntheticPad": true,
+  "zipSha256": "62cb9cf131a4b6d1a629c5c2fd2aaac4af94f8e713bcb94b5f2a04251db35ae3"
+}

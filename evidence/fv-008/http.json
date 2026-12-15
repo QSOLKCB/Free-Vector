@@ -1,0 +1,135 @@
+{
+  "chromium": "151.0.7922.34",
+  "diagnostics": "14.1 FPS  70.82 ms/frame\n120 Hz  47.06 \u00b5s/tick\n34 calls  16397 triangles\n15 maps  ~8.83 MiB\n169 tiles  120 coarse  0 ahead\n5.76 MiB terrain  0 freed\nStream 849.10 ms  peak 0.00\nCache 451/1024  80.3% hits",
+  "errors": [],
+  "externalRequests": [],
+  "final": {
+    "mode": "free",
+    "screen": "flying",
+    "speed": 220,
+    "stats": {
+      "audio": {
+        "active": true,
+        "adaptive": true,
+        "available": true,
+        "backgroundLimit": 13,
+        "changes": 2,
+        "dropped": 0,
+        "engine": 0.8,
+        "loops": 17,
+        "master": 0.72,
+        "musicScene": "exploration",
+        "peakVoices": 1,
+        "reverb": true,
+        "samplesAdded": 1021120,
+        "spatial": true,
+        "state": "running",
+        "voices": 0
+      },
+      "calls": 34,
+      "clouds": {
+        "bufferBytes": 3544320,
+        "height": 355,
+        "noiseBytes": 524288,
+        "steps": 34,
+        "visible": true,
+        "width": 624
+      },
+      "combat": null,
+      "geometries": 69,
+      "network": null,
+      "orbital": null,
+      "presentation": {
+        "environment": {
+          "capacity": 176,
+          "entry": 0,
+          "gate": false,
+          "geometries": 3,
+          "instances": 103,
+          "lights": 0,
+          "particles": 103,
+          "profile": "Cinder Reach",
+          "sky": true,
+          "textureBytes": 65536,
+          "textures": 1
+        },
+        "fx": {
+          "batches": 0,
+          "disposed": false,
+          "events": 0,
+          "fragments": 0,
+          "kinds": {},
+          "lights": 0,
+          "particles": 0,
+          "rings": 0,
+          "smoke": 0,
+          "sparks": 0,
+          "sprites": 0
+        },
+        "lighting": {
+          "region": "cinder",
+          "shadow": false,
+          "shadowSize": 0
+        },
+        "post": {
+          "baseCalls": 32,
+          "baseTriangles": 16394,
+          "fallback": false,
+          "passes": 1,
+          "rgbaBytes": 1760000
+        },
+        "ships": {
+          "actors": 1,
+          "bearings": 0,
+          "calls": 2,
+          "damaged": 0,
+          "lampLimit": 128,
+          "lamps": 4,
+          "materials": 1,
+          "plateLimit": 768,
+          "plates": 4
+        }
+      },
+      "structures": {
+        "siteTriangles": 2016,
+        "sites": 2,
+        "structureBoxes": 7682
+      },
+      "surveyBytes": 0,
+      "terrain": {
+        "buildMs": 845.2000000029802,
+        "builds": 169,
+        "cache": {
+          "cacheBytes": 1847296,
+          "cacheChunks": 451,
+          "capacity": 1024,
+          "evicted": 158,
+          "hitRate": 0.8025344827955309,
+          "hits": 749755,
+          "misses": 184479
+        },
+        "chunks": 169,
+        "disposed": 0,
+        "geometryBytes": 6043440,
+        "lodChunks": 120,
+        "maxTransitionMs": 0,
+        "predictChunks": 0,
+        "transitionMs": 849.0999999996275
+      },
+      "textureBytes": 9263792,
+      "textures": 15,
+      "triangles": 16397,
+      "under": null
+    },
+    "throttle": 1,
+    "tick": 336
+  },
+  "fullThrottleTick": 122,
+  "initialSpeed": 155,
+  "path": "/Free-Vector/?lab=1",
+  "renderer": "SwiftShader",
+  "requests": 140,
+  "scope": "Loopback HTTP source",
+  "sourceSha256": "7e94c9978cd0bbd400500a1fc999804b458edbc3092f79c6e4f43541b3030446",
+  "status": "PASS"
+}

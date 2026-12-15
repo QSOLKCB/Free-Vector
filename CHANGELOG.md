@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.8.0 candidate · FV-008 — The Spectacle
+
+- Watch ten [scripted flights](docs/SPECTACLE-SHOWCASE.md) from the title screen. The temporary pilots cannot write to your career.
+- Follow navigation lights, turret bearings, drive failures and shield impacts. Heavy ships vent along the hull. Cosmetic fragments carry no damage, collision or salvage rights.
+- Fly through weather over seven worlds, lit underground works and regional starfields. The transit effect frames the centre of the view.
+- Tune render scale, exposure, hull detail, motion, flashes and sound. Engines, radio, environment, music and effects have separate levels. The adaptive score follows the action.
+- Compare identical 120 Hz inputs across four quality tiers. Preserve the [SwiftShader miss](evidence/fv-007/candidate-1080.json) and earlier failures. Owner review and physical qualification remain open. [Candidate notes](docs/FV-008-RELEASE-NOTES.md)
+
 ## v0.7.0 candidate · FV-007 — Corporate Sovereignty
 
 - Add an optional case to Independent Pilot. Eighteen physical operations carry a disputed freight record from Cinder Reach through Lyra and Veil and back. Six decisions determine which settlement takes effect.

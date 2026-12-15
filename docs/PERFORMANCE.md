@@ -2,13 +2,38 @@
 
 See [the portable benchmark](#measure-the-portable-game) for FV-002 and FV-003 flight comparisons and the FV-003 combat trial.
 
+## FV-008 · The Spectacle
+
+**Keep the historical failure.** Corporate Sovereignty delivered [19 frames in 15.8994 seconds](../evidence/fv-007/candidate-1080.json) on SwiftShader. That is 1.195 FPS at 1920 × 1080 High against a 60 FPS goal. The [seven Retro fleet observations](CORPORATE-SOVEREIGNTY-CHECKPOINTS.md) also missed the target. Earlier results stand independently of subsequent replays. Hardware endurance, dedicated GPU and physical controller measurements remain outstanding.
+
+FV-008 performance records belong under `evidence/fv-008/performance/`. Keep local repetitions outside the tracked evidence. Use both verified offline ZIPs, the same Chromium executable and the same machine. Run them serially with all other trials stopped. The Living World workload launches the Great Rift on seed 49619 in chase view at 155 m/s. Keep the 2-second warm-up, 15-second observation request, 1920 × 1080 High drawing buffer and 60 FPS criterion.
+
+```bash
+set -euo pipefail
+mkdir -p dist/checks/performance
+CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
+pilot=(uv run --no-project --with playwright==1.62.0 python)
+for edition in 7 8; do
+  game="Free-Vector-v0.$edition.0-Offline.zip"
+  (cd dist && sha256sum -c "../evidence/fv-00$edition/$game.sha256")
+  "${pilot[@]}" scripts/benchmark.py "dist/$game" --chromium "$CHROME" \
+    --living --software --seconds 15 --output "dist/checks/performance/fv-00$edition.json"
+done
+```
+
+Interpret a capture status separately from `mean60Fps`. Compare wall time, intervals, tail latencies, FPS and ticks per second. The existing catch-up ceiling means a slow renderer can traverse fewer ticks during the same wall interval. Use the [matched scene exposures](SPECTACLE-SHOWCASE.md) for comparisons at identical simulation ticks. A single frame that includes compilation and readback cannot establish a sustained rate.
+
+Compare draw calls, triangles, active particles, fragments, lamp counts, audio voices and available texture and heap observations alongside the timing records. A retained pool can keep its storage after a quality downgrade. Check repeated scene changes for continued growth and inspect disposal separately. See the [ship](SPECTACLE-SHIPS.md), [environment](SPECTACLE-ENVIRONMENTS.md) and [destruction](SPECTACLE-DESTRUCTION.md) budgets. WebGL and JavaScript counters cannot measure total driver memory.
+
+Use `bun scripts/spectacle-traces.js > dist/spectacle-traces.json` to compare 1,000 seeded histories against a simulation run without the observers. The [four fixed profiles, audio disabled, particles disabled and changing settings](SPECTACLE-INVARIANT.md) use the same admitted tick inputs. This command measures deterministic state equivalence. For a physical hardware run use the separate [owner procedure](../GETTING_STARTED.md#owner-benchmark-and-flight-review).
+
 ## Read the flight counters
 
 Append `?stats=1` to the extracted page address or visit [the local instrumented page](http://localhost:8000/?stats=1) after starting the server. [Flight lab](FLIGHT-LAB.md) also enables the panel. Launch any flight. Each screen change clears the measurement window. Ordinary play creates no diagnostic panel.
 
 - FPS and mean frame time use elapsed animation time over windows of at least 250 ms. Tick time covers the fixed-step loop, input sampling and event dispatch. A low tick rate can indicate the 250 ms catch-up limit.
-- Calls and triangles describe the latest Three.js draw, including the sky, particles where applicable, visible terrain and water. The triangle count measures primitives submitted after object culling. It cannot measure fragments hidden by other surfaces.
-- The map count comes from Three.js. Estimated bytes sum distinct scene RGBA8 material maps and shader textures, including generated mip levels even for hidden meshes. This excludes render targets, driver allocations, the framebuffer and CPU copies.
+- Calls and triangles cover the scene and active finishing pass, including the sky, particles where applicable, visible terrain and water. The triangle count measures primitives submitted after object culling. It cannot measure fragments hidden by other surfaces.
+- The map count comes from Three.js. Estimated bytes sum distinct scene RGBA8 material maps and shader textures, including generated mip levels even for hidden meshes. The Spectacle also counts the colour copy when the finishing pass is active. These estimates exclude driver allocations, the default framebuffer and CPU copies.
 - Tile counts separate active, coarse and staged chunks. Coarse tiles are a subset of active tiles. Terrain memory counts position, normal, exposure, biome and index buffers for active and staged geometry. Water reuses those buffers.
 - Stream time is the most recent window change. The peak excludes first construction. The cache line shows occupied slots and the cumulative knot hit fraction. The 4 MiB limit applies to stored knot values. Table objects and metadata have additional overhead.
 
@@ -42,6 +67,20 @@ One early implementation checked whether the complete array of structure boxes w
 Every trial creates a new seed-scoped world. The pilot holds boost and full throttle, climbs until above 2,800 m, levels out and turns through 90° near each boundary. Thrust follows ordinary fuel and cooldown rules. Simulation runs at 120 Hz and terrain preparation runs every second tick. This supplies 72,000 camera updates over 144,000 ticks per width. The camera sits at the craft centre. Each update must include a full-resolution tile beneath the craft. The test checks cache bounds, residency and accounting. It attaches independent geometry disposal observers to active ground meshes. Forecast meshes which never become active appear only in the total build and disposal counts. Teardown must remove every tile, release its buffers and balance all observed disposal events.
 
 `chunkTransitionMs` covers calls crossing a tile boundary. `betweenTransitionsMs` includes ordinary updates and predictive preparation. Neither includes rendering. Memory samples follow requested Bun garbage collections outside timed sections. They cover the whole process, including the observer, compiler and the retained world cache after tile disposal. Compare the post-warm-up trend and explicit resource counts. The trial exercises terrain buffer construction and release in memory without a GPU. Browser tests separately check live renderer and audio resources. Physical GPU endurance remains **NOT RUN**.
+
+### Executed FV-008 software observations
+
+Both builds ran at the original 1920 × 1080 High setting under Chromium 151.0.7922.34 and SwiftShader on an Intel Xeon Platinum 8573C. The [comparison](../evidence/fv-008/performance/comparison.json) retains both replays of the older build. A static gallery decode may overlap the first run. Its exact overlap with the measured RAF window is unknown, so use the later isolated repeat for comparison.
+
+| Same-host build | Intervals | Seconds | Mean interval | FPS | 60 FPS |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [FV-007, first observation](../evidence/fv-008/performance/baseline-1080.json) | 20 | 16.0994 | 804.97 ms | 1.242 | FAIL |
+| [FV-007, isolated repeat](../evidence/fv-008/performance/baseline-1080-repeat.json) | 11 | 15.4161 | 1,401.46 ms | 0.714 | FAIL |
+| [FV-008](../evidence/fv-008/performance/candidate-1080.json) | 8 | 16.7994 | 2,099.93 ms | 0.476 | FAIL |
+
+Mean interval rose by 698.46 ms against the isolated repeat. The variation between baseline runs and the different tick windows limit how precisely we can attribute that increase. The first FV-008 sample reported five more draw calls and 247 more triangles. The estimated texture increase of 8,622,080 bytes comprises 8,294,400 bytes of framebuffer copy, 262,144 bytes of hull sheet and 65,536 bytes of weather field. Environment instances moved from 101 to 103, transient particles from 0 to 20 and one-shot voices from 0 to 5 with 17 loops. The baseline did not expose equivalent counters.
+
+The [seven Retro Academy runs](../evidence/fv-008/performance/fleet-performance.json) measured 3.323–8.889 FPS. Each failed the 60 FPS goal. Renderer geometry and texture counts returned to their original values after each departure and recovery. Reported JS heap changes ranged from −11,131,876 to +10,368,700 bytes without forced collection. This short observation cannot certify heap stability. Dedicated GPU performance, physical controls and endurance remain open.
 
 ## Measure the portable game
 
