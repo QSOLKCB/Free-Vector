@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // A local passage is a separate scene. The planets and distant lights are a
 // directional backdrop and never participate in queries in patch metres.
+import {spectacleLayer} from './spectacle-layer.js';
+import {viewPreferences} from './presentation.js';
 import * as T from '../vendor/three/three.module.min.js';
 import {SYSTEMS} from './stellar.js';
 import {createShip} from './ship.js';
@@ -418,7 +420,9 @@ export function createJumpView(renderer,camera,glow){
     guide(p,camera.quaternion,57,57,57,tone,strength);
   }
 
+  const deck=spectacleLayer(scene,renderer,glow,'jump',key,fill);
   function draw(b,opts,cockpit){
+    opts=viewPreferences(opts);
     const p=b.player,animated=opts.motion!==false&&!opts.reducedMotion;
     const time=animated?b.tick/120:0;
     const fold=b.phase==='transit';
@@ -459,9 +463,10 @@ export function createJumpView(renderer,camera,glow){
       }
     }
     for(const pool of pools)pool.finish();
-    renderer.render(scene,camera);
+    deck.draw(b,camera,opts,opts.motion?b.tick/120:0,hulls);
   }
   function dispose(){
+    deck.dispose();
     for(const model of hulls.values())model.dispose?.();
     hulls.clear();
     scene.traverse(node=>{
@@ -474,7 +479,7 @@ export function createJumpView(renderer,camera,glow){
   }
   function stats(){
     const {memory,render}=renderer.info;
-    return {...memory,calls:render.calls,triangles:render.triangles,actors:hulls.size};
+    return {...memory,...deck.stats(),actors:hulls.size};
   }
   return {draw,dispose,stats};
 }

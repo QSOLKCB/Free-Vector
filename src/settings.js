@@ -11,14 +11,19 @@ const panels = {
   display:[
     ['quality','Graphics','high',['retro','classic','high','ultra']],
     ['fov','Vertical field of view',62,48,95],
-    ['reducedMotion','Reduce jump effects',globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false],
+    ['resolution','Render scale',100,50,100],['exposure','Exposure',100,70,130],
+    ['reducedMotion','Reduce motion and flashes',globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false],
     ['motion','Camera motion',true],['shake','Impact shake',true],
-    ['bloom','Engine glow',true],['effects','Particles and light',true],
+    ['feedback','Cockpit indicators',true],['flashes','Bright flashes',true],
+    ['effects','Visual effects',true],['lights','Extra lighting',true],['particles','Particles',true],
+    ['weather','Weather overlays',true],['detail','Hull details',true],
+    ['bloom','Glow and bloom',true],['grade','Colour grading',true],['shadows','Local hull shadows',false],
     ['markers','Objective markers',true],['secondaryHUD','Secondary indicator',true],['fps','Frame counter',false]
   ],
   sound:[
-    ['master','Master',72,0,100],['effectsVol','Effects',80,0,100],['music','Music',36,0,100],
-    ['radioVol','Radio and PA',80,0,100],['environmentVol','Environment',80,0,100]
+    ['master','Master',72,0,100],['effectsVol','Weapons and effects',80,0,100],['engineVol','Engines',80,0,100],['music','Music',36,0,100],
+    ['radioVol','Radio and PA',80,0,100],['environmentVol','Environment',80,0,100],
+    ['adaptiveMusic','Adaptive score',true],['spatialAudio','Positional sound',true],['reverb','Room reflections',true]
   ]
 };
 const storageKey='fv.001.preferences';
@@ -27,7 +32,7 @@ function initial() {
   try { data=JSON.parse(localStorage.getItem(storageKey)); } catch {}
   const opts={keys:{...defaults}};
   for(const [k,,def,low,hi] of Object.values(panels).flat()) {
-    const value=data?.[k]??(['radioVol','environmentVol'].includes(k)?data?.effectsVol:undefined);
+    const value=data?.[k]??(['radioVol','environmentVol','engineVol'].includes(k)?data?.effectsVol:undefined);
     const valid=Array.isArray(low)?low.includes(value):typeof def==='boolean'
       ?typeof value==='boolean':Number.isInteger(value)&&value>=low&&value<=hi;
     opts[k]=valid?value:def;
@@ -127,6 +132,7 @@ export function preferences(controls,apply,notify) {
       if(name==='seed') field.onblur=()=>{field.value=opts.seed;};
       fields.append(row);
     }
+    if(tab==='display')fields.append('High and Ultra support bloom, grading and optional hull shadows. Reduced motion overrides camera shake and bright flashes.');
     if(tab==='flight')fields.append('Seed and starting view apply on the next new flight.');
   }
   for(const button of tabs) button.onclick=()=>render(button.dataset.tab);

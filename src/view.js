@@ -1,3 +1,5 @@
+import {spectacleLayer} from './spectacle-layer.js';
+import {viewPreferences,displayScale} from './presentation.js';
 import * as T from '../vendor/three/three.module.min.js';
 import { createLandscape } from './landscape.js';
 import { createSettlements } from './settlements.js';
@@ -164,6 +166,7 @@ export function createView(canvas) {
   const sky=createSky(scene);
   let ship=createShip(),hull='kestrel',leg,port,outpost,seenStation,network,prospect,industrial;
   const glow=glowMap();
+  const deck=spectacleLayer(scene,renderer,glow,'surface',sun,fill);
   scene.add(ship.group);
   const bursts=burstPool(scene,glow);
   let arsenal;
@@ -201,12 +204,12 @@ export function createView(canvas) {
     return {group,rim,field,beacon};
   });
   const offset = new V(), direction = new V(), base = new V();
-  function resize(quality) {
-    const key=[quality,innerWidth,innerHeight,devicePixelRatio].join('-');
+  function resize(opts) {
+    const {quality,resolution}=opts;
+    const key=[quality,resolution,innerWidth,innerHeight,devicePixelRatio].join('-');
     if(layout===key) return;
     layout=key;
-    const limit={retro:320,classic:720,high:1080,ultra:1800}[quality];
-    const scale=Math.min(devicePixelRatio,limit/innerHeight);
+    const scale=displayScale(opts,innerHeight,devicePixelRatio);
     renderer.setSize(innerWidth*scale,innerHeight*scale,false);
     canvas.style.imageRendering=quality==='retro'?'pixelated':'auto';
     camera.aspect=innerWidth/innerHeight;
@@ -219,12 +222,12 @@ export function createView(canvas) {
   }
   let fleet,passage;
   function drawPassage(b,opts,cockpit){
-    resize(opts.quality);
+    resize(opts);
     passage??=createJumpView(renderer,camera,glow);
     passage.draw(b,opts,cockpit);
   }
   function drawFleet(b,opts,cockpit){
-    resize(opts.quality);
+    resize(opts);
     fleet??=createCapitalView(renderer,camera,glow);
     fleet.draw(b,opts,cockpit);
   }
@@ -241,6 +244,7 @@ export function createView(canvas) {
       camera.near=.45;
       camera.far=18000;
     }
+    deck.reset();
     bursts.clear();
     arsenal?.reset();
     recoilAt=-100;
@@ -267,8 +271,9 @@ export function createView(canvas) {
     }
   }
   function draw(g,opts,menu,time,cockpit,cinematic=false,photo=null) {
+    opts=viewPreferences(opts);
     const {quality,motion,bloom,effects}=opts;
-    resize(quality);
+    resize(opts);
     if(world!==g.terrain){
       depth?.dispose();
       terrain?.dispose();
@@ -471,15 +476,16 @@ export function createView(canvas) {
     const closed=depth?.update(g,camera,opts,flow,airTint)??false;
     sky.update(camera,quality,flow,renderer,air,strato,closed,planet,heading,
       !!leg?.departureNormal,station?world:undefined);
-    renderer.render(scene,camera);
+    deck.draw(g,camera,opts,flow,ship,menu);
   }
   function stats(){
     const clouds=sky.stats(), under=depth?.stats(), extra=clouds?.visible&&!under?.closed?1:0;
     // renderer.info.render resets on each pass. Include the offscreen triangle.
+    const metrics=deck.stats();
     return {
-      ...renderer.info.memory, calls:renderer.info.render.calls+extra,
-      triangles:renderer.info.render.triangles+extra,clouds,under,
-      textureBytes:textureBytes(scene)+(clouds?.noiseBytes??0),
+      ...renderer.info.memory,...metrics, calls:metrics.calls+extra,
+      triangles:metrics.triangles+extra,clouds,under,
+      textureBytes:textureBytes(scene)+(clouds?.noiseBytes??0)+metrics.presentation.post.rgbaBytes,
       orbital:outpost?.stats(),network:network?.stats(),surveyBytes:sky.surveyBytes(),
       terrain:terrain?.stats(),structures:settlements?.stats(),combat:arsenal?.stats()
     };

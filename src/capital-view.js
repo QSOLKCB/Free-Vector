@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // The flight scene owns no gameplay state. Both the observation probes and
 // the renderer compile these same full-size, ship-local plate triangles.
+import {spectacleLayer} from './spectacle-layer.js';
+import {viewPreferences} from './presentation.js';
 import * as T from '../vendor/three/three.module.min.js';
 import {HULLS,segmentHit} from './capital-hulls.js';
 import {operationSector} from './sovereign-sector.js';
@@ -312,7 +314,9 @@ export function createCapitalView(renderer,camera,glow){
       }
     }
   }
+  const deck=spectacleLayer(scene,renderer,glow,'fleet',sun,rim);
   function draw(b,opts,cockpit){
+    opts=viewPreferences(opts);
     if(terrain?.worldId!==b.world||terrain?.seed!==b.seed){
       terrain=createWorld(b.seed,64000,b.world);
       planet=PLANETS[WORLDS[b.world].sky];
@@ -372,9 +376,10 @@ export function createCapitalView(renderer,camera,glow){
     }
     for(const batch of pools)batch.end();
     sky.update(camera,opts.quality,time,renderer,true,b.assignment?.surface?0:1,false,sector?.planet??planet,undefined,true,terrain);
-    renderer.render(scene,camera);
+    deck.draw(b,camera,opts,opts.motion?b.tick/120:0,actors);
   }
   function dispose(){
+    deck.dispose();
     sector?.dispose();
     for(const visual of actors.values())visual.dispose();
     actors.clear();
@@ -383,7 +388,7 @@ export function createCapitalView(renderer,camera,glow){
   }
   function stats(){
     const {memory,render}=renderer.info;
-    return {...memory,actors:actors.size,calls:render.calls,triangles:render.triangles};
+    return {...memory,actors:actors.size,...deck.stats()};
   }
   return {draw,dispose,stats};
 }
