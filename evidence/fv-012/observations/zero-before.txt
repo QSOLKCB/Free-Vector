@@ -1,0 +1,22 @@
+bun test v1.4.5 (a7733435c)
+
+tests/enterprise-registry.test.js:
+58 | });
+59 | test('an empty account displays zero without a debit sign',async()=>{
+60 |   const log=await register();
+61 |   const account=statement(log.snapshot.player);
+62 |   for(const key of ['expenses','escrow','costs','operatingResult','profit']){
+63 |     expect(Object.is(account[key],0)).toBeTrue();
+                                           ^
+error: expect(received).toBeTrue()
+
+Received: false
+
+      at <anonymous> (tests/enterprise-registry.test.js:63:39)
+(fail) an empty account displays zero without a debit sign [23.41ms]
+
+ 0 pass
+ 4 filtered out
+ 1 fail
+ 2 expect() calls
+Ran 1 test across 1 file. [167.00ms]

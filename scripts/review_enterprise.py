@@ -31,7 +31,7 @@ REPORTS = ('enterprise-voyage.json', 'history.json', 'history-git.json', 'profes
 DOCS = ('INDUSTRIAL-EMPIRE', 'INDUSTRIAL-EMPIRE-VOYAGE', 'INDUSTRIAL-EMPIRE-FOUNDATION',
         'INDUSTRIAL-EMPIRE-CHECKPOINTS', 'PROSPECTOR', 'GENERATION-II-ROADMAP', 'GENERATION-II-FOUNDATION', 'ECONOMY',
         'ORBITAL-TRAFFIC', 'CAREER-COMPATIBILITY', 'PERFORMANCE', 'OBSERVATORY-HARDWARE', 'PLAYER-GUIDE')
-TOOLS = ('review_enterprise.py', 'enterprise-regression.sh', 'qualify_enterprise.py', 'enterprise-voyage.js')
+TOOLS = ('review_enterprise.py', 'enterprise-regression.sh', 'qualify_enterprise.py', 'enterprise-voyage.js', 'voyage-browser.py')
 JOBS = set('''flight exploration armoury living-world atmospheric-frontier underworld independent-pilot
               alien-horizons ascension orbital-network capital-fleet prospector helmsman interstellar
               corporate-sovereignty spectacle observatory release-offline merchant-network industrial-empire'''.split())
@@ -61,7 +61,7 @@ def hosted(record, identity, counts):
          and run['conclusion'] == 'success' and len(jobs) == len({j['id'] for j in jobs}) == len(JOBS)
          and {j['name'] for j in jobs} == JOBS, 'PR workflow or source identity')
     for name, key in [('head','commit'), ('tree','tree'), ('zipSha256','zipSha256')]:
-        need(name not in record or record[name] == identity[key], 'Different hosted '+name)
+        need(record.get(name) == identity[key], 'Different hosted '+name)
     for job in jobs:
         need(job['commit'] is True and job['conclusion'] == 'success' and job['steps']
              and all(title and result == 'success' for title,result in job['steps'])
@@ -71,7 +71,9 @@ def hosted(record, identity, counts):
              'Missing package in '+job['name'])
         if job['name'] == 'flight':
             lines = [s.strip() for s in job['observations']]
-            need(f"{counts['bun']} pass" in lines and '0 fail' in lines and 'OK' in lines
+            need(identity['commit']+' '+identity['tree'] in lines
+                 and f"{counts['bun']} pass" in lines and '0 fail' in lines and 'OK' in lines
+                 and f"{counts['assertions']} expect() calls" in lines
                  and any(s.startswith(f"Ran {counts['python']} tests in ") for s in lines)
                  and 'PASS  evidence, replay and rebuild match '+identity['zipSha256'] in lines,
                  'Hosted suites or extended replay differ from this package')
@@ -114,12 +116,15 @@ def regressions(items, identity):
          'Missing local replay, rebuild or toolchain')
     passed = re.findall(r'(?m)^ *(\d+) pass *$', logs['bun'])
     files = re.findall(r'Ran (\d+) tests across (\d+) files', logs['bun'])
+    assertions = re.findall(r'(?m)^ *(\d+) expect\(\) calls *$', logs['bun'])
     cases = re.findall(r'(?m)^Ran (\d+) tests in ', logs['python'])
-    need(len(passed) == len(files) == len(cases) == 1 and passed[0] == files[0][0]
-         and int(passed[0]) > 739 and int(files[0][1]) > 122 and int(cases[0]) >= 111
+    need(len(passed) == len(files) == len(cases) == len(assertions) == 1 and passed[0] == files[0][0]
+         and int(passed[0]) >= 769 and int(files[0][1]) >= 129 and int(cases[0]) >= 111
+         and int(assertions[0]) >= 448930
          and re.findall(r'(?m)^ *(\d+) fail *$',logs['bun']) == ['0']
          and logs['python'].endswith('\nOK'), 'Local suites')
-    return dict(bun=int(passed[0]), bunFiles=int(files[0][1]), python=int(cases[0]), failures=0)
+    return dict(bun=int(passed[0]), bunFiles=int(files[0][1]), python=int(cases[0]),
+                assertions=int(assertions[0]), failures=0)
 
 
 def verify_game(items, identity, repro):

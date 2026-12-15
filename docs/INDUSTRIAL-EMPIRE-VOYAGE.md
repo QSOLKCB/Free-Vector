@@ -72,3 +72,15 @@ The first command replays the journal and checks the individual pilot, operating
 The independent forks start from named checkpoint hashes. A full eight-shelf leased refinery rejects a ninth unit and blocks production without burning inputs. A different empty refinery waits first for materials, then funds. Suspending a funded line freezes both batches through a flight and restoration. Closing the queue returns its inputs and keeps the processing charge. Cancelling before loading restores both trusses and both deposits. A failed unescorted delivery exercises destruction, recovery and refusal of a second claim.
 
 Three fresh imports cover active work, merchant custody and the final upgrade. The replay resubmits all 26 original tickets and checks byte identity after each. A new shift on completed work fails. Reissuing the settled escort crossing on a fresh revision also fails. The exact pre-enterprise export returns the revision 379 merchant captain.
+
+### Repeat the keyboard trial in the offline game
+
+The [two-profile browser recording](../evidence/fv-012/voyage-browser.json) starts from revision 400. It uses ordinary menu controls and holds W and left Shift at launch. Its crossings were on ticks 537 and 1,467, followed by docking on tick 1,958. It checks the journal, the carrier's terminal receipt, the signs on the Accounts panel and every final player field. It restores the actual downloaded save into a second isolated profile and compares the next export byte for byte. Keyboard timing can change the flight ticks and journal hash relative to a fixed-input flight. What must agree is the resulting player, property, stock and credit state.
+
+Run from the full candidate checkout with Bun 1.4.5, Playwright 1.62.0 and the path to Chrome in CHROME. The script verifies the reviewed file's digest before launching.
+
+```sh
+ZIP=dist/Free-Vector-v1.2.0-Offline.zip
+uv run --no-project python scripts/voyage-browser.py --source . --zip "$ZIP" --digest "$ZIP.sha256" \
+  --chromium "$CHROME" --out dist/keyboard-voyage.json
+```

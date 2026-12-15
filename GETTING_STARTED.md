@@ -186,7 +186,7 @@ Open [diagnostics](http://127.0.0.1:8000/?stats=1) for live measurements or the 
 
 ## Verify and build
 
-For the complete candidate regression in a fresh full checkout, run `bash scripts/enterprise-regression.sh` once. It writes the archive, detached receipts, reproduction and logs into a new dist/enterprise-review directory. For browser checks use the commands below. See the [checkpoints](docs/INDUSTRIAL-EMPIRE-CHECKPOINTS.md) for prior observations.
+For the complete candidate regression in a fresh full checkout, run `bash scripts/enterprise-regression.sh` once. It writes the archive, detached receipts, reproduction and logs into a new dist/enterprise-review directory. For browser checks use the commands below or [repeat the keyboard escort](docs/INDUSTRIAL-EMPIRE-VOYAGE.md#repeat-the-keyboard-trial-in-the-offline-game). To check the downloaded review independently, run `uv run --no-project python scripts/review_enterprise.py verify FV-012-Review.zip "$REVIEW_SHA256"` with the separately supplied review digest. See the [checkpoints](docs/INDUSTRIAL-EMPIRE-CHECKPOINTS.md) for prior observations.
 
 Use Bun 1.4.5 on Linux x64 for the reference replay and build. Python 3.11+ can also run the utilities directly. Run the commands from the repository root.
 

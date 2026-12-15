@@ -9,8 +9,8 @@
   "errors": [],
   "unexpectedRequests": [],
   "screenshots": {
-    "network.jpg": "62ff894e0f6b4479ba3452ce12d5b46e6c082c3b4baa9c9637ab16c0b99e4eb2",
-    "ascension.jpg": "1be25179eb6849d8e52b528834d39b595fef965249854dfe12e115ddf30366af"
+    "network.jpg": "82ee5375b28b829590fc945c2f51bb69b0f0720e0400fb9a0cae3ef9d79890f8",
+    "ascension.jpg": "916227a87ee877903e4292752946c6cda5ed48cd0e4e5dd3218ea8179cc63d67"
   },
   "cases": {
     "network": {
@@ -18,7 +18,7 @@
       "actions": [
         {
           "action": "open",
-          "tick": 104,
+          "tick": 68,
           "to": "cinderWest",
           "dock": "cinderWest",
           "pending": 0,
@@ -26,7 +26,7 @@
         },
         {
           "action": "ark",
-          "tick": 104,
+          "tick": 68,
           "to": "cinderWest",
           "dock": "cinderWest",
           "pending": 0,
@@ -42,7 +42,7 @@
         },
         {
           "action": "clear",
-          "tick": 104,
+          "tick": 68,
           "to": "cinderWest",
           "dock": "cinderWest",
           "pending": 0,
@@ -50,7 +50,7 @@
         },
         {
           "action": "lens",
-          "tick": 104,
+          "tick": 68,
           "to": "cinderWest",
           "dock": "cinderWest",
           "pending": 0,
@@ -66,7 +66,7 @@
         },
         {
           "action": "descent",
-          "tick": 104,
+          "tick": 68,
           "to": "pad",
           "dock": "pad",
           "pending": 0,
@@ -74,7 +74,7 @@
         },
         {
           "action": "relay",
-          "tick": 104,
+          "tick": 68,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -87,7 +87,7 @@
       "actions": [
         {
           "action": "open",
-          "tick": 63,
+          "tick": 90,
           "to": "pad",
           "dock": "pad",
           "pending": 0,
@@ -95,7 +95,7 @@
         },
         {
           "action": "relay",
-          "tick": 63,
+          "tick": 90,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -103,7 +103,7 @@
         },
         {
           "action": "survey",
-          "tick": 63,
+          "tick": 90,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -119,7 +119,7 @@
         },
         {
           "action": "clear",
-          "tick": 63,
+          "tick": 90,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -127,7 +127,7 @@
         },
         {
           "action": "salvage",
-          "tick": 63,
+          "tick": 90,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -143,7 +143,7 @@
         },
         {
           "action": "cache",
-          "tick": 63,
+          "tick": 90,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -159,7 +159,7 @@
         },
         {
           "action": "descent",
-          "tick": 63,
+          "tick": 90,
           "to": "pad",
           "dock": "pad",
           "pending": 0,
@@ -167,7 +167,7 @@
         },
         {
           "action": "relay",
-          "tick": 63,
+          "tick": 90,
           "to": "orbit",
           "dock": "orbit",
           "pending": 0,
@@ -177,7 +177,7 @@
     }
   },
   "source": "33508e4566c934728def8f06b3eedac0fa933612a6de4f342476711ca248e0ba",
-  "zipSha256": "bdef796c358cf721811730ccd89f299ff365b3353488a25ce8172f6bc5097474",
+  "zipSha256": "bfe25fb7b1db9893a25c7bada1d9905b14c2762d1a7ed1a2a2992bd979c9ad86",
   "chromium": "151.0.7922.34",
   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
 }

@@ -222,6 +222,38 @@ def check_browser(record, package, page):
           'offline enterprise browser')
 
 
+def check_escort(record, voyage, archive, measured):
+    """Compare the two browser profiles with the fixed-input voyage, allowing live flight timing."""
+    r = record
+    references = {str(x['after']['rev']):x['sha256'] for x in voyage['rows']
+                  if x['after']['rev'] in (400, 401, 403)}
+    check(r['status'] == 'PASS' and r['sidecarMatched'] and r['offline'] and r['bun'] == '1.4.5'
+          and not r['errors'] and not r['unexpectedRequests']
+          and r['scriptSha256'] == sha(ROOT/'scripts/voyage-browser.py')
+          and r['sourceCommit'] == measured['commit'] and r['sourceTree'] == measured['tree']
+          and r['zipSha256'] == archive['zipSha256']
+          and r['runtimeSha256'] == archive['members']['Free-Vector/index.html']
+          and r['voyageSha256'] == sha(FOLDER/'enterprise-voyage.json')
+          and r['reference'] == references and r['bookedSha256'] == references['401'], 'escort inputs')
+    check(r['allPlayerFieldsEqual'] and r['exportRestoredByteForByte'] and digest(r['playerSha256'])
+          and digest(r['interactiveSha256']) and [x['rev'] for x in r['cleanRestores']] == [400,403]
+          and [x['sha256'] for x in r['cleanRestores']] == [references['400'], r['interactiveSha256']]
+          and all(0 < x['bytes'] <= 3000000 for x in r['cleanRestores']), 'escort restoration')
+    arrival, upgrade = (x['entry'] for x in voyage['rows'][-2:])
+    action = r['arrival']['action']
+    guard = action['guard']
+    check(0 < guard['entry'][0] < guard['exit'][0] <= 1515 and action['ticks'] > guard['exit'][0]
+          and guard['shipment'] == voyage['delivery']['id']
+          and dict(action, ticks=arrival['action']['ticks'], guard=arrival['action']['guard']) == arrival['action']
+          and dict(r['arrival'], action=arrival['action']) == arrival and r['upgrade'] == upgrade
+          and r['serial'] == voyage['final']['facilities'][1]['serial'], 'escort settlement')
+    fields = {'ALL COSTS':'costs', 'IN ESCROW':'escrow', 'NET AFTER ASSET TRADES':'profit',
+              'OPERATING BALANCE':'funds', 'OPERATING RESULT':'operatingResult', 'REVENUE':'revenue',
+              'RUNNING COSTS':'expenses'}
+    check(r['accounts'] == {title:format(voyage['statement'][k], ',d')+' cr' for title,k in fields.items()},
+          'displayed account amounts')
+
+
 def check_cost(data):
     modes = ('merchant','registered','producing')
     trials = data['trials']
@@ -277,8 +309,8 @@ def check_measurements(path, runtime, package):
     lab = FOLDER/'performance'
     source = load(lab/'run.json')['source']
     check(source['runtimeSource'] == runtime and source['zipSha256'] == package
-          and source['commit'] == '20e949d62af754e6ebf5c4401ddd694e3e97a072'
-          and source['tree'] == '65d71d5a4a3646bb73d60dc460fccb24e2dfc6e6',
+          and source['commit'] == 'a7bd7d60beab73460d2049fb28c14c87607b2cac'
+          and source['tree'] == '78f0c1f6e91dc5ab9ec666b564aaff7dba781bb8',
           'unbound timing source')
     run = verify_performance(lab, path, sha(lab/'SHA256SUMS'), pinned=source)
     check(run['jobs'] == schedule(argparse.Namespace(suite='reference', repetitions=3))
@@ -303,6 +335,7 @@ def enterprise_record(path, extended=False):
     registry, production, transport, voyage = [read(FOLDER,'enterprise-'+s) for s in STUDIES]
     check_histories(registry, production, transport)
     check_voyage(voyage)
+    check_escort(read(FOLDER, "voyage-browser"), voyage, receipt, measured)
     if extended:
         for name in STUDIES:
             study = 'enterprise-'+name

@@ -1,6 +1,6 @@
 {
   "chromium": "151.0.7922.34",
-  "diagnostics": "0.6 FPS  1666.60 ms/frame\n18 Hz  16.67 \u00b5s/tick\n113 calls  108582 triangles\n15 maps  ~8.83 MiB\n169 tiles  120 coarse  10 ahead\n6.26 MiB terrain  27 freed\nStream 62.60 ms  peak 62.60\nCache 470/1024  82.6% hits",
+  "diagnostics": "0.5 FPS  1833.30 ms/frame\n16 Hz  20.00 \u00b5s/tick\n113 calls  108580 triangles\n15 maps  ~8.83 MiB\n169 tiles  120 coarse  7 ahead\n6.19 MiB terrain  27 freed\nStream 44.80 ms  peak 44.80\nCache 466/1024  82.7% hits",
   "errors": [],
   "externalRequests": [],
   "final": {
@@ -26,7 +26,7 @@
         "state": "running",
         "voices": 0
       },
-      "calls": 127,
+      "calls": 113,
       "clouds": {
         "bufferBytes": 3544320,
         "height": 355,
@@ -36,7 +36,7 @@
         "width": 624
       },
       "combat": null,
-      "geometries": 80,
+      "geometries": 67,
       "network": null,
       "orbital": null,
       "presentation": {
@@ -72,8 +72,8 @@
           "shadowSize": 0
         },
         "post": {
-          "baseCalls": 125,
-          "baseTriangles": 129139,
+          "baseCalls": 111,
+          "baseTriangles": 108579,
           "fallback": false,
           "passes": 1,
           "rgbaBytes": 1760000
@@ -97,39 +97,39 @@
       },
       "surveyBytes": 0,
       "terrain": {
-        "buildMs": 717.3000000007451,
-        "builds": 223,
+        "buildMs": 390.19999999180436,
+        "builds": 206,
         "cache": {
-          "cacheBytes": 1957888,
-          "cacheChunks": 478,
+          "cacheBytes": 1925120,
+          "cacheChunks": 470,
           "capacity": 1024,
-          "evicted": 160,
-          "hitRate": 0.8264968307323519,
-          "hits": 1008846,
-          "misses": 211783
+          "evicted": 158,
+          "hitRate": 0.8257860352222612,
+          "hits": 955337,
+          "misses": 201545
         },
         "chunks": 169,
-        "disposed": 54,
-        "geometryBytes": 6043440,
+        "disposed": 27,
+        "geometryBytes": 6567360,
         "lodChunks": 120,
-        "maxTransitionMs": 62.600000001490116,
-        "predictChunks": 0,
-        "transitionMs": 34.099999997764826
+        "maxTransitionMs": 44.80000000074506,
+        "predictChunks": 10,
+        "transitionMs": 44.80000000074506
       },
       "textureBytes": 9263792,
       "textures": 15,
-      "triangles": 129142,
+      "triangles": 108582,
       "under": null
     },
     "throttle": 1,
-    "tick": 321
+    "tick": 294
   },
-  "fullThrottleTick": 127,
+  "fullThrottleTick": 121,
   "initialSpeed": 155,
   "path": "/Free-Vector/?lab=1",
   "renderer": "SwiftShader",
   "requests": 157,
   "scope": "Loopback HTTP source",
-  "sourceSha256": "e996806faffdfab14a5e3e2d40192cce394a1d806c7b62b347671f90441dd607",
+  "sourceSha256": "94732763a10c02d3b63a676e9359989cabc86bed868547024a2c8b78010a78c9",
   "status": "PASS"
 }

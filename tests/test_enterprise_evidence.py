@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
 from enterprise_inputs import ENTERPRISE_MODULES, ENTERPRISE_TOOLS
 from qualify_enterprise import (BASELINE, FOLDER, PRIOR, ROOT, STUDIES, accepted_merchant, check_browser,
-                                check_cost, check_decision, check_geometry, check_histories, check_hosted, check_voyage, read, sha)
+                                check_cost, check_decision, check_escort, check_geometry, check_histories, check_hosted, check_voyage, read, sha)
 from qualify_merchant import verify_merchant_tools
 
 
@@ -105,3 +105,19 @@ class EnterpriseEvidence(unittest.TestCase):
             changed['trials']['leased']['frames']['1150'][key][field] += 1
             with self.subTest(key=key), self.assertRaises(ValueError):
                 check_geometry(changed)
+
+    def test_keyboard_crossing_uses_the_same_ledger_and_shows_cleared_escrow(self):
+        record = read(FOLDER, 'voyage-browser')
+        source = dict(commit=record['sourceCommit'], tree=record['sourceTree'])
+        args = (read(FOLDER, 'enterprise-voyage'), read(FOLDER, 'audit'), source)
+        check_escort(record, *args)
+        for path,value in [(('accounts','IN ESCROW'), '-0 cr'), (('arrival','delta'), 2300),
+                           (('arrival','action','guard','exit',0), 1516), (('cleanRestores',1,'rev'), 402),
+                           (('bookedSha256',), '0'*64), (('allPlayerFieldsEqual',), False)]:
+            changed = deepcopy(record)
+            leaf = changed
+            for key in path[:-1]:
+                leaf = leaf[key]
+            leaf[path[-1]] = value
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                check_escort(changed, *args)
