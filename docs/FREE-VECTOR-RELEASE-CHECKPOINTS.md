@@ -1,0 +1,11 @@
+# FV-010 · The Free Vector release checkpoints
+
+Use the exact source identities below. The detached FV-010-Review.json and FV-010-Reproduction.json bind the final checkout, including this document, without a self-referential hash. Stop before merge, tag, publication or Generation II. Ask Trent for each decision separately.
+
+## A · Foundation and audit
+
+The starting authority was Trent's explicit implementation PASS on 55c09336538ca107864511ffbf65be73f67f85e2, tree a07f95df89e73ca8a68055e8c49000000982e468, ZIP SHA-256 8c31ae5ffaa435d0aee188bea00bb603fadcba733eeb6dcb3267345fa071ac05. Preserve the decision, detached review, reproduction and 17 successful hosted jobs in evidence/fv-010/foundation/earlier. Retain 790355dd0b1f01171d09fc3ebd41ab4384ced4c0 and its superseded ZIP through evidence/fv-009/first-run and review-corrections.
+
+PR #21 subsequently merged abf92a86c5c7c47817291d512cdc473445f75891. Candidate 76b28a68b0c6bb62738dfc26a977b7717ff7b161 and merge share 5c2c3716eab14a6c41c7c22cfc60788336797c58. The follow-up changed interval validation, mixer assertions, their tests, two tool hashes in one qualification record and a checkpoint. Game sources and package inputs are identical. In an isolated checkout of that candidate, package_offline.py, qualify_observatory.py --reproduce and the standard verify_evidence.py --receipt passed. The same five members and ZIP were recovered. The separately preserved earlier qualification accounts for the one changed file. Both Pages jobs succeeded in run 49541747861. Check both Flight checks runs 49541722754 and 49541747607 before review.
+
+Run `uv run --no-project python scripts/generation_history.py --git` in a full clone. Compare the shallow mode output to evidence/fv-010/history.json. Twenty targeted Bun checks passed on the starting source with 16,941 assertions. Preserve all 68 historical wall-clock misses per series, plus the separately reported independent rerun. A dedicated GPU, physical input and 20/30/30/60 minute endurance remain NOT RUN. Next, validate onboarding and confirm a clean frozen runtime before serial measurements. Resolve the additional upstream source identity with the owner before changing the implementation base.
