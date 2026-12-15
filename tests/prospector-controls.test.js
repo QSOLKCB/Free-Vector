@@ -103,3 +103,34 @@ test('a freight contact follows its single local dispatch and never moves invent
   expect(scene.children).toHaveLength(0);
   expect(JSON.stringify(g.captain)).toBe(original);
 });
+
+import {newV3,transact} from '../src/career.js';
+import {createGame,step} from '../src/sim.js';
+import {directedLane} from '../src/orbital-layout.js';
+
+test('industrial hold breaks external lane thrust and vetoes simultaneous boost at capture',()=>{
+  let player=newV3(49619);
+  for(const action of [{type:'charter'},{type:'industry'},{type:'equip',id:'cutter'}]){
+    const result=transact(player,action);
+    expect(result.ok,result.text).toBe(true);
+    player=result.player;
+  }
+  player.station='cinderWest';
+  player.berth={id:player.station,domain:'orbit'};
+  const start=()=>createGame(player.seed,'career',{player,ascension:true,to:'cinderEast',density:'peaceful'});
+  const g=start();
+  while(!g.lane&&g.tick<600)step(g,{throttle:1,boost:true});
+  expect(g.tick).toBe(469);
+  expect(g.speed).toBe(740);
+  for(let i=0;i<120;i++)step(g,{brake:true});
+  expect(g.speed).toBeCloseTo(505,6);
+  expect(g.lane).toBeNull();
+  const arrival=start(),lane=directedLane(arrival.network,player.station,'cinderEast');
+  arrival.pos=lane.start.slice();
+  arrival.pos[0]-=2;
+  arrival.speed=740;
+  step(arrival,{boost:true,brake:true});
+  expect(arrival.pos[0]).toBeGreaterThan(lane.start[0]);
+  expect(arrival.lane).toBeUndefined();
+  expect(arrival.boosting).toBeFalse();
+});
