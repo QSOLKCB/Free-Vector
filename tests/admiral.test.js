@@ -106,3 +106,35 @@ test('queued rendezvous retains destination when wages are funded after travel',
   await send(duty(serial,'meet'));
   expect(roster().order.to).toBe(west);
 });
+
+test('Enterprise deposits retry queued freight and reserve the lot exactly once',async()=>{
+  const {log,p,send,serial}=await rendezvousPilot();
+  const shop='workshop/'+east;
+  const roster=()=>p().command.roster[0];
+  const stock=()=>p().enterprise.facilities[shop].stock.truss??0;
+  await send({type:'provision',serial,amount:250});
+  await send({type:'bunker',serial});
+  await send({type:'drawEnterprise',amount:p().enterprise.funds});
+  const initial=stock(),cash=roster().balance;
+  await send(duty(serial,'sale',shop,'truss',1));
+  expect(roster().order.phase).toBe('queued');
+  expect(roster().order.reason).toBe('Add operating funds for freight and any purchases.');
+  expect(p().enterprise.agreement).toBeNull();
+  await send({type:'fundEnterprise',amount:1});
+  expect(roster().order.phase).toBe('queued');
+  expect(stock()).toBe(initial);
+  expect(roster().fuel).toBe(4);
+  await send({type:'fundEnterprise',amount:99});
+  expect(roster().order.phase).toBe('reserved');
+  const agreement=p().enterprise.agreement;
+  expect(agreement.operator).toBe(serial);
+  expect(stock()).toBe(initial-1);
+  expect(roster().fuel).toBe(3);
+  expect(roster().balance).toBe(cash-17);
+  await send({type:'fundEnterprise',amount:100});
+  expect(p().enterprise.agreement).toEqual(agreement);
+  expect(stock()).toBe(initial-1);
+  expect(roster().fuel).toBe(3);
+  expect(roster().balance).toBe(cash-17);
+  expect((await restoreGalactic(log.raw)).player).toEqual(p());
+});

@@ -176,7 +176,9 @@ export function admiralAdvance(before,p,action,check){
     const a=r.order;
     if(!a)continue;
     if(a.phase==='queued'){
-      if(p.day!==before.day||['provision','bunker'].includes(action.type)&&action.serial===r.serial)start(p,r,check);
+      const vesselFunded=['provision','bunker'].includes(action.type)&&action.serial===r.serial;
+      const freightFunded=action.type==='fundEnterprise'&&freight(a.duty);
+      if(p.day!==before.day||vesselFunded||freightFunded)start(p,r,check);
       continue;
     }
     const s=find(p,r.serial);
