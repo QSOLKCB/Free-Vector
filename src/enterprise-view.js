@@ -77,6 +77,17 @@ function plot(f,part){
       block(54,31,27,31,7,6,gold);
       break;
   }
+  // A surveyed gallery, then an illuminated bridge and independent roof bays.
+  // No part extends beyond the 100 × 80 × 50 concession envelope.
+  if(f.site){
+    const s=f.site;
+    const paint=s.work?gold:s.modules.length?0x6fffc9:blue;
+    for(const x of [22,94])block(x,6,43,3,64,3,paint,'light');
+    block(58,70,43,75,2,4,paint,'hazard');
+    for(const [i,key] of s.modules.entries()){
+      block(30+17*i,72,39,14,key==='core'?7:4,13,paint,key==='core'?'windows':'solar');
+    }
+  }
   // The stock lamps represent occupied racks. They never hold another lot.
   const lots=Object.values(f.stock).reduce((a,b)=>a+b,0);
   for(let j=0;j<Math.min(4,lots);j++)block(15+j*22,6,45,17,9,8,j%2?gold:blue);

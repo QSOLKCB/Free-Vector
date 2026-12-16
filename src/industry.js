@@ -262,6 +262,7 @@ export function checkIndustry(p,check){
     // input vector until the output and consumption settle together.
     for(const f of Object.values(p.enterprise.facilities)){
       inventory.push(f.stock);
+      if(f.site?.work)inventory.push({[f.site.work.good]:1});
       for(const batch of f.work)inventory.push(batch.input);
     }
     for(const s of [...materialPackets(p),...p.merchant.salvage.filter(s=>s.industrial)]){

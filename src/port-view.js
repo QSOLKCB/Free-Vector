@@ -99,7 +99,7 @@ function register(rows){
       c.fillRect(0,y,11,53);
       c.textAlign='right';
       c.font='bold 36px sans-serif';
-      c.fillText(f.status.toUpperCase(),1002,y+40,375);
+      c.fillText((f.site?(f.site.work?'BUILDING':f.site.kind+' '+f.site.modules.length+'/4'):f.status).toUpperCase(),1002,y+40,375);
       c.textAlign='left';
       c.fillStyle='#f2fcff';
       c.font='bold 41px monospace';

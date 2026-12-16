@@ -13,3 +13,17 @@ Foundation local 769 Bun / 448,930 assertions, 112 Python passed. Integrated fou
 ### FV-013 B · review preparation
 
 Local implementation 0bd4898. Fixed the multi-crew recovery reserve counting two slots instead of one. Historical geometry now uses the FV-012 source manifest, with current code independently pinned. Added the two changed carrier modules to the explicit replacement inventory. The first synthetic study changed a world seed behind live cargo IDs and was refused. It now varies the order history while preserving the canonical pilot seed. Three focused tests, 1,000 command histories, the flight voyage, an initial two-profile Chromium recall and 112 Python tests passed during preparation. Added visual wings and emergency crew release and rebuilt. Exact candidate results, source identity, failures and assigned draft number follow in the detached manifest. Next run full clean checks, inspect CI, then prepare FV-014 on the qualified source. Owner and hardware pending.
+
+## FV-014 · provisional development
+
+`fv-014/the-colonist` starts at [draft #25](https://github.com/QSOLKCB/Free-Vector/pull/25), `fv-013/the-fleet-admiral` head `822611db79cfdccb9a3331d82486bb36b10caf9d`, tree `74661ea2148f9cc86b06c9e7e91f50a9bca42a37`, ZIP `5f027d7b6aa22a307f6d847c53edf6bcda45abf002c05d1e4c7fbb85ca790ac5`. Python 112 passed. The initial concurrent tree trial timed out in sovereign-board and orbital-desk. The exact GitHub checkout had 771 passes and one 5 s orbital-desk timeout. Both unmodified files passed 7/7 in isolation including the two cases. Repeating the clean suite separately. Reproduction, original, Merchant and Industrial replays, 1,000 histories, the offline recall, clean restore and bounded emergency release passed. The detached accountant excludes personal title payments from enterprise cash and reconciles 4,166 cr. Hosted run 49703277340 pending. Freeze subject to clean rerun and CI. Invalidate descendants if the parent changes.
+
+Next build developments inside existing concession shells. Keep inventories, material space claims and treasury endpoints shared. No new surface or jump permissions.
+
+### FV-014 A · building ledger and gallery
+
+FV-013 clean unmodified suite now passed all 772 tests, 448,983 assertions across 130 files. The new colony route on the provisionally qualified head acquired a logistics plot inside the Sawtooth warehouse, observed a fleet shipment, retained a suspended build across a flight and docked physically after construction. It added racks and serviced the crew. The first synthetic corpus tried an invalid five-unit cut. It now mines six, uses five and checks the retained unit. Next qualify the geometry, material history, portable UI and public-source restoration.
+
+### FV-014 B · candidate preparation
+
+The independent model completed 1,000 canonical restores with 305,000 cr in labour including 250 stops and restarts. The 39-port envelope inspection, six installation examples, docking, interrupted write and final-slot release passed in three tests with 127 assertions. Prevented purchase of heat exchange on a core already providing the same saving. Candidate ZIP and voyage under qualification/014. Next compare the exact GitHub head to the local tree, replay historical suites, restore in two packaged browser profiles and monitor the stacked draft. Hardware, owner and publication decisions remain open.

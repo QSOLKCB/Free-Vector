@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE FLEET ADMIRAL   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE COLONIST   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. All game content runs locally.
@@ -96,6 +96,9 @@ Enterprise progress requires v1.2.0.
 Fleet Command (v1.3.0) is under Enterprise. Buy another ship, assign
 a captain, deposit credits and refuel. Check the day and the lane
 before issuing freight orders. Logbook can export the earlier pilot.
+Development (v1.4.0) uses one dock truss, funded labour and an owned
+property. The installation shares the public port approach. Select its
+property to see requirements, supply arrivals and available services.
 
 KEEP YOUR CAPTAIN
 Confirmed port orders save locally. Dock to save flight progress.
