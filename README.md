@@ -2,44 +2,110 @@
 
 [![Flight checks](https://github.com/QSOLKCB/Free-Vector/actions/workflows/flight.yml/badge.svg)](https://github.com/QSOLKCB/Free-Vector/actions/workflows/flight.yml)
 [![Licence Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-15818c)](LICENSE)
+[![Release v2.0.0](https://img.shields.io/badge/release-v2.0.0-15818c)](https://github.com/QSOLKCB/Free-Vector/releases/tag/v2.0.0)
 [![Bun 1.4.5](https://img.shields.io/badge/tests-Bun%201.4.5-253242)](GETTING_STARTED.md)
 
 # Free-Vector
 
-**An offline spaceflight game · v2.0.0 candidate · The Living Frontier**
+**v2.0.0 — THE LIVING FRONTIER · Generation II · Released 16 December 2026**
 
-Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to a freighter, work a seam on Cinder Reach, or take a fighter out with the carrier wing. You can fly from the surface into orbit, follow a trade lane, cross a jump gate and come home with a hold full of frontier goods.
+An offline, single-player spaceflight sandbox from QSOL-IMC. Start with a Kestrel at Courier Deck and decide what kind of pilot you want to become. Fly through mountain passages, patrol hostile skies, mine an asteroid, escape into orbit, command a carrier wing or cross a jump gate. Build a trading network, manufacture parts, hire captains, construct installations and supply regional operators — all in the same persistent career.
 
-[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v2.0.0.md)
+**[Play Free-Vector](https://qsolkcb.github.io/Free-Vector/)** · **[v2.0.0 release](https://github.com/QSOLKCB/Free-Vector/releases/tag/v2.0.0)** · [Getting started](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Full changelog](CHANGELOG.md)
 
-**Play the candidate offline.** Extract `Free-Vector-v2.0.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
+Seven playable planetary surfaces · 25 surface ports · 14 orbital exchange and shipyard markets in Reach · three star systems · 120 Hz reference flight simulation.
 
-![Cinder Reach and the choices on the v1.2 title screen](evidence/fv-012/menu.jpg)
+## Start playing
+
+- **Online:** launch the game on [GitHub Pages](https://qsolkcb.github.io/Free-Vector/). No account or installation required.
+- **Offline:** build the portable `Free-Vector-v2.0.0-Offline.zip` from the [released source](https://github.com/QSOLKCB/Free-Vector/tree/v2.0.0) using the [development instructions](#development). Extract the whole ZIP and open `Free-Vector/index.html` in a desktop browser with WebGL 2 and hardware acceleration. The renderer, assets and audio run locally without a network connection.
+- **Returning pilot:** dock and export your current save from **Logbook** before changing game folders or browser profiles. Import it in the new edition. The current game retains full career exports and version-labelled checkpoints; earlier exports intentionally omit progress after the corresponding compatibility boundary.
+
+![Cinder Reach and the original Industrial Empire title screen, v1.2.0](evidence/fv-012/menu.jpg)
+
+## Choose your career
 
 | What do you feel like flying? | Start here |
 | --- | --- |
-| Learn by flying | **Training academy**. Take off immediately or open the optional **First flight guide**. |
+| Learn to fly | **Training academy**. Take off immediately or open the optional **First flight guide**. |
 | Fly one quick sortie | **Instant combat**, **Arcade** or **Story**. Try **The Underworld** for industrial tunnels. |
-| Explore | **Free flight** or **Expeditions**. Follow the chart or fly off the route. |
+| Explore | **Free flight** or **Expeditions**, then planetary, orbital and interstellar travel in Independent Pilot. |
 | Build a career | **Independent Pilot**. Choose Peaceful and try a [first delivery](docs/PLAYER-GUIDE.md#first-paid-flight). The campaign is optional. |
-| Run a business | **Independent Pilot → Enterprise**. [Lease a works](docs/INDUSTRIAL-EMPIRE.md), refine ore and sell the output. |
-| Follow a shipment | **Independent Pilot → Traders**. Try the [Meridian run](docs/MERCHANT-VOYAGE.md) with a separate review pilot. |
-| Command a heavy ship | **Fleet Academy**. Practise steering and recovery without buying a hull. |
-| Watch a flight | **Showcase**. Ten scenes from planetary sunrise to interstellar transit. |
+| Mine and manufacture | **Industry → Survey**, then **Enterprise → Properties and Production**. [Run your first batch](docs/INDUSTRIAL-EMPIRE.md). |
+| Follow a shipment | **Independent Pilot → Traders**. Try the [Meridian run](docs/MERCHANT-VOYAGE.md). |
+| Command a fleet | **Enterprise → Fleet Command**. Dispatch crewed ships, freight or escorts; **Fleet Academy** teaches heavy-ship handling. |
+| Build an installation | **Enterprise → Development**. [Construct your first core](docs/COLONIST.md). |
+| Support a region | **Enterprise → Regions**. [Choose a funded tender](docs/SOVEREIGN-FRONTIERS.md). |
+| Manage everything | **Enterprise → Flight plan**. Review the fleet, works, projects and tenders without losing the freedom to fly. |
+| Watch or measure a flight | **Showcase** offers ten cinematic flights; **Observatory** offers fourteen fixed workloads. |
 
-**Settings → Display** offers Retro, Classic, High and Ultra. Use **Reduce motion and flashes** for a quieter ride. Under **Audio**, lower engine noise independently of the radio or turn off adaptive music. Choose **Observatory** to measure frame times in fourteen fixed flights without spending career credits.
+**Settings → Display** offers Retro, Classic, High and Ultra. Use **Reduce motion and flashes** for a quieter ride. Under **Audio**, lower engine noise independently of the radio or turn off adaptive music.
 
-[Display and sound](docs/SPECTACLE.md) · [Controller setup](docs/CONTROLLERS.md) · [Performance and known failures](docs/PERFORMANCE.md) · [Generation I checks](docs/FINAL-QUALIFICATION.md) · [Milestone matrix](docs/GENERATION-I-REPORT.md)
+[Controls and flight](#fly-with-your-own-controls) · [Generation II professions](#the-living-frontier) · [Planets and orbital travel](#seven-planetary-frontiers) · [Combat and missions](#choose-a-flight) · [Verification and development](#release-qualification)
 
 ## The Living Frontier
 
-**Your second ship can work while you fly.** At Sawtooth, send a truss on a crewed freighter. Watch it cross the lane, see what the buyer paid and decide whether the next truss should go into a berth of your own. If a repair office needs it first, check Regions for a funded offer.
+**From independent pilot to industrial and fleet commander.** At Sawtooth Yards, send a truss on a crewed freighter. Watch its progress, see what the buyer paid and decide whether the next truss should become a berth of your own. If a repair office needs it first, check Regions for a funded offer.
 
-Open **Independent Pilot → Enterprise → Flight plan** after joining the trading and industrial network. Check the actual ships, sites and outstanding orders. Leave the charters unsigned for an ordinary independent flight.
+In **Independent Pilot**, join the Orbital Network, then Industry and Traders. Open **Enterprise → Flight plan** to inspect real ships, property, cash, construction and outstanding orders. You can leave the charters unsigned and keep flying under the earlier career rules. No management system or campaign is mandatory.
 
-[Grand Voyage and owner trial](docs/LIVING-FRONTIER.md) · [Command a fleet](docs/FLEET-COMMAND.md) · [Build an installation](docs/COLONIST.md) · [Work with regional operators](docs/SOVEREIGN-FRONTIERS.md)
+### Generation II — the complete released progression
 
-[Architecture](docs/GENERATION-II-ARCHITECTURE.md) · [Qualification](docs/GENERATION-II-QUALIFICATION.md) · [Invariant audit](docs/GENERATION-II-INVARIANTS.md) · [Review order](docs/GENERATION-II-ROADMAP.md)
+| Release | Milestone | What it adds |
+| --- | --- | --- |
+| [v1.1.0 · FV-011](https://github.com/QSOLKCB/Free-Vector/pull/23) | The Merchant Network | Named carriers, cargo, shortages, delivery receipts, escort and salvage. |
+| [v1.2.0 · FV-012](https://github.com/QSOLKCB/Free-Vector/pull/24) | The Industrial Empire | Property, warehouses, production lines, funded supply and industrial freight. |
+| [v1.3.0 · FV-013](https://github.com/QSOLKCB/Free-Vector/pull/25) | The Fleet Admiral | Persistent crew, vessel assignments, provisioning, freight, escort, patrol and recovery orders. |
+| [v1.4.0 · FV-014](https://github.com/QSOLKCB/Free-Vector/pull/26) | The Colonist | Six installation classes, reserved materials, construction, upgrades and local services. |
+| [v1.5.0 · FV-015](https://github.com/QSOLKCB/Free-Vector/pull/27) | Sovereign Frontiers | Regional operators, commercial standing, funded tenders and observable trade conditions. |
+| [v2.0.0 · FV-020](https://github.com/QSOLKCB/Free-Vector/pull/28) | The Living Frontier | Integrated Flight plan, improved desk navigation, full career restore and end-to-end Grand Voyage. |
+
+### The Grand Voyage
+
+The [reference voyage](docs/LIVING-FRONTIER.md) connects the professions in 17 simulated flight legs and 68 actions. Recover nine iron, manufacture two trusses, commission a Pathfinder freighter and a Shrike escort, construct an orbital platform, deliver a funded regional repair and travel Reach → Lyra → Veil → Lyra → Reach. Restore the complete pilot in a clean profile and finish an ordinary flight back to Meridian.
+
+This is a reproducible reference route, not a required campaign. Use the guide to try individual activities or replay the full voyage.
+
+### Career continuity and boundaries
+
+Markets, production, crew orders, construction and regional services use finite cash, stock, fuel, custody and event-driven commercial days or industrial shifts. Pausing, viewing a chart or closing the browser does not earn income or advance the economy. Export the full save to keep current progress. Use earlier version-labelled exports only when deliberately returning to an older reader.
+
+The three systems are Reach, Lyra and Veil. Seven physical surfaces remain in Reach; interplanetary carrier transfers connect those worlds. Rime and Ione are orbital destinations without surface landing. Player-led heavy vessels can cross Reach–Lyra, but Lyra–Veil excludes heavy vessels. Crewed freight serves paired orbital markets with one industrial consignment at a time. Construction shares existing service gates and collision envelopes; autonomous interstellar freight and free placement of new stations are outside this release.
+
+[Grand Voyage and owner trial](docs/LIVING-FRONTIER.md) · [Architecture](docs/GENERATION-II-ARCHITECTURE.md) · [Qualification](docs/GENERATION-II-QUALIFICATION.md) · [Invariant audit](docs/GENERATION-II-INVARIANTS.md) · [Save compatibility](docs/CAREER-COMPATIBILITY.md)
+
+## Sovereign Frontiers
+
+Three independently funded regional operators serve the Reach, Lyra and Veil networks: Rivet Mutual, Brass Relay and Night Register. Open **Enterprise → Regions** to inspect confirmed arrivals, losses, standing, claims and services. The Atlas distinguishes observed events from influence estimates and faction claims.
+
+Take a recovery, protection or distribution tender while its identified cargo is eligible. The issuer reserves the payment; fulfil the actual delivery or protection condition to settle it. Withdrawal or loss releases the corresponding deposit. Registration is voluntary and does not change ownership, force allegiance or rewrite the endings of Corporate Sovereignty.
+
+[Regional operator guide](docs/SOVEREIGN-FRONTIERS.md) · [Recorded scenarios and qualification](qualification/015)
+
+## The Colonist
+
+Choose **Enterprise → Development**, secure a development right at an owned or leased property and build with materials actually in its warehouse. Six installation classes are available:
+
+| Installation | Core benefit |
+| --- | --- |
+| Mining outpost | Lower refining cost |
+| Surface compound | Additional production line |
+| Commercial warehouse | Extra storage |
+| Research installation | Lower processing cost |
+| Orbital logistics platform | Fleet refuelling |
+| Frontier service station | Pilot repairs |
+
+A core requires a dock truss, 180 CR in labour and two shifts. Add up to three distinct modules for storage, processing, crew refuelling or repair. Suspend work, resume it or cancel to recover the reserved part; spent labour is not refunded. Completed facilities appear at their host compounds, using the original docking approach.
+
+[Installation and construction guide](docs/COLONIST.md) · [Recorded construction checks](qualification/014)
+
+## The Fleet Admiral
+
+**Put your stored ships to work.** Buy a second hull at an orbital shipyard, park it, recruit a captain and assign the crew at the same berth. Deposit operating funds, buy fuel and pay maintenance and wages. Regular ships require a captain; a heavy watch requires a licensed officer and two ratings.
+
+In **Enterprise → Fleet Command**, order a ship to hold, dock, return home, rendezvous, transport, sell or purchase freight, form up, patrol, escort or recover a stranded industrial lot. Crew assignments lock the hull until stand-down. Orders missing funds or fuel queue; funding and refuelling trigger rechecks. A rendezvous keeps the destination captured when issued, even when the pilot moves elsewhere. Cargo and payment settle against the original reservation, not a second copy of the shipment.
+
+[Command a fleet](docs/FLEET-COMMAND.md) · [Recorded command checks](qualification/013) · [Capital Fleet flight academy](docs/CAPITAL-FLEET.md)
 
 ## The Industrial Empire
 
@@ -58,6 +124,14 @@ Back up in **Logbook** first. Join the Orbital Network, then choose **Traders �
 ![A Kestrel pilot at Meridian Exchange can see which carrier supplied each of eight parts](evidence/fv-011/desk/receipts.jpg)
 
 [Fly the recorded voyage](docs/MERCHANT-VOYAGE.md) · [Follow the accounts](docs/ECONOMY.md) · [Recover a pre-charter pilot](docs/CAREER-COMPATIBILITY.md) · [Generation II audit](docs/GENERATION-II-FOUNDATION.md)
+
+## The Spectacle and Flight Observatory
+
+Fly with the Retro, Classic, High or Ultra display presets, atmospheric lighting, cinematic cameras, combat effects, adaptive music and configurable audio. **Showcase** plays ten repeatable scenes with temporary pilots; watching them does not alter your career.
+
+**Observatory** provides fourteen fixed flight workloads, live counters, frame-time comparisons and JSON export without spending career credits. Use it to compare the same workload and quality across exact builds. The game advances at a fixed 120 Hz reference simulation rate independently of rendering speed; a replay or a successful browser smoke test does not guarantee a target frame rate.
+
+[Display and sound](docs/SPECTACLE.md) · [Flight Observatory](docs/FLIGHT-OBSERVATORY.md) · [Physical hardware procedure](docs/OBSERVATORY-HARDWARE.md) · [Known performance limitations](docs/PERFORMANCE.md)
 
 ## Corporate Sovereignty
 
@@ -127,7 +201,7 @@ Start **Independent Pilot** and open **System** at any port. Load five Machine P
 
 Seven physical surfaces, 25 ports and 83 persistent finds share one career. Carriers transfer your active vessel and personal cargo instantly. Other hulls and locker contents stay at their own ports. A charter connects seven service relays, seven exchanges and seven shipyards above those maps. Orbit adds 35 persistent discoveries. Stay within the 128 km square and below 30 km. Interplanetary journeys still use the carrier.
 
-**Returning pilot** · Export your current logbook before changing game folders. The game verifies v1 and v2 histories and opens a separate v3 slot. Earlier flights, hangars and equipment remain on Cinder Reach. Use **Logbook → Import file** when the browser cannot see your previous save.
+**Returning pilot** · Export your current logbook before changing game folders. The Save compatibility guide records the earlier v1/v2/v3 migration and optional charter boundaries. Use **Logbook → Import file** when the browser cannot see your previous save; retain a full current export as well as your original pilot.
 
 [How to fly](GETTING_STARTED.md) · [System chart](docs/PLANETARY-NAVIGATION.md) · [World guide](docs/ALIEN-HORIZONS.md) · [Compare the fleet](docs/SHIPYARD.md) · [Save compatibility](docs/CAREER-COMPATIBILITY.md) · [Alien Horizons record](evidence/fv-006/README.md)
 
@@ -196,7 +270,7 @@ uv run --no-project python -m http.server 8000 --bind 127.0.0.1
 | Mode | Where to start |
 | --- | --- |
 | Showcase | Watch ten repeatable flights from sunrise to interstellar transit. |
-| Independent Pilot | Trade, mine, upgrade ships and travel between Reach, Lyra and Veil. Take on a six-chapter case or stay independent. |
+| Independent Pilot | Trade, mine, upgrade ships, command crewed vessels, manufacture goods, build installations and travel between Reach, Lyra and Veil. Take on a six-chapter case or stay independent. |
 | The Underworld | Fly through eleven entrances across five regions. Choose four Story chapters, a second five-stage Arcade episode, six Instant Combat scenarios and four expeditions. |
 | Story | Follow Mara’s distress call in *A Signal in the Rift*. Stay close to Petrel after clearing its attackers. |
 | Arcade | Five linked stages from First Contact to the Guardian. Clear a stage to bank your local best and choose Next. |
@@ -261,20 +335,70 @@ Throttle holds when released. The minimum speed is 65 m/s. With default handling
 
 [The seven weapons](docs/ARMOURY.md) · [Combat instruments](docs/COMBAT-HUD.md) · [Photo mode](docs/CAMERA.md) · [Cargo routes](docs/FREIGHT.md) · [Effects](docs/SPECTACLE.md) · [Sound](docs/COMBAT-AUDIO.md) · [Water and rock](docs/MATERIALS.md)
 
-**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The full Corporate Sovereignty campaign and the proposed **Living Frontier** career system remain on the [roadmap](ROADMAP.md). Independent Pilot saves recovered salvage and remaining hull on docking.
+**Training Academy → FV-001 original range** selects the historical 18 km range, flight rules and centre clearance. The expanded world keeps the original handling defaults and protects the wings, nose and tail with a [swept hull](docs/COLLISION.md). Leave room around rounded structures. Existing sealed bore gates remain solid. Glasswing Bore is a separate constructed passage in its own expedition. The optional Corporate Sovereignty campaign and Living Frontier career systems are both included in v2.0.0. Independent Pilot saves recovered salvage and remaining hull on docking.
 
-Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Trent [approved Alien Horizons](evidence/fv-006a/baseline.json) after PR #12. Trent [approved The Ascension](evidence/fv-006b/baseline.json) after PR #13. Trent [accepted The Orbital Network](evidence/fv-006c/baseline.json) after PR #14. The Capital Fleet awaits owner review. The historical GPU measurements cover only FV-004B.
+### Historical qualification records
+
+Trent approved [First Flight](evidence/fv-002/baseline.json), [The Terraformer](evidence/fv-003/baseline.json) and [The Armoury](evidence/fv-004/baseline.json). The [FV-004 authorisation](evidence/fv-004b/baseline.json) records the exact accepted baseline. Trent approved [FV-004B](evidence/fv-005/baseline.json) for The Underworld and [FV-005 for progression](evidence/fv-005b/baseline.json). [Independent Pilot](evidence/fv-005b/README.md) merged in PR #8. Trent [accepted Independent Pilot with seven skies](evidence/fv-005c/baseline.json) after PR #9. Trent [approved FV-005C](evidence/fv-005d/baseline.json) for progression after PR #10. Trent [approved The Shipyard](evidence/fv-006/baseline.json) after PR #11. Trent [approved Alien Horizons](evidence/fv-006a/baseline.json) after PR #12. Trent [approved The Ascension](evidence/fv-006b/baseline.json) after PR #13. Trent [accepted The Orbital Network](evidence/fv-006c/baseline.json) after PR #14. Those records describe their own accepted baselines. Later implementation and progression are recorded on the [roadmap](ROADMAP.md), [Generation I report](docs/GENERATION-I-REPORT.md) and [Generation II record](docs/GENERATION-II-ROADMAP.md). Historical GPU measurements and owner trials apply only to the exact measured packages.
+
+## Release qualification
+
+The published [v2.0.0 tag](https://github.com/QSOLKCB/Free-Vector/releases/tag/v2.0.0) identifies the released game. Generation I evidence remains preserved alongside the separate Generation II qualification records.
+
+| Check at the released commit | Result |
+| --- | --- |
+| [Post-merge Flight checks](https://github.com/QSOLKCB/Free-Vector/actions/runs/49725352480) | 20/20 PASS |
+| [Pages build and deployment](https://github.com/QSOLKCB/Free-Vector/actions/runs/49725352442) | 2/2 PASS |
+| Bun regression | 783 tests passed · 449,276 assertions |
+| Python regression | 115 tests passed |
+| Portable archive | Byte-identical independent reconstruction |
+| Generation II replay | Four 1,000-history corpora, four voyage checks and exact compatibility-prefix checks |
+| Historical evidence | 1,986 tracked files preserved |
+
+**Released commit:** `219dd96bb6bf2419ed5b791c5069d81fb4f639e6`
+
+**Released tree (before this documentation update):** `4ed955eaa7d2e08ed306d476bafb3b95fe28bc1e`
+
+**Offline archive SHA-256:**
+
+```text
+d68fcba83ce362515bf52391f1f34b609548e94f6ed167c8d4f3bf5d4c4d081d
+```
+
+See the [pinned checksum](qualification/020/Free-Vector-v2.0.0-Offline.zip.sha256), [release audit](qualification/020/audit.json), [Generation II qualification](docs/GENERATION-II-QUALIFICATION.md) and [historical evidence](evidence/).
+
+**Qualification scope:** Automated checks establish deterministic replay, accounting and save invariants, archive identity, offline browser behavior and recorded regressions. The historical software-rendering performance failures remain documented. Physical GPU performance at 1920 × 1080 High, the 60 FPS target, physical controller ergonomics and real-time endurance are separate outstanding qualification items. Publication of the release does not turn those unmeasured properties into a PASS.
 
 ## Development
 
+Free-Vector uses native HTML, CSS and JavaScript, locally vendored three.js r180 (WebGL 2), and Web Audio. No service backend, Node.js installation or npm dependency tree is required to play. For development, use Bun 1.4.5, Python 3.12 and uv. The portable archive inlines the reviewed game and ships with its licences and checksum manifest.
+
+In a clean, full Git checkout of the release, run:
+
 ```sh
+git checkout v2.0.0
 bun test
+uv run --no-project python -B -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python scripts/package_offline.py
+ZIP=dist/Free-Vector-v2.0.0-Offline.zip
+uv run --no-project python scripts/package_offline.py --verify "$ZIP"
+(cd dist && sha256sum -c ../qualification/020/Free-Vector-v2.0.0-Offline.zip.sha256)
+uv run --no-project python -B scripts/qualify_frontier.py "$ZIP" --extended --out dist/review
 ```
+
+After extracting, run `sha256sum -c SHA256SUMS` inside the Free-Vector folder to verify its files. For browser automation, hardware measurements and historical replay procedures, see [Getting started](GETTING_STARTED.md#verify-and-build) and [Generation II qualification](docs/GENERATION-II-QUALIFICATION.md).
 
 Use [the flight lab](docs/FLIGHT-LAB.md) for temporary handling profiles and [the observatory](docs/PERFORMANCE.md) for live counters, world-size comparisons and endurance checks.
 
 [World generation](docs/WORLD.md) · [Landmark guide](docs/LANDMARKS.md) · [Navigation](docs/NAVIGATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Flight model](docs/FLIGHT-MODEL.md) · [Invariants](docs/INVARIANTS.md) · [Technology review](docs/TECHNOLOGY.md) · [Reference study](docs/REFERENCE-STUDY.md) · [Asset origins](docs/ASSET-PROVENANCE.md) · [Changes](CHANGELOG.md)
+
+## Project history and next steps
+
+Generation I established flight, combat, terrain, seven worlds, orbital navigation, capital ships, mining, the optional campaign, audiovisual presentation and reproducible observatory checks, culminating in [v1.0.0 — The Free Vector](https://github.com/QSOLKCB/Free-Vector/pull/22). Generation II extends that foundation into connected professions in the released v2.0.0.
+
+[Complete roadmap](ROADMAP.md) · [Generation I report](docs/GENERATION-I-REPORT.md) · [Generation II roadmap and review history](docs/GENERATION-II-ROADMAP.md) · [Generation III research proposals](docs/GENERATION-III-ROADMAP.md)
+
+Generation III outlines possible research only, not promised implementation or an authorised release. Preserve the verified offline foundation while investigating new possibilities.
 
 QSOL-IMC · [Apache-2.0](LICENSE) · [three.js r180 MIT notice](vendor/three/LICENSE)
