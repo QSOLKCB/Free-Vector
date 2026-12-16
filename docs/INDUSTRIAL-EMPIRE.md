@@ -67,3 +67,7 @@ Select an orbital property and **Freight**. Pick a material, one or two lots and
 Use Logbook to export. Cancel any merchant booking, then use **Accounts → Close all schedules and recall freight**. One reserved receipt can return the unfinished inputs and recall the outstanding freight across all sites, including suspended ones. Public batches started after activation return unfinished inputs to their original bin. Collect there with room in the hold. Ready public bins and older jobs retain their historical collection rules. A fully occupied journal preserves custody but leaves no room for further trading or collection. Exporting does not free receipts.
 
 For a short owner test, [load the industrial voyage](INDUSTRIAL-EMPIRE-VOYAGE.md). Try the same departure with and without an escort using separate profiles.
+
+## In the integrated game
+
+Use [Fleet Command](FLEET-COMMAND.md) to assign the same funded order to your own carrier. A [development](COLONIST.md) reserves its part from this warehouse. A [regional repair](SOVEREIGN-FRONTIERS.md) buys delivered stock from the receiving works. Inspect Accounts and the crew statement separately. See the [full owner route](LIVING-FRONTIER.md).

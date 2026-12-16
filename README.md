@@ -6,13 +6,13 @@
 
 # Free-Vector
 
-**An offline spaceflight game · v1.2.0 candidate · The Industrial Empire**
+**An offline spaceflight game · v2.0.0 candidate · The Living Frontier**
 
 Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to a freighter, work a seam on Cinder Reach, or take a fighter out with the carrier wing. You can fly from the surface into orbit, follow a trade lane, cross a jump gate and come home with a hold full of frontier goods.
 
-[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v1.2.0.md)
+[Play the deployed game](https://qsolkcb.github.io/Free-Vector/) · [First flight](GETTING_STARTED.md) · [Pilot’s guide](docs/PLAYER-GUIDE.md) · [Release notes](RELEASE-NOTES-v2.0.0.md)
 
-**Play the candidate offline.** Extract `Free-Vector-v1.2.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
+**Play the candidate offline.** Extract `Free-Vector-v2.0.0-Offline.zip` and open `Free-Vector/index.html` in a desktop browser with WebGL 2. All game content is local. The deployed site follows main and can show a different version. Check the version at the lower left of the title screen. If you already fly, export your pilot from **Logbook** before changing folders.
 
 ![Cinder Reach and the choices on the v1.2 title screen](evidence/fv-012/menu.jpg)
 
@@ -30,6 +30,16 @@ Start at Courier Deck in a Kestrel with room for a few crates. Trade your way to
 **Settings → Display** offers Retro, Classic, High and Ultra. Use **Reduce motion and flashes** for a quieter ride. Under **Audio**, lower engine noise independently of the radio or turn off adaptive music. Choose **Observatory** to measure frame times in fourteen fixed flights without spending career credits.
 
 [Display and sound](docs/SPECTACLE.md) · [Controller setup](docs/CONTROLLERS.md) · [Performance and known failures](docs/PERFORMANCE.md) · [Generation I checks](docs/FINAL-QUALIFICATION.md) · [Milestone matrix](docs/GENERATION-I-REPORT.md)
+
+## The Living Frontier
+
+**Your second ship can work while you fly.** At Sawtooth, send a truss on a crewed freighter. Watch it cross the lane, see what the buyer paid and decide whether the next truss should go into a berth of your own. If a repair office needs it first, check Regions for a funded offer.
+
+Open **Independent Pilot → Enterprise → Flight plan** after joining the trading and industrial network. Check the actual ships, sites and outstanding orders. Leave the charters unsigned for an ordinary independent flight.
+
+[Grand Voyage and owner trial](docs/LIVING-FRONTIER.md) · [Command a fleet](docs/FLEET-COMMAND.md) · [Build an installation](docs/COLONIST.md) · [Work with regional operators](docs/SOVEREIGN-FRONTIERS.md)
+
+[Architecture](docs/GENERATION-II-ARCHITECTURE.md) · [Qualification](docs/GENERATION-II-QUALIFICATION.md) · [Invariant audit](docs/GENERATION-II-INVARIANTS.md) · [Review order](docs/GENERATION-II-ROADMAP.md)
 
 ## The Industrial Empire
 

@@ -7,6 +7,7 @@ import {SYSTEMS} from './stellar.js';
 import {campaignBoard} from './sovereign-board.js';
 import {jumpPanel,bindJump} from './jump-desk.js';
 import {merchantPanel, merchantNav, merchantBrief, merchantArrival} from './merchant-desk.js';
+import {readerEpochs} from './reader-epochs.js';
 import {enterprisePanel, enterpriseNav, bindEnterprise} from './enterprise-desk.js';
 import {industryPanel, industryCargo} from './industry-panel.js';
 import {HULLS as CAPITAL} from './capital-hulls.js';
@@ -510,13 +511,15 @@ export function showPort(root,{
 
   function log() {
     const next=nextLevelAt(p), s=p.stats;
+    const editions=readerEpochs(p);
+    const readers=k=>editions[k].length?' · v'+editions[k].join(' / v'):'';
     function entry(r) {
       const lines=eventSummary(r.action.events);
       return `<p title="${text(r.id)}">${text(r.text)}${lines?'<br><span class="pd-ice">'+lines+'</span>':''}</p>`;
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
       ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
-      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${preEnterprise?button('pre-enterprise','Export pre-enterprise',preEnterprise):''}${preCommand?button('pre-command','Export pre-command',preCommand):''}${preDevelopment?button('pre-development','Export pre-development',preDevelopment):''}${preRegion?button('pre-region','Export pre-regions',preRegion):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${preEnterprise?button('pre-enterprise','Export pre-enterprise',preEnterprise):''}${preCommand?button('pre-command','Export pre-command'+readers('command'),preCommand):''}${preDevelopment?button('pre-development','Export pre-development'+readers('development'),preDevelopment):''}${preRegion?button('pre-region','Export pre-regions'+readers('regional'),preRegion):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
           <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Markets visited',p.visited.length+' / '+Object.keys(p.markets).length)}</div>
@@ -558,7 +561,7 @@ export function showPort(root,{
   const lastReceipt=receipts.at(-1);
   const landing=message&&message===lastReceipt?.text?eventSummary(lastReceipt.action.events):'';
   const tips={
-    enterprise:'Enterprise · Select a property to manage it. Accounts holds your funds, history and logbook recovery.',
+    enterprise:'Enterprise · Flight plan brings together cargo, crews, sites and tenders. Use Accounts for funding and recovery.',
     merchant:'Merchant Network · Dock to advance commercial time. Inspect funded routes, cargo and receipts.',
     campaign:'Optional campaign · Save each operation on extraction. Keep trading between assignments.',
     jump:'Plot a route • Fly through the gate • Dock at the far station to save.',

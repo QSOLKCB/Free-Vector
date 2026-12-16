@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   SOVEREIGN FRONTIERS   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE LIVING FRONTIER   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. All game content runs locally.
@@ -99,6 +99,12 @@ before issuing freight orders. Logbook can export the earlier pilot.
 Development (v1.4.0) uses one dock truss, funded labour and an owned
 property. The installation shares the public port approach. Select its
 property to see requirements, supply arrivals and available services.
+
+Regions (v1.5.0) offers funded recovery and escort work. Choose a
+named packet before departure. A recalled shipment earns no premium.
+Flight plan in Enterprise brings all four desks together in v2.0.0.
+Logbook names the older readers supported by each earlier checkpoint.
+Keep Export save for the full career. All management is optional.
 
 KEEP YOUR CAPTAIN
 Confirmed port orders save locally. Dock to save flight progress.

@@ -13,7 +13,7 @@ import unittest
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "Free-Vector-v1.5.0-Offline.zip"
+NAME = "Free-Vector-v2.0.0-Offline.zip"
 
 
 class PackageTests(unittest.TestCase):
@@ -50,7 +50,7 @@ class PackageTests(unittest.TestCase):
                 self.assertIn(hashlib.sha256(data).hexdigest() + "  " + name, hashes)
                 if name.endswith("LICENSE"):
                     self.assertEqual(data, (ROOT / name).read_bytes())
-            self.assertIn(b"FREE-VECTOR v1.5.0   /   SOVEREIGN FRONTIERS",
+            self.assertIn(b"FREE-VECTOR v2.0.0   /   THE LIVING FRONTIER",
                           archive.read("Free-Vector/START-HERE.txt"))
             self.assertIn(b"THE MERCHANT NETWORK", archive.read("Free-Vector/START-HERE.txt"))
             self.assertIn(b"THE JUMP GATE", archive.read("Free-Vector/START-HERE.txt"))

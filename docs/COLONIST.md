@@ -34,3 +34,7 @@ Use the development list or plot the host port in the chart. Approach the normal
 Import Pilot.json into a clean profile. At Sawtooth Yards choose the commercial warehouse in Development. Look for the Pathfinder arrival, logistics core and racks. Fill its tank. Expect 12 cr debited, 4 fuel, condition 95% and no second charge. Export, reload in a fresh profile and check again. Export pre-development to return to the earlier version.
 
 Run `bun scripts/colony-voyage.js dist/Pilot.json` for the voyage from the historical FV-012 pilot. Its funding study used synthetic bounties. New route legs use 120 Hz flight. `bun scripts/colony-histories.js` uses synthetic mining and bounty legs to examine 1,000 independent journals. `bun test tests/colony.test.js tests/enterprise-view.test.js` checks construction, interference with old port geometry, save failures and docking.
+
+## In the integrated game
+
+**Flight plan** shows construction shifts and includes a local refuelling shortcut. A parallel property does not share its neighbour’s stock. Completed modules can influence the [regional estimate](SOVEREIGN-FRONTIERS.md). See the [full owner route](LIVING-FRONTIER.md).

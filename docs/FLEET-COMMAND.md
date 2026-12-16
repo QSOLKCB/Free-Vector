@@ -22,3 +22,7 @@ The four assignments share one industrial shipment slot. Regular ships serve pai
 Use a clean profile. Import Pilot.json from the review. At Sawtooth, inspect the Pathfinder with one truss and the Shrike escort. Launch for Meridian on Peaceful and hold W and left Shift. Confirm delivery, payment and no loss. Repeat from the starter and recall before flying. Inspect the two trusses back at the workshop and export to a new profile.
 
 Run `bun scripts/command-voyage.js dist/Pilot.json` for the full flight including procurement, safe return and reboarding. This uses the public FV-012 revision 398, whose historical pilot includes synthetic funding. The crossings are simulated at 120 Hz. Run `bun scripts/command-histories.js` for the independent cash, lot, crew and vessel checks. These are generated study cases, not 1,000 human flights.
+
+## In the integrated game
+
+Open **Flight plan** to compare crew locations before switching. A berth can refuel only an idle crew physically present. Escort a threatened packet before accepting protection in [Regions](SOVEREIGN-FRONTIERS.md). See the [full owner route](LIVING-FRONTIER.md).
