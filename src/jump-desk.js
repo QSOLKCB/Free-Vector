@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The atlas only quotes and previews. A route can name several gates, but
 // the launch control authorises one physical departure from the saved berth.
+import {regionalAtlas} from './region-desk.js';
 import {SYSTEMS,planRoute} from './stellar.js';
 import {jumpDesk} from './jump-ledger.js';
 import {activeCapital} from './capital-ledger.js';
@@ -236,7 +237,7 @@ export function jumpPanel({root,p,prefs,to,button,select,selectTab,perform,jump,
       <div class="jg-info"><b class="pd-label">${selected.body} · ${selected.station.name}</b>
         <p>${selected.description}</p><p class="pd-ice">${selected.resources.join(' · ')}</p>
       </div>`;
-    return `${galactic(from,target,route,!!job)}
+    return `${galactic(from,target,route,!!job)}${regionalAtlas(p,target)}
       <div class="jg-info">
         <div class="pd-row"><b class="pd-label">${selected.name} · ${selected.body}</b><span>${selected.security}</span></div>
         <p>${selected.description}</p><p>Solid · all hulls &nbsp; / &nbsp; Dashed · regular ships only</p>

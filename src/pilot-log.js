@@ -28,6 +28,7 @@ function execute(log,action){
   if(!ok)throw Error(text);
   const receipt={id:log.id+'/'+player.rev,action,text,delta:player.credits-log.player.credits};
   if(player.enterprise)receipt.enterprise=enterpriseReceipt(player);
+  if(player.regional)receipt.region=player.regional.history.filter(x=>x.rev===player.rev);
   return {player,receipt};
 }
 export function restoreLog(raw){
