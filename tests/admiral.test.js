@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import {test,expect} from 'bun:test';
-import {commandVoyage,duty,pilot,west} from '../scripts/command-voyage.js';
+import {commandVoyage,duty,pilot,east,west} from '../scripts/command-voyage.js';
+import {checkpoint} from '../scripts/enterprise-voyage.js';
 import {galacticLog,restoreGalactic} from '../src/galactic-log.js';
 import {reservedLandings} from '../src/fleet-log.js';
 import {transact} from '../src/career.js';
@@ -48,4 +49,92 @@ test('restore rejects drift, a failed write preserves the deployed packet and ti
   const entry=await log.commit(ticket,a);
   expect(await log.commit(ticket,a)).toEqual(entry);
   expect((await restoreGalactic(data)).player.command.roster[0].order).toBeNull();
+});
+
+async function rendezvousPilot(){
+  const h=await pilot(await checkpoint(398)),{p,send}=h;
+  expect(p().station).toBe(east);
+  const original=p().vessel;
+  await send({type:'buyShip',id:'pathfinder'});
+  const serial=p().vessel;
+  await send({type:'switch',id:original});
+  await send({type:'commission'});
+  await send({type:'hire',captain:'lina'});
+  await send({type:'assign',serial,captain:'lina'});
+  return {...h,serial};
+}
+test('queued rendezvous retains dispatch port across travel, restore and refuelling',async()=>{
+  const {log,p,send,flyTo,serial}=await rendezvousPilot();
+  await send({type:'provision',serial,amount:250});
+  await send(duty(serial,'meet'));
+  expect(p().command.roster[0].order.phase).toBe('queued');
+  await flyTo(west);
+  expect(p().station).toBe(west);
+  const resumed=await pilot(log.raw);
+  await resumed.send({type:'bunker',serial});
+  const order=resumed.p().command.roster[0].order;
+  expect(order.phase).toBe('deployed');
+  expect(order.to).toBe(east);
+  expect(order.from).toBe(east);
+  expect(p().command.roster[0].order.to).toBe(east);
+  await resumed.flyTo(east,'turn');
+  expect(resumed.p().station).toBe(west);
+  expect(resumed.p().command.roster[0].order).toBeNull();
+  expect(resumed.p().hangar.find(s=>s.vessel===serial).station).toBe(east);
+  expect(resumed.p().command.recent[0].result).toBe('missed rendezvous');
+  expect((await restoreGalactic(resumed.log.raw)).player).toEqual(resumed.p());
+});
+
+test('queued rendezvous retains destination when wages are funded after travel',async()=>{
+  const {p,send,flyTo,serial}=await rendezvousPilot();
+  await send({type:'provision',serial,amount:24});
+  await send({type:'bunker',serial});
+  await send(duty(serial,'meet'));
+  const roster=()=>p().command.roster[0];
+  expect(roster().order.phase).toBe('queued');
+  expect(roster().order.to).toBe(east);
+  expect(roster().fuel).toBe(4);
+  await flyTo(west);
+  expect(p().station).toBe(west);
+  expect(roster().order.to).toBe(east);
+  await send({type:'provision',serial,amount:17});
+  expect(roster().order.phase).toBe('deployed');
+  expect(roster().order.to).toBe(east);
+  expect(roster().fuel).toBe(3);
+  await send({type:'recall',serial});
+  await send({type:'provision',serial,amount:17});
+  await send(duty(serial,'meet'));
+  expect(roster().order.to).toBe(west);
+});
+
+test('Enterprise deposits retry queued freight and reserve the lot exactly once',async()=>{
+  const {log,p,send,serial}=await rendezvousPilot();
+  const shop='workshop/'+east;
+  const roster=()=>p().command.roster[0];
+  const stock=()=>p().enterprise.facilities[shop].stock.truss??0;
+  await send({type:'provision',serial,amount:250});
+  await send({type:'bunker',serial});
+  await send({type:'drawEnterprise',amount:p().enterprise.funds});
+  const initial=stock(),cash=roster().balance;
+  await send(duty(serial,'sale',shop,'truss',1));
+  expect(roster().order.phase).toBe('queued');
+  expect(roster().order.reason).toBe('Add operating funds for freight and any purchases.');
+  expect(p().enterprise.agreement).toBeNull();
+  await send({type:'fundEnterprise',amount:1});
+  expect(roster().order.phase).toBe('queued');
+  expect(stock()).toBe(initial);
+  expect(roster().fuel).toBe(4);
+  await send({type:'fundEnterprise',amount:99});
+  expect(roster().order.phase).toBe('reserved');
+  const agreement=p().enterprise.agreement;
+  expect(agreement.operator).toBe(serial);
+  expect(stock()).toBe(initial-1);
+  expect(roster().fuel).toBe(3);
+  expect(roster().balance).toBe(cash-17);
+  await send({type:'fundEnterprise',amount:100});
+  expect(p().enterprise.agreement).toEqual(agreement);
+  expect(stock()).toBe(initial-1);
+  expect(roster().fuel).toBe(3);
+  expect(roster().balance).toBe(cash-17);
+  expect((await restoreGalactic(log.raw)).player).toEqual(p());
 });
