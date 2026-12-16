@@ -561,7 +561,7 @@ export function transact(player, action, actor=player.enterprise?.owner??'previe
     }
     if(draft.merchant&&action.type==='jumpCharter')draft.merchant.jumpRev=player.rev+1;
     if(!campaign&&draft.sovereignty)observeCampaign(player,draft,action);
-    if(draft.enterprise)enterpriseAdvance(player,draft,check);
+    if(draft.enterprise)enterpriseAdvance(player,draft,check,action);
     draft.rev++;
     if(draft.enterprise)checkEnterprise(draft,check,actor);
     if(fleet){

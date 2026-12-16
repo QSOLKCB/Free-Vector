@@ -71,6 +71,11 @@ def edition(source):
         return ARCHIVE
     if source["zipSha256"] == FREE_VECTOR["zipSha256"]:
         return GENERATION_I
+    for receipt in (ROOT/'qualification').glob('*/audit.json'):
+        if json.loads(receipt.read_bytes())['zipSha256'] == source['zipSha256']:
+            label = 'FV-' + receipt.parent.name
+            return Edition(('FV-010', label), FREE_VECTOR,
+                           {k: v.replace("FV-009", label) for k, v in ARCHIVED_REPORTS.items()})
     return MERCHANT if source["zipSha256"] in (BASELINE["zipSha256"], MERCHANT_PREFLIGHT) else RELEASE
 
 

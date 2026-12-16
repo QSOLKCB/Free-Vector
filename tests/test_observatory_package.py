@@ -24,7 +24,16 @@ class PackageObservatory(unittest.TestCase):
         self.assertEqual(historical_runtime(), MEASURED['runtimeSource'])
         from qualify_merchant import merchant_runtime
         self.assertEqual(merchant_runtime(), read(FOLDER.parent/'fv-011','audit')['runtimeSource'])
-        self.assertEqual(runtime(), read(FOLDER.parent/'fv-012','audit')['runtimeSource'])
+        from hashlib import sha256
+        from observatory_contract import ROOT, sha
+        old = FOLDER.parent/'fv-012'
+        files = {'src/'+k:v for k,v in read(old,'qualification')['modules'].items()}
+        files['index.html'] = '34b56499cf22d3f495864c2c7a4a8564f6ea62a1cf7d7f0c6a3f62db595f9385'
+        files['style.css'] = 'b64ad547449627ab45140c4c1a55188fc032d3e5ddc769ab431a72eab6494f1c'
+        files.update({p.relative_to(ROOT).as_posix():sha(p) for p in ROOT.glob('vendor/three/*.js')})
+        digest = sha256(''.join(f'{files[k]}  {k}\n' for k in sorted(files)).encode()).hexdigest()
+        self.assertEqual(digest, read(old,'audit')['runtimeSource'])
+        self.assertEqual(runtime(), read(sorted((ROOT/'qualification').iterdir())[-1],'audit')['runtimeSource'])
         original = FOLDER/'performance'
         check_measurements(original)
         with TemporaryDirectory() as tmp:

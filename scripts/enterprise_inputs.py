@@ -7,7 +7,7 @@ SHARED_MODULES = {
 }
 ENTERPRISE_MODULES = SHARED_MODULES | {
     'career-desk.js', 'career.js', 'fleet-log.js', 'galactic-log.js', 'hud.js',
-    'merchant-desk.js', 'merchant.js', 'observatory-ui.js', 'port-ui.js', 'view.js',
+    'merchant-view.js', 'merchant-traffic.js', 'merchant-desk.js', 'merchant.js', 'observatory-ui.js', 'port-ui.js', 'view.js',
 }
 ENTERPRISE_TOOLS = {
     'generation_history.py', 'observatory.py', 'observatory_contract.py',

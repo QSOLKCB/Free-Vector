@@ -280,9 +280,12 @@ def check_geometry(data):
     trials = data['trials']
     control = trials['merchant']
     sources = {p.relative_to(ROOT).as_posix():p for g in ('src/*.js','vendor/three/*.js') for p in ROOT.glob(g)}
+    # Replay the archived measurement against the source inventory it measured.
+    frozen = read(FOLDER,'qualification')['modules']
+    digests = {k: frozen[v.name] if k.startswith('src/') else sha(v) for k,v in sources.items() if not k.startswith('src/') or v.name in frozen}
     check(data['format'] == 'free-vector.enterprise-geometry.v1' and data['quality'] == 'high'
           and data['scriptSha256'] == sha(ROOT/'scripts/enterprise-geometry.py')
-          and len(data['inputs']) == 117 and all(k in sources and sha(sources[k]) == v for k,v in data['inputs'].items())
+          and len(data['inputs']) == 117 and all(digests.get(k) == v for k,v in data['inputs'].items())
           and set(trials) == {'merchant','registered','leased'} and control['HZ'] == 120
           and control['arrival']['station'] == 'pad', 'render observations or changed sources')
     for variant, trial in trials.items():

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // One economic departure, one analytic path. Never register a projection
 // as an ambient service, collision object, combat target or salvage source.
+import {convoyCover} from './admiral.js';
 import {directedLane,networkChart} from './orbital-layout.js';
 
 const HZ=120,MAX_STEP=800/HZ;
@@ -89,7 +90,7 @@ export function merchantTraffic(g){
     const lane=directedLane(g.network,s.from,s.to);
     if(!lane)continue;
     const watch=onWatch(g,s.id);
-    const protectedRun=watch&&g.career.guard?.shipment===s.id&&!!g.career.guard.exit;
+    const protectedRun=!!convoyCover(g.captain,s)||watch&&g.career.guard?.shipment===s.id&&!!g.career.guard.exit;
     const lost=s.threat&&g.tick>=BREAK&&!protectedRun;
     const pos=track(lane,lost?BREAK:g.tick);
     if(distance(g.pos,pos)>SCOPE)continue;
@@ -99,6 +100,29 @@ export function merchantTraffic(g){
     const destination=g.network.stations.find(port=>port.id===s.to).name;
     rows.push({...s,watch,protectedRun,pos,vel,phase,destination,axis:lane.normal[0],
       remaining:Math.max(0,BREAK-g.tick),age:lost?g.tick-BREAK:0});
+  }
+  return rows;
+}
+
+// At most four auxiliary silhouettes. A wing follows the local flight and
+// patrols use the same directed chord as the packet they can accompany.
+export function wingTraffic(g){
+  const roster=g.captain?.command?.roster;
+  if(!roster||!g.network||g.pos[1]<16000)return [];
+  const rows=[];
+  for(const r of roster){
+    const a=r.order;
+    if(a?.phase!=='deployed'||a.facility)continue;
+    const origin=g.network.stations.find(s=>s.id===a.from);
+    if(!origin)continue;
+    const other=g.network.stations.find(s=>s.id!==a.from);
+    const lane=other&&directedLane(g.network,a.from,other.id);
+    if(!lane)continue;
+    const escort=a.duty==='escort',patrol=a.duty==='patrol';
+    const wing=a.duty==='form'&&a.from===g.captain.station;
+    const centre=wing?g.pos:track(lane,escort||patrol||a.from!==a.to?g.tick:0);
+    const pos=add(centre,[0,48+rows.length*44,wing?92:142]);
+    if(distance(g.pos,pos)<=SCOPE)rows.push({pos,serial:r.serial,heavy:r.crew>1});
   }
   return rows;
 }

@@ -89,6 +89,7 @@ export function launchTransport(p,check){
     return;
   }
   const s={...packet(p,a),industrial:1,facility,target,kind,fee,parent:id,booked:a.rev};
+  if(a.operator){s.operator=a.operator;s.carrier=a.operator;}
   post(p,'refunds',fee,null,check,id);
   post(p,'transport',-fee,s.from,check,s.id);
   p.enterprise.agreement=null;

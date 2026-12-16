@@ -58,7 +58,7 @@ function controls(kind){
   };
 }
 
-function fly(player,to,kind){
+export function fly(player,to,kind){
   const options={to,ascension:true,density:'peaceful',deposit:kind==='mine'?siteId:null};
   const game=createGame(player.seed,'career',{...options,player});
   const input=controls(kind),trace=hash(),events=[],track=[];
@@ -301,8 +301,8 @@ async function voyage(){
 
 // The owner can begin at the mining return or the escort choice without
 // importing a private save. Rebuild the prefix and verify every ticket.
-async function checkpoint(rev){
-  assert([386,392,399,400,403].includes(rev),'Choose revision 386, 392, 399, 400 or 403.');
+export async function checkpoint(rev){
+  assert([398,386,392,399,400,403].includes(rev),'Choose revision 386, 392, 399, 400 or 403.');
   const route=JSON.parse(readFileSync(new URL('../evidence/fv-012/enterprise-voyage.json',import.meta.url),'utf8'));
   const log=await open(start);
   assert.equal(sha(log.raw),route.openingSha256);
@@ -315,10 +315,12 @@ async function checkpoint(rev){
   throw Error('Missing review checkpoint');
 }
 
+if(import.meta.main){
 const args=process.argv.slice(2);
 if(!args.length)console.log(JSON.stringify(await voyage()));
 else if(args.length===2&&args[0]==='--checkpoint')await Bun.write(Bun.stdout,await checkpoint(Number(args[1])));
 else{
   assert.deepEqual(args,['--pilot']);
   await Bun.write(Bun.stdout,(await open(start)).raw);
+}
 }

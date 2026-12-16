@@ -16,7 +16,7 @@ from zipfile import BadZipFile, ZipFile
 from package_offline import PREFIX, ROOT, instructions, manifest, sha, verify_archive
 from verify_vendor import LOCK_HASH, verify as verify_vendor
 
-VERSION = '1.2.0'
+VERSION = '1.3.0'
 ARCHIVE = f'Free-Vector-v{VERSION}-Offline.zip'
 NOTICES = {
     'LICENSE': 'c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4',
@@ -87,7 +87,7 @@ def inspect_page(page, sources):
     csp = (f"default-src 'none'; script-src 'sha256-{pin}'; style-src 'unsafe-inline'; "
            "img-src data: blob:; media-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'")
     require(parsed.tags == [csp, 'style', 'script'], 'CSP, script digest or style order')
-    require(f'<i>v{VERSION}</i>' in page and 'FV-012' in page, 'incorrect game version')
+    require(f'<i>v{VERSION}</i>' in page and 'FV-013' in page, 'incorrect game version')
     css = (ROOT / 'style.css').read_text(encoding='utf-8')
     require(f'<style>{css}</style>' in page and not re.search(r'@import\b|url\s*\(', css, re.I),
             'unexpected stylesheet')
