@@ -1,5 +1,15 @@
 # Free-Vector · Pilot’s guide
 
+## Choose how much to manage
+
+For free flight or a first contract, skip the enterprise. If you operate properties, **Enterprise → Flight plan** shows where your crews are docked, what is moving and which buildings need attention. Back to flight takes you to the concourse. See the [17-leg owner route](LIVING-FRONTIER.md).
+
+- [Fleet Command](FLEET-COMMAND.md) assigns a captain to a stored hull at your port. A working crew spends its own account.
+- [Development](COLONIST.md) turns a dock truss into a service site. The second shift installs the core.
+- [Regions](SOVEREIGN-FRONTIERS.md) lets you aid recovery or protect a convoy without taking a campaign side.
+
+Use **Export save** for all progress. Pre-charter exports show compatible reader versions. If you joined Regions before Fleet Command, the pre-regions checkpoint can be the last readable version for several earlier games. Store exports separately.
+
 ## Optional industrial career
 
 A first Kestrel can afford the 400 CR field cutter and a 120 CR processing lease at Courier Deck. With the network, Industry and Traders charters open, confirm **Enterprise**. Review shelf space, deposit credits in Accounts and use Warehouse to land your ore. [Run the first batch](INDUSTRIAL-EMPIRE.md) or [try an escorted delivery](INDUSTRIAL-EMPIRE-VOYAGE.md). Leave Enterprise unsigned to keep your earlier career rules.

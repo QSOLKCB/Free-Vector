@@ -28,6 +28,21 @@ def trial(args, report, pw, path):
         panel = page.locator('.ep')
         panel.screenshot(path=args.folder/(args.panel+'.png'))
         before = json.loads(source)['player']
+        if args.panel == 'grand':
+            require(all(s in panel.inner_text() for s in ['Lina Vale','Oru Penn','Orbital logistics platform']),
+                    'flight plan lost crew or colony')
+            enter(page, '#port-ep-top-up')
+            accept_order(page, 'Confirm')
+            wait(page, f"flightReport().player?.rev==={before['rev']+1} && !document.querySelector('#port').inert")
+            data = export(page)
+            p = json.loads(data)['player']
+            crew = p['command']['roster']
+            require(crew[0] == before['command']['roster'][0] and crew[1]['serial'] == 'capital:v1/374' and
+                    crew[1]['fuel'] == 4 and before['command']['roster'][1]['fuel'] == 2 and
+                    p['enterprise']['funds'] == before['enterprise']['funds']-12 and
+                    p['enterprise']['facilities']['warehouse/cinderEast']['site']['condition'] == 90 and
+                    p['regional'] == before['regional'] and
+                    p['jump'] == before['jump'], 'integrated service changed unrelated accounts')
         if args.panel == 'region':
             require('Rivet Mutual' in panel.inner_text(), 'no registered issuer')
             enter(page, '#port-ep-region-take-0')

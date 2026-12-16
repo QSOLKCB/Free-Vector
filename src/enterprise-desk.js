@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {itinerary} from './frontier-desk.js';
 import {regionDesk} from './region-desk.js';
 import {developmentDesk} from './colony-desk.js';
 import {commandDesk} from './admiral-desk.js';
@@ -51,9 +52,11 @@ const style=`<style>
 .ep :is(.pd-grid,.pd-row>*,.pd-card,.pd-call,select){min-width:0;overflow-wrap:anywhere}
 .ep .pd-card{gap:10px}
 .ep .pd-row{gap:8px}
-.ep .ep-nav{display:flex;gap:6px;flex-wrap:wrap}
+.ep :is(button,select,summary):focus-visible{outline:3px solid #8ef1d7;outline-offset:3px}
+.ep .ep-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 #port .ep button{white-space:normal;height:auto;padding:6px 10px}
-#port .ep .ep-nav button{flex:1 0 auto}
+#port .ep .ep-nav button{min-width:0;overflow-wrap:anywhere;min-height:38px}
+@media(max-width:900px){.ep .ep-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #port .ep button[aria-pressed="true"]{background:#573822;color:var(--warm);border-color:var(--warm)}
 #port .ep strong{font-size:1.1em}
 #port .ep .pd-sun{color:var(--warm)}
@@ -130,12 +133,12 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
       <b class="pd-label">Optional charter · Independent Pilot</b>
       <strong>The Industrial Empire</strong>
       <p>Turn four iron lots into two steel and a dock truss. Store the cargo, pay a works crew and ship the finished component to a funded buyer.</p>
-      <p>Start small with a lease. Owning a facility pays nothing on its own. Work stops when you close the game.</p>
+      <p>Start small with a lease. Owning a facility pays nothing on its own. Fleet Command, Development and Regions are optional. Start with Flight plan after registering.</p>
     </div><div class="pd-card">
       <b class="pd-label">Enterprise register · Free</b>
       ${!p.industry?(tabs.industry?link('industry','Sign the Industry charter →','industry'):'<p>Sign the Industry charter at a surface market or orbital trading port in a regular ship.</p>'):'<p>✓ Industrial charter</p>'}
       ${!p.merchant?link('traders','Join the Merchant Network →','merchant'):'<p>✓ Merchant Network</p>'}
-      <p>Logbook can export your exact pre-enterprise pilot for v1.1.0. Later orders require v1.2.0.</p>
+      <p>Logbook can export your exact pre-enterprise pilot for v1.1.0. Keep a full save for newer charters.</p>
       ${order('join','Open enterprise',{type:'enterpriseCharter'},'Add a permanent operating account to this pilot for free. You choose whether to buy property or start production.',true)}
     </div></section>`;
 
@@ -150,7 +153,8 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
   }
   const f=e.facilities[prefs.epFacility]??all.find(row=>row.station===here)??all[0];
   const account=statement(p);
-  const pages={overview:['Overview',overview],dealer:['Properties',dealer],stock:['Warehouse',stock],
+  const pages={grand:['Flight plan',()=>itinerary({p,all,place,pageButton,order,link,tabs})],
+    overview:['Overview',overview],dealer:['Properties',dealer],stock:['Warehouse',stock],
     work:['Production',work],shipping:['Freight',shipping],accounts:['Accounts',accounts],
     region:['Regions',()=>regionDesk({p,order})],
     development:['Development',()=>developmentDesk({p,f,all,route,field,choose,order,place,lots})],
@@ -435,13 +439,13 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
       <div class="pd-row">${metric('Operating balance',money(account.funds))}${metric('In escrow',money(account.escrow))}</div>
       <div class="pd-row">${metric('Running costs',money(account.expenses))}${metric('Operating result',money(account.operatingResult))}</div>
       <div class="pd-row">${metric('All costs',money(account.costs))}${metric('Net after asset trades',money(account.profit))}</div>
-      <p>Warehouse estimate · ${money(account.inventory)} at catalogue prices. Revenue includes settled deliveries and sales only.</p>
+      <p>Warehouse estimate · ${money(account.inventory)} at catalogue prices. Revenue includes settled deliveries, regional premiums and sales.</p>
       ${field('epAmount','Transfer credits',amounts,amount,money)}
       ${order('fund','Deposit '+money(amount),{type:'fundEnterprise',amount},'Transfer personal credits to operations. Waiting jobs may start immediately.')}
       ${order('draw','Withdraw '+money(amount),{type:'drawEnterprise',amount},'Transfer unreserved funds back to the pilot. Pending work may wait for funds.')}
     </div><div class="pd-card">
       <b class="pd-label">Cumulative cash movements</b>
-      <p>Property costs and resale use personal credits. All other operations use enterprise funds.</p>
+      <p>Property costs and resale use personal credits. Recruitment and vessel deposits also use personal credits. Wages come from vessel accounts.</p>
       <div class="ep-list">${Object.entries(e.accounts).filter(([,value])=>value).map(([key,value])=>`<div class="pd-row">
         <span>${title(key)}</span><strong class="${value<0?'pd-sun':'pd-ice'}">${money(value)}</strong></div>`).join('')||'<p>No cash movements yet.</p>'}</div>
     </div></div>
@@ -453,9 +457,9 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
       </div></div>
     <div class="pd-card">
       <b class="pd-label">Logbook recovery</b>
-      <p>Release all pending jobs and cargo in one receipt. Cancel merchant assignments first. Unfinished public orders placed since activation return inputs to their original bins. Paid processing and departed freight fees stay paid.</p>
+      <p>Release all jobs, cargo and tender deposits in one receipt. Crew stand down and return spare cash. Unfinished construction returns its reserved part. Cancel merchant assignments first. Unfinished public orders placed since activation return inputs to their original bins. Paid processing and departed freight fees stay paid.</p>
       ${order('release',p.command?'Recall fleet and close schedules':'Close all schedules and recall freight',{type:'releaseEnterprise'},
-        'Close private orders and unfinished new public batches. Reclaim public inputs at their original works. Return private inputs and reserved cargo to their sources. Paid fees remain spent.')}
+        'Close private orders and unfinished new public batches. Reclaim public inputs at their original works. Return private inputs and reserved cargo to their sources. Stand down crews, cancel construction and return tender deposits. Paid fees remain spent.')}
     </div>`;
   }
 }

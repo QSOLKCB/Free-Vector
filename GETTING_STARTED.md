@@ -1,8 +1,8 @@
-# Free-Vector v1.2.0 · First flight
+# Free-Vector v2.0.0 · First flight
 
 ## Take off offline
 
-Extract **Free-Vector-v1.2.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
+Extract **Free-Vector-v2.0.0-Offline.zip** and open **Free-Vector/index.html** in a desktop browser with WebGL 2 and graphics acceleration. The ZIP includes the renderer, art and sound. You can disconnect before opening the file.
 
 ## Get airborne
 
@@ -12,6 +12,10 @@ Extract **Free-Vector-v1.2.0-Offline.zip** and open **Free-Vector/index.html** i
 4. For a persistent career choose **Independent Pilot**. Buy a unit of Machine Parts at Courier Deck, keep four spaces free and take Priority freight. Try Peaceful, launch and hold **W** straight through Meridian’s ring. Dock to bank the contract and sell your own unit at Market.
 
 **Save early.** Port transactions and successful docking write the log. A departure, waypoint or jump alone leaves the previous berth as your recovery point. Export through **Logbook** before moving the game or changing browsers. [The pilot’s guide](docs/PLAYER-GUIDE.md) covers upgrades, surveying, mining, transit and recovery. The [release checklist](docs/FINAL-QUALIFICATION.md) covers review and workstation tests.
+
+## Try a longer career
+
+The [Living Frontier guide](docs/LIVING-FRONTIER.md) links logistics, fleet, development and regional services. Use **Enterprise → Flight plan** to revisit an existing operation or choose a short flight from the main menu.
 
 ## Open a small works
 
@@ -186,7 +190,7 @@ Open [diagnostics](http://127.0.0.1:8000/?stats=1) for live measurements or the 
 
 ## Verify and build
 
-For the complete candidate regression in a fresh full checkout, run `bash scripts/enterprise-regression.sh` once. It writes the archive, detached receipts, reproduction and logs into a new dist/enterprise-review directory. For browser checks use the commands below or [repeat the keyboard escort](docs/INDUSTRIAL-EMPIRE-VOYAGE.md#repeat-the-keyboard-trial-in-the-offline-game). To check the downloaded review independently, run `uv run --no-project python scripts/review_enterprise.py verify FV-012-Review.zip "$REVIEW_SHA256"` with the separately supplied review digest. See the [checkpoints](docs/INDUSTRIAL-EMPIRE-CHECKPOINTS.md) for prior observations.
+Use a clean full checkout. The [current candidate checks](docs/GENERATION-II-QUALIFICATION.md) rebuild the archive and replay the four new voyages. The full historical Industrial Empire runner remains available at its original revision via `bash scripts/replay-foundation.sh "$PWD/dist/foundation"`.
 
 Use Bun 1.4.5 on Linux x64 for the reference replay and build. Python 3.11+ can also run the utilities directly. Run the commands from the repository root.
 
@@ -195,14 +199,14 @@ bun test
 uv run --no-project python scripts/verify_vendor.py
 uv run --no-project python -m unittest discover -s tests -p 'test_*.py'
 uv run --no-project python scripts/package_offline.py
-ZIP=dist/Free-Vector-v1.2.0-Offline.zip
+ZIP=dist/Free-Vector-v2.0.0-Offline.zip
 uv run --no-project python scripts/package_offline.py --verify "$ZIP"
 uv run --no-project python scripts/package_offline.py --output dist/rebuilt
-cmp "$ZIP" dist/rebuilt/Free-Vector-v1.2.0-Offline.zip
-(cd dist && sha256sum -c Free-Vector-v1.2.0-Offline.zip.sha256)
-(cd dist && sha256sum -c ../evidence/fv-012/Free-Vector-v1.2.0-Offline.zip.sha256)
+cmp "$ZIP" dist/rebuilt/Free-Vector-v2.0.0-Offline.zip
+(cd dist && sha256sum -c Free-Vector-v2.0.0-Offline.zip.sha256)
+(cd dist && sha256sum -c ../qualification/020/Free-Vector-v2.0.0-Offline.zip.sha256)
 uv run --no-project python scripts/generation_history.py | cmp - evidence/fv-010/history.json
-uv run --no-project python scripts/release_audit.py "$ZIP" | cmp - evidence/fv-012/audit.json
+uv run --no-project python scripts/release_audit.py "$ZIP" | cmp - qualification/020/audit.json
 for study in registry production transport voyage; do
   bun "scripts/enterprise-$study.js" | cmp - "evidence/fv-012/enterprise-$study.json"
 done
@@ -214,8 +218,7 @@ bun scripts/grand-voyage.js --check evidence/fv-010/grand-voyage
 bun scripts/spectacle-traces.js > dist/spectacle-traces.json
 bun scripts/observatory-replay.js | cmp - evidence/fv-009/reference.json
 bun scripts/observatory-lifecycles.js | cmp - evidence/fv-009/lifecycles.json
-uv run --no-project python scripts/qualify_enterprise.py "$ZIP" > dist/enterprise-qualification.json
-cmp dist/enterprise-qualification.json evidence/fv-012/qualification.json
+uv run --no-project python -B scripts/qualify_frontier.py "$ZIP" --extended --out dist/review
 bun scripts/sovereign-migration.js > dist/migration.json
 cmp dist/migration.json evidence/fv-007/migration.json
 bun scripts/sovereign-flight-matrix.js > dist/tactical-flight.json
@@ -300,16 +303,15 @@ bun scripts/combat-endurance.js > dist/endurance.json
 bun scripts/observatory.js > dist/observatory.json
 ```
 
-For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v1.2.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
+For a downloaded copy, place the trusted checksum beside the ZIP and run `sha256sum -c Free-Vector-v2.0.0-Offline.zip.sha256` there. After extraction, run `sha256sum -c SHA256SUMS` inside Free-Vector. To compare the reviewed source, archive and recorded evidence, run this additional check on the exact candidate.
 
 ```sh
-uv run --no-project python scripts/qualify_enterprise.py "$ZIP" --reproduce dist/FV-012-Reproduction.json
-uv run --no-project python scripts/verify_evidence.py "$ZIP" --extended --receipt dist/FV-012-Review.json
+uv run --no-project python -B scripts/qualify_frontier.py "$ZIP" --extended --out dist/review
 ```
 
 Keep the [v0.6.2 receipts](evidence/fv-006b/README.md) with their original packages. Only deterministic replay outputs can be compared directly across releases. The fleet CPU timings in `dist/capital-cost.json` are separate from the deterministic report. See [carrier frame and serial checks](docs/CARRIER-OPERATIONS.md#reproduction-and-boundaries) for optional reproduction of the pinned mathematical references.
 
-Compare the commit, tree, archive SHA-256 and evidence digest in both detached receipts. Each requires a clean Git checkout and a fresh output filename. Omit the receipt option for a working copy. The [donor comparison](docs/OFFLINE-GAMES-CONVERGENCE.md) is an optional separate check using two pinned local checkouts. Neither is required to build or play.
+Compare the head, tree, parent and package SHA-256 in the qualification and reproduction records. Run the separate hardware checks on the actual target computer.
 
 ### Compare Free Flight with the accepted source
 
@@ -329,7 +331,7 @@ cmp dist/approved-flight.json evidence/fv-005b/free-flight.json
 Use Bash with a locally installed Chromium. The first run may need internet to cache Python Playwright 1.62.0. The HTTP and legacy audio checks exercise source modules. The Spectacle audio check combines a browser mixer test with the packaged settings, mute and pause controls. Its optional WAV is a local stereo demonstration. The other smoke tests run the extracted game with browser networking disabled and SwiftShader rendering. Use fresh output paths for new measurements.
 
 ```bash
-ZIP=dist/Free-Vector-v1.2.0-Offline.zip
+ZIP=dist/Free-Vector-v2.0.0-Offline.zip
 CHROME="$(command -v chromium || command -v google-chrome || command -v chromium-browser)"
 mkdir -p dist/checks
 pilot=(uv run --no-project --with playwright==1.62.0 python)

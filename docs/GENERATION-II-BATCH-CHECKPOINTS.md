@@ -43,3 +43,23 @@ On the FV-014 parent the opt-in offices now fund their operations from Meridian,
 All 1,000 generated histories reconciled, including 250 cases each of delivery, loss, withdrawal and recall. Each independently compared atlas observation with no observation and restored the journal. Three focused tests passed with 18 assertions, including protection, patrol, standing tamper and interrupted final-slot recovery. All 112 Python tests passed. The first browser trial attempted Logbook before the port had finished saving. The driver now awaits the next revision and active port. The identical game ZIP passed booking and byte-exact export in two Chromium profiles.
 
 Next compare the GitHub tree, run the full suite, package and observer checks, then inspect all hosted jobs. Pending owner and hardware review.
+
+## FV-020 · The Living Frontier
+
+Branch `fv-020/the-living-frontier` from [draft #27](https://github.com/QSOLKCB/Free-Vector/pull/27), `fv-015/sovereign-frontiers` head `5d9545f80d8b725551015353ae00e4eb8a62decc`, tree `a4a644d4123a54433f67cc3bca6e6436c5ac07d5`, ZIP `88cf591549cba79673c6dfd8b6dea232b9854f8f74b0ac2d315c84245cf25cef`. Exact local qualification passed with 778 Bun tests, 449,188 expectations, 112 Python tests, independent reconstruction, two profiles and a separate 1,945-tick keyboard crossing. The source observation pair had identical 1,911-tick trajectories and settlements. The detached accountant now selects repair and payment by event identity and considers shipment rows only where present. Confirmed 1,262 cr base payment and 180 cr separately funded premium. GitHub run 49707122362 pending. Parent change requires requalification.
+
+Next build the integrated voyage from the published Capital Fleet pilot with a fresh outward trade, replay all charter boundaries, compare exact packages in the Observatory and record remaining limits. No further generation or release actions.
+
+### FV-020 A · Grand Voyage and activation matrix
+
+Replayed the exact publicly funded FV-006C revision 377 with a new medical gel purchase at 206 cr and a 404 cr sale, actual orbital extraction, fresh hull serial, two trusses, construction, repair and all four gate crossings. Returned to independent flight at revision 445. All six saved intermediate states and the closing journal reconstruct. The separate study tested 1,000 migrations, 5,000 charter exports and all six activation orders. Next make the correct old reader discoverable for out-of-order charters and integrate the port overview. Cross-check the actual historical readers independently.
+
+### FV-020 B · ports and previous readers
+
+Flight plan now links the existing desks, actual rosters and local service. Fixed an outdated account explanation. The initial trial expected to fuel the first crew. The Pathfinder is at Meridian, so the desk correctly offered the local Shrike. Confirmed the remote refusal in source and corrected the probe to verify a 12 cr payment, two units of fuel, unchanged remote crew and a five-point service cost. Retried in clean profiles. Replaced the lone wrapping tab with two even rows, and show stored stock once properties exist. All 19 focused assertions passed. Cross-loaded revisions 378, 379, 402, 415, 432 and 444 using the original six reader checkouts. Each of the five earlier readers refused the next incompatible epoch. FV-014 run 49704843821 finished 20/20. Next finish the release documentation, repeat every check on the final tree and run the paired Observatory.
+
+### FV-020 C · candidate preparation
+
+The integrated Flight plan passed the packaged service and new-profile export checks. Archive SHA-256 `99d8f35b5835346a9ff49ff730ebeff97b31f0253e079cae64ebff84626e27cb`. The extended compatibility matrix still reproduces its pinned result. The preflight Python suite passed 112/112. Added the packaged integrated service to hosted Flight checks. Updated onboarding, owner instructions, release notes, roadmap and audits. No change to evidence or the 120 Hz flight model.
+
+Next confirm head, parent and tree on GitHub. Rebuild in two clean checkouts, compare the original readers, exercise the packaged pilot and measure the exact FV-010 and FV-020 archives. Keep the detached review, hosted jobs and final handover with this record. A candidate cannot carry its own future commit hash. No merge, tag, deployment, owner acceptance or Generation III work.

@@ -12,7 +12,7 @@ from zipfile import ZipFile
 from release_audit import ROOT, ARCHIVE, VERSION, audit
 
 SERIES = {'1.3.0': ('013','command'), '1.4.0': ('014','colony'),
-          '1.5.0': ('015','region'), '2.0.0': ('020','grand')}
+          '1.5.0': ('015','region'), '2.0.0': ('020','frontier')}
 BASE = '93c2b8939e3be42958e03889e1b2180c3753c623'
 
 
