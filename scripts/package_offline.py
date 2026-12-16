@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE INDUSTRIAL EMPIRE   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   THE FLEET ADMIRAL   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. All game content runs locally.
@@ -93,6 +93,9 @@ Production. A paid shift advances industry only. Closing the game earns
 nothing. Follow orbital consignments in Freight until the buyer settles.
 Use Logbook > Export pre-enterprise to recover the earlier checkpoint.
 Enterprise progress requires v1.2.0.
+Fleet Command (v1.3.0) is under Enterprise. Buy another ship, assign
+a captain, deposit credits and refuel. Check the day and the lane
+before issuing freight orders. Logbook can export the earlier pilot.
 
 KEEP YOUR CAPTAIN
 Confirmed port orders save locally. Dock to save flight progress.

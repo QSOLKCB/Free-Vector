@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
+import {admiralFields,admiralOrder,admiralAdvance,checkAdmiral} from './admiral.js';
 import {registryFields,registryOrder,checkRegistry} from './enterprise-registry.js';
 import {productionFields,productionOrder,productionAdvance,checkProduction,releaseWork} from './enterprise-production.js';
 
 import {transportFields,transportOrder,checkTransport,releaseTransport,hasTransport} from './enterprise-transport.js';
 
-export const enterpriseFields=Object.freeze({...registryFields,...productionFields,...transportFields,releaseEnterprise:[]});
+export const enterpriseFields=Object.freeze({...admiralFields,...registryFields,...productionFields,...transportFields,releaseEnterprise:[]});
 export function enterpriseOrder(p,a,check,actor){
   check(a.type==='enterpriseCharter'||p.enterprise?.owner===actor,'Register your enterprise first.');
+  if(Object.hasOwn(admiralFields,a.type))return admiralOrder(p,a,check);
   if(a.type==='releaseEnterprise'){
     check(enterpriseReserve(p),'No outstanding industrial operations.');
     const jobs=releaseWork(p,check);
@@ -22,15 +24,17 @@ export function enterpriseOrder(p,a,check,actor){
   if(Object.hasOwn(productionFields,a.type))return productionOrder(p,a,check);
   return registryOrder(p,a,check,actor);
 }
-export function enterpriseAdvance(before,p,check){
+export function enterpriseAdvance(before,p,check,action){
+  admiralAdvance(before,p,action,check);
   productionAdvance(p,check,p.industry.day>before.industry.day);
 }
 export function checkEnterprise(p,check,actor){
+  checkAdmiral(p,check);
   checkRegistry(p,check,actor);
   checkProduction(p,check);
   checkTransport(p,check);
 }
 export function enterpriseReserve(p){
-  return Number(!!p.enterprise&&(hasTransport(p)||p.industry.jobs.some(j=>j.protected&&j.ready>p.industry.day)||
+  return Number(!!p.enterprise&&(!!p.command?.roster.length||hasTransport(p)||p.industry.jobs.some(j=>j.protected&&j.ready>p.industry.day)||
     Object.values(p.enterprise.facilities).some(f=>f.queue.length>0)));
 }

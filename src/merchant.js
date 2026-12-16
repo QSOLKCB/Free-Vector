@@ -8,6 +8,7 @@ import {fitStats} from './fleet.js';
 import {MATERIALS,industryDesk} from './industry.js';
 import {verifyGuard} from './merchant-traffic.js';
 import {merchantCarrier,MAX_RECEIPTS,packet,record} from './merchant-packet.js';
+import {convoyCover} from './admiral.js';
 import {launchTransport,settleTransport} from './enterprise-transport.js';
 export {merchantCarrier};
 
@@ -262,7 +263,7 @@ export function merchantAdvance(before,p,a,check){
   let note='';
   for(const s of m.transit){
     check(s.due===p.day,'Shipment outside its arrival window.');
-    const lost=s.threat&&!(guarded&&job.shipment===s.id);
+    const lost=s.threat&&!convoyCover(before,s)&&!(guarded&&job.shipment===s.id);
     if(s.industrial)settleTransport(p,s,lost,check);
     else settle(p,s,lost);
     if(a.type==='flight'&&before.station===s.from)
@@ -307,7 +308,7 @@ export function checkMerchant(p,check){
       src&&src.partner===s.to&&s.good===NETWORK_PORTS[s.to].importGood&&s.value===COMMODITIES[s.good].price*s.qty;
     check(src&&src.partner===s.to&&goods&&count(s.rev)&&s.rev<=p.rev&&
       s.id===['merchant:v1',p.seed,s.rev,s.from,s.to,s.good].join('/')&&
-      s.carrier===merchantCarrier(p,s)&&count(s.qty)&&s.qty>0&&s.qty<=2&&
+      (s.operator?s.industrial&&s.carrier===s.operator:s.carrier===merchantCarrier(p,s))&&count(s.qty)&&s.qty>0&&s.qty<=2&&
       (s.custody==='transit'?s.due===p.day+1&&t.includes(s):s.custody==='salvage'&&s.due===null&&c.includes(s)),
       'Invalid merchant custody.');
   }

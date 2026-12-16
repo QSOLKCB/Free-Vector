@@ -46,6 +46,12 @@ async function replayThrough(saved,end){
   }
   return log;
 }
+export async function beforeCharter(log,key,type){
+  const epoch=log.player[key];
+  if(!epoch)return null;
+  if(epoch.through!==log.entries.findIndex(e=>e.action.type===type))invalid();
+  return JSON.stringify(await replayThrough(log,epoch.through));
+}
 export async function preEnterpriseJournal(log){
   const e=log.player.enterprise;
   if(!e)return null;

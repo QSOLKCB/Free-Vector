@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import {capitalPort,activeCapital} from './capital-ledger.js';
-import { MAX_BYTES, galacticLog, SLOT, sourceJournal, generationOneJournal, preEnterpriseJournal } from './galactic-log.js';
+import { MAX_BYTES, galacticLog, SLOT, sourceJournal, generationOneJournal, beforeCharter, preEnterpriseJournal } from './galactic-log.js';
 import { SLOT as FLEET } from './fleet-log.js';
 import { SLOT as PREVIOUS } from './pilot-log.js';
 import { showPort } from './port-ui.js';
@@ -164,6 +164,8 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       original:log.snapshot.expansion?()=>download(true):null,
       generationOne:player.merchant?()=>change(()=>generationOneJournal(log.snapshot),
         raw=>exportFile('Generation-I',raw,player,player.merchant.through),report):null,
+      preCommand:player.command?()=>change(()=>beforeCharter(log.snapshot,'command','commission'),
+        raw=>exportFile('Pre-Command',raw,player,player.command.through),report):null,
       preEnterprise:player.enterprise?()=>change(()=>preEnterpriseJournal(log.snapshot),
         raw=>exportFile('Pre-Enterprise',raw,player,player.enterprise.through),report):null,
       perform(action,next,destination){

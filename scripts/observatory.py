@@ -172,8 +172,9 @@ def verify(folder, zipfile, digest=None, *, pinned=None, historical=False):
 def watch(folder, run, options, index):
     job = run["jobs"][index]
     output = folder / result_path(index)
-    reference = job["build"] == RELEASE.builds[0]
-    digest = (BASELINE if reference else run["source"])["zipSha256"]
+    protocol = edition(run["source"])
+    reference = job["build"] == protocol.builds[0]
+    digest = (protocol.reference if reference else run["source"])["zipSha256"]
     path = options.baseline if reference else options.zip
     require(sha(path) == digest and sha(options.chromium) == run["host"]["executableSha256"],
             "Browser or archive changed during trial sequence")
@@ -220,14 +221,15 @@ def watch(folder, run, options, index):
 
 
 def start(options):
-    jobs = schedule(options)
+    protocol = edition({"zipSha256": sha(options.zip)})
+    jobs = schedule(options, protocol)
     host = host_identity(options)
     check_host(host)
     for job in jobs:
-        check_job(job, host)
-    if any(job["build"] == RELEASE.builds[0] for job in jobs):
-        require(options.baseline and verify_archive(options.baseline) == BASELINE["zipSha256"],
-                "Provide exact FV-011 offline archive and sidecar with --baseline")
+        check_job(job, host, protocol)
+    if any(job["build"] == protocol.builds[0] for job in jobs):
+        require(options.baseline and verify_archive(options.baseline) == protocol.reference["zipSha256"],
+                "Provide exact reference offline archive and sidecar with --baseline")
     run = dict(schema=SCHEMA, source=source(options.zip, options.development), host=host,
                jobs=jobs, complete=False, started=datetime.now(timezone.utc).isoformat())
     folder = options.out

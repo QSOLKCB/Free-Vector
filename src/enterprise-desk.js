@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {commandDesk} from './admiral-desk.js';
 // A projection of one journal revision. Every priced order is checked again
 // against the same ticket when the player confirms it in career-desk.
 import {transact,cargoFree} from './career.js';
@@ -148,7 +149,8 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
   const f=e.facilities[prefs.epFacility]??all.find(row=>row.station===here)??all[0];
   const account=statement(p);
   const pages={overview:['Overview',overview],dealer:['Properties',dealer],stock:['Warehouse',stock],
-    work:['Production',work],shipping:['Freight',shipping],accounts:['Accounts',accounts]};
+    work:['Production',work],shipping:['Freight',shipping],accounts:['Accounts',accounts],
+    command:['Fleet Command',()=>commandDesk({p,field,choose,order,metric,all,lot,place})]};
   const page=Object.hasOwn(pages,prefs.epPage)?prefs.epPage:all.length?'overview':'dealer';
   const pageButton=(id,name,target,current)=>btn(id,name,()=>{prefs.epPage=target;selectTab('enterprise',to);},'','',current);
   const choose=(key,ids,fallback=ids[0])=>ids.includes(prefs[key])?prefs[key]:fallback;
@@ -448,7 +450,7 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
     <div class="pd-card">
       <b class="pd-label">Logbook recovery</b>
       <p>Release all pending jobs and cargo in one receipt. Cancel merchant assignments first. Unfinished public orders placed since activation return inputs to their original bins. Paid processing and departed freight fees stay paid.</p>
-      ${order('release','Close all schedules and recall freight',{type:'releaseEnterprise'},
+      ${order('release',p.command?'Recall fleet and close schedules':'Close all schedules and recall freight',{type:'releaseEnterprise'},
         'Close private orders and unfinished new public batches. Reclaim public inputs at their original works. Return private inputs and reserved cargo to their sources. Paid fees remain spent.')}
     </div>`;
   }
