@@ -164,6 +164,8 @@ export function createDesk(root,{setScreen,home,launch,launchBattle,launchJump,l
       original:log.snapshot.expansion?()=>download(true):null,
       generationOne:player.merchant?()=>change(()=>generationOneJournal(log.snapshot),
         raw=>exportFile('Generation-I',raw,player,player.merchant.through),report):null,
+      preDevelopment:player.development?()=>change(()=>beforeCharter(log.snapshot,'development','developmentCharter'),
+        raw=>exportFile('Pre-Development',raw,player,player.development.through),report):null,
       preCommand:player.command?()=>change(()=>beforeCharter(log.snapshot,'command','commission'),
         raw=>exportFile('Pre-Command',raw,player,player.command.through),report):null,
       preEnterprise:player.enterprise?()=>change(()=>preEnterpriseJournal(log.snapshot),

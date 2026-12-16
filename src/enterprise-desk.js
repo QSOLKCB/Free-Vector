@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {developmentDesk} from './colony-desk.js';
 import {commandDesk} from './admiral-desk.js';
 // A projection of one journal revision. Every priced order is checked again
 // against the same ticket when the player confirms it in career-desk.
@@ -150,6 +151,7 @@ export function enterprisePanel({p,prefs,root,to,button,select,selectTab,perform
   const account=statement(p);
   const pages={overview:['Overview',overview],dealer:['Properties',dealer],stock:['Warehouse',stock],
     work:['Production',work],shipping:['Freight',shipping],accounts:['Accounts',accounts],
+    development:['Development',()=>developmentDesk({p,f,all,route,field,choose,order,place,lots})],
     command:['Fleet Command',()=>commandDesk({p,field,choose,order,metric,all,lot,place})]};
   const page=Object.hasOwn(pages,prefs.epPage)?prefs.epPage:all.length?'overview':'dealer';
   const pageButton=(id,name,target,current)=>btn(id,name,()=>{prefs.epPage=target;selectTab('enterprise',to);},'','',current);

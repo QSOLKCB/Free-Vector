@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Enterprise v1 uses the Prospector's material units, recipes and industrial
 // clock. All mutations run on the private career draft before publication.
+import {addedRooms,addedLines,economy} from './colony.js';
 import {MATERIALS,RECIPES,SHIFT_FEE,industrialDay,add,progress} from './industry.js';
 import {catalogue,owned,post} from './enterprise-registry.js';
 
@@ -25,7 +26,7 @@ const facilities=p=>Object.values(p.enterprise.facilities);
 // Keep a shelf for each output AND space for all inputs on abort. Incoming
 // loads and possible cargo returns have space claims but no inventory here.
 export function occupied(f){
-  return total(f.stock)+total(f.inbound)+f.work.reduce((n,w)=>n+total(w.input)+RECIPES[w.good].qty,0);
+  return Number(!!f.site?.work)+total(f.stock)+total(f.inbound)+f.work.reduce((n,w)=>n+total(w.input)+RECIPES[w.good].qty,0);
 }
 export function supports(f,good){
   if(!valid(RECIPES,good))return false;
@@ -34,7 +35,8 @@ export function supports(f,good){
 }
 export function batchCost(f,good){
   const fee=RECIPES[good].fee;
-  return f.modules.includes('efficiency')?Math.ceil(3*fee/4):fee;
+  const rate=(f.modules.includes('efficiency')?3:4)*(economy(f)?4:5);
+  return Math.ceil(fee*rate/20);
 }
 export const serviceCost=f=>2*(100-f.condition);
 
@@ -203,8 +205,8 @@ export function checkProduction(p,check){
     const rooms=f.tenure==='lease'?Math.ceil(lot.storage/2):lot.storage;
     check(f.modules.every(k=>valid(MODULES,k)&&(k==='storage'||lot.capacity>0))&&
       new Set(f.modules).size===f.modules.length&&
-      f.storage===rooms+(f.modules.includes('storage')?12:0)&&
-      f.capacity===lot.capacity+Number(f.modules.includes('capacity')),'Invalid installed modules.');
+      f.storage===rooms+addedRooms(f)+(f.modules.includes('storage')?12:0)&&
+      f.capacity===lot.capacity+addedLines(f)+Number(f.modules.includes('capacity')),'Invalid installed modules.');
     check(range(f.condition,0,100)&&f.condition%WEAR===0&&typeof f.suspended==='boolean'&&
       f.queue.length<=QUEUE_LIMIT&&f.work.length<=f.capacity&&f.work.length*WEAR<=f.condition&&
       occupied(f)<=f.storage,'Facility over capacity or invalid condition.');

@@ -28,6 +28,16 @@ def trial(args, report, pw, path):
         panel = page.locator('.ep')
         panel.screenshot(path=args.folder/(args.panel+'.png'))
         before = json.loads(source)['player']
+        if args.panel == 'development':
+            page.select_option('#port-epFacility','warehouse/cinderEast')
+            require('Orbital logistics platform' in panel.inner_text(), 'missing installation')
+            enter(page, '#port-ep-dev-siteFuel')
+            accept_order(page, 'Confirm')
+            data = export(page)
+            p = json.loads(data)['player']
+            site = p['enterprise']['facilities']['warehouse/cinderEast']['site']
+            require(site['condition'] == 95 and p['command']['roster'][0]['fuel'] == 4
+                    and p['enterprise']['funds'] == before['enterprise']['funds']-12, 'service balance')
         if args.panel == 'command':
             require('deployed' in panel.inner_text() and 'truss' in panel.inner_text().lower(), 'missing carrier')
             enter(page, '#port-ep-fc-recall')
