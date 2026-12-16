@@ -27,3 +27,19 @@ FV-013 clean unmodified suite now passed all 772 tests, 448,983 assertions acros
 ### FV-014 B · candidate preparation
 
 The independent model completed 1,000 canonical restores with 305,000 cr in labour including 250 stops and restarts. The 39-port envelope inspection, six installation examples, docking, interrupted write and final-slot release passed in three tests with 127 assertions. Prevented purchase of heat exchange on a core already providing the same saving. Candidate ZIP and voyage under qualification/014. Next compare the exact GitHub head to the local tree, replay historical suites, restore in two packaged browser profiles and monitor the stacked draft. Hardware, owner and publication decisions remain open.
+
+## FV-015 · Sovereign Frontiers
+
+Branch `fv-015/sovereign-frontiers` from [draft #26](https://github.com/QSOLKCB/Free-Vector/pull/26), `fv-014/the-colonist` head `c37d6c99fe65c6c952ebf7f4383bec207fbed5f0`, tree `4379739ca4ab7d492ab665a5bc0767092492c6b8`, ZIP `e5654ceadde3525a0465c4578d8ec3af028b83f817c5e35c68f7222b5d1cc90e`. All 775 Bun and 112 Python tests passed with 449,140 expectations. Corrected the runner panel from colony to development after a failed browser invocation interrupted the local suite. Rebuilt and restored in two profiles, flew the package and independently reconciled labour, components and service. #26 hosted run 49704843821 in progress. #25 passed 20/20, frozen unchanged, manifest SHA-256 `79c99f6b637d4e3a3b6f5cb8342cddedfc84af9a250e892a8403a698eaaefcba`.
+
+Next add voluntary, pre-funded regional orders on the admitted merchant day. Keep prior choices, legal title and carrier custody separate. Provisional development only. Invalidate descendants on parent change.
+
+### FV-015 A · regional register
+
+On the FV-014 parent the opt-in offices now fund their operations from Meridian, reserve one named tender and read existing loss, delivery, defence and construction receipts. The physical replay delivered a truss, paid a separate 180 cr recovery award, consumed that truss in a 1,212 cr repair and restored the register without changing the campaign. Initial funds 2,500 cr, closing 1,108 cr. Added Regions, Atlas and export. Next check the observer-independent model, journal capacity, interruption, losses and offline profiles.
+
+### FV-015 B · prepare review
+
+All 1,000 generated histories reconciled, including 250 cases each of delivery, loss, withdrawal and recall. Each independently compared atlas observation with no observation and restored the journal. Three focused tests passed with 18 assertions, including protection, patrol, standing tamper and interrupted final-slot recovery. All 112 Python tests passed. The first browser trial attempted Logbook before the port had finished saving. The driver now awaits the next revision and active port. The identical game ZIP passed booking and byte-exact export in two Chromium profiles.
+
+Next compare the GitHub tree, run the full suite, package and observer checks, then inspect all hosted jobs. Pending owner and hardware review.

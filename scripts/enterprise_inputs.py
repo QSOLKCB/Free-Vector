@@ -3,7 +3,7 @@
 # The earlier generations share these files. Compare the exact old inventory
 # against its receipt, and pin replacements in the new qualification manifest.
 SHARED_MODULES = {
-    'industry-panel.js', 'industry.js', 'network-view.js', 'pilot-log.js', 'port-view.js', 'settlements.js',
+    'jump-desk.js', 'industry-panel.js', 'industry.js', 'network-view.js', 'pilot-log.js', 'port-view.js', 'settlements.js',
 }
 ENTERPRISE_MODULES = SHARED_MODULES | {
     'career-desk.js', 'career.js', 'fleet-log.js', 'galactic-log.js', 'hud.js',

@@ -54,7 +54,7 @@ def game_page():
 
 
 def instructions(version):
-    return f"""FREE-VECTOR v{version}   /   THE COLONIST   /   QSOL-IMC
+    return f"""FREE-VECTOR v{version}   /   SOVEREIGN FRONTIERS   /   QSOL-IMC
 
 Extract the whole ZIP, open Free-Vector and double-click index.html.
 Use a desktop browser with WebGL 2 enabled. All game content runs locally.

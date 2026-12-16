@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {regionFields,regionOrder,regionAdvance,checkRegion} from './region.js';
 import {colonyFields,colonyOrder,colonyAdvance,checkColonies} from './colony.js';
 import {admiralFields,admiralOrder,admiralAdvance,checkAdmiral} from './admiral.js';
 import {registryFields,registryOrder,checkRegistry} from './enterprise-registry.js';
@@ -6,9 +7,10 @@ import {productionFields,productionOrder,productionAdvance,checkProduction,relea
 
 import {transportFields,transportOrder,checkTransport,releaseTransport,hasTransport} from './enterprise-transport.js';
 
-export const enterpriseFields=Object.freeze({...colonyFields,...admiralFields,...registryFields,...productionFields,...transportFields,releaseEnterprise:[]});
+export const enterpriseFields=Object.freeze({...regionFields,...colonyFields,...admiralFields,...registryFields,...productionFields,...transportFields,releaseEnterprise:[]});
 export function enterpriseOrder(p,a,check,actor){
   check(a.type==='enterpriseCharter'||p.enterprise?.owner===actor,'Register your enterprise first.');
+  if(Object.hasOwn(regionFields,a.type))return regionOrder(p,a,check);
   if(Object.hasOwn(colonyFields,a.type))return colonyOrder(p,a,check);
   if(a.type==='disposeWorks')check(!p.enterprise.facilities[a.id]?.site,'Cannot dispose of a secured development.');
   if(Object.hasOwn(admiralFields,a.type))return admiralOrder(p,a,check);
@@ -30,9 +32,11 @@ export function enterpriseOrder(p,a,check,actor){
 export function enterpriseAdvance(before,p,check,action){
   admiralAdvance(before,p,action,check);
   colonyAdvance(before,p,action);
+  regionAdvance(before,p,action,check);
   productionAdvance(p,check,p.industry.day>before.industry.day);
 }
 export function checkEnterprise(p,check,actor){
+  checkRegion(p,check);
   checkColonies(p,check);
   checkAdmiral(p,check);
   checkRegistry(p,check,actor);
@@ -40,6 +44,6 @@ export function checkEnterprise(p,check,actor){
   checkTransport(p,check);
 }
 export function enterpriseReserve(p){
-  return Number(!!p.enterprise&&(!!p.command?.roster.length||hasTransport(p)||p.industry.jobs.some(j=>j.protected&&j.ready>p.industry.day)||
+  return Number(!!p.enterprise&&(!!p.regional?.job||!!p.command?.roster.length||hasTransport(p)||p.industry.jobs.some(j=>j.protected&&j.ready>p.industry.day)||
     Object.values(p.enterprise.facilities).some(f=>f.queue.length>0||f.site?.work)));
 }

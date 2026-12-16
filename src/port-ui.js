@@ -252,7 +252,7 @@ function chart(p,to,systemWorld,surfaceOnly=false) {
 
 export function showPort(root,{
   player:p, tab='overview', to, message='', busy=false, volatile=false, surfaceOnly=false, canBookOrbit=true,
-  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, generationOne, preEnterprise, preCommand, preDevelopment, restore, reset, backup, recover, receipts=[], portKey='N', key,
+  perform, patrol, jump, canJump, sortie, canCampaign=true, depart, leave, selectTab, download, original, generationOne, preEnterprise, preCommand, preDevelopment, preRegion, restore, reset, backup, recover, receipts=[], portKey='N', key,
 }) {
   const world=WORLDS[p.world], relay=stationFor(world.id), orbit=!!p.berth;
   const layout=p.network&&networkFor(p.world,p.seed), from=departure(p), service=atRelay(p);
@@ -516,7 +516,7 @@ export function showPort(root,{
     }
     return `<div class="pd-row pd-title"><strong>Independent Pilot · Level ${levelOf(p)}</strong><div class="pd-row">
       ${button('backup','Back up locally',backup)}${button('recover','Restore local',recover)}
-      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${preEnterprise?button('pre-enterprise','Export pre-enterprise',preEnterprise):''}${preCommand?button('pre-command','Export pre-command',preCommand):''}${preDevelopment?button('pre-development','Export pre-development',preDevelopment):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
+      ${button('export','Export save',download)}${original?button('original','Export original',original):''}${generationOne?button('generation-one','Export Generation I',generationOne):''}${preEnterprise?button('pre-enterprise','Export pre-enterprise',preEnterprise):''}${preCommand?button('pre-command','Export pre-command',preCommand):''}${preDevelopment?button('pre-development','Export pre-development',preDevelopment):''}${preRegion?button('pre-region','Export pre-regions',preRegion):''}${button('import','Import file',restore)}${button('reset','New pilot',reset)}</div></div>
       <div class="pd-grid">
         <div class="pd-card">
           <div class="pd-row">${metric('Net worth',credits(netWorth(p)))}${metric('Peak worth',credits(p.peakWorth))}${metric('Next level',next?credits(next):'Maximum')}${metric('Markets visited',p.visited.length+' / '+Object.keys(p.markets).length)}</div>

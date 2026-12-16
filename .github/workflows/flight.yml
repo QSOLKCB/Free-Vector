@@ -61,7 +61,7 @@ jobs:
       - name: Exercise the chart, regional departures and expeditions
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -84,7 +84,7 @@ jobs:
       - name: Fly the packaged arsenal, engagements and combat sorties
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -109,7 +109,7 @@ jobs:
       - name: Fly the Story rescue, Arcade, Free Flight and Instant Combat
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -130,7 +130,7 @@ jobs:
       - name: Cross the cloud deck, engage patrols and clear the enclosed flight trial
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -151,7 +151,7 @@ jobs:
       - name: Check interior acoustics and fly a continuous industrial assault
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -174,7 +174,7 @@ jobs:
       - name: Freelance, trade, fly contracts and verify persistence offline
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -201,7 +201,7 @@ jobs:
       - name: Visit seven worlds and carry a pilot through a clean offline restore
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -223,7 +223,7 @@ jobs:
       - name: Fly from a v3 save to Beacon Nine, restore and return to port
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -244,7 +244,7 @@ jobs:
       - name: Charter a v3 pilot, fly two lanes, trade, deliver, restore and descend
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -265,7 +265,7 @@ jobs:
       - name: Fly a carrier sortie and a funded captain, dock and restore heavy command
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -289,7 +289,7 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -324,7 +324,7 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -346,7 +346,7 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -369,7 +369,7 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -391,7 +391,7 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -427,7 +427,7 @@ jobs:
         run: |
           python3 scripts/verify_vendor.py
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           python3 -m venv "$RUNNER_TEMP/flight"
           py="$RUNNER_TEMP/flight/bin/python"
           "$py" -m pip install 'playwright==1.62.0'
@@ -454,8 +454,8 @@ jobs:
       - name: Check distribution, onboarding and transfers between offline profiles
         run: |
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
-          python3 scripts/release_audit.py dist/*.zip | cmp - qualification/014/audit.json
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
+          python3 scripts/release_audit.py dist/*.zip | cmp - qualification/015/audit.json
           python3 scripts/generation_history.py | cmp - evidence/fv-010/history.json
           bun scripts/release-professions.js | cmp - evidence/fv-010/professions.json
           bun scripts/grand-voyage.js --check evidence/fv-010/grand-voyage
@@ -481,7 +481,7 @@ jobs:
         run: |
           set -eu -o pipefail
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           for study in corpus actors migrations voyage; do
             bun "scripts/merchant-$study.js" | cmp - "evidence/fv-011/merchant-$study.json"
           done
@@ -509,7 +509,7 @@ jobs:
         run: |
           set -eu -o pipefail
           python3 scripts/package_offline.py
-          (cd dist && sha256sum --check ../qualification/014/*.zip.sha256)
+          (cd dist && sha256sum --check ../qualification/015/*.zip.sha256)
           for study in registry production transport voyage; do
             bun "scripts/enterprise-$study.js" | cmp - "evidence/fv-012/enterprise-$study.json"
           done
