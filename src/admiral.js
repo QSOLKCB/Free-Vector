@@ -73,8 +73,8 @@ function start(p,r,check){
     if(!c||!f||f.station!==from||f.suspended||occupied(f)>=f.storage)return wait('Need local salvage and warehouse space.');
     a.cache=c.id;
   }else if(a.duty==='home'||a.duty==='meet'){
-    to=a.duty==='home'?r.home:p.station;
-    if((to!==from&&(s.id||partner!==to))||(a.duty==='meet'&&p.jump?.deployment))
+    to=a.duty==='home'?r.home:a.to;
+    if(!to||(to!==from&&(s.id||partner!==to)))
       return wait('Destination outside this ship’s orbital pair.');
   }else if(a.duty==='form'&&!here)return wait('Return to the same port to form up.');
   else if(a.duty==='escort'){
@@ -154,7 +154,10 @@ export function admiralOrder(p,a,check){
     (a.duty==='move'?validSite(a.target):a.target==='')&&
     (cargo?typeof a.good==='string'&&Object.hasOwn(MATERIALS,a.good)&&[1,2].includes(a.qty):a.good===''&&a.qty===0),
     'Select valid facilities and a one or two lot manifest.');
-  r.order={...a,id:'duty/'+(p.rev+1),phase:'queued'};
+  // Capture the rendezvous once, before any funding or fuel checks. An
+  // off-system pilot has no reachable local rendezvous; recall to reissue.
+  r.order={...a,id:'duty/'+(p.rev+1),phase:'queued',
+    ...(a.duty==='meet'?{to:p.jump?.deployment?null:p.station}:{})};
   return start(p,r,check);
 }
 export const convoyCover=(p,s)=>p.command?.roster.find(r=>r.order?.duty==='escort'&&r.order.packet===s.id);
@@ -173,7 +176,9 @@ export function admiralAdvance(before,p,action,check){
     const a=r.order;
     if(!a)continue;
     if(a.phase==='queued'){
-      if(p.day!==before.day||['provision','bunker'].includes(action.type)&&action.serial===r.serial)start(p,r,check);
+      const vesselFunded=['provision','bunker'].includes(action.type)&&action.serial===r.serial;
+      const freightFunded=action.type==='fundEnterprise'&&freight(a.duty);
+      if(p.day!==before.day||vesselFunded||freightFunded)start(p,r,check);
       continue;
     }
     const s=find(p,r.serial);
