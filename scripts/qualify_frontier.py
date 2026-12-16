@@ -24,8 +24,14 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def commit_identity():
+    head, tree, *parents = git('log','-1','--format=%H %T %P').split()
+    # Keep the existing receipt field and Git's ordered, complete parent list.
+    return head, tree, ' '.join(parents)
+
+
 def verify(path, out, extended):
-    head, tree, parent = git('log','-1','--format=%H %T %P').split()
+    head, tree, parent = commit_identity()
     if git('status','--porcelain') or git('diff','--name-only',BASE,head,'--','evidence'):
         raise ValueError('Require clean source and original evidence')
     n, current = SERIES[VERSION]
